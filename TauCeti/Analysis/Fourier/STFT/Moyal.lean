@@ -13,6 +13,9 @@ import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-window Moyal identity and weak STFT reconstruction
@@ -20,11 +23,11 @@ import Mathlib.MeasureTheory.Integral.Prod
 Plancherel applies to the windowed product for almost every position. Integrating over
 positions gives Moyal's identity, with conjugate-linearity in the window. The resulting
 bounded analysis map has a Hilbert adjoint implementing weak synthesis.
-See Gröchenig, *Foundations of Time-Frequency Analysis*, Theorem 3.2.1.
+See Gröchenig, _Foundations of Time-Frequency Analysis_, Theorem 3.2.1.
 
 Reconstruction also shows that the shifts act irreducibly: a bounded operator commuting with
-every shift is the scalar `⟪g, T g⟫` for any unit window `g`
-(`TauCeti.TimeFrequencyAnalysis.eq_smul_one_of_commute_shift`).
+every shift is the scalar $`\langle g, T(g) \rangle` for any unit window $`g`
+({forward}`TauCeti.TimeFrequencyAnalysis.eq_smul_one_of_commute_shift`).
 -/
 
 public section
@@ -177,9 +180,9 @@ theorem adjoint_analysis_analysis (g h f : H) :
   intro k
   rw [ContinuousLinearMap.adjoint_inner_right, inner_analysis, inner_smul_right, mul_comm]
 
-/-- **The commutant of the shifts consists of scalars.** A bounded operator `T` on `L²(E)` with
-`T (shift z f) = shift z (T f)` for every `z` and `f` is the scalar `⟪g, T g⟫` for every unit
-vector `g`. -/
+/-- *The commutant of the shifts consists of scalars.* A bounded operator {lean}`T` on $`L^2(E)`
+with $`T(\operatorname{shift}(z, f)) = \operatorname{shift}(z, T(f))` for every $`z` and $`f` is the
+scalar {lean}`⟪g, T g⟫_ℂ` for every unit vector {lean}`g`. -/
 theorem eq_smul_one_of_commute_shift (T : H →L[ℂ] H)
     (hT : ∀ z f, T (shift z f) = shift z (T f)) {g : H} (hg : ‖g‖ = 1) :
     T = ⟪g, T g⟫_ℂ • 1 := by

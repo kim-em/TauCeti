@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Reflexive
 import TauCeti.MeasureTheory.VectorMeasure.RadonNikodymProperty.Trim
 import TauCeti.Probability.Martingale.Convergence.RadonNikodym
 
+set_option doc.verso true
+
 /-!
 # Almost everywhere convergence of Petermichl shifts
 
@@ -26,7 +28,7 @@ of the Banach fibre is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (Petermichl's shift).
 -/
 
@@ -42,7 +44,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [CompleteSpace E]
 
 /-- Finite upper and lower real-sign randomized martingale bounds give almost everywhere
-convergence of the Petermichl shift of every Bochner `Lᵖ` input, with the
+convergence of the Petermichl shift of every Bochner $`L^p` input, with the
 product bound on its limit. This holds for every finite exponent at least one. -/
 theorem exists_ae_tendsto_petermichlPartialSum_haarCoeff {p : ℝ≥0∞} {A B : ℝ≥0}
     (hA : UMD.RandomBound E false p A) (hB : UMD.RandomBound E true p B)

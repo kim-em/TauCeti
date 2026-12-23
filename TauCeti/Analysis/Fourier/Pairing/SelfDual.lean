@@ -19,95 +19,122 @@ import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Transfer
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-dual measures for a nondegenerate pairing on a real or complex vector space
 
-Let `V` be a finite-dimensional real vector space and `B` a nondegenerate real bilinear form on
-`V`. For a Haar measure `dx` on `V`, the Fourier transform for the pairing `ψ_ℝ (B x y)`, with
-`ψ_ℝ (t) = exp (2πi t)` (`𝐞`), is Mathlib's
+Let $`V` be a finite-dimensional real vector space and $`B` a nondegenerate real bilinear form on
+$`V`. For a Haar measure $`dx` on $`V`, the Fourier transform for the pairing
+$`\psi_{\mathbb{R}}(B(x, y))`, with $`\psi_{\mathbb{R}}(t) = \exp(2\pi i t)` ($`\mathbf{e}`), is
+Mathlib's
 
-`f̂ (y) = VectorFourier.fourierIntegral 𝐞 dx B f y = ∫ 𝐞 (-B x y) f x dx`.
+$`\hat{f}(y) = \int \mathbf{e}(-B(x, y)) f(x)\, dx`, i.e. {name}`VectorFourier.fourierIntegral`
+applied to $`\mathbf{e}`, $`dx`, $`B`, $`f` at $`y`.
 
-This file constructs the **self-dual measure** `B.selfDualMeasure`, the unique Haar measure for
-which the transform for `B.flip` inverts the transform for `B` up to `x ↦ -x`, and its analogue
-`B.complexSelfDualMeasure` for a complex bilinear form and the character
-`ψ_ℂ = 𝐞 ∘ Tr_{ℂ/ℝ}` (`TauCeti.complexTraceChar`). These are the archimedean cases of the self-dual
-measures of Tate's thesis, for a general pairing in place of `(x, y) ↦ x y`.
+This file constructs the *self-dual measure* {forward}`LinearMap.BilinForm.selfDualMeasure` of $`B`,
+the unique Haar measure for which the transform for {name}`LinearMap.BilinForm.flip` of $`B` inverts
+the transform for $`B` up to $`x \mapsto -x`, and its analogue
+{forward}`LinearMap.BilinForm.complexSelfDualMeasure` of $`B` for a complex bilinear form and the
+character $`\psi_{\mathbb{C}} = \mathbf{e} \circ \operatorname{Tr}_{\mathbb{C}/\mathbb{R}}`
+({name}`TauCeti.complexTraceChar`). These are the archimedean cases of the self-dual measures of
+Tate's thesis, for a general pairing in place of $`(x, y) \mapsto x y`.
 
 ## Construction
 
-Fix the reference form `⟪e x, e y⟫` and the reference measure `e⁻¹_* dx` for the Euclidean
-coordinates `e = toEuclidean`. For these, the transform is Mathlib's `𝓕` in coordinates and
-inversion is `MeasureTheory.Integrable.fourierInv_fourier_eq`. Every `B` is
-`(x, y) ↦ ⟪e (A x), e y⟫` for a unique linear `A` (Mathlib's
-`LinearMap.BilinForm.symmCompOfNondegenerate`), invertible exactly when `B` is nondegenerate.
-Precomposing the pairing with `A` multiplies the transform by `|det A|⁻¹`
-(`VectorFourier.fourierIntegral_comp_linearEquiv`) and rescaling the measures by `c` multiplies
-the double transform by `c ^ 2` (`VectorFourier.fourierIntegral_fourierIntegral_smul_measure`), so
-`B.selfDualMeasure = |det A| ^ (1 / 2) • e⁻¹_* dx` satisfies Fourier inversion, and the
-`c ^ 2` law gives uniqueness among Haar measures. Neither Pontryagin duality nor the identification
-of the dual of `V` with `V` is used. The Euclidean coordinates are only an auxiliary choice:
-`LinearMap.BilinForm.eq_selfDualMeasure` characterizes the self-dual measure without them.
+Fix the reference form $`\langle e(x), e(y) \rangle` and the reference measure $`e^{-1}_* dx` for
+the Euclidean coordinates $`e` = {name}`toEuclidean`. For these, the transform is Mathlib's
+$`\mathcal{F}` in coordinates and inversion is
+{name}`MeasureTheory.Integrable.fourierInv_fourier_eq`. Every $`B` is
+$`(x, y) \mapsto \langle e(A(x)), e(y) \rangle` for a unique linear $`A` (Mathlib's
+{name}`LinearMap.BilinForm.symmCompOfNondegenerate`), invertible exactly when $`B` is nondegenerate.
+Precomposing the pairing with $`A` multiplies the transform by $`|\det A|^{-1}`
+({name}`VectorFourier.fourierIntegral_comp_linearEquiv`) and rescaling the measures by $`c`
+multiplies the double transform by $`c^2`
+({name}`VectorFourier.fourierIntegral_fourierIntegral_smul_measure`), so the self-dual measure
+{forward}`LinearMap.BilinForm.selfDualMeasure` of $`B` is $`|\det A|^{1 / 2} \cdot e^{-1}_* dx`
+satisfies Fourier inversion, and the $`c^2` law gives uniqueness among Haar measures. Neither
+Pontryagin duality nor the identification of the dual of $`V` with $`V` is used. The Euclidean
+coordinates are only an auxiliary choice: {forward}`LinearMap.BilinForm.eq_selfDualMeasure`
+characterizes the self-dual measure without them.
 
-With a single pairing the double transform is `f̂̂ (x) = f (-τ x)`, where `B (τ x) y = B y x`, since
-the transform for `B` at `z` is the transform for `B.flip` at `τ z`; for symmetric `B` this is
-`f (-x)` and for alternating `B` it is `f x`, for `f` integrable with integrable transform, at
-points where `f` is continuous. Such a `τ` exists for every nondegenerate `B`
-(`LinearMap.BilinForm.exists_transpose`).
+With a single pairing the double transform is $`\hat{\hat{f}}(x) = f(-\tau x)`, where
+$`B(\tau(x), y) = B(y, x)`, since the transform for $`B` at $`z` is the transform for
+{name}`LinearMap.BilinForm.flip` of $`B` at $`\tau z`; for symmetric $`B` this is $`f(-x)` and for
+alternating $`B` it is $`f(x)`, for $`f` integrable with integrable transform, at points where $`f`
+is continuous. Such a $`\tau` exists for every nondegenerate $`B`
+({name}`LinearMap.BilinForm.exists_transpose`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.selfDualMeasure`: the self-dual measure of a real bilinear form.
-* `LinearMap.BilinForm.fourierTransformCLM`: the transform for the self-dual measure, as a
-  continuous linear map of the Schwartz space `𝓢(V, E)`.
-* `LinearMap.BilinForm.complexSelfDualMeasure`: the self-dual measure of a complex bilinear form
-  for `ψ_ℂ`, that of the real form `Tr_{ℂ/ℝ} ∘ B`.
+* {forward}`LinearMap.BilinForm.selfDualMeasure`: the self-dual measure of a real bilinear form.
+* {forward}`LinearMap.BilinForm.fourierTransformCLM`: the transform for the self-dual measure, as a
+  continuous linear map of the Schwartz space $`\mathcal{S}(V, E)`.
+* {forward}`LinearMap.BilinForm.complexSelfDualMeasure`: the self-dual measure of a complex bilinear
+  form for $`\psi_{\mathbb{C}}`, that of the real form
+  $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`.
 
 ## Main results
 
-* `LinearMap.BilinForm.fourierIntegral_fourierIntegral_selfDualMeasure`: Fourier inversion for
-  `B` and `B.flip`, for `f` integrable with integrable transform, at points of continuity.
-* `LinearMap.BilinForm.fourierIntegral_fourierIntegral_selfDualMeasure_of_transpose`:
-  `f̂̂ (x) = f (-τ x)`, with the symmetric and alternating cases `..._of_isSymm`, `..._of_isAlt`.
-* `LinearMap.BilinForm.selfDualMeasure_eq_zero_iff`: the self-dual measure vanishes exactly for
-  degenerate forms.
-* `LinearMap.BilinForm.integrable_selfDualMeasure`: Schwartz functions are integrable for every
-  self-dual measure.
-* `LinearMap.BilinForm.exists_fourierIntegral_selfDualMeasure_eq`: in suitable Euclidean
-  coordinates the transform is a multiple of Mathlib's `𝓕`.
-* `LinearMap.BilinForm.eq_selfDualMeasure`: a Haar measure satisfying inversion for one function
-  `f` at one point `x` with `f (-x) ≠ 0` is the self-dual measure.
-* `LinearMap.BilinForm.selfDualMeasure_compLeft`: replacing `B` by `(x, y) ↦ B (A x) y` multiplies
-  the self-dual measure by `|det A| ^ (1 / 2)`; `selfDualMeasure_smul`: replacing `B` by `a • B`
-  multiplies it by `|a| ^ (dim V / 2)`.
-* `LinearMap.BilinForm.fourierTransformCLM_bijective`, `fourierTransformCLM_fourierTransformCLM`:
-  the transform is a linear bijection of `𝓢(V, E)` with `f̂̂ (x) = f (-τ x)`.
-* `LinearMap.BilinForm.selfDualMeasure_innerₗ`, `selfDualMeasure_mul`: Lebesgue measure is
-  the self-dual measure of an inner product, in particular of the coordinate pairing on
-  `EuclideanSpace ℝ ι`, and of `(x, y) ↦ x y` on `ℝ`.
-* `LinearMap.BilinForm.fourierIntegral_fourierIntegral_complexSelfDualMeasure`,
-  `fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_transpose` (with `..._of_isSymm`,
-  `..._of_isAlt`) and `eq_complexSelfDualMeasure`: inversion and uniqueness over `ℂ`.
-* `LinearMap.BilinForm.complexSelfDualMeasure_eq_selfDualMeasure`,
-  `isAddHaarMeasure_complexSelfDualMeasure`: the complex self-dual measure is the self-dual measure
-  of `Tr_{ℂ/ℝ} ∘ B`, an additive Haar measure for nondegenerate `B`.
-* `LinearMap.BilinForm.integrable_complexSelfDualMeasure`: Schwartz functions are integrable for
-  every complex self-dual measure.
-* `LinearMap.BilinForm.complexSelfDualMeasure_compLeft`, `complexSelfDualMeasure_smul`: over `ℂ`
-  the factors are `|det A|_ℂ ^ (1 / 2) = |det A|` and `|a|_ℂ ^ (dim V / 2) = |a| ^ dim V`, for the
-  normalized absolute value `|z|_ℂ = |z| ^ 2`.
-* `LinearMap.BilinForm.complexSelfDualMeasure_mul`: the complex self-dual measure of
-  `(z, w) ↦ z w` is `2 dx dy`, as in `TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`.
+* {forward}`LinearMap.BilinForm.fourierIntegral_fourierIntegral_selfDualMeasure`: Fourier inversion
+  for $`B` and {name}`LinearMap.BilinForm.flip` of $`B`, for $`f` integrable with integrable
+  transform, at points of continuity.
+* {forward}`LinearMap.BilinForm.fourierIntegral_fourierIntegral_selfDualMeasure_of_transpose`:
+  $`\hat{\hat{f}}(x) = f(-\tau x)`, with the symmetric and alternating cases
+  {name}`LinearMap.BilinForm`, {name}`LinearMap`.
+* {forward}`LinearMap.BilinForm.selfDualMeasure_eq_zero_iff`: the self-dual measure vanishes exactly
+  for degenerate forms.
+* {forward}`LinearMap.BilinForm.integrable_selfDualMeasure`: Schwartz functions are integrable for
+  every self-dual measure.
+* {forward}`LinearMap.BilinForm.exists_fourierIntegral_selfDualMeasure_eq`: in suitable Euclidean
+  coordinates the transform is a multiple of Mathlib's $`\mathcal{F}`.
+* {forward}`LinearMap.BilinForm.eq_selfDualMeasure`: a Haar measure satisfying inversion for one
+  function $`f` at one point $`x` with $`f (-x) \ne 0` is the self-dual measure.
+* {forward}`LinearMap.BilinForm.selfDualMeasure_compLeft`: replacing $`B` by
+  $`(x, y) \mapsto B(A(x), y)` multiplies the self-dual measure by $`|\det A|^{1 / 2}`;
+  {forward (full := LinearMap.BilinForm.selfDualMeasure_smul)}`selfDualMeasure_smul`: replacing $`B`
+  by $`a \cdot B` multiplies it by $`|a|^{\dim V / 2}`.
+* {forward}`LinearMap.BilinForm.fourierTransformCLM_bijective`,
+  {forward (full := LinearMap.BilinForm.fourierTransformCLM_fourierTransformCLM)}`fourierTransformCLM_fourierTransformCLM`:
+  the transform is a linear bijection of $`\mathcal{S}(V, E)` with $`\hat{\hat{f}}(x) = f(-\tau x)`.
+* {forward}`LinearMap.BilinForm.selfDualMeasure_innerₗ`,
+  {forward (full := LinearMap.BilinForm.selfDualMeasure_mul)}`selfDualMeasure_mul`: Lebesgue measure
+  is the self-dual measure of an inner product, in particular of the coordinate pairing on
+  {forward_lean}`EuclideanSpace ℝ ι`, and of $`(x, y) \mapsto x y` on $`\mathbb{R}`.
+* {forward}`LinearMap.BilinForm.fourierIntegral_fourierIntegral_complexSelfDualMeasure`,
+  {forward (full := LinearMap.BilinForm.fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_transpose)}`fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_transpose`
+  (with {name}`LinearMap.BilinForm`, {name}`LinearMap`) and
+  {forward (full := LinearMap.BilinForm.eq_complexSelfDualMeasure)}`eq_complexSelfDualMeasure`:
+  inversion and uniqueness over $`\mathbb{C}`.
+* {forward}`LinearMap.BilinForm.complexSelfDualMeasure_eq_selfDualMeasure`,
+  {forward (full := LinearMap.BilinForm.isAddHaarMeasure_complexSelfDualMeasure)}`isAddHaarMeasure_complexSelfDualMeasure`:
+  the complex self-dual measure is the self-dual measure of
+  $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`, an additive Haar measure for nondegenerate
+  $`B`.
+* {forward}`LinearMap.BilinForm.integrable_complexSelfDualMeasure`: Schwartz functions are
+  integrable for every complex self-dual measure.
+* {forward}`LinearMap.BilinForm.complexSelfDualMeasure_compLeft`,
+  {forward (full := LinearMap.BilinForm.complexSelfDualMeasure_smul)}`complexSelfDualMeasure_smul`:
+  over $`\mathbb{C}` the factors are $`|\det A|_{\mathbb{C}}^{1 / 2} = |\det A|` and
+  $`|a|_{\mathbb{C}}^{\dim V / 2} = |a|^{\dim V}`, for the normalized absolute value
+  $`|z|_{\mathbb{C}} = |z|^2`.
+* {forward}`LinearMap.BilinForm.complexSelfDualMeasure_mul`: the complex self-dual measure of
+  $`(z, w) \mapsto z w` is $`2\, dx\, dy`, as in
+  {name}`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`.
 
-The transform of a dilation `x ↦ f (a • x)` is `VectorFourier.fourierIntegral_comp_smul`, whose
-factor is `|a| ^ dim V` over `ℝ` and `|a|_ℂ ^ dim V` over `ℂ`
-(`MeasureTheory.distribHaarChar_real_eq`, `MeasureTheory.distribHaarChar_complex_eq`).
+The transform of a dilation $`x \mapsto f (a \cdot x)` is
+{name (scope := "TauCeti.Analysis.Fourier.Dilation")}`VectorFourier.fourierIntegral_comp_smul`,
+whose factor is $`|a|^{\dim V}` over $`\mathbb{R}` and $`|a|_{\mathbb{C}}^{\dim V}` over
+$`\mathbb{C}`
+({name (scope := "TauCeti.MeasureTheory.Measure.Haar.DistribChar")}`MeasureTheory.distribHaarChar_real_eq`,
+{name (scope := "TauCeti.MeasureTheory.Measure.Haar.DistribChar")}`MeasureTheory.distribHaarChar_complex_eq`).
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §2.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §2.2.
 -/
 
 public section
@@ -127,23 +154,26 @@ variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensi
 
 /-! ### An auxiliary Euclidean structure
 
-The Euclidean coordinates `toEuclidean` are an arbitrary choice, so the reference structure built
-from them is private; `eq_selfDualMeasure` characterizes the self-dual measure without it. -/
+The Euclidean coordinates {name}`toEuclidean` are an arbitrary choice, so the reference structure
+built from them is private; {forward}`eq_selfDualMeasure` characterizes the self-dual measure
+without it. -/
 
 variable (V) in
-/-- The reference Euclidean form `(x, y) ↦ ⟪toEuclidean x, toEuclidean y⟫` on `V`. -/
+/-- The reference Euclidean form
+$`(x, y) \mapsto \langle \operatorname{toEuclidean}(x), \operatorname{toEuclidean}(y) \rangle` on
+{lean}`V`. -/
 private def referenceForm : BilinForm ℝ V :=
   (innerₗ (EuclideanSpace ℝ (Fin (Module.finrank ℝ V)))).compl₁₂
     (toEuclidean : V ≃L[ℝ] _).toLinearEquiv.toLinearMap
     (toEuclidean : V ≃L[ℝ] _).toLinearEquiv.toLinearMap
 
 variable (V) in
-/-- The reference Haar measure on `V`: Lebesgue measure transported by `toEuclidean`. -/
+/-- The reference Haar measure on {lean}`V`: Lebesgue measure transported by {name}`toEuclidean`. -/
 private def referenceMeasure : Measure V :=
   Measure.map (toEuclidean : V ≃L[ℝ] _).symm volume
 
-/-- The reference measure is the image of Lebesgue measure under `toEuclidean.symm`, viewed as a
-measurable equivalence. -/
+/-- The reference measure is the image of Lebesgue measure under
+{lean}`(toEuclidean : V ≃L[ℝ] _).symm`, viewed as a measurable equivalence. -/
 private theorem referenceMeasure_eq_map_measurableEquiv :
     referenceMeasure V =
       Measure.map (toEuclidean : V ≃L[ℝ] _).symm.toHomeomorph.toMeasurableEquiv volume := by
@@ -173,7 +203,7 @@ private theorem referenceForm_nondegenerate : (referenceForm V).Nondegenerate :=
   ⟨fun x hx ↦ by simpa [referenceForm_apply] using hx x,
     fun y hy ↦ by simpa [referenceForm_apply] using hy y⟩
 
-/-- The transform for the reference form and measure is Mathlib's `𝓕` in Euclidean
+/-- The transform for the reference form and measure is Mathlib's $`\mathcal{F}` in Euclidean
 coordinates. -/
 private theorem fourierIntegral_referenceForm (f : V → E) (w : V) :
     VectorFourier.fourierIntegral 𝐞 (referenceMeasure V) (referenceForm V) f w =
@@ -189,7 +219,7 @@ private theorem integrable_referenceMeasure_iff {f : V → E} :
   rw [referenceMeasure_eq_map_measurableEquiv, integrable_map_equiv,
     Homeomorph.toMeasurableEquiv_coe, ContinuousLinearEquiv.coe_toHomeomorph]
 
-/-- **Fourier inversion for the reference form and measure.** -/
+/-- *Fourier inversion for the reference form and measure.* -/
 private theorem fourierIntegral_fourierIntegral_referenceForm [CompleteSpace E] {f : V → E}
     (hf : Integrable f (referenceMeasure V))
     (hf' : Integrable (VectorFourier.fourierIntegral 𝐞 (referenceMeasure V) (referenceForm V) f)
@@ -221,25 +251,26 @@ private theorem fourierIntegral_fourierIntegral_referenceForm [CompleteSpace E] 
 
 /-! ### The Gram operator and the self-dual measure -/
 
-/-- The Gram operator of `B` relative to the reference form: the linear map `A` with
-`B x y = referenceForm V (A x) y`. It is invertible exactly when `B` is nondegenerate. -/
+/-- The Gram operator of {lean}`B` relative to the reference form: the linear map $`A` with
+$`B(x, y) = \operatorname{referenceForm}(V, A(x), y)`. It is invertible exactly when {lean}`B` is
+nondegenerate. -/
 private def gramOperator (B : BilinForm ℝ V) : V →ₗ[ℝ] V :=
   B.symmCompOfNondegenerate (referenceForm V) referenceForm_nondegenerate
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- `B` is the reference form precomposed in the first variable with its Gram operator. -/
+/-- {lean}`B` is the reference form precomposed in the first variable with its Gram operator. -/
 private theorem compLeft_gramOperator (B : BilinForm ℝ V) :
     (referenceForm V).compLeft B.gramOperator = B := by
   ext x y
   simp [compLeft_apply, gramOperator]
 
-/-- The Gram operator of a nondegenerate form, as a linear automorphism: `B.toDual hB` followed by
-the inverse of the reference form's `toDual`. -/
+/-- The Gram operator of a nondegenerate form, as a linear automorphism: {lean}`B.toDual hB`
+followed by the inverse of the reference form's {name}`toDual`. -/
 private def gramEquiv {B : BilinForm ℝ V} (hB : B.Nondegenerate) : V ≃ₗ[ℝ] V :=
   B.toDual hB ≪≫ₗ ((referenceForm V).toDual referenceForm_nondegenerate).symm
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- The underlying linear map of `gramEquiv hB` is the Gram operator. -/
+/-- The underlying linear map of {lean}`gramEquiv hB` is the Gram operator. -/
 private theorem coe_gramEquiv {B : BilinForm ℝ V} (hB : B.Nondegenerate) :
     (gramEquiv hB : V →ₗ[ℝ] V) = B.gramOperator := by
   ext x
@@ -254,22 +285,23 @@ private theorem det_gramOperator_ne_zero {B : BilinForm ℝ V} (hB : B.Nondegene
   exact (LinearEquiv.isUnit_det' _).ne_zero
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The scale factor `|det A| ^ (1 / 2)` of an invertible `A` is nonzero. -/
+/-- The scale factor $`|\det A|^{1 / 2}` of an invertible {lean}`A` is nonzero. -/
 private theorem sqrt_nnnorm_det_ne_zero {A : V →ₗ[ℝ] V} (hA : LinearMap.det A ≠ 0) :
     NNReal.sqrt ‖LinearMap.det A‖₊ ≠ 0 := by
   simpa using hA
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The square of the scale factor `|det A| ^ (1 / 2)` is `|det A|`. -/
+/-- The square of the scale factor $`|\det A|^{1 / 2}` is $`|\det A|`. -/
 private theorem coe_sqrt_nnnorm_det_sq (A : V →ₗ[ℝ] V) :
     (NNReal.sqrt ‖LinearMap.det A‖₊ : ℝ) ^ 2 = |LinearMap.det A| := by
   simp [Real.sq_sqrt (abs_nonneg _)]
 
-/-- **The self-dual measure** of a bilinear form `B` on a finite-dimensional real vector space
-`V`: `|det A| ^ (1 / 2)` times Lebesgue measure in auxiliary Euclidean coordinates, where `A` is
-the matrix of `B` in those coordinates. For `B` nondegenerate it is the unique Haar measure for
-which the transform `f̂ (y) = ∫ 𝐞 (-B x y) f x dx` and the transform for `B.flip` are inverse up
-to `x ↦ -x` (`fourierIntegral_fourierIntegral_selfDualMeasure`, `eq_selfDualMeasure`). -/
+/-- *The self-dual measure* of a bilinear form {lean}`B` on a finite-dimensional real vector space
+{lean}`V`: $`|\det A|^{1 / 2}` times Lebesgue measure in auxiliary Euclidean coordinates, where $`A`
+is the matrix of {lean}`B` in those coordinates. For {lean}`B` nondegenerate it is the unique Haar
+measure for which the transform $`\hat{f}(y) = \int \mathbf{e}(-B(x, y)) f(x)\, dx` and the
+transform for {lean}`B.flip` are inverse up to $`x \mapsto -x`
+({forward}`fourierIntegral_fourierIntegral_selfDualMeasure`, {forward}`eq_selfDualMeasure`). -/
 def selfDualMeasure (B : BilinForm ℝ V) : Measure V :=
   ((NNReal.sqrt ‖LinearMap.det B.gramOperator‖₊ : ℝ≥0) : ℝ≥0∞) • referenceMeasure V
 
@@ -281,12 +313,12 @@ theorem isAddHaarMeasure_selfDualMeasure {B : BilinForm ℝ V} (hB : B.Nondegene
     (by simpa using sqrt_nnnorm_det_ne_zero (det_gramOperator_ne_zero hB)) ENNReal.coe_ne_top
 
 /-- The self-dual measure is σ-finite; for a degenerate form it is zero
-(`selfDualMeasure_eq_zero_iff`). -/
+({forward}`selfDualMeasure_eq_zero_iff`). -/
 instance sigmaFinite_selfDualMeasure (B : BilinForm ℝ V) : SigmaFinite B.selfDualMeasure := by
   rw [selfDualMeasure, ← ENNReal.smul_def]
   infer_instance
 
-/-- **The self-dual measure vanishes exactly for degenerate forms.** -/
+/-- *The self-dual measure vanishes exactly for degenerate forms.* -/
 theorem selfDualMeasure_eq_zero_iff {B : BilinForm ℝ V} :
     B.selfDualMeasure = 0 ↔ ¬B.Nondegenerate := by
   refine ⟨fun h hB ↦ ?_, fun hB ↦ ?_⟩
@@ -310,8 +342,8 @@ theorem selfDualMeasure_eq_zero_iff {B : BilinForm ℝ V} :
   rw [selfDualMeasure, hdet]
   simp
 
-/-- **Schwartz functions are integrable for every self-dual measure**; for a degenerate form the
-self-dual measure is zero (`selfDualMeasure_eq_zero_iff`). -/
+/-- *Schwartz functions are integrable for every self-dual measure*; for a degenerate form the
+self-dual measure is zero ({name}`selfDualMeasure_eq_zero_iff`). -/
 theorem integrable_selfDualMeasure {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (B : BilinForm ℝ V) (g : 𝓢(V, G)) : Integrable g B.selfDualMeasure := by
   by_cases hB : B.Nondegenerate
@@ -320,8 +352,8 @@ theorem integrable_selfDualMeasure {G : Type*} [NormedAddCommGroup G] [NormedSpa
   rw [selfDualMeasure_eq_zero_iff.2 hB]
   exact integrable_zero_measure
 
-/-- The transform for `(x, y) ↦ referenceForm V (A x) y` and `|det A| ^ (1 / 2)` times the
-reference measure is `|det A| ^ (-1 / 2)` times the reference transform of `f ∘ A⁻¹`. -/
+/-- The transform for {lean}`fun x y => referenceForm V (A x) y` and $`|\det A|^{1 / 2}` times the
+reference measure is $`|\det A|^{-1 / 2}` times the reference transform of $`f \circ A^{-1}`. -/
 private theorem fourierIntegral_smul_referenceMeasure_comp (A : V ≃ₗ[ℝ] V) (f : V → E) :
     VectorFourier.fourierIntegral 𝐞
         (((NNReal.sqrt ‖LinearMap.det (A : V →ₗ[ℝ] V)‖₊ : ℝ≥0) : ℝ≥0∞) • referenceMeasure V)
@@ -336,8 +368,8 @@ private theorem fourierIntegral_smul_referenceMeasure_comp (A : V ≃ₗ[ℝ] V)
   push_cast
   field_simp [hs]
 
-/-- Fourier inversion for `(x, y) ↦ referenceForm V (A x) y` and `|det A| ^ (1 / 2)` times the
-reference measure. -/
+/-- Fourier inversion for {lean}`fun x y => referenceForm V (A x) y` and $`|\det A|^{1 / 2}` times
+the reference measure. -/
 private theorem fourierIntegral_fourierIntegral_compLeft [CompleteSpace E] (A : V ≃ₗ[ℝ] V)
     {f : V → E}
     (hf : Integrable f
@@ -381,10 +413,11 @@ private theorem fourierIntegral_fourierIntegral_compLeft [CompleteSpace E] (A : 
     fourierIntegral_fourierIntegral_referenceForm hg hG hgx]
   simp
 
-/-- **Fourier inversion for the self-dual measure.** For a nondegenerate bilinear form `B` on a
-finite-dimensional real vector space and `f` integrable with integrable transform
-`f̂ (y) = ∫ 𝐞 (-B x y) f x dx` for `dx = B.selfDualMeasure`, the transform of `f̂` for `B.flip`
-at `x` is `f (-x)`, whenever `f` is continuous at `-x`. -/
+/-- *Fourier inversion for the self-dual measure.* For a nondegenerate bilinear form {lean}`B` on a
+finite-dimensional real vector space and {lean}`f` integrable with integrable transform
+$`\hat{f}(y) = \int \mathbf{e}(-B(x, y)) f(x)\, dx`, where $`dx` is {lean}`B.selfDualMeasure`, the
+transform of $`\hat{f}` for {lean}`B.flip` at {lean}`x` is {lean}`f (-x)`, whenever {lean}`f` is
+continuous at $`-x`. -/
 theorem fourierIntegral_fourierIntegral_selfDualMeasure [CompleteSpace E] {B : BilinForm ℝ V}
     (hB : B.Nondegenerate) {f : V → E} (hf : Integrable f B.selfDualMeasure)
     (hf' : Integrable (VectorFourier.fourierIntegral 𝐞 B.selfDualMeasure B f) B.selfDualMeasure)
@@ -397,10 +430,10 @@ theorem fourierIntegral_fourierIntegral_selfDualMeasure [CompleteSpace E] {B : B
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of the self-dual measure.** If, for an additive Haar measure `μ`, the transform
-for `B.flip` inverts the transform for `B` at a single point `x` of a single integrable `f` with
-integrable transform, continuous at `-x` and with `f (-x) ≠ 0`, then `μ` is the self-dual
-measure. -/
+/-- *Uniqueness of the self-dual measure.* If, for an additive Haar measure {lean}`μ`, the transform
+for {lean}`B.flip` inverts the transform for {lean}`B` at a single point {lean}`x` of a single
+integrable {lean}`f` with integrable transform, continuous at $`-x` and with {lean}`f (-x) ≠ 0`,
+then {lean}`μ` is the self-dual measure. -/
 theorem eq_selfDualMeasure [CompleteSpace E] {B : BilinForm ℝ V} (hB : B.Nondegenerate)
     (μ : Measure V) [μ.IsAddHaarMeasure] {f : V → E} (hf : Integrable f μ)
     (hf' : Integrable (VectorFourier.fourierIntegral 𝐞 μ B f) μ) {x : V}
@@ -431,9 +464,9 @@ theorem eq_selfDualMeasure [CompleteSpace E] {B : BilinForm ℝ V} (hB : B.Nonde
 
 /-! ### A single pairing -/
 
-/-- **Fourier inversion with a single pairing**: `f̂̂ (x) = f (-τ x)` for the self-dual measure,
-where `B (τ x) y = B y x`, for `f` integrable with integrable transform and continuous at
-`-τ x`. -/
+/-- *Fourier inversion with a single pairing*: $`\hat{\hat{f}}(x) = f(-\tau x)` for the self-dual
+measure, where $`B(\tau(x), y) = B(y, x)`, for {lean}`f` integrable with integrable transform and
+continuous at $`-\tau x`. -/
 theorem fourierIntegral_fourierIntegral_selfDualMeasure_of_transpose [CompleteSpace E]
     {B : BilinForm ℝ V} (hB : B.Nondegenerate) {τ : V → V} (hτ : ∀ x y, B (τ x) y = B y x)
     {f : V → E} (hf : Integrable f B.selfDualMeasure)
@@ -444,8 +477,8 @@ theorem fourierIntegral_fourierIntegral_selfDualMeasure_of_transpose [CompleteSp
   rw [VectorFourier.fourierIntegral_eq_fourierIntegral_flip _ _ hτ, ← flip_eq_linearMap_flip]
   exact fourierIntegral_fourierIntegral_selfDualMeasure hB hf hf' hx
 
-/-- For a symmetric nondegenerate `B`, `f̂̂ (x) = f (-x)` for `f` integrable with integrable
-transform, at points `x` where `f` is continuous at `-x`. -/
+/-- For a symmetric nondegenerate {lean}`B`, $`\hat{\hat{f}}(x) = f(-x)` for {lean}`f` integrable
+with integrable transform, at points {lean}`x` where {lean}`f` is continuous at $`-x`. -/
 theorem fourierIntegral_fourierIntegral_selfDualMeasure_of_isSymm [CompleteSpace E]
     {B : BilinForm ℝ V} (hB : B.Nondegenerate) (hsymm : B.IsSymm)
     {f : V → E} (hf : Integrable f B.selfDualMeasure)
@@ -456,8 +489,8 @@ theorem fourierIntegral_fourierIntegral_selfDualMeasure_of_isSymm [CompleteSpace
   fourierIntegral_fourierIntegral_selfDualMeasure_of_transpose hB (τ := fun x : V ↦ x)
     hsymm.eq hf hf' hx
 
-/-- For an alternating nondegenerate `B`, `f̂̂ (x) = f x` for `f` integrable with integrable
-transform, at points where `f` is continuous. -/
+/-- For an alternating nondegenerate {lean}`B`, $`\hat{\hat{f}}(x) = f(x)` for {lean}`f` integrable
+with integrable transform, at points where {lean}`f` is continuous. -/
 theorem fourierIntegral_fourierIntegral_selfDualMeasure_of_isAlt [CompleteSpace E]
     {B : BilinForm ℝ V} (hB : B.Nondegenerate) (halt : B.IsAlt)
     {f : V → E} (hf : Integrable f B.selfDualMeasure)
@@ -472,7 +505,8 @@ theorem fourierIntegral_fourierIntegral_selfDualMeasure_of_isAlt [CompleteSpace 
 /-! ### Changing the pairing -/
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- The Gram operator of `(x, y) ↦ B (A x) y` is that of `B` composed with `A`. -/
+/-- The Gram operator of $`(x, y) \mapsto B(A(x), y)` is that of {lean}`B` composed with {lean}`A`.
+-/
 private theorem gramOperator_compLeft (B : BilinForm ℝ V) (A : V →ₗ[ℝ] V) :
     (B.compLeft A).gramOperator = B.gramOperator ∘ₗ A := by
   ext x
@@ -480,8 +514,8 @@ private theorem gramOperator_compLeft (B : BilinForm ℝ V) (A : V →ₗ[ℝ] V
   simp [gramOperator, compLeft_apply]
 
 omit [BorelSpace V] in
-/-- **Changing the pairing by `A`**: the self-dual measure of `(x, y) ↦ B (A x) y` is
-`|det A| ^ (1 / 2)` times that of `B`. -/
+/-- *Changing the pairing by {lean}`A`*: the self-dual measure of $`(x, y) \mapsto B(A(x), y)` is
+$`|\det A|^{1 / 2}` times that of {lean}`B`. -/
 theorem selfDualMeasure_compLeft (B : BilinForm ℝ V) (A : V →ₗ[ℝ] V) :
     (B.compLeft A).selfDualMeasure =
       ((NNReal.sqrt ‖LinearMap.det A‖₊ : ℝ≥0) : ℝ≥0∞) • B.selfDualMeasure := by
@@ -489,7 +523,7 @@ theorem selfDualMeasure_compLeft (B : BilinForm ℝ V) (A : V →ₗ[ℝ] V) :
     NNReal.sqrt_mul, smul_smul, ENNReal.coe_mul, mul_comm]
 
 omit [BorelSpace V] in
-/-- **Rescaling the pairing by `a`** rescales the self-dual measure by `|a| ^ (dim V / 2)`. -/
+/-- *Rescaling the pairing by {lean}`a`* rescales the self-dual measure by $`|a|^{\dim V / 2}`. -/
 theorem selfDualMeasure_smul (B : BilinForm ℝ V) (a : ℝ) :
     (a • B).selfDualMeasure =
       ((NNReal.sqrt (‖a‖₊ ^ Module.finrank ℝ V) : ℝ≥0) : ℝ≥0∞) • B.selfDualMeasure := by
@@ -500,8 +534,9 @@ theorem selfDualMeasure_smul (B : BilinForm ℝ V) (a : ℝ) :
 
 /-! ### Schwartz functions -/
 
-/-- The transform for the self-dual measure in Euclidean coordinates: with `A` the Gram operator,
-`f̂ (w) = |det A| ^ (-1 / 2) 𝓕 (f ∘ A⁻¹ ∘ toEuclidean⁻¹) (toEuclidean w)`. -/
+/-- The transform for the self-dual measure in Euclidean coordinates: with $`A` the Gram operator,
+$`\hat{f}(w) = |\det A|^{-1 / 2} \mathcal{F}(f \circ A^{-1} \circ \operatorname{toEuclidean}^{-1})(\operatorname{toEuclidean}(w))`.
+-/
 private theorem fourierIntegral_selfDualMeasure_eq {B : BilinForm ℝ V} (hB : B.Nondegenerate)
     (f : V → E) (w : V) :
     VectorFourier.fourierIntegral 𝐞 B.selfDualMeasure B f w =
@@ -517,10 +552,10 @@ private theorem fourierIntegral_selfDualMeasure_eq {B : BilinForm ℝ V} (hB : B
         Pi.smul_apply, fourierIntegral_referenceForm]
       rfl
 
-/-- **The transform for the self-dual measure in Euclidean coordinates**: there are a constant `c`
-and continuous linear equivalences `L`, `M` of `V` with Euclidean space such that
-`f̂ (w) = c • 𝓕 (f ∘ L⁻¹) (M w)` for every `f : V → E`. For degenerate `B` the self-dual measure
-is zero and `c = 0`. -/
+/-- *The transform for the self-dual measure in Euclidean coordinates*: there are a constant $`c`
+and continuous linear equivalences $`L`, $`M` of {lean}`V` with Euclidean space such that
+$`\hat{f} (w) = c \cdot \mathcal{F} (f \circ L^{-1}) (M w)` for every $`f : V \to E`. For degenerate
+{lean}`B` the self-dual measure is zero and $`c = 0`. -/
 theorem exists_fourierIntegral_selfDualMeasure_eq (B : BilinForm ℝ V) :
     ∃ (c : ℂ) (L M : V ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ V))),
       ∀ (f : V → E) (w : V),
@@ -535,9 +570,9 @@ theorem exists_fourierIntegral_selfDualMeasure_eq (B : BilinForm ℝ V) :
   rw [selfDualMeasure_eq_zero_iff.2 hB, zero_smul]
   simp [VectorFourier.fourierIntegral]
 
-/-- **The transform for the self-dual measure on Schwartz space**, for a nondegenerate `B`:
-`f ↦ (y ↦ ∫ 𝐞 (-B x y) f x dx)`, as a continuous linear map of `𝓢(V, E)`
-(`coe_fourierTransformCLM`). -/
+/-- *The transform for the self-dual measure on Schwartz space*, for a nondegenerate {lean}`B`:
+$`f \mapsto (y \mapsto \int \mathbf{e}(-B(x, y)) f(x)\, dx)`, as a continuous linear map of
+$`\mathcal{S}(V, E)` ({forward}`coe_fourierTransformCLM`). -/
 def fourierTransformCLM {B : BilinForm ℝ V} (hB : B.Nondegenerate) : 𝓢(V, E) →L[ℂ] 𝓢(V, E) :=
   (((NNReal.sqrt ‖LinearMap.det B.gramOperator‖₊ : ℝ)⁻¹ : ℝ) : ℂ) •
     ((SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (toEuclidean : V ≃L[ℝ] _)) ∘L
@@ -545,7 +580,8 @@ def fourierTransformCLM {B : BilinForm ℝ V} (hB : B.Nondegenerate) : 𝓢(V, E
       (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ
         ((toEuclidean : V ≃L[ℝ] _).symm.trans (gramEquiv hB).toContinuousLinearEquiv.symm)))
 
-/-- `fourierTransformCLM hB f` is the transform of `f` for `B` and the self-dual measure. -/
+/-- {lean}`fourierTransformCLM hB f` is the transform of {lean}`f` for {lean}`B` and the self-dual
+measure. -/
 @[simp]
 theorem coe_fourierTransformCLM {B : BilinForm ℝ V} (hB : B.Nondegenerate) (f : 𝓢(V, E)) :
     ⇑(fourierTransformCLM hB f) = VectorFourier.fourierIntegral 𝐞 B.selfDualMeasure B f := by
@@ -554,7 +590,8 @@ theorem coe_fourierTransformCLM {B : BilinForm ℝ V} (hB : B.Nondegenerate) (f 
   simp [fourierTransformCLM, SchwartzMap.fourierTransformCLM_apply, SchwartzMap.fourier_coe,
     Function.comp_def]
 
-/-- **Fourier inversion on Schwartz space**: `f̂̂ (x) = f (-τ x)` for `B (τ x) y = B y x`. -/
+/-- *Fourier inversion on Schwartz space*: $`\hat{\hat{f}}(x) = f(-\tau x)` for
+$`B(\tau(x), y) = B(y, x)`. -/
 theorem fourierTransformCLM_fourierTransformCLM [CompleteSpace E] {B : BilinForm ℝ V}
     (hB : B.Nondegenerate) {τ : V → V} (hτ : ∀ x y, B (τ x) y = B y x) (f : 𝓢(V, E)) (x : V) :
     fourierTransformCLM hB (fourierTransformCLM hB f) x = f (-τ x) := by
@@ -565,7 +602,7 @@ theorem fourierTransformCLM_fourierTransformCLM [CompleteSpace E] {B : BilinForm
   rw [← coe_fourierTransformCLM hB]
   exact SchwartzMap.integrable _
 
-/-- **The transform for the self-dual measure is a linear bijection of Schwartz space.** -/
+/-- *The transform for the self-dual measure is a linear bijection of Schwartz space.* -/
 theorem fourierTransformCLM_bijective [CompleteSpace E] {B : BilinForm ℝ V}
     (hB : B.Nondegenerate) : Function.Bijective (fourierTransformCLM (E := E) hB) := by
   obtain ⟨τ, hτ⟩ := exists_transpose hB
@@ -577,9 +614,9 @@ theorem fourierTransformCLM_bijective [CompleteSpace E] {B : BilinForm ℝ V}
 
 /-! ### Examples -/
 
-/-- **Lebesgue measure is the self-dual measure of the inner product** on a finite-dimensional
-real inner product space; for `EuclideanSpace ℝ ι` this is the product measure of the coordinate
-pairing `∑ xᵢ yᵢ`. -/
+/-- *Lebesgue measure is the self-dual measure of the inner product* on a finite-dimensional real
+inner product space; for {forward_lean}`EuclideanSpace ℝ ι` this is the product measure of the
+coordinate pairing $`\sum_i x_i y_i`. -/
 theorem selfDualMeasure_innerₗ {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] :
     selfDualMeasure (innerₗ F) = volume := by
@@ -597,7 +634,7 @@ theorem selfDualMeasure_innerₗ {F : Type*} [NormedAddCommGroup F] [InnerProduc
     g.continuous.continuousAt (by simp [g]) ?_).symm
   rw [hflip, hF, hF, neg_zero]
 
-/-- **Lebesgue measure on `ℝ` is the self-dual measure of `(x, y) ↦ x y`.** -/
+/-- *Lebesgue measure on $`\mathbb{R}` is the self-dual measure of $`(x, y) \mapsto x y`.* -/
 theorem selfDualMeasure_mul : selfDualMeasure (LinearMap.mul ℝ ℝ) = volume := by
   have h : LinearMap.mul ℝ ℝ = innerₗ ℝ :=
     LinearMap.ext fun x ↦ LinearMap.ext fun y ↦ by simp [mul_comm]
@@ -612,20 +649,22 @@ section Complex
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **The self-dual measure of a complex bilinear form** `B` for the character
-`ψ_ℂ = 𝐞 ∘ Tr_{ℂ/ℝ}`: the self-dual measure of the real form `Tr_{ℂ/ℝ} ∘ B`
-(`LinearMap.compBilinForm`), since `ψ_ℂ (B x y) = 𝐞 (Tr_{ℂ/ℝ} (B x y))`. -/
+/-- *The self-dual measure of a complex bilinear form* {lean}`B` for the character
+$`\psi_{\mathbb{C}} = \mathbf{e} \circ \operatorname{Tr}_{\mathbb{C}/\mathbb{R}}`: the self-dual
+measure of the real form $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`
+({name}`LinearMap.compBilinForm`), since
+$`\psi_{\mathbb{C}}(B(x, y)) = \mathbf{e}(\operatorname{Tr}_{\mathbb{C}/\mathbb{R}}(B(x, y)))`. -/
 def complexSelfDualMeasure (B : BilinForm ℂ V) : Measure V :=
   ((Algebra.trace ℝ ℂ).compBilinForm B).selfDualMeasure
 
 omit [BorelSpace V] in
-/-- The complex self-dual measure of `B` is the self-dual measure of the real form
-`Tr_{ℂ/ℝ} ∘ B`. -/
+/-- The complex self-dual measure of {lean}`B` is the self-dual measure of the real form
+$`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`. -/
 theorem complexSelfDualMeasure_eq_selfDualMeasure (B : BilinForm ℂ V) :
     B.complexSelfDualMeasure = ((Algebra.trace ℝ ℂ).compBilinForm B).selfDualMeasure := by
   rw [complexSelfDualMeasure]
 
-/-- **Schwartz functions are integrable for every complex self-dual measure**; for a degenerate
+/-- *Schwartz functions are integrable for every complex self-dual measure*; for a degenerate
 form the complex self-dual measure is zero. -/
 theorem integrable_complexSelfDualMeasure {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (B : BilinForm ℂ V) (g : 𝓢(V, G)) : Integrable g B.complexSelfDualMeasure := by
@@ -638,8 +677,8 @@ theorem isAddHaarMeasure_complexSelfDualMeasure {B : BilinForm ℂ V} (hB : B.No
   isAddHaarMeasure_selfDualMeasure hB.trace_compBilinForm
 
 omit [FiniteDimensional ℂ V] [BorelSpace V] in
-/-- The transform for `ψ_ℂ` and a complex bilinear form `B` is the transform for `𝐞` and the real
-form `Tr_{ℂ/ℝ} ∘ B`. -/
+/-- The transform for $`\psi_{\mathbb{C}}` and a complex bilinear form {lean}`B` is the transform
+for $`\mathbf{e}` and the real form $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`. -/
 theorem fourierIntegral_complexTraceChar_eq (B : BilinForm ℂ V) (μ : Measure V) (f : V → E) :
     VectorFourier.fourierIntegral TauCeti.complexTraceChar μ B f =
       VectorFourier.fourierIntegral 𝐞 μ ((Algebra.trace ℝ ℂ).compBilinForm B) f := by
@@ -648,8 +687,8 @@ theorem fourierIntegral_complexTraceChar_eq (B : BilinForm ℂ V) (μ : Measure 
     LinearMap.compBilinForm_apply_apply, Algebra.trace_complex_apply, Complex.neg_re, mul_neg]
 
 omit [FiniteDimensional ℂ V] [BorelSpace V] in
-/-- The transform for `ψ_ℂ` and `B.flip` is the transform for `𝐞` and the transpose of the real
-form `Tr_{ℂ/ℝ} ∘ B`. -/
+/-- The transform for $`\psi_{\mathbb{C}}` and {lean}`B.flip` is the transform for $`\mathbf{e}` and
+the transpose of the real form $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`. -/
 private theorem fourierIntegral_complexTraceChar_flip_eq (B : BilinForm ℂ V) (μ : Measure V)
     (f : V → E) :
     VectorFourier.fourierIntegral TauCeti.complexTraceChar μ B.flip f =
@@ -657,9 +696,10 @@ private theorem fourierIntegral_complexTraceChar_flip_eq (B : BilinForm ℂ V) (
   simp only [fourierIntegral_complexTraceChar_eq, flip_eq_linearMap_flip,
     LinearMap.flip_compBilinForm]
 
-/-- **Fourier inversion for the complex self-dual measure**: for a nondegenerate complex bilinear
-form `B`, `f` integrable with integrable transform `f̂ (y) = ∫ ψ_ℂ (-B x y) f x dx`, the transform
-of `f̂` for `B.flip` at `x` is `f (-x)` whenever `f` is continuous at `-x`. -/
+/-- *Fourier inversion for the complex self-dual measure*: for a nondegenerate complex bilinear form
+{lean}`B`, {lean}`f` integrable with integrable transform
+$`\hat{f}(y) = \int \psi_{\mathbb{C}}(-B(x, y)) f(x)\, dx`, the transform of $`\hat{f}` for
+{lean}`B.flip` at {lean}`x` is {lean}`f (-x)` whenever {lean}`f` is continuous at $`-x`. -/
 theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure [CompleteSpace E]
     {B : BilinForm ℂ V} (hB : B.Nondegenerate) {f : V → E}
     (hf : Integrable f B.complexSelfDualMeasure)
@@ -674,9 +714,9 @@ theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure [CompleteSpace E]
   rw [fourierIntegral_complexTraceChar_flip_eq, fourierIntegral_complexTraceChar_eq]
   exact fourierIntegral_fourierIntegral_selfDualMeasure hB.trace_compBilinForm hf hf' hx
 
-/-- **Fourier inversion with a single complex pairing**: `f̂̂ (x) = f (-τ x)` for the complex
-self-dual measure and `ψ_ℂ`, where `B (τ x) y = B y x`, for `f` integrable with integrable
-transform and continuous at `-τ x`. -/
+/-- *Fourier inversion with a single complex pairing*: $`\hat{\hat{f}}(x) = f(-\tau x)` for the
+complex self-dual measure and $`\psi_{\mathbb{C}}`, where $`B(\tau(x), y) = B(y, x)`, for {lean}`f`
+integrable with integrable transform and continuous at $`-\tau x`. -/
 theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_transpose [CompleteSpace E]
     {B : BilinForm ℂ V} (hB : B.Nondegenerate) {τ : V → V} (hτ : ∀ x y, B (τ x) y = B y x)
     {f : V → E} (hf : Integrable f B.complexSelfDualMeasure)
@@ -690,9 +730,9 @@ theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_transpose [Com
   rw [VectorFourier.fourierIntegral_eq_fourierIntegral_flip _ _ hτ, ← flip_eq_linearMap_flip]
   exact fourierIntegral_fourierIntegral_complexSelfDualMeasure hB hf hf' hx
 
-/-- For a symmetric nondegenerate complex `B`, `f̂̂ (x) = f (-x)` for the complex self-dual
-measure and `ψ_ℂ`, for `f` integrable with integrable transform, at points `x` where `f` is
-continuous at `-x`. -/
+/-- For a symmetric nondegenerate complex {lean}`B`, $`\hat{\hat{f}}(x) = f(-x)` for the complex
+self-dual measure and $`\psi_{\mathbb{C}}`, for {lean}`f` integrable with integrable transform, at
+points {lean}`x` where {lean}`f` is continuous at $`-x`. -/
 theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_isSymm [CompleteSpace E]
     {B : BilinForm ℂ V} (hB : B.Nondegenerate) (hsymm : B.IsSymm)
     {f : V → E} (hf : Integrable f B.complexSelfDualMeasure)
@@ -706,9 +746,9 @@ theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_isSymm [Comple
   fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_transpose hB (τ := fun x : V ↦ x)
     hsymm.eq hf hf' hx
 
-/-- For an alternating nondegenerate complex `B`, `f̂̂ (x) = f x` for the complex self-dual
-measure and `ψ_ℂ`, for `f` integrable with integrable transform, at points where `f` is
-continuous. -/
+/-- For an alternating nondegenerate complex {lean}`B`, $`\hat{\hat{f}}(x) = f(x)` for the complex
+self-dual measure and $`\psi_{\mathbb{C}}`, for {lean}`f` integrable with integrable transform, at
+points where {lean}`f` is continuous. -/
 theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_isAlt [CompleteSpace E]
     {B : BilinForm ℂ V} (hB : B.Nondegenerate) (halt : B.IsAlt)
     {f : V → E} (hf : Integrable f B.complexSelfDualMeasure)
@@ -724,7 +764,7 @@ theorem fourierIntegral_fourierIntegral_complexSelfDualMeasure_of_isAlt [Complet
     (by simpa using hx)
   simpa using h
 
-/-- **Uniqueness of the complex self-dual measure**, as in `eq_selfDualMeasure`. -/
+/-- *Uniqueness of the complex self-dual measure*, as in {name}`eq_selfDualMeasure`. -/
 theorem eq_complexSelfDualMeasure [CompleteSpace E] {B : BilinForm ℂ V}
     (hB : B.Nondegenerate) (μ : Measure V) [μ.IsAddHaarMeasure] {f : V → E} (hf : Integrable f μ)
     (hf' : Integrable (VectorFourier.fourierIntegral TauCeti.complexTraceChar μ B f) μ) {x : V}
@@ -737,9 +777,9 @@ theorem eq_complexSelfDualMeasure [CompleteSpace E] {B : BilinForm ℂ V}
   exact eq_selfDualMeasure hB.trace_compBilinForm μ hf hf' hx hfx h
 
 omit [BorelSpace V] in
-/-- **Changing a complex pairing by `A`**: the complex self-dual measure of `(x, y) ↦ B (A x) y`
-is `|det A|_ℂ ^ (1 / 2) = |det A|` times that of `B`, where `|z|_ℂ = |z| ^ 2` is the normalized
-absolute value of `ℂ`. -/
+/-- *Changing a complex pairing by {lean}`A`*: the complex self-dual measure of
+$`(x, y) \mapsto B(A(x), y)` is $`|\det A|_{\mathbb{C}}^{1 / 2} = |\det A|` times that of {lean}`B`,
+where $`|z|_{\mathbb{C}} = |z|^2` is the normalized absolute value of $`\mathbb{C}`. -/
 theorem complexSelfDualMeasure_compLeft (B : BilinForm ℂ V) (A : V →ₗ[ℂ] V) :
     (B.compLeft A).complexSelfDualMeasure =
       ((‖LinearMap.det A‖₊ : ℝ≥0) : ℝ≥0∞) • B.complexSelfDualMeasure := by
@@ -754,8 +794,8 @@ theorem complexSelfDualMeasure_compLeft (B : BilinForm ℂ V) (A : V →ₗ[ℂ]
     Algebra.norm_complex_apply, hsqrt, complexSelfDualMeasure]
 
 omit [BorelSpace V] in
-/-- **Rescaling a complex pairing by `a`** rescales the complex self-dual measure by
-`|a|_ℂ ^ (dim V / 2) = |a| ^ dim V`. -/
+/-- *Rescaling a complex pairing by {lean}`a`* rescales the complex self-dual measure by
+$`|a|_{\mathbb{C}}^{\dim V / 2} = |a|^{\dim V}`. -/
 theorem complexSelfDualMeasure_smul (B : BilinForm ℂ V) (a : ℂ) :
     (a • B).complexSelfDualMeasure =
       ((‖a‖₊ ^ Module.finrank ℂ V : ℝ≥0) : ℝ≥0∞) • B.complexSelfDualMeasure := by
@@ -765,7 +805,8 @@ theorem complexSelfDualMeasure_smul (B : BilinForm ℂ V) (a : ℂ) :
   rw [h, complexSelfDualMeasure_compLeft, LinearMap.det_smul, LinearMap.det_id, mul_one,
     nnNorm_pow]
 
-/-- **Twice Lebesgue measure on `ℂ` is the self-dual measure of `(z, w) ↦ z w`** for `ψ_ℂ`. -/
+/-- *Twice Lebesgue measure on $`\mathbb{C}` is the self-dual measure of $`(z, w) \mapsto z w`* for
+$`\psi_{\mathbb{C}}`. -/
 theorem complexSelfDualMeasure_mul :
     complexSelfDualMeasure (LinearMap.mul ℂ ℂ) = (2 : ℝ≥0∞) • volume := by
   have hB : (LinearMap.mul ℂ ℂ).Nondegenerate :=

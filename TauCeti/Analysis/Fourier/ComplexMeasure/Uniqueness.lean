@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.ComplexMeasure.Basic
 import TauCeti.Analysis.Bochner.Fourier.Convention
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of Fourier–Stieltjes transforms
 
@@ -22,7 +24,7 @@ Jordan parts are distinguished by Mathlib's uniqueness theorem for positive meas
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups*, Chapter 1.
+* W. Rudin, _Fourier Analysis on Groups_, Chapter 1.
 -/
 
 public noncomputable section

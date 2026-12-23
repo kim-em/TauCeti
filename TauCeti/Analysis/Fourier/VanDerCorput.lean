@@ -14,44 +14,50 @@ import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Fourier.NonstationaryPhase.FirstDerivative
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Van der Corput's lemma
 
-Van der Corput's lemma bounds the oscillatory integral `∫_a^b e^{itφ(x)} dx` of a real phase `φ`
-whose `k`-th derivative is bounded below, `μ ≤ |φ^{(k)}|` on `[a, b]` with `0 < μ`, by
-`c_k (|t| μ)^{-1/k}`, uniformly in the interval `[a, b]` and in `φ`. For `k = 1` the derivative
-`φ'` must also be monotone; for `k ≥ 2` no further hypothesis is needed.
+Van der Corput's lemma bounds the oscillatory integral $`\int_a^b e^{it\varphi(x)} \, dx` of a real
+phase $`\varphi` whose $`k`-th derivative is bounded below, $`\mu \le |\varphi^{(k)}|` on $`[a, b]`
+with $`0 < \mu`, by $`c_k (|t| \mu)^{-1/k}`, uniformly in the interval $`[a, b]` and in $`\varphi`.
+For $`k = 1` the derivative $`\varphi'` must also be monotone; for $`k \ge 2` no further hypothesis
+is needed.
 
-The constants obtained here are `c_1 = 2` and `c_k = 2^{k+1} - 2`, so `c_2 = 6`; Stein's proof gives
-`c_k = 5 · 2^{k-1} - 2`, and Kenig, Ponce and Vega use `c_2 = 10`, both larger than ours. The case
-`k = 1` is the sharp first derivative test
-`TauCeti.norm_intervalIntegral_smul_fourierChar_le` applied to the phase `t φ / (2π)`. The case
-`k + 1` follows from the case `k`: the derivative `φ^{(k)}` is strictly monotone with slope at least
-`μ`, so it is at least `μ δ` in absolute value outside an interval of length `2 δ`; the case `k`
-bounds the two remaining pieces, the trivial bound the short interval, and `δ = (|t| μ)^{-1/(k+1)}`
-balances the two.
+The constants obtained here are $`c_1 = 2` and $`c_k = 2^{k+1} - 2`, so $`c_2 = 6`; Stein's proof
+gives $`c_k = 5 \cdot 2^{k-1} - 2`, and Kenig, Ponce and Vega use $`c_2 = 10`, both larger than
+ours. The case $`k = 1` is the sharp first derivative test
+{name}`TauCeti.norm_intervalIntegral_smul_fourierChar_le` applied to the phase
+$`t \varphi / (2\pi)`. The case $`k + 1` follows from the case $`k`: the derivative $`\varphi^{(k)}`
+is strictly monotone with slope at least $`\mu`, so it is at least $`\mu \delta` in absolute value
+outside an interval of length $`2 \delta`; the case $`k` bounds the two remaining pieces, the
+trivial bound the short interval, and $`\delta = (|t| \mu)^{-1/(k+1)}` balances the two.
 
-Integrating by parts against the primitive of `e^{itφ}`
-(`TauCeti.intervalIntegral.norm_integral_smul_le_of_forall_norm_integral_le`) adds a `C¹`
-amplitude `ψ`, at the cost of the factor `|ψ(b)| + ∫_a^b |ψ'|`.
+Integrating by parts against the primitive of $`e^{it\varphi}`
+({name}`TauCeti.intervalIntegral.norm_integral_smul_le_of_forall_norm_integral_le`) adds a $`C^1`
+amplitude $`\psi`, at the cost of the factor $`|\psi(b)| + \int_a^b |\psi'|`.
 
 These bounds are the input of the dispersive estimates for one-dimensional phases.
 
 ## Main results
 
-* `TauCeti.norm_integral_cexp_le_of_le_abs_deriv`: the case `k = 1`, with `φ'` monotone.
-* `TauCeti.norm_integral_cexp_le_of_le_abs_iteratedDerivWithin`: the case `k ≥ 2`, for `φ` of class
-  `C^k` on `[a, b]`.
-* `TauCeti.norm_integral_mul_cexp_le_of_le_abs_deriv` and
-  `TauCeti.norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin`: the same with an amplitude.
+* {forward}`TauCeti.norm_integral_cexp_le_of_le_abs_deriv`: the case $`k = 1`, with $`\varphi'`
+  monotone.
+* {forward}`TauCeti.norm_integral_cexp_le_of_le_abs_iteratedDerivWithin`: the case $`k \ge 2`, for
+  $`\varphi` of class $`C^k` on $`[a, b]`.
+* {forward}`TauCeti.norm_integral_mul_cexp_le_of_le_abs_deriv` and
+  {forward}`TauCeti.norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin`: the same with an
+  amplitude.
 
 ## References
 
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Princeton University Press, 1993, Chapter VIII, §1.2, Proposition 2 and its
   Corollary.
-* C. E. Kenig, G. Ponce, L. Vega, *Oscillatory integrals and regularity of dispersive equations*,
+* C. E. Kenig, G. Ponce, L. Vega, _Oscillatory integrals and regularity of dispersive equations_,
   Indiana Univ. Math. J. 40 (1991), Lemma 2.8.
 -/
 
@@ -73,10 +79,11 @@ private theorem continuousOn_cexp_mul_mul_I {s : Set ℝ} (hφ : ContinuousOn φ
     ContinuousOn (fun x ↦ cexp (t * φ x * I)) s := by
   fun_prop
 
-/-- The splitting step of van der Corput's lemma. Let `u` be continuous on `[a, b]` with slope at
-least `μ ≥ 0` in absolute value, and let `f` be bounded by `1`. If the integral of `f` over every
-subinterval on which `μ δ ≤ |u|` is at most `B`, then the integral over `[a, b]` is at most
-`2 B + 2 δ`: outside an interval of length `2 δ`, `|u|` is at least `μ δ`. -/
+/-- The splitting step of van der Corput's lemma. Let {lean}`u` be continuous on $`[a, b]` with
+slope at least $`\mu \ge 0` in absolute value, and let {lean}`f` be bounded by $`1`. If the integral
+of {lean}`f` over every subinterval on which $`\mu \delta \le |u|` is at most {lean}`B`, then the
+integral over $`[a, b]` is at most $`2 B + 2 \delta`: outside an interval of length $`2 \delta`,
+$`|u|` is at least $`\mu \delta`. -/
 private theorem norm_integral_le_of_split {f : ℝ → ℂ} {u : ℝ → ℝ} {B δ : ℝ} (hab : a ≤ b)
     (hμ : 0 ≤ μ) (hf : IntervalIntegrable f volume a b) (hf1 : ∀ x ∈ Icc a b, ‖f x‖ ≤ 1)
     (hu : ContinuousOn u (Icc a b))
@@ -135,9 +142,10 @@ private theorem norm_integral_le_of_split {f : ℝ → ℂ} {u : ℝ → ℝ} {B
 
 /-! ### Van der Corput's lemma -/
 
-/-- **Van der Corput's lemma** for the first derivative. If `φ` has a continuous derivative `φ'`
-on `[a, b]` which is monotone or antitone there, and `μ ≤ |φ'|` on `[a, b]` with `0 < μ`, then
-`‖∫_a^b e^{itφ}‖ ≤ 2 / (|t| μ)` for every real `t ≠ 0`. -/
+/-- *Van der Corput's lemma* for the first derivative. If {lean}`φ` has a continuous derivative
+{lean}`φ'` on $`[a, b]` which is monotone or antitone there, and $`\mu \le |\varphi'|` on $`[a, b]`
+with $`0 < \mu`, then $`\left\| \int_a^b e^{it\varphi} \right\| \le 2 / (|t| \mu)` for every real
+$`t \ne 0`. -/
 theorem norm_integral_cexp_le_of_le_abs_deriv {φ' : ℝ → ℝ} (hab : a ≤ b) (ht : t ≠ 0)
     (hμ : 0 < μ) (hφ : ∀ x ∈ Icc a b, HasDerivWithinAt φ (φ' x) (Icc a b) x)
     (hφ' : ContinuousOn φ' (Icc a b))
@@ -191,8 +199,8 @@ theorem norm_integral_cexp_le_of_le_abs_deriv {φ' : ℝ → ℝ} (hab : a ≤ b
         (hbd b (right_mem_Icc.2 hab))) Real.pi_pos.le
     _ = 2 / (|t| * μ) := by field_simp
 
-/-- The induction step of van der Corput's lemma: a bound of order `j` for `φ^{(j)}` on
-subintervals gives a bound of order `j + 1`, with constant `2 C + 2`. -/
+/-- The induction step of van der Corput's lemma: a bound of order {lean}`j` for $`\varphi^{(j)}` on
+subintervals gives a bound of order $`j + 1`, with constant $`2 C + 2`. -/
 private theorem norm_integral_cexp_le_succ {j : ℕ} {C : ℝ} (hj : 1 ≤ j) (hab : a < b)
     (ht : t ≠ 0) (hC : 0 ≤ C) (hφ : ContDiffOn ℝ (j + 1) φ (Icc a b))
     (hpiece : ∀ ν > 0, ∀ c d, a ≤ c → c ≤ d → d ≤ b →
@@ -247,12 +255,12 @@ private theorem norm_integral_cexp_le_succ {j : ℕ} {C : ℝ} (hj : 1 ≤ j) (h
   rw [← hδdef]
   linarith
 
-/-- The van der Corput constant `2^{k+1} - 2` is nonnegative. -/
+/-- The van der Corput constant $`2^{k+1} - 2` is nonnegative. -/
 private theorem two_pow_succ_sub_two_nonneg (k : ℕ) : (0 : ℝ) ≤ 2 ^ (k + 1) - 2 :=
   sub_nonneg.2 (le_self_pow₀ (by norm_num) (by omega))
 
-/-- Van der Corput's lemma of order `j ≥ 2` on every subinterval `[c, d]` of `[a, b]`, with the
-lower bound assumed on `[c, d]` only and the derivatives of `φ` taken within `[a, b]`. -/
+/-- Van der Corput's lemma of order $`j \ge 2` on every subinterval $`[c, d]` of $`[a, b]`, with the
+lower bound assumed on $`[c, d]` only and the derivatives of {lean}`φ` taken within $`[a, b]`. -/
 private theorem norm_integral_cexp_le_aux {k : ℕ} (hab : a < b) (ht : t ≠ 0)
     (hφ : ContDiffOn ℝ k φ (Icc a b)) (j : ℕ) (hj : 2 ≤ j) (hjk : j ≤ k) :
     ∀ ν > 0, ∀ c d, a ≤ c → c ≤ d → d ≤ b →
@@ -285,9 +293,10 @@ private theorem norm_integral_cexp_le_aux {k : ℕ} (hab : a < b) (ht : t ≠ 0)
     convert this using 2
     ring
 
-/-- **Van der Corput's lemma** of order `k ≥ 2`. If `φ` is of class `C^k` on `[a, b]` and
-`μ ≤ |φ^{(k)}|` on `[a, b]` with `0 < μ`, then
-`‖∫_a^b e^{itφ}‖ ≤ (2^{k+1} - 2) (|t| μ)^{-1/k}` for every real `t ≠ 0`. -/
+/-- *Van der Corput's lemma* of order $`k \ge 2`. If {lean}`φ` is of class $`C^k` on $`[a, b]` and
+$`\mu \le |\varphi^{(k)}|` on $`[a, b]` with $`0 < \mu`, then
+$`\left\| \int_a^b e^{it\varphi} \right\| \le (2^{k+1} - 2) (|t| \mu)^{-1/k}` for every real
+$`t \ne 0`. -/
 theorem norm_integral_cexp_le_of_le_abs_iteratedDerivWithin {k : ℕ} (hk : 2 ≤ k) (hab : a ≤ b)
     (ht : t ≠ 0) (hμ : 0 < μ) (hφ : ContDiffOn ℝ k φ (Icc a b))
     (hlow : ∀ x ∈ Icc a b, μ ≤ |iteratedDerivWithin k φ (Icc a b) x|) :
@@ -297,10 +306,11 @@ theorem norm_integral_cexp_le_of_le_abs_iteratedDerivWithin {k : ℕ} (hk : 2 �
     exact mul_nonneg (two_pow_succ_sub_two_nonneg k) (Real.rpow_nonneg (by positivity) _)
   · exact norm_integral_cexp_le_aux hab ht hφ k hk le_rfl μ hμ a b le_rfl hab.le le_rfl hlow
 
-/-- **Van der Corput's lemma** for the first derivative with an amplitude: under the hypotheses of
-`TauCeti.norm_integral_cexp_le_of_le_abs_deriv`, for `ψ` continuous on `[a, b]` with an
-integrable derivative `ψ'` on `(a, b)`,
-`‖∫_a^b ψ e^{itφ}‖ ≤ 2 / (|t| μ) * (‖ψ b‖ + ∫_a^b ‖ψ'‖)`. -/
+/-- *Van der Corput's lemma* for the first derivative with an amplitude: under the hypotheses of
+{name}`TauCeti.norm_integral_cexp_le_of_le_abs_deriv`, for {lean}`ψ` continuous on $`[a, b]` with an
+integrable derivative {lean}`ψ'` on $`(a, b)`,
+$`\left\| \int_a^b \psi e^{it\varphi} \right\| \le 2 / (|t| \mu) \cdot \left(\|\psi(b)\| + \int_a^b \|\psi'\|\right)`.
+-/
 theorem norm_integral_mul_cexp_le_of_le_abs_deriv {φ' : ℝ → ℝ} {ψ ψ' : ℝ → ℂ} (hab : a ≤ b)
     (ht : t ≠ 0) (hμ : 0 < μ) (hφ : ∀ x ∈ Icc a b, HasDerivWithinAt φ (φ' x) (Icc a b) x)
     (hφ' : ContinuousOn φ' (Icc a b))
@@ -317,10 +327,11 @@ theorem norm_integral_mul_cexp_le_of_le_abs_deriv {φ' : ℝ → ℝ} {ψ ψ' : 
         (fun y hy ↦ (hφ y (hsub hy)).mono hsub) (hφ'.mono hsub)
         (hmono.imp (·.mono hsub) (·.mono hsub)) fun y hy ↦ hlow y (hsub hy)
 
-/-- **Van der Corput's lemma** of order `k ≥ 2` with an amplitude: under the hypotheses of
-`TauCeti.norm_integral_cexp_le_of_le_abs_iteratedDerivWithin`, for `ψ` continuous on `[a, b]` with
-an integrable derivative `ψ'` on `(a, b)`,
-`‖∫_a^b ψ e^{itφ}‖ ≤ (2^{k+1} - 2) (|t| μ)^{-1/k} (‖ψ b‖ + ∫_a^b ‖ψ'‖)`. -/
+/-- *Van der Corput's lemma* of order $`k \ge 2` with an amplitude: under the hypotheses of
+{name}`TauCeti.norm_integral_cexp_le_of_le_abs_iteratedDerivWithin`, for {lean}`ψ` continuous on
+$`[a, b]` with an integrable derivative {lean}`ψ'` on $`(a, b)`,
+$`\left\| \int_a^b \psi e^{it\varphi} \right\| \le (2^{k+1} - 2) (|t| \mu)^{-1/k} \left(\|\psi(b)\| + \int_a^b \|\psi'\|\right)`.
+-/
 theorem norm_integral_mul_cexp_le_of_le_abs_iteratedDerivWithin {k : ℕ} {ψ ψ' : ℝ → ℂ}
     (hk : 2 ≤ k) (hab : a ≤ b) (ht : t ≠ 0) (hμ : 0 < μ) (hφ : ContDiffOn ℝ k φ (Icc a b))
     (hlow : ∀ x ∈ Icc a b, μ ≤ |iteratedDerivWithin k φ (Icc a b) x|)

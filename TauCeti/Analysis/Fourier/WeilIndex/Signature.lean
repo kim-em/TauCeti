@@ -16,47 +16,55 @@ import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Matrix
 import TauCeti.LinearAlgebra.QuadraticForm.Spectrum
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real Weil index of a nondegenerate quadratic form
 
-This file computes the Weil index `Real.weilIndex Q` of every nondegenerate quadratic form `Q` on
-`ℝ^ι` for the character `𝐞 (t) = exp (2πi t)`: the damped Gauss integrals
-`G_ε (Q) = ∫ 𝐞 (Q x) exp (-π ε |x|²) dx` converge as `ε → 0⁺`, and
-`γ(Q) = exp (πi (p - q) / 4)` where `(p, q) = (sigPos Q, sigNeg Q)` is the signature of `Q`. In
-particular `|γ(Q)| = 1`, and `γ` is invariant under every isometry, since the signature is
-(`QuadraticMap.Equivalent.sigPos_eq`, `QuadraticMap.Equivalent.sigNeg_eq`).
+This file computes the Weil index {name}`Real.weilIndex` $`Q` of every nondegenerate quadratic form
+$`Q` on $`\mathbb{R}^{\iota}` for the character $`\mathbf{e}(t) = \exp(2\pi i t)`: the damped Gauss
+integrals $`G_\varepsilon(Q) = \int \mathbf{e}(Q(x)) \exp(-\pi \varepsilon |x|^2) \, dx` converge as
+$`\varepsilon \to 0^+`, and $`\gamma(Q) = \exp(\pi i (p - q) / 4)` where
+$`(p, q) = (\operatorname{sigPos}(Q), \operatorname{sigNeg}(Q))` is the signature of $`Q`. In
+particular $`|\gamma(Q)| = 1`, and $`\gamma` is invariant under every isometry, since the signature
+is ({name}`QuadraticMap.Equivalent.sigPos_eq`, {name}`QuadraticMap.Equivalent.sigNeg_eq`).
 
 The computation has two steps.
 
-* For a diagonal form `∑ aᵢ xᵢ²` the damped integral factors over the coordinates (Fubini,
-  `MeasureTheory.integral_fintype_prod_volume_eq_prod`), each factor is the one-variable complex
-  Gaussian integral of `Real.integral_fourierChar_smul_proj_zero_zero_mul`, and
-  `γ(∑ aᵢ xᵢ²) = ∏ exp (πi sgn(aᵢ) / 4)` (`Real.weilIndex_weightedSumSquares`).
-* An orthogonal change of variables `x ↦ U x` preserves Lebesgue measure
-  (`Matrix.measurePreserving_mulVecLin_of_mem_orthogonalGroup`), the damping `exp (-π ε |x|²)`
-  (`Matrix.sum_mulVec_sq_of_mem_orthogonalGroup`) and `|det A|`, so it preserves the Weil index
-  (`Real.weilIndex_comp_mulVecLin_of_mem_orthogonalGroup`); this needs no convergence. The
-  spectral theorem gives an orthogonal `U` making `Q ∘ U` diagonal with nonzero coefficients
-  (`QuadraticMap.exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares`), and Sylvester's
-  law of inertia (`QuadraticForm.sigPos_of_equiv_weightedSumSquares`,
-  `QuadraticForm.sigNeg_of_equiv_weightedSumSquares`) counts the signs of the coefficients.
+* For a diagonal form $`\sum a_i x_i^2` the damped integral factors over the coordinates (Fubini,
+  {name}`MeasureTheory.integral_fintype_prod_volume_eq_prod`), each factor is the one-variable
+  complex Gaussian integral of {name}`Real.integral_fourierChar_smul_proj_zero_zero_mul`, and
+  $`\gamma(\sum a_i x_i^2) = \prod \exp(\pi i \operatorname{sgn}(a_i) / 4)`
+  ({forward}`Real.weilIndex_weightedSumSquares`).
+* An orthogonal change of variables $`x \mapsto U x` preserves Lebesgue measure
+  ({name}`Matrix.measurePreserving_mulVecLin_of_mem_orthogonalGroup`), the damping
+  $`\exp(-\pi \varepsilon |x|^2)` ({name}`Matrix.sum_mulVec_sq_of_mem_orthogonalGroup`) and
+  $`|\det A|`, so it preserves the Weil index
+  ({forward}`Real.weilIndex_comp_mulVecLin_of_mem_orthogonalGroup`); this needs no convergence. The
+  spectral theorem gives an orthogonal $`U` making $`Q \circ U` diagonal with nonzero coefficients
+  ({name}`QuadraticMap.exists_mem_orthogonalGroup_comp_mulVecLin_eq_weightedSumSquares`), and
+  Sylvester's law of inertia ({name}`QuadraticForm.sigPos_of_equiv_weightedSumSquares`,
+  {name}`QuadraticForm.sigNeg_of_equiv_weightedSumSquares`) counts the signs of the coefficients.
 
 ## Main results
 
-* `Real.weilIndex_weightedSumSquares`: `γ(∑ aᵢ xᵢ²) = exp (πi (∑ sgn(aᵢ)) / 4)` when no `aᵢ` is
-  zero.
-* `Real.weilIndex_weightedSumSquares_eq_prod`: `γ(∑ aᵢ xᵢ²) = ∏ γ(aᵢ x²)`.
-* `Real.weilIndex_comp_mulVecLin_of_mem_orthogonalGroup`: orthogonal invariance.
-* `Real.tendsto_integral_fourierChar_mul`: the damped integrals of a nondegenerate form converge,
-  to `|det A|^{-1/2} γ(Q)`.
-* `Real.weilIndex_eq_exp_sigPos_sub_sigNeg`: `γ(Q) = exp (πi (p - q) / 4)`.
-* `Real.weilIndex_eq_of_equivalent`: isometry invariance, `γ(Q) = γ(Q')` for equivalent forms.
-* `Real.norm_weilIndex`: `|γ(Q)| = 1` for nondegenerate `Q`.
+* {forward}`Real.weilIndex_weightedSumSquares`:
+  $`\gamma(\sum a_i x_i^2) = \exp(\pi i (\sum \operatorname{sgn}(a_i)) / 4)` when no $`a_i` is zero.
+* {forward}`Real.weilIndex_weightedSumSquares_eq_prod`:
+  $`\gamma(\sum a_i x_i^2) = \prod \gamma(a_i x^2)`.
+* {forward}`Real.weilIndex_comp_mulVecLin_of_mem_orthogonalGroup`: orthogonal invariance.
+* {forward}`Real.tendsto_integral_fourierChar_mul`: the damped integrals of a nondegenerate form
+  converge, to $`|\det A|^{-1/2} \gamma(Q)`.
+* {forward}`Real.weilIndex_eq_exp_sigPos_sub_sigNeg`: $`\gamma(Q) = \exp(\pi i (p - q) / 4)`.
+* {forward}`Real.weilIndex_eq_of_equivalent`: isometry invariance, $`\gamma(Q) = \gamma(Q')` for
+  equivalent forms.
+* {forward}`Real.norm_weilIndex`: $`|\gamma(Q)| = 1` for nondegenerate $`Q`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211,
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211,
   I.§14, Théorème 2.
 -/
 
@@ -71,7 +79,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in
 /-- The damped Gauss integral of a diagonal form factors over the coordinates:
-`∫ 𝐞 (∑ aᵢ xᵢ²) exp (-π ε |x|²) dx = ∏ (π / (π ε - 2πi aᵢ))^{1/2}`. -/
+$`\int \mathbf{e}(\sum a_i x_i^2) \exp(-\pi \varepsilon |x|^2) \, dx = \prod (\pi / (\pi \varepsilon - 2\pi i a_i))^{1/2}`.
+-/
 theorem integral_fourierChar_weightedSumSquares_mul (a : ι → ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∫ x : ι → ℝ, (𝐞 (QuadraticMap.weightedSumSquares ℝ a x) : ℂ) *
         cexp (-(π * ε) * ∑ i, (x i : ℂ) ^ 2) =
@@ -96,7 +105,7 @@ theorem integral_fourierChar_weightedSumSquares_mul (a : ι → ℝ) {ε : ℝ} 
 
 omit [DecidableEq ι] in
 /-- For a diagonal form with no zero coefficient the damped Gauss integrals converge, to
-`∏ (i / (2aᵢ))^{1/2}`. -/
+$`\prod (i / (2a_i))^{1/2}`. -/
 theorem tendsto_integral_fourierChar_weightedSumSquares_mul {a : ι → ℝ} (ha : ∀ i, a i ≠ 0) :
     Tendsto (fun ε : ℝ ↦
         ∫ x : ι → ℝ, (𝐞 (QuadraticMap.weightedSumSquares ℝ a x) : ℂ) *
@@ -108,15 +117,16 @@ theorem tendsto_integral_fourierChar_weightedSumSquares_mul {a : ι → ℝ} (ha
   rw [integral_fourierChar_weightedSumSquares_mul a hε]
   exact Finset.prod_congr rfl fun i _ ↦ integral_fourierChar_smul_proj_zero_zero_mul (a i) hε
 
-/-- One factor of the diagonal computation: `|2a|^{1/2} (i / (2a))^{1/2} = exp (πi sgn(a) / 4)`. -/
+/-- One factor of the diagonal computation:
+$`|2a|^{1/2} (i / (2a))^{1/2} = \exp(\pi i \operatorname{sgn}(a) / 4)`. -/
 private theorem sqrt_abs_two_mul_mul_cpow {a : ℝ} (ha : a ≠ 0) :
     (√|2 * a| : ℂ) * (I / (2 * a)) ^ (1 / 2 : ℂ) = cexp (π * Real.sign a / 4 * I) := by
   have h := weilIndex_smul_proj_zero_zero ha
   rwa [weilIndex_eq_of_tendsto (tendsto_integral_fourierChar_smul_proj_zero_zero_mul ha),
     QuadraticMap.det_toMatrix'_polarBilin_smul_proj_zero_zero] at h
 
-/-- **The real Weil index of a diagonal form.** If no `aᵢ` is zero,
-`γ(∑ aᵢ xᵢ²) = exp (πi (∑ sgn(aᵢ)) / 4)`. -/
+/-- *The real Weil index of a diagonal form.* If no $`a_i` is zero,
+$`\gamma(\sum a_i x_i^2) = \exp(\pi i (\sum \operatorname{sgn}(a_i)) / 4)`. -/
 theorem weilIndex_weightedSumSquares {a : ι → ℝ} (ha : ∀ i, a i ≠ 0) :
     weilIndex (QuadraticMap.weightedSumSquares ℝ a) =
       cexp (π * (∑ i, Real.sign (a i)) / 4 * I) := by
@@ -130,7 +140,7 @@ theorem weilIndex_weightedSumSquares {a : ι → ℝ} (ha : ∀ i, a i ≠ 0) :
   rw [Finset.mul_sum, Finset.sum_div, Finset.sum_mul]
 
 /-- The real Weil index of a diagonal form is the product of its
-one-dimensional indices: `γ(∑ aᵢ xᵢ²) = ∏ γ(aᵢ x²)`. -/
+one-dimensional indices: $`\gamma(\sum a_i x_i^2) = \prod \gamma(a_i x^2)`. -/
 theorem weilIndex_weightedSumSquares_eq_prod {a : ι → ℝ} :
     weilIndex (QuadraticMap.weightedSumSquares ℝ a) =
       ∏ i, weilIndex (a i • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) := by
@@ -169,8 +179,8 @@ theorem integral_fourierChar_comp_mulVecLin_mul_of_mem_orthogonalGroup (Q : Quad
     exact_mod_cast sum_mulVec_sq_of_mem_orthogonalGroup hU x
   simp only [QuadraticMap.comp_apply, Matrix.mulVecLin_apply, hsum]
 
-/-- **Orthogonal invariance of the real Weil index.** For an orthogonal matrix `U`,
-`γ(Q ∘ U) = γ(Q)`. This holds whether or not the damped integrals converge. -/
+/-- *Orthogonal invariance of the real Weil index.* For an orthogonal matrix {lean}`U`,
+$`\gamma(Q \circ U) = \gamma(Q)`. This holds whether or not the damped integrals converge. -/
 theorem weilIndex_comp_mulVecLin_of_mem_orthogonalGroup (Q : QuadraticForm ℝ (ι → ℝ))
     {U : Matrix ι ι ℝ} (hU : U ∈ orthogonalGroup ι ℝ) :
     weilIndex (Q.comp U.mulVecLin) = weilIndex Q := by
@@ -181,8 +191,8 @@ theorem weilIndex_comp_mulVecLin_of_mem_orthogonalGroup (Q : QuadraticForm ℝ (
   rw [weilIndex_def, weilIndex_def, QuadraticMap.toMatrix'_polarBilin_comp_mulVecLin, hdet]
   simp_rw [integral_fourierChar_comp_mulVecLin_mul_of_mem_orthogonalGroup Q hU]
 
-/-- **The real Weil index of a nondegenerate form.** `γ(Q) = exp (πi (p - q) / 4)` for `Q` of
-signature `(p, q) = (sigPos Q, sigNeg Q)`. -/
+/-- *The real Weil index of a nondegenerate form.* $`\gamma(Q) = \exp(\pi i (p - q) / 4)` for
+{lean}`Q` of signature $`(p, q) = (\operatorname{sigPos}(Q), \operatorname{sigNeg}(Q))`. -/
 theorem weilIndex_eq_exp_sigPos_sub_sigNeg {Q : QuadraticForm ℝ (ι → ℝ)}
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     weilIndex Q = cexp (π * ((sigPos Q : ℤ) - sigNeg Q : ℤ) / 4 * I) := by
@@ -198,9 +208,9 @@ theorem weilIndex_eq_exp_sigPos_sub_sigNeg {Q : QuadraticForm ℝ (ι → ℝ)}
   push_cast
   ring
 
-/-- **Isometry invariance of the real Weil index.** Equivalent forms have the same Weil index:
+/-- *Isometry invariance of the real Weil index.* Equivalent forms have the same Weil index:
 for nondegenerate forms because the signature is an isometry invariant, and for degenerate forms
-because both sides are the junk value `0`. -/
+because both sides are the junk value $`0`. -/
 theorem weilIndex_eq_of_equivalent {κ : Type*} [Fintype κ] [DecidableEq κ]
     {Q : QuadraticForm ℝ (ι → ℝ)} {Q' : QuadraticForm ℝ (κ → ℝ)} (h : Q.Equivalent Q') :
     weilIndex Q = weilIndex Q' := by
@@ -211,13 +221,14 @@ theorem weilIndex_eq_of_equivalent {κ : Type*} [Fintype κ] [DecidableEq κ]
   · rw [weilIndex_eq_zero_of_not_nondegenerate hQ,
       weilIndex_eq_zero_of_not_nondegenerate (mt hnd.mpr hQ)]
 
-/-- **The real Weil index has absolute value one** for every nondegenerate form. -/
+/-- *The real Weil index has absolute value one* for every nondegenerate form. -/
 theorem norm_weilIndex {Q : QuadraticForm ℝ (ι → ℝ)}
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) : ‖weilIndex Q‖ = 1 := by
   rw [weilIndex_eq_exp_sigPos_sub_sigNeg hQ]
   exact_mod_cast Complex.norm_exp_ofReal_mul_I (π * ((sigPos Q : ℤ) - sigNeg Q : ℤ) / 4)
 
-/-- **The damped Gauss integrals of a nondegenerate form converge**, to `|det A|^{-1/2} γ(Q)`. -/
+/-- *The damped Gauss integrals of a nondegenerate form converge*, to $`|\det A|^{-1/2} \gamma(Q)`.
+-/
 theorem tendsto_integral_fourierChar_mul {Q : QuadraticForm ℝ (ι → ℝ)}
     (hQ : (QuadraticMap.polarBilin Q).Nondegenerate) :
     Tendsto (fun ε : ℝ ↦ ∫ x : ι → ℝ, (𝐞 (Q x) : ℂ) * cexp (-(π * ε) * ∑ i, (x i : ℂ) ^ 2))

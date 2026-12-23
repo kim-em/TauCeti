@@ -10,16 +10,19 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.Calculus.IteratedFDeriv.SliceLimit
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.MeasureTheory.Integral.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms of slices
 
-For a compactly supported function `a` on `E × E` with bounded derivatives, the Fourier transform
-of the slice `y ↦ a (0, y)` is integrable once `a` has more than `dim E` derivatives
-(`TauCeti.integrable_fourier_slice_zero`), and the slice Fourier transforms depend Lipschitz
-continuously on the slice parameter, with polynomial decay in the frequency
-(`TauCeti.one_add_norm_pow_mul_norm_fourier_slice_sub_le`,
-`TauCeti.norm_fourier_slice_scaled_sub_le`).
+For a compactly supported function $`a` on $`E \times E` with bounded derivatives, the Fourier
+transform of the slice $`y \mapsto a (0, y)` is integrable once $`a` has more than $`\dim E`
+derivatives ({forward}`TauCeti.integrable_fourier_slice_zero`), and the slice Fourier transforms
+depend Lipschitz continuously on the slice parameter, with polynomial decay in the frequency
+({forward}`TauCeti.one_add_norm_pow_mul_norm_fourier_slice_sub_le`,
+{forward}`TauCeti.norm_fourier_slice_scaled_sub_le`).
 -/
 
 public section
@@ -36,9 +39,9 @@ variable {E : Type*} {V : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- If `a` on `E × E` is `C^N` with `N > dim E`, supported in `closedBall 0 R` and has
-derivatives bounded by `S`, then the Fourier transform of its slice `y ↦ a (0, y)` is
-integrable. -/
+/-- If {lean}`a` on $`E \times E` is $`C^N` with $`N > \dim E`, supported in
+$`\operatorname{closedBall}(0, R)` and has derivatives bounded by {lean}`S`, then the Fourier
+transform of its slice $`y \mapsto a (0, y)` is integrable. -/
 theorem integrable_fourier_slice_zero {a : E × E → V} {R S : ℝ} {N : ℕ}
     (hN : Module.finrank ℝ E < N) (ha : ContDiff ℝ N a)
     (hc : tsupport a ⊆ Metric.closedBall 0 R)
@@ -60,8 +63,8 @@ theorem integrable_fourier_slice_zero {a : E × E → V} {R S : ℝ} {N : ℕ}
   · exact (ha.contDiffAt.norm_iteratedFDeriv_prod_right_le j (by exact_mod_cast hj)).trans
       (hS j hj _)
 
-/-- The Fourier transforms of the slices `y ↦ a (x, y)` and `y ↦ a (0, y)` of a compactly
-supported `C^(N+1)` function differ by `O(‖x‖)`, with weight `(1 + ‖w‖) ^ N`. -/
+/-- The Fourier transforms of the slices $`y \mapsto a (x, y)` and $`y \mapsto a (0, y)` of a
+compactly supported $`C^{N+1}` function differ by $`O(\|x\|)`, with weight $`(1 + \|w\|)^N`. -/
 theorem one_add_norm_pow_mul_norm_fourier_slice_sub_le {a : E × E → V} {R S : ℝ} {N : ℕ}
     (ha : ContDiff ℝ (N + 1 : ℕ) a) (hc : tsupport a ⊆ Metric.closedBall 0 R)
     (hS : ∀ i ≤ N + 1, ∀ p, ‖iteratedFDeriv ℝ i a p‖ ≤ S) (x w : E) :
@@ -89,8 +92,10 @@ theorem one_add_norm_pow_mul_norm_fourier_slice_sub_le {a : E × E → V} {R S :
         (integrable_slice ha.continuous hc 0))
   exact heq ▸ h
 
-/-- On the scaled slice `x = s • w`, the difference of the slice Fourier transforms of a compactly
-supported `C^(d+3)` function at `w` is `O(|s|)` with decay `(1 + ‖w‖) ^ -(d + 1)`. -/
+/-- On the scaled slice $`x = s \cdot w`, the difference of the slice Fourier transforms of a
+compactly supported $`C^{d+3}` function at {lean}`w` is $`O(|s|)` with decay
+{lean}`(1 + ‖w‖) ^ (-(d + 1 : ℝ))`.
+-/
 theorem norm_fourier_slice_scaled_sub_le {a : E × E → V} {R S : ℝ} {d : ℕ}
     (ha : ContDiff ℝ (d + 3 : ℕ) a) (hc : tsupport a ⊆ Metric.closedBall 0 R)
     (hS : ∀ i ≤ d + 3, ∀ p, ‖iteratedFDeriv ℝ i a p‖ ≤ S) (s : ℝ) (w : E) :

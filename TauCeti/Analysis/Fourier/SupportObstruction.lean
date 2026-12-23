@@ -10,30 +10,32 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Obstructions to Fourier approximation with support away from zero
 
-The joint norm on `Lᵖ ∩ 𝓕⁻¹(L¹)` controls both the `Lᵖ` error of a function and the `L¹` error
-of its Fourier datum. Requiring approximating tests to vanish near the origin imposes two
-different restrictions.
+The joint norm on $`L^p \cap \mathcal{F}^{-1}(L^1)` controls both the $`L^p` error of a function and
+the $`L^1` error of its Fourier datum. Requiring approximating tests to vanish near the origin
+imposes two different restrictions.
 
 * An inverse Fourier transform of a Schwartz test vanishing at zero has integral zero.
-  Consequently its `L¹` distance from an integrable function `f` is at least `‖∫ f‖`.
-  Any `L¹` limit of these inverse transforms must have integral zero.
-* A spatial Schwartz test vanishing at zero has Fourier-data distance from an integrable
-  datum `v` at least `‖𝓕⁻ v 0‖`. Thus convergence of the data in `L¹` forces the limiting
+  Consequently its $`L^1` distance from an integrable function $`f` is at least $`\|\int f\|`.
+  Any $`L^1` limit of these inverse transforms must have integral zero.
+* A spatial Schwartz test vanishing at zero has Fourier-data distance from an integrable datum $`v`
+  at least $`\|\mathcal{F}^- v 0\|`. Thus convergence of the data in $`L^1` forces the limiting
   inverse transform to vanish at zero, regardless of the spatial exponent.
 
-The Gaussian `exp (-π ‖x‖²)` has integral one and value one at zero and is its own Fourier
+The Gaussian $`\exp(-\pi \|x\|^2)` has integral one and value one at zero and is its own Fourier
 transform. It gives a joint error of at least one for either restricted class: for inverse
-transforms at `p = 1`, and for spatial tests at every exponent. The estimates hold for all
+transforms at $`p = 1`, and for spatial tests at every exponent. The estimates hold for all
 Schwartz tests vanishing at zero, hence in particular for compactly supported smooth tests
 whose support avoids zero.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
-  Springer, 2016, §2.4 (approximation in the inverse Fourier image of `L¹`).
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
+  Springer, 2016, §2.4 (approximation in the inverse Fourier image of $`L^1`).
 -/
 
 public section
@@ -47,8 +49,8 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 namespace SchwartzMap
 
-/-- Inverse transforms of Schwartz tests vanishing at zero stay at `L¹` distance at least
-`‖∫ f‖` from any function `f`. -/
+/-- Inverse transforms of Schwartz tests vanishing at zero stay at $`L^1` distance at least
+$`\|\int f\|` from any function {lean}`f`. -/
 theorem eNorm_integral_le_eLpNorm_sub_fourierInv (ψ : 𝓢(V, E)) (f : V → E)
     (hψ : ψ 0 = 0) :
     ‖∫ x, f x‖ₑ ≤ eLpNorm (f - ⇑(𝓕⁻ ψ : 𝓢(V, E))) 1 volume := by
@@ -56,9 +58,9 @@ theorem eNorm_integral_le_eLpNorm_sub_fourierInv (ψ : 𝓢(V, E)) (f : V → E)
   simp_rw [SchwartzMap.fourierInv_apply_eq_fourier_neg]
   rw [integral_neg_eq_self, ψ.integral_fourier_eq, hψ]
 
-/-- A spatial Schwartz test vanishing at zero has Fourier-data distance from `v` at least
-`‖𝓕⁻ v 0‖`. In particular such tests cannot approximate a function nonzero at zero in the
-norm of its `L¹` Fourier datum. -/
+/-- A spatial Schwartz test vanishing at zero has Fourier-data distance from {lean}`v` at least
+{lean}`‖𝓕⁻ v 0‖`. In particular such tests cannot approximate a function nonzero at zero in the
+norm of its $`L^1` Fourier datum. -/
 theorem eNorm_fourierInv_apply_zero_le_eLpNorm_sub_fourier (φ : 𝓢(V, E)) (v : V → E)
     (hφ : φ 0 = 0) :
     ‖𝓕⁻ v 0‖ₑ ≤ eLpNorm (v - ⇑(𝓕 φ : 𝓢(V, E))) 1 volume := by
@@ -72,7 +74,7 @@ end SchwartzMap
 
 namespace TauCeti
 
-/-- An `L¹` limit of inverse transforms of Schwartz tests vanishing at zero has integral zero.
+/-- An $`L^1` limit of inverse transforms of Schwartz tests vanishing at zero has integral zero.
 The tests need not have compact support. -/
 theorem integral_eq_zero_of_tendsto_eLpNorm_sub_fourierInv {f : V → E}
     {ι : Type*} {l : Filter ι} [l.NeBot] {ψ : ι → 𝓢(V, E)} (hψ : ∀ i, ψ i 0 = 0)
@@ -82,7 +84,7 @@ theorem integral_eq_zero_of_tendsto_eLpNorm_sub_fourierInv {f : V → E}
     (ψ i).eNorm_integral_le_eLpNorm_sub_fourierInv f (hψ i))
   exact eNorm_eq_zero.mp (nonpos_iff_eq_zero.mp h)
 
-/-- If the Fourier data of spatial Schwartz tests vanishing at zero converge in `L¹`, the
+/-- If the Fourier data of spatial Schwartz tests vanishing at zero converge in $`L^1`, the
 inverse transform of their limit vanishes at zero. -/
 theorem fourierInv_apply_zero_eq_zero_of_tendsto_eLpNorm_sub_fourier {v : V → E}
     {ι : Type*} {l : Filter ι} [l.NeBot] {φ : ι → 𝓢(V, E)} (hφ : ∀ i, φ i 0 = 0)
@@ -96,8 +98,8 @@ end TauCeti
 
 namespace SchwartzMap
 
-/-- The unit Gaussian cannot be approximated in the joint `L¹ ∩ 𝓕⁻¹(L¹)` norm by inverse
-transforms of tests vanishing at zero: their spatial `L¹` error alone is at least one. -/
+/-- The unit Gaussian cannot be approximated in the joint $`L^1 \cap \mathcal{F}^{-1}(L^1)` norm by
+inverse transforms of tests vanishing at zero: their spatial $`L^1` error alone is at least one. -/
 theorem one_le_eLpNorm_gaussian_sub_fourierInv (ψ : 𝓢(V, ℂ))
     (hψ : ψ 0 = 0) :
     1 ≤ eLpNorm ((gaussian (b := Real.pi) (by simpa using Real.pi_pos) : V → ℂ) -

@@ -9,17 +9,19 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 public import TauCeti.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 import TauCeti.Analysis.PositiveDefinite.FourierAtom
 
+set_option doc.verso true
+
 /-!
 # Fourier transforms of finite complex measures
 
-The Fourier–Stieltjes transform of a finite complex measure is its integral against the
-character `exp(-2πi⟪y, ξ⟫)`. It is continuous and bounded by total variation. Expressing it as a
-Bochner integral against the polar density lets integral Fourier identities apply to measures
-with atoms and to singular measures, as well as to integrable kernels.
+The Fourier–Stieltjes transform of a finite complex measure is its integral against the character
+$`\exp(-2\pi i \langle y, \xi \rangle)`. It is continuous and bounded by total variation. Expressing
+it as a Bochner integral against the polar density lets integral Fourier identities apply to
+measures with atoms and to singular measures, as well as to integrable kernels.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups*, Chapter 1.
+* W. Rudin, _Fourier Analysis on Groups_, Chapter 1.
 -/
 
 public section
@@ -45,7 +47,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [MeasurableSpace V]
 
 /-- The Fourier–Stieltjes transform of a finite complex measure, with the negative-sign
-`2π` convention. -/
+$`2\pi` convention. -/
 noncomputable def fourier (μ : ComplexMeasure V) (ξ : V) : ℂ :=
   ∫ᵛ y, (𝐞 (-⟪y, ξ⟫) : ℂ) ∂[mul ℝ ℂ; μ]
 

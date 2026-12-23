@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Averaging
 public import TauCeti.Analysis.Normed.Module.SteinhausSum.Lp
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
+set_option doc.verso true
+
 /-!
 # Randomized localization of operator-valued symbols
 
@@ -21,7 +23,7 @@ Differentiability may fail on a countable set inside each reference interval.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 5.3.18.
 -/
 

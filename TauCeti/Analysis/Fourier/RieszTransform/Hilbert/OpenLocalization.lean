@@ -10,6 +10,8 @@ import TauCeti.Analysis.Fourier.Multiplier.Limit
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Topology.Order.IsLUB
 
+set_option doc.verso true
+
 /-!
 # Randomized localization on open frequency bands
 
@@ -25,7 +27,7 @@ These estimates allow discontinuities across the faces of frequency decompositio
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 5.3.18.
 -/
 
@@ -139,7 +141,7 @@ theorem eLpNorm_sum_fourierInv_open_affine_operator_cutoff_le
   · simp [Ioo_eq_empty_of_le (le_of_not_gt hab), Real.fourierInv_eq]
 
 /-- A uniform derivative Rademacher bound gives the open-band estimate with constant
-`(M + (b - a)₊ K) C`. The hypotheses concern only interior points, and empty bands are allowed. -/
+$`(M + (b - a)_+ K) C`. The hypotheses concern only interior points, and empty bands are allowed. -/
 theorem eLpNorm_sum_fourierInv_open_affine_operator_cutoff_le_of_radBound_deriv
     (hH : FourierMultiplierBound p
         (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C ∨

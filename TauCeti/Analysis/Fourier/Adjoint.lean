@@ -8,19 +8,26 @@ module
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of pointwise adjoints
 
-For a function `f` on a finite-dimensional real inner product space with values in operators
-`V →L[ℂ] W` between complex Hilbert spaces, the Fourier transform of the pointwise Hilbert space
-adjoint `z ↦ (f z)†` is the adjoint of the Fourier transform of `f` at the reflected frequency:
-`𝓕 (f†) w = (𝓕 f (-w))†`. This is the operator-valued counterpart of the conjugation rule
-`𝓕 (conj f) w = conj (𝓕 f (-w))` for scalar functions.
+For a function $`f` on a finite-dimensional real inner product space with values in operators
+$`V \to W` (continuous and $`\mathbb{C}`-linear) between complex Hilbert spaces, the Fourier
+transform of the pointwise Hilbert space adjoint $`z \mapsto f(z)^\dagger` is the adjoint of the
+Fourier transform of $`f` at the reflected frequency:
+$`\mathcal{F}(f^\dagger, w) = \mathcal{F}(f, -w)^\dagger`. This is the operator-valued counterpart
+of the conjugation rule
+$`\mathcal{F}(\operatorname{conj}(f), w) = \operatorname{conj}(\mathcal{F}(f, -w))` for scalar
+functions.
 
 ## Main declarations
 
-* `Real.fourier_adjoint`: `𝓕 (z ↦ (f z)†) w = (𝓕 f (-w))†`.
+* {forward}`Real.fourier_adjoint`:
+  $`\mathcal{F}(z \mapsto f(z)^\dagger, w) = \mathcal{F}(f, -w)^\dagger`.
 -/
 
 public section
@@ -35,8 +42,9 @@ variable {E V W : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measu
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
 /-- The Fourier transform of the pointwise adjoint of an operator-valued function is the adjoint of
-its Fourier transform at the reflected frequency: `𝓕 (f†) w = (𝓕 f (-w))†`. No integrability is
-needed, since the adjoint commutes with every integral (`ContinuousLinearMap.integral_adjoint`). -/
+its Fourier transform at the reflected frequency:
+$`\mathcal{F}(f^\dagger, w) = \mathcal{F}(f, -w)^\dagger`. No integrability is needed, since the
+adjoint commutes with every integral ({name}`ContinuousLinearMap.integral_adjoint`). -/
 theorem fourier_adjoint (f : E → V →L[ℂ] W) (w : E) :
     𝓕 (fun z ↦ ContinuousLinearMap.adjoint (f z)) w = ContinuousLinearMap.adjoint (𝓕 f (-w)) := by
   rw [fourier_eq, fourier_eq, ← ContinuousLinearMap.integral_adjoint]

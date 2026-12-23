@@ -11,18 +11,20 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Algebra.Order.Module.Basic
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+
 /-!
 # The odd Petermichl correlation kernel
 
-Petermichl's shift uses the generator `k(x) = h(2x) - h(2x - 1)`, where `h` is the
-mean-zero Haar step. Its correlation `φ(t) = ∫ h(u) k(t + u) du` is an odd, continuous,
-compactly supported piecewise affine function. Its integral on the positive half-line is
-`-1/8`. This fixes the sign and factor `-8/π` when continuous dilation averages of the
-shift kernel represent the Hilbert kernel `1/(πt)`.
+Petermichl's shift uses the generator $`k(x) = h(2x) - h(2x - 1)`, where $`h` is the mean-zero Haar
+step. Its correlation $`\varphi(t) = \int h(u)\, k(t + u)\, du` is an odd, continuous, compactly
+supported piecewise affine function. Its integral on the positive half-line is $`-1/8`. This fixes
+the sign and factor $`-8/\pi` when continuous dilation averages of the shift kernel represent the
+Hilbert kernel $`1/(\pi t)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (Petermichl's dyadic representation).
 -/
 
@@ -41,8 +43,8 @@ def petermichlGenerator (x : ℝ) : ℝ := haarStep (2 * x) - haarStep (2 * x - 
 theorem petermichlGenerator_def (x : ℝ) :
     petermichlGenerator x = haarStep (2 * x) - haarStep (2 * x - 1) := (rfl)
 
-/-- The Petermichl generator has the values `1, -1, 1` on successive intervals of
-lengths `1/4, 1/2, 1/4`. -/
+/-- The Petermichl generator has the values $`1, -1, 1` on successive intervals of
+lengths $`1/4, 1/2, 1/4`. -/
 theorem petermichlGenerator_eq_indicator (x : ℝ) : petermichlGenerator x =
     (Ico (0 : ℝ) (1 / 4)).indicator (fun _ ↦ 1) x -
       (Ico (1 / 4 : ℝ) (3 / 4)).indicator (fun _ ↦ 1) x +
@@ -63,7 +65,7 @@ theorem measurable_petermichlGenerator : Measurable petermichlGenerator := by
   fun_prop
 
 /-- The Petermichl generator is the combination of the two Haar steps of depth one with
-coefficients `1` and `-1`. -/
+coefficients $`1` and $`-1`. -/
 theorem petermichlGenerator_eq_sum (x : ℝ) : petermichlGenerator x =
     ∑ i ∈ Finset.range (2 ^ 1), (-1 : ℝ) ^ i * haarStep (2 ^ 1 * x - i) := by
   simp [Finset.sum_range_succ, petermichlGenerator_def, sub_eq_add_neg]
@@ -188,7 +190,7 @@ theorem petermichlCorrelation_eq_zero_of_one_le {t : ℝ} (ht : 1 ≤ t) :
   rw [petermichlCorrelation_eq_min]
   grind
 
-/-- The norm of the Petermichl correlation is bounded by `3/4`. -/
+/-- The norm of the Petermichl correlation is bounded by $`3/4`. -/
 theorem norm_petermichlCorrelation_le (t : ℝ) : ‖petermichlCorrelation t‖ ≤ 3 / 4 := by
   have hpos (s : ℝ) (hs : 0 ≤ s) : ‖petermichlCorrelation s‖ ≤ 3 / 4 := by
     rcases le_or_gt s (1 / 4) with h | h
@@ -210,7 +212,7 @@ theorem norm_petermichlCorrelation_le (t : ℝ) : ‖petermichlCorrelation t‖ 
   · exact hpos t ht
   · simpa using hpos (-t) (by linarith)
 
-/-- The correlation is supported in the closed interval `[-1, 1]`. -/
+/-- The correlation is supported in the closed interval $`[-1, 1]`. -/
 theorem support_petermichlCorrelation_subset :
     Function.support petermichlCorrelation ⊆ Icc (-1) 1 := by
   intro t ht
@@ -305,7 +307,7 @@ private theorem integral_Ioi_dilate_petermichlCorrelation_of_pos {x : ℝ} (hx :
     integral_Ioi_petermichlCorrelation, smul_eq_mul]
   ring
 
-/-- The continuous dilation average of the odd Petermichl correlation is `-1/(8x)`.
+/-- The continuous dilation average of the odd Petermichl correlation is $`-1/(8x)`.
 The formula also holds at zero, with the usual convention for division by zero. -/
 theorem integral_Ioi_dilate_petermichlCorrelation (x : ℝ) :
     (∫ t in Ioi (0 : ℝ), petermichlCorrelation (x / t) / t ^ 2) = -1 / (8 * x) := by
@@ -328,7 +330,7 @@ theorem integrableOn_Ioi_dilate_petermichlCorrelation (x : ℝ) :
     rw [integral_Ioi_dilate_petermichlCorrelation]
     exact div_ne_zero (by norm_num) (mul_ne_zero (by norm_num) hx)
 
-/-- Multiplication by `-8/π` converts the continuous scale average into the Hilbert kernel. -/
+/-- Multiplication by $`-8/\pi` converts the continuous scale average into the Hilbert kernel. -/
 theorem integral_Ioi_dilate_petermichlCorrelation_normalized (x : ℝ) :
     (∫ t in Ioi (0 : ℝ), (-8 / Real.pi) *
       (petermichlCorrelation (x / t) / t ^ 2)) = 1 / (Real.pi * x) := by

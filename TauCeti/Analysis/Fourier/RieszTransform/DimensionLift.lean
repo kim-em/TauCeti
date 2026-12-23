@@ -10,14 +10,16 @@ public import TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables
 public import TauCeti.Analysis.Fourier.Multiplier.LowerSemicontinuity
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # Regularizing Riesz symbols by an extra frequency
 
-The Riesz symbol in direction `(v, 0)` on the Euclidean product `V × ℝ`, evaluated at
-`(ξ, sqrt(a) + ε s)`, converges to the regularized symbol on `V` as `ε` tends to zero.
-The limit is independent of the last frequency. Invertible affine changes of frequency
-and lower semicontinuity therefore transfer a homogeneous Riesz multiplier bound to the
-lifted regularized symbol with the same constant. This is the dimension-lifting step in
+The Riesz symbol in direction $`(v, 0)` on the Euclidean product $`V \times \mathbb{R}`, evaluated
+at $`(\xi, \operatorname{sqrt}(a) + \varepsilon(s))`, converges to the regularized symbol on $`V` as
+$`\varepsilon` tends to zero. The limit is independent of the last frequency. Invertible affine
+changes of frequency and lower semicontinuity therefore transfer a homogeneous Riesz multiplier
+bound to the lifted regularized symbol with the same constant. This is the dimension-lifting step in
 the comparison of homogeneous and regularized Riesz transforms.
 
 The results concern full-core multipliers on arbitrary complex Banach fibres. No UMD
@@ -25,7 +27,7 @@ or reflexivity hypothesis is needed, and the zero regularization parameter is in
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (the dimension-lifting argument for regularized Riesz transforms).
 -/
 

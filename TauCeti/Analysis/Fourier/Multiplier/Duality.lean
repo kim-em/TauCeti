@@ -14,17 +14,19 @@ import TauCeti.Analysis.Fourier.Multiplier.Density
 import TauCeti.MeasureTheory.Integral.Bochner.OperatorField
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 
+set_option doc.verso true
+
 /-!
 # Adjoint estimates for operator-valued Fourier multipliers
 
 For the bilinear pairing between a complex Banach space and its dual, the adjoint symbol is
-`ξ ↦ m (-ξ)*`, where the star denotes precomposition of functionals. Integral duality and
-Fourier-core norming pass a multiplier estimate to this reflected symbol at the conjugate
+$`\xi \mapsto m (-\xi)^*`, where the star denotes precomposition of functionals. Integral duality
+and Fourier-core norming pass a multiplier estimate to this reflected symbol at the conjugate
 exponent. No reflexivity or Radon–Nikodým property is assumed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§5.2–5.3.
 -/
 
@@ -151,7 +153,7 @@ theorem eLpNorm_fourierInv_precomp_le {p q : ℝ≥0∞}
   simpa only [a, SchwartzMap.fourierInv_coe] using hs
 
 /-- A scalar multiplier bound passes to the reflected symbol on Schwartz inputs at the
-conjugate exponent, including `p = 1` and `q = ∞`. The pairing is bilinear. -/
+conjugate exponent, including $`p = 1` and $`q = \infty`. The pairing is bilinear. -/
 theorem eLpNorm_fourierInv_comp_neg_mul_fourier_le {p q : ℝ≥0∞}
     [Fact (1 ≤ p)] [q.HolderConjugate p] (hp : p ≠ ∞) {m : V → ℂ} {C : ℝ≥0}
     (h : FourierMultiplierBound p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ ℂ) C)

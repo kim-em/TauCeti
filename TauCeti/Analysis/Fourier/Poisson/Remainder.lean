@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Fourier.Poisson.Lattice
 
+set_option doc.verso true
+
 /-!
 # Error bound in lattice Poisson summation
 

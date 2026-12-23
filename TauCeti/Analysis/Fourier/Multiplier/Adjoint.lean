@@ -11,25 +11,29 @@ public import TauCeti.Analysis.Fourier.Multiplier.Duality
 import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
 import TauCeti.MeasureTheory.Integral.Bochner.OperatorField
 
+set_option doc.verso true
+
 /-!
 # Fourier multipliers on the embedded dual Bochner space
 
-For conjugate finite exponents, the Banach adjoint of an operator-norm Bochner measurable
-Fourier multiplier preserves the embedded dual Bochner space. Under the bilinear integral
-pairing, its restriction is the multiplier with reflected adjoint symbol
-`ξ ↦ ContinuousLinearMap.precomp ℂ (m (-ξ))`. This identifies the operators themselves,
-beyond the conjugate-exponent estimate on frequency data. No reflexivity or
+For conjugate finite exponents, the Banach adjoint of an operator-norm Bochner measurable Fourier
+multiplier preserves the embedded dual Bochner space. Under the bilinear integral pairing, its
+restriction is the multiplier with reflected adjoint symbol $`\xi \mapsto`
+{name}`ContinuousLinearMap.precomp` over $`\mathbb{C}` applied to $`m(-\xi)`. This identifies the
+operators themselves, beyond the conjugate-exponent estimate on frequency data. No reflexivity or
 Radon–Nikodým property is required.
 
-The operator identity is proved for any pair of bounded realizations on Schwartz functions.
-A full-core multiplier bound then constructs the dual realization, with the same bound,
-and identifies it with the restricted Banach adjoint. This uses
-`exists_fourierMultiplier_extension`, `eLpNorm_fourierInv_precomp_le` and the integral identity
-`integral_fourierInv_precomp_fourier_apply_eq`.
+The operator identity is proved for any pair of bounded realizations on Schwartz functions. A
+full-core multiplier bound then constructs the dual realization, with the same bound, and identifies
+it with the restricted Banach adjoint. This uses
+{name (full := TauCeti.exists_fourierMultiplier_extension)}`exists_fourierMultiplier_extension`,
+{name (full := TauCeti.eLpNorm_fourierInv_precomp_le)}`eLpNorm_fourierInv_precomp_le` and the
+integral identity
+{name (full := TauCeti.integral_fourierInv_precomp_fourier_apply_eq)}`integral_fourierInv_precomp_fourier_apply_eq`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

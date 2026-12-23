@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Plancherel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Chow's theorem in degree `k`
+# Chow's theorem in degree $`k`
 
-A sign-valued function `f` on the cube `ι → ZMod 2` that has the sign of a real function `ℓ`
-of degree at most `k` (Walsh coefficients vanishing at every set of more than `k` coordinates),
-with `ℓ` nonzero on the cube, is determined by its Walsh coefficients at the sets of at most `k`
-coordinates: every function with values in `[-1, 1]`, in particular every sign-valued function,
-with the same such coefficients is `f`. By Plancherel's identity the averages of `f ℓ` and `g ℓ`
-only see these coefficients, so they agree, while pointwise `g ℓ ≤ |ℓ| = f ℓ`, with equality only
-where `g = f`.
+A sign-valued function $`f` on the cube {forward_lean}`ι → ZMod 2` that has the sign of a real
+function $`\mathcal{l}` of degree at most $`k` (Walsh coefficients vanishing at every set of more
+than $`k` coordinates), with $`\mathcal{l}` nonzero on the cube, is determined by its Walsh
+coefficients at the sets of at most $`k` coordinates: every function with values in $`[-1, 1]`, in
+particular every sign-valued function, with the same such coefficients is $`f`. By Plancherel's
+identity the averages of $`f \mathcal{l}` and $`g \mathcal{l}` only see these coefficients, so they
+agree, while pointwise $`g \mathcal{l} \le |\mathcal{l}| = f \mathcal{l}`, with equality only where
+$`g = f`.
 
 ## Main results
 
-* `TauCeti.eq_of_walshCoeff_eq`: Chow's theorem in degree `k`.
+* {forward}`TauCeti.eq_of_walshCoeff_eq`: Chow's theorem in degree $`k`.
 
 ## References
 
-* C. K. Chow, *On the characterization of threshold functions*, Proceedings of the Second
+* C. K. Chow, _On the characterization of threshold functions_, Proceedings of the Second
   Annual Symposium on Switching Circuit Theory and Logical Design (1961), 34–38.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
-  (arXiv:2105.10386), Section 5.1: Theorem 5.8 with Exercise 5.9 (the degree-`k` version of
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
+  (arXiv:2105.10386), Section 5.1: Theorem 5.8 with Exercise 5.9 (the degree-$`k` version of
   Chow's theorem).
 -/
 
@@ -40,10 +44,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Chow's theorem in degree `k`.** Let `f` be sign-valued with the sign of a function `ℓ`
-of degree at most `k`, in the sense that `0 < f x * ℓ x` at every point. Then every function `g`
-with values in `[-1, 1]` whose Walsh coefficients agree with those of `f` at all sets of at most
-`k` coordinates is `f`. -/
+/-- *Chow's theorem in degree {lean}`k`.* Let {lean}`f` be sign-valued with the sign of a function
+{lean}`ℓ` of degree at most {lean}`k`, in the sense that $`0 < f(x) \cdot \mathcal{l}(x)` at every
+point. Then every function {lean}`g` with values in $`[-1, 1]` whose Walsh coefficients agree with
+those of {lean}`f` at all sets of at most {lean}`k` coordinates is {lean}`f`. -/
 theorem eq_of_walshCoeff_eq {k : ℕ} {f g ℓ : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) (hg : ∀ x, |g x| ≤ 1)
     (hℓ : ∀ S : Finset ι, k < #S → walshCoeff ℓ S = 0) (hfℓ : ∀ x, 0 < f x * ℓ x)

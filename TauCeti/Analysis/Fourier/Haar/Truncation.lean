@@ -15,19 +15,21 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Truncating the continuous Petermichl average
 
 The difference between a finite continuous scale average of the Petermichl correlation and
 an annular Hilbert kernel is the difference of two mass-preserving dilations of a single
 integrable odd kernel. Convolution with the small-scale error tends to zero by cancellation;
-convolution with the large-scale error tends to zero on Bochner `Lᵖ` for `1 < p < ∞`.
+convolution with the large-scale error tends to zero on Bochner $`L^p` for $`1 < p < \infty`.
 The two limits are independent. This separates the analytic cutoff errors from the
 martingale estimates for the scale average.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (truncation errors in Petermichl's representation).
 -/
 
@@ -75,8 +77,9 @@ private theorem petermichlPrimitive_of_one_le_abs {x : ℝ} (hx : 1 ≤ |x|) :
   · rw [← petermichlPrimitive_neg]
     exact petermichlPrimitive_of_one_le (by simpa [abs_of_neg h] using hx)
 
-/-- The compactly supported error in replacing a Petermichl scale cutoff by a sharp spatial
-cutoff. Its value inside `(-1,1)` is the average `x⁻¹ ∫₀ˣ φ`, with value zero at `x = 0`. -/
+/-- The compactly supported error in replacing a Petermichl scale cutoff by a sharp spatial cutoff.
+Its value inside $`(-1,1)` is the average $`x^{-1} \int_0^x \varphi`, with value zero at $`x = 0`.
+-/
 def petermichlTruncationError (x : ℝ) : ℝ :=
   (Ioo (-1 : ℝ) 1).indicator (fun x ↦ (∫ t in (0 : ℝ)..x, petermichlCorrelation t) / x) x
 
@@ -137,7 +140,7 @@ theorem integrable_petermichlTruncationError : Integrable petermichlTruncationEr
     measurable_petermichlTruncationError.aestronglyMeasurable (3 / 4)
     (.of_forall norm_petermichlTruncationError_le)
 
-/-- The cutoff error has `L¹` norm at most `3/2`. -/
+/-- The cutoff error has $`L^1` norm at most $`3/2`. -/
 theorem integral_norm_petermichlTruncationError_le :
     (∫ x, ‖petermichlTruncationError x‖) ≤ 3 / 2 := by
   have h := integral_norm_le_of_forall_compl_eq_zero (mu := volume) (s := Icc (-1 : ℝ) 1)
@@ -166,7 +169,7 @@ private theorem petermichlPrimitive_eq (x : ℝ) :
       field_simp
 
 /-- A finite continuous scale average is a sharp annular Hilbert kernel plus two dilated
-integrable errors. The annulus uses the half-open convention `a ≤ |x| < b`. -/
+integrable errors. The annulus uses the half-open convention $`a \le |x| < b`. -/
 theorem integral_dilate_petermichlCorrelation_eq_petermichlTruncationError_sub {a b : ℝ}
     (ha : 0 < a) (hab : a ≤ b) (x : ℝ) :
     (∫ t in a..b, petermichlCorrelation (x / t) / t ^ 2) =
@@ -232,9 +235,9 @@ theorem eventually_integral_dilate_petermichlCorrelation_add_eq :
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   {p : ℝ≥0∞}
 
-/-- The Bochner `Lᵖ` norm of the difference of the convolutions of `f` with the two dilated
+/-- The Bochner $`L^p` norm of the difference of the convolutions of {lean}`f` with the two dilated
 cutoff error kernels tends to zero as the scales tend independently to zero from above and
-infinity, for `1 < p < ∞`. -/
+infinity, for $`1 < p < \infty`. -/
 theorem tendsto_eLpNorm_convolution_petermichlTruncationError_sub (hp : 1 < p) (hp_top : p ≠ ∞)
     {f : ℝ → X} (hf : MemLp f p volume) :
     Tendsto (fun ab : ℝ × ℝ ↦ eLpNorm
@@ -253,7 +256,7 @@ theorem tendsto_eLpNorm_convolution_petermichlTruncationError_sub (hp : 1 < p) (
   exact tendsto_nhds_bot_mono hsum (Eventually.of_forall fun _ ↦ eLpNorm_sub_le hp.le)
 
 /-- Convolution with the difference between the continuous Petermichl scale average and
-`-1/8` times the annular Hilbert kernel tends to zero in `Lᵖ` as the cutoffs tend independently
+$`-1/8` times the annular Hilbert kernel tends to zero in $`L^p` as the cutoffs tend independently
 to zero and infinity. No UMD assumption on the Banach target is needed for these errors. -/
 theorem tendsto_eLpNorm_convolution_integral_dilate_petermichlCorrelation_add
     (hp : 1 < p) (hp_top : p ≠ ∞)

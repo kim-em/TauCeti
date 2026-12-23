@@ -10,24 +10,26 @@ public import TauCeti.Analysis.Fourier.Uniqueness
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Diagonal
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 
+set_option doc.verso true
+
 /-!
 # The square and range of the periodic Hilbert transform
 
-A linear realization of the periodic Hilbert symbol on Banach-valued `Lᵖ` squares to
+A linear realization of the periodic Hilbert symbol on Banach-valued $`L^p` squares to
 minus the identity plus the projection onto constants. Its kernel consists of constants,
 and its range consists of functions with integral zero. In particular its inverse on
 the mean-zero functions is its negative.
 
 The realization is specified by its Fourier coefficients. The algebraic identities need
 no continuity, UMD or reflexivity assumption. The identities hold for every
-`1 ≤ p ≤ ∞`, since these functions are integrable on the circle with Haar probability
-measure. The scalar `L²` realization exists and has norm one, fixing the normalization.
-It is the diagonal operator in `AddCircle.fourierBasis`, constructed using
-`HilbertBasis.diagonal`.
+$`1 \le p \le \infty`, since these functions are integrable on the circle with Haar probability
+measure. The scalar $`L^2` realization exists and has norm one, fixing the normalization.
+It is the diagonal operator in {name}`AddCircle.fourierBasis`, constructed using
+{name}`HilbertBasis.diagonal`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.4.
 -/
 
@@ -130,7 +132,7 @@ end LinearMap
 
 namespace Real
 
-/-- On scalar `L²` the periodic Hilbert symbol has a bounded realization with norm one.
+/-- On scalar $`L^2` the periodic Hilbert symbol has a bounded realization with norm one.
 Together with the square identity, this supplies the normalization on the mean-zero modes. -/
 theorem exists_periodicHilbertTransform_L2 (T : ℝ) [Fact (0 < T)] :
     ∃ H : Lp ℂ 2 (haarAddCircle (T := T)) →L[ℂ] Lp ℂ 2 (haarAddCircle (T := T)),

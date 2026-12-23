@@ -9,74 +9,88 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Plancherel
 import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.Analysis.Fourier.BooleanCube.DegreeOne
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Influences and the Poincaré inequality on the Boolean cube
 
-For a real function `f` on a finite Boolean cube `ι → ZMod 2`, the *influence* of a coordinate `i`
-is the mean square of the discrete directional Laplacian `x ↦ (f x - f (x + Pi.single i 1)) / 2`,
-and the *total influence* is the sum of the influences over all coordinates. For a sign-valued
-function (`f x = ±1`), the influence of `i` is the probability that flipping coordinate `i` changes
-the value of `f`.
+For a real function $`f` on a finite Boolean cube {forward_lean}`ι → ZMod 2`, the _influence_ of a
+coordinate $`i` is the mean square of the discrete directional Laplacian
+$`x \mapsto (f(x) - f(x + \operatorname{Pi.single}(i, 1))) / 2`, and the _total influence_ is
+the sum of the influences over all coordinates. For a sign-valued function ($`f x = \pm1`), the
+influence of $`i` is the probability that flipping coordinate $`i` changes the value of $`f`.
 
-The *derivative* `cubeDeriv i f` in direction `i` of a function `f` with values in a real vector
-space is half the difference between the values of `f` with coordinate `i` set to `0` and to `1`.
-It is linear in `f`, and it is the directional Laplacian multiplied by the coordinate function
-`walsh {i}`, so it shifts the Walsh expansion: its coefficient at `S` is
-`walshCoeff f (insert i S)` when `i ∉ S`. For a real function, its mean square is the influence of
-`i`, and for a sign-valued function it takes values in `{0, 1, -1}`, so its mean absolute value is
-the influence as well.
+The _derivative_ {forward}`TauCeti.cubeDeriv` $`i` $`f` in direction $`i` of a function $`f` with
+values in a real vector space is half the difference between the values of $`f` with coordinate $`i`
+set to $`0` and to $`1`. It is linear in $`f`, and it is the directional Laplacian multiplied by the
+coordinate function {forward_lean (ns := TauCeti)}`walsh {i}`, so it shifts the Walsh expansion: its
+coefficient at $`S` is $`\operatorname{walshCoeff}(f, \operatorname{insert}(i, S))` when
+$`i \notin S`. For a real function, its mean square is the influence of $`i`, and for a sign-valued
+function it takes values in $`\{0, 1, -1\}`, so its mean absolute value is the influence as well.
 
-The directional Laplacian projects the Walsh expansion onto the sets containing `i`. Parseval's
+The directional Laplacian projects the Walsh expansion onto the sets containing $`i`. Parseval's
 identity therefore gives the spectral formulas for individual and total influences, from which the
-Poincaré inequality `variance f ≤ totalInfluence f` and its equality characterization (degree at
-most one) follow immediately.
+Poincaré inequality $`\operatorname{variance}(f) \le \operatorname{totalInfluence}(f)` and its
+equality characterization (degree at most one) follow immediately.
 
 ## Main definitions
 
-* `TauCeti.influence i f`: the influence `𝔼 x, ((f x - f (x + Pi.single i 1)) / 2) ^ 2` of
-  coordinate `i` on `f`.
-* `TauCeti.totalInfluence f`: the sum `∑ i, influence i f` of the influences of all coordinates.
-* `TauCeti.cubeDeriv i f`: the derivative
-  `x ↦ (2 : ℝ)⁻¹ • (f (Function.update x i 0) - f (Function.update x i 1))` of `f` in
-  direction `i`.
+* {forward}`TauCeti.influence` $`i` $`f`: the influence
+  $`\mathbb{E}_x \left((f(x) - f(x + \operatorname{Pi.single}(i, 1))) / 2\right)^2` of
+  coordinate $`i` on $`f`.
+* {forward}`TauCeti.totalInfluence` $`f`: the sum $`\sum_i \operatorname{influence}(i, f)` of the
+  influences of all coordinates.
+* {forward}`TauCeti.cubeDeriv` $`i` $`f`: the derivative
+  $`x \mapsto 2^{-1} \cdot (f(\operatorname{Function.update}(x, i, 0)) - f(\operatorname{Function.update}(x, i, 1)))`
+  of $`f` in direction $`i`.
 
 ## Main results
 
-* `TauCeti.influence_eq_dens_ne`: for a sign-valued function, `influence i f` is the density of the
-  points where flipping coordinate `i` changes `f`.
-* `TauCeti.influence_eq_two_mul_dens`: for a sign-valued function, `influence i f` is twice the
-  density of the points where `f = -1` and flipping coordinate `i` gives `1`.
-* `TauCeti.expect_mul_sub_add_single_div_two_eq_influence`: the inner product of `f` with its
-  directional Laplacian equals its influence.
-* `TauCeti.influence_eq_sum_sq_walshCoeff`: the spectral formula
-  `influence i f = ∑ S with i ∈ S, walshCoeff f S ^ 2`.
-* `TauCeti.totalInfluence_eq_sum_card_mul_sq`, `TauCeti.totalInfluence_eq_sum_nonempty`: the
-  spectral formula `totalInfluence f = ∑ S, S.card * walshCoeff f S ^ 2`, also as a sum over the
-  nonempty sets.
-* `TauCeti.cubeDeriv_eq_walsh_smul`: the derivative is `walsh {i}` times the directional
-  Laplacian.
-* `TauCeti.walshCoeff_cubeDeriv`: the coefficient of `cubeDeriv i f` at `S` is
-  `walshCoeff f (insert i S)` if `i ∉ S` and `0` otherwise.
-* `TauCeti.expect_cubeDeriv_sq`, `TauCeti.expect_abs_cubeDeriv`: the mean square of
-  `cubeDeriv i f` is `influence i f`, and so is its mean absolute value for a sign-valued `f`.
-* `TauCeti.influence_le_variance`: every coordinate's influence is at most `variance f`.
-* `TauCeti.mul_variance_le_totalInfluence`: if `walshCoeff f S = 0` for all `0 < S.card < k`, then
-  `k * variance f ≤ totalInfluence f`.
-* `TauCeti.sum_lt_card_sq_walshCoeff_le_totalInfluence_div`: the squared Walsh coefficients on the
-  sets of size greater than `k` add up to at most `totalInfluence f / (k + 1)`.
-* `TauCeti.variance_le_totalInfluence`: the Poincaré inequality `variance f ≤ totalInfluence f`.
-* `TauCeti.variance_eq_totalInfluence_iff`: equality holds if and only if `walshCoeff f S = 0`
-  whenever `2 ≤ S.card`.
-* `TauCeti.variance_eq_totalInfluence_iff_of_sign`: among sign-valued functions, equality holds
-  precisely for the constant signs and the signed coordinate functions.
+* {forward}`TauCeti.influence_eq_dens_ne`: for a sign-valued function,
+  $`\operatorname{influence}(i, f)` is the density of the points where flipping coordinate $`i`
+  changes $`f`.
+* {forward}`TauCeti.influence_eq_two_mul_dens`: for a sign-valued function,
+  $`\operatorname{influence}(i, f)` is twice the density of the points where $`f = -1` and flipping
+  coordinate $`i` gives $`1`.
+* {forward}`TauCeti.expect_mul_sub_add_single_div_two_eq_influence`: the inner product of $`f` with
+  its directional Laplacian equals its influence.
+* {forward}`TauCeti.influence_eq_sum_sq_walshCoeff`: the spectral formula
+  $`\operatorname{influence}(i, f) = \sum_{S \ni i} \operatorname{walshCoeff}(f, S)^2`.
+* {forward}`TauCeti.totalInfluence_eq_sum_card_mul_sq`,
+  {forward}`TauCeti.totalInfluence_eq_sum_nonempty`: the spectral formula
+  $`\operatorname{totalInfluence}(f) = \sum_S |S| \cdot \operatorname{walshCoeff}(f, S)^2`, also as
+  a sum over the nonempty sets.
+* {forward}`TauCeti.cubeDeriv_eq_walsh_smul`: the derivative is
+  {forward_lean (ns := TauCeti)}`walsh {i}` times the directional Laplacian.
+* {forward}`TauCeti.walshCoeff_cubeDeriv`: the coefficient of {forward}`TauCeti.cubeDeriv` $`i` $`f`
+  at $`S` is $`\operatorname{walshCoeff}(f, \operatorname{insert}(i, S))` if $`i \notin S` and $`0`
+  otherwise.
+* {forward}`TauCeti.expect_cubeDeriv_sq`, {forward}`TauCeti.expect_abs_cubeDeriv`: the mean square
+  of {forward}`TauCeti.cubeDeriv` $`i` $`f` is $`\operatorname{influence}(i, f)`, and so is its mean
+  absolute value for a sign-valued $`f`.
+* {forward}`TauCeti.influence_le_variance`: every coordinate's influence is at most
+  $`\operatorname{variance}(f)`.
+* {forward}`TauCeti.mul_variance_le_totalInfluence`: if $`\operatorname{walshCoeff}(f, S) = 0` for
+  all $`0 < |S| < k`, then
+  $`k \cdot \operatorname{variance}(f) \le \operatorname{totalInfluence}(f)`.
+* {forward}`TauCeti.sum_lt_card_sq_walshCoeff_le_totalInfluence_div`: the squared Walsh coefficients
+  on the sets of size greater than $`k` add up to at most
+  $`\operatorname{totalInfluence}(f) / (k + 1)`.
+* {forward}`TauCeti.variance_le_totalInfluence`: the Poincaré inequality
+  $`\operatorname{variance}(f) \le \operatorname{totalInfluence}(f)`.
+* {forward}`TauCeti.variance_eq_totalInfluence_iff`: equality holds if and only if
+  $`\operatorname{walshCoeff}(f, S) = 0` whenever $`2 \le |S|`.
+* {forward}`TauCeti.variance_eq_totalInfluence_iff_of_sign`: among sign-valued functions, equality
+  holds precisely for the constant signs and the signed coordinate functions.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Chapter 2: Definitions 2.13, 2.16 and 2.17, Theorems 2.20 and 2.38,
   Proposition 2.26, Section 2.3 (Poincaré Inequality), Exercise 2.8.
-* C. Garban and J. E. Steif, *Noise Sensitivity of Boolean Functions and Percolation*,
+* C. Garban and J. E. Steif, _Noise Sensitivity of Boolean Functions and Percolation_,
   Cambridge University Press, 2014 (arXiv:1102.5761), Theorem I.1.
 -/
 
@@ -91,9 +105,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Influences and total influence -/
 
-/-- The **influence** of coordinate `i` on `f`: the mean square of half the change of `f` when
-coordinate `i` is flipped. For a sign-valued function it is the probability that flipping
-coordinate `i` changes the value. -/
+/-- The *influence* of coordinate {lean}`i` on {lean}`f`: the mean square of half the change of
+{lean}`f` when coordinate {lean}`i` is flipped. For a sign-valued function it is the probability
+that flipping coordinate {lean}`i` changes the value. -/
 noncomputable def influence (i : ι) (f : (ι → ZMod 2) → ℝ) : ℝ :=
   𝔼 x, ((f x - f (x + Pi.single i 1)) / 2) ^ 2
 
@@ -126,14 +140,14 @@ lemma influence_eq_zero_iff (i : ι) (f : (ι → ZMod 2) → ℝ) :
   simp only [influence_def, Pi.smul_apply, smul_eq_mul, ← mul_sub, mul_div_assoc, mul_pow,
     ← mul_expect]
 
-/-- The influence of coordinate `i` on the Walsh character `walsh S` is `1` if `i ∈ S` and `0`
-otherwise. -/
+/-- The influence of coordinate {lean}`i` on the Walsh character {lean}`walsh S` is $`1` if
+$`i \in S` and $`0` otherwise. -/
 @[simp] lemma influence_walsh (i : ι) (S : Finset ι) :
     influence i (walsh S) = if i ∈ S then 1 else 0 := by
   simp only [influence_def, walsh_add, walsh_single_one]
   split_ifs <;> simp [sub_neg_eq_add, ← two_mul]
 
-/-- The **total influence** of `f`: the sum of the influences of all coordinates. -/
+/-- The *total influence* of {lean}`f`: the sum of the influences of all coordinates. -/
 noncomputable def totalInfluence (f : (ι → ZMod 2) → ℝ) : ℝ :=
   ∑ i, influence i f
 
@@ -162,12 +176,12 @@ lemma totalInfluence_eq_zero_iff (f : (ι → ZMod 2) → ℝ) :
     totalInfluence (c • f) = c ^ 2 * totalInfluence f := by
   simp [totalInfluence_def, mul_sum]
 
-/-- The total influence of a Walsh character `walsh S` is `S.card`. -/
+/-- The total influence of a Walsh character {lean}`walsh S` is {lean}`S.card`. -/
 @[simp] lemma totalInfluence_walsh (S : Finset ι) : totalInfluence (walsh S) = S.card := by
   simp [totalInfluence_def]
 
-/-- For a sign-valued function, the influence of coordinate `i` is the density of the points where
-flipping coordinate `i` changes the value of `f`. -/
+/-- For a sign-valued function, the influence of coordinate {lean}`i` is the density of the points
+where flipping coordinate {lean}`i` changes the value of {lean}`f`. -/
 theorem influence_eq_dens_ne (i : ι) {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     influence i f = (({x | f x ≠ f (x + Pi.single i 1)} : Finset (ι → ZMod 2)).dens : ℝ) := by
   set s : Finset (ι → ZMod 2) := {x | f x ≠ f (x + Pi.single i 1)}
@@ -176,8 +190,8 @@ theorem influence_eq_dens_ne (i : ι) {f : (ι → ZMod 2) → ℝ} (hf : ∀ x,
   rcases hf x with hx | hx <;> rcases hf (x + Pi.single i 1) with hx' | hx' <;>
     norm_num [s, Set.indicator_apply, hx, hx']
 
-/-- For a sign-valued function, the influence of coordinate `i` is twice the density of the points
-where `f = -1` and flipping coordinate `i` gives the value `1`. -/
+/-- For a sign-valued function, the influence of coordinate {lean}`i` is twice the density of the
+points where $`f = -1` and flipping coordinate {lean}`i` gives the value $`1`. -/
 theorem influence_eq_two_mul_dens (i : ι) {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) :
     influence i f =
@@ -206,8 +220,8 @@ theorem influence_eq_two_mul_dens (i : ι) {f : (ι → ZMod 2) → ℝ}
 
 /-! ### Directional Laplacian and spectral formulas -/
 
-/-- **Spectral formula for the influence:** the influence of coordinate `i` is the sum of the
-squared Walsh coefficients on the sets containing `i`. -/
+/-- *Spectral formula for the influence:* the influence of coordinate {lean}`i` is the sum of the
+squared Walsh coefficients on the sets containing {lean}`i`. -/
 theorem influence_eq_sum_sq_walshCoeff (i : ι) (f : (ι → ZMod 2) → ℝ) :
     influence i f = ∑ S with i ∈ S, walshCoeff f S ^ 2 := by
   rw [influence_def, expect_sq_eq_sum_sq_walshCoeff]
@@ -216,7 +230,8 @@ theorem influence_eq_sum_sq_walshCoeff (i : ι) (f : (ι → ZMod 2) → ℝ) :
   rw [sum_filter]
   exact sum_congr rfl fun S _ ↦ by split_ifs <;> simp
 
-/-- The average of `f` against its directional Laplacian in direction `i` equals `influence i f`. -/
+/-- The average of {lean}`f` against its directional Laplacian in direction {lean}`i` equals
+{lean}`influence i f`. -/
 @[simp] theorem expect_mul_sub_add_single_div_two_eq_influence (i : ι)
     (f : (ι → ZMod 2) → ℝ) :
     𝔼 x, f x * ((f x - f (x + Pi.single i 1)) / 2) = influence i f := by
@@ -224,7 +239,7 @@ theorem influence_eq_sum_sq_walshCoeff (i : ι) (f : (ι → ZMod 2) → ℝ) :
   simp_rw [div_eq_inv_mul, ← smul_eq_mul (2 : ℝ)⁻¹,
     walshCoeff_half_smul_sub_add_single, mul_ite, mul_zero, ← sq, sum_filter]
 
-/-- **Spectral formula for the total influence:** the total influence is the sum of the squared
+/-- *Spectral formula for the total influence:* the total influence is the sum of the squared
 Walsh coefficients weighted by the sizes of the sets. -/
 theorem totalInfluence_eq_sum_card_mul_sq (f : (ι → ZMod 2) → ℝ) :
     totalInfluence f = ∑ S, (S.card : ℝ) * walshCoeff f S ^ 2 := by
@@ -232,7 +247,7 @@ theorem totalInfluence_eq_sum_card_mul_sq (f : (ι → ZMod 2) → ℝ) :
   rw [sum_comm' (s' := fun S ↦ S) (t' := univ) (by simp)]
   simp [sum_const, nsmul_eq_mul]
 
-/-- Every coordinate's influence is at most the variance of `f`. -/
+/-- Every coordinate's influence is at most the variance of {lean}`f`. -/
 theorem influence_le_variance (i : ι) (f : (ι → ZMod 2) → ℝ) :
     influence i f ≤ variance f := by
   rw [influence_eq_sum_sq_walshCoeff, variance_eq_sum_sq_walshCoeff]
@@ -246,10 +261,10 @@ section CubeDeriv
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- The **derivative** of `f` in direction `i`: half the difference between the values of `f` at
-the points obtained by setting coordinate `i` to `0` and to `1`. It does not depend on the
-coordinate `i` of its argument, and it equals `walsh {i} x` times the directional Laplacian
-`(2 : ℝ)⁻¹ • (f x - f (x + Pi.single i 1))`. -/
+/-- The *derivative* of {lean}`f` in direction {lean}`i`: half the difference between the values of
+{lean}`f` at the points obtained by setting coordinate {lean}`i` to $`0` and to $`1`. It does not
+depend on the coordinate {lean}`i` of its argument, and it equals {lean}`walsh {i} x` times the
+directional Laplacian {lean}`(2 : ℝ)⁻¹ • (f x - f (x + Pi.single i 1))`. -/
 noncomputable def cubeDeriv (i : ι) (f : (ι → ZMod 2) → E) (x : ι → ZMod 2) : E :=
   (2 : ℝ)⁻¹ • (f (Function.update x i 0) - f (Function.update x i 1))
 
@@ -259,7 +274,8 @@ lemma cubeDeriv_def (i : ι) (f : (ι → ZMod 2) → E) (x : ι → ZMod 2) :
   (rfl)
 
 omit [Fintype ι] in
-/-- The derivative in direction `i` does not depend on the coordinate `i` of its argument. -/
+/-- The derivative in direction {lean}`i` does not depend on the coordinate {lean}`i` of its
+argument. -/
 @[simp] lemma cubeDeriv_update (i : ι) (f : (ι → ZMod 2) → E) (x : ι → ZMod 2) (b : ZMod 2) :
     cubeDeriv i f (Function.update x i b) = cubeDeriv i f x := by
   simp [cubeDeriv_def]
@@ -298,8 +314,8 @@ omit [Fintype ι] in
   simp only [cubeDeriv_def, Pi.smul_apply, ← smul_sub, smul_comm c]
 
 omit [Fintype ι] in
-/-- The derivative in direction `i` is the directional Laplacian multiplied by the coordinate
-function `walsh {i}`. -/
+/-- The derivative in direction {lean}`i` is the directional Laplacian multiplied by the coordinate
+function {lean}`walsh {i}`. -/
 theorem cubeDeriv_eq_walsh_smul (i : ι) (f : (ι → ZMod 2) → E) (x : ι → ZMod 2) :
     cubeDeriv i f x = walsh {i} x • ((2 : ℝ)⁻¹ • (f x - f (x + Pi.single i 1))) := by
   have hx : x + Pi.single i 1 = Function.update x i (x i + 1) := by
@@ -313,8 +329,8 @@ theorem cubeDeriv_eq_walsh_smul (i : ι) (f : (ι → ZMod 2) → E) (x : ι →
     simp only [hx1, h, CharTwo.add_self_eq_zero, ZMod.val_one, pow_one, neg_one_smul,
       ← smul_neg, neg_sub]
 
-/-- The Walsh coefficient of the derivative in direction `i` at `S` is `walshCoeff f (insert i S)`
-if `i ∉ S`, and `0` if `i ∈ S`. -/
+/-- The Walsh coefficient of the derivative in direction {lean}`i` at {lean}`S` is
+{lean}`walshCoeff f (insert i S)` if $`i \notin S`, and $`0` if $`i \in S`. -/
 @[simp] theorem walshCoeff_cubeDeriv (i : ι) (f : (ι → ZMod 2) → E) (S : Finset ι) :
     walshCoeff (cubeDeriv i f) S = if i ∈ S then 0 else walshCoeff f (insert i S) := by
   have h : walshCoeff (cubeDeriv i f) S = walshCoeff
@@ -332,8 +348,8 @@ if `i ∉ S`, and `0` if `i ∈ S`. -/
 end CubeDeriv
 
 omit [Fintype ι] in
-/-- The derivative of a Walsh character `walsh S` in direction `i` is `walsh (S.erase i)` if
-`i ∈ S`, and `0` otherwise. -/
+/-- The derivative of a Walsh character {lean}`walsh S` in direction {lean}`i` is
+{lean}`walsh (S.erase i)` if $`i \in S`, and $`0` otherwise. -/
 @[simp] lemma cubeDeriv_walsh (i : ι) (S : Finset ι) :
     cubeDeriv i (walsh S) = if i ∈ S then walsh (S.erase i) else 0 := by
   ext x
@@ -344,12 +360,12 @@ omit [Fintype ι] in
     ring
   · simp
 
-/-- The mean square of the derivative in direction `i` is the influence of `i`. -/
+/-- The mean square of the derivative in direction {lean}`i` is the influence of {lean}`i`. -/
 @[simp] theorem expect_cubeDeriv_sq (i : ι) (f : (ι → ZMod 2) → ℝ) :
     𝔼 x, cubeDeriv i f x ^ 2 = influence i f := by
   simp [cubeDeriv_eq_walsh_smul, mul_pow, influence_def, div_eq_inv_mul]
 
-/-- The derivative in direction `i` vanishes exactly when `i` has influence `0`. -/
+/-- The derivative in direction {lean}`i` vanishes exactly when {lean}`i` has influence $`0`. -/
 theorem cubeDeriv_eq_zero_iff (i : ι) (f : (ι → ZMod 2) → ℝ) :
     cubeDeriv i f = 0 ↔ influence i f = 0 := by
   rw [← expect_cubeDeriv_sq, expect_eq_zero_iff_of_nonneg fun _ _ ↦ sq_nonneg _, funext_iff]
@@ -364,7 +380,7 @@ lemma abs_cubeDeriv_le (i : ι) {f : (ι → ZMod 2) → ℝ} {C : ℝ} (hf : �
     hf (Function.update x i 0), hf (Function.update x i 1)]
 
 omit [Fintype ι] in
-/-- The derivative of a sign-valued function has values in `{0, 1, -1}`. -/
+/-- The derivative of a sign-valued function has values in $`\{0, 1, -1\}`. -/
 lemma cubeDeriv_eq_zero_or_eq_one_or_eq_neg_one (i : ι) {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) (x : ι → ZMod 2) :
     cubeDeriv i f x = 0 ∨ cubeDeriv i f x = 1 ∨ cubeDeriv i f x = -1 := by
@@ -372,8 +388,8 @@ lemma cubeDeriv_eq_zero_or_eq_one_or_eq_neg_one (i : ι) {f : (ι → ZMod 2) �
   rcases hf (Function.update x i 0) with h0 | h0 <;>
     rcases hf (Function.update x i 1) with h1 | h1 <;> norm_num [h0, h1]
 
-/-- For a sign-valued function, the mean absolute value of the derivative in direction `i` is the
-influence of `i`. -/
+/-- For a sign-valued function, the mean absolute value of the derivative in direction {lean}`i` is
+the influence of {lean}`i`. -/
 theorem expect_abs_cubeDeriv (i : ι) {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     𝔼 x, |cubeDeriv i f x| = influence i f := by
   rw [← expect_cubeDeriv_sq]
@@ -382,15 +398,15 @@ theorem expect_abs_cubeDeriv (i : ι) {f : (ι → ZMod 2) → ℝ} (hf : ∀ x,
 
 /-! ### The Poincaré inequality -/
 
-/-- The total influence as a sum over the nonempty sets: the empty set has weight `0`. -/
+/-- The total influence as a sum over the nonempty sets: the empty set has weight $`0`. -/
 lemma totalInfluence_eq_sum_nonempty (f : (ι → ZMod 2) → ℝ) :
     totalInfluence f = ∑ S with S.Nonempty, (S.card : ℝ) * walshCoeff f S ^ 2 := by
   rw [totalInfluence_eq_sum_card_mul_sq, ← sum_filter_of_ne (p := Finset.Nonempty)]
   intro S _ hS
   exact ne_empty_iff_nonempty.1 fun h ↦ by simp [h] at hS
 
-/-- If all nonempty Walsh coefficients of `f` on sets of size less than `k` vanish, then
-`k * variance f ≤ totalInfluence f`. -/
+/-- If all nonempty Walsh coefficients of {lean}`f` on sets of size less than {lean}`k` vanish, then
+{lean}`k * variance f ≤ totalInfluence f`. -/
 theorem mul_variance_le_totalInfluence (k : ℕ) {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ S : Finset ι, 0 < S.card → S.card < k → walshCoeff f S = 0) :
     (k : ℝ) * variance f ≤ totalInfluence f := by
@@ -401,8 +417,8 @@ theorem mul_variance_le_totalInfluence (k : ℕ) {f : (ι → ZMod 2) → ℝ}
   · simp [hf S hpos hk]
   · exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (not_lt.1 hk)) (sq_nonneg _)
 
-/-- The squared Walsh coefficients of `f` on the sets of size greater than `k` add up to at most
-`totalInfluence f / (k + 1)`. -/
+/-- The squared Walsh coefficients of {lean}`f` on the sets of size greater than {lean}`k` add up to
+at most {lean}`totalInfluence f / (k + 1)`. -/
 theorem sum_lt_card_sq_walshCoeff_le_totalInfluence_div (k : ℕ) (f : (ι → ZMod 2) → ℝ) :
     ∑ S with k < #S, walshCoeff f S ^ 2 ≤ totalInfluence f / (k + 1) := by
   rw [le_div_iff₀ (by positivity), sum_mul, totalInfluence_eq_sum_card_mul_sq]
@@ -412,12 +428,12 @@ theorem sum_lt_card_sq_walshCoeff_le_totalInfluence_div (k : ℕ) (f : (ι → Z
   gcongr
   exact_mod_cast (mem_filter.1 hS).2
 
-/-- **The Poincaré inequality on the Boolean cube:** variance is at most total influence. -/
+/-- *The Poincaré inequality on the Boolean cube:* variance is at most total influence. -/
 theorem variance_le_totalInfluence (f : (ι → ZMod 2) → ℝ) :
     variance f ≤ totalInfluence f := by
   simpa using mul_variance_le_totalInfluence 1 (f := f) (fun S hpos hlt ↦ by omega)
 
-/-- Equality in the Poincaré inequality holds exactly when `f` has degree at most one. -/
+/-- Equality in the Poincaré inequality holds exactly when {lean}`f` has degree at most one. -/
 theorem variance_eq_totalInfluence_iff (f : (ι → ZMod 2) → ℝ) :
     variance f = totalInfluence f ↔ ∀ S : Finset ι, 2 ≤ S.card → walshCoeff f S = 0 := by
   rw [variance_eq_sum_sq_walshCoeff, totalInfluence_eq_sum_nonempty]

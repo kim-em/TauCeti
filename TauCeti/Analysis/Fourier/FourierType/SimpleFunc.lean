@@ -11,12 +11,14 @@ import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Function.SimpleFunc.PrescribedRange
 
+set_option doc.verso true
+
 /-!
 # Testing Fourier bounds on simple functions
 
 A Fourier bound on a complex Banach space can be checked on simple functions with finite measure
 support whose values come from a prescribed dense range. The Fourier integral is continuous
-under `L¹` approximation, and Fatou's lemma passes the estimate to the limit, including an
+under $`L^1` approximation, and Fatou's lemma passes the estimate to the limit, including an
 infinite target exponent.
 -/
 

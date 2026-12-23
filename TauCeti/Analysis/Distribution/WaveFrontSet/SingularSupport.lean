@@ -12,56 +12,64 @@ import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.PositiveDefinite.FourierAtom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection of the wave front set onto the singular support
 
-The *singular support* `Distribution.singularSupport T` of a distribution `T` on an open set `Ω`,
-defined in `TauCeti.Analysis.Distribution.SingularSupport`, consists of the points of `Ω` near
-which `T` is not a smooth function. The wave front set refines the singular support by recording
-the directions of the singularities. This file proves that it forgets nothing more: the projection
-of the wave front set of a complex distribution onto the base is exactly its singular support
-(`Distribution.fst_image_waveFrontSet`, Hörmander I, Proposition 8.1.3). Over a point at which
-`T` is smooth there is no wave front set, by
-`Distribution.isMicrolocallySmoothAt_of_apply_eq_integral`. The converse has two steps.
+The _singular support_ $`\operatorname{singularSupport}(T)` of a distribution $`T` on an open set
+$`\Omega`, defined in {module}`TauCeti.Analysis.Distribution.SingularSupport`, consists of the
+points of $`\Omega` near which $`T` is not a smooth function. The wave front set refines the
+singular support by recording the directions of the singularities. This file proves that it forgets
+nothing more: the projection of the wave front set of a complex distribution onto the base is
+exactly its singular support ({forward}`Distribution.fst_image_waveFrontSet`, Hörmander I,
+Proposition 8.1.3). Over a point at which $`T` is smooth there is no wave front set, by
+{name}`Distribution.isMicrolocallySmoothAt_of_apply_eq_integral`. The converse has two steps.
 
-* **Compactness of the sphere of directions.** If `T` is microlocally smooth at `(x, ξ)` for every
-  `ξ ≠ 0`, then finitely many of the open cones provided by
-  `Distribution.IsMicrolocallySmoothAt.exists_nhds_cone` cover the unit sphere. So there is one
-  neighbourhood `U` of `x` such that the localized Fourier transform of `T` decays rapidly in
-  *every* direction for every cutoff supported in `U`
-  (`Distribution.exists_nhds_forall_decay_of_forall_isMicrolocallySmoothAt`).
-* **Fourier inversion.** If the localized Fourier transform `F = localFourier T χ` decays rapidly
-  on all of `E`, then `T` is a smooth function wherever `χ = 1`
-  (`Distribution.exists_contDiff_apply_eq_integral_of_forall_decay`). Choose a full lattice `L`
-  none of whose nonzero translates of `tsupport χ` meet it. A real test function `φ` supported
-  where `χ = 1` is the sum, in the topology of smooth functions supported in `tsupport χ`, of its
-  Fourier series `∑ m : L^∨, (covolume L)⁻¹ 𝓕 φ (m) χ e_m` in the modulated cutoffs `χ e_m`
-  (`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`). Pairing with `T` gives
-  `T φ = ∑ m, (covolume L)⁻¹ 𝓕 φ (m) F (-m)`
-  (`Distribution.hasSum_fourier_ofReal_mul_localFourier`). Writing out `𝓕 φ (m)` as an integral
-  and exchanging sum and integral, this is `∫ φ • f` for the lattice Fourier series
-  `f y = ∑ m, (covolume L)⁻¹ F (-m) exp (-2πi ⟪y, m⟫)`, which is smooth because its coefficients
-  decay rapidly. Working with a series rather than with the Fourier integral avoids integrating
-  test-function-valued maps against `T`.
+* *Compactness of the sphere of directions.* If $`T` is microlocally smooth at $`(x, \xi)` for every
+  $`\xi \ne 0`, then finitely many of the open cones provided by
+  {name}`Distribution.IsMicrolocallySmoothAt.exists_nhds_cone` cover the unit sphere. So there is
+  one neighbourhood $`U` of $`x` such that the localized Fourier transform of $`T` decays rapidly in
+  _every_ direction for every cutoff supported in $`U`
+  ({forward}`Distribution.exists_nhds_forall_decay_of_forall_isMicrolocallySmoothAt`).
+* *Fourier inversion.* If the localized Fourier transform
+  $`F = \operatorname{localFourier}(T, \chi)` decays rapidly on all of $`E`, then $`T` is a smooth
+  function wherever $`\chi = 1`
+  ({forward}`Distribution.exists_contDiff_apply_eq_integral_of_forall_decay`). Choose a full lattice
+  $`L` none of whose nonzero translates of $`\operatorname{tsupport}(\chi)` meet it. A real test
+  function $`\varphi` supported where $`\chi = 1` is the sum, in the topology of smooth functions
+  supported in $`\operatorname{tsupport}(\chi)`, of its Fourier series
+  $`\sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F} \varphi(m) \, \chi e_m` in the
+  modulated cutoffs $`\chi e_m` ({name}`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`).
+  Pairing with $`T` gives
+  $`T(\varphi) = \sum_m \operatorname{covolume}(L)^{-1} \mathcal{F} \varphi(m) \, F(-m)`
+  ({name}`Distribution.hasSum_fourier_ofReal_mul_localFourier`). Writing out
+  $`\mathcal{F} \varphi (m)` as an integral and exchanging sum and integral, this is
+  $`\int \varphi \bullet f` for the lattice Fourier series
+  $`f(y) = \sum_m \operatorname{covolume}(L)^{-1} F(-m) \exp(-2\pi i \langle y, m \rangle)`, which
+  is smooth because its coefficients decay rapidly. Working with a series rather than with the
+  Fourier integral avoids integrating test-function-valued maps against $`T`.
 
 ## Main declarations
 
-* `Distribution.exists_nhds_forall_decay_of_forall_isMicrolocallySmoothAt` and
-  `Distribution.exists_contDiff_apply_eq_integral_of_forall_decay`: the two steps above.
-* `Distribution.notMem_singularSupport_iff_forall_isMicrolocallySmoothAt`: `T` is smooth near a
-  point of `Ω` exactly when it is microlocally smooth there in every nonzero direction.
-* `Distribution.fst_image_waveFrontSet`: the projection of the wave front set is the singular
-  support.
-* `Distribution.singularSupport_eq_empty_iff_waveFrontSet_eq_empty`: a complex distribution has
-  empty singular support exactly when it has empty wave front set.
-* `Distribution.singularSupport_delta`: the singular support of the point mass at `x₀` is `{x₀}`.
+* {forward}`Distribution.exists_nhds_forall_decay_of_forall_isMicrolocallySmoothAt` and
+  {forward}`Distribution.exists_contDiff_apply_eq_integral_of_forall_decay`: the two steps above.
+* {forward}`Distribution.notMem_singularSupport_iff_forall_isMicrolocallySmoothAt`: $`T` is smooth
+  near a point of $`\Omega` exactly when it is microlocally smooth there in every nonzero direction.
+* {forward}`Distribution.fst_image_waveFrontSet`: the projection of the wave front set is the
+  singular support.
+* {forward}`Distribution.singularSupport_eq_empty_iff_waveFrontSet_eq_empty`: a complex distribution
+  has empty singular support exactly when it has empty wave front set.
+* {forward}`Distribution.singularSupport_delta`: the singular support of the point mass at $`x_0` is
+  $`\{x_0\}`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §2.2 (singular support) and Proposition 8.1.3.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, Lecture I, §7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, Lecture I, §7.
 -/
 
 public section
@@ -79,9 +87,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 /-! ### Rapid decay in every direction -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Compactness of the sphere of directions.** If `T` is microlocally smooth at `(x, ξ)` for
-every `ξ ≠ 0`, then there is a neighbourhood `U` of `x` such that for every cutoff `ψ` supported in
-`U` the localized Fourier transform of `T` decays rapidly on all of `E`. -/
+/-- *Compactness of the sphere of directions.* If {lean}`T` is microlocally smooth at $`(x, \xi)`
+for every $`\xi \ne 0`, then there is a neighbourhood $`U` of {lean}`x` such that for every cutoff
+$`\psi` supported in $`U` the localized Fourier transform of {lean}`T` decays rapidly on all of
+{lean}`E`. -/
 theorem exists_nhds_forall_decay_of_forall_isMicrolocallySmoothAt {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : ∀ ξ, ξ ≠ 0 → T.IsMicrolocallySmoothAt x ξ) :
     ∃ U ∈ 𝓝 x, ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U →
@@ -102,9 +111,10 @@ theorem exists_nhds_forall_decay_of_forall_isMicrolocallySmoothAt {T : 𝓓'(Ω,
 
 /-! ### Fourier inversion for a rapidly decreasing localized Fourier transform -/
 
-/-- **Fourier inversion for a rapidly decreasing localized Fourier transform.** If the localized
-Fourier transform of `T` with cutoff `χ` decays rapidly on all of `E`, there is a smooth function
-`f` such that `T φ = ∫ φ • f` for every real test function `φ` on whose support `χ = 1`. -/
+/-- *Fourier inversion for a rapidly decreasing localized Fourier transform.* If the localized
+Fourier transform of {lean}`T` with cutoff {lean}`χ` decays rapidly on all of {lean}`E`, there is a
+smooth function $`f` such that $`T(\varphi) = \int \varphi \bullet f` for every real test function
+$`\varphi` on whose support $`\chi = 1`. -/
 theorem exists_contDiff_apply_eq_integral_of_forall_decay {T : 𝓓'(Ω, ℂ)} {χ : 𝓓(Ω, ℂ)}
     (hdecay : ∀ N : ℕ, ∃ C, ∀ η, (1 + ‖η‖) ^ N * ‖T.localFourier χ η‖ ≤ C) :
     ∃ f : E → ℂ, ContDiff ℝ ∞ f ∧
@@ -158,8 +168,8 @@ theorem exists_contDiff_apply_eq_integral_of_forall_decay {T : 𝓓'(Ω, ℂ)} {
 
 /-! ### The projection of the wave front set -/
 
-/-- A complex distribution is a smooth function near a point `x ∈ Ω` exactly when it is
-microlocally smooth at `x` in every nonzero direction. -/
+/-- A complex distribution is a smooth function near a point $`x \in \Omega` exactly when it is
+microlocally smooth at {lean}`x` in every nonzero direction. -/
 theorem notMem_singularSupport_iff_forall_isMicrolocallySmoothAt {T : 𝓓'(Ω, ℂ)} {x : E}
     (hx : x ∈ Ω) :
     x ∉ T.singularSupport ↔ ∀ ξ, ξ ≠ 0 → T.IsMicrolocallySmoothAt x ξ := by
@@ -174,7 +184,7 @@ theorem notMem_singularSupport_iff_forall_isMicrolocallySmoothAt {T : 𝓓'(Ω, 
   intro y hy
   simp [hV1 (hφ (subset_tsupport _ hy))]
 
-/-- **The projection of the wave front set is the singular support** (Hörmander I,
+/-- *The projection of the wave front set is the singular support* (Hörmander I,
 Proposition 8.1.3). -/
 theorem fst_image_waveFrontSet (T : 𝓓'(Ω, ℂ)) :
     Prod.fst '' T.waveFrontSet = T.singularSupport := by
@@ -196,7 +206,8 @@ theorem singularSupport_eq_empty_iff_waveFrontSet_eq_empty {T : 𝓓'(Ω, ℂ)} 
     T.singularSupport = ∅ ↔ T.waveFrontSet = ∅ := by
   rw [← fst_image_waveFrontSet, image_eq_empty]
 
-/-- The singular support of the complex point mass at `x₀ ∈ Ω` is `{x₀}`, for `E` nontrivial. -/
+/-- The singular support of the complex point mass at $`x_0 \in \Omega` is $`\{x_0\}`, for {lean}`E`
+nontrivial. -/
 theorem singularSupport_delta [Nontrivial E] {x₀ : E} (hx₀ : x₀ ∈ Ω) :
     (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).singularSupport = {x₀} := by
   rw [← fst_image_waveFrontSet, waveFrontSet_delta hx₀]

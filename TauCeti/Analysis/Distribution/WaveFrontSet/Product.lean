@@ -14,137 +14,162 @@ import TauCeti.Analysis.Distribution.TestFunction.FourierAtom
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.Normed.Module.OppositeCones
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of distributions under the wave front condition
 
-Two distributions cannot be multiplied in general: the product `δ₀ · δ₀` has no meaning.
-Hörmander's criterion (Hörmander I, Theorem 8.2.10) says that the product of `S` and `T` exists
-near a point `x` when no covector `(x, ξ)` of the wave front set of `S` is the negative of a
-covector `(x, -ξ)` of the wave front set of `T`. The reason is the convolution formula
-`(φ² S T)^ = (φ S)^ * (φ T)^` for a cutoff `φ`: the localized Fourier transform
-`η ↦ S (φ e_η)` decays rapidly away from the directions of the wave front set of `S` over the
-support of `φ`, that of `T` away from the directions of `WF(T)`, and the condition says that in
-every direction `η` one of the two factors `S (φ e_η)` and `T (φ e_(-η))` decays rapidly.
+Two distributions cannot be multiplied in general: the product $`\delta_0 \cdot \delta_0` has no
+meaning. Hörmander's criterion (Hörmander I, Theorem 8.2.10) says that the product of $`S` and $`T`
+exists near a point $`x` when no covector $`(x, \xi)` of the wave front set of $`S` is the negative
+of a covector $`(x, -\xi)` of the wave front set of $`T`. The reason is the convolution formula
+$`(\varphi^2 S T)^\wedge = (\varphi S)^\wedge * (\varphi T)^\wedge` for a cutoff $`\varphi`: the
+localized Fourier transform $`\eta \mapsto S(\varphi e_\eta)` decays rapidly away from the
+directions of the wave front set of $`S` over the support of $`\varphi`, that of $`T` away from the
+directions of $`\operatorname{WF}(T)`, and the condition says that in every direction $`\eta` one of
+the two factors $`S(\varphi e_\eta)` and $`T (\varphi e_{-\eta})` decays rapidly.
 
 The wave front condition and its Fourier estimates are developed in
-`TauCeti.Analysis.Distribution.WaveFrontSet.Product.NoOppositeCovectors`.
-This file constructs the product `φ² S T` of the cut-off distributions and glues these into the
-product `S T` on `Ω`. Write
-`NoOppositeCovectorsOn S T K` (`Distribution.NoOppositeCovectorsOn`) when there are no covectors
-`(x, ξ)` of `WF(S)` and `(y, -ξ)` of `WF(T)` over points `x, y ∈ K`. If this holds over the support
-of `φ`, then `Distribution.cutoffProduct S T φ h` is the distribution
+{module}`TauCeti.Analysis.Distribution.WaveFrontSet.Product.NoOppositeCovectors`. This file
+constructs the product $`\varphi^2 S T` of the cut-off distributions and glues these into the
+product $`S T` on $`\Omega`. Write $`\operatorname{NoOppositeCovectorsOn}(S, T, K)`
+({name}`Distribution.NoOppositeCovectorsOn`) when there are no covectors $`(x, \xi)` of
+$`\operatorname{WF}(S)` and $`(y, -\xi)` of $`\operatorname{WF}(T)` over points $`x, y \in K`. If
+this holds over the support of $`\varphi`, then {forward}`Distribution.cutoffProduct` applied to S,
+T, φ and h is the distribution
 
-`ψ ↦ ∫ S (φ e_η) T (ψ φ e_(-η)) dη`,
+$`\psi \mapsto \int S(\varphi e_\eta)\, T(\psi \varphi e_{-\eta})\, d\eta`,
 
-with `e_η x = 𝐞 (-⟪x, η⟫)` and `η ↦ T (φ e_η)` the localized Fourier transform
-`Distribution.localFourier`. The integral converges absolutely
-(`Distribution.NoOppositeCovectorsOn.exists_integrable_and_norm_integral_le`), with a bound by
-finitely many derivatives of `ψ`, so that `cutoffProduct` is continuous. The pointwise
-condition of Hörmander implies the uniform one on a neighbourhood
-(`Distribution.exists_mem_nhds_noOppositeCovectorsOn`), and a distribution without wave front set
-over `K` satisfies it against every other distribution
-(`Distribution.noOppositeCovectorsOn_of_forall_notMem_waveFrontSet_right`), for instance a smooth
-function (`Distribution.noOppositeCovectorsOn_of_apply_eq_integral_right`).
+with $`e_\eta(x) = \mathbf{e}(-\langle x, \eta \rangle)` and $`\eta \mapsto T(\varphi e_\eta)` the
+localized Fourier transform {name}`Distribution.localFourier`. The integral converges absolutely
+({name}`Distribution.NoOppositeCovectorsOn.exists_integrable_and_norm_integral_le`), with a bound by
+finitely many derivatives of $`\psi`, so that
+{forward (full := Distribution.cutoffProduct)}`cutoffProduct` is continuous. The pointwise condition
+of Hörmander implies the uniform one on a neighbourhood
+({name}`Distribution.exists_mem_nhds_noOppositeCovectorsOn`), and a distribution without wave front
+set over $`K` satisfies it against every other distribution
+({name}`Distribution.noOppositeCovectorsOn_of_forall_notMem_waveFrontSet_right`), for instance a
+smooth function ({name}`Distribution.noOppositeCovectorsOn_of_apply_eq_integral_right`).
 
-The product extends multiplication by smooth functions in either factor: if `T` coincides near the
-support of `φ` with a smooth function `g`, then `φ² S T` is the distribution `ψ ↦ S (ψ φ² g)`
-(`Distribution.cutoffProduct_apply_of_apply_eq_integral_right`), and symmetrically in `S`
-(`Distribution.cutoffProduct_apply_of_apply_eq_integral_left`). Both rest on Fourier inversion for
-cut-off distributions, `∫ 𝓕⁻ f η T (φ e_η) dη = T (φ f)`
-(`Distribution.integral_fourierInv_mul_localFourier`). For the point mass, the condition fails at
-its point in every positive dimension (`Distribution.not_noOppositeCovectorsOn_delta_delta`), so
-`δ₀ · δ₀` is not covered.
+The product extends multiplication by smooth functions in either factor: if $`T` coincides near the
+support of $`\varphi` with a smooth function $`g`, then $`\varphi^2 S T` is the distribution
+$`\psi \mapsto S(\psi \varphi^2 g)`
+({forward}`Distribution.cutoffProduct_apply_of_apply_eq_integral_right`), and symmetrically in $`S`
+({forward}`Distribution.cutoffProduct_apply_of_apply_eq_integral_left`). Both rest on Fourier
+inversion for cut-off distributions,
+$`\int \mathcal{F}^-(f)(\eta)\, T(\varphi e_\eta)\, d\eta = T(\varphi f)`
+({name}`Distribution.integral_fourierInv_mul_localFourier`). For the point mass, the condition fails
+at its point in every positive dimension
+({name}`Distribution.not_noOppositeCovectorsOn_delta_delta`), so $`\delta_0 \cdot \delta_0` is not
+covered.
 
 The wave front set of the product lies in the sums of the frequencies of the factors. Writing
-`Σ_K(S)` for the frequencies of `WF(S)` over `K`, pooled over all points of `K`,
+$`\Sigma_K(S)` for the frequencies of $`\operatorname{WF}(S)` over $`K`, pooled over all points of
+$`K`,
 
-`WF(φ² S T) ⊆ supp φ × ((Σ_K(S) ∪ {0}) + (Σ_K(T) ∪ {0}))`, with `K = supp φ`
+$`\operatorname{WF}(\varphi^2 S T) \subseteq \operatorname{supp}(\varphi) \times ((\Sigma_K(S) \cup \{0\}) + (\Sigma_K(T) \cup \{0\}))`,
+with $`K = \operatorname{supp}(\varphi)`
 
-(`Distribution.waveFrontSet_cutoffProduct_subset`). This is a cut-off analogue of Hörmander I,
-Theorem 8.2.10, and its proof follows Hörmander's; it is not pointwise, since the frequencies of
-`WF(S)` and `WF(T)` added here may come from different points of `supp φ`. The pointwise bound
-for the glued product is deduced from it below.
+({forward}`Distribution.waveFrontSet_cutoffProduct_subset`). This is a cut-off analogue of Hörmander
+I, Theorem 8.2.10, and its proof follows Hörmander's; it is not pointwise, since the frequencies of
+$`\operatorname{WF}(S)` and $`\operatorname{WF}(T)` added here may come from different points of
+$`\operatorname{supp}(\varphi)`. The pointwise bound for the glued product is deduced from it below.
 
 The proof starts from the convolution formula
-`(χ φ² S T)^(ζ) = ∫ S (φ e_η) T (χ φ e_(ζ - η)) dη` (`Distribution.localFourier_cutoffProduct`).
-Thicken `Σ_K(S)` and `Σ_K(T)` to open cones `U₁` and `U₂`, off which the two factors decay
-rapidly (`TauCeti.exists_cones_of_notMem_add`). If `ζ` lies in a small cone around a frequency
-outside the sum, then for each `η` at most one of `η ∈ U₁` and `ζ - η ∈ U₂` holds, and the
-decaying factor is evaluated at a frequency comparable to `ζ`, so the convolution decays
-(`TauCeti.exists_one_add_norm_pow_mul_norm_integral_mul_le`). This rests on the fact that
-`Σ_K(S)` and `Σ_K(T)`, together with `0`, are closed
-(`Distribution.isClosed_insert_zero_image_snd_waveFrontSet_inter`) cones without opposite
-directions, so that their sum is closed (`TauCeti.isClosed_add_of_forall_neg_mem_imp_eq_zero`).
-The same bound holds with any such closed cones in place of `Σ_K(S)` and `Σ_K(T)`
-(`Distribution.waveFrontSet_cutoffProduct_subset_of_cones`). This is a cut-off analogue, with one
-pair of cones over all of `supp φ`, of Brouder, Dang and Hélein, Theorem 6.1, whose cones are
-taken at each point.
+$`(\chi \varphi^2 S T)^\wedge(\zeta) = \int S(\varphi e_\eta)\, T(\chi \varphi e_{\zeta - \eta})\, d\eta`
+({forward}`Distribution.localFourier_cutoffProduct`). Thicken $`\Sigma_K(S)` and $`\Sigma_K(T)` to
+open cones $`U_1` and $`U_2`, off which the two factors decay rapidly
+({name}`TauCeti.exists_cones_of_notMem_add`). If $`\zeta` lies in a small cone around a frequency
+outside the sum, then for each $`\eta` at most one of $`\eta \in U_1` and $`\zeta - \eta \in U_2`
+holds, and the decaying factor is evaluated at a frequency comparable to $`\zeta`, so the
+convolution decays ({name}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_mul_le`). This rests on
+the fact that $`\Sigma_K(S)` and $`\Sigma_K(T)`, together with $`0`, are closed
+({name}`Distribution.isClosed_insert_zero_image_snd_waveFrontSet_inter`) cones without opposite
+directions, so that their sum is closed
+({name}`TauCeti.isClosed_add_of_forall_neg_mem_imp_eq_zero`). The same bound holds with any such
+closed cones in place of $`\Sigma_K(S)` and $`\Sigma_K(T)`
+({forward}`Distribution.waveFrontSet_cutoffProduct_subset_of_cones`). This is a cut-off analogue,
+with one pair of cones over all of $`\operatorname{supp}(\varphi)`, of Brouder, Dang and Hélein,
+Theorem 6.1, whose cones are taken at each point.
 
-The cut-off products glue to the product `S T` on all of `Ω`. The key identity moves a Schwartz
-multiplier `a` from one factor to the other,
-`∫ S (a φ e_η) T (g e_(-η)) dη = ∫ S (φ e_η) T (a g e_(-η)) dη`
-(`Distribution.NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq`): writing `a`
-as the Fourier integral of `𝓕⁻ a` on both sides gives the same absolutely convergent double
-integral. Hence on a test function `ψ` supported where `φ = 1`, the value `(φ² S T) ψ` is
-`∫ S (χ e_η) T (ψ e_(-η)) dη` for any real cutoff `χ` equal to one on `tsupport ψ` and supported
-where `φ = 1` (`Distribution.cutoffProduct_apply_eq_integral`), and so does not depend on `φ`
-(`Distribution.cutoffProduct_congr`). If Hörmander's condition holds at every point, the local
-products glue (`Distribution.existsUnique_gluing`) to `Distribution.product S T h`, characterized
-by agreeing with `φ² S T` where `φ = 1` (`Distribution.product_apply_of_eventuallyEq_one`,
-`Distribution.eq_product_iff`).
+The cut-off products glue to the product $`S T` on all of $`\Omega`. The key identity moves a
+Schwartz multiplier $`a` from one factor to the other,
+$`\int S(a \varphi e_\eta)\, T(g e_{-\eta})\, d\eta = \int S(\varphi e_\eta)\, T(a g e_{-\eta})\, d\eta`
+({forward}`Distribution.NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq`):
+writing $`a` as the Fourier integral of $`\mathcal{F}^- a` on both sides gives the same absolutely
+convergent double integral. Hence on a test function $`\psi` supported where $`\varphi = 1`, the
+value $`(\varphi^2 S T) \psi` is $`\int S(\chi e_\eta)\, T(\psi e_{-\eta})\, d\eta` for any real
+cutoff $`\chi` equal to one on $`\operatorname{tsupport}(\psi)` and supported where $`\varphi = 1`
+({forward}`Distribution.cutoffProduct_apply_eq_integral`), and so does not depend on $`\varphi`
+({forward}`Distribution.cutoffProduct_congr`). If Hörmander's condition holds at every point, the
+local products glue ({name}`Distribution.existsUnique_gluing`) to the product
+{forward}`Distribution.product` of $`S` and $`T`,
+characterized by agreeing with $`\varphi^2 S T` where $`\varphi = 1`
+({forward}`Distribution.product_apply_of_eventuallyEq_one`, {forward}`Distribution.eq_product_iff`).
 
 The wave front set of the glued product obeys Hörmander's pointwise bound
 
-`WF(S T) ⊆ {(x, ξ + η) | ξ ∈ Σ_x(S) ∪ {0}, η ∈ Σ_x(T) ∪ {0}}`
+$`\operatorname{WF}(S T) \subseteq \{(x, \xi + \eta) \mid \xi \in \Sigma_x(S) \cup \{0\}, \eta \in \Sigma_x(T) \cup \{0\}\}`
 
-(`Distribution.waveFrontSet_product_subset`), where both frequencies now come from the same point
-`x`. Near `x` the product is a cut-off product `φ² S T`, and the cut-off bound applies with
-`supp φ` small: the frequencies of `WF(S)` over points near `x` stay close to the directions of
-`Σ_x(S)` (`Distribution.eventually_forall_mem_waveFrontSet_imp_mem`), and likewise for `T`, so a
-frequency `ζ` off the pointwise sum is also off the sum pooled over a small neighbourhood of `x`,
-by the cone geometry of `TauCeti.exists_cones_of_notMem_add`. In particular the product is smooth
-wherever both factors are (`Distribution.singularSupport_product_subset`).
+({forward}`Distribution.waveFrontSet_product_subset`), where both frequencies now come from the same
+point $`x`. Near $`x` the product is a cut-off product $`\varphi^2 S T`, and the cut-off bound
+applies with $`\operatorname{supp}(\varphi)` small: the frequencies of $`\operatorname{WF}(S)` over
+points near $`x` stay close to the directions of $`\Sigma_x(S)`
+({name}`Distribution.eventually_forall_mem_waveFrontSet_imp_mem`), and likewise for $`T`, so a
+frequency $`\zeta` off the pointwise sum is also off the sum pooled over a small neighbourhood of
+$`x`, by the cone geometry of {name}`TauCeti.exists_cones_of_notMem_add`. In particular the product
+is smooth wherever both factors are ({forward}`Distribution.singularSupport_product_subset`).
 
 ## Main declarations
 
-* `Distribution.cutoffProduct S T φ h`: the product `φ² S T`, with `cutoffProduct_apply`.
-* `Distribution.cutoffProduct_add_left`, `Distribution.cutoffProduct_smul_left`,
-  `Distribution.cutoffProduct_add_right`, `Distribution.cutoffProduct_smul_right`: bilinearity.
-* `Distribution.dsupport_cutoffProduct_subset`: the support lies in `supp φ ∩ supp T`.
-* `Distribution.cutoffProduct_apply_of_apply_eq_integral_right`,
-  `Distribution.cutoffProduct_apply_of_apply_eq_integral_left`: agreement with multiplication by
-  a smooth function.
-* `Distribution.complexPairing_cutoffProduct`, `Distribution.localFourier_cutoffProduct`: the
-  product on complex test functions, and its localized Fourier transforms as convolutions.
-* `Distribution.waveFrontSet_cutoffProduct_subset_of_cones`,
-  `Distribution.waveFrontSet_cutoffProduct_subset`: the wave front set of the product.
-* `Distribution.NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq`: a Schwartz
-  multiplier moves across the product integral.
-* `Distribution.cutoffProduct_apply_eq_integral`, `Distribution.cutoffProduct_congr`: where `φ = 1`,
-  the product `φ² S T` does not depend on `φ`.
-* `Distribution.product S T h`: the product of `S` and `T` under Hörmander's condition at every
-  point, with `product_apply_of_eventuallyEq_one` and the characterization `eq_product_iff`.
-* `Distribution.product_add_left`, `Distribution.product_smul_left`,
-  `Distribution.product_add_right`, `Distribution.product_smul_right`: bilinearity.
-* `Distribution.cutoffProduct_comm`, `Distribution.product_comm`: commutativity.
-* `Distribution.dsupport_product_subset`: the support lies in `supp S ∩ supp T`.
-* `Distribution.product_apply_of_apply_eq_integral_right`,
-  `Distribution.product_apply_of_apply_eq_integral_left`, `Distribution.ofFun_product`,
-  `Distribution.product_ofFun`: the product with a smooth function is multiplication by that
-  function.
-* `Distribution.smulLeftCLMOfContDiffOn_product`, `Distribution.product_smulLeftCLMOfContDiffOn`:
-  multiplying either factor by a smooth function multiplies the product by it,
-  `(g S) T = g (S T) = S (g T)`.
-* `Distribution.waveFrontSet_product_subset`: Hörmander's pointwise bound for the wave front set
-  of the product.
-* `Distribution.singularSupport_product_subset`: the singular support of `S T` lies in the union
-  of the singular supports of `S` and `T`.
-* `Distribution.mapCLM_conj_product`: conjugation commutes with the product.
+* {forward}`Distribution.cutoffProduct` applied to S, T, φ and h: the product $`\varphi^2 S T`, with
+  {forward (full := Distribution.cutoffProduct_apply)}`cutoffProduct_apply`.
+* {forward}`Distribution.cutoffProduct_add_left`, {forward}`Distribution.cutoffProduct_smul_left`,
+  {forward}`Distribution.cutoffProduct_add_right`, {forward}`Distribution.cutoffProduct_smul_right`:
+  bilinearity.
+* {forward}`Distribution.dsupport_cutoffProduct_subset`: the support lies in
+  $`\operatorname{supp}(\varphi) \cap \operatorname{supp}(T)`.
+* {forward}`Distribution.cutoffProduct_apply_of_apply_eq_integral_right`,
+  {forward}`Distribution.cutoffProduct_apply_of_apply_eq_integral_left`: agreement with
+  multiplication by a smooth function.
+* {forward}`Distribution.complexPairing_cutoffProduct`,
+  {forward}`Distribution.localFourier_cutoffProduct`: the product on complex test functions, and its
+  localized Fourier transforms as convolutions.
+* {forward}`Distribution.waveFrontSet_cutoffProduct_subset_of_cones`,
+  {forward}`Distribution.waveFrontSet_cutoffProduct_subset`: the wave front set of the product.
+* {forward}`Distribution.NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq`: a
+  Schwartz multiplier moves across the product integral.
+* {forward}`Distribution.cutoffProduct_apply_eq_integral`,
+  {forward}`Distribution.cutoffProduct_congr`: where $`\varphi = 1`, the product $`\varphi^2 S T`
+  does not depend on $`\varphi`.
+* {forward}`Distribution.product` applied to S, T and h: the product of $`S` and $`T` under
+  Hörmander's condition at every point, with
+  {forward (full := Distribution.product_apply_of_eventuallyEq_one)}`product_apply_of_eventuallyEq_one`
+  and the characterization {forward (full := Distribution.eq_product_iff)}`eq_product_iff`.
+* {forward}`Distribution.product_add_left`, {forward}`Distribution.product_smul_left`,
+  {forward}`Distribution.product_add_right`, {forward}`Distribution.product_smul_right`:
+  bilinearity.
+* {forward}`Distribution.cutoffProduct_comm`, {forward}`Distribution.product_comm`: commutativity.
+* {forward}`Distribution.dsupport_product_subset`: the support lies in
+  $`\operatorname{supp}(S) \cap \operatorname{supp}(T)`.
+* {forward}`Distribution.product_apply_of_apply_eq_integral_right`,
+  {forward}`Distribution.product_apply_of_apply_eq_integral_left`,
+  {forward}`Distribution.ofFun_product`, {forward}`Distribution.product_ofFun`: the product with a
+  smooth function is multiplication by that function.
+* {forward}`Distribution.smulLeftCLMOfContDiffOn_product`,
+  {forward}`Distribution.product_smulLeftCLMOfContDiffOn`: multiplying either factor by a smooth
+  function multiplies the product by it, $`(g S) T = g (S T) = S (g T)`.
+* {forward}`Distribution.waveFrontSet_product_subset`: Hörmander's pointwise bound for the wave
+  front set of the product.
+* {forward}`Distribution.singularSupport_product_subset`: the singular support of $`S T` lies in the
+  union of the singular supports of $`S` and $`T`.
+* {forward}`Distribution.mapCLM_conj_product`: conjugation commutes with the product.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10 and its proof (the product of distributions and its wave front
   set); the cut-off bounds are non-pointwise analogues, and the bound for the glued product is
   Hörmander's.
@@ -170,16 +195,17 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-! ### The product -/
 
-/-- The integrand `η ↦ S (φ e_η) T (ψ φ e_(-η))` of the product `φ² S T` is integrable. -/
+/-- The integrand $`\eta \mapsto S(\varphi e_\eta)\, T(\psi \varphi e_{-\eta})` of the product
+$`\varphi^2 S T` is integrable. -/
 private theorem NoOppositeCovectorsOn.integrable_localFourier_mul_localFourier_smulLeftCLM
     {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ)) (ψ : 𝓓(Ω, ℝ)) :
     Integrable fun η ↦
       S.localFourier φ η * T.localFourier (TestFunction.smulLeftCLM _ _ _ ⇑ψ φ) (-η) :=
   h.integrable_localFourier_mul_localFourier (tsupport_smulLeftCLM_subset_right _ φ)
 
-/-- On real test functions `ψ` supported in a compact set `K`, the integral
-`∫ S (φ e_η) T (ψ φ e_(-η)) dη` defining `φ² S T` is bounded by finitely many of the seminorms
-of `ψ`. -/
+/-- On real test functions $`\psi` supported in a compact set {lean}`K`, the integral
+$`\int S(\varphi e_\eta)\, T(\psi \varphi e_{-\eta})\, d\eta` defining $`\varphi^2 S T` is bounded
+by finitely many of the seminorms of $`\psi`. -/
 private theorem NoOppositeCovectorsOn.exists_norm_integral_le_seminorm {φ : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) {K : Compacts E} (hK : (K : Set E) ⊆ Ω) :
     ∃ (r : ℕ) (C : ℝ≥0), ∀ f : 𝓓_{K}(E, ℝ), ‖∫ η, S.localFourier φ η *
@@ -204,14 +230,15 @@ private theorem NoOppositeCovectorsOn.exists_norm_integral_le_seminorm {φ : �
   rw [Real.coe_toNNReal _ (by positivity)]
   exact hbound.trans_eq (by ring)
 
-/-- **The product of cut-off distributions** `φ² S T`, for distributions `S` and `T` without
-opposite covectors over the support of the cutoff `φ` (Hörmander I, Theorem 8.2.10): the
-distribution
+/-- *The product of cut-off distributions* $`\varphi^2 S T`, for distributions {lean}`S` and
+{lean}`T` without opposite covectors over the support of the cutoff {lean}`φ` (Hörmander I, Theorem
+8.2.10): the distribution
 
-`ψ ↦ ∫ S (φ e_η) T (ψ φ e_(-η)) dη`,
+$`\psi \mapsto \int S(\varphi e_\eta)\, T(\psi \varphi e_{-\eta})\, d\eta`,
 
-where `η ↦ S (φ e_η)` is the localized Fourier transform. When `T` is a smooth function `g` near
-the support of `φ`, it is `ψ ↦ S (ψ φ² g)`, and symmetrically in `S`. -/
+where $`\eta \mapsto S(\varphi e_\eta)` is the localized Fourier transform. When {lean}`T` is a
+smooth function $`g` near the support of {lean}`φ`, it is $`\psi \mapsto S(\psi \varphi^2 g)`, and
+symmetrically in {lean}`S`. -/
 def cutoffProduct (S T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (h : NoOppositeCovectorsOn S T (tsupport φ)) :
     𝓓'(Ω, ℂ) :=
   let Λ : 𝓓(Ω, ℝ) →ₗ[ℝ] ℂ :=
@@ -234,15 +261,15 @@ def cutoffProduct (S T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (h : NoOppositeCov
       (ContDiffMapSupportedIn.withSeminorms ℝ E ℝ ⊤ K) (Λ ∘ₗ (ofSupportedInCLM ℝ hK).toLinearMap)
       ⟨Finset.Iic r, C, fun f ↦ hC f⟩
 
-/-- The value of the product `φ² S T` on a test function `ψ`:
-`∫ S (φ e_η) T (ψ φ e_(-η)) dη`. -/
+/-- The value of the product $`\varphi^2 S T` on a test function {lean}`ψ`:
+$`\int S(\varphi e_\eta)\, T(\psi \varphi e_{-\eta})\, d\eta`. -/
 theorem cutoffProduct_apply (φ : 𝓓(Ω, ℂ)) (h : NoOppositeCovectorsOn S T (tsupport φ))
     (ψ : 𝓓(Ω, ℝ)) :
     S.cutoffProduct T φ h ψ =
       ∫ η, S.localFourier φ η * T.localFourier (TestFunction.smulLeftCLM _ _ _ ⇑ψ φ) (-η) :=
   (rfl)
 
-/-- The product `φ² S T` is additive in `S`. -/
+/-- The product $`\varphi^2 S T` is additive in {lean}`S`. -/
 theorem cutoffProduct_add_left {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (h' : NoOppositeCovectorsOn S' T (tsupport φ)) :
     (S + S').cutoffProduct T φ (h.add_left h') =
@@ -252,7 +279,7 @@ theorem cutoffProduct_add_left {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S
   exact integral_add (h.integrable_localFourier_mul_localFourier_smulLeftCLM ψ)
     (h'.integrable_localFourier_mul_localFourier_smulLeftCLM ψ)
 
-/-- The product `φ² S T` is complex-linear in `S`. -/
+/-- The product $`\varphi^2 S T` is complex-linear in {lean}`S`. -/
 theorem cutoffProduct_smul_left {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (c : ℂ) : (c • S).cutoffProduct T φ (h.smul_left c) = c • S.cutoffProduct T φ h := by
   ext ψ
@@ -260,7 +287,7 @@ theorem cutoffProduct_smul_left {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn 
     smul_eq_mul]
   exact integral_const_mul _ _
 
-/-- The product `φ² S T` is additive in `T`. -/
+/-- The product $`\varphi^2 S T` is additive in {lean}`T`. -/
 theorem cutoffProduct_add_right {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (h' : NoOppositeCovectorsOn S T' (tsupport φ)) :
     S.cutoffProduct (T + T') φ (h.add_right h') =
@@ -270,7 +297,7 @@ theorem cutoffProduct_add_right {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn 
   exact integral_add (h.integrable_localFourier_mul_localFourier_smulLeftCLM ψ)
     (h'.integrable_localFourier_mul_localFourier_smulLeftCLM ψ)
 
-/-- The product `φ² S T` is complex-linear in `T`. -/
+/-- The product $`\varphi^2 S T` is complex-linear in {lean}`T`. -/
 theorem cutoffProduct_smul_right {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (c : ℂ) : S.cutoffProduct (c • T) φ (h.smul_right c) = c • S.cutoffProduct T φ h := by
   ext ψ
@@ -278,8 +305,8 @@ theorem cutoffProduct_smul_right {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn
     mul_left_comm _ c, smul_eq_mul]
   exact integral_const_mul _ _
 
-/-- **The support of the product.** The product `φ² S T` is supported in the support of `φ` and in
-the support of `T`. -/
+/-- *The support of the product.* The product $`\varphi^2 S T` is supported in the support of
+{lean}`φ` and in the support of {lean}`T`. -/
 theorem dsupport_cutoffProduct_subset {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ)) :
     dsupport (S.cutoffProduct T φ h) ⊆ tsupport φ ∩ dsupport T := by
   have hc : IsClosed (tsupport (φ : E → ℂ) ∩ dsupport T) :=
@@ -296,8 +323,9 @@ theorem dsupport_cutoffProduct_subset {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovect
 
 /-! ### Agreement with multiplication by smooth functions -/
 
-/-- If `T` coincides with a function `g` smooth on an open set `U` containing the support of `φ`,
-then `φ g` is a Schwartz function `f` and `T (φ e_(-η)) = 𝓕⁻ f η`. -/
+/-- If {lean}`T` coincides with a function {lean}`g` smooth on an open set {lean}`U` containing the
+support of {lean}`φ`, then $`\varphi g` is a Schwartz function $`f` and
+$`T (\varphi e_{-\eta}) = \mathcal{F}^- f \eta`. -/
 private theorem exists_schwartzMap_localFourier_neg_eq_fourierInv {U : Set E} (hU : IsOpen U)
     {g : E → ℂ} (hg : ContDiffOn ℝ ∞ g U)
     (hT : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → T χ = ∫ y, χ y • g y) {φ : 𝓓(Ω, ℂ)}
@@ -312,9 +340,10 @@ private theorem exists_schwartzMap_localFourier_neg_eq_fourierInv {U : Set E} (h
   rw [localFourier_eq_fourier (hg.continuousOn.locallyIntegrableOn hU.measurableSet) hT hφU,
     SchwartzMap.fourierInv_coe, Real.fourierInv_eq_fourier_neg, funext hf]
 
-/-- **The product with a smooth function, on the right.** If `T` coincides with a function `g`
-smooth on an open set `U` containing the support of `φ`, then `φ² S T` is the distribution
-`ψ ↦ S (ψ φ² g)`: the product extends multiplication of `S` by smooth functions. -/
+/-- *The product with a smooth function, on the right.* If {lean}`T` coincides with a function
+{lean}`g` smooth on an open set {lean}`U` containing the support of {lean}`φ`, then $`\varphi^2 S T`
+is the distribution $`\psi \mapsto S(\psi \varphi^2 g)`: the product extends multiplication of
+{lean}`S` by smooth functions. -/
 theorem cutoffProduct_apply_of_apply_eq_integral_right {U : Set E} (hU : IsOpen U) {g : E → ℂ}
     (hg : ContDiffOn ℝ ∞ g U) (hT : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → T χ = ∫ y, χ y • g y)
     {φ : 𝓓(Ω, ℂ)} (hφU : tsupport φ ⊆ U) (h : NoOppositeCovectorsOn S T (tsupport φ))
@@ -332,9 +361,10 @@ theorem cutoffProduct_apply_of_apply_eq_integral_right {U : Set E} (hU : IsOpen 
   simp only [φ', TestFunction.smulLeftCLM_apply_apply ψ.contDiff, Complex.real_smul]
   ring
 
-/-- **The product with a smooth function, on the left.** If `S` coincides with a function `g`
-smooth on an open set `U` containing the support of `φ`, then `φ² S T` is the distribution
-`ψ ↦ T (ψ φ² g)`: the product extends multiplication of `T` by smooth functions. -/
+/-- *The product with a smooth function, on the left.* If {lean}`S` coincides with a function
+{lean}`g` smooth on an open set {lean}`U` containing the support of {lean}`φ`, then $`\varphi^2 S T`
+is the distribution $`\psi \mapsto T(\psi \varphi^2 g)`: the product extends multiplication of
+{lean}`T` by smooth functions. -/
 theorem cutoffProduct_apply_of_apply_eq_integral_left {U : Set E} (hU : IsOpen U) {g : E → ℂ}
     (hg : ContDiffOn ℝ ∞ g U) (hS : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → S χ = ∫ y, χ y • g y)
     {φ : 𝓓(Ω, ℂ)} (hφU : tsupport φ ⊆ U) (h : NoOppositeCovectorsOn S T (tsupport φ))
@@ -355,8 +385,8 @@ theorem cutoffProduct_apply_of_apply_eq_integral_left {U : Set E} (hU : IsOpen U
 
 /-! ### The localized Fourier transform of the product -/
 
-/-- The product `φ² S T` paired with a complex test function `f`:
-`∫ S (φ e_η) T (f φ e_(-η)) dη`. -/
+/-- The product $`\varphi^2 S T` paired with a complex test function {lean}`f`:
+$`\int S(\varphi e_\eta)\, T(f \varphi e_{-\eta})\, d\eta`. -/
 theorem complexPairing_cutoffProduct {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (f : 𝓓(Ω, ℂ)) :
     (S.cutoffProduct T φ h).complexPairing f = ∫ η, S.localFourier φ η *
@@ -380,10 +410,12 @@ theorem complexPairing_cutoffProduct {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovecto
   conv_rhs => rw [← re_add_im (f x)]
   ring
 
-/-- **The localized Fourier transform of the product is a convolution.** For a cutoff `χ`, the
-Fourier transform of `χ φ² S T` is the convolution of the Fourier transforms of `φ S` and `χ φ T`:
+/-- *The localized Fourier transform of the product is a convolution.* For a cutoff {lean}`χ`, the
+Fourier transform of $`\chi \varphi^2 S T` is the convolution of the Fourier transforms of
+$`\varphi S` and $`\chi \varphi T`:
 
-`(χ φ² S T)^(ζ) = ∫ S (φ e_η) T (χ φ e_(ζ - η)) dη`. -/
+$`(\chi \varphi^2 S T)^\wedge(\zeta) = \int S(\varphi e_\eta)\, T(\chi \varphi e_{\zeta - \eta})\, d\eta`.
+-/
 theorem localFourier_cutoffProduct {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (χ : 𝓓(Ω, ℂ)) (ζ : E) :
     (S.cutoffProduct T φ h).localFourier χ ζ = ∫ η, S.localFourier φ η *
@@ -402,9 +434,10 @@ theorem localFourier_cutoffProduct {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectors
 
 /-! ### The wave front set of the product -/
 
-/-- The product `φ² S T` is microlocally smooth at `(x, ζ)` whenever `ζ ∉ Γ₁ + Γ₂`, for closed cones
-`Γ₁ ∋ 0` and `Γ₂ ∋ 0` without opposite nonzero vectors containing the frequencies of the wave front
-sets of `S` and `T` over the support of `φ`. -/
+/-- The product $`\varphi^2 S T` is microlocally smooth at $`(x, \zeta)` whenever
+$`\zeta \notin \Gamma_1 + \Gamma_2`, for closed cones $`\Gamma_1 \ni 0` and $`\Gamma_2 \ni 0`
+without opposite nonzero vectors containing the frequencies of the wave front sets of {lean}`S` and
+{lean}`T` over the support of {lean}`φ`. -/
 private theorem isMicrolocallySmoothAt_cutoffProduct_of_notMem_add {φ : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) {Γ₁ Γ₂ : Set E} (h₁ : IsClosed Γ₁)
     (h₂ : IsClosed Γ₂) (h0₁ : (0 : E) ∈ Γ₁) (h0₂ : (0 : E) ∈ Γ₂)
@@ -442,13 +475,14 @@ private theorem isMicrolocallySmoothAt_cutoffProduct_of_notMem_add {φ : 𝓓(Ω
     (fun N ↦ exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint
       hU₂.isClosed_compl hcU₂ hdT N) hc hgeom M
 
-/-- **The wave front set of a cut-off product, for closed cones.** Let `Γ₁` and `Γ₂` be closed
-sets of frequencies, closed under multiplication by positive reals and without opposite nonzero
-vectors, containing the frequencies of the wave front sets of `S` and of `T` at all points of the
-support of `φ`. Then the frequencies of the wave front set of `φ² S T` lie in
-`(Γ₁ ∪ {0}) + (Γ₂ ∪ {0})`, that is, in `Γ₁`, in `Γ₂` or in `Γ₁ + Γ₂`. This is a cut-off analogue,
-with one pair of cones over the whole support of `φ`, of the pointwise cone form in Brouder, Dang
-and Hélein, Theorem 6.1; the proof follows that of Hörmander I, Theorem 8.2.10. -/
+/-- *The wave front set of a cut-off product, for closed cones.* Let {lean}`Γ₁` and {lean}`Γ₂` be
+closed sets of frequencies, closed under multiplication by positive reals and without opposite
+nonzero vectors, containing the frequencies of the wave front sets of {lean}`S` and of {lean}`T` at
+all points of the support of {lean}`φ`. Then the frequencies of the wave front set of
+$`\varphi^2 S T` lie in {lean}`(Γ₁ ∪ {0}) + (Γ₂ ∪ {0})`, that is, in {lean}`Γ₁`, in {lean}`Γ₂` or in
+$`\Gamma_1 + \Gamma_2`. This is a cut-off analogue, with one pair of cones over the whole support of
+{lean}`φ`, of the pointwise cone form in Brouder, Dang and Hélein, Theorem 6.1; the proof follows
+that of Hörmander I, Theorem 8.2.10. -/
 theorem waveFrontSet_cutoffProduct_subset_of_cones {φ : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) {Γ₁ Γ₂ : Set E} (h₁ : IsClosed Γ₁)
     (h₂ : IsClosed Γ₂) (hc₁ : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ₁, t • ξ ∈ Γ₁)
@@ -469,12 +503,14 @@ theorem waveFrontSet_cutoffProduct_subset_of_cones {φ : 𝓓(Ω, ℂ)}
     (fun x hx ξ hwf ↦ mem_insert_of_mem _ (hS x hx ξ hwf))
     (fun x hx ξ hwf ↦ mem_insert_of_mem _ (hT x hx ξ hwf)) hx hζ
 
-/-- **The wave front set of a cut-off product.** If `S` and `T` have no opposite covectors over
-the support of `φ`, the wave front set of `φ² S T` lies over the support of `φ`, with frequencies
-`ξ + η` where `ξ` is `0` or a frequency of `WF(S)` over the support of `φ`, and `η` is `0` or a
-frequency of `WF(T)` over the support of `φ`. The frequencies `ξ` and `η` are pooled over the
-support of `φ` and may come from different points, so this is a cut-off, non-pointwise analogue of
-Hörmander I, Theorem 8.2.10, proved along the lines of Hörmander's proof. -/
+/-- *The wave front set of a cut-off product.* If {lean}`S` and {lean}`T` have no opposite covectors
+over the support of {lean}`φ`, the wave front set of $`\varphi^2 S T` lies over the support of
+{lean}`φ`, with frequencies $`\xi + \eta` where $`\xi` is $`0` or a frequency of
+$`\operatorname{WF}(S)` over the support of {lean}`φ`, and $`\eta` is $`0` or a frequency of
+$`\operatorname{WF}(T)` over the support of {lean}`φ`. The frequencies $`\xi` and $`\eta` are pooled
+over the support of {lean}`φ` and may come from different points, so this is a cut-off,
+non-pointwise analogue of Hörmander I, Theorem 8.2.10, proved along the lines of Hörmander's proof.
+-/
 theorem waveFrontSet_cutoffProduct_subset {φ : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) :
     (S.cutoffProduct T φ h).waveFrontSet ⊆ tsupport φ ×ˢ
@@ -504,8 +540,9 @@ theorem waveFrontSet_cutoffProduct_subset {φ : 𝓓(Ω, ℂ)}
 /-! ### Independence of the cutoff -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- If `S` and `T` have no opposite covectors over the support of `φ ⊇ supp g`, then
-`S (φ e_η) T (g e_(ζ - η))` decays rapidly in `η` and grows at most polynomially in `ζ`. -/
+/-- If {lean}`S` and {lean}`T` have no opposite covectors over the support of
+$`\varphi \supseteq \operatorname{supp}(g)`, then $`S(\varphi e_\eta)\, T(g e_{\zeta - \eta})`
+decays rapidly in $`\eta` and grows at most polynomially in $`\zeta`. -/
 private theorem NoOppositeCovectorsOn.exists_one_add_norm_pow_mul_localFourier_sub_le
     {φ g : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ)) (hg : tsupport g ⊆ tsupport φ)
     (N : ℕ) : ∃ (r : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ ζ η : E,
@@ -531,8 +568,8 @@ private theorem NoOppositeCovectorsOn.exists_one_add_norm_pow_mul_localFourier_s
     _ ≤ C * (A * ((2 * Real.pi) ^ r * (1 + ‖ζ‖) ^ r)) := by gcongr
     _ = C * A * (2 * Real.pi) ^ r * (1 + ‖ζ‖) ^ r := by ring
 
-/-- The integrand of `NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq`, as a
-function of `(ζ, η)`, is integrable for every Schwartz function `b`. -/
+/-- The integrand of {forward}`NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq`,
+as a function of $`(\zeta, \eta)`, is integrable for every Schwartz function {lean}`b`. -/
 theorem NoOppositeCovectorsOn.integrable_mul_localFourier_mul_localFourier
     {φ g : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ)) (hg : tsupport g ⊆ tsupport φ)
     (b : 𝓢(E, ℂ)) :
@@ -573,13 +610,14 @@ theorem NoOppositeCovectorsOn.integrable_mul_localFourier_mul_localFourier
     _ ≤ C * ((1 + ‖η‖) ^ d)⁻¹ * (M * ((1 + ‖ζ‖) ^ d)⁻¹) := by gcongr
     _ = M * C * (((1 + ‖ζ‖) ^ d)⁻¹ * ((1 + ‖η‖) ^ d)⁻¹) := by ring
 
-/-- **Moving a multiplier across the product integral.** If `S` and `T` have no opposite covectors
-over the support of `φ`, `g` is a cutoff supported in the support of `φ`, and `a` is a Schwartz
-function, then
+/-- *Moving a multiplier across the product integral.* If {lean}`S` and {lean}`T` have no opposite
+covectors over the support of {lean}`φ`, {lean}`g` is a cutoff supported in the support of
+{lean}`φ`, and {lean}`a` is a Schwartz function, then
 
-`∫ S (a φ e_η) T (g e_(-η)) dη = ∫ S (φ e_η) T (a g e_(-η)) dη`.
+$`\int S(a \varphi e_\eta)\, T(g e_{-\eta})\, d\eta = \int S(\varphi e_\eta)\, T(a g e_{-\eta})\, d\eta`.
 
-Both sides are the pairing of `φ S` with `g T` multiplied by `a`, formally `∫ a φ g S T`. -/
+Both sides are the pairing of $`\varphi S` with $`g T` multiplied by {lean}`a`, formally
+$`\int a \varphi g S T`. -/
 theorem NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq
     {φ g φa ga : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (hg : tsupport g ⊆ tsupport φ) (a : 𝓢(E, ℂ)) (hφa : ∀ x, φa x = a x * φ x)
@@ -615,9 +653,10 @@ theorem NoOppositeCovectorsOn.integral_localFourier_mul_localFourier_neg_eq
   refine integral_congr_ae (ae_of_all _ fun ζ ↦ ?_)
   exact integral_add_left_eq_self (μ := volume) (fun η ↦ F (ζ, η)) ζ
 
-/-- **The product `φ² S T` where `φ = 1`.** If `φ` is one on the support of a real cutoff `χ`, and
-`χ` is one on the support of `ψ`, then `(φ² S T) ψ = ∫ S (χ e_η) T (ψ e_(-η)) dη`. The right side
-does not involve `φ`. -/
+/-- *The product $`\varphi^2 S T` where $`\varphi = 1`.* If {lean}`φ` is one on the support of a
+real cutoff {lean}`χ`, and {lean}`χ` is one on the support of {lean}`ψ`, then
+$`(\varphi^2 S T) \psi = \int S(\chi e_\eta)\, T(\psi e_{-\eta})\, d\eta`. The right side does not
+involve {lean}`φ`. -/
 theorem cutoffProduct_apply_eq_integral {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     {ψ χ : 𝓓(Ω, ℝ)} (hφχ : ∀ x ∈ tsupport χ, φ x = 1) (hχψ : ∀ x ∈ tsupport ψ, χ x = 1) :
     S.cutoffProduct T φ h ψ = ∫ η, S.localFourier (postcompCLM (𝕜 := ℝ) ofRealCLM χ) η *
@@ -637,8 +676,8 @@ theorem cutoffProduct_apply_eq_integral {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCove
     · simp [hχψ x hx, hφχ x (hψχ hx), ψ.contDiff]
     · simp [image_eq_zero_of_notMem_tsupport hx, ψ.contDiff]
 
-/-- **Independence of the cutoff.** The products `φ² S T` and `φ'² S T` agree on a test function
-`ψ` if both cutoffs are one near the support of `ψ`. -/
+/-- *Independence of the cutoff.* The products $`\varphi^2 S T` and $`\varphi'^2 S T` agree on a
+test function {lean}`ψ` if both cutoffs are one near the support of {lean}`ψ`. -/
 theorem cutoffProduct_congr {φ φ' : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (h' : NoOppositeCovectorsOn S T (tsupport φ')) {ψ : 𝓓(Ω, ℝ)}
     (hφ : (φ : E → ℂ) =ᶠ[𝓝ˢ (tsupport ψ)] 1) (hφ' : (φ' : E → ℂ) =ᶠ[𝓝ˢ (tsupport ψ)] 1) :
@@ -649,7 +688,7 @@ theorem cutoffProduct_congr {φ φ' : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn 
     cutoffProduct_apply_eq_integral h' (fun _ hx ↦ (subset_of_mem_nhdsSet hχ hx).2)
       hχψ.self_of_nhdsSet]
 
-/-- **The cut-off product is commutative.** -/
+/-- *The cut-off product is commutative.* -/
 theorem cutoffProduct_comm {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ)) :
     T.cutoffProduct S φ h.symm = S.cutoffProduct T φ h := by
   ext ψ
@@ -666,7 +705,8 @@ theorem cutoffProduct_comm {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (
 
 omit [MeasurableSpace E] [BorelSpace E] in
 /-- Near a point satisfying Hörmander's condition there is a cutoff equal to one on an open
-neighbourhood of the point, over whose support `S` and `T` have no opposite covectors. -/
+neighbourhood of the point, over whose support {lean}`S` and {lean}`T` have no opposite covectors.
+-/
 private theorem exists_eqOn_one_noOppositeCovectorsOn {x : E} (hx : x ∈ Ω)
     (h : NoOppositeCovectorsOn S T {x}) :
     ∃ (U : Opens E) (φ : 𝓓(Ω, ℂ)), x ∈ U ∧ U ≤ Ω ∧ EqOn φ 1 U ∧
@@ -677,8 +717,8 @@ private theorem exists_eqOn_one_noOppositeCovectorsOn {x : E} (hx : x ∈ Ω)
   exact ⟨⟨V ∩ Ω, hV.inter Ω.isOpen⟩, φ, ⟨hxV, hx⟩, fun y hy ↦ hy.2, hφV.mono inter_subset_left,
     hWc.mono hφW⟩
 
-/-- The cutoff products `φ² S T` glue to a distribution which agrees with `φ² S T` on the test
-functions `ψ` such that `φ = 1` near the support of `ψ`. -/
+/-- The cutoff products $`\varphi^2 S T` glue to a distribution which agrees with $`\varphi^2 S T`
+on the test functions $`\psi` such that $`\varphi = 1` near the support of $`\psi`. -/
 private theorem exists_forall_apply_eq_cutoffProduct (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     ∃ P : 𝓓'(Ω, ℂ), ∀ ⦃φ : 𝓓(Ω, ℂ)⦄ (hφ : NoOppositeCovectorsOn S T (tsupport φ))
       ⦃ψ : 𝓓(Ω, ℝ)⦄, (φ : E → ℂ) =ᶠ[𝓝ˢ (tsupport ψ)] 1 → P ψ = S.cutoffProduct T φ hφ ψ := by
@@ -720,29 +760,29 @@ private theorem exists_forall_apply_eq_cutoffProduct (h : ∀ x, NoOppositeCovec
   rw [← sub_eq_zero, ← sub_apply]
   exact hvan ψ hψV
 
-/-- **The product of distributions** (Hörmander I, Theorem 8.2.10). If at every point `x` no
-covector `(x, ξ)` of the wave front set of `S` is opposite to a covector `(x, -ξ)` of the wave
-front set of `T`, the product `S T` is the distribution which agrees with the cut-off product
-`φ² S T` on the test functions `ψ` such that `φ = 1` near the support of `ψ`, for every cutoff `φ`
-over whose support `S` and `T` have no opposite covectors
-(`Distribution.product_apply_of_eventuallyEq_one`). It is
-characterized by this property (`Distribution.eq_product_iff`), and it extends multiplication by
-smooth functions in either factor. -/
+/-- *The product of distributions* (Hörmander I, Theorem 8.2.10). If at every point $`x` no covector
+$`(x, \xi)` of the wave front set of {lean}`S` is opposite to a covector $`(x, -\xi)` of the wave
+front set of {lean}`T`, the product $`S T` is the distribution which agrees with the cut-off product
+$`\varphi^2 S T` on the test functions $`\psi` such that $`\varphi = 1` near the support of $`\psi`,
+for every cutoff $`\varphi` over whose support {lean}`S` and {lean}`T` have no opposite covectors
+({forward}`Distribution.product_apply_of_eventuallyEq_one`). It is characterized by this property
+({forward}`Distribution.eq_product_iff`), and it extends multiplication by smooth functions in
+either factor. -/
 def product (S T : 𝓓'(Ω, ℂ)) (h : ∀ x, NoOppositeCovectorsOn S T {x}) : 𝓓'(Ω, ℂ) :=
   (exists_forall_apply_eq_cutoffProduct h).choose
 
-/-- **The product agrees with the cut-off products.** On a test function `ψ` such that `φ = 1` near
-the support of `ψ`, the product `S T` is `(φ² S T) ψ`. -/
+/-- *The product agrees with the cut-off products.* On a test function {lean}`ψ` such that
+$`\varphi = 1` near the support of {lean}`ψ`, the product $`S T` is $`(\varphi^2 S T) \psi`. -/
 theorem product_apply_of_eventuallyEq_one (h : ∀ x, NoOppositeCovectorsOn S T {x})
     {φ : 𝓓(Ω, ℂ)} (hφ : NoOppositeCovectorsOn S T (tsupport φ)) {ψ : 𝓓(Ω, ℝ)}
     (hφψ : (φ : E → ℂ) =ᶠ[𝓝ˢ (tsupport ψ)] 1) :
     S.product T h ψ = S.cutoffProduct T φ hφ ψ :=
   (exists_forall_apply_eq_cutoffProduct h).choose_spec hφ hφψ
 
-/-- **Characterization of the product.** A distribution `P` is the product `S T` exactly when every
-point `x ∈ Ω` has an open neighbourhood `U` and a cutoff `φ` equal to one on `U`, over whose support
-`S` and `T` have no opposite covectors, such that `P` agrees with `φ² S T` on the test functions
-supported in `U`. -/
+/-- *Characterization of the product.* A distribution {lean}`P` is the product $`S T` exactly when
+every point $`x \in \Omega` has an open neighbourhood $`U` and a cutoff $`\varphi` equal to one on
+$`U`, over whose support {lean}`S` and {lean}`T` have no opposite covectors, such that {lean}`P`
+agrees with $`\varphi^2 S T` on the test functions supported in $`U`. -/
 theorem eq_product_iff (h : ∀ x, NoOppositeCovectorsOn S T {x}) {P : 𝓓'(Ω, ℂ)} :
     P = S.product T h ↔ ∀ x ∈ Ω, ∃ (φ : 𝓓(Ω, ℂ)) (hφ : NoOppositeCovectorsOn S T (tsupport φ))
       (U : Set E), IsOpen U ∧ x ∈ U ∧ EqOn φ 1 U ∧
@@ -760,9 +800,10 @@ theorem eq_product_iff (h : ∀ x, NoOppositeCovectorsOn S T {x}) {P : 𝓓'(Ω,
     ext ψ
     simpa [sub_eq_zero] using DFunLike.congr_fun hzero ψ
 
-/-- A distribution `P` is the product `S T` if every cutoff `φ` over whose support the pairs
-`(S₁, T₁)` and `(S₂, T₂)` have no opposite covectors is a cutoff for `S` and `T` such that `P`
-agrees with `φ² S T` on the test functions `ψ` with `φ = 1` near the support of `ψ`. -/
+/-- A distribution {lean}`P` is the product $`S T` if every cutoff $`\varphi` over whose support the
+pairs $`(S_1, T_1)` and $`(S_2, T_2)` have no opposite covectors is a cutoff for {lean}`S` and
+{lean}`T` such that {lean}`P` agrees with $`\varphi^2 S T` on the test functions $`\psi` with
+$`\varphi = 1` near the support of $`\psi`. -/
 private theorem eq_product_of_forall_cutoffProduct {S₁ T₁ S₂ T₂ : 𝓓'(Ω, ℂ)}
     (h₁ : ∀ x, NoOppositeCovectorsOn S₁ T₁ {x}) (h₂ : ∀ x, NoOppositeCovectorsOn S₂ T₂ {x})
     (h : ∀ x, NoOppositeCovectorsOn S T {x}) {P : 𝓓'(Ω, ℂ)}
@@ -815,14 +856,14 @@ theorem product_smul_right (h : ∀ x, NoOppositeCovectorsOn S T {x}) (c : ℂ) 
   rw [smul_apply, product_apply_of_eventuallyEq_one h hφ hφψ, cutoffProduct_smul_right hφ c,
     smul_apply]
 
-/-- **The product is commutative.** -/
+/-- *The product is commutative.* -/
 theorem product_comm (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     T.product S (fun x ↦ (h x).symm) = S.product T h :=
   eq_product_of_forall_cutoffProduct h h h fun _ hφ _ ↦ ⟨hφ, fun _ hφψ ↦ by
     rw [product_apply_of_eventuallyEq_one _ hφ.symm hφψ, cutoffProduct_comm]⟩
 
-/-- If the products `φ² S T` vanish on `U ∩ W` for every cutoff `φ` equal to one on an open set
-`U`, then the product `S T` vanishes on `W`. -/
+/-- If the products $`\varphi^2 S T` vanish on $`U \cap W` for every cutoff $`\varphi` equal to one
+on an open set $`U`, then the product $`S T` vanishes on {lean}`W`. -/
 private theorem isVanishingOn_product (h : ∀ x, NoOppositeCovectorsOn S T {x}) {W : Set E}
     (hW : IsOpen W)
     (hloc : ∀ ⦃φ : 𝓓(Ω, ℂ)⦄ (hφ : NoOppositeCovectorsOn S T (tsupport φ)) ⦃U : Set E⦄,
@@ -835,8 +876,8 @@ private theorem isVanishingOn_product (h : ∀ x, NoOppositeCovectorsOn S T {x})
     inter_subset_left).eventuallyEq_of_mem (((U x).isOpen.inter hW).mem_nhdsSet.2 hχ))]
   exact hloc (hφc x) (U x).isOpen (hφ1 x) χ hχ
 
-/-- **The support of the product.** The product `S T` is supported in the intersection of the
-supports of `S` and `T`. -/
+/-- *The support of the product.* The product $`S T` is supported in the intersection of the
+supports of {lean}`S` and {lean}`T`. -/
 theorem dsupport_product_subset (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     dsupport (S.product T h) ⊆ dsupport S ∩ dsupport T := by
   -- Off the support of `S`, `φ² S T` is `∫ S (χ e_η) T (ψ e_(-η)) dη` with `χ` supported off the
@@ -861,9 +902,9 @@ theorem dsupport_product_subset (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
   · simpa using (hS.disjoint_dsupport isClosed_dsupport.isOpen_compl).subset_compl_left
   · simpa using (hT.disjoint_dsupport isClosed_dsupport.isOpen_compl).subset_compl_left
 
-/-- **The product with a smooth function, on the right.** If `T` coincides with a function `g`
-smooth on an open set `U`, then on the test functions `ψ` supported in `U` the product `S T` is
-`S (ψ g)`. -/
+/-- *The product with a smooth function, on the right.* If {lean}`T` coincides with a function
+{lean}`g` smooth on an open set {lean}`U`, then on the test functions {lean}`ψ` supported in
+{lean}`U` the product $`S T` is $`S(\psi g)`. -/
 theorem product_apply_of_apply_eq_integral_right (h : ∀ x, NoOppositeCovectorsOn S T {x})
     {U : Set E} (hU : IsOpen U) {g : E → ℂ} (hg : ContDiffOn ℝ ∞ g U)
     (hT : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → T χ = ∫ y, χ y • g y) {ψ : 𝓓(Ω, ℝ)}
@@ -880,9 +921,9 @@ theorem product_apply_of_apply_eq_integral_right (h : ∀ x, NoOppositeCovectors
   · simp [hχ, hφ1.self_of_nhdsSet x hx]
   · simp [hχ, image_eq_zero_of_notMem_tsupport hx]
 
-/-- **The product with a smooth function, on the left.** If `S` coincides with a function `g`
-smooth on an open set `U`, then on the test functions `ψ` supported in `U` the product `S T` is
-`T (ψ g)`. -/
+/-- *The product with a smooth function, on the left.* If {lean}`S` coincides with a function
+{lean}`g` smooth on an open set {lean}`U`, then on the test functions {lean}`ψ` supported in
+{lean}`U` the product $`S T` is $`T(\psi g)`. -/
 theorem product_apply_of_apply_eq_integral_left (h : ∀ x, NoOppositeCovectorsOn S T {x})
     {U : Set E} (hU : IsOpen U) {g : E → ℂ} (hg : ContDiffOn ℝ ∞ g U)
     (hS : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → S χ = ∫ y, χ y • g y) {ψ : 𝓓(Ω, ℝ)}
@@ -899,8 +940,9 @@ theorem product_apply_of_apply_eq_integral_left (h : ∀ x, NoOppositeCovectorsO
   · simp [hχ, hφ1.self_of_nhdsSet x hx]
   · simp [hχ, image_eq_zero_of_notMem_tsupport hx]
 
-/-- **The product with a smooth function, on the left, in closed form.** The product of the
-function `g`, real and smooth on `Ω`, with a distribution `T` is the multiple `g T` of `T`. -/
+/-- *The product with a smooth function, on the left, in closed form.* The product of the function
+{lean}`g`, real and smooth on {lean}`Ω`, with a distribution {lean}`T` is the multiple $`g T` of
+{lean}`T`. -/
 theorem ofFun_product {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω)
     (h : ∀ x, NoOppositeCovectorsOn (ofFun Ω (fun y ↦ (g y : ℂ)) volume ⊤) T {x}) :
     (ofFun Ω (fun y ↦ (g y : ℂ)) volume ⊤).product T h = smulLeftCLMOfContDiffOn hg T := by
@@ -913,15 +955,16 @@ theorem ofFun_product {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω)
         fun x ↦ by simp [TestFunction.smulLeftCLMOfContDiffOn_apply, mul_comm],
     complexPairing_postcompCLM_ofRealCLM, smulLeftCLMOfContDiffOn_apply]
 
-/-- **The product with a smooth function, on the right, in closed form.** The product of a
-distribution `T` with the function `g`, real and smooth on `Ω`, is the multiple `g T` of `T`. -/
+/-- *The product with a smooth function, on the right, in closed form.* The product of a
+distribution {lean}`T` with the function {lean}`g`, real and smooth on {lean}`Ω`, is the multiple
+$`g T` of {lean}`T`. -/
 theorem product_ofFun {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω)
     (h : ∀ x, NoOppositeCovectorsOn T (ofFun Ω (fun y ↦ (g y : ℂ)) volume ⊤) {x}) :
     T.product (ofFun Ω (fun y ↦ (g y : ℂ)) volume ⊤) h = smulLeftCLMOfContDiffOn hg T := by
   rw [← product_comm h, ofFun_product hg]
 
-/-- **The product with a multiple.** Multiplying the first factor by a function `g`, real and
-smooth on `Ω`, multiplies the product by `g`: `(g S) T = g (S T)`. -/
+/-- *The product with a multiple.* Multiplying the first factor by a function {lean}`g`, real and
+smooth on {lean}`Ω`, multiplies the product by {lean}`g`: $`(g S) T = g (S T)`. -/
 theorem smulLeftCLMOfContDiffOn_product {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω)
     (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     (smulLeftCLMOfContDiffOn hg S).product T (fun x ↦ (h x).smulLeftCLMOfContDiffOn_left hg) =
@@ -952,8 +995,9 @@ theorem smulLeftCLMOfContDiffOn_product {g : E → ℝ} (hg : ContDiffOn ℝ ∞
     · simp [TestFunction.smulLeftCLMOfContDiffOn_apply, ha y hy, Complex.real_smul, mul_assoc,
         ψ.contDiff, (TestFunction.smulLeftCLMOfContDiffOn hg ψ).contDiff]
 
-/-- **The product with a multiple, on the right.** Multiplying the second factor by a function
-`g`, real and smooth on `Ω`, multiplies the product by `g`: `S (g T) = g (S T)`. -/
+/-- *The product with a multiple, on the right.* Multiplying the second factor by a function
+{lean}`g`, real and smooth on {lean}`Ω`, multiplies the product by {lean}`g`: $`S (g T) = g (S T)`.
+-/
 theorem product_smulLeftCLMOfContDiffOn {g : E → ℝ} (hg : ContDiffOn ℝ ∞ g Ω)
     (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     S.product (smulLeftCLMOfContDiffOn hg T) (fun x ↦ (h x).smulLeftCLMOfContDiffOn_right hg) =
@@ -963,10 +1007,11 @@ theorem product_smulLeftCLMOfContDiffOn {g : E → ℝ} (hg : ContDiffOn ℝ ∞
 /-! ### The wave front set of the product -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- If `ζ` is not a sum `ξ + η` with `ξ` either `0` or a frequency of `WF(S)` at `x`, and `η`
-either `0` or a frequency of `WF(T)` at `x`, and `S` and `T` have no opposite covectors at `x`,
-then the same holds with the frequencies of `WF(S)` and `WF(T)` pooled over a neighbourhood of
-`x`. -/
+/-- If {lean}`ζ` is not a sum $`\xi + \eta` with $`\xi` either $`0` or a frequency of
+$`\operatorname{WF}(S)` at {lean}`x`, and $`\eta` either $`0` or a frequency of
+$`\operatorname{WF}(T)` at {lean}`x`, and {lean}`S` and {lean}`T` have no opposite covectors at
+{lean}`x`, then the same holds with the frequencies of $`\operatorname{WF}(S)` and
+$`\operatorname{WF}(T)` pooled over a neighbourhood of {lean}`x`. -/
 private theorem exists_mem_nhds_notMem_add {x ζ : E} (hx : x ∈ Ω)
     (h : NoOppositeCovectorsOn S T {x})
     (hζ : ζ ∉ insert 0 {ξ | (x, ξ) ∈ S.waveFrontSet} + insert 0 {η | (x, η) ∈ T.waveFrontSet}) :
@@ -1017,12 +1062,13 @@ private theorem exists_mem_nhds_notMem_add {x ζ : E} (hx : x ∈ Ω)
     · exact hsmall (by simpa using hgeom'.2)
     · exact hgeom'.1 hb'
 
-/-- **The wave front set of a product** (Hörmander I, Theorem 8.2.10). If at every point no
-covector `(x, ξ)` of the wave front set of `S` is opposite to a covector `(x, -ξ)` of the wave
-front set of `T`, then every covector `(x, ζ)` of the wave front set of the product `S T` is a
-sum `ζ = ξ + η`, where `ξ` is `0` or a frequency of `WF(S)` at `x`, and `η` is `0` or a
-frequency of `WF(T)` at `x`. Unlike `Distribution.waveFrontSet_cutoffProduct_subset`, both
-frequencies come from the same point `x`. -/
+/-- *The wave front set of a product* (Hörmander I, Theorem 8.2.10). If at every point no covector
+$`(x, \xi)` of the wave front set of {lean}`S` is opposite to a covector $`(x, -\xi)` of the wave
+front set of {lean}`T`, then every covector $`(x, \zeta)` of the wave front set of the product
+$`S T` is a sum $`\zeta = \xi + \eta`, where $`\xi` is $`0` or a frequency of
+$`\operatorname{WF}(S)` at $`x`, and $`\eta` is $`0` or a frequency of $`\operatorname{WF}(T)` at
+$`x`. Unlike {name}`Distribution.waveFrontSet_cutoffProduct_subset`, both frequencies come from the
+same point $`x`. -/
 theorem waveFrontSet_product_subset (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     (S.product T h).waveFrontSet ⊆ {p | p.2 ∈ insert 0 {ξ | (p.1, ξ) ∈ S.waveFrontSet} +
       insert 0 {η | (p.1, η) ∈ T.waveFrontSet}} := by
@@ -1057,8 +1103,8 @@ theorem waveFrontSet_product_subset (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     (insert_subset_insert (image_mono (inter_subset_inter_right _ hsub)))
     (waveFrontSet_cutoffProduct_subset hφ hpφ).2)
 
-/-- **The singular support of a product.** The product `S T` is smooth wherever both `S` and `T`
-are: its singular support lies in the union of theirs. -/
+/-- *The singular support of a product.* The product $`S T` is smooth wherever both {lean}`S` and
+{lean}`T` are: its singular support lies in the union of theirs. -/
 theorem singularSupport_product_subset (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     (S.product T h).singularSupport ⊆ S.singularSupport ∪ T.singularSupport := by
   rw [← fst_image_waveFrontSet, ← fst_image_waveFrontSet, ← fst_image_waveFrontSet]
@@ -1071,8 +1117,9 @@ theorem singularSupport_product_subset (h : ∀ x, NoOppositeCovectorsOn S T {x}
     · exact Or.inr ⟨(x, b), hb, rfl⟩
   · exact Or.inl ⟨(x, a), ha, rfl⟩
 
-/-- **The product commutes with complex conjugation**: the conjugate of `S T` is the product of the
-conjugates of `S` and `T`. In particular the product of two real distributions is real. -/
+/-- *The product commutes with complex conjugation*: the conjugate of $`S T` is the product of the
+conjugates of {lean}`S` and {lean}`T`. In particular the product of two real distributions is real.
+-/
 theorem mapCLM_conj_product (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     mapCLM conjCLE.toContinuousLinearMap (S.product T h) =
       (mapCLM conjCLE.toContinuousLinearMap S).product (mapCLM conjCLE.toContinuousLinearMap T)

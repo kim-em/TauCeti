@@ -17,54 +17,62 @@ import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-stationary phase in several variables, uniformly in a parameter
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let `F` be
-a real normed space of parameters. For a smooth amplitude `a : F × E → ℂ` and a smooth real phase
-`θ : F × E → ℝ`, consider the oscillatory integrals
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`F` be a real normed space of parameters. For a smooth amplitude $`a : F \times E \to \mathbb{C}`
+and a smooth real phase $`\theta : F \times E \to \mathbb{R}`, consider the oscillatory integrals
 
-`I(p, t) = ∫ a(p, x) 𝐞(t θ(p, x)) dμ(x)`,
+$`I(p, t) = \int a(p, x) \, \mathbf{e}(t \theta(p, x)) \, d\mu(x)`,
 
-where `𝐞 s = exp (2πi s)`. Let `P` be a compact set of parameters. If the amplitudes are
-supported, in `x`, in a fixed compact set and the phase has no critical point in `x` at the points
-`(p, x)` of the support of `a` with `p ∈ P`, then `I(p, t)` decays faster than every power of `t`,
-uniformly for `p ∈ P`:
+where $`\mathbf{e}(s) = \exp(2\pi i s)`. Let $`P` be a compact set of parameters. If the amplitudes
+are supported, in $`x`, in a fixed compact set and the phase has no critical point in $`x` at the
+points $`(p, x)` of the support of $`a` with $`p \in P`, then $`I(p, t)` decays faster than every
+power of $`t`, uniformly for $`p \in P`:
 
-`|t| ^ N ‖I(p, t)‖ ≤ C_N` for `p ∈ P` and all real `t`
+$`|t|^N \|I(p, t)\| \le C_N` for $`p \in P` and all real $`t`
 
-(`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`). This is the principle of non-stationary
-phase. The proof integrates by parts in `x`. Fix a basis `b` of `E`, write `∂_k` for the partial
-derivative in the direction `b k`, and put `S = ∑ k (∂_k θ) ^ 2`. By compactness `S ≥ c > 0` on the
-support of `a` over `P`; multiplying `a` by a smooth function of `S` that is one where `S ≥ c` and
-zero where `S ≤ c / 2` does not change `I(p, t)` for `p ∈ P`, so we may assume that `S` does not
-vanish on the support of `a`. Since `∂_k 𝐞(t θ) = 2πi t (∂_k θ) 𝐞(t θ)`,
+({forward}`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`). This is the principle of
+non-stationary phase. The proof integrates by parts in $`x`. Fix a basis $`b` of $`E`, write
+$`\partial_k` for the partial derivative in the direction $`b(k)`, and put
+$`S = \sum_k (\partial_k \theta)^2`. By compactness $`S \ge c > 0` on the support of $`a` over $`P`;
+multiplying $`a` by a smooth function of $`S` that is one where $`S \ge c` and zero where
+$`S \le c / 2` does not change $`I(p, t)` for $`p \in P`, so we may assume that $`S` does not vanish
+on the support of $`a`. Since
+$`\partial_k \mathbf{e}(t \theta) = 2\pi i t (\partial_k \theta) \mathbf{e}(t \theta)`,
 
-`2πi t ∫ a 𝐞(t θ) = ∑ k ∫ (a ∂_k θ / S) ∂_k 𝐞(t θ) = -∑ k ∫ ∂_k (a ∂_k θ / S) 𝐞(t θ)`,
+$`2\pi i t \int a \, \mathbf{e}(t \theta) = \sum_k \int (a \partial_k \theta / S) \, \partial_k \mathbf{e}(t \theta) = -\sum_k \int \partial_k (a \partial_k \theta / S) \, \mathbf{e}(t \theta)`,
 
-so `I(p, t) = t⁻¹ ∫ (D a)(p, x) 𝐞(t θ(p, x)) dμ(x)` for the amplitude
-`D a = -(2πi)⁻¹ ∑ k ∂_k (a ∂_k θ / S)`. This amplitude is again smooth, with support in that of `a`,
-so `N` steps give `I(p, t) = t ^ (-N) ∫ (D ^ N a) 𝐞(t θ)`. The remaining integral is bounded
-uniformly in `p ∈ P` because `D ^ N a` is continuous and the set of `(p, x)` with `p ∈ P` and `x` in
-the fixed compact set is compact. No bookkeeping of the derivatives of `D ^ N a` is needed.
+so $`I(p, t) = t^{-1} \int (D a)(p, x) \, \mathbf{e}(t \theta(p, x)) \, d\mu(x)` for the amplitude
+$`D a = -(2\pi i)^{-1} \sum_k \partial_k (a \partial_k \theta / S)`. This amplitude is again smooth,
+with support in that of $`a`, so $`N` steps give
+$`I(p, t) = t^{-N} \int (D^N a) \, \mathbf{e}(t \theta)`. The remaining integral is bounded
+uniformly in $`p \in P` because $`D^N a` is continuous and the set of $`(p, x)` with $`p \in P` and
+$`x` in the fixed compact set is compact. No bookkeeping of the derivatives of $`D^N a` is needed.
 
 Uniformity in the parameter is what applications use: there the phase is a family such as
-`θ((s, w), x) = s φ(x) + ⟪x, w⟫` over a compact set of directions `(s, w)`. The phase may depend
-nonlinearly on the parameter; `TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`
-(`NonstationaryPhase/Basic.lean`) treats the phases `Λ ∘ Φ` that are linear in a covector `Λ`.
+$`\theta((s, w), x) = s \varphi(x) + \langle x, w \rangle` over a compact set of directions
+$`(s, w)`. The phase may depend nonlinearly on the parameter;
+{name (scope := "TauCeti.Analysis.Fourier.NonstationaryPhase.Basic")}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`
+({module -checked}`TauCeti.Analysis.Fourier.NonstationaryPhase.Basic`) treats the phases
+$`\Lambda \circ \Phi` that are linear in a covector $`\Lambda`.
 
 ## Main results
 
-* `TauCeti.exists_forall_abs_pow_mul_norm_integral_le`: rapid decay of `I(p, t)` in `t`,
-  uniformly for `p` in a compact set, when the phase has no critical point in `x` on the support
-  of `a` over that set.
-* `TauCeti.exists_forall_abs_pow_mul_norm_integral_mul_fourierChar_le`: the same for an amplitude
-  `ψ(x)` independent of the parameter.
+* {forward}`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`: rapid decay of $`I(p, t)` in $`t`,
+  uniformly for $`p` in a compact set, when the phase has no critical point in $`x` on the support
+  of $`a` over that set.
+* {forward}`TauCeti.exists_forall_abs_pow_mul_norm_integral_mul_fourierChar_le`: the same for an
+  amplitude $`\psi(x)` independent of the parameter.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 7.7.1.
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter VIII, §2.1.
@@ -84,8 +92,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace NonstationaryPhase
 
-/-- The partial derivative of `f : F × E → G` at `q` in its second variable, in the direction `v`:
-the derivative of the slice `y ↦ f (q.1, y)` at `q.2`. -/
+/-- The partial derivative of $`f : F \times E \to G` at {lean}`q` in its second variable, in the
+direction {lean}`v`: the derivative of the slice {lean}`fun y ↦ f (q.1, y)` at {lean}`q.2`. -/
 private def partialDeriv {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] (f : F × E → G)
     (v : E) (q : F × E) : G :=
   fderiv ℝ (fun y ↦ f (q.1, y)) q.2 v
@@ -103,10 +111,10 @@ private theorem tsupport_partialDeriv_subset {G : Type*} [NormedAddCommGroup G]
 variable [FiniteDimensional ℝ E]
 
 variable (E) in
-/-- The basis of `E` in which the partial derivatives are taken. -/
+/-- The basis of {lean}`E` in which the partial derivatives are taken. -/
 private abbrev basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E := Module.finBasis ℝ E
 
-/-- The sum of the squares of the partial derivatives of `θ` along the basis. -/
+/-- The sum of the squares of the partial derivatives of {lean}`θ` along the basis. -/
 private def gradSq (θ : F × E → ℝ) (q : F × E) : ℝ :=
   ∑ k, partialDeriv θ (basis E k) q ^ 2
 
@@ -115,7 +123,8 @@ private theorem contDiff_gradSq {θ : F × E → ℝ} (hθ : ContDiff ℝ ∞ θ
   ContDiff.sum fun _ _ ↦ (contDiff_partialDeriv hθ _).pow 2
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- `gradSq θ` vanishes only where the partial derivative of `θ` in its second variable does. -/
+/-- {lean}`gradSq θ` vanishes only where the partial derivative of {lean}`θ` in its second variable
+does. -/
 private theorem gradSq_ne_zero {θ : F × E → ℝ} {q : F × E}
     (h : fderiv ℝ (fun x ↦ θ (q.1, x)) q.2 ≠ 0) : gradSq θ q ≠ 0 := by
   intro h0
@@ -126,7 +135,8 @@ private theorem gradSq_ne_zero {θ : F × E → ℝ} {q : F × E}
   exact h (ContinuousLinearMap.coe_injective ((basis E).ext fun k ↦ by
     simpa [partialDeriv] using hk k))
 
-/-- The amplitude `a ∂_k θ / gradSq θ` integrated by parts against the `k`-th partial derivative. -/
+/-- The amplitude $`a \partial_k \theta / \operatorname{gradSq}(\theta)` integrated by parts against
+the {lean}`k`-th partial derivative. -/
 private def flux (θ : F × E → ℝ) (a : F × E → ℂ) (k : Fin (Module.finrank ℝ E)) (q : F × E) : ℂ :=
   ((partialDeriv θ (basis E k) q / gradSq θ q : ℝ) : ℂ) * a q
 
@@ -147,8 +157,10 @@ private theorem tsupport_flux_subset (θ : F × E → ℝ) (a : F × E → ℂ)
     tsupport (flux θ a k) ⊆ tsupport a :=
   tsupport_mul_subset_right
 
-/-- The transposed amplitude `D a = -(2πi)⁻¹ ∑ k ∂_k (a ∂_k θ / gradSq θ)`: integrating `a` against
-`𝐞(t θ)` is integrating `D a` against `𝐞(t θ)` and dividing by `t`. -/
+/-- The transposed amplitude
+$`D a = -(2\pi i)^{-1} \sum_k \partial_k (a \partial_k \theta / \operatorname{gradSq}(\theta))`:
+integrating {lean}`a` against $`\mathbf{e}(t \theta)` is integrating $`D a` against
+$`\mathbf{e}(t \theta)` and dividing by $`t`. -/
 private def transposeAmp (θ : F × E → ℝ) (a : F × E → ℂ) (q : F × E) : ℂ :=
   -(2 * π * I)⁻¹ * ∑ k, partialDeriv (flux θ a k) (basis E k) q
 
@@ -168,7 +180,8 @@ private theorem tsupport_transposeAmp_subset (θ : F × E → ℝ) (a : F × E �
   simp [transposeAmp, hk]
 
 /-- The pointwise identity behind the integration by parts:
-`∑ k (a ∂_k θ / gradSq θ) ∂_k 𝐞(t θ) = 2πi t a 𝐞(t θ)`. -/
+$`\sum_k (a \partial_k \theta / \operatorname{gradSq}(\theta)) \, \partial_k \mathbf{e}(t \theta) = 2\pi i t \, a \, \mathbf{e}(t \theta)`.
+-/
 private theorem sum_flux_mul_fderiv {θ : F × E → ℝ} {a : F × E → ℂ} (hθ : ContDiff ℝ ∞ θ)
     (hθa : ∀ q ∈ tsupport a, gradSq θ q ≠ 0) (p : F) (t : ℝ) (x : E) :
     ∑ k, flux θ a k (p, x) * fderiv ℝ (fun y ↦ (𝐞 (t * θ (p, y)) : ℂ)) x (basis E k) =
@@ -194,9 +207,10 @@ private theorem sum_flux_mul_fderiv {θ : F × E → ℝ} {a : F × E → ℂ} (
     ring
   rw [hsum, ← gradSq, div_self (ofReal_ne_zero.2 hS), one_mul]
 
-/-- **Cutting off the nearly stationary points.** If `gradSq θ` vanishes nowhere on the part of the
-support of `a` over a compact set `P`, then multiplying `a` by a smooth function of `gradSq θ` gives
-an amplitude `b`, equal to `a` over `P`, with `gradSq θ` vanishing nowhere on its support. -/
+/-- *Cutting off the nearly stationary points.* If {lean}`gradSq θ` vanishes nowhere on the part of
+the support of {lean}`a` over a compact set {lean}`P`, then multiplying {lean}`a` by a smooth
+function of {lean}`gradSq θ` gives an amplitude $`b`, equal to {lean}`a` over {lean}`P`, with
+{lean}`gradSq θ` vanishing nowhere on its support. -/
 private theorem exists_eq_and_gradSq_ne_zero {a : F × E → ℂ} {θ : F × E → ℝ}
     (ha : ContDiff ℝ ∞ a) (hθ : ContDiff ℝ ∞ θ) {K : Set E} (hK : IsCompact K)
     (haK : tsupport a ⊆ univ ×ˢ K) {P : Set F} (hP : IsCompact P)
@@ -231,8 +245,9 @@ private theorem exists_eq_and_gradSq_ne_zero {a : F × E → ℂ} {θ : F × E �
 
 variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **One integration by parts.** For `t ≠ 0`,
-`∫ a(p, x) 𝐞(t θ(p, x)) = t⁻¹ ∫ (D a)(p, x) 𝐞(t θ(p, x))`. -/
+/-- *One integration by parts.* For $`t \ne 0`,
+$`\int a(p, x) \, \mathbf{e}(t \theta(p, x)) = t^{-1} \int (D a)(p, x) \, \mathbf{e}(t \theta(p, x))`.
+-/
 private theorem integral_eq_inv_mul_integral_transposeAmp {θ : F × E → ℝ} {a : F × E → ℂ}
     (hθ : ContDiff ℝ ∞ θ) (ha : ContDiff ℝ ∞ a) {K : Set E} (hK : IsCompact K)
     (haK : tsupport a ⊆ univ ×ˢ K) (hθa : ∀ q ∈ tsupport a, gradSq θ q ≠ 0) (p : F) {t : ℝ}
@@ -284,8 +299,8 @@ private theorem integral_eq_inv_mul_integral_transposeAmp {θ : F × E → ℝ} 
   rw [one_div, ofReal_inv, inv_mul_cancel₀ (ofReal_ne_zero.2 ht), one_mul]
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ E] in
-/-- The integrals are bounded, uniformly in `p ∈ P` and `t`: by the supremum of `‖a‖` over
-`P × K` times the measure of `K`. -/
+/-- The integrals are bounded, uniformly in $`p \in P` and $`t`: by the supremum of $`\|a\|` over
+$`P \times K` times the measure of {lean}`K`. -/
 private theorem exists_forall_norm_integral_le {a : F × E → ℂ} (ha : Continuous a) {K : Set E}
     (hK : IsCompact K) (haK : tsupport a ⊆ univ ×ˢ K) {P : Set F} (hP : IsCompact P)
     (θ : F × E → ℝ) :
@@ -302,9 +317,9 @@ private theorem exists_forall_norm_integral_le {a : F × E → ℂ} (ha : Contin
           hK.measurableSet) (Filter.Eventually.of_forall hle)
     _ = M * μ.real K := by rw [integral_indicator_const _ hK.measurableSet, smul_eq_mul, mul_comm]
 
-/-- **Non-stationary phase where `gradSq θ` vanishes nowhere on the support of `a`.** This is
-`N` integrations by parts; `TauCeti.exists_forall_abs_pow_mul_norm_integral_le` reduces to it by a
-cutoff. -/
+/-- *Non-stationary phase where {lean}`gradSq θ` vanishes nowhere on the support of {lean}`a`.* This
+is {lean}`N` integrations by parts; {forward}`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`
+reduces to it by a cutoff. -/
 private theorem exists_forall_abs_pow_mul_norm_integral_le_of_gradSq_ne_zero {a : F × E → ℂ}
     {θ : F × E → ℝ} (ha : ContDiff ℝ ∞ a) (hθ : ContDiff ℝ ∞ θ) {K : Set E} (hK : IsCompact K)
     (haK : tsupport a ⊆ univ ×ˢ K) (hθa : ∀ q ∈ tsupport a, gradSq θ q ≠ 0) {P : Set F}
@@ -331,11 +346,13 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Meas
   [μ.IsAddHaarMeasure]
 
 open NonstationaryPhase in
-/-- **Non-stationary phase, uniformly in a parameter.** Let `a : F × E → ℂ` and `θ : F × E → ℝ` be
-smooth, with the support of `a` lying over a compact set `K` in the second variable, and let `P` be
-a compact set of parameters. Suppose that `x ↦ θ (p, x)` has no critical point at any `(p, x)` in
-the support of `a` with `p ∈ P`. Then for every `N` the oscillatory integral
-`∫ a(p, x) 𝐞(t θ(p, x)) dμ(x)` is `O(|t| ^ (-N))`, uniformly for `p ∈ P`. -/
+/-- *Non-stationary phase, uniformly in a parameter.* Let $`a : F \times E \to \mathbb{C}` and
+$`\theta : F \times E \to \mathbb{R}` be smooth, with the support of {lean}`a` lying over a compact
+set {lean}`K` in the second variable, and let {lean}`P` be a compact set of parameters. Suppose that
+$`x \mapsto \theta (p, x)` has no critical point at any $`(p, x)` in the support of {lean}`a` with
+$`p \in P`. Then for every {lean}`N` the oscillatory integral
+$`\int a(p, x) \, \mathbf{e}(t \theta(p, x)) \, d\mu(x)` is $`O(|t|^{-N})`, uniformly for
+$`p \in P`. -/
 theorem exists_forall_abs_pow_mul_norm_integral_le {a : F × E → ℂ} {θ : F × E → ℝ}
     (ha : ContDiff ℝ ∞ a) (hθ : ContDiff ℝ ∞ θ) {K : Set E} (hK : IsCompact K)
     (haK : tsupport a ⊆ univ ×ˢ K) {P : Set F} (hP : IsCompact P)
@@ -348,10 +365,11 @@ theorem exists_forall_abs_pow_mul_norm_integral_le {a : F × E → ℂ} {θ : F 
     (hba.trans haK) hθb hP N
   exact ⟨C, fun p hp t ↦ by simpa only [hab p hp] using hC p hp t⟩
 
-/-- **Non-stationary phase for an amplitude independent of the parameter.** Let `ψ` be smooth with
-compact support and let `θ : F × E → ℝ` be smooth. If `x ↦ θ (p, x)` has no critical point on the
-support of `ψ` for `p` in a compact set `P`, then `∫ ψ(x) 𝐞(t θ(p, x)) dμ(x)` is `O(|t| ^ (-N))` for
-every `N`, uniformly for `p ∈ P`. -/
+/-- *Non-stationary phase for an amplitude independent of the parameter.* Let {lean}`ψ` be smooth
+with compact support and let $`\theta : F \times E \to \mathbb{R}` be smooth. If
+$`x \mapsto \theta (p, x)` has no critical point on the support of {lean}`ψ` for $`p` in a compact
+set {lean}`P`, then $`\int \psi(x) \, \mathbf{e}(t \theta(p, x)) \, d\mu(x)` is $`O(|t|^{-N})` for
+every {lean}`N`, uniformly for $`p \in P`. -/
 theorem exists_forall_abs_pow_mul_norm_integral_mul_fourierChar_le {ψ : E → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) {θ : F × E → ℝ} (hθ : ContDiff ℝ ∞ θ)
     {P : Set F} (hP : IsCompact P)

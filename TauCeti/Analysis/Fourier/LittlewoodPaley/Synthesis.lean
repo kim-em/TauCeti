@@ -12,62 +12,69 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Distribution.TemperedDistribution.LittlewoodPaley
 import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel-potential norms of series of spectrally localized pieces
 
-Let `V` be a finite-dimensional real inner product space, `F` a complex Hilbert space, `s` real
-and `1 < p < ∞`. The Bessel potential `J^s` is the Fourier multiplier with symbol
-`(1 + ‖ξ‖ ^ 2) ^ (s / 2)` (`TemperedDistribution.besselPotential`), and `H^{s,p}` is normed by
-`‖J^s u‖_p`. This file bounds this norm for a finite sum `u = ∑_{j ∈ t} hⱼ` of `L²` functions
-whose Fourier transforms are localized at the dyadic scales `2^j`, by the `Lᵖ` norm of their
-weighted square function:
+Let $`V` be a finite-dimensional real inner product space, $`F` a complex Hilbert space, $`s` real
+and $`1 < p < \infty`. The Bessel potential $`J^s` is the Fourier multiplier with symbol
+$`(1 + \|\xi\|^2)^{s / 2}` ({name}`TemperedDistribution.besselPotential`), and $`H^{s,p}` is normed
+by $`\|J^s u\|_p`. This file bounds this norm for a finite sum $`u = \sum_{j \in t} h_j` of $`L^2`
+functions whose Fourier transforms are localized at the dyadic scales $`2^j`, by the $`L^p` norm of
+their weighted square function:
 
-`‖J^s ∑_{j ∈ t} hⱼ‖_p ≤ C ‖(∑_{j ∈ t} 2^{2js} ‖hⱼ‖²)^{1/2}‖_p`,
+$`\|J^s \sum_{j \in t} h_j\|_p \le C \left\|\left(\sum_{j \in t} 2^{2js} \|h_j\|^2\right)^{1/2}\right\|_p`,
 
-with `C` independent of `t` and of the pieces. This holds
+with $`C` independent of $`t` and of the pieces. This holds
 
-* for every real `s`, when the spectrum of `hⱼ` lies in the dyadic annulus
-  `2^j a ≤ ‖ξ‖ ≤ 2^j b` for `j ≥ 1` and in the ball `‖ξ‖ ≤ b` for `j = 0`
-  (`TauCeti.exists_besselPotential_sum_eq_and_eLpNorm_le_of_annulus`);
-* for `s > 0`, when the spectrum of `hⱼ` only lies in the dyadic ball `‖ξ‖ ≤ 2^j b`
-  (`TauCeti.exists_besselPotential_sum_eq_and_eLpNorm_le_of_ball`).
+* for every real $`s`, when the spectrum of $`h_j` lies in the dyadic annulus
+  $`2^j a \le \|\xi\| \le 2^j b` for $`j \ge 1` and in the ball $`\|\xi\| \le b` for $`j = 0`
+  ({forward}`TauCeti.exists_besselPotential_sum_eq_and_eLpNorm_le_of_annulus`);
+* for $`s > 0`, when the spectrum of $`h_j` only lies in the dyadic ball $`\|\xi\| \le 2^j b`
+  ({forward}`TauCeti.exists_besselPotential_sum_eq_and_eLpNorm_le_of_ball`).
 
-In both cases `J^s ∑_{j ∈ t} hⱼ` is an `L²` function, and the bound is on its `Lᵖ` norm. These are
-the `Lᵖ` counterparts of the reconstruction of Besov norms from series of spectrally localized
-pieces (`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`,
-`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_ball`). Unlike the Besov norms, the
-square function norm sees `H^{s,p}` exactly also for `p ≠ 2` (see
-`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_le_mul_eLpNorm_tsum_inhomogeneousLittlewoodPaley`
-for the norm of a Schwartz function).
-The paraproducts `∑ⱼ S_{j-N} f · Δⱼ g` of Bony's decomposition are series of pieces with spectra in
-dyadic annuli, and the resonant terms series of pieces with spectra in dyadic balls, so these are
-the bounds that estimate products in `H^{s,p}`.
+In both cases $`J^s \sum_{j \in t} h_j` is an $`L^2` function, and the bound is on its $`L^p` norm.
+These are the $`L^p` counterparts of the reconstruction of Besov norms from series of spectrally
+localized pieces
+({name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Annulus")}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_annulus`,
+{name (scope := "TauCeti.Analysis.FunctionalSpaces.BesovSpace.Ball")}`TauCeti.BesovSpace.exists_hasSum_toDistr_and_norm_le_of_ball`).
+Unlike the Besov norms, the square function norm sees $`H^{s,p}` exactly also for $`p \ne 2` (see
+{name}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_le_mul_eLpNorm_tsum_inhomogeneousLittlewoodPaley`
+for the norm of a Schwartz function). The paraproducts $`\sum_j S_{j-N} f \cdot \Delta_j g` of
+Bony's decomposition are series of pieces with spectra in dyadic annuli, and the resonant terms
+series of pieces with spectra in dyadic balls, so these are the bounds that estimate products in
+$`H^{s,p}`.
 
 ## The argument
 
-By duality. Let `Δₖ` be the Littlewood–Paley blocks of a bump function, the Fourier multipliers
-with the pieces `ψₖ` of its inhomogeneous partition. The blocks `Δₖ hⱼ` vanish outside a window
-`j - M < k < j + L`, for a width `L` depending on `a` and `b`, with `M = L` for annuli
-(`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_annulus`) and `M`
+By duality. Let $`\Delta_k` be the Littlewood–Paley blocks of a bump function, the Fourier
+multipliers with the pieces $`\psi_k` of its inhomogeneous partition. The blocks $`\Delta_k h_j`
+vanish outside a window $`j - M < k < j + L`, for a width $`L` depending on $`a` and $`b`, with
+$`M = L` for annuli
+({name}`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_annulus`) and $`M`
 large for balls (see
-`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_compl_closedBall`).
-So `hⱼ = ∑ₖ Δₖ hⱼ` over the window, and `J^s hⱼ = ∑ₖ 2^{ks} Bₖ hⱼ`, where `Bₖ` is the `L²`
-multiplier with the weighted symbol
-`2^{-ks} (1 + ‖ξ‖ ^ 2) ^ (s / 2) ψₖ` (`ContDiffBump.besselLittlewoodPaley` at the order `-s`),
-and `⟪J^s u, g⟫ = ∑ⱼ ∑ₖ 2^{ks} ⟪hⱼ, Bₖ g⟫`. Writing `k = j + L - 1 - e`, Cauchy–Schwarz
-(`TauCeti.enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul`) bounds the terms with a fixed shift
-`e` by `2^{(L - 1 - e) s} ∫ (∑ⱼ 2^{2js} ‖hⱼ‖²)^{1/2} (∑ₖ ‖Bₖ g‖²)^{1/2}`. The square function of the
-`Bₖ` is bounded on the conjugate exponent
-(`ContDiffBump.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow_le`),
-and the duality step `TauCeti.eLpNorm_le_mul_mul_eLpNorm_of_enorm_inner_le` gives the bound with
-`C` a multiple of `∑ₑ 2^{(L - 1 - e) s}`. For annuli this is a finite sum over `e < 2 L - 1`. For
-balls the shifts `e` are unbounded, and the sum converges because `s > 0`.
+{name}`TemperedDistribution.exists_littlewoodPaleyBlock_eq_zero_of_isVanishingOn_compl_closedBall`).
+So $`h_j = \sum_k \Delta_k h_j` over the window, and $`J^s h_j = \sum_k 2^{ks} B_k h_j`, where
+$`B_k` is the $`L^2` multiplier with the weighted symbol $`2^{-ks} (1 + \|\xi\|^2)^{s / 2} \psi_k`
+({name}`ContDiffBump.besselLittlewoodPaley` at the order $`-s`), and
+$`\langle J^s u, g\rangle = \sum_j \sum_k 2^{ks} \langle h_j, B_k g\rangle`. Writing
+$`k = j + L - 1 - e`, Cauchy–Schwarz
+({name}`TauCeti.enorm_sum_inner_le_lintegral_sum_enorm_sq_rpow_mul`) bounds the terms with a fixed
+shift $`e` by
+$`2^{(L - 1 - e) s} \int \left(\sum_j 2^{2js} \|h_j\|^2\right)^{1/2} \left(\sum_k \|B_k g\|^2\right)^{1/2}`.
+The square function of the $`B_k` is bounded on the conjugate exponent
+({name}`ContDiffBump.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow_le`),
+and the duality step {name}`TauCeti.eLpNorm_le_mul_mul_eLpNorm_of_enorm_inner_le` gives the bound
+with $`C` a multiple of $`\sum_e 2^{(L - 1 - e) s}`. For annuli this is a finite sum over
+$`e < 2 L - 1`. For balls the shifts $`e` are unbounded, and the sum converges because $`s > 0`.
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 250, Springer,
-  2014, Section 1.3 (the Littlewood–Paley characterization of `H^{s,p}`).
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 250, Springer,
+  2014, Section 1.3 (the Littlewood–Paley characterization of $`H^{s,p}`).
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Lemmas 2.69 and
   2.84 (the Besov versions).
@@ -86,7 +93,7 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 
 /-! ### Window sums of the Littlewood–Paley partition -/
 
-/-- Reindexing a window sum by the distance `e = j + L - 1 - k` from its top index. -/
+/-- Reindexing a window sum by the distance $`e = j + L - 1 - k` from its top index. -/
 private theorem sum_Ico_eq_sum_range_ite {β : Type*} [AddCommMonoid β] (f : ℕ → β)
     (j L M : ℕ) :
     ∑ k ∈ Finset.Ico (j + 1 - M) (j + L), f k =
@@ -99,8 +106,8 @@ private theorem sum_Ico_eq_sum_range_ite {β : Type*} [AddCommMonoid β] (f : �
 
 /-! ### The duality argument -/
 
-/-- Splitting the dyadic weight `2^{(j + L - 1 - e) s} = 2^{js} 2^{(L - 1 - e) s}` for
-`e < j + L`. -/
+/-- Splitting the dyadic weight $`2^{(j + L - 1 - e) s} = 2^{js} 2^{(L - 1 - e) s}` for
+$`e < j + L`. -/
 private theorem two_pow_rpow_sub_eq {j L e : ℕ} (he : e < j + L) (s : ℝ) :
     ((2 : ℝ) ^ (j + L - 1 - e)) ^ s = ((2 : ℝ) ^ j) ^ s * 2 ^ (s * ((L : ℝ) - 1 - e)) := by
   have hcast : ((j + L - 1 - e : ℕ) : ℝ) = j + ((L : ℝ) - 1 - e) := by
@@ -112,13 +119,13 @@ private theorem two_pow_rpow_sub_eq {j L e : ℕ} (he : e < j + L) (s : ℝ) :
     ← Real.rpow_add two_pos]
   ring_nf
 
-/-- The `L²` multiplier `Bₖ` with the weighted symbol `2^{-ks} (1 + ‖ξ‖ ^ 2) ^ (s / 2) ψₖ`, the
-piece of `J^s` at the scale `2^k` normalized by `2^{-ks}`. -/
+/-- The $`L^2` multiplier $`B_k` with the weighted symbol $`2^{-ks} (1 + \|\xi\|^2)^{s / 2} \psi_k`,
+the piece of $`J^s` at the scale $`2^k` normalized by $`2^{-ks}`. -/
 private noncomputable def besselBlock (φ : ContDiffBump (0 : V)) (s : ℝ) (k : ℕ) :
     Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V) :=
   Lp.fourierMultiplierCLM F ((φ.memLp_besselLittlewoodPaley (-s) k).toLp _)
 
-/-- **The Bessel potential of a block.** `J^s Δₖ f = 2^{ks} Bₖ f` for `f ∈ L²`. -/
+/-- *The Bessel potential of a block.* $`J^s \Delta_k f = 2^{ks} B_k f` for $`f \in L^2`. -/
 private theorem besselPotential_littlewoodPaleyBlock (φ : ContDiffBump (0 : V)) (s : ℝ) (k : ℕ)
     (f : Lp F 2 (volume : Measure V)) :
     besselPotential V F s (littlewoodPaleyBlock F φ k (f : 𝓢'(V, F))) =
@@ -145,8 +152,9 @@ private theorem besselPotential_littlewoodPaleyBlock (φ : ContDiffBump (0 : V))
     Lp.fourierMultiplierCLM_toTemperedDistribution_eq f hsym
       (φ.memLp_besselLittlewoodPaley (-s) k), besselBlock]
 
-/-- **The pairing, sorted by shifts.** Writing `k = j + L - 1 - e`,
-`⟪∑ⱼ ∑ₖ 2^{ks} Bₖ hⱼ, g⟫ = ∑ₑ 2^{(L - 1 - e) s} ∑ⱼ ⟪2^{js} hⱼ, B_{j + L - 1 - e} g⟫`. -/
+/-- *The pairing, sorted by shifts.* Writing $`k = j + L - 1 - e`,
+$`\left\langle \sum_j \sum_k 2^{ks} B_k h_j, g\right\rangle = \sum_e 2^{(L - 1 - e) s} \sum_j \langle 2^{js} h_j, B_{j + L - 1 - e} g\rangle`.
+-/
 private theorem inner_sum_sum_besselBlock_eq (φ : ContDiffBump (0 : V)) (s : ℝ) (L M : ℕ)
     (h : ℕ → Lp F 2 (volume : Measure V)) (t : Finset ℕ) (g : Lp F 2 (volume : Measure V)) :
     ⟪∑ j ∈ t, ∑ k ∈ Finset.Ico (j + 1 - M) (j + L),
@@ -170,9 +178,10 @@ private theorem inner_sum_sum_besselBlock_eq (φ : ContDiffBump (0 : V)) (s : �
     ring
   · simp
 
-/-- **The pairing bound.** By Cauchy–Schwarz for each shift `e`,
-`|⟪∑ⱼ ∑ₖ 2^{ks} Bₖ hⱼ, g⟫|` is at most
-`(∑ₑ 2^{(L - 1 - e) s}) ∫ (∑ⱼ ‖2^{js} hⱼ‖²)^{1/2} (∑ₖ ‖Bₖ g‖²)^{1/2}`. -/
+/-- *The pairing bound.* By Cauchy–Schwarz for each shift $`e`,
+$`\left|\left\langle \sum_j \sum_k 2^{ks} B_k h_j, g\right\rangle\right|` is at most
+$`\left(\sum_e 2^{(L - 1 - e) s}\right) \int \left(\sum_j \|2^{js} h_j\|^2\right)^{1/2} \left(\sum_k \|B_k g\|^2\right)^{1/2}`.
+-/
 private theorem enorm_inner_sum_sum_besselBlock_le (φ : ContDiffBump (0 : V)) (s : ℝ) (L M : ℕ)
     (h : ℕ → Lp F 2 (volume : Measure V)) (t : Finset ℕ) (g : Lp F 2 (volume : Measure V)) :
     ‖⟪∑ j ∈ t, ∑ k ∈ Finset.Ico (j + 1 - M) (j + L),
@@ -196,11 +205,11 @@ private theorem enorm_inner_sum_sum_besselBlock_le (φ : ContDiffBump (0 : V)) (
     rw [← Finset.sum_image (f := fun k ↦ ‖besselBlock φ s k g x‖ₑ ^ 2) hinj]
     exact sum_le_tsum _
 
-/-- **The common duality bound.** Let `hⱼ`, `j ∈ t`, be `L²` functions whose Littlewood–Paley
-blocks `Δₖ hⱼ` for the bump function `φ` vanish outside the windows `j + 1 - M ≤ k < j + L`. Then
-`J^s ∑_{j ∈ t} hⱼ` is an `L²` function `g` with
-`‖g‖_p ≤ (∑_{e < L + M - 1} 2^{(L - 1 - e) s}) C ‖(∑_{j ∈ t} 2^{2js} ‖hⱼ‖²)^{1/2}‖_p`,
-where `C` depends only on `φ`, `s`, `p` and `F`. -/
+/-- *The common duality bound.* Let $`h_j`, $`j \in t`, be $`L^2` functions whose Littlewood–Paley
+blocks $`\Delta_k h_j` for the bump function {lean}`φ` vanish outside the windows
+$`j + 1 - M \le k < j + L`. Then $`J^s \sum_{j \in t} h_j` is an $`L^2` function $`g` with
+$`\|g\|_p \le \left(\sum_{e < L + M - 1} 2^{(L - 1 - e) s}\right) C \left\|\left(\sum_{j \in t} 2^{2js} \|h_j\|^2\right)^{1/2}\right\|_p`,
+where $`C` depends only on {lean}`φ`, {lean}`s`, {lean}`p` and {lean}`F`. -/
 private theorem exists_besselPotential_sum_eq_and_eLpNorm_le (φ : ContDiffBump (0 : V)) (s : ℝ)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ (L M : ℕ) (h : ℕ → Lp F 2 (volume : Measure V)) (t : Finset ℕ),
@@ -248,13 +257,13 @@ private theorem exists_besselPotential_sum_eq_and_eLpNorm_le (φ : ContDiffBump 
 
 /-! ### Annuli and balls -/
 
-/-- **Bessel-potential norms of series with spectra in dyadic annuli.** Let `s` be real,
-`0 < a`, `b` real and `1 < p < ∞`. There is a constant `C` such that for every finite set `t` of
-indices and all `L²` functions `hⱼ` whose Fourier transforms vanish outside the closed balls of
-radii `2^j b`, and for `j ≥ 1` on the open balls of radii `2^j a`, the Bessel potential
-`J^s ∑_{j ∈ t} hⱼ` is an `L²` function `g` with
+/-- *Bessel-potential norms of series with spectra in dyadic annuli.* Let {lean}`s` be real,
+$`0 < a`, {lean}`b` real and $`1 < p < \infty`. There is a constant $`C` such that for every finite
+set $`t` of indices and all $`L^2` functions $`h_j` whose Fourier transforms vanish outside the
+closed balls of radii $`2^j b`, and for $`j \ge 1` on the open balls of radii $`2^j a`, the Bessel
+potential $`J^s \sum_{j \in t} h_j` is an $`L^2` function $`g` with
 
-`‖g‖_p ≤ C ‖(∑_{j ∈ t} 2^{2js} ‖hⱼ‖²)^{1/2}‖_p`. -/
+$`\|g\|_p \le C \left\|\left(\sum_{j \in t} 2^{2js} \|h_j\|^2\right)^{1/2}\right\|_p`. -/
 theorem exists_besselPotential_sum_eq_and_eLpNorm_le_of_annulus (s : ℝ) {a : ℝ} (ha : 0 < a)
     (b : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ (h : ℕ → Lp F 2 (volume : Measure V)) (t : Finset ℕ),
@@ -277,16 +286,17 @@ theorem exists_besselPotential_sum_eq_and_eLpNorm_le_of_annulus (s : ℝ) {a : �
     omega)
   exact ⟨g, hg, hgn.trans_eq (by rw [ENNReal.coe_mul, ENNReal.coe_toNNReal hK])⟩
 
-/-- **Bessel-potential norms of series with spectra in dyadic balls.** Let `0 < s`, `b` real and
-`1 < p < ∞`. There is a constant `C` such that for every finite set `t` of indices and all `L²`
-functions `hⱼ` whose Fourier transforms vanish outside the closed balls of radii `2^j b`, the
-Bessel potential `J^s ∑_{j ∈ t} hⱼ` is an `L²` function `g` with
+/-- *Bessel-potential norms of series with spectra in dyadic balls.* Let $`0 < s`, {lean}`b` real
+and $`1 < p < \infty`. There is a constant $`C` such that for every finite set $`t` of indices and
+all $`L^2` functions $`h_j` whose Fourier transforms vanish outside the closed balls of radii
+$`2^j b`, the Bessel potential $`J^s \sum_{j \in t} h_j` is an $`L^2` function $`g` with
 
-`‖g‖_p ≤ C ‖(∑_{j ∈ t} 2^{2js} ‖hⱼ‖²)^{1/2}‖_p`.
+$`\|g\|_p \le C \left\|\left(\sum_{j \in t} 2^{2js} \|h_j\|^2\right)^{1/2}\right\|_p`.
 
-The positivity of `s` is needed: for `s = 0` and `b > 0`, the pieces `hⱼ = h₀` for `j < n`, with
-`h₀` a fixed nonzero function whose spectrum lies in the ball of radius `b`, give
-`‖∑_{j < n} hⱼ‖_p = n ‖h₀‖_p`, whereas their square function has `Lᵖ` norm `√n ‖h₀‖_p`. -/
+The positivity of {lean}`s` is needed: for $`s = 0` and $`b > 0`, the pieces $`h_j = h_0` for
+$`j < n`, with $`h_0` a fixed nonzero function whose spectrum lies in the ball of radius {lean}`b`,
+give $`\|\sum_{j < n} h_j\|_p = n \|h_0\|_p`, whereas their square function has $`L^p` norm
+$`\sqrt{n} \|h_0\|_p`. -/
 theorem exists_besselPotential_sum_eq_and_eLpNorm_le_of_ball {s : ℝ} (hs : 0 < s) (b : ℝ)
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ (h : ℕ → Lp F 2 (volume : Measure V)) (t : Finset ℕ),

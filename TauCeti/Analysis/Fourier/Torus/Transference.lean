@@ -14,40 +14,45 @@ import TauCeti.Analysis.Fourier.Torus.Decay
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 import TauCeti.MeasureTheory.Integral.BoundedContinuousFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transference of Schwartz Fourier multipliers from `ℝᵈ` to the torus
+# Transference of Schwartz Fourier multipliers from $`\mathbb{R}^d` to the torus
 
-A function `f` on the torus `𝕋ᵈ = UnitAddTorus d` is read on `EuclideanSpace ℝ d` through its lift
-`x ↦ f (x mod ℤᵈ)`, a `ℤᵈ`-periodic function. Let `σ` be a Schwartz function on `ℝᵈ`. For a
-continuous `f` on the torus with lift `F`, convolving `F` with `𝓕⁻ σ` gives the lift of the
-absolutely convergent Fourier series `∑ₙ σ(n) f̂(n) eₙ`
-(`TauCeti.UnitAddTorus.integral_fourierInv_mul_eq_tsum`). Both sides are continuous linear
-functionals of `f` for the supremum norm, they agree on the monomials `eₙ`, since
-`∫ 𝓕⁻ σ(y) eₙ(x - y) dy = σ(n) eₙ(x)`, and the monomials span a dense subspace of `C(𝕋ᵈ, ℂ)`. So
-the Fourier multiplier with symbol `σ`, applied to `F` as a tempered distribution, is the lift of
-the periodic multiplier with the same symbol
-(`TauCeti.UnitAddTorus.fourierMultiplierCLM_toLpTop_eq_toLpTop`).
+A function $`f` on the torus $`\mathbb{T}^d` is read on {forward_lean}`EuclideanSpace ℝ d` through
+its lift $`x \mapsto f(x \bmod \mathbb{Z}^d)`, a $`\mathbb{Z}^d`-periodic function. Let $`\sigma` be
+a Schwartz function on $`\mathbb{R}^d`. For a continuous $`f` on the torus with lift $`F`,
+convolving $`F` with $`\mathcal{F}^- \sigma` gives the lift of the absolutely convergent Fourier
+series $`\sum_n \sigma(n) \hat{f}(n) e_n`
+({forward}`TauCeti.UnitAddTorus.integral_fourierInv_mul_eq_tsum`). Both sides are continuous linear
+functionals of $`f` for the supremum norm, they agree on the monomials $`e_n`, since
+$`\int \mathcal{F}^- \sigma(y)\, e_n(x - y)\, dy = \sigma(n)\, e_n(x)`, and the monomials span a
+dense subspace of $`C(\mathbb{T}^d, \mathbb{C})`. So the Fourier multiplier with symbol $`\sigma`,
+applied to $`F` as a tempered distribution, is the lift of the periodic multiplier with the same
+symbol ({forward}`TauCeti.UnitAddTorus.fourierMultiplierCLM_toLpTop_eq_toLpTop`).
 
-The lift to `EuclideanSpace ℝ d`, rather than to `d → ℝ` as in
-`TauCeti.Topology.Instances.AddCircle.UnitAddTorus`, is the one on which the Fourier transform and
-the tempered distributions of Mathlib live; this file records the facts about it that transference
-uses.
+The lift to {forward_lean}`EuclideanSpace ℝ d`, rather than to $`d \to \mathbb{R}` as in
+{module}`TauCeti.Topology.Instances.AddCircle.UnitAddTorus`, is the one on which the Fourier
+transform and the tempered distributions of Mathlib live; this file records the facts about it that
+transference uses.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.euclideanLift`: the lift of a continuous function on the torus to a bounded
-  continuous function on `EuclideanSpace ℝ d`, with the same supremum norm
-  (`TauCeti.UnitAddTorus.norm_euclideanLift`).
-* `TauCeti.UnitAddTorus.exists_forall_norm_iteratedFDeriv_euclidean_le`: if the lift of a function
-  on the torus to `EuclideanSpace ℝ d` is `C^k`, its derivatives through order `k` are bounded.
-* `TauCeti.UnitAddTorus.integral_fourierInv_mul_eq_tsum` and
-  `TauCeti.UnitAddTorus.fourierMultiplierCLM_toLpTop_eq_toLpTop`: transference of Fourier
-  multipliers with Schwartz symbols from `ℝᵈ` to the torus.
+* {forward}`TauCeti.UnitAddTorus.euclideanLift`: the lift of a continuous function on the torus to a
+  bounded continuous function on {forward_lean}`EuclideanSpace ℝ d`, with the same supremum norm
+  ({forward}`TauCeti.UnitAddTorus.norm_euclideanLift`).
+* {forward}`TauCeti.UnitAddTorus.exists_forall_norm_iteratedFDeriv_euclidean_le`: if the lift of a
+  function on the torus to {forward_lean}`EuclideanSpace ℝ d` is $`C^k`, its derivatives through
+  order $`k` are bounded.
+* {forward}`TauCeti.UnitAddTorus.integral_fourierInv_mul_eq_tsum` and
+  {forward}`TauCeti.UnitAddTorus.fourierMultiplierCLM_toLpTop_eq_toLpTop`: transference of Fourier
+  multipliers with Schwartz symbols from $`\mathbb{R}^d` to the torus.
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Princeton
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Princeton
   University Press, 1971, Chapter VII, Section 3 (transference of multipliers to the torus).
 -/
 
@@ -69,8 +74,8 @@ section Lift
 variable {E : Type*} [NormedAddCommGroup E]
 
 omit [Fintype d] in
-/-- The lift `x ↦ f (x mod ℤᵈ)` of a continuous function on the torus to a bounded continuous
-function on `EuclideanSpace ℝ d`. -/
+/-- The lift $`x \mapsto f(x \bmod \mathbb{Z}^d)` of a continuous function on the torus to a bounded
+continuous function on {lean}`EuclideanSpace ℝ d`. -/
 def euclideanLift (f : C(UnitAddTorus d, E)) : EuclideanSpace ℝ d →ᵇ E :=
   BoundedContinuousFunction.ofNormedAddCommGroup (fun x ↦ f fun i ↦ (x i : UnitAddCircle))
     (f.continuous.comp continuous_euclidean_coe) ‖f‖ fun _ ↦ f.norm_coe_le_norm _
@@ -98,8 +103,8 @@ end Lift
 section IteratedFDeriv
 
 omit [Fintype d] in
-/-- The lift of `f` to `EuclideanSpace ℝ d` is its lift to `d → ℝ` composed with the identification
-`EuclideanSpace ℝ d ≃L[ℝ] (d → ℝ)`. -/
+/-- The lift of {lean}`f` to {lean}`EuclideanSpace ℝ d` is its lift to $`d \to \mathbb{R}` composed
+with the identification {lean}`EuclideanSpace ℝ d ≃L[ℝ] (d → ℝ)`. -/
 theorem comp_euclidean_coe_eq_comp {X : Type*} (f : UnitAddTorus d → X) :
     (fun x : EuclideanSpace ℝ d ↦ f fun i ↦ (x i : UnitAddCircle)) =
       (fun y : d → ℝ ↦ f fun i ↦ (y i : UnitAddCircle)) ∘
@@ -110,9 +115,10 @@ theorem comp_euclidean_coe_eq_comp {X : Type*} (f : UnitAddTorus d → X) :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **The derivatives of a `C^k` lift are bounded.** If the lift `x ↦ f (x mod ℤᵈ)` of a function
-`f` on the torus to `EuclideanSpace ℝ d` is `C^k`, then its derivatives through order `k` are
-bounded, as for the lift to `d → ℝ` (`TauCeti.UnitAddTorus.exists_forall_norm_iteratedFDeriv_le`).
+/-- *The derivatives of a $`C^k` lift are bounded.* If the lift $`x \mapsto f(x \bmod \mathbb{Z}^d)`
+of a function {lean}`f` on the torus to {lean}`EuclideanSpace ℝ d` is $`C^k`, then its derivatives
+through order {lean}`k` are bounded, as for the lift to $`d \to \mathbb{R}`
+({name}`TauCeti.UnitAddTorus.exists_forall_norm_iteratedFDeriv_le`).
 -/
 theorem exists_forall_norm_iteratedFDeriv_euclidean_le (f : UnitAddTorus d → E) {k : ℕ}
     (hf : ContDiff ℝ k fun x : EuclideanSpace ℝ d ↦ f fun i ↦ (x i : UnitAddCircle)) :
@@ -140,7 +146,8 @@ end IteratedFDeriv
 
 variable (σ : 𝓢(EuclideanSpace ℝ d, ℂ))
 
-/-- The convolution of `𝓕⁻ σ` with the lift of the monomial `eₙ` is `σ(n) eₙ`. -/
+/-- The convolution of $`\mathcal{F}^- \sigma` with the lift of the monomial $`e_n` is
+$`\sigma(n) e_n`. -/
 private theorem integral_fourierInv_mul_mFourier_sub (n : d → ℤ) (x : EuclideanSpace ℝ d) :
     ∫ y, 𝓕⁻ (σ : EuclideanSpace ℝ d → ℂ) y * mFourier n (fun i ↦ ((x - y) i : UnitAddCircle)) =
       σ (latticePoint n) * mFourier n (fun i ↦ (x i : UnitAddCircle)) := by
@@ -158,8 +165,8 @@ private theorem integrable_fourierInv : Integrable (𝓕⁻ (σ : EuclideanSpace
   rw [← SchwartzMap.fourierInv_coe]
   exact (𝓕⁻ σ).integrable
 
-/-- Convolution of the lift of `f` with `𝓕⁻ σ`, evaluated at `x`, as a continuous linear
-functional of `f` for the supremum norm. -/
+/-- Convolution of the lift of $`f` with $`\mathcal{F}^- \sigma`, evaluated at {lean}`x`, as a
+continuous linear functional of $`f` for the supremum norm. -/
 private def convolutionCLM (x : EuclideanSpace ℝ d) : C(UnitAddTorus d, ℂ) →L[ℂ] ℂ :=
   ((ContinuousLinearMap.lsmul ℂ ℂ).flip.boundedContinuousFunctionIntegralCLM
     (integrable_fourierInv σ)).comp
@@ -192,9 +199,9 @@ private theorem tsum_multiplierCLM_apply (x : EuclideanSpace ℝ d) (f : C(UnitA
     mFourierCoeffContinuousMapCLM_apply, smul_eq_mul, mul_right_comm _ (mFourierCoeff f _)]
     using this
 
-/-- **Transference of a Schwartz multiplier to the torus.** Convolving the lift of a continuous
-function `f` on the torus with `𝓕⁻ σ` gives the lift of the absolutely convergent Fourier series
-`∑ₙ σ(n) f̂(n) eₙ`. -/
+/-- *Transference of a Schwartz multiplier to the torus.* Convolving the lift of a continuous
+function {lean}`f` on the torus with $`\mathcal{F}^- \sigma` gives the lift of the absolutely
+convergent Fourier series $`\sum_n \sigma(n) \hat{f}(n) e_n`. -/
 theorem integral_fourierInv_mul_eq_tsum (f : C(UnitAddTorus d, ℂ)) (x : EuclideanSpace ℝ d) :
     ∫ y, 𝓕⁻ (σ : EuclideanSpace ℝ d → ℂ) y * f (fun i ↦ ((x - y) i : UnitAddCircle)) =
       ∑' n : d → ℤ, σ (latticePoint n) * mFourierCoeff f n *
@@ -213,9 +220,10 @@ theorem integral_fourierInv_mul_eq_tsum (f : C(UnitAddTorus d, ℂ)) (x : Euclid
 
 open TemperedDistribution ContinuousLinearMap in
 open scoped Convolution in
-/-- **Transference of a Schwartz multiplier to the torus**, for tempered distributions. If `F` is
-the lift to `EuclideanSpace ℝ d` of a continuous function `f` on the torus, the Fourier multiplier
-with symbol `σ` maps `F` to the lift `G` of the periodic multiplier `∑ₙ σ(n) f̂(n) eₙ`. -/
+/-- *Transference of a Schwartz multiplier to the torus*, for tempered distributions. If {lean}`F`
+is the lift to {lean}`EuclideanSpace ℝ d` of a continuous function {lean}`f` on the torus, the
+Fourier multiplier with symbol {lean}`σ` maps {lean}`F` to the lift {lean}`G` of the periodic
+multiplier $`\sum_n \sigma(n) \hat{f}(n) e_n`. -/
 theorem fourierMultiplierCLM_toLpTop_eq_toLpTop (f : C(UnitAddTorus d, ℂ))
     {F G : EuclideanSpace ℝ d →ᵇ ℂ} (hF : ∀ x, F x = f (fun i ↦ (x i : UnitAddCircle)))
     (hG : ∀ x, G x = ∑' n : d → ℤ, σ (latticePoint n) * mFourierCoeff f n *

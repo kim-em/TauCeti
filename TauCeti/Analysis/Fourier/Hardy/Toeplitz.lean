@@ -8,56 +8,69 @@ module
 public import TauCeti.Analysis.Fourier.Hardy.Basic
 public import TauCeti.MeasureTheory.Function.Lp.ContinuousFunctions
 import TauCeti.Analysis.InnerProductSpace.Compression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toeplitz operators on boundary Hardy space
 
-For an essentially bounded symbol `a` on `UnitAddCircle`, the Toeplitz operator `T_a` is the
-compression `P M_a |H²` of the multiplication operator `M_a` on circle `L²` to the boundary Hardy
-space `H²`, where `P` is the orthogonal projection onto `H²`. This file bundles the symbol map
-`a ↦ T_a` as a bounded complex-linear map `TauCeti.toeplitz` and proves its basic properties:
+For an essentially bounded symbol $`a` on {name}`UnitAddCircle`, the Toeplitz operator $`T_a` is the
+compression $`P M_a |H^2` of the multiplication operator $`M_a` on circle $`L^2` to the boundary
+Hardy space $`H^2`, where $`P` is the orthogonal projection onto $`H^2`. This file bundles the
+symbol map $`a \mapsto T_a` as a bounded complex-linear map {forward}`TauCeti.toeplitz` and proves
+its basic properties:
 
-* `TauCeti.toeplitz_apply_eq_zero_iff`: `T_a f = 0` exactly when `a f` lies in the orthogonal
-  complement of Hardy space;
-* `TauCeti.inner_hardyBasis_toeplitz_hardyBasis`: in the Hardy basis `e₀, e₁, …` the matrix
-  entry `(i, j)` of `T_a` is the Fourier coefficient `â(i - j)`;
-* `TauCeti.adjoint_toeplitz`: the adjoint of `T_a` is the Toeplitz operator of the complex
+* {forward}`TauCeti.toeplitz_apply_eq_zero_iff`: $`T_a f = 0` exactly when $`a f` lies in the
+  orthogonal complement of Hardy space;
+* {forward}`TauCeti.inner_hardyBasis_toeplitz_hardyBasis`: in the Hardy basis $`e_0, e_1, \ldots`
+  the matrix entry $`(i, j)` of $`T_a` is the Fourier coefficient $`\hat{a}(i - j)`;
+* {forward}`TauCeti.adjoint_toeplitz`: the adjoint of $`T_a` is the Toeplitz operator of the complex
   conjugate symbol;
-* `TauCeti.toeplitz_const`, `TauCeti.toeplitz_algebraMap`, `TauCeti.toeplitz_fourierLp_zero`,
-  `TauCeti.toeplitz_toLp_one`: a constant symbol acts by scalar multiplication, and `e_0` or
-  `1 : C(UnitAddCircle, ℂ)` induces the identity operator;
-* `TauCeti.toeplitz_fourierLp_natCast_hardyBasis`, `TauCeti.toeplitz_fourierLp_one_hardyBasis`:
-  the Toeplitz operator of `e_m`, `m ≥ 0`, raises the Hardy basis by `m`; in particular the
-  forward shift `S = T_z` sends `eₙ` to `eₙ₊₁`;
-* `TauCeti.coe_toeplitz_fourierLp_natCast_apply`, `TauCeti.isometry_toeplitz_fourierLp_natCast`,
-  `TauCeti.toeplitz_fourierLp_natCast`: for `m ≥ 0`, the Toeplitz operator of `e_m` is
-  multiplication by `e_m`, an isometry, and the `m`th power of the forward shift;
-* `TauCeti.toeplitz_fourierLp_neg`: the Toeplitz operator of `e_(-k)` is the adjoint of that of
-  `e_k`;
-* `TauCeti.toeplitz_fourierLp_neg_one_hardyBasis_zero`,
-  `TauCeti.toeplitz_fourierLp_neg_one_hardyBasis_succ`,
-  `TauCeti.toeplitz_fourierLp_neg_one_comp_one`, `TauCeti.toeplitz_fourierLp_one_comp_neg_one`,
-  `TauCeti.ker_toeplitz_fourierLp_one`, `TauCeti.toeplitz_fourierLp_neg_one_surjective`,
-  `TauCeti.ker_toeplitz_fourierLp_neg_one`: the backward shift `S† = T_(e_{-1})` annihilates `e₀`,
-  sends `eₙ₊₁` to `eₙ`, satisfies `S† ∘L S = id` and `S ∘L S† = id - P_{e₀}`, and is surjective with
-  kernel `ℂ ∙ e₀`, while `S` has trivial kernel;
-* `TauCeti.toeplitz_fourierLp_neg_natCast`, `TauCeti.toeplitz_fourierLp_neg_natCast_hardyBasis`,
-  `TauCeti.toeplitz_fourierLp_neg_natCast_comp_natCast`: more generally, `(S†)ᵐ = T_(e_{-m})`
-  sends `eₙ` to `eₙ₋ₘ` when `m ≤ n` and to `0` otherwise, and `(S†)ᵐ ∘L Sᵐ = id`;
-* `TauCeti.norm_toeplitz`: the operator norm of `T_a` is exactly `‖a‖∞`, so the symbol map is an
-  isometry (`TauCeti.isometry_toeplitz`) and in particular injective
-  (`TauCeti.toeplitz_injective`).
+* {forward}`TauCeti.toeplitz_const`, {forward}`TauCeti.toeplitz_algebraMap`,
+  {forward}`TauCeti.toeplitz_fourierLp_zero`, {forward}`TauCeti.toeplitz_toLp_one`: a constant
+  symbol acts by scalar multiplication, and $`e_0` or {lean}`1 : C(UnitAddCircle, ℂ)` induces the
+  identity operator;
+* {forward}`TauCeti.toeplitz_fourierLp_natCast_hardyBasis`,
+  {forward}`TauCeti.toeplitz_fourierLp_one_hardyBasis`: the Toeplitz operator of $`e_m`, $`m \ge 0`,
+  raises the Hardy basis by $`m`; in particular the forward shift $`S = T_z` sends $`e_n` to
+  $`e_{n+1}`;
+* {forward}`TauCeti.coe_toeplitz_fourierLp_natCast_apply`,
+  {forward}`TauCeti.isometry_toeplitz_fourierLp_natCast`,
+  {forward}`TauCeti.toeplitz_fourierLp_natCast`: for $`m \ge 0`, the Toeplitz operator of $`e_m` is
+  multiplication by $`e_m`, an isometry, and the $`m`th power of the forward shift;
+* {forward}`TauCeti.toeplitz_fourierLp_neg`: the Toeplitz operator of $`e_{-k}` is the adjoint of
+  that of $`e_k`;
+* {forward}`TauCeti.toeplitz_fourierLp_neg_one_hardyBasis_zero`,
+  {forward}`TauCeti.toeplitz_fourierLp_neg_one_hardyBasis_succ`,
+  {forward}`TauCeti.toeplitz_fourierLp_neg_one_comp_one`,
+  {forward}`TauCeti.toeplitz_fourierLp_one_comp_neg_one`,
+  {forward}`TauCeti.ker_toeplitz_fourierLp_one`,
+  {forward}`TauCeti.toeplitz_fourierLp_neg_one_surjective`,
+  {forward}`TauCeti.ker_toeplitz_fourierLp_neg_one`: the backward shift $`S^\dagger = T_{e_{-1}}`
+  annihilates $`e_0`, sends $`e_{n+1}` to $`e_n`, satisfies $`S^\dagger \circ S = \operatorname{id}`
+  and $`S \circ S^\dagger = \operatorname{id} - P_{e_0}`, and is surjective with kernel
+  $`\mathbb{C} \cdot e_0`, while $`S` has trivial kernel;
+* {forward}`TauCeti.toeplitz_fourierLp_neg_natCast`,
+  {forward}`TauCeti.toeplitz_fourierLp_neg_natCast_hardyBasis`,
+  {forward}`TauCeti.toeplitz_fourierLp_neg_natCast_comp_natCast`: more generally,
+  $`(S^\dagger)^m = T_{e_{-m}}` sends $`e_n` to $`e_{n-m}` when $`m \le n` and to $`0` otherwise,
+  and $`(S^\dagger)^m \circ S^m = \operatorname{id}`;
+* {forward}`TauCeti.norm_toeplitz`: the operator norm of $`T_a` is exactly $`\|a\|\infty`, so the
+  symbol map is an isometry ({forward}`TauCeti.isometry_toeplitz`) and in particular injective
+  ({forward}`TauCeti.toeplitz_injective`).
 
-The inequality `‖T_a‖ ≤ ‖a‖∞` is immediate from the compression. For the reverse inequality,
-multiplication by a Fourier monomial `e_N` is unitary on circle `L²` and commutes with `M_a`, and
-for `N` large it moves any two trigonometric polynomials `f, g` into `H²`. Hence
-`|⟪f, a g⟫| = |⟪e_N f, T_a (e_N g)⟫| ≤ ‖T_a‖ ‖f‖ ‖g‖`, which extends by density to all of `L²`
-and gives `‖M_a‖ ≤ ‖T_a‖`; the operator norm of `M_a` is `‖a‖∞`. This norm-equality
-argument follows Böttcher–Silbermann, *Analysis of Toeplitz Operators*, §2.
+The inequality $`\|T_a\| \le \|a\|\infty` is immediate from the compression. For the reverse
+inequality, multiplication by a Fourier monomial $`e_N` is unitary on circle $`L^2` and commutes
+with $`M_a`, and for $`N` large it moves any two trigonometric polynomials $`f, g` into $`H^2`.
+Hence $`|\langle f, a g\rangle| = |\langle e_N f, T_a (e_N g)\rangle| \le \|T_a\| \|f\| \|g\|`,
+which extends by density to all of $`L^2` and gives $`\|M_a\| \le \|T_a\|`; the operator norm of
+$`M_a` is $`\|a\|\infty`. This norm-equality argument follows Böttcher–Silbermann, _Analysis of
+Toeplitz Operators_, §2.
 
-The conventions are those of Conway, *A Course in Functional Analysis*, second edition, and of
-E. Park, *Toeplitz operators*: normalized Haar measure, the modes `exp (2πint)` and inner products
-conjugate linear in the first variable.
+The conventions are those of Conway, _A Course in Functional Analysis_, second edition, and of E.
+Park, _Toeplitz operators_: normalized Haar measure, the modes $`\exp(2\pi i n t)` and inner
+products conjugate linear in the first variable.
 -/
 
 public section
@@ -69,7 +82,7 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- Compressing multiplication by `a` to Hardy space does not increase the operator norm. -/
+/-- Compressing multiplication by {lean}`a` to Hardy space does not increase the operator norm. -/
 private theorem norm_compress_multiplicationOperator_le
     (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
     ‖hardySubmodule.orthogonalProjectionOnto ∘L Lp.multiplicationOperator a ∘L
@@ -85,8 +98,8 @@ private theorem norm_compress_multiplicationOperator_le
         · exact Submodule.norm_subtypeL_le _
     _ = ‖a‖ := by ring
 
-/-- The Toeplitz operator map, sending an essentially bounded symbol `a` on the unit circle to the
-compression `T_a = P M_a |H²` of multiplication by `a` to boundary Hardy space. -/
+/-- The Toeplitz operator map, sending an essentially bounded symbol $`a` on the unit circle to the
+compression $`T_a = P M_a |H^2` of multiplication by $`a` to boundary Hardy space. -/
 def toeplitz :
     Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)) →L[ℂ] HardySpace →L[ℂ] HardySpace :=
   LinearMap.mkContinuous
@@ -100,21 +113,22 @@ def toeplitz :
           ContinuousLinearMap.comp_smul, RingHom.id_apply] }
     1 fun a ↦ (one_mul ‖a‖).symm ▸ norm_compress_multiplicationOperator_le a
 
-/-- The Toeplitz operator of `a` compresses the multiplication operator of `a` to Hardy space. -/
+/-- The Toeplitz operator of {lean}`a` compresses the multiplication operator of {lean}`a` to Hardy
+space. -/
 theorem toeplitz_apply (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
     toeplitz a = hardySubmodule.orthogonalProjectionOnto ∘L
       Lp.multiplicationOperator a ∘L hardySubmodule.subtypeL :=
   (rfl)
 
-/-- The ambient value of `T_a f` is the Hardy projection of the product `a f`. -/
+/-- The ambient value of $`T_a f` is the Hardy projection of the product $`a f`. -/
 theorem coe_toeplitz_apply (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) (f : HardySpace) :
     (toeplitz a f : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) =
       hardySubmodule.starProjection (a • (f : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1)))) := by
   rw [toeplitz_apply, Submodule.starProjection_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, Lp.multiplicationOperator_apply]
 
-/-- A Hardy function `f` lies in the kernel of the Toeplitz operator `T_a` exactly when the
-product `a f` lies in the orthogonal complement of Hardy space, that is, when `a f` has only
+/-- A Hardy function {lean}`f` lies in the kernel of the Toeplitz operator $`T_a` exactly when the
+product $`a f` lies in the orthogonal complement of Hardy space, that is, when $`a f` has only
 negative Fourier modes. -/
 theorem toeplitz_apply_eq_zero_iff (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)))
     (f : HardySpace) :
@@ -133,25 +147,26 @@ theorem inner_toeplitz_apply (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)))
     Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left, Submodule.subtypeL_apply,
     Lp.multiplicationOperator_apply]
 
-/-- The Hardy coordinates of `T_a f` are the nonnegative Fourier coefficients of `a f`.
+/-- The Hardy coordinates of $`T_a f` are the nonnegative Fourier coefficients of $`a f`.
 
-Not a `simp` lemma: on the right-hand side, `simp` tries `SetLike.val_smul`, whose search for an
-`SMul` of `L^∞` on almost-everywhere-equal functions times out in large environments. -/
+Not a {tactic}`simp` lemma: on the right-hand side, {tactic}`simp` tries {name}`SetLike.val_smul`,
+whose search for an {name}`SMul` of $`L^{\infty}` on almost-everywhere-equal functions times out in
+large environments. -/
 theorem hardyBasis_repr_toeplitz_apply (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)))
     (f : HardySpace) (i : ℕ) :
     hardyBasis.repr (toeplitz a f) i =
       AddCircle.fourierCoeff (a • (f : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1)))) (i : ℤ) := by
   rw [HilbertBasis.repr_apply_apply, inner_toeplitz_apply, coe_hardyBasis, inner_fourierBasis_left]
 
-/-- **Matrix formula.** In the Hardy basis `e₀, e₁, …`, the `(i, j)` entry of the Toeplitz
-operator `T_a` is the Fourier coefficient `â(i - j)`. -/
+/-- *Matrix formula.* In the Hardy basis $`e_0, e_1, \ldots`, the $`(i, j)` entry of the Toeplitz
+operator $`T_a` is the Fourier coefficient $`\hat{a}(i - j)`. -/
 theorem inner_hardyBasis_toeplitz_hardyBasis (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)))
     (i j : ℕ) :
     ⟪hardyBasis i, toeplitz a (hardyBasis j)⟫_ℂ = AddCircle.fourierCoeff a ((i : ℤ) - j) := by
   rw [← HilbertBasis.repr_apply_apply, hardyBasis_repr_toeplitz_apply, coe_hardyBasis,
     fourierCoeff_smul_fourierBasis]
 
-/-- The adjoint of the Toeplitz operator `T_a` is the Toeplitz operator of the complex conjugate
+/-- The adjoint of the Toeplitz operator $`T_a` is the Toeplitz operator of the complex conjugate
 symbol. -/
 @[simp]
 theorem adjoint_toeplitz (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
@@ -177,17 +192,17 @@ theorem toeplitz_algebraMap (c : ℂ) :
       c • ContinuousLinearMap.id ℂ HardySpace := by
   rw [Lp.algebraMap_eq_const, Algebra.algebraMap_self_apply, toeplitz_const]
 
-/-- The continuous symbol `1` induces the identity Toeplitz operator on `HardySpace`.
+/-- The continuous symbol $`1` induces the identity Toeplitz operator on {name}`HardySpace`.
 
-Not `@[simp]`, because `simp` already reduces the left-hand side via `ContinuousMap.toLp_one`,
-`toeplitz_const`, and `one_smul`. -/
+Not {attr}`@[simp]`, because {tactic}`simp` already reduces the left-hand side via
+{name}`ContinuousMap.toLp_one`, {name}`toeplitz_const`, and {name}`one_smul`. -/
 theorem toeplitz_toLp_one :
     toeplitz (ContinuousMap.toLp ∞ (AddCircle.haarAddCircle (T := 1)) ℂ (1 : C(UnitAddCircle, ℂ))) =
       ContinuousLinearMap.id ℂ HardySpace := by
   rw [ContinuousMap.toLp_one, toeplitz_const, one_smul]
 
-/-- The Toeplitz operator of the Fourier monomial `e_m`, `m ≥ 0`, raises the Hardy basis by
-`m`. -/
+/-- The Toeplitz operator of the Fourier monomial $`e_m`, $`m \ge 0`, raises the Hardy basis by
+{lean}`m`. -/
 @[simp]
 theorem toeplitz_fourierLp_natCast_hardyBasis (m n : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (m : ℤ)) (hardyBasis n) = hardyBasis (m + n) := by
@@ -197,13 +212,14 @@ theorem toeplitz_fourierLp_natCast_hardyBasis (m n : ℕ) :
   exact Submodule.starProjection_eq_self_iff.mpr
     (by exact_mod_cast fourierBasis_mem_hardySubmodule (m + n))
 
-/-- The forward shift `S = T_z` on Hardy space sends `eₙ` to `eₙ₊₁`. -/
+/-- The forward shift $`S = T_z` on Hardy space sends $`e_n` to $`e_{n+1}`. -/
 @[simp]
 theorem toeplitz_fourierLp_one_hardyBasis (n : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ 1) (hardyBasis n) = hardyBasis (n + 1) := by
   simpa [add_comm] using toeplitz_fourierLp_natCast_hardyBasis 1 n
 
-/-- For `m ≥ 0`, the Toeplitz operator of the Fourier monomial `e_m` is multiplication by `e_m`. -/
+/-- For $`m \ge 0`, the Toeplitz operator of the Fourier monomial $`e_m` is multiplication by
+$`e_m`. -/
 theorem coe_toeplitz_fourierLp_natCast_apply (m : ℕ) (f : HardySpace) :
     (toeplitz (AddCircle.fourierLp (T := 1) ∞ (m : ℤ)) f : Lp ℂ 2 (AddCircle.haarAddCircle (T :=
         1))) =
@@ -212,14 +228,14 @@ theorem coe_toeplitz_fourierLp_natCast_apply (m : ℕ) (f : HardySpace) :
   exact Submodule.starProjection_eq_self_iff.mpr
     (fourierLp_natCast_smul_mem_hardySubmodule m f.property)
 
-/-- The forward shift `S = T_{e_1}` is multiplication by `e_1`. -/
+/-- The forward shift $`S = T_{e_1}` is multiplication by $`e_1`. -/
 theorem coe_toeplitz_fourierLp_one_apply (f : HardySpace) :
     (toeplitz (AddCircle.fourierLp (T := 1) ∞ 1) f : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) =
       AddCircle.fourierLp (T := 1) ∞ 1 • (f : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) := by
   exact_mod_cast coe_toeplitz_fourierLp_natCast_apply 1 f
 
-/-- For `m ≥ 0`, the Toeplitz operator of the Fourier monomial `e_m` preserves norms. The norms
-are taken in `L²`, the simp normal form of norms of Hardy functions. -/
+/-- For $`m \ge 0`, the Toeplitz operator of the Fourier monomial $`e_m` preserves norms. The norms
+are taken in $`L^2`, the simp normal form of norms of Hardy functions. -/
 @[simp]
 theorem norm_toeplitz_fourierLp_natCast_apply (m : ℕ) (f : HardySpace) :
     ‖(toeplitz (AddCircle.fourierLp (T := 1) ∞ (m : ℤ)) f : Lp ℂ 2 (AddCircle.haarAddCircle (T :=
@@ -228,15 +244,15 @@ theorem norm_toeplitz_fourierLp_natCast_apply (m : ℕ) (f : HardySpace) :
   rw [coe_toeplitz_fourierLp_natCast_apply, ← Lp.multiplicationOperator_apply]
   exact Lp.norm_multiplicationOperator_apply_of_ae_norm_eq_one (ae_norm_fourierLp_eq_one ∞ _) _
 
-/-- For `m ≥ 0`, the Toeplitz operator of the Fourier monomial `e_m` is an isometry of Hardy
+/-- For $`m \ge 0`, the Toeplitz operator of the Fourier monomial $`e_m` is an isometry of Hardy
 space. -/
 theorem isometry_toeplitz_fourierLp_natCast (m : ℕ) :
     Isometry (toeplitz (AddCircle.fourierLp (T := 1) ∞ (m : ℤ))) :=
   AddMonoidHomClass.isometry_of_norm _ fun f => by
     rw [← Submodule.norm_coe, ← Submodule.norm_coe f, norm_toeplitz_fourierLp_natCast_apply]
 
-/-- The Toeplitz operator of the Fourier monomial `e_m`, `m ≥ 0`, is the `m`th power of the
-forward shift `S = T_{e_1}`. -/
+/-- The Toeplitz operator of the Fourier monomial $`e_m`, $`m \ge 0`, is the {lean}`m`th power of
+the forward shift $`S = T_{e_1}`. -/
 theorem toeplitz_fourierLp_natCast (m : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (m : ℤ)) = toeplitz (AddCircle.fourierLp (T := 1) ∞ 1)
         ^ m := by
@@ -253,28 +269,28 @@ theorem toeplitz_fourierLp_natCast (m : ℕ) :
       coe_toeplitz_fourierLp_natCast_apply, coe_toeplitz_fourierLp_natCast_apply,
       fourierLp_smul_fourierLp_smul, Nat.cast_succ, add_comm]
 
-/-- The Toeplitz operator of the constant mode `e_0` is the identity on `HardySpace`. -/
+/-- The Toeplitz operator of the constant mode $`e_0` is the identity on {name}`HardySpace`. -/
 @[simp]
 theorem toeplitz_fourierLp_zero :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ 0) = ContinuousLinearMap.id ℂ HardySpace := by
   simpa [ContinuousLinearMap.one_def] using toeplitz_fourierLp_natCast 0
 
-/-- The Toeplitz operator of the Fourier monomial `e_(-k)` is the adjoint of that of `e_k`. -/
+/-- The Toeplitz operator of the Fourier monomial $`e_{-k}` is the adjoint of that of $`e_k`. -/
 theorem toeplitz_fourierLp_neg (k : ℤ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-k)) =
       ContinuousLinearMap.adjoint (toeplitz (AddCircle.fourierLp (T := 1) ∞ k)) := by
   rw [adjoint_toeplitz, star_fourierLp]
 
-/-- The Toeplitz operator of the Fourier monomial `e_(-m)`, `m ≥ 0`, is the `m`th power of the
-backward shift `S† = T_{e_{-1}}`. -/
+/-- The Toeplitz operator of the Fourier monomial $`e_{-m}`, $`m \ge 0`, is the {lean}`m`th power of
+the backward shift $`S^\dagger = T_{e_{-1}}`. -/
 theorem toeplitz_fourierLp_neg_natCast (m : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-(m : ℤ))) = toeplitz (AddCircle.fourierLp (T := 1) ∞
         (-1)) ^ m := by
   rw [toeplitz_fourierLp_neg, toeplitz_fourierLp_neg, toeplitz_fourierLp_natCast,
     ← ContinuousLinearMap.star_eq_adjoint, ← ContinuousLinearMap.star_eq_adjoint, star_pow]
 
-/-- For `m ≥ 0`, the Toeplitz operator of `e_(-m)`, the `m`th power of the backward shift, lowers
-the Hardy basis vector `eₙ` to `eₙ₋ₘ` when `m ≤ n` and annihilates it otherwise. -/
+/-- For $`m \ge 0`, the Toeplitz operator of $`e_{-m}`, the {lean}`m`th power of the backward shift,
+lowers the Hardy basis vector $`e_n` to $`e_{n-m}` when $`m \le n` and annihilates it otherwise. -/
 @[simp]
 theorem toeplitz_fourierLp_neg_natCast_hardyBasis (m n : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-(m : ℤ))) (hardyBasis n) =
@@ -290,8 +306,8 @@ theorem toeplitz_fourierLp_neg_natCast_hardyBasis (m n : ℕ) :
   · simp only [h.not_ge, ite_false, map_zero, FunLike.coe_zero, Pi.zero_apply]
     split_ifs <;> first | rfl | (exfalso; omega)
 
-/-- For `m ≥ 0`, the Toeplitz operator of `e_(-m)` is a left inverse to that of `e_m`:
-`(S†)ᵐ ∘L Sᵐ = id`. -/
+/-- For $`m \ge 0`, the Toeplitz operator of $`e_{-m}` is a left inverse to that of $`e_m`:
+$`(S^\dagger)^m \circ S^m = \operatorname{id}`. -/
 @[simp]
 theorem toeplitz_fourierLp_neg_natCast_comp_natCast (m : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-(m : ℤ))) ∘L toeplitz (AddCircle.fourierLp (T := 1)
@@ -300,27 +316,28 @@ theorem toeplitz_fourierLp_neg_natCast_comp_natCast (m : ℕ) :
   rw [toeplitz_fourierLp_neg]
   exact (ContinuousLinearMap.norm_map_iff_adjoint_comp_self _).1 fun f ↦ by simp
 
-/-- The backward shift `T_(e_{-1})` annihilates the constant Hardy mode `hardyBasis 0`. -/
+/-- The backward shift $`T_{e_{-1}}` annihilates the constant Hardy mode {lean}`hardyBasis 0`. -/
 @[simp]
 theorem toeplitz_fourierLp_neg_one_hardyBasis_zero :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-1)) (hardyBasis 0) = 0 := by
   simpa using toeplitz_fourierLp_neg_natCast_hardyBasis 1 0
 
-/-- The backward shift `T_(e_{-1})` lowers every positive Hardy basis mode by `1`. -/
+/-- The backward shift $`T_{e_{-1}}` lowers every positive Hardy basis mode by $`1`. -/
 @[simp]
 theorem toeplitz_fourierLp_neg_one_hardyBasis_succ (n : ℕ) :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-1)) (hardyBasis (n + 1)) = hardyBasis n := by
   simpa using toeplitz_fourierLp_neg_natCast_hardyBasis 1 (n + 1)
 
-/-- The backward shift is a left inverse to the forward shift: `S† ∘L S = id`. -/
+/-- The backward shift is a left inverse to the forward shift:
+$`S^\dagger \circ S = \operatorname{id}`. -/
 @[simp]
 theorem toeplitz_fourierLp_neg_one_comp_one :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ (-1)) ∘L toeplitz (AddCircle.fourierLp (T := 1) ∞ 1) =
       ContinuousLinearMap.id ℂ HardySpace := by
   simpa using toeplitz_fourierLp_neg_natCast_comp_natCast 1
 
-/-- **Shift defect identity.** Composing the forward shift after the backward shift differs from
-the identity by the rank-one orthogonal projection onto `ℂ ∙ hardyBasis 0`. -/
+/-- *Shift defect identity.* Composing the forward shift after the backward shift differs from
+the identity by the rank-one orthogonal projection onto {lean}`ℂ ∙ hardyBasis 0`. -/
 theorem toeplitz_fourierLp_one_comp_neg_one :
     toeplitz (AddCircle.fourierLp (T := 1) ∞ 1) ∘L toeplitz (AddCircle.fourierLp (T := 1) ∞ (-1)) =
       ContinuousLinearMap.id ℂ HardySpace - (ℂ ∙ hardyBasis 0).starProjection := by
@@ -330,19 +347,19 @@ theorem toeplitz_fourierLp_one_comp_neg_one :
   rintro _ ⟨k, rfl⟩
   cases k <;> simp [span_hardyBasis_starProjection_hardyBasis]
 
-/-- The forward shift `S = T_(e_1)` is injective: its kernel is trivial. -/
+/-- The forward shift $`S = T_{e_1}` is injective: its kernel is trivial. -/
 theorem ker_toeplitz_fourierLp_one :
     LinearMap.ker (toeplitz (AddCircle.fourierLp (T := 1) ∞ 1) : HardySpace →ₗ[ℂ] HardySpace) = ⊥ :=
   LinearMap.ker_eq_bot.mpr (by simpa using (isometry_toeplitz_fourierLp_natCast 1).injective)
 
-/-- The backward shift `S† = T_(e_{-1})` is surjective. -/
+/-- The backward shift $`S^\dagger = T_{e_{-1}}` is surjective. -/
 theorem toeplitz_fourierLp_neg_one_surjective :
     Function.Surjective (toeplitz (AddCircle.fourierLp (T := 1) ∞ (-1))) := fun g =>
   ⟨toeplitz (AddCircle.fourierLp (T := 1) ∞ 1) g,
     congrArg (fun T => T g) toeplitz_fourierLp_neg_one_comp_one⟩
 
-/-- The kernel of the backward shift `S† = T_(e_{-1})` is the one-dimensional subspace spanned by
-`hardyBasis 0`. -/
+/-- The kernel of the backward shift $`S^\dagger = T_{e_{-1}}` is the one-dimensional subspace
+spanned by {lean}`hardyBasis 0`. -/
 theorem ker_toeplitz_fourierLp_neg_one :
     LinearMap.ker (toeplitz (AddCircle.fourierLp (T := 1) ∞ (-1)) : HardySpace →ₗ[ℂ] HardySpace) =
       ℂ ∙ hardyBasis 0 := by
@@ -357,12 +374,13 @@ theorem ker_toeplitz_fourierLp_neg_one :
       ContinuousLinearMap.coe_coe]
     exact toeplitz_fourierLp_neg_one_hardyBasis_zero
 
-/-- The operator norm of the Toeplitz operator `T_a` is at most the `L∞` norm of its symbol. -/
+/-- The operator norm of the Toeplitz operator $`T_a` is at most the $`L^\infty` norm of its symbol.
+-/
 theorem norm_toeplitz_le (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
     ‖toeplitz a‖ ≤ ‖a‖ :=
   norm_compress_multiplicationOperator_le a
 
-/-- Multiplication by `a` on circle `L²` has norm at most the norm of `T_a`. -/
+/-- Multiplication by {lean}`a` on circle $`L^2` has norm at most the norm of $`T_a`. -/
 private theorem norm_multiplicationOperator_le_norm_toeplitz
     (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
     ‖Lp.multiplicationOperator (E := ℂ) (p := 2) a‖ ≤ ‖toeplitz a‖ := by
@@ -380,7 +398,7 @@ private theorem norm_multiplicationOperator_le_norm_toeplitz
       congrArg (· g) (Lp.commute_multiplicationOperator (E := ℂ) (AddCircle.fourierLp (T := 1) ∞ N)
           a).eq.symm
 
-/-- **Symbol norm.** The operator norm of the Toeplitz operator `T_a` is the `L∞` norm of its
+/-- *Symbol norm.* The operator norm of the Toeplitz operator $`T_a` is the $`L^\infty` norm of its
 symbol. -/
 @[simp]
 theorem norm_toeplitz (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
@@ -389,7 +407,7 @@ theorem norm_toeplitz (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
   rw [← Lp.norm_multiplicationOperator (E := ℂ) (p := 2) a]
   exact norm_multiplicationOperator_le_norm_toeplitz a
 
-/-- The Toeplitz symbol map `a ↦ T_a` is an isometry. -/
+/-- The Toeplitz symbol map $`a \mapsto T_a` is an isometry. -/
 theorem isometry_toeplitz : Isometry toeplitz :=
   AddMonoidHomClass.isometry_of_norm toeplitz norm_toeplitz
 

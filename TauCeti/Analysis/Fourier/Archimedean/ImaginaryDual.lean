@@ -12,21 +12,28 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.LinearAlgebra.Complex.ImaginaryAxis
 import TauCeti.Topology.Algebra.ContinuousMulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier analysis on the imaginary dual
 
-Following Nelson and Venkatesh, *The orbit method and analysis of automorphic forms*,
-§2.1, the character associated to an imaginary covector `ξ` is `x ↦ exp (ξ x)`,
-and this **positive** sign is used in transforming functions to symbols. In particular,
-the kernel used to quantize a symbol is its **negative**-sign transform.
+Following Nelson and Venkatesh, _The orbit method and analysis of automorphic forms_,
+§2.1, the character associated to an imaginary covector $`\xi` is $`x \mapsto \exp(\xi(x))`,
+and this *positive* sign is used in transforming functions to symbols. In particular,
+the kernel used to quantize a symbol is its *negative*-sign transform.
 
-* `ImaginaryDual.ofInner` is the frequency coordinate `η ↦ 2πi⟪η, ·⟫`.
-* `ImaginaryDual.pontryaginDualEquiv` identifies imaginary covectors with characters
-  as topological groups, using `Real.fourierCharPairingContinuousMulEquiv`.
-* `ImaginaryDual.fourierCLE` transports `FourierTransform.fourierCLE` in the reverse
-  direction. Its two integral formulas use Lebesgue measure and its pushforward
-  `ImaginaryDual.dualMeasure`, with no additional scalar in Fourier inversion.
+* {forward (full := TauCeti.ImaginaryDual.ofInner)}`ImaginaryDual.ofInner` is the frequency
+  coordinate $`\eta \mapsto 2\pi i\langle \eta, \cdot\rangle`.
+* {forward (full := TauCeti.ImaginaryDual.pontryaginDualEquiv)}`ImaginaryDual.pontryaginDualEquiv`
+  identifies imaginary covectors with characters as topological groups, using
+  {name}`Real.fourierCharPairingContinuousMulEquiv`.
+* {forward (full := TauCeti.ImaginaryDual.fourierCLE)}`ImaginaryDual.fourierCLE` transports
+  {name}`FourierTransform.fourierCLE` in the reverse direction. Its two integral formulas use
+  Lebesgue measure and its pushforward
+  {forward (full := TauCeti.ImaginaryDual.dualMeasure)}`ImaginaryDual.dualMeasure`, with no
+  additional scalar in Fourier inversion.
 -/
 
 public section
@@ -38,9 +45,10 @@ open scoped Real RealInnerProductSpace FourierTransform SchwartzMap
 
 namespace TauCeti
 
-/-- The imaginary dual of a real normed space. The pairing `ξ x` with values in `iℝ`
-is the continuous real bilinear evaluation `ContinuousLinearMap.apply ℝ (↥Complex.reLm.ker)`
-with arguments `x` and `ξ`, in that order. -/
+/-- The imaginary dual of a real normed space. The pairing $`\xi x` with values in $`i\mathbb{R}`
+is the continuous real bilinear evaluation
+{lean}`ContinuousLinearMap.apply ℝ (E' := E) (↥Complex.reLm.ker)` with arguments
+$`x` and $`\xi`, in that order. -/
 abbrev ImaginaryDual (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   E →L[ℝ] ↥Complex.reLm.ker
 
@@ -52,7 +60,7 @@ section Coordinates
 
 variable [CompleteSpace E]
 
-/-- The `2π`-normalized Riesz coordinate on the imaginary dual. -/
+/-- The $`2\pi`-normalized Riesz coordinate on the imaginary dual. -/
 def ofInner : E ≃L[ℝ] ImaginaryDual E :=
   let scale := ContinuousLinearEquiv.unitsEquivAut ℝ (Units.mk0 (2 * π) (by positivity))
   (InnerProductSpace.toDual ℝ E).toContinuousLinearEquiv.trans
@@ -89,7 +97,7 @@ def pontryaginDualEquiv : Multiplicative (ImaginaryDual E) ≃ₜ* PontryaginDua
 
 variable {E}
 
-/-- The character of `ξ` has value `exp (ξ x)` at `x`. -/
+/-- The character of {lean}`ξ` has value $`\exp(\xi(x))` at {lean}`x`. -/
 @[simp]
 theorem pontryaginDualEquiv_apply_apply (ξ : ImaginaryDual E) (x : E) :
     (pontryaginDualEquiv E (ofAdd ξ) (ofAdd x) : ℂ) = Complex.exp (ξ x) := by
@@ -102,7 +110,7 @@ end Characters
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The Haar measure on imaginary covectors dual to inner-product volume on `E`. -/
+/-- The Haar measure on imaginary covectors dual to inner-product volume on {lean}`E`. -/
 def dualMeasure : Measure (ImaginaryDual E) := volume.map (ofInner E)
 
 /-- In frequency coordinates the dual measure is Lebesgue measure. -/
@@ -133,7 +141,7 @@ theorem fourierCLE_apply (f : 𝓢(E, F)) :
     fourierCLE E F f = SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (ofInner E).symm (𝓕⁻ f) :=
   (rfl)
 
-/-- In the `η`-coordinate the transform to symbols is Mathlib's inverse transform. -/
+/-- In the {lean}`η`-coordinate the transform to symbols is Mathlib's inverse transform. -/
 @[simp]
 theorem fourierCLE_apply_ofInner (f : 𝓢(E, F)) (η : E) :
     fourierCLE E F f (ofInner E η) = 𝓕⁻ f η := by

@@ -9,17 +9,19 @@ public import TauCeti.Analysis.ExteriorPower.Nonarchimedean
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import Mathlib.Basic.Real.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Nonarchimedean exterior norms of overlapping families
 
-For row families `x`, `y` and `z`, the exterior maximum norms satisfy
-`N(x) N(x, y, z) ≤ N(x, y) N(x, z)`. Here `N` is the maximum absolute value
+For row families $`x`, $`y` and $`z`, the exterior maximum norms satisfy
+$`N(x) N(x, y, z) \le N(x, y) N(x, z)`. Here $`N` is the maximum absolute value
 of the maximal minors, with value one for the empty family and zero for a
 dependent family. This is the nonarchimedean local inequality underlying
 submodularity of Euclidean subspace heights; the archimedean counterpart is
 Koteljanskii's inequality for Gram determinants.
 
-The proof uses `AbsoluteValue.exists_integral_plucker_reduction` to support the
+The proof uses {name}`AbsoluteValue.exists_integral_plucker_reduction` to support the
 common rows on pivot coordinates without changing any exterior norm. Row
 normalization makes them coordinate vectors, and subtracting their components
 reduces the estimate to submultiplicativity under concatenation. Neither a
@@ -27,7 +29,7 @@ discrete value group nor completeness of the valued field is needed.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), §2.8.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), §2.8.
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative
   Subspace Theorem*, Ann. of Math. 177 (2013), §6.1, (6.12).
 -/
@@ -51,9 +53,9 @@ theorem iSup_plucker_append_mul_left [CommRing K] (v : AbsoluteValue K ℝ)
   simp_rw [Matrix.plucker_append_mul, map_mul,
     ← Real.mul_iSup_of_nonneg (mul_nonneg (v.nonneg _) (v.nonneg _))]
 
-/-- Changing coordinates by an integral invertible matrix `Q` preserves the exterior maximum norm
-of a concatenation, and normalizing the first block by the inverse of a square matrix `P`
-multiplies it by `v P⁻¹.det`. -/
+/-- Changing coordinates by an integral invertible matrix {lean}`Q` preserves the exterior maximum
+norm of a concatenation, and normalizing the first block by the inverse of a square matrix {lean}`P`
+multiplies it by {lean}`v P⁻¹.det`. -/
 theorem iSup_plucker_append_inv_mul_mul_eq [CommRing K] [Nontrivial K] [Fintype ι] {n : ℕ}
     (v : AbsoluteValue K ℝ)
     (hv : IsNonarchimedean v) (P : Matrix (Fin p) (Fin p) K) (x : Matrix (Fin p) ι K)
@@ -213,7 +215,7 @@ private theorem iSup_plucker_single_overlap_le {r : ℕ} (v : AbsoluteValue K �
   rw [hfun]
   exact v.iSup_plucker_append_le hv _ _
 
-/-- **The nonarchimedean overlapping-family inequality.** The exterior maximum
+/-- *The nonarchimedean overlapping-family inequality.* The exterior maximum
 norm of a common family times that of the union is at most the product of the
 exterior maximum norms of the two extensions. No independence, discreteness or
 completeness hypothesis is required. -/

@@ -9,65 +9,70 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.Analysis.Fourier.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the Fourier sine, cosine and quarter-wave sine systems on an interval, and of
 sine products on a box
 
-On an interval `[a, b]` with `a < b`, the functions `x ↦ sin (k π (x - a) / (b - a))`,
-`k = 1, 2, …`, are the eigenfunctions of `-d²/dx²` with zero boundary values at both ends. This
-file proves that they form a **complete** system: an integrable function on `(a, b]` orthogonal to
-all of them vanishes almost everywhere (`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero`).
-This covers in particular every function in `L²(a, b)`. The theorem does not assume `a < b`: when
-`b ≤ a` the interval `(a, b]` is empty, so the restricted measure is zero and the conclusion holds
-trivially.
+On an interval $`[a, b]` with $`a < b`, the functions $`x \mapsto \sin (k \pi (x - a) / (b - a))`,
+$`k = 1, 2, \ldots`, are the eigenfunctions of $`-d^2/dx^2` with zero boundary values at both ends.
+This file proves that they form a *complete* system: an integrable function on $`(a, b]` orthogonal
+to all of them vanishes almost everywhere
+({forward}`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero`). This covers in particular every
+function in $`L^2(a, b)`. The theorem does not assume $`a < b`: when $`b \le a` the interval
+$`(a, b]` is empty, so the restricted measure is zero and the conclusion holds trivially.
 
-For `a < b`, the proof reduces to the uniqueness of Fourier coefficients of integrable functions
-on an interval (`MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`). Extend
-`g` oddly about `a` to `[2a - b, b]`. On this interval of length `2(b - a)`, the `n`-th Fourier
-coefficient of the odd extension is a multiple of `∫ g(x) sin (n π (x - a) / (b - a)) dx`, so all
-of them vanish, and uniqueness forces the extension, hence `g`, to vanish almost everywhere.
+For $`a < b`, the proof reduces to the uniqueness of Fourier coefficients of integrable functions on
+an interval ({name}`MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`). Extend
+$`g` oddly about $`a` to $`[2a - b, b]`. On this interval of length $`2(b - a)`, the $`n`-th Fourier
+coefficient of the odd extension is a multiple of $`\int g(x) \sin(n \pi (x - a) / (b - a)) \, dx`,
+so all of them vanish, and uniqueness forces the extension, hence $`g`, to vanish almost everywhere.
 
-The cosines `cos (k π (x - a) / (b - a))`, `k = 0, 1, 2, …`, the eigenfunctions of `-d²/dx²` with
-zero Neumann data at both ends, are complete in the same sense
-(`TauCeti.ae_eq_zero_of_forall_integral_mul_cos_eq_zero`), by the same argument with the even
-extension of `g` about `a` in place of the odd one. The constant `k = 0` belongs to the system:
-without it the constant function `1` would be orthogonal to every other cosine.
+The cosines $`\cos (k \pi (x - a) / (b - a))`, $`k = 0, 1, 2, \ldots`, the eigenfunctions of
+$`-d^2/dx^2` with zero Neumann data at both ends, are complete in the same sense
+({forward}`TauCeti.ae_eq_zero_of_forall_integral_mul_cos_eq_zero`), by the same argument with the
+even extension of $`g` about $`a` in place of the odd one. The constant $`k = 0` belongs to the
+system: without it the constant function $`1` would be orthogonal to every other cosine.
 
-The quarter-wave sines `sin ((2k + 1) π (x - a) / (2 (b - a)))`, `k ≥ 0`, vanish at `a` and have
-zero derivative at `b`; they are complete too
-(`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero`). Reflected evenly about
-`b`, a function orthogonal to them is orthogonal to every sine of the doubled interval
-`(a, 2b - a)`.
+The quarter-wave sines $`\sin ((2k + 1) \pi (x - a) / (2 (b - a)))`, $`k \ge 0`, vanish at $`a` and
+have zero derivative at $`b`; they are complete too
+({forward}`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero`). Reflected evenly
+about $`b`, a function orthogonal to them is orthogonal to every sine of the doubled interval
+$`(a, 2b - a)`.
 
-The same holds on a box `∏ᵢ (aᵢ, bᵢ) ⊆ ℝ^ι` for the products of sines
-`∏ᵢ sin (kᵢ π (xᵢ - aᵢ) / (bᵢ - aᵢ))`, `kᵢ ≥ 1`, the separated Dirichlet eigenfunctions of `-Δ`
-on the box (`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero`). The proof is by
-induction on the dimension. Split off the first coordinate, `x = (t, y)`. For each `k`, the
-coefficient `y ↦ ∫ g (t, y) sin (k π (t - a₀) / (b₀ - a₀)) dt` is orthogonal to every sine product
-in `y`, so it vanishes for almost every `y` by induction; for those `y` the slice `g (·, y)` is
-orthogonal to every sine, so it vanishes by the one-dimensional theorem, and Fubini concludes.
+The same holds on a box $`\prod_i (a_i, b_i) \subseteq \mathbb{R}^\iota` for the products of sines
+$`\prod_i \sin(k_i \pi (x_i - a_i) / (b_i - a_i))`, $`k_i \ge 1`, the separated Dirichlet
+eigenfunctions of $`-\Delta` on the box
+({forward}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero`). The proof is by
+induction on the dimension. Split off the first coordinate, $`x = (t, y)`. For each $`k`, the
+coefficient $`y \mapsto \int g(t, y) \sin(k \pi (t - a_0) / (b_0 - a_0)) \, dt` is orthogonal to
+every sine product in $`y`, so it vanishes for almost every $`y` by induction; for those $`y` the
+slice $`g (\cdot, y)` is orthogonal to every sine, so it vanishes by the one-dimensional theorem,
+and Fubini concludes.
 
 ## Main results
 
-* `TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero`: completeness of the sine system
-  `sin (k π (x - a) / (b - a))`, `k ≥ 1`, among the integrable functions on `(a, b]`.
-* `TauCeti.ae_eq_zero_of_forall_integral_mul_cos_eq_zero`: completeness of the cosine system
-  `cos (k π (x - a) / (b - a))`, `k ≥ 0`, among the integrable functions on `(a, b]`.
-* `TauCeti.ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero`: completeness of the
-  quarter-wave sines `sin ((2k + 1) π (x - a) / (2 (b - a)))`, `k ≥ 0`, the eigenfunctions with a
-  Dirichlet condition at `a` and a Neumann condition at `b`.
-* `TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero`,
-  `TauCeti.ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero` and
-  `TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`: the same three
-  systems are complete among the integrable functions on the open interval `(a, b)`, with set
-  integrals over `(a, b)` in place of interval integrals.
-* `TauCeti.ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero`: completeness of the products of
-  sines among the integrable functions on a box.
+* {forward}`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero`: completeness of the sine system
+  $`\sin (k \pi (x - a) / (b - a))`, $`k \ge 1`, among the integrable functions on $`(a, b]`.
+* {forward}`TauCeti.ae_eq_zero_of_forall_integral_mul_cos_eq_zero`: completeness of the cosine
+  system $`\cos (k \pi (x - a) / (b - a))`, $`k \ge 0`, among the integrable functions on $`(a, b]`.
+* {forward}`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero`: completeness of
+  the quarter-wave sines $`\sin ((2k + 1) \pi (x - a) / (2 (b - a)))`, $`k \ge 0`, the
+  eigenfunctions with a Dirichlet condition at $`a` and a Neumann condition at $`b`.
+* {forward}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero`,
+  {forward}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero` and
+  {forward}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`: the same
+  three systems are complete among the integrable functions on the open interval $`(a, b)`, with set
+  integrals over $`(a, b)` in place of interval integrals.
+* {forward}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero`: completeness of the
+  products of sines among the integrable functions on a box.
 
 ## References
 
-* G. B. Folland, *Fourier Analysis and its Applications*, Section 2.4 (odd and even extensions,
+* G. B. Folland, _Fourier Analysis and its Applications_, Section 2.4 (odd and even extensions,
   Fourier sine and cosine series) and Section 3.4 (completeness of the trigonometric system).
 -/
 
@@ -80,8 +85,8 @@ namespace TauCeti
 
 variable {a b : ℝ}
 
-/-- The difference of a Fourier monomial on `[2a - b, b]` at `y` and at its reflection `2a - y`
-about `a` is a multiple of `sin (n π (y - a) / (b - a))`. -/
+/-- The difference of a Fourier monomial on $`[2a - b, b]` at {lean}`y` and at its reflection
+$`2a - y` about {lean}`a` is a multiple of $`\sin (n \pi (y - a) / (b - a))`. -/
 private theorem fourier_sub_fourier_reflect (hab : a < b) (n : ℤ) (y : ℝ) :
     AddCircle.fourier (-n) (y : AddCircle (b - (2 * a - b))) -
         AddCircle.fourier (-n) ((2 * a - y : ℝ) : AddCircle (b - (2 * a - b))) =
@@ -101,8 +106,8 @@ private theorem fourier_sub_fourier_reflect (hab : a < b) (n : ℤ) (y : ℝ) :
     field_simp
     ring
 
-/-- Orthogonality to the sines `sin (k π (x - a) / (b - a))` for `k ≥ 1` extends to every integer
-frequency, since `sin` is odd. -/
+/-- Orthogonality to the sines $`\sin (k \pi (x - a) / (b - a))` for $`k \ge 1` extends to every
+integer frequency, since {name}`sin` is odd. -/
 private theorem integral_mul_sin_intCast_eq_zero {g : ℝ → ℝ}
     (h : ∀ k : ℕ, 0 < k → ∫ x in a..b, g x * Real.sin (k * π * (x - a) / (b - a)) = 0)
     (n : ℤ) : ∫ x in a..b, g x * Real.sin (n * π * (x - a) / (b - a)) = 0 := by
@@ -115,9 +120,9 @@ private theorem integral_mul_sin_intCast_eq_zero {g : ℝ → ℝ}
       mul_neg, intervalIntegral.integral_neg, neg_eq_zero]
     simpa using hk
 
-/-- The extension of `g` about `a` with sign `ε`: equal to `g` to the right of `a` and to
-`x ↦ ε g (2a - x)` at and to the left of `a`. It is the odd extension for `ε = -1` and the even
-extension for `ε = 1`. -/
+/-- The extension of {lean}`g` about {lean}`a` with sign {lean}`ε`: equal to {lean}`g` to the right
+of {lean}`a` and to $`x \mapsto \varepsilon g (2a - x)` at and to the left of {lean}`a`. It is the
+odd extension for $`\varepsilon = -1` and the even extension for $`\varepsilon = 1`. -/
 private noncomputable def reflectExtension (ε : ℂ) (a : ℝ) (g : ℝ → ℝ) (x : ℝ) : ℂ :=
   if a < x then (g x : ℂ) else ε * (g (2 * a - x) : ℂ)
 
@@ -129,8 +134,8 @@ private theorem reflectExtension_of_le {ε : ℂ} {g : ℝ → ℝ} {x : ℝ} (h
     reflectExtension ε a g x = ε * (g (2 * a - x) : ℂ) := by
   simp [reflectExtension, hx.not_gt]
 
-/-- The extension of a function integrable on `[a, b]` is integrable on the reflected interval
-`[2a - b, a]`. -/
+/-- The extension of a function integrable on $`[a, b]` is integrable on the reflected interval
+$`[2a - b, a]`. -/
 private theorem intervalIntegrable_reflectExtension_left (ε : ℂ) (hab : a ≤ b) {g : ℝ → ℝ}
     (hg : IntervalIntegrable (fun x => (g x : ℂ)) volume a b) :
     IntervalIntegrable (reflectExtension ε a g) volume (2 * a - b) a := by
@@ -141,7 +146,7 @@ private theorem intervalIntegrable_reflectExtension_left (ε : ℂ) (hab : a ≤
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
   rw [reflectExtension_of_le hx.2]
 
-/-- The extension of a function integrable on `[a, b]` is integrable on `[a, b]`. -/
+/-- The extension of a function integrable on $`[a, b]` is integrable on $`[a, b]`. -/
 private theorem intervalIntegrable_reflectExtension_right (ε : ℂ) (hab : a ≤ b) {g : ℝ → ℝ}
     (hg : IntervalIntegrable (fun x => (g x : ℂ)) volume a b) :
     IntervalIntegrable (reflectExtension ε a g) volume a b := by
@@ -150,8 +155,8 @@ private theorem intervalIntegrable_reflectExtension_right (ε : ℂ) (hab : a �
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
   rw [reflectExtension_of_lt hx.1]
 
-/-- Integrating a continuous `F` against the extension of `g` over `[2a - b, b]` folds the left
-half onto `[a, b]` by the substitution `x = 2a - y`. -/
+/-- Integrating a continuous {lean}`F` against the extension of {lean}`g` over $`[2a - b, b]` folds
+the left half onto $`[a, b]` by the substitution $`x = 2a - y`. -/
 private theorem integral_mul_reflectExtension (ε : ℂ) (hab : a ≤ b) {g : ℝ → ℝ}
     (hg : IntervalIntegrable (fun x => (g x : ℂ)) volume a b) {F : ℝ → ℂ} (hFc : Continuous F) :
     ∫ x in (2 * a - b)..b, F x * reflectExtension ε a g x =
@@ -182,12 +187,12 @@ private theorem integral_mul_reflectExtension (ε : ℂ) (hab : a ≤ b) {g : �
   congr 1 with y
   ring
 
-/-- Let `t n`, `n ∈ ℤ`, be functions such that the Fourier monomial of frequency `-n` on
-`[2a - b, b]`, plus `ε` times its reflection about `a`, is a multiple of `t n`. Then the `n`-th
-Fourier coefficient on `[2a - b, b]` of the extension of `g` with sign `ε` is a multiple of
-`∫ x in a..b, g x * t n x`, so if `g` is orthogonal to every `t n` then all these coefficients
-vanish, and uniqueness of Fourier coefficients forces `g` to vanish almost everywhere on
-`(a, b]`. -/
+/-- Let $`t(n)`, $`n \in \mathbb{Z}`, be functions such that the Fourier monomial of frequency $`-n`
+on $`[2a - b, b]`, plus {lean}`ε` times its reflection about {lean}`a`, is a multiple of $`t(n)`.
+Then the $`n`-th Fourier coefficient on $`[2a - b, b]` of the extension of {lean}`g` with sign
+{lean}`ε` is a multiple of $`\int_a^b g(x) \, t(n, x) \, dx`, so if {lean}`g` is orthogonal to every
+$`t(n)` then all these coefficients vanish, and uniqueness of Fourier coefficients forces {lean}`g`
+to vanish almost everywhere on $`(a, b]`. -/
 private theorem ae_eq_zero_of_forall_integral_mul_eq_zero_of_reflect (ε : ℂ) (hab : a < b)
     {g : ℝ → ℝ} (hg : IntegrableOn g (Ioc a b)) (t : ℤ → ℝ → ℝ) (c : ℤ → ℂ)
     (ht : ∀ n (y : ℝ), AddCircle.fourier (-n) (y : AddCircle (b - (2 * a - b))) +
@@ -221,13 +226,13 @@ private theorem ae_eq_zero_of_forall_integral_mul_eq_zero_of_reflect (ε : ℂ) 
   rw [Pi.zero_apply, reflectExtension_of_lt hxm.1] at hx
   exact_mod_cast hx
 
-/-- **Completeness of the Fourier sine system.** A function `g` integrable on `(a, b]` with
+/-- *Completeness of the Fourier sine system.* A function {lean}`g` integrable on $`(a, b]` with
 
-`∫ x in a..b, g x * sin (k π (x - a) / (b - a)) = 0` for every `k ≥ 1`
+$`\int_a^b g(x) \sin(k \pi (x - a) / (b - a)) \, dx = 0` for every $`k \ge 1`
 
-vanishes almost everywhere on `(a, b]`. For `a < b` these sines are the Dirichlet eigenfunctions
-of `-d²/dx²` on `(a, b)`, so this is the completeness half of the Fourier sine expansion. For
-`b ≤ a` the interval `(a, b]` is empty, the restricted measure is zero, and the conclusion holds
+vanishes almost everywhere on $`(a, b]`. For $`a < b` these sines are the Dirichlet eigenfunctions
+of $`-d^2/dx^2` on $`(a, b)`, so this is the completeness half of the Fourier sine expansion. For
+$`b \le a` the interval $`(a, b]` is empty, the restricted measure is zero, and the conclusion holds
 trivially. -/
 theorem ae_eq_zero_of_forall_integral_mul_sin_eq_zero {g : ℝ → ℝ}
     (hg : IntegrableOn g (Ioc a b))
@@ -241,8 +246,8 @@ theorem ae_eq_zero_of_forall_integral_mul_sin_eq_zero {g : ℝ → ℝ}
       (integral_mul_sin_intCast_eq_zero h)
   · simp [Ioc_eq_empty_of_le (le_of_not_gt hab), Filter.EventuallyEq]
 
-/-- The sum of a Fourier monomial on `[2a - b, b]` at `y` and at its reflection `2a - y` about `a`
-is a multiple of `cos (n π (y - a) / (b - a))`. -/
+/-- The sum of a Fourier monomial on $`[2a - b, b]` at {lean}`y` and at its reflection $`2a - y`
+about {lean}`a` is a multiple of $`\cos (n \pi (y - a) / (b - a))`. -/
 private theorem fourier_add_fourier_reflect (hab : a < b) (n : ℤ) (y : ℝ) :
     AddCircle.fourier (-n) (y : AddCircle (b - (2 * a - b))) +
         AddCircle.fourier (-n) ((2 * a - y : ℝ) : AddCircle (b - (2 * a - b))) =
@@ -262,8 +267,8 @@ private theorem fourier_add_fourier_reflect (hab : a < b) (n : ℤ) (y : ℝ) :
     field_simp
     ring
 
-/-- Orthogonality to the cosines `cos (k π (x - a) / (b - a))` for `k ≥ 0` extends to every integer
-frequency, since `cos` is even. -/
+/-- Orthogonality to the cosines $`\cos (k \pi (x - a) / (b - a))` for $`k \ge 0` extends to every
+integer frequency, since {name}`cos` is even. -/
 private theorem integral_mul_cos_intCast_eq_zero {g : ℝ → ℝ}
     (h : ∀ k : ℕ, ∫ x in a..b, g x * Real.cos (k * π * (x - a) / (b - a)) = 0)
     (n : ℤ) : ∫ x in a..b, g x * Real.cos (n * π * (x - a) / (b - a)) = 0 := by
@@ -273,13 +278,13 @@ private theorem integral_mul_cos_intCast_eq_zero {g : ℝ → ℝ}
     simp only [Int.cast_negSucc, neg_mul, neg_div, Real.cos_neg]
     simpa using hk
 
-/-- **Completeness of the Fourier cosine system.** A function `g` integrable on `(a, b]` with
+/-- *Completeness of the Fourier cosine system.* A function {lean}`g` integrable on $`(a, b]` with
 
-`∫ x in a..b, g x * cos (k π (x - a) / (b - a)) = 0` for every `k ≥ 0`
+$`\int_a^b g(x) \cos(k \pi (x - a) / (b - a)) \, dx = 0` for every $`k \ge 0`
 
-vanishes almost everywhere on `(a, b]`. For `a < b` these cosines are the Neumann eigenfunctions
-of `-d²/dx²` on `(a, b)`, so this is the completeness half of the Fourier cosine expansion. For
-`b ≤ a` the interval `(a, b]` is empty, the restricted measure is zero, and the conclusion holds
+vanishes almost everywhere on $`(a, b]`. For $`a < b` these cosines are the Neumann eigenfunctions
+of $`-d^2/dx^2` on $`(a, b)`, so this is the completeness half of the Fourier cosine expansion. For
+$`b \le a` the interval $`(a, b]` is empty, the restricted measure is zero, and the conclusion holds
 trivially. -/
 theorem ae_eq_zero_of_forall_integral_mul_cos_eq_zero {g : ℝ → ℝ}
     (hg : IntegrableOn g (Ioc a b))
@@ -293,8 +298,8 @@ theorem ae_eq_zero_of_forall_integral_mul_cos_eq_zero {g : ℝ → ℝ}
       (integral_mul_cos_intCast_eq_zero h)
   · simp [Ioc_eq_empty_of_le (le_of_not_gt hab), Filter.EventuallyEq]
 
-/-- The even reflection about `b` of a function integrable on `[a, b]` is integrable on
-`[a, b]` and on `[b, 2b - a]`. -/
+/-- The even reflection about {lean}`b` of a function integrable on $`[a, b]` is integrable on
+$`[a, b]` and on $`[b, 2b - a]`. -/
 private theorem intervalIntegrable_reflect_right (hab : a ≤ b) {g : ℝ → ℝ}
     (hg : IntervalIntegrable g volume a b) :
     IntervalIntegrable (fun x => if x ≤ b then g x else g (2 * b - x)) volume a b ∧
@@ -310,9 +315,9 @@ private theorem intervalIntegrable_reflect_right (hab : a ≤ b) {g : ℝ → �
     filter_upwards [ae_restrict_mem measurableSet_Ioc] with x hx
     simp [not_le.2 hx.1]
 
-/-- Against the `j`-th sine of `(a, 2b - a)`, the even reflection of `g` about `b` integrates to
-`1 - (-1)^j` times the integral of `g` against the same sine over `(a, b)`: the reflected sine
-is `-(-1)^j` times the sine. -/
+/-- Against the {lean}`j`-th sine of $`(a, 2b - a)`, the even reflection of {lean}`g` about
+{lean}`b` integrates to $`1 - (-1)^j` times the integral of {lean}`g` against the same sine over
+$`(a, b)`: the reflected sine is $`-(-1)^j` times the sine. -/
 private theorem integral_reflect_right_mul_sin (hab : a < b) {g : ℝ → ℝ}
     (hg : IntervalIntegrable g volume a b) (j : ℕ) :
     ∫ x in a..(2 * b - a), (if x ≤ b then g x else g (2 * b - x)) *
@@ -351,15 +356,17 @@ private theorem integral_reflect_right_mul_sin (hab : a < b) {g : ℝ → ℝ}
     (hGr.mul_continuousOn hs.continuousOn), hleft, hright]
   ring
 
-/-- **Completeness of the quarter-wave sine system.** A function `g` integrable on `(a, b]` with
+/-- *Completeness of the quarter-wave sine system.* A function {lean}`g` integrable on $`(a, b]`
+with
 
-`∫ x in a..b, g x * sin ((2k + 1) π (x - a) / (2 (b - a))) = 0` for every `k ≥ 0`
+$`\int_a^b g(x) \sin((2k + 1) \pi (x - a) / (2(b - a))) \, dx = 0` for every $`k \ge 0`
 
-vanishes almost everywhere on `(a, b]`. For `a < b` these sines are the eigenfunctions of
-`-d²/dx²` on `(a, b)` with a Dirichlet condition at `a` and a Neumann condition at `b`. The proof
-reflects `g` evenly about `b` to `(a, 2b - a]`: the reflected sines of even frequency cancel, those
-of odd frequency double, so the reflection is orthogonal to the whole sine system of `(a, 2b - a)`
-and vanishes by `TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero`. -/
+vanishes almost everywhere on $`(a, b]`. For $`a < b` these sines are the eigenfunctions of
+$`-d^2/dx^2` on $`(a, b)` with a Dirichlet condition at {lean}`a` and a Neumann condition at
+{lean}`b`. The proof reflects {lean}`g` evenly about {lean}`b` to $`(a, 2b - a]`: the reflected
+sines of even frequency cancel, those of odd frequency double, so the reflection is orthogonal to
+the whole sine system of $`(a, 2b - a)` and vanishes by
+{name}`TauCeti.ae_eq_zero_of_forall_integral_mul_sin_eq_zero`. -/
 theorem ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero {g : ℝ → ℝ}
     (hg : IntegrableOn g (Ioc a b))
     (h : ∀ k : ℕ,
@@ -389,12 +396,12 @@ theorem ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero {g : ℝ �
 
 /-! ### The open interval with set integrals
 
-The same systems are complete among the integrable functions on the open interval `(a, b)`, with
-the orthogonality written as set integrals over `(a, b)`; this is the form in which the systems
+The same systems are complete among the integrable functions on the open interval $`(a, b)`, with
+the orthogonality written as set integrals over $`(a, b)`; this is the form in which the systems
 enter products of restricted measures. -/
 
-/-- A completeness statement on `(a, b]` with interval integrals transfers to `(a, b)` with set
-integrals, since `(a, b)` and `(a, b]` differ by a null set. -/
+/-- A completeness statement on $`(a, b]` with interval integrals transfers to $`(a, b)` with set
+integrals, since $`(a, b)` and $`(a, b]` differ by a null set. -/
 private theorem ae_eq_zero_of_forall_setIntegral_mul_eq_zero_of_Ioc {ι : Type*}
     {e : ι → ℝ → ℝ}
     (he : ∀ g : ℝ → ℝ, IntegrableOn g (Ioc a b) → (∀ k, ∫ x in a..b, g x * e k x = 0) →
@@ -411,9 +418,9 @@ private theorem ae_eq_zero_of_forall_setIntegral_mul_eq_zero_of_Ioc {ι : Type*}
     exact h k
   · simp [Ioo_eq_empty_of_le hab.le, Filter.EventuallyEq]
 
-/-- **Completeness of the Fourier sine system on the open interval.** A function `g` integrable on
-`(a, b)` with `∫ x in Ioo a b, g x * sin (k π (x - a) / (b - a)) = 0` for every `k ≥ 1` vanishes
-almost everywhere on `(a, b)`. -/
+/-- *Completeness of the Fourier sine system on the open interval.* A function {lean}`g` integrable
+on $`(a, b)` with $`\int_{(a, b)} g(x) \sin(k \pi (x - a) / (b - a)) \, dx = 0` for every $`k \ge 1`
+vanishes almost everywhere on $`(a, b)`. -/
 theorem ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero {g : ℝ → ℝ}
     (hg : IntegrableOn g (Ioo a b))
     (h : ∀ k : ℕ, 0 < k → ∫ x in Ioo a b, g x * Real.sin (k * π * (x - a) / (b - a)) = 0) :
@@ -423,9 +430,9 @@ theorem ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero {g : ℝ → ℝ}
     (fun _ hg hgk => ae_eq_zero_of_forall_integral_mul_sin_eq_zero hg fun k hk => hgk ⟨k, hk⟩)
     hg fun k => h k k.property
 
-/-- **Completeness of the Fourier cosine system on the open interval.** A function `g` integrable
-on `(a, b)` with `∫ x in Ioo a b, g x * cos (k π (x - a) / (b - a)) = 0` for every `k ≥ 0`
-vanishes almost everywhere on `(a, b)`. -/
+/-- *Completeness of the Fourier cosine system on the open interval.* A function {lean}`g`
+integrable on $`(a, b)` with $`\int_{(a, b)} g(x) \cos(k \pi (x - a) / (b - a)) \, dx = 0` for every
+$`k \ge 0` vanishes almost everywhere on $`(a, b)`. -/
 theorem ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero {g : ℝ → ℝ}
     (hg : IntegrableOn g (Ioo a b))
     (h : ∀ k : ℕ, ∫ x in Ioo a b, g x * Real.cos (k * π * (x - a) / (b - a)) = 0) :
@@ -434,9 +441,9 @@ theorem ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero {g : ℝ → ℝ}
     (e := fun (k : ℕ) x => Real.cos (k * π * (x - a) / (b - a)))
     (fun _ hg hgk => ae_eq_zero_of_forall_integral_mul_cos_eq_zero hg hgk) hg h
 
-/-- **Completeness of the quarter-wave sine system on the open interval.** A function `g`
-integrable on `(a, b)` with `∫ x in Ioo a b, g x * sin ((2k + 1) π (x - a) / (2 (b - a))) = 0` for
-every `k ≥ 0` vanishes almost everywhere on `(a, b)`. -/
+/-- *Completeness of the quarter-wave sine system on the open interval.* A function {lean}`g`
+integrable on $`(a, b)` with $`\int_{(a, b)} g(x) \sin((2k + 1) \pi (x - a) / (2(b - a))) \, dx = 0`
+for every $`k \ge 0` vanishes almost everywhere on $`(a, b)`. -/
 theorem ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero {g : ℝ → ℝ}
     (hg : IntegrableOn g (Ioo a b))
     (h : ∀ k : ℕ,
@@ -446,7 +453,7 @@ theorem ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero {g : �
     (e := fun (k : ℕ) x => Real.sin ((2 * k + 1) * π * (x - a) / (2 * (b - a))))
     (fun _ hg hgk => ae_eq_zero_of_forall_integral_mul_sin_two_mul_add_one_eq_zero hg hgk) hg h
 
-/-- The sine system on a box, in the coordinates `Fin n → ℝ` and with the product of the
+/-- The sine system on a box, in the coordinates {lean}`Fin n → ℝ` and with the product of the
 restricted measures, by induction on the dimension. -/
 private theorem ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero_fin :
     ∀ (n : ℕ) (a b : Fin n → ℝ) (g : (Fin n → ℝ) → ℝ),
@@ -512,15 +519,15 @@ private theorem ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero_fin :
     rw [← hGe]
     exact hmp.quasiMeasurePreserving.ae_eq_comp hG0
 
-/-- **Completeness of the sine system on a box.** Let `g` be integrable on the open box
-`∏ᵢ (aᵢ, bᵢ) ⊆ ℝ^ι` and orthogonal to every product of sines
+/-- *Completeness of the sine system on a box.* Let {lean}`g` be integrable on the open box
+$`\prod_i (a_i, b_i) \subseteq \mathbb{R}^\iota` and orthogonal to every product of sines
 
-`x ↦ ∏ᵢ sin (kᵢ π (xᵢ - aᵢ) / (bᵢ - aᵢ))`, `kᵢ ≥ 1`.
+$`x \mapsto \prod_i \sin(k_i \pi (x_i - a_i) / (b_i - a_i))`, $`k_i \ge 1`.
 
-Then `g` vanishes almost everywhere on the box. The products of the one-dimensional Dirichlet
-modes are the separated Dirichlet eigenfunctions of `-Δ` on the box, so this is the completeness
-half of their expansion. No relation between `aᵢ` and `bᵢ` is assumed: an empty factor makes the
-box empty. -/
+Then {lean}`g` vanishes almost everywhere on the box. The products of the one-dimensional Dirichlet
+modes are the separated Dirichlet eigenfunctions of $`-\Delta` on the box, so this is the
+completeness half of their expansion. No relation between $`a_i` and $`b_i` is assumed: an empty
+factor makes the box empty. -/
 theorem ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero {ι : Type*} [Fintype ι]
     {a b : ι → ℝ} {g : (ι → ℝ) → ℝ} (hg : IntegrableOn g (univ.pi fun i => Ioo (a i) (b i)))
     (h : ∀ k : ι → ℕ, (∀ i, 0 < k i) →

@@ -9,57 +9,66 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Noise.Stability
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Fourier.BooleanCube.Hypercontractivity
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theorem of Kahn, Kalai and Linial
 
-The theorem of Kahn, Kalai and Linial says that a sign-valued function `f` on the cube
-`ι → ZMod 2` of dimension `n ≥ 1` has a coordinate of influence at least
-`(1/5) * variance f * log n / n`. It is proved in two steps. The *edge-isoperimetric form* gives a
-coordinate of influence at least `(9 / r ^ 2) * 9 ^ (-r)`, where
-`r = totalInfluence f / variance f`; it combines the hypercontractive bound
-`noiseStability (1/3) (cubeDeriv i f) ≤ influence i f ^ (3/2)` for each coordinate (O'Donnell,
-Corollary 9.25) with a lower bound on the sum of these noise stabilities. The logarithmic form
-follows by comparing `(9 / r ^ 2) * 9 ^ (-r)` with `log n / (5 * n)` when `r` is small, and by
-averaging the influences when `r` is large.
+The theorem of Kahn, Kalai and Linial says that a sign-valued function $`f` on the cube
+{forward_lean}`ι → ZMod 2` of dimension $`n \ge 1` has a coordinate of influence at least
+$`(1/5) \cdot \operatorname{variance}(f) \cdot \log n / n`. It is proved in two steps. The
+_edge-isoperimetric form_ gives a coordinate of influence at least $`(9 / r^2) \cdot 9^{-r}`, where
+$`r = \operatorname{totalInfluence}(f) / \operatorname{variance}(f)`; it combines the
+hypercontractive bound
+$`\operatorname{noiseStability}(1/3, \operatorname{cubeDeriv}(i, f)) \le \operatorname{influence}(i, f)^{3/2}`
+for each coordinate (O'Donnell, Corollary 9.25) with a lower bound on the sum of these noise
+stabilities. The logarithmic form follows by comparing $`(9 / r^2) \cdot 9^{-r}` with
+$`\log n / (5 \cdot n)` when $`r` is small, and by averaging the influences when $`r` is large.
 
-The *spectral ingredient* is the lower bound on the noise stabilities of the derivatives. For
-`0 ≤ ρ`, their sum is `∑ S, #S * ρ ^ (#S - 1) * walshCoeff f S ^ 2`, and by Jensen's inequality for
-`t ↦ ρ ^ t` with the weights `walshCoeff f S ^ 2` on the nonempty sets,
-`variance f * ρ ^ r ≤ ρ * ∑ i, noiseStability ρ (cubeDeriv i f)`. At `ρ = 1/3` this is the bound
-`3 * variance f * 3 ^ (-r) ≤ ∑ i, noiseStability (1/3) (cubeDeriv i f)` of the edge-isoperimetric
-form. Since the influences add up to `totalInfluence f`, some coordinate `i` of positive influence
-receives at least its share of this bound:
-`variance f * ρ ^ r * influence i f ≤ ρ * totalInfluence f * noiseStability ρ (cubeDeriv i f)`.
-Bounding the right side by the hypercontractive bound and dividing by `influence i f` gives the
-edge-isoperimetric form.
+The _spectral ingredient_ is the lower bound on the noise stabilities of the derivatives. For
+$`0 \le \rho`, their sum is
+$`\sum_S |S| \cdot \rho^{|S| - 1} \cdot \operatorname{walshCoeff}(f, S)^2`, and by Jensen's
+inequality for $`t \mapsto \rho^t` with the weights $`\operatorname{walshCoeff}(f, S)^2` on the
+nonempty sets,
+$`\operatorname{variance}(f) \cdot \rho^r \le \rho \cdot \sum_i \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`.
+At $`\rho = 1/3` this is the bound
+$`3 \cdot \operatorname{variance}(f) \cdot 3^{-r} \le \sum_i \operatorname{noiseStability}(1/3, \operatorname{cubeDeriv}(i, f))`
+of the edge-isoperimetric form. Since the influences add up to $`\operatorname{totalInfluence}(f)`,
+some coordinate $`i` of positive influence receives at least its share of this bound:
+$`\operatorname{variance}(f) \cdot \rho^r \cdot \operatorname{influence}(i, f) \le \rho \cdot \operatorname{totalInfluence}(f) \cdot \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`.
+Bounding the right side by the hypercontractive bound and dividing by
+$`\operatorname{influence}(i, f)` gives the edge-isoperimetric form.
 
-The *numerical ingredient* is the inequality `log x / (5 * x) ≤ (9 / r ^ 2) * 9 ^ (-r)` for
-`0 < r` with `5 * r ≤ log x`. It rests on `(log x) ^ 3 ≤ 1125 * x ^ (2/5)` for `1 ≤ x`, a
-consequence of `u ^ 3 / 3! ≤ exp u` for `0 ≤ u`, and on `9 ≤ exp 3`.
+The _numerical ingredient_ is the inequality $`\log x / (5 \cdot x) \le (9 / r^2) \cdot 9^{-r}` for
+$`0 < r` with $`5 \cdot r \le \log x`. It rests on $`(\log x)^3 \le 1125 \cdot x^{2/5}` for
+$`1 \le x`, a consequence of $`u^3 / 3! \le \exp u` for $`0 \le u`, and on $`9 \le \exp 3`.
 
 ## Main results
 
-* `TauCeti.variance_mul_rpow_le_mul_sum_noiseStability_cubeDeriv`: for `0 ≤ ρ`,
-  `variance f * ρ ^ (totalInfluence f / variance f) ≤ ρ * ∑ i, noiseStability ρ (cubeDeriv i f)`.
-* `TauCeti.exists_variance_mul_rpow_mul_influence_le`: for `0 ≤ ρ` and `variance f ≠ 0`, some
-  coordinate `i` with `0 < influence i f` has
-  `variance f * ρ ^ r * influence i f ≤ ρ * totalInfluence f * noiseStability ρ (cubeDeriv i f)`.
-* `TauCeti.log_div_five_mul_le_nine_div_sq_mul_rpow_neg`: for `0 < r` with `5 * r ≤ log x`,
-  `log x / (5 * x) ≤ 9 / r ^ 2 * 9 ^ (-r)`.
-* `TauCeti.sum_pow_mul_sq_walshCoeff_le_influence_rpow`: for sign-valued functions and
-  `0 ≤ ρ ≤ 1`, the damped Fourier weight above `i` is at most `influence i f ^ (2 / (1 + ρ))`.
-* `TauCeti.exists_nine_div_sq_mul_rpow_neg_le_influence`: the edge-isoperimetric form of KKL
-  for sign-valued functions of nonzero variance.
-* `TauCeti.exists_log_div_le_influence`: the logarithmic KKL bound for sign-valued functions
-  in positive dimension.
+* {forward}`TauCeti.variance_mul_rpow_le_mul_sum_noiseStability_cubeDeriv`: for $`0 \le \rho`,
+  $`\operatorname{variance}(f) \cdot \rho^{\operatorname{totalInfluence}(f) / \operatorname{variance}(f)} \le \rho \cdot \sum_i \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`.
+* {forward}`TauCeti.exists_variance_mul_rpow_mul_influence_le`: for $`0 \le \rho` and
+  $`\operatorname{variance}(f) \ne 0`, some coordinate $`i` with
+  $`0 < \operatorname{influence}(i, f)` has
+  $`\operatorname{variance}(f) \cdot \rho^r \cdot \operatorname{influence}(i, f) \le \rho \cdot \operatorname{totalInfluence}(f) \cdot \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`.
+* {forward}`TauCeti.log_div_five_mul_le_nine_div_sq_mul_rpow_neg`: for $`0 < r` with
+  $`5 \cdot r \le \log x`, $`\log x / (5 \cdot x) \le 9 / r^2 \cdot 9^{-r}`.
+* {forward}`TauCeti.sum_pow_mul_sq_walshCoeff_le_influence_rpow`: for sign-valued functions and
+  $`0 \le \rho \le 1`, the damped Fourier weight above $`i` is at most
+  $`\operatorname{influence}(i, f)^{2 / (1 + \rho)}`.
+* {forward}`TauCeti.exists_nine_div_sq_mul_rpow_neg_le_influence`: the edge-isoperimetric form of
+  KKL for sign-valued functions of nonzero variance.
+* {forward}`TauCeti.exists_log_div_le_influence`: the logarithmic KKL bound for sign-valued
+  functions in positive dimension.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Corollary 9.25, Section 9.6 (KKL Edge-Isoperimetric Theorem and KKL
   Theorem) and Exercise 9.29.
-* J. Kahn, G. Kalai and N. Linial, *The influence of variables on Boolean functions*, Proceedings
+* J. Kahn, G. Kalai and N. Linial, _The influence of variables on Boolean functions_, Proceedings
   of the 29th Annual Symposium on Foundations of Computer Science (1988), 68–80.
 -/
 
@@ -74,11 +83,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### The spectral ingredient -/
 
-/-- For `0 ≤ ρ`, `ρ` times the sum of the noise stabilities at `ρ` of the derivatives of `f` is at
-least `variance f * ρ ^ (totalInfluence f / variance f)`. At `ρ = 1/3` this is the lower bound
-`3 * variance f * 3 ^ (-r) ≤ ∑ i, noiseStability (1/3) (cubeDeriv i f)`, with
-`r = totalInfluence f / variance f`, of the edge-isoperimetric form of the theorem of Kahn, Kalai
-and Linial. -/
+/-- For $`0 \le \rho`, {lean}`ρ` times the sum of the noise stabilities at {lean}`ρ` of the
+derivatives of {lean}`f` is at least {lean}`variance f * ρ ^ (totalInfluence f / variance f)`. At
+$`\rho = 1/3` this is the lower bound
+$`3 \cdot \operatorname{variance}(f) \cdot 3^{-r} \le \sum_i \operatorname{noiseStability}(1/3, \operatorname{cubeDeriv}(i, f))`,
+with $`r = \operatorname{totalInfluence}(f) / \operatorname{variance}(f)`, of the edge-isoperimetric
+form of the theorem of Kahn, Kalai and Linial. -/
 theorem variance_mul_rpow_le_mul_sum_noiseStability_cubeDeriv {ρ : ℝ} (hρ : 0 ≤ ρ)
     (f : (ι → ZMod 2) → ℝ) :
     variance f * ρ ^ (totalInfluence f / variance f) ≤
@@ -97,16 +107,18 @@ theorem variance_mul_rpow_le_mul_sum_noiseStability_cubeDeriv {ρ : ℝ} (hρ : 
         rw [← hpow]
         ring
 
-/-- For `0 ≤ ρ` and `variance f ≠ 0`, some coordinate `i` of positive influence has
-`variance f * ρ ^ r * influence i f ≤ ρ * totalInfluence f * noiseStability ρ (cubeDeriv i f)`,
-where `r = totalInfluence f / variance f`: the derivative in direction `i` has at least its share,
-in proportion to `influence i f`, of the lower bound
-`variance f * ρ ^ r ≤ ρ * ∑ i, noiseStability ρ (cubeDeriv i f)`.
+/-- For $`0 \le \rho` and {lean}`variance f ≠ 0`, some coordinate $`i` of positive influence has
+$`\operatorname{variance}(f) \cdot \rho^r \cdot \operatorname{influence}(i, f) \le \rho \cdot \operatorname{totalInfluence}(f) \cdot \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`,
+where $`r = \operatorname{totalInfluence}(f) / \operatorname{variance}(f)`: the derivative in
+direction $`i` has at least its share, in proportion to $`\operatorname{influence}(i, f)`, of the
+lower bound
+$`\operatorname{variance}(f) \cdot \rho^r \le \rho \cdot \sum_i \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`.
 
 Combined with the hypercontractive bound
-`noiseStability (1/3) (cubeDeriv i f) ≤ influence i f ^ (3/2)` for a sign-valued `f` and divided by
-`influence i f`, this gives `3 * 3 ^ (-r) / r ≤ influence i f ^ (1/2)`, the edge-isoperimetric form
-of the theorem of Kahn, Kalai and Linial. -/
+$`\operatorname{noiseStability}(1/3, \operatorname{cubeDeriv}(i, f)) \le \operatorname{influence}(i, f)^{3/2}`
+for a sign-valued {lean}`f` and divided by $`\operatorname{influence}(i, f)`, this gives
+$`3 \cdot 3^{-r} / r \le \operatorname{influence}(i, f)^{1/2}`, the edge-isoperimetric form of the
+theorem of Kahn, Kalai and Linial. -/
 theorem exists_variance_mul_rpow_mul_influence_le {ρ : ℝ} (hρ : 0 ≤ ρ)
     {f : (ι → ZMod 2) → ℝ} (hf : variance f ≠ 0) :
     ∃ i, 0 < influence i f ∧
@@ -136,9 +148,10 @@ theorem exists_variance_mul_rpow_mul_influence_le {ρ : ℝ} (hρ : 0 ≤ ρ)
 
 /-! ### The numerical ingredient -/
 
-/-- The case `r = L / 5` of `log_div_five_mul_le_nine_div_sq_mul_rpow_neg`, written with
-`x = exp L`. Since `9 ≤ exp 3`, the right side is at least `(225 / L ^ 2) * exp (-(3 * L / 5))`,
-and the comparison with that is `L ^ 3 ≤ 1125 * exp (2 * L / 5)`. -/
+/-- The case $`r = L / 5` of {forward}`log_div_five_mul_le_nine_div_sq_mul_rpow_neg`, written with
+$`x = \exp L`. Since $`9 \le \exp 3`, the right side is at least
+$`(225 / L^2) \cdot \exp (-(3 \cdot L / 5))`, and the comparison with that is
+$`L^3 \le 1125 \cdot \exp (2 \cdot L / 5)`. -/
 private lemma div_five_mul_exp_le {L : ℝ} (hL : 0 < L) :
     L / (5 * Real.exp L) ≤ 9 / (L / 5) ^ 2 * (9 : ℝ) ^ (-(L / 5)) := by
   have h9 : (9 : ℝ) ≤ Real.exp 3 := by
@@ -170,10 +183,11 @@ private lemma div_five_mul_exp_le {L : ℝ} (hL : 0 < L) :
         field_simp
         norm_num
 
-/-- The numerical comparison behind the logarithmic form of the theorem of Kahn, Kalai and
-Linial: for `0 < r` with `5 * r ≤ log x`, `log x / (5 * x) ≤ (9 / r ^ 2) * 9 ^ (-r)`. Applied with
-`x = n` the dimension of the cube and `r = totalInfluence f / variance f`, it turns the bound
-`(9 / r ^ 2) * 9 ^ (-r)` on the largest influence into the bound `log n / (5 * n)`. -/
+/-- The numerical comparison behind the logarithmic form of the theorem of Kahn, Kalai and Linial:
+for $`0 < r` with $`5 \cdot r \le \log x`, $`\log x / (5 \cdot x) \le (9 / r^2) \cdot 9^{-r}`.
+Applied with $`x = n` the dimension of the cube and
+$`r = \operatorname{totalInfluence}(f) / \operatorname{variance}(f)`, it turns the bound
+$`(9 / r^2) \cdot 9^{-r}` on the largest influence into the bound $`\log n / (5 \cdot n)`. -/
 theorem log_div_five_mul_le_nine_div_sq_mul_rpow_neg {x r : ℝ} (hr : 0 < r)
     (hrx : 5 * r ≤ Real.log x) :
     Real.log x / (5 * x) ≤ 9 / r ^ 2 * (9 : ℝ) ^ (-r) := by
@@ -194,8 +208,8 @@ theorem log_div_five_mul_le_nine_div_sq_mul_rpow_neg {x r : ℝ} (hr : 0 < r)
         gcongr
         norm_num
 
-/-- The Fourier weight on sets containing `i`, damped by `ρ` for each other coordinate,
-is at most the influence of `i` raised to the power `2 / (1 + ρ)`. -/
+/-- The Fourier weight on sets containing {lean}`i`, damped by {lean}`ρ` for each other coordinate,
+is at most the influence of {lean}`i` raised to the power $`2 / (1 + \rho)`. -/
 theorem sum_pow_mul_sq_walshCoeff_le_influence_rpow {ρ : ℝ} (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1)
     {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) (i : ι) :
     ∑ S with i ∈ S, ρ ^ (#S - 1) * walshCoeff f S ^ 2 ≤
@@ -214,9 +228,9 @@ theorem sum_pow_mul_sq_walshCoeff_le_influence_rpow {ρ : ℝ} (hρ₀ : 0 ≤ �
   congr 1
   ring
 
-/-- **Edge-isoperimetric Kahn–Kalai–Linial theorem.** For a sign-valued function of
-nonzero variance, some coordinate has influence at least `(9 / r²) * 9^(-r)`, where
-`r` is the ratio of total influence to variance. -/
+/-- *Edge-isoperimetric Kahn–Kalai–Linial theorem.* For a sign-valued function of
+nonzero variance, some coordinate has influence at least $`(9 / r^2) \cdot 9^{-r}`, where
+$`r` is the ratio of total influence to variance. -/
 theorem exists_nine_div_sq_mul_rpow_neg_le_influence {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) (hvar : variance f ≠ 0) :
     ∃ i : ι, 9 / (totalInfluence f / variance f) ^ 2 *
@@ -246,8 +260,8 @@ theorem exists_nine_div_sq_mul_rpow_neg_le_influence {f : (ι → ZMod 2) → �
   rw [mul_pow, div_pow, (by norm_num : (3 : ℝ) ^ 2 = 9), hp, Real.sq_sqrt hi.le] at hs'
   exact hs'
 
-/-- **Kahn–Kalai–Linial theorem.** On a cube of positive dimension `n`, every sign-valued
-function has a coordinate of influence at least `variance f * log n / (5 * n)`. -/
+/-- *Kahn–Kalai–Linial theorem.* On a cube of positive dimension $`n`, every sign-valued function
+has a coordinate of influence at least $`\operatorname{variance}(f) \cdot \log n / (5 \cdot n)`. -/
 theorem exists_log_div_le_influence [Nonempty ι] {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) :
     ∃ i : ι, 1 / 5 * variance f * Real.log (Fintype.card ι) / Fintype.card ι ≤

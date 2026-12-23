@@ -25,81 +25,96 @@ import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier type on the torus and on the lattice
 
-Let `X` be a complex Banach space, `d` a finite index type and `1 ≤ p, q ≤ ∞`. On the torus
-`𝕋ᵈ = (ℝ / ℤ)ᵈ` with its Haar probability measure, a constant `A` is a *torus bound* for `X` at
-`(p, q)` (`TauCeti.TorusBound X d p q A`) if the Fourier coefficients of every `f ∈ Lᵖ(𝕋ᵈ; X)`
-satisfy `‖f̂‖_{ℓ^q(ℤᵈ; X)} ≤ A ‖f‖_{Lᵖ(𝕋ᵈ; X)}`. It is a *lattice bound* for `X` at `(p, q)`
-(`TauCeti.LatticeBound X d p q A`) if every trigonometric polynomial `P = ∑ₙ eₙ • c n` with
-finitely supported coefficients `c : ℤᵈ →₀ X` satisfies `‖P‖_{L^q(𝕋ᵈ; X)} ≤ A ‖c‖_{ℓᵖ(ℤᵈ; X)}`.
-For `q = p'` the conjugate exponent, these are the Fourier type bounds of `X` on the compact group
-`𝕋ᵈ` and on its dual group `ℤᵈ`. For the scalar field the constant `1` is both a torus and a
-lattice bound when `1 ≤ p ≤ 2`, by the Hausdorff–Young inequality on the torus
-(`TauCeti.torusBound_complex`, `TauCeti.latticeBound_complex`). Every complex normed space has the
-constant `1` as a torus and a lattice bound at `(1, ∞)` (`TauCeti.torusBound_one_top`,
-`TauCeti.latticeBound_one_top`).
+Let $`X` be a complex Banach space, $`d` a finite index type and $`1 \le p, q \le \infty`. On the
+torus $`\mathbb{T}^d = (\mathbb{R} / \mathbb{Z})^d` with its Haar probability measure, a constant
+$`A` is a _torus bound_ for $`X` at $`(p, q)` ({forward}`TauCeti.TorusBound` applied to $`X`, $`d`,
+$`p`, $`q` and $`A`) if the Fourier coefficients of every $`f \in L^p(\mathbb{T}^d; X)` satisfy
+$`\|\hat{f}\|_{\ell^q(\mathbb{Z}^d; X)} \le A \|f\|_{L^p(\mathbb{T}^d; X)}`. It is a _lattice bound_
+for $`X` at $`(p, q)` ({forward}`TauCeti.LatticeBound` applied to $`X`, $`d`, $`p`, $`q` and $`A`)
+if every trigonometric polynomial $`P = \sum_n e_n \cdot c(n)` with finitely supported coefficients
+$`c` from $`\mathbb{Z}^d` to $`X` satisfies
+$`\|P\|_{L^q(\mathbb{T}^d; X)} \le A \|c\|_{\ell^p(\mathbb{Z}^d; X)}`. For $`q = p'` the conjugate
+exponent, these are the Fourier type bounds of $`X` on the compact group $`\mathbb{T}^d` and on its
+dual group $`\mathbb{Z}^d`. For the scalar field the constant $`1` is both a torus and a lattice
+bound when $`1 \le p \le 2`, by the Hausdorff–Young inequality on the torus
+({forward}`TauCeti.torusBound_complex`, {forward}`TauCeti.latticeBound_complex`). Every complex
+normed space has the constant $`1` as a torus and a lattice bound at $`(1, \infty)`
+({forward}`TauCeti.torusBound_one_top`, {forward}`TauCeti.latticeBound_one_top`).
 
-This file compares these bounds with the Fourier bounds `TauCeti.FourierBound X (ℝᵈ) p q A` of the
-Euclidean Fourier transform.
+This file compares these bounds with the Fourier bounds of the Euclidean Fourier transform
+({name}`TauCeti.FourierBound` applied to $`X`, $`\mathbb{R}^d`, $`p`, $`q` and $`A`).
 
-* `TauCeti.latticeBound_strongDual_iff_torusBound`: for conjugate exponents `p` and `q`, the
-  lattice bounds of the dual `X⋆` are exactly the torus bounds of `X`. Pairing the Fourier
-  coefficients of `f` with finitely many functionals `c n` is integrating `f` against the
-  trigonometric polynomial `∑ₙ e₋ₙ • c n`. The finitely supported sequences norm `ℓ^q(ℤᵈ; X)`, and
-  the simple functions norm `L^q(𝕋ᵈ; X⋆)`, so Hölder's inequality on either side gives the bound
-  on the other.
-* `TauCeti.latticeBound_iff_torusBound_strongDual`: dually, the lattice bounds of `X` are exactly
-  the torus bounds of `X⋆`. Here the finitely supported sequences with values in `X` norm
-  `ℓ^q(ℤᵈ; X⋆)`, and the simple functions with values in `X⋆` norm `L^q(𝕋ᵈ; X)`.
-* `TauCeti.FourierBound.latticeBound`: for conjugate exponents `1 < p < ∞` and `q`, a Fourier bound
-  `A` for `X` on `ℝᵈ` gives the lattice bound `C_q^(-d/q) A`, where `C_q > 0` is the infimum over a
-  period of the periodized `q`-th powers of `sinc` (`TauCeti.sincLower`). The function equal to
-  `c k` on the lattice cube `[0, 1]ᵈ - k` has `Lᵖ` norm `‖c‖_p`
-  (`TauCeti.eLpNorm_finsupp_sum_indicator_Ioc`), and the `L^q` norm of its Fourier transform is at
-  least `C_q^(d/q) ‖∑ₙ eₙ • c n‖_q`
-  (`TauCeti.sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube`).
-* `TauCeti.FourierBound.torusBound`: under the same hypotheses, `A` gives the torus bound
-  `C_q^(-d/q) A`. The Fourier bound passes to the dual `X⋆` (`TauCeti.FourierBound.strongDual`),
-  gives a lattice bound for `X⋆`, and hence a torus bound for `X`.
-* `TauCeti.TorusBound.fourierBound`: conversely, for conjugate exponents `p < ∞` and `q`, a torus
-  bound `A` for `X` is a Fourier bound for `X` on `ℝᵈ`. If `f` vanishes outside the unit cube
-  `(0, 1]ᵈ`, the values `𝓕 f (w + n)`, `n ∈ ℤᵈ`, are the Fourier coefficients on the torus of
-  `x ↦ 𝐞 ⟪x, -w⟫ • f x` (`TauCeti.UnitAddTorus.mFourierCoeff_comp_toEuclideanSpaceIoc`), so the
-  torus bound controls `∑ₙ ‖𝓕 f (w + n)‖ ^ q`. The lattice translates of the unit cube tile `ℝᵈ`,
-  so integrating over `w` in the unit cube gives `‖𝓕 f‖_q ≤ A ‖f‖_p`. For conjugate exponents a
-  translation and a dilation change both sides of this bound by the same factor, which reaches
-  every `f` with bounded support, and truncation together with Fatou's lemma every
-  `f ∈ L¹ ∩ Lᵖ`.
-* `TauCeti.LatticeBound.fourierBound`: a lattice bound `A` for `X` is a torus bound for `X⋆`, hence
-  a Fourier bound for `X⋆`, and hence for `X` (`TauCeti.FourierBound.of_strongDual`).
-* `TauCeti.exists_fourierBound_iff_exists_torusBound`,
-  `TauCeti.exists_fourierBound_iff_exists_latticeBound`: for conjugate exponents `1 < p < ∞` and
-  `q`, a Fourier bound on `ℝᵈ`, a torus bound and a lattice bound exist together.
+* {forward}`TauCeti.latticeBound_strongDual_iff_torusBound`: for conjugate exponents $`p` and $`q`,
+  the lattice bounds of the dual $`X^\star` are exactly the torus bounds of $`X`. Pairing the
+  Fourier coefficients of $`f` with finitely many functionals $`c(n)` is integrating $`f` against
+  the trigonometric polynomial $`\sum_n e_{-n} \cdot c(n)`. The finitely supported sequences norm
+  $`\ell^q(\mathbb{Z}^d; X)`, and the simple functions norm $`L^q(\mathbb{T}^d; X^\star)`, so
+  Hölder's inequality on either side gives the bound on the other.
+* {forward}`TauCeti.latticeBound_iff_torusBound_strongDual`: dually, the lattice bounds of $`X` are
+  exactly the torus bounds of $`X^\star`. Here the finitely supported sequences with values in $`X`
+  norm $`\ell^q(\mathbb{Z}^d; X^\star)`, and the simple functions with values in $`X^\star` norm
+  $`L^q(\mathbb{T}^d; X)`.
+* {forward}`TauCeti.FourierBound.latticeBound`: for conjugate exponents $`1 < p < \infty` and $`q`,
+  a Fourier bound $`A` for $`X` on $`\mathbb{R}^d` gives the lattice bound $`C_q^{-d/q} A`, where
+  $`C_q > 0` is the infimum over a period of the periodized $`q`-th powers of {name}`Real.sinc`
+  ({name}`TauCeti.sincLower`). The function equal to $`c(k)` on the lattice cube $`[0, 1]^d - k` has
+  $`L^p` norm $`\|c\|_p` ({name}`TauCeti.eLpNorm_finsupp_sum_indicator_Ioc`), and the $`L^q` norm of
+  its Fourier transform is at least $`C_q^{d/q} \|\sum_n e_n \cdot c(n)\|_q`
+  ({name}`TauCeti.sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube`).
+* {forward}`TauCeti.FourierBound.torusBound`: under the same hypotheses, $`A` gives the torus bound
+  $`C_q^{-d/q} A`. The Fourier bound passes to the dual $`X^\star`
+  ({name}`TauCeti.FourierBound.strongDual`), gives a lattice bound for $`X^\star`, and hence a torus
+  bound for $`X`.
+* {forward}`TauCeti.TorusBound.fourierBound`: conversely, for conjugate exponents $`p < \infty` and
+  $`q`, a torus bound $`A` for $`X` is a Fourier bound for $`X` on $`\mathbb{R}^d`. If $`f` vanishes
+  outside the unit cube $`(0, 1]^d`, the values $`\mathcal{F} f (w + n)`, $`n \in \mathbb{Z}^d`, are
+  the Fourier coefficients on the torus of $`x \mapsto \mathbf{e}(\langle x, -w\rangle) \cdot f(x)`
+  ({name}`TauCeti.UnitAddTorus.mFourierCoeff_comp_toEuclideanSpaceIoc`), so the torus bound controls
+  $`\sum_n \|\mathcal{F} f(w + n)\|^q`. The lattice translates of the unit cube tile
+  $`\mathbb{R}^d`, so integrating over $`w` in the unit cube gives
+  $`\|\mathcal{F} f\|_q \le A \|f\|_p`. For conjugate exponents a translation and a dilation change
+  both sides of this bound by the same factor, which reaches every $`f` with bounded support, and
+  truncation together with Fatou's lemma every $`f \in L^1 \cap L^p`.
+* {forward}`TauCeti.LatticeBound.fourierBound`: a lattice bound $`A` for $`X` is a torus bound for
+  $`X^\star`, hence a Fourier bound for $`X^\star`, and hence for $`X`
+  ({name}`TauCeti.FourierBound.of_strongDual`).
+* {forward}`TauCeti.exists_fourierBound_iff_exists_torusBound`,
+  {forward}`TauCeti.exists_fourierBound_iff_exists_latticeBound`: for conjugate exponents
+  $`1 < p < \infty` and $`q`, a Fourier bound on $`\mathbb{R}^d`, a torus bound and a lattice bound
+  exist together.
 
-With `F_d`, `F_{𝕋ᵈ}` and `F_{ℤᵈ}` the optimal constants, these give
-`F_d(X) ≤ F_{𝕋ᵈ}(X) ≤ C_q^(-d/q) F_d(X)`, `F_d(X) ≤ F_{ℤᵈ}(X) ≤ C_q^(-d/q) F_d(X)`,
-`F_{ℤᵈ}(X) = F_{𝕋ᵈ}(X⋆)` and `F_{𝕋ᵈ}(X) = F_{ℤᵈ}(X⋆)`.
+With $`F_d`, $`F_{\mathbb{T}^d}` and $`F_{\mathbb{Z}^d}` the optimal constants, these give
+$`F_d(X) \le F_{\mathbb{T}^d}(X) \le C_q^{-d/q} F_d(X)`,
+$`F_d(X) \le F_{\mathbb{Z}^d}(X) \le C_q^{-d/q} F_d(X)`,
+$`F_{\mathbb{Z}^d}(X) = F_{\mathbb{T}^d}(X^\star)` and
+$`F_{\mathbb{T}^d}(X) = F_{\mathbb{Z}^d}(X^\star)`.
 
-The same comparison determines the torus and lattice bounds of `ℓʳ`. At `p = 1` every space has
-them, so for conjugate exponents `p < ∞` and `q` they transfer the Euclidean characterisation
-`TauCeti.FourierBound.exists_fourierBound_lp_iff`.
+The same comparison determines the torus and lattice bounds of $`\mathcal{l}^r`. At $`p = 1` every
+space has them, so for conjugate exponents $`p < \infty` and $`q` they transfer the Euclidean
+characterisation {name}`TauCeti.FourierBound.exists_fourierBound_lp_iff`.
 
-* `TauCeti.TorusBound.exists_torusBound_lp_iff`, `TauCeti.LatticeBound.exists_latticeBound_lp_iff`:
-  if a nonzero `X` has a torus (lattice) bound at conjugate exponents `(p, q)` with `p < ∞` on a
-  torus (lattice) of positive dimension and `ι` is countably infinite, then `ℓʳ(ι; X)` has one if
-  and only if `p ≤ r ≤ q`.
-* `TauCeti.exists_torusBound_lp_complex_iff`, `TauCeti.exists_latticeBound_lp_complex_iff`: for
-  `1 ≤ p ≤ 2` with conjugate exponent `q`, the scalar space `ℓʳ(ι)` has a torus (lattice) bound at
-  `(p, q)` if and only if `p ≤ r ≤ q`.
+* {forward}`TauCeti.TorusBound.exists_torusBound_lp_iff`,
+  {forward}`TauCeti.LatticeBound.exists_latticeBound_lp_iff`: if a nonzero $`X` has a torus
+  (lattice) bound at conjugate exponents $`(p, q)` with $`p < \infty` on a torus (lattice) of
+  positive dimension and $`\iota` is countably infinite, then $`\ell^r(\iota; X)` has one if and
+  only if $`p \le r \le q`.
+* {forward}`TauCeti.exists_torusBound_lp_complex_iff`,
+  {forward}`TauCeti.exists_latticeBound_lp_complex_iff`: for $`1 \le p \le 2` with conjugate
+  exponent $`q`, the scalar space $`\mathcal{l}^r(\iota)` has a torus (lattice) bound at $`(p, q)`
+  if and only if $`p \le r \le q`.
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Section 2.4, on Fourier type and the passage between
-  `ℝᵈ`, the torus and the lattice.
+  $`\mathbb{R}^d`, the torus and the lattice.
 -/
 
 public section
@@ -115,27 +130,29 @@ variable {d : Type*} [Fintype d] {X : Type*} [NormedAddCommGroup X]
 
 /-! ### Torus and lattice bounds -/
 
-/-- `A` is a *torus bound* for the complex normed space `X` at the exponents `(p, q)` on the torus
-`𝕋ᵈ = (ℝ / ℤ)ᵈ` with its Haar probability measure: the Fourier coefficients of every
-`f ∈ Lᵖ(𝕋ᵈ; X)` satisfy `‖f̂‖_{ℓ^q(ℤᵈ; X)} ≤ A ‖f‖_{Lᵖ(𝕋ᵈ; X)}`. For `q = p'` the conjugate exponent
-this says that the Fourier coefficient map `Lᵖ(𝕋ᵈ; X) → ℓ^{p'}(ℤᵈ; X)` is bounded with norm at
-most `A`.
+/-- {lean}`A` is a _torus bound_ for the complex normed space {lean}`X` at the exponents $`(p, q)`
+on the torus $`\mathbb{T}^d = (\mathbb{R} / \mathbb{Z})^d` with its Haar probability measure: the
+Fourier coefficients of every $`f \in L^p(\mathbb{T}^d; X)` satisfy
+$`\|\hat{f}\|_{\ell^q(\mathbb{Z}^d; X)} \le A \|f\|_{L^p(\mathbb{T}^d; X)}`. For $`q = p'` the
+conjugate exponent this says that the Fourier coefficient map
+$`L^p(\mathbb{T}^d; X) \to \ell^{p'}(\mathbb{Z}^d; X)` is bounded with norm at most {lean}`A`.
 
-The notion is meant for Banach spaces. For an incomplete `X` the Bochner integral vanishes, so
-every Fourier coefficient is `0` and every `A` (even `0`) is a torus bound. As for
-`TauCeti.FourierBound`, the predicate itself does not assume `[CompleteSpace X]` because its body
-does not use it; the results below that need the Fourier coefficients to be meaningful assume
-it. -/
+The notion is meant for Banach spaces. For an incomplete {lean}`X` the Bochner integral vanishes, so
+every Fourier coefficient is $`0` and every {lean}`A` (even $`0`) is a torus bound. As for
+{name}`TauCeti.FourierBound`, the predicate itself does not assume {lean}`[CompleteSpace X]` because
+its body does not use it; the results below that need the Fourier coefficients to be meaningful
+assume it. -/
 def TorusBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] (d : Type*) [Fintype d]
     (p q : ℝ≥0∞) (A : ℝ≥0) : Prop :=
   ∀ f : UnitAddTorus d → X, MemLp f p →
     eLpNorm (mFourierCoeff f) q Measure.count ≤ A * eLpNorm f p volume
 
-/-- `A` is a *lattice bound* for the complex normed space `X` at the exponents `(p, q)` on the
-lattice `ℤᵈ`: every trigonometric polynomial `P = ∑ₙ eₙ • c n` on the torus `𝕋ᵈ` with finitely
-supported coefficients `c : ℤᵈ →₀ X` satisfies `‖P‖_{L^q(𝕋ᵈ; X)} ≤ A ‖c‖_{ℓᵖ(ℤᵈ; X)}`. This is
-the bound for the Fourier transform `ℓᵖ(ℤᵈ; X) → L^q(𝕋ᵈ; X)` of the lattice, on finitely
-supported sequences. -/
+/-- {lean}`A` is a _lattice bound_ for the complex normed space {lean}`X` at the exponents $`(p, q)`
+on the lattice $`\mathbb{Z}^d`: every trigonometric polynomial $`P = \sum_n e_n \cdot c(n)` on the
+torus $`\mathbb{T}^d` with finitely supported coefficients $`c` from $`\mathbb{Z}^d` to $`X`
+satisfies $`\|P\|_{L^q(\mathbb{T}^d; X)} \le A \|c\|_{\ell^p(\mathbb{Z}^d; X)}`. This is the bound
+for the Fourier transform $`\ell^p(\mathbb{Z}^d; X) \to L^q(\mathbb{T}^d; X)` of the lattice, on
+finitely supported sequences. -/
 def LatticeBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] (d : Type*) [Fintype d]
     (p q : ℝ≥0∞) (A : ℝ≥0) : Prop :=
   ∀ c : (d → ℤ) →₀ X,
@@ -144,13 +161,14 @@ def LatticeBound (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] (d : Typ
 
 variable [NormedSpace ℂ X] {p q : ℝ≥0∞} {A B : ℝ≥0}
 
-/-- Unfolding `TauCeti.TorusBound`: `A` is a torus bound exactly when `‖f̂‖_q ≤ A ‖f‖_p` for every
-`f ∈ Lᵖ(𝕋ᵈ; X)`. -/
+/-- Unfolding {name}`TauCeti.TorusBound`: {lean}`A` is a torus bound exactly when
+$`\|\hat{f}\|_q \le A \|f\|_p` for every $`f \in L^p(\mathbb{T}^d; X)`. -/
 theorem torusBound_iff : TorusBound X d p q A ↔ ∀ f : UnitAddTorus d → X, MemLp f p →
     eLpNorm (mFourierCoeff f) q Measure.count ≤ A * eLpNorm f p volume :=
   Iff.rfl
 
-/-- A torus bound bounds the Fourier coefficients: `‖f̂‖_q ≤ A ‖f‖_p` for `f ∈ Lᵖ(𝕋ᵈ; X)`. -/
+/-- A torus bound bounds the Fourier coefficients: $`\|\hat{f}\|_q \le A \|f\|_p` for
+$`f \in L^p(\mathbb{T}^d; X)`. -/
 theorem TorusBound.eLpNorm_mFourierCoeff_le (h : TorusBound X d p q A) {f : UnitAddTorus d → X}
     (hf : MemLp f p) : eLpNorm (mFourierCoeff f) q Measure.count ≤ A * eLpNorm f p volume :=
   h f hf
@@ -159,14 +177,16 @@ theorem TorusBound.eLpNorm_mFourierCoeff_le (h : TorusBound X d p q A) {f : Unit
 theorem TorusBound.mono (h : TorusBound X d p q A) (hAB : A ≤ B) : TorusBound X d p q B :=
   fun f hf ↦ (h f hf).trans (by gcongr)
 
-/-- Unfolding `TauCeti.LatticeBound`: `A` is a lattice bound exactly when `‖∑ₙ eₙ • c n‖_q ≤
-A ‖c‖_p` for every finitely supported `c : ℤᵈ →₀ X`. -/
+/-- Unfolding {name}`TauCeti.LatticeBound`: {lean}`A` is a lattice bound exactly when
+$`\|\sum_n e_n \cdot c(n)\|_q \le A \|c\|_p` for every finitely supported $`c` from $`\mathbb{Z}^d`
+to $`X`. -/
 theorem latticeBound_iff : LatticeBound X d p q A ↔ ∀ c : (d → ℤ) →₀ X,
     eLpNorm (fun t : UnitAddTorus d ↦ c.sum fun n x ↦ mFourier n t • x) q volume ≤
       A * eLpNorm c p Measure.count :=
   Iff.rfl
 
-/-- A lattice bound bounds the trigonometric polynomials: `‖∑ₙ eₙ • c n‖_q ≤ A ‖c‖_p`. -/
+/-- A lattice bound bounds the trigonometric polynomials:
+$`\|\sum_n e_n \cdot c(n)\|_q \le A \|c\|_p`. -/
 theorem LatticeBound.eLpNorm_finsupp_sum_mFourier_smul_le (h : LatticeBound X d p q A)
     (c : (d → ℤ) →₀ X) :
     eLpNorm (fun t : UnitAddTorus d ↦ c.sum fun n x ↦ mFourier n t • x) q volume ≤
@@ -177,9 +197,9 @@ theorem LatticeBound.eLpNorm_finsupp_sum_mFourier_smul_le (h : LatticeBound X d 
 theorem LatticeBound.mono (h : LatticeBound X d p q A) (hAB : A ≤ B) : LatticeBound X d p q B :=
   fun c ↦ (h c).trans (by gcongr)
 
-/-- **Lattice bounds pass to subspaces.** A lattice bound for a complex normed space `Y` is a
-lattice bound for every complex normed space `X` that embeds into `Y` by a linear isometry
-`J : X →ₗᵢ[ℂ] Y`. -/
+/-- *Lattice bounds pass to subspaces.* A lattice bound for a complex normed space {lean}`Y` is a
+lattice bound for every complex normed space {lean}`X` that embeds into {lean}`Y` by a linear
+isometry {lean}`J : X →ₗᵢ[ℂ] Y`. -/
 theorem LatticeBound.of_linearIsometry {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
     (J : X →ₗᵢ[ℂ] Y) (h : LatticeBound Y d p q A) : LatticeBound X d p q A := by
   intro c
@@ -191,37 +211,38 @@ theorem LatticeBound.of_linearIsometry {Y : Type*} [NormedAddCommGroup Y] [Norme
   have hcJ : ⇑(c.mapRange J J.map_zero) = fun n ↦ J (c n) := funext fun _ ↦ Finsupp.mapRange_apply
   rwa [hcJ, J.eLpNorm_comp, funext hJ, J.eLpNorm_comp] at hc
 
-/-- **Hausdorff–Young on the torus.** For conjugate exponents `1 ≤ p ≤ 2` and `q`, the constant
-`1` is a torus bound for the scalar field. -/
+/-- *Hausdorff–Young on the torus.* For conjugate exponents $`1 \le p \le 2` and {lean}`q`, the
+constant $`1` is a torus bound for the scalar field. -/
 theorem torusBound_complex [p.HolderConjugate q] (hp : p ≤ 2) : TorusBound ℂ d p q 1 := by
   refine fun f _ ↦ ?_
   rw [ENNReal.coe_one, one_mul, ← ENNReal.HolderConjugate.conjExponent_eq (p := p) (q := q)]
   exact UnitAddTorus.eLpNorm_mFourierCoeff_le f (ENNReal.HolderConjugate.one_le p q) hp
 
-/-- **Hausdorff–Young on the lattice.** For conjugate exponents `1 ≤ p ≤ 2` and `q`, the constant
-`1` is a lattice bound for the scalar field. -/
+/-- *Hausdorff–Young on the lattice.* For conjugate exponents $`1 \le p \le 2` and {lean}`q`, the
+constant $`1` is a lattice bound for the scalar field. -/
 theorem latticeBound_complex [p.HolderConjugate q] (hp : p ≤ 2) : LatticeBound ℂ d p q 1 := by
   refine fun c ↦ ?_
   rw [ENNReal.coe_one, one_mul, ← ENNReal.HolderConjugate.conjExponent_eq (p := p) (q := q)]
   exact UnitAddTorus.eLpNorm_sum_mFourier_smul_le c.support c
     (ENNReal.HolderConjugate.one_le p q) hp
 
-/-- Every complex normed space has the torus bound `1` at `(1, ∞)`: each Fourier coefficient is
-bounded by the `L¹` norm, `‖f̂ n‖ ≤ ‖f‖₁`. -/
+/-- Every complex normed space has the torus bound $`1` at $`(1, \infty)`: each Fourier coefficient
+is bounded by the $`L^1` norm, $`\|\hat{f}(n)\| \le \|f\|_1`. -/
 theorem torusBound_one_top : TorusBound X d 1 ∞ 1 := fun f _ ↦ by
   simpa using UnitAddTorus.eLpNorm_mFourierCoeff_top_le f
 
-/-- Every complex normed space has the lattice bound `1` at `(1, ∞)`: a trigonometric polynomial
-is bounded by the `ℓ¹` norm of its coefficients, `‖∑ₙ eₙ • c n‖_∞ ≤ ‖c‖₁`. -/
+/-- Every complex normed space has the lattice bound $`1` at $`(1, \infty)`: a trigonometric
+polynomial is bounded by the $`\mathcal{l}^1` norm of its coefficients,
+$`\|\sum_n e_n \cdot c(n)\|_\infty \le \|c\|_1`. -/
 theorem latticeBound_one_top : LatticeBound X d 1 ∞ 1 := fun c ↦ by
   simpa [Finsupp.sum] using UnitAddTorus.eLpNorm_sum_mFourier_smul_top_le c.support c
 
 /-! ### From Euclidean space to the lattice -/
 
-/-- **Euclidean Fourier bounds give lattice bounds.** For conjugate exponents `1 < p < ∞` and `q`,
-a Fourier bound `A` for the complex Banach space `X` on `ℝᵈ` gives the lattice bound
-`C_q^(-d/q) A` on `ℤᵈ`, where `C_q > 0` is the infimum over a period of the periodized `q`-th
-powers of `sinc` (`TauCeti.sincLower`). -/
+/-- *Euclidean Fourier bounds give lattice bounds.* For conjugate exponents $`1 < p < \infty` and
+{lean}`q`, a Fourier bound {lean}`A` for the complex Banach space {lean}`X` on $`\mathbb{R}^d` gives
+the lattice bound $`C_q^{-d/q} A` on $`\mathbb{Z}^d`, where $`C_q > 0` is the infimum over a period
+of the periodized {lean}`q`-th powers of {name}`Real.sinc` ({name}`TauCeti.sincLower`). -/
 theorem FourierBound.latticeBound [CompleteSpace X] [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [p.HolderConjugate q] (hp : 1 < p) (hp_top : p ≠ ∞)
     (h : FourierBound X (EuclideanSpace ℝ d) p q A) :
@@ -261,19 +282,19 @@ theorem FourierBound.latticeBound [CompleteSpace X] [Fact (1 ≤ p)] [Fact (1 �
 
 /-! ### Duality between the torus and the lattice -/
 
-/-- The trigonometric polynomial with the reflected coefficients `n ↦ c (-n)`. -/
+/-- The trigonometric polynomial with the reflected coefficients $`n \mapsto c (-n)`. -/
 private theorem finsupp_sum_mFourier_neg_smul {E : Type*} [AddCommMonoid E] [Module ℂ E]
     (c : (d → ℤ) →₀ E) (t : UnitAddTorus d) :
     (c.sum fun n x ↦ mFourier (-n) t • x) =
       (c.equivMapDomain (Equiv.neg _)).sum fun n x ↦ mFourier n t • x := by
   simp only [Finsupp.sum_equivMapDomain, Equiv.neg_apply]
 
-/-- The common estimate behind the passage from lattice bounds to torus bounds. Let `B` be a
-contractive bilinear pairing of `E` with `F`, and `A` a lattice bound for `F` at conjugate
-exponents `(p, q)`. Then pairing the Fourier coefficients of `f ∈ Lᵖ(𝕋ᵈ; E)` with an integrable
-simple function `g : ℤᵈ → F` gives at most `A ‖f‖_p ‖g‖_p`: the pairing is the integral of
-`B (f t)` against a trigonometric polynomial with coefficients `g (-n)`, which Hölder's inequality
-and the lattice bound estimate. -/
+/-- The common estimate behind the passage from lattice bounds to torus bounds. Let {lean}`B` be a
+contractive bilinear pairing of {lean}`E` with {lean}`F`, and {lean}`A` a lattice bound for
+{lean}`F` at conjugate exponents $`(p, q)`. Then pairing the Fourier coefficients of
+$`f \in L^p(\mathbb{T}^d; E)` with an integrable simple function $`g : \mathbb{Z}^d \to F` gives at
+most $`A \|f\|_p \|g\|_p`: the pairing is the integral of $`B(f(t))` against a trigonometric
+polynomial with coefficients $`g(-n)`, which Hölder's inequality and the lattice bound estimate. -/
 private theorem enorm_integral_count_apply_mFourierCoeff_le {E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F]
     [p.HolderConjugate q] (h : LatticeBound F d p q A) (B : E →L[ℂ] F →L[ℂ] ℂ)
@@ -310,9 +331,9 @@ private theorem enorm_integral_count_apply_mFourierCoeff_le {E F : Type*} [Norme
         rw [eLpNorm_equivMapDomain_count, Finsupp.ofSupportFinite_coe]
         ring
 
-/-- **Lattice bounds give torus bounds for the dual.** For conjugate exponents `p` and `q`, a
-lattice bound `A` for a complex normed space `X` at `(p, q)` is a torus bound for its dual `X⋆` at
-`(p, q)`. -/
+/-- *Lattice bounds give torus bounds for the dual.* For conjugate exponents {lean}`p` and
+{lean}`q`, a lattice bound {lean}`A` for a complex normed space {lean}`X` at $`(p, q)` is a torus
+bound for its dual $`X^\star` at $`(p, q)`. -/
 theorem LatticeBound.torusBound_strongDual [p.HolderConjugate q] (h : LatticeBound X d p q A) :
     TorusBound (StrongDual ℂ X) d p q A := by
   intro f hf
@@ -324,9 +345,9 @@ theorem LatticeBound.torusBound_strongDual [p.HolderConjugate q] (h : LatticeBou
 
 variable [CompleteSpace X]
 
-/-- **Lattice bounds for the dual give torus bounds.** For conjugate exponents `p` and `q`, a
-lattice bound `A` for the dual `X⋆` of a complex Banach space `X` at `(p, q)` is a torus bound
-for `X` at `(p, q)`. -/
+/-- *Lattice bounds for the dual give torus bounds.* For conjugate exponents {lean}`p` and
+{lean}`q`, a lattice bound {lean}`A` for the dual $`X^\star` of a complex Banach space {lean}`X` at
+$`(p, q)` is a torus bound for {lean}`X` at $`(p, q)`. -/
 theorem TorusBound.of_latticeBound_strongDual [p.HolderConjugate q]
     (h : LatticeBound (StrongDual ℂ X) d p q A) : TorusBound X d p q A := by
   intro f hf
@@ -343,9 +364,9 @@ theorem TorusBound.of_latticeBound_strongDual [p.HolderConjugate q]
         enorm_integral_count_apply_mFourierCoeff_le h _
           (fun x φ ↦ by simpa [mul_comm] using φ.le_opNorm x) hf g hg
 
-/-- **Torus bounds give lattice bounds for the dual.** For conjugate exponents `p` and `q`, a torus
-bound `A` for a complex Banach space `X` at `(p, q)` is a lattice bound for its dual `X⋆` at
-`(p, q)`. -/
+/-- *Torus bounds give lattice bounds for the dual.* For conjugate exponents {lean}`p` and
+{lean}`q`, a torus bound {lean}`A` for a complex Banach space {lean}`X` at $`(p, q)` is a lattice
+bound for its dual $`X^\star` at $`(p, q)`. -/
 theorem TorusBound.latticeBound_strongDual [p.HolderConjugate q] (h : TorusBound X d p q A) :
     LatticeBound (StrongDual ℂ X) d p q A := by
   intro c
@@ -375,34 +396,36 @@ theorem TorusBound.latticeBound_strongDual [p.HolderConjugate q] (h : TorusBound
         exact h.eLpNorm_mFourierCoeff_le (g.memLp_of_isFiniteMeasure p volume)
     _ = A * eLpNorm c p Measure.count * eLpNorm g p volume := by ring
 
-/-- **Torus–lattice duality.** For conjugate exponents `p` and `q`, the lattice bounds for the dual
-`X⋆` of a complex Banach space `X` at `(p, q)` are exactly its torus bounds at `(p, q)`. -/
+/-- *Torus–lattice duality.* For conjugate exponents {lean}`p` and {lean}`q`, the lattice bounds for
+the dual $`X^\star` of a complex Banach space {lean}`X` at $`(p, q)` are exactly its torus bounds at
+$`(p, q)`. -/
 theorem latticeBound_strongDual_iff_torusBound [p.HolderConjugate q] :
     LatticeBound (StrongDual ℂ X) d p q A ↔ TorusBound X d p q A :=
   ⟨TorusBound.of_latticeBound_strongDual, TorusBound.latticeBound_strongDual⟩
 
 omit [CompleteSpace X] in
-/-- **Torus bounds for the dual give lattice bounds.** For conjugate exponents `p` and `q`, a torus
-bound `A` for the dual `X⋆` of a complex normed space `X` at `(p, q)` is a lattice bound for `X` at
-`(p, q)`. -/
+/-- *Torus bounds for the dual give lattice bounds.* For conjugate exponents {lean}`p` and
+{lean}`q`, a torus bound {lean}`A` for the dual $`X^\star` of a complex normed space {lean}`X` at
+$`(p, q)` is a lattice bound for {lean}`X` at $`(p, q)`. -/
 theorem LatticeBound.of_torusBound_strongDual [p.HolderConjugate q]
     (h : TorusBound (StrongDual ℂ X) d p q A) : LatticeBound X d p q A :=
   -- `A` is a lattice bound for `X⋆⋆`, into which `X` embeds isometrically.
   h.latticeBound_strongDual.of_linearIsometry (NormedSpace.inclusionInDoubleDualLi ℂ)
 
 omit [CompleteSpace X] in
-/-- **Lattice–torus duality.** For conjugate exponents `p` and `q`, the lattice bounds of a complex
-normed space `X` at `(p, q)` are exactly the torus bounds of its dual `X⋆` at `(p, q)`. -/
+/-- *Lattice–torus duality.* For conjugate exponents {lean}`p` and {lean}`q`, the lattice bounds of
+a complex normed space {lean}`X` at $`(p, q)` are exactly the torus bounds of its dual $`X^\star` at
+$`(p, q)`. -/
 theorem latticeBound_iff_torusBound_strongDual [p.HolderConjugate q] :
     LatticeBound X d p q A ↔ TorusBound (StrongDual ℂ X) d p q A :=
   ⟨LatticeBound.torusBound_strongDual, LatticeBound.of_torusBound_strongDual⟩
 
 /-! ### From Euclidean space to the torus -/
 
-/-- **Euclidean Fourier bounds give torus bounds.** For conjugate exponents `1 < p < ∞` and `q`, a
-Fourier bound `A` for the complex Banach space `X` on `ℝᵈ` gives the torus bound `C_q^(-d/q) A`
-on `𝕋ᵈ`, where `C_q > 0` is the infimum over a period of the periodized `q`-th powers of `sinc`
-(`TauCeti.sincLower`). -/
+/-- *Euclidean Fourier bounds give torus bounds.* For conjugate exponents $`1 < p < \infty` and
+{lean}`q`, a Fourier bound {lean}`A` for the complex Banach space {lean}`X` on $`\mathbb{R}^d` gives
+the torus bound $`C_q^{-d/q} A` on $`\mathbb{T}^d`, where $`C_q > 0` is the infimum over a period of
+the periodized {lean}`q`-th powers of {name}`Real.sinc` ({name}`TauCeti.sincLower`). -/
 theorem FourierBound.torusBound [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q] (hp : 1 < p)
     (hp_top : p ≠ ∞) (h : FourierBound X (EuclideanSpace ℝ d) p q A) :
     TorusBound X d p q
@@ -417,8 +440,9 @@ open TauCeti.UnitAddTorus
 open scoped RealInnerProductSpace
 
 omit [CompleteSpace X] in
-/-- For `f ∈ Lᵖ(ℝᵈ; X)` vanishing outside the unit cube `(0, 1]ᵈ`, a torus bound `A` bounds the
-values of `𝓕 f` on every translate `w + ℤᵈ` of the lattice: `‖𝓕 f (w + ·)‖_{ℓ^q(ℤᵈ)} ≤ A ‖f‖_p`. -/
+/-- For $`f \in L^p(\mathbb{R}^d; X)` vanishing outside the unit cube $`(0, 1]^d`, a torus bound
+{lean}`A` bounds the values of {lean}`𝓕 f` on every translate $`w + \mathbb{Z}^d` of the lattice:
+$`\|\mathcal{F} f (w + \cdot)\|_{\mathcal{l}^q(\mathbb{Z}^d)} \le A \|f\|_p`. -/
 private theorem TorusBound.eLpNorm_fourier_add_latticePoint_le (h : TorusBound X d p q A)
     {f : EuclideanSpace ℝ d → X} (hfp : MemLp f p)
     (hsupp : ∀ v, v ∉ {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} → f v = 0)
@@ -445,8 +469,9 @@ private theorem TorusBound.eLpNorm_fourier_add_latticePoint_le (h : TorusBound X
   rwa [Function.comp_def, eLpNorm_comp_toEuclideanSpaceIoc p hFm hF0, hFf, hcoeff] at key
 
 omit [CompleteSpace X] in
-/-- **The torus bound on the unit cube.** For integrable `f ∈ Lᵖ(ℝᵈ; X)` vanishing outside the
-unit cube `(0, 1]ᵈ`, a torus bound `A` bounds the Fourier transform: `‖𝓕 f‖_q ≤ A ‖f‖_p`. -/
+/-- *The torus bound on the unit cube.* For integrable $`f \in L^p(\mathbb{R}^d; X)` vanishing
+outside the unit cube $`(0, 1]^d`, a torus bound {lean}`A` bounds the Fourier transform:
+$`\|\mathcal{F} f\|_q \le A \|f\|_p`. -/
 private theorem TorusBound.eLpNorm_fourier_le_of_forall_notMem_cube (h : TorusBound X d p q A)
     (hq0 : q ≠ 0) {f : EuclideanSpace ℝ d → X} (hf : Integrable f) (hfp : MemLp f p)
     (hsupp : ∀ v, v ∉ {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} → f v = 0) :
@@ -487,9 +512,9 @@ private theorem TorusBound.eLpNorm_fourier_le_of_forall_notMem_cube (h : TorusBo
           mul_one_div_cancel hq'.ne', ENNReal.rpow_one]
 
 omit [CompleteSpace X] in
-/-- **The torus bound on bounded supports.** For integrable `f ∈ Lᵖ(ℝᵈ; X)` vanishing outside the
-closed ball of radius `R`, a torus bound `A` at conjugate exponents bounds the Fourier transform:
-`‖𝓕 f‖_q ≤ A ‖f‖_p`. -/
+/-- *The torus bound on bounded supports.* For integrable $`f \in L^p(\mathbb{R}^d; X)` vanishing
+outside the closed ball of radius {lean}`R`, a torus bound {lean}`A` at conjugate exponents bounds
+the Fourier transform: $`\|\mathcal{F} f\|_q \le A \|f\|_p`. -/
 private theorem TorusBound.eLpNorm_fourier_le_of_forall_lt_norm [p.HolderConjugate q]
     (h : TorusBound X d p q A) {f : EuclideanSpace ℝ d → X} (hf : Integrable f)
     (hfp : MemLp f p) {R : ℝ} (hR : 0 ≤ R) (hsupp : ∀ v, R < ‖v‖ → f v = 0) :
@@ -521,9 +546,9 @@ private theorem TorusBound.eLpNorm_fourier_le_of_forall_lt_norm [p.HolderConjuga
   rwa [hFg, hgf] at hg
 
 open Filter Topology Metric in
-/-- **Torus bounds give Euclidean Fourier bounds.** For conjugate exponents `p < ∞` and `q`, a
-torus bound `A` for the complex Banach space `X` at `(p, q)` is a Fourier bound for `X` on `ℝᵈ` at
-`(p, q)`. -/
+/-- *Torus bounds give Euclidean Fourier bounds.* For conjugate exponents $`p < \infty` and
+{lean}`q`, a torus bound {lean}`A` for the complex Banach space {lean}`X` at $`(p, q)` is a Fourier
+bound for {lean}`X` on $`\mathbb{R}^d` at $`(p, q)`. -/
 theorem TorusBound.fourierBound [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q]
     (hp : p ≠ ∞) (h : TorusBound X d p q A) : FourierBound X (EuclideanSpace ℝ d) p q A := by
   refine fourierBound_of_forall_eLpNorm_fourier_le hp fun f hf hfp ↦ ?_
@@ -559,9 +584,9 @@ theorem TorusBound.fourierBound [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConju
           _ hf.continuous_fourier.aestronglyMeasurable (ae_of_all _ hlim)
     _ ≤ A * eLpNorm f p volume := liminf_le_of_frequently_le' (Frequently.of_forall hfN)
 
-/-- **Lattice bounds give Euclidean Fourier bounds.** For conjugate exponents `p < ∞` and `q`, a
-lattice bound `A` for the complex Banach space `X` at `(p, q)` is a Fourier bound for `X` on `ℝᵈ`
-at `(p, q)`. -/
+/-- *Lattice bounds give Euclidean Fourier bounds.* For conjugate exponents $`p < \infty` and
+{lean}`q`, a lattice bound {lean}`A` for the complex Banach space {lean}`X` at $`(p, q)` is a
+Fourier bound for {lean}`X` on $`\mathbb{R}^d` at $`(p, q)`. -/
 theorem LatticeBound.fourierBound [Fact (1 ≤ p)] [Fact (1 ≤ q)] [p.HolderConjugate q]
     (hp : p ≠ ∞) (h : LatticeBound X d p q A) : FourierBound X (EuclideanSpace ℝ d) p q A :=
   -- `A` is a torus bound for `X⋆`, hence a Fourier bound for `X⋆`, hence for `X`.
@@ -571,29 +596,30 @@ end TorusToEuclidean
 
 /-! ### Existence of the bounds -/
 
-/-- For conjugate exponents `1 < p < ∞` and `q`, a complex Banach space has a Fourier bound on
-`ℝᵈ` at `(p, q)` exactly when it has a torus bound at `(p, q)`. -/
+/-- For conjugate exponents $`1 < p < \infty` and {lean}`q`, a complex Banach space has a Fourier
+bound on $`\mathbb{R}^d` at $`(p, q)` exactly when it has a torus bound at $`(p, q)`. -/
 theorem exists_fourierBound_iff_exists_torusBound [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [p.HolderConjugate q] (hp : 1 < p) (hp_top : p ≠ ∞) :
     (∃ A, FourierBound X (EuclideanSpace ℝ d) p q A) ↔ ∃ A, TorusBound X d p q A :=
   ⟨fun ⟨_, h⟩ ↦ ⟨_, h.torusBound hp hp_top⟩, fun ⟨_, h⟩ ↦ ⟨_, h.fourierBound hp_top⟩⟩
 
-/-- For conjugate exponents `1 < p < ∞` and `q`, a complex Banach space has a Fourier bound on
-`ℝᵈ` at `(p, q)` exactly when it has a lattice bound at `(p, q)`. -/
+/-- For conjugate exponents $`1 < p < \infty` and {lean}`q`, a complex Banach space has a Fourier
+bound on $`\mathbb{R}^d` at $`(p, q)` exactly when it has a lattice bound at $`(p, q)`. -/
 theorem exists_fourierBound_iff_exists_latticeBound [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [p.HolderConjugate q] (hp : 1 < p) (hp_top : p ≠ ∞) :
     (∃ A, FourierBound X (EuclideanSpace ℝ d) p q A) ↔ ∃ A, LatticeBound X d p q A :=
   ⟨fun ⟨_, h⟩ ↦ ⟨_, h.latticeBound hp hp_top⟩, fun ⟨_, h⟩ ↦ ⟨_, h.fourierBound hp_top⟩⟩
 
-/-! ### Torus and lattice bounds of `ℓʳ` -/
+/-! ### Torus and lattice bounds of $`\mathcal{l}^r` -/
 
 section LpSpace
 
 variable [Nonempty d] {ι : Type*} {r : ℝ≥0∞} [Fact (1 ≤ r)]
 
-/-- **Torus bounds of `ℓʳ(ι; X)`.** Let `X` be a nonzero Banach space with a torus bound at the
-conjugate exponents `(p, q)`, `p < ∞`, on a torus `𝕋ᵈ` of positive dimension, and `ι` countably
-infinite. Then `ℓʳ(ι; X)` has a torus bound at `(p, q)` if and only if `p ≤ r ≤ q`. -/
+/-- *Torus bounds of $`\ell^r(\iota; X)`.* Let {lean}`X` be a nonzero Banach space with a torus
+bound at the conjugate exponents $`(p, q)`, $`p < \infty`, on a torus $`\mathbb{T}^d` of positive
+dimension, and {lean}`ι` countably infinite. Then $`\ell^r(\iota; X)` has a torus bound at $`(p, q)`
+if and only if $`p \le r \le q`. -/
 theorem TorusBound.exists_torusBound_lp_iff [Nontrivial X] [Countable ι] [Infinite ι]
     [p.HolderConjugate q] (hp : p ≠ ∞) (h : TorusBound X d p q A) :
     (∃ B, TorusBound (_root_.lp (fun _ : ι ↦ X) r) d p q B) ↔ p ≤ r ∧ r ≤ q := by
@@ -607,9 +633,10 @@ theorem TorusBound.exists_torusBound_lp_iff [Nontrivial X] [Countable ι] [Infin
     exact (h.fourierBound hp).exists_fourierBound_lp_iff
       (ENNReal.HolderConjugate.inv_add_inv_eq_one p q)
 
-/-- **Lattice bounds of `ℓʳ(ι; X)`.** Let `X` be a nonzero Banach space with a lattice bound at the
-conjugate exponents `(p, q)`, `p < ∞`, on a lattice `ℤᵈ` of positive rank, and `ι` countably
-infinite. Then `ℓʳ(ι; X)` has a lattice bound at `(p, q)` if and only if `p ≤ r ≤ q`. -/
+/-- *Lattice bounds of $`\ell^r(\iota; X)`.* Let {lean}`X` be a nonzero Banach space with a lattice
+bound at the conjugate exponents $`(p, q)`, $`p < \infty`, on a lattice $`\mathbb{Z}^d` of positive
+rank, and {lean}`ι` countably infinite. Then $`\ell^r(\iota; X)` has a lattice bound at $`(p, q)` if
+and only if $`p \le r \le q`. -/
 theorem LatticeBound.exists_latticeBound_lp_iff [Nontrivial X] [Countable ι] [Infinite ι]
     [p.HolderConjugate q] (hp : p ≠ ∞) (h : LatticeBound X d p q A) :
     (∃ B, LatticeBound (_root_.lp (fun _ : ι ↦ X) r) d p q B) ↔ p ≤ r ∧ r ≤ q := by
@@ -623,17 +650,17 @@ theorem LatticeBound.exists_latticeBound_lp_iff [Nontrivial X] [Countable ι] [I
     exact (h.fourierBound hp).exists_fourierBound_lp_iff
       (ENNReal.HolderConjugate.inv_add_inv_eq_one p q)
 
-/-- **Torus bounds of scalar `ℓʳ`.** For `1 ≤ p ≤ 2` with conjugate exponent `q`, a torus `𝕋ᵈ` of
-positive dimension and a countably infinite `ι`, the space `ℓʳ(ι)` has a torus bound at `(p, q)`
-if and only if `p ≤ r ≤ q`. -/
+/-- *Torus bounds of scalar $`\mathcal{l}^r`.* For $`1 \le p \le 2` with conjugate exponent
+{lean}`q`, a torus $`\mathbb{T}^d` of positive dimension and a countably infinite {lean}`ι`, the
+space $`\mathcal{l}^r(\iota)` has a torus bound at $`(p, q)` if and only if $`p \le r \le q`. -/
 theorem exists_torusBound_lp_complex_iff [Countable ι] [Infinite ι] [p.HolderConjugate q]
     (hp₂ : p ≤ 2) :
     (∃ B, TorusBound (_root_.lp (fun _ : ι ↦ ℂ) r) d p q B) ↔ p ≤ r ∧ r ≤ q :=
   (torusBound_complex hp₂).exists_torusBound_lp_iff (hp₂.trans_lt ENNReal.ofNat_lt_top).ne
 
-/-- **Lattice bounds of scalar `ℓʳ`.** For `1 ≤ p ≤ 2` with conjugate exponent `q`, a lattice
-`ℤᵈ` of positive rank and a countably infinite `ι`, the space `ℓʳ(ι)` has a lattice bound at
-`(p, q)` if and only if `p ≤ r ≤ q`. -/
+/-- *Lattice bounds of scalar $`\mathcal{l}^r`.* For $`1 \le p \le 2` with conjugate exponent
+{lean}`q`, a lattice $`\mathbb{Z}^d` of positive rank and a countably infinite {lean}`ι`, the space
+$`\mathcal{l}^r(\iota)` has a lattice bound at $`(p, q)` if and only if $`p \le r \le q`. -/
 theorem exists_latticeBound_lp_complex_iff [Countable ι] [Infinite ι] [p.HolderConjugate q]
     (hp₂ : p ≤ 2) :
     (∃ B, LatticeBound (_root_.lp (fun _ : ι ↦ ℂ) r) d p q B) ↔ p ≤ r ∧ r ≤ q :=

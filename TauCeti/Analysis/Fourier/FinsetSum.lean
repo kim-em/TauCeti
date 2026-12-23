@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of a finite sum
 
-Mathlib's `VectorFourier.fourierIntegral_add` splits the transform over a sum of two integrable
-functions. This file extends it to finite sums: for a continuous character `e` and a continuous
-pairing `L`, the transform of `∑ i ∈ s, g i` is `∑ i ∈ s, 𝓕 (g i)` when every `g i` is integrable.
+Mathlib's {name}`VectorFourier.fourierIntegral_add` splits the transform over a sum of two
+integrable functions. This file extends it to finite sums: for a continuous character $`e` and a
+continuous pairing $`L`, the transform of $`\sum_{i \in s} g(i)` is
+$`\sum_{i \in s} \mathcal{F}(g(i))` when every $`g(i)` is integrable.
 
 ## Main results
 
-* `VectorFourier.fourierIntegral_finsetSum`: the transform of a finite sum of integrable functions
-  is the sum of their transforms.
-* `Real.fourierInv_finsetSum`: the inverse transform of a finite sum of
+* {forward}`VectorFourier.fourierIntegral_finsetSum`: the transform of a finite sum of integrable
+  functions is the sum of their transforms.
+* {forward}`Real.fourierInv_finsetSum`: the inverse transform of a finite sum of
   integrable functions is the sum of their inverse transforms.
-* `Finset.fourier_sum_smul_comp_sub_const`: the transform of a finite weighted sum of
+* {forward}`Finset.fourier_sum_smul_comp_sub_const`: the transform of a finite weighted sum of
   translates factors into a character sum acting on the transform of the original function.
-* `Finset.fourierInv_sum_comp_sub_smul_const`: the inverse transform of a finite sum of
+* {forward}`Finset.fourierInv_sum_comp_sub_smul_const`: the inverse transform of a finite sum of
   translates times constant vectors is the inverse transform of the original function times a
   trigonometric sum.
 -/
@@ -105,7 +109,9 @@ theorem fourier_sum_smul_comp_sub_const {ι D F : Type*} [NormedAddCommGroup D]
 
 /-- The inverse Fourier transform of a finite sum of translates of an integrable scalar function
 times constant vectors is the inverse transform of the original function times the corresponding
-trigonometric sum: `𝓕⁻ (∑ k ∈ s, g (· - b k) • c k) x = 𝓕⁻ g x • ∑ k ∈ s, 𝐞 ⟪b k, x⟫ • c k`. -/
+trigonometric sum:
+{lean}`∀ x : D, 𝓕⁻ (∑ k ∈ s, fun ξ ↦ g (ξ - b k) • c k) x = 𝓕⁻ g x • ∑ k ∈ s, (𝐞 ⟪b k, x⟫ : ℂ) • c k`.
+-/
 theorem fourierInv_sum_comp_sub_smul_const {ι D F : Type*} [NormedAddCommGroup D]
     [InnerProductSpace ℝ D] [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D]
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {g : D → ℂ} (hg : Integrable g)

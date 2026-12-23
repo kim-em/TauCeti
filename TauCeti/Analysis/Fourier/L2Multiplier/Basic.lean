@@ -20,102 +20,116 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier multipliers on `L²`
+# Fourier multipliers on $`L^2`
 
-Let `E` be a finite-dimensional real inner product space and `F` a complex Hilbert space. For an
-essentially bounded symbol `m ∈ L^∞(E)`, the **Fourier multiplier** with symbol `m` is the
+Let $`E` be a finite-dimensional real inner product space and $`F` a complex Hilbert space. For an
+essentially bounded symbol $`m \in L^{\infty}(E)`, the *Fourier multiplier* with symbol $`m` is the
 operator
 
-`T_m f = 𝓕⁻ (m • 𝓕 f)`
+$`T_m f = \mathcal{F}^- (m \cdot \mathcal{F} f)`
 
-on `L²(E, F)`, where `𝓕 = MeasureTheory.Lp.fourierTransformₗᵢ` is the Fourier transform on `L²`.
-By Plancherel's theorem it is conjugate to multiplication by `m`, so it is bounded with
-`‖T_m‖ = ‖m‖_∞` (for nonzero `F`).
+on $`L^2(E, F)`, where {forward_lean}`𝓕 = MeasureTheory.Lp.fourierTransformₗᵢ` is the Fourier
+transform on $`L^2`. By Plancherel's theorem it is conjugate to multiplication by $`m`, so it is
+bounded with $`\|T_m\| = \|m\|_{\infty}` (for nonzero $`F`).
 
 Mathlib defines Fourier multipliers on Schwartz functions and on tempered distributions
-(`SchwartzMap.fourierMultiplierCLM`, `TemperedDistribution.fourierMultiplierCLM`), but they are
-meaningful only for symbols of temperate growth, which are in particular smooth. The symbols
-of the classical singular integral operators are bounded but not smooth at the origin: the
-Riesz transforms have symbols `-i ξⱼ / ‖ξ‖`, and `∂ⱼ∂ₖ Δ⁻¹` has symbol `ξⱼ ξₖ / ‖ξ‖²`. The `L²`
-multiplier accepts any essentially bounded symbol, and it is the `L²`-bounded operator that the
-Calderón–Zygmund theory and the Mihlin–Hörmander multiplier theorem start from. Where both are
-defined, it agrees with Mathlib's multipliers.
+({name}`SchwartzMap.fourierMultiplierCLM`, {name}`TemperedDistribution.fourierMultiplierCLM`), but
+they are meaningful only for symbols of temperate growth, which are in particular smooth. The
+symbols of the classical singular integral operators are bounded but not smooth at the origin: the
+Riesz transforms have symbols $`-i \xi_j / \|\xi\|`, and $`\partial_j \partial_k \Delta^{-1}` has
+symbol $`\xi_j \xi_k / \|\xi\|^2`. The $`L^2` multiplier accepts any essentially bounded symbol, and
+it is the $`L^2`-bounded operator that the Calderón–Zygmund theory and the Mihlin–Hörmander
+multiplier theorem start from. Where both are defined, it agrees with Mathlib's multipliers.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.fourierMultiplierCLM`: the Fourier multiplier on `L²` with symbol in `L^∞`.
-* `MeasureTheory.Lp.fourier_fourierMultiplierCLM`: `𝓕 (T_m f) = m • 𝓕 f`, pointwise almost
-  everywhere for a symbol given by a function
-  (`MeasureTheory.Lp.coeFn_fourier_fourierMultiplierCLM_toLp`), and
-  `MeasureTheory.Lp.eq_fourierMultiplierCLM_iff`, which characterizes `T_m` by it.
-* `MeasureTheory.Lp.norm_fourierMultiplierCLM_le`: the bound `‖T_m‖ ≤ ‖m‖_∞`, and
-  `MeasureTheory.Lp.norm_fourierMultiplierCLM_toLp_le`: `‖T_m‖ ≤ C` for a symbol given by a
-  function bounded by `C` almost everywhere, and `MeasureTheory.Lp.norm_fourierMultiplierCLM`:
-  the equality `‖T_m‖ = ‖m‖_∞` for nonzero `F`.
-* `MeasureTheory.Lp.exists_fourierMultiplierCLM_eq`: on data whose Fourier transform lives where
-  `|m| > κ > 0`, the multiplier `T_m` has a right inverse of norm at most `κ⁻¹`.
-* `MeasureTheory.Lp.fourierMultiplierCLM_compL_fourierMultiplierCLM`: `T_{m₁} ∘ T_{m₂} =
-  T_{m₁ m₂}`, with linearity in the symbol and `T_c = c • id` for a constant symbol.
-* `MeasureTheory.Lp.adjoint_fourierMultiplierCLM`: the adjoint of `T_m` is `T_{star m}`, so a
-  real symbol gives a self-adjoint multiplier
-  (`MeasureTheory.Lp.isSelfAdjoint_fourierMultiplierCLM`).
-* `SchwartzMap.toLp_fourierMultiplierCLM_eq` and
-  `MeasureTheory.Lp.fourierMultiplierCLM_toTemperedDistribution_eq`: for a bounded symbol of
-  temperate growth, `T_m` agrees with Mathlib's multipliers on Schwartz functions and, as a
-  tempered distribution, on every `f ∈ L²`.
-* `SchwartzMap.toLp_eq_fourierMultiplierCLM_of_fourier_eq_smul`: for any bounded symbol `m`, a
-  Schwartz function `g` with `𝓕 g = m • 𝓕 f` is `T_m f` in `L²`.
-* `MeasureTheory.Lp.coeFn_fourier_translateLp`: on the Fourier side, translation by `h` is
-  multiplication by `exp(2πi ⟪h, ξ⟫)`.
-* `SchwartzMap.coeFn_fourierMultiplierCLM_toLp`: for a Schwartz symbol `σ`, `T_σ` is
-  convolution with the Schwartz kernel `𝓕⁻ σ`, that is `T_σ f x = ∫ 𝓕⁻ σ (x - y) • f y` for
-  almost every `x`. On Schwartz functions this is `SchwartzMap.fourierMultiplierCLM_eq_convolution`.
-  In convolution notation this is `SchwartzMap.coeFn_fourierMultiplierCLM_toLp_eq_convolution`.
-* `SchwartzMap.integral_fourierInv_sub_mul_fourierChar`: convolution with `𝓕⁻ σ` multiplies the
-  character `𝐞 ⟪·, ξ⟫` by `σ ξ`.
-* `TauCeti.convolutionLp_eq_fourierMultiplierCLM`: convolution with an integrable kernel `k` is
-  the multiplier whose symbol is the Fourier transform of `k`, and
-  `TauCeti.coeFn_fourier_convolutionLp`, its Fourier-side form `𝓕 (k ⋆ f) = 𝓕 k • 𝓕 f`.
-* `MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply`: if the symbols `m i` are eventually
-  uniformly bounded and converge to `m₀` almost everywhere along a countably generated filter,
-  then `T_{m i} f → T_{m₀} f` in `L²`.
-* `MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply_self`: symbols uniformly bounded and
-  tending to `1` almost everywhere give `T_{m i} f → f` in `L²`.
-* `MeasureTheory.Lp.tendsto_sum_fourierMultiplierCLM_of_tendsto`: if the partial sums of the
-  symbols are uniformly bounded and converge to `1` almost everywhere, the partial sums of the
-  multipliers converge to the identity in `L²`.
-* `MeasureTheory.Lp.hasDerivAt_fourierMultiplierCLM_toLp_apply`: if symbols `m s` depending on a
-  real parameter are differentiable in `s` at almost every frequency, with derivative `a ξ m' ξ`
-  and increments bounded by `C ‖a ξ‖ |s - t|`, then `s ↦ T_{m s} f` has derivative `T_{m'} h` in
-  `L²` whenever `𝓕 h = a • 𝓕 f`. With `a = 1` this differentiates multiplier families
-  applied to arbitrary `f ∈ L²`; with `a` the symbol of a differential operator `P`, it
-  differentiates them applied to `f` with `P f = h ∈ L²`.
-* `MeasureTheory.Lp.fourierMultiplierCLM_dilateLp`: `T_m D_r = D_r T_{m (r⁻¹ • ·)}` for the
-  normalized dilation `D_r` of `L²`: conjugating a multiplier by a dilation dilates its symbol.
-* `MeasureTheory.Lp.hasSum_norm_fourierMultiplierCLM_sq`: Plancherel's identity for a family of
-  multipliers, `∑ᵢ ‖T_{m i} f‖₂² = ∫ S ξ ‖𝓕 f ξ‖² dξ` when the squared moduli of the symbols sum
-  to a bounded `S`, with the bounds
-  `MeasureTheory.Lp.mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq` (from `c ≤ S`) and
-  `MeasureTheory.Lp.tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq` (from `S ≤ C`).
-* `MeasureTheory.Lp.le_of_forall_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq` and
-  `MeasureTheory.Lp.le_of_forall_tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq`: a lower or
-  upper constant valid for every `f ∈ L²` is bounded by `S` at its points of continuity.
+* {forward}`MeasureTheory.Lp.fourierMultiplierCLM`: the Fourier multiplier on $`L^2` with symbol in
+  $`L^{\infty}`.
+* {forward}`MeasureTheory.Lp.fourier_fourierMultiplierCLM`:
+  $`\mathcal{F}(T_m f) = m \cdot \mathcal{F} f`, pointwise almost everywhere for a symbol given by a
+  function ({forward}`MeasureTheory.Lp.coeFn_fourier_fourierMultiplierCLM_toLp`), and
+  {forward}`MeasureTheory.Lp.eq_fourierMultiplierCLM_iff`, which characterizes $`T_m` by it.
+* {forward}`MeasureTheory.Lp.norm_fourierMultiplierCLM_le`: the bound $`\|T_m\| \le \|m\|_{\infty}`,
+  and {forward}`MeasureTheory.Lp.norm_fourierMultiplierCLM_toLp_le`: $`\|T_m\| \le C` for a symbol
+  given by a function bounded by $`C` almost everywhere, and
+  {forward}`MeasureTheory.Lp.norm_fourierMultiplierCLM`: the equality $`\|T_m\| = \|m\|_{\infty}`
+  for nonzero $`F`.
+* {forward}`MeasureTheory.Lp.exists_fourierMultiplierCLM_eq`: on data whose Fourier transform lives
+  where $`|m| > \kappa > 0`, the multiplier $`T_m` has a right inverse of norm at most
+  $`\kappa^{-1}`.
+* {forward}`MeasureTheory.Lp.fourierMultiplierCLM_compL_fourierMultiplierCLM`:
+  $`T_{m_1} \circ T_{m_2} = T_{m_1 m_2}`, with linearity in the symbol and $`T_c = c \cdot id` for a
+  constant symbol.
+* {forward}`MeasureTheory.Lp.adjoint_fourierMultiplierCLM`: the adjoint of $`T_m` is
+  $`T_{\operatorname{star}(m)}`, so a real symbol gives a self-adjoint multiplier
+  ({forward}`MeasureTheory.Lp.isSelfAdjoint_fourierMultiplierCLM`).
+* {forward}`SchwartzMap.toLp_fourierMultiplierCLM_eq` and
+  {forward}`MeasureTheory.Lp.fourierMultiplierCLM_toTemperedDistribution_eq`: for a bounded symbol
+  of temperate growth, $`T_m` agrees with Mathlib's multipliers on Schwartz functions and, as a
+  tempered distribution, on every $`f \in L^2`.
+* {forward}`SchwartzMap.toLp_eq_fourierMultiplierCLM_of_fourier_eq_smul`: for any bounded symbol
+  $`m`, a Schwartz function $`g` with $`\mathcal{F} g = m \cdot \mathcal{F} f` is $`T_m f` in
+  $`L^2`.
+* {forward}`MeasureTheory.Lp.coeFn_fourier_translateLp`: on the Fourier side, translation by $`h` is
+  multiplication by $`\exp(2\pi i \langle h, \xi \rangle)`.
+* {forward}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`: for a Schwartz symbol $`\sigma`,
+  $`T_{\sigma}` is convolution with the Schwartz kernel $`\mathcal{F}^- \sigma`, that is
+  $`T_{\sigma} f(x) = \int \mathcal{F}^- \sigma(x - y) \cdot f(y)` for almost every $`x`. On
+  Schwartz functions this is {name}`SchwartzMap.fourierMultiplierCLM_eq_convolution`. In convolution
+  notation this is {forward}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp_eq_convolution`.
+* {forward}`SchwartzMap.integral_fourierInv_sub_mul_fourierChar`: convolution with
+  $`\mathcal{F}^- \sigma` multiplies the character $`\mathbf{e}(\langle \cdot, \xi \rangle)` by
+  $`\sigma \xi`.
+* {forward}`TauCeti.convolutionLp_eq_fourierMultiplierCLM`: convolution with an integrable kernel
+  $`k` is the multiplier whose symbol is the Fourier transform of $`k`, and
+  {forward}`TauCeti.coeFn_fourier_convolutionLp`, its Fourier-side form
+  $`\mathcal{F}(k \star f) = \mathcal{F} k \cdot \mathcal{F} f`.
+* {forward}`MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply`: if the symbols $`m(i)` are
+  eventually uniformly bounded and converge to $`m_0` almost everywhere along a countably generated
+  filter, then $`T_{m i} f \to T_{m_0} f` in $`L^2`.
+* {forward}`MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply_self`: symbols uniformly bounded and
+  tending to $`1` almost everywhere give $`T_{m i} f \to f` in $`L^2`.
+* {forward}`MeasureTheory.Lp.tendsto_sum_fourierMultiplierCLM_of_tendsto`: if the partial sums of
+  the symbols are uniformly bounded and converge to $`1` almost everywhere, the partial sums of the
+  multipliers converge to the identity in $`L^2`.
+* {forward}`MeasureTheory.Lp.hasDerivAt_fourierMultiplierCLM_toLp_apply`: if symbols $`m(s)`
+  depending on a real parameter are differentiable in $`s` at almost every frequency, with
+  derivative $`a \xi m' \xi` and increments bounded by $`C \|a \xi\| |s - t|`, then
+  $`s \mapsto T_{m s} f` has derivative $`T_{m'} h` in $`L^2` whenever
+  $`\mathcal{F} h = a \cdot \mathcal{F} f`. With $`a = 1` this differentiates multiplier families
+  applied to arbitrary $`f \in L^2`; with $`a` the symbol of a differential operator $`P`, it
+  differentiates them applied to $`f` with $`P f = h \in L^2`.
+* {forward}`MeasureTheory.Lp.fourierMultiplierCLM_dilateLp`:
+  $`T_m D_r = D_r T_{m (r^{-1} \cdot \cdot)}` for the normalized dilation $`D_r` of $`L^2`:
+  conjugating a multiplier by a dilation dilates its symbol.
+* {forward}`MeasureTheory.Lp.hasSum_norm_fourierMultiplierCLM_sq`: Plancherel's identity for a
+  family of multipliers, $`\sum_i \|T_{m(i)} f\|_2^2 = \int S(\xi) \|\mathcal{F} f(\xi)\|^2 \, d\xi`
+  when the squared moduli of the symbols sum to a bounded $`S`, with the bounds
+  {forward}`MeasureTheory.Lp.mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq` (from $`c \le S`) and
+  {forward}`MeasureTheory.Lp.tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq` (from $`S \le C`).
+* {forward}`MeasureTheory.Lp.le_of_forall_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq` and
+  {forward}`MeasureTheory.Lp.le_of_forall_tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq`: a lower
+  or upper constant valid for every $`f \in L^2` is bounded by $`S` at its points of continuity.
 
 ## Kernels of multipliers
 
-A bounded symbol `m` is in general not the Fourier transform of an integrable function, so `T_m`
+A bounded symbol $`m` is in general not the Fourier transform of an integrable function, so $`T_m`
 is not a convolution with an integrable kernel. The Calderón–Zygmund theory instead asks for a
 kernel representation off the support of the argument, and the proof of the Mihlin–Hörmander
-multiplier theorem obtains it by approximation: `m` is cut into Schwartz symbols `σ`, for which
-`T_σ` is convolution with `𝓕⁻ σ` almost everywhere, the convolution integral converging at every
-point, and `T_m` is recovered as the strong limit of the operators `T_σ`.
+multiplier theorem obtains it by approximation: $`m` is cut into Schwartz symbols $`\sigma`, for
+which $`T_{\sigma}` is convolution with $`\mathcal{F}^- \sigma` almost everywhere, the convolution
+integral converging at every point, and $`T_m` is recovered as the strong limit of the operators
+$`T_{\sigma}`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Sections 2.5 and 6.2.2.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV, §3.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Sections 2.5 and 6.2.2.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV, §3.
 -/
 
 public section
@@ -132,15 +146,16 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- The Fourier transform on `L²` commutes with real scalars. -/
+/-- The Fourier transform on $`L^2` commutes with real scalars. -/
 @[simp]
 theorem fourier_real_smul (r : ℝ) (f : Lp F 2 (volume : Measure E)) : 𝓕 (r • f) = r • 𝓕 f := by
   rw [RCLike.real_smul_eq_coe_smul (K := ℂ), FourierTransform.fourier_smul,
     ← RCLike.real_smul_eq_coe_smul]
 
 variable (F) in
-/-- The **Fourier multiplier** on `L²(E, F)` with symbol `m ∈ L^∞(E)`: the bounded operator
-`f ↦ 𝓕⁻ (m • 𝓕 f)`, where `𝓕` is the Fourier transform on `L²`. -/
+/-- The *Fourier multiplier* on $`L^2(E, F)` with symbol $`m \in L^{\infty}(E)`: the bounded
+operator $`f \mapsto \mathcal{F}^- (m \cdot \mathcal{F} f)`, where $`\mathcal{F}` is the Fourier
+transform on $`L^2`. -/
 def fourierMultiplierCLM (m : Lp ℂ ∞ (volume : Measure E)) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   fourierInvCLM ℂ (Lp F 2 (volume : Measure E)) ∘L
@@ -157,14 +172,14 @@ theorem fourierMultiplierCLM_apply :
     coeFn_lpSMul (r := 2) m (𝓕 f)] with x h₁ h₂
   simp [h₁, h₂]
 
-/-- On the Fourier side, the multiplier with symbol `m` is multiplication by `m`. -/
+/-- On the Fourier side, the multiplier with symbol {lean}`m` is multiplication by {lean}`m`. -/
 @[simp]
 theorem fourier_fourierMultiplierCLM :
     𝓕 (fourierMultiplierCLM F m f) = (m • 𝓕 f : Lp F 2 (volume : Measure E)) := by
   rw [fourierMultiplierCLM_apply, fourier_fourierInv_eq]
 
-/-- For a bounded symbol given by a function `m`, the Fourier transform of `T_m f` is
-`ξ ↦ m ξ • 𝓕 f ξ` almost everywhere. -/
+/-- For a bounded symbol given by a function {lean}`m`, the Fourier transform of $`T_m f` is
+$`\xi \mapsto m \xi \cdot \mathcal{F} f \xi` almost everywhere. -/
 theorem coeFn_fourier_fourierMultiplierCLM_toLp {m : E → ℂ} (hm : MemLp m ∞ volume) :
     𝓕 (fourierMultiplierCLM F (hm.toLp m) f) =ᵐ[volume] fun ξ ↦ m ξ • 𝓕 f ξ := by
   rw [fourier_fourierMultiplierCLM]
@@ -172,8 +187,8 @@ theorem coeFn_fourier_fourierMultiplierCLM_toLp {m : E → ℂ} (hm : MemLp m �
   rw [h₁, Pi.smul_apply', h₂]
 
 variable {m} in
-/-- A bounded operator on `L²` is the multiplier with symbol `m` if and only if it acts as
-multiplication by `m` on the Fourier side. -/
+/-- A bounded operator on $`L^2` is the multiplier with symbol {lean}`m` if and only if it acts as
+multiplication by {lean}`m` on the Fourier side. -/
 theorem eq_fourierMultiplierCLM_iff
     {T : Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E)} :
     T = fourierMultiplierCLM F m ↔ ∀ f, 𝓕 (T f) = (m • 𝓕 f : Lp F 2 (volume : Measure E)) := by
@@ -181,17 +196,18 @@ theorem eq_fourierMultiplierCLM_iff
   ext1 f
   exact (fourierTransformₗᵢ E F).injective ((h f).trans (fourier_fourierMultiplierCLM m f).symm)
 
-/-- The multiplier with symbol `m` changes the `L²` norm by at most the factor `‖m‖_∞`. -/
+/-- The multiplier with symbol {lean}`m` changes the $`L^2` norm by at most the factor
+$`\|m\|_{\infty}`. -/
 theorem norm_fourierMultiplierCLM_apply_le : ‖fourierMultiplierCLM F m f‖ ≤ ‖m‖ * ‖f‖ := by
   rw [← norm_fourier_eq, fourier_fourierMultiplierCLM, ← norm_fourier_eq f]
   exact Lp.norm_smul_le m (𝓕 f)
 
-/-- **Plancherel bound** for Fourier multipliers: `‖T_m‖ ≤ ‖m‖_∞`. -/
+/-- *Plancherel bound* for Fourier multipliers: $`\|T_m\| \le \|m\|_{\infty}`. -/
 theorem norm_fourierMultiplierCLM_le : ‖fourierMultiplierCLM (E := E) F m‖ ≤ ‖m‖ :=
   opNorm_le_bound _ (norm_nonneg m) (norm_fourierMultiplierCLM_apply_le m)
 
-/-- A symbol given by a function bounded by `C` almost everywhere gives a multiplier of operator
-norm at most `C`. -/
+/-- A symbol given by a function bounded by {lean}`C` almost everywhere gives a multiplier of
+operator norm at most {lean}`C`. -/
 theorem norm_fourierMultiplierCLM_toLp_le {g : E → ℂ} (hg : MemLp g ∞ volume) {C : ℝ}
     (h : ∀ᵐ ξ ∂volume, ‖g ξ‖ ≤ C) : ‖fourierMultiplierCLM F (hg.toLp g)‖ ≤ C :=
   -- `volume` on `E` is nonzero, so the bound is attained somewhere and `C ≥ 0`.
@@ -199,10 +215,11 @@ theorem norm_fourierMultiplierCLM_toLp_le {g : E → ℂ} (hg : MemLp g ∞ volu
   (norm_fourierMultiplierCLM_le _).trans (Lp.norm_le_of_ae_bound_top ((norm_nonneg _).trans hξ)
     (by filter_upwards [hg.coeFn_toLp, h] with ξ hξ hξ'; rwa [hξ]))
 
-/-- **Inverting a multiplier where its symbol is large.** Let the symbol `m` agree almost
-everywhere with a measurable `ψ`, and let `κ > 0`. Every `f ∈ L²` whose Fourier transform vanishes
-almost everywhere outside `{ξ | κ < ‖ψ ξ‖}` is `T_m g` for some `g ∈ L²` with
-`‖g‖₂ ≤ κ⁻¹ ‖f‖₂`, namely `g = T_{1_U / ψ} f` for `U = {ξ | κ < ‖ψ ξ‖}`. -/
+/-- *Inverting a multiplier where its symbol is large.* Let the symbol {lean}`m` agree almost
+everywhere with a measurable {lean}`ψ`, and let $`\kappa > 0`. Every $`f \in L^2` whose Fourier
+transform vanishes almost everywhere outside {lean}`{ξ | κ < ‖ψ ξ‖}` is $`T_m g` for some
+$`g \in L^2` with $`\|g\|_2 \le \kappa^{-1} \|f\|_2`, namely $`g = T_{1_U / \psi} f` for
+$`U = \{\xi \mid \kappa < \|\psi(\xi)\|\}`. -/
 theorem exists_fourierMultiplierCLM_eq {m : Lp ℂ ∞ (volume : Measure E)} {ψ : E → ℂ}
     (hψ : Measurable ψ) (hm : m =ᵐ[volume] ψ) {κ : ℝ} (hκ : 0 < κ)
     {f : Lp F 2 (volume : Measure E)} (hf : ∀ᵐ ξ ∂volume, ξ ∉ {ξ | κ < ‖ψ ξ‖} → 𝓕 f ξ = 0) :
@@ -235,8 +252,8 @@ theorem exists_fourierMultiplierCLM_eq {m : Lp ℂ ∞ (volume : Measure E)} {ψ
     · rw [h₄ hξ, smul_zero]
   exact (fourierTransformₗᵢ E F).injective hF
 
-/-- The `L²` operator norm of the multiplier with symbol `m` is exactly `‖m‖_∞`, for nonzero
-`F`. -/
+/-- The $`L^2` operator norm of the multiplier with symbol {lean}`m` is exactly $`\|m\|_{\infty}`,
+for nonzero {lean}`F`. -/
 @[simp]
 theorem norm_fourierMultiplierCLM [Nontrivial F] : ‖fourierMultiplierCLM (E := E) F m‖ = ‖m‖ := by
   refine (norm_fourierMultiplierCLM_le m).antisymm ?_
@@ -277,7 +294,8 @@ theorem fourierMultiplierCLM_smul (c : ℂ) :
   simp [fourierMultiplierCLM_apply, Lp.smul_assoc]
 
 variable {m} in
-/-- A multiplier whose symbol is almost everywhere the constant `c` is multiplication by `c`. -/
+/-- A multiplier whose symbol is almost everywhere the constant {lean}`c` is multiplication by
+{lean}`c`. -/
 theorem fourierMultiplierCLM_of_ae_eq_const {c : ℂ} (hm : m =ᵐ[volume] fun _ ↦ c) :
     fourierMultiplierCLM F m = c • ContinuousLinearMap.id ℂ (Lp F 2 (volume : Measure E)) := by
   ext1 f
@@ -317,8 +335,8 @@ theorem fourierMultiplierCLM_fourierMultiplierCLM_comm :
   rw [fourierMultiplierCLM_fourierMultiplierCLM_apply,
     fourierMultiplierCLM_fourierMultiplierCLM_apply, h]
 
-/-- The adjoint of the multiplier with symbol `m` is the multiplier with the complex conjugate
-symbol `star m`. In particular a real symbol gives a self-adjoint multiplier. -/
+/-- The adjoint of the multiplier with symbol {lean}`m` is the multiplier with the complex conjugate
+symbol {lean}`star m`. In particular a real symbol gives a self-adjoint multiplier. -/
 theorem adjoint_fourierMultiplierCLM :
     (fourierMultiplierCLM (E := E) F m)† = fourierMultiplierCLM F (star m) := by
   refine ((eq_adjoint_iff _ _).2 fun f g ↦ ?_).symm
@@ -330,13 +348,14 @@ theorem adjoint_fourierMultiplierCLM :
   simp [h₁, h₂, h₃, inner_smul_left, inner_smul_right]
 
 variable {m} in
-/-- A real symbol, `star m = m`, gives a self-adjoint multiplier. -/
+/-- A real symbol, {lean}`star m = m`, gives a self-adjoint multiplier. -/
 theorem isSelfAdjoint_fourierMultiplierCLM (hm : star m = m) :
     IsSelfAdjoint (fourierMultiplierCLM (E := E) F m) := by
   rw [ContinuousLinearMap.isSelfAdjoint_iff', adjoint_fourierMultiplierCLM, hm]
 
-/-- The pairing of `g` with the multiplier `T_m f`, computed on the Fourier side:
-`⟪g, T_m f⟫ = ∫ m ξ ⟪𝓕 g ξ, 𝓕 f ξ⟫ dξ`. -/
+/-- The pairing of {lean}`g` with the multiplier $`T_m f`, computed on the Fourier side:
+$`\langle g, T_m f \rangle = \int m(\xi) \langle \mathcal{F} g(\xi), \mathcal{F} f(\xi) \rangle \, d\xi`.
+-/
 theorem inner_fourierMultiplierCLM_apply (g : Lp F 2 (volume : Measure E)) :
     inner ℂ g (fourierMultiplierCLM F m f) =
       ∫ ξ, m ξ * inner ℂ ((𝓕 g : Lp F 2 (volume : Measure E)) ξ)
@@ -350,8 +369,8 @@ theorem inner_fourierMultiplierCLM_apply (g : Lp F 2 (volume : Measure E)) :
 
 variable {g : E → ℂ}
 
-/-- On Schwartz functions, the `L²` multiplier with a bounded symbol `g` of temperate growth is
-the Schwartz-space multiplier `SchwartzMap.fourierMultiplierCLM F g`. -/
+/-- On Schwartz functions, the $`L^2` multiplier with a bounded symbol {lean}`g` of temperate growth
+is the Schwartz-space multiplier {lean}`SchwartzMap.fourierMultiplierCLM F g`. -/
 theorem _root_.SchwartzMap.toLp_fourierMultiplierCLM_eq (hg : g.HasTemperateGrowth)
     (hg' : MemLp g ∞) (f : 𝓢(E, F)) :
     fourierMultiplierCLM F (hg'.toLp g) (f.toLp 2) =
@@ -367,9 +386,10 @@ theorem _root_.SchwartzMap.toLp_fourierMultiplierCLM_eq (hg : g.HasTemperateGrow
   rw [fourierMultiplierCLM_apply, this, SchwartzMap.toLp_fourierInv_eq,
     SchwartzMap.fourierMultiplierCLM_apply]
 
-/-- A Schwartz function `g` whose Fourier transform is `m • 𝓕 f` is, in `L²`, the multiplier with
-symbol `m` applied to `f`. Here `m` need not have temperate growth: any bounded symbol works, so
-this also covers symbols that are discontinuous at the origin. -/
+/-- A Schwartz function {lean}`g` whose Fourier transform is $`m \cdot \mathcal{F} f` is, in $`L^2`,
+the multiplier with symbol {lean}`m` applied to {lean}`f`. Here {lean}`m` need not have temperate
+growth: any bounded symbol works, so this also covers symbols that are discontinuous at the origin.
+-/
 theorem _root_.SchwartzMap.toLp_eq_fourierMultiplierCLM_of_fourier_eq_smul {f g : 𝓢(E, F)}
     {m' : E → ℂ} (hm : m =ᵐ[volume] m') (h : ∀ ξ, 𝓕 g ξ = m' ξ • 𝓕 f ξ) :
     g.toLp 2 = fourierMultiplierCLM F m (f.toLp 2) := by
@@ -381,8 +401,9 @@ theorem _root_.SchwartzMap.toLp_eq_fourierMultiplierCLM_of_fourier_eq_smul {f g 
     (𝓕 f).coeFn_toLp two_ne_zero] with ξ h₁ h₂ h₃ h₄
   rw [h₁, h₂, Pi.smul_apply', h₃, h₄, h]
 
-/-- **Translation is modulation on the Fourier side.** For `f ∈ L²`, the `L²` Fourier transform of
-the translate `f (· + h)` is almost everywhere `ξ ↦ exp(2πi ⟪h, ξ⟫) • 𝓕 f ξ`. -/
+/-- *Translation is modulation on the Fourier side.* For $`f \in L^2`, the $`L^2` Fourier transform
+of the translate $`f (\cdot + h)` is almost everywhere
+$`\xi \mapsto \exp(2\pi i \langle h, \xi \rangle) \cdot \mathcal{F} f(\xi)`. -/
 theorem coeFn_fourier_translateLp (h : E) (f : Lp F 2 (volume : Measure E)) :
     ⇑(𝓕 (volume.translateLp 2 h f) : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ (𝐞 (inner ℝ h ξ) : ℂ) • (𝓕 f : Lp F 2 (volume : Measure E)) ξ := by
@@ -408,9 +429,9 @@ theorem coeFn_fourier_translateLp (h : E) (f : Lp F 2 (volume : Measure E)) :
     with x h₁ h₂ h₃
   rw [h₁, h₂, Function.comp_apply, h₃, SchwartzMap.compSubConstCLM_apply, sub_neg_eq_add]
 
-/-- For a bounded symbol `g` of temperate growth, the `L²` multiplier agrees with the multiplier
-`TemperedDistribution.fourierMultiplierCLM F g` on tempered distributions: for every `f ∈ L²`,
-both send `f` to the same tempered distribution. -/
+/-- For a bounded symbol {lean}`g` of temperate growth, the $`L^2` multiplier agrees with the
+multiplier {lean}`TemperedDistribution.fourierMultiplierCLM F g` on tempered distributions: for
+every $`f \in L^2`, both send {lean}`f` to the same tempered distribution. -/
 theorem fourierMultiplierCLM_toTemperedDistribution_eq (hg : g.HasTemperateGrowth)
     (hg' : MemLp g ∞) :
     TemperedDistribution.fourierMultiplierCLM F g (f : 𝓢'(E, F)) =
@@ -425,8 +446,8 @@ theorem fourierMultiplierCLM_toTemperedDistribution_eq (hg : g.HasTemperateGrowt
 
 /-! ### Schwartz symbols and convolution kernels -/
 
-/-- The `L²` form of `SchwartzMap.fourierMultiplierCLM_apply_eq_integral`, before extending to
-all of `L²` by density. -/
+/-- The $`L^2` form of {name}`SchwartzMap.fourierMultiplierCLM_apply_eq_integral`, before extending
+to all of $`L^2` by density. -/
 private theorem coeFn_fourierMultiplierCLM_toLp_toLp (σ : 𝓢(E, ℂ)) (φ : 𝓢(E, F)) :
     fourierMultiplierCLM F (σ.toLp ∞) (φ.toLp 2) =ᵐ[volume] fun x ↦ ∫ y, 𝓕⁻ σ (x - y) • φ y := by
   -- `σ.toLp ∞` is by definition the symbol `(σ.memLp ∞ _).toLp σ` of the comparison theorem.
@@ -438,13 +459,14 @@ private theorem coeFn_fourierMultiplierCLM_toLp_toLp (σ : 𝓢(E, ℂ)) (φ : �
     with x hx
   rw [hx, SchwartzMap.fourierMultiplierCLM_apply_eq_integral]
 
-/-- The `L²` multiplier with a Schwartz symbol `σ` is convolution with the Schwartz kernel
-`𝓕⁻ σ`: for every `f ∈ L²`, `T_σ f x = ∫ 𝓕⁻ σ (x - y) • f y` for almost every `x`. The
-integral converges for every `x`, since `y ↦ 𝓕⁻ σ (x - y)` lies in `L²`.
+/-- The $`L^2` multiplier with a Schwartz symbol {lean}`σ` is convolution with the Schwartz kernel
+$`\mathcal{F}^- \sigma`: for every $`f \in L^2`,
+$`T_{\sigma} f(x) = \int \mathcal{F}^- \sigma(x - y) \cdot f(y)` for almost every $`x`. The integral
+converges for every $`x`, since $`y \mapsto \mathcal{F}^- \sigma (x - y)` lies in $`L^2`.
 
-With `k x y = 𝓕⁻ σ (x - y) • id`, this is the kernel representation of `T_σ` that the
-Calderón–Zygmund theorems take as hypothesis, valid at almost every point and not only off the
-support of `f`. -/
+With $`k x y = \mathcal{F}^- \sigma (x - y) \cdot id`, this is the kernel representation of
+$`T_{\sigma}` that the Calderón–Zygmund theorems take as hypothesis, valid at almost every point and
+not only off the support of {lean}`f`. -/
 theorem _root_.SchwartzMap.coeFn_fourierMultiplierCLM_toLp (σ : 𝓢(E, ℂ))
     (f : Lp F 2 (volume : Measure E)) :
     fourierMultiplierCLM F (σ.toLp ∞) f =ᵐ[volume] fun x ↦ ∫ y, 𝓕⁻ σ (x - y) • f y := by
@@ -484,9 +506,11 @@ theorem _root_.SchwartzMap.coeFn_fourierMultiplierCLM_toLp (σ : 𝓢(E, ℂ))
   exact ((((lsmul ℂ ℂ).lpPairing volume 2 2 ((hK x).toLp _)).continuous.tendsto f).comp hu).comp
     hns.tendsto_atTop
 
-/-- Convolution with the kernel `𝓕⁻ σ` of a Schwartz symbol `σ` multiplies the character
-`y ↦ 𝐞 ⟪y, ξ⟫` by `σ ξ`: `∫ 𝓕⁻ σ (x - y) 𝐞 ⟪y, ξ⟫ dy = σ ξ 𝐞 ⟪x, ξ⟫`. Characters are not in
-`L²`, so this is the pointwise form of `SchwartzMap.coeFn_fourierMultiplierCLM_toLp` for them. -/
+/-- Convolution with the kernel $`\mathcal{F}^- \sigma` of a Schwartz symbol {lean}`σ` multiplies
+the character $`y \mapsto \mathbf{e}(\langle y, \xi \rangle)` by {lean}`σ ξ`:
+$`\int \mathcal{F}^- \sigma(x - y) \, \mathbf{e}(\langle y, \xi \rangle) \, dy = \sigma(\xi) \, \mathbf{e}(\langle x, \xi \rangle)`.
+Characters are not in $`L^2`, so this is the pointwise form of
+{name}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp` for them. -/
 theorem _root_.SchwartzMap.integral_fourierInv_sub_mul_fourierChar (σ : 𝓢(E, ℂ)) (ξ x : E) :
     ∫ y, 𝓕⁻ σ (x - y) * (𝐞 (inner ℝ y ξ) : ℂ) = σ ξ * 𝐞 (inner ℝ x ξ) := by
   have h := integral_sub_left_eq_self (fun z ↦ 𝓕⁻ σ z * (𝐞 (inner ℝ (x - z) ξ) : ℂ)) volume x
@@ -501,8 +525,9 @@ theorem _root_.SchwartzMap.integral_fourierInv_sub_mul_fourierChar (σ : 𝓢(E,
   rw [← Real.fourier_eq, ← SchwartzMap.fourier_coe, FourierTransform.fourier_fourierInv_eq,
     mul_comm]
 
-/-- The `L²` multiplier with a Schwartz symbol `σ` is almost everywhere the convolution
-`𝓕⁻ σ ⋆ f`. This is `SchwartzMap.coeFn_fourierMultiplierCLM_toLp` in convolution notation. -/
+/-- The $`L^2` multiplier with a Schwartz symbol {lean}`σ` is almost everywhere the convolution
+$`\mathcal{F}^- \sigma \star f`. This is {name}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp` in
+convolution notation. -/
 theorem _root_.SchwartzMap.coeFn_fourierMultiplierCLM_toLp_eq_convolution (σ : 𝓢(E, ℂ))
     (f : Lp F 2 (volume : Measure E)) :
     fourierMultiplierCLM F (σ.toLp ∞) f =ᵐ[volume]
@@ -511,11 +536,12 @@ theorem _root_.SchwartzMap.coeFn_fourierMultiplierCLM_toLp_eq_convolution (σ : 
   rw [hx, convolution_lsmul, ← integral_sub_left_eq_self _ volume x]
   simp_rw [sub_sub_cancel, SchwartzMap.fourierInv_coe]
 
-/-- **Young's inequality for an `L²` multiplier with Schwartz symbol.** For a Schwartz symbol `σ`,
-exponents `1 ≤ c, p` with `1/c + 1/p = 1 + 1/q` and every `f ∈ L²`,
-`‖T_σ f‖_q ≤ ‖𝓕⁻ σ‖_c ‖f‖_p`: `T_σ f` is the convolution of `f` with `𝓕⁻ σ`. Neither side is
-assumed finite, so `T_σ` maps `L² ∩ Lᵖ` into `L^q`. For `c = 1` this is
-`SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le`. -/
+/-- *Young's inequality for an $`L^2` multiplier with Schwartz symbol.* For a Schwartz symbol
+{lean}`σ`, exponents $`1 \le c, p` with $`1/c + 1/p = 1 + 1/q` and every $`f \in L^2`,
+$`\|T_{\sigma} f\|_q \le \|\mathcal{F}^- \sigma\|_c \|f\|_p`: $`T_{\sigma} f` is the convolution of
+{lean}`f` with $`\mathcal{F}^- \sigma`. Neither side is assumed finite, so $`T_{\sigma}` maps
+$`L^2 \cap L^p` into $`L^q`. For $`c = 1` this is
+{forward}`SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le`. -/
 theorem _root_.SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le_of_inv_add_inv_eq (σ : 𝓢(E, ℂ))
     (f : Lp F 2 (volume : Measure E)) {c p q : ℝ≥0∞} (hc : 1 ≤ c) (hp : 1 ≤ p)
     (hcpq : c⁻¹ + p⁻¹ = 1 + q⁻¹) :
@@ -527,18 +553,21 @@ theorem _root_.SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le_of_inv_add_inv_e
     (𝓕⁻ σ).continuous.aestronglyMeasurable (Lp.aestronglyMeasurable f)).trans ?_
   grw [opENorm_lsmul_le, one_mul]
 
-/-- **`Lᵖ` bound for an `L²` multiplier with Schwartz symbol.** For a Schwartz symbol `σ`, every
-`f ∈ L²` and every `1 ≤ p ≤ ∞`, `‖T_σ f‖_p ≤ ‖𝓕⁻ σ‖₁ ‖f‖_p`: `T_σ f` is the convolution of `f`
-with `𝓕⁻ σ`, and Young's inequality applies. Neither side is assumed finite, so `T_σ` maps
-`L² ∩ Lᵖ` into `Lᵖ`. On Schwartz functions this is `SchwartzMap.eLpNorm_fourierMultiplierCLM_le`. -/
+/-- *$`L^p` bound for an $`L^2` multiplier with Schwartz symbol.* For a Schwartz symbol {lean}`σ`,
+every $`f \in L^2` and every $`1 \le p \le \infty`,
+$`\|T_{\sigma} f\|_p \le \|\mathcal{F}^- \sigma\|_1 \|f\|_p`: $`T_{\sigma} f` is the convolution of
+{lean}`f` with $`\mathcal{F}^- \sigma`, and Young's inequality applies. Neither side is assumed
+finite, so $`T_{\sigma}` maps $`L^2 \cap L^p` into $`L^p`. On Schwartz functions this is
+{name}`SchwartzMap.eLpNorm_fourierMultiplierCLM_le`. -/
 theorem _root_.SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le (σ : 𝓢(E, ℂ))
     (f : Lp F 2 (volume : Measure E)) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (fourierMultiplierCLM F (σ.toLp ∞) f) p volume ≤
       eLpNorm (𝓕⁻ (σ : E → ℂ)) 1 volume * eLpNorm f p volume :=
   σ.eLpNorm_fourierMultiplierCLM_toLp_le_of_inv_add_inv_eq f le_rfl hp (by rw [inv_one])
 
-/-- **The `L¹ → L^∞` bound** for a multiplier with a Schwartz symbol `σ`: if the kernel `𝓕⁻ σ` is
-bounded by `B`, then `‖T_σ f‖_∞ ≤ B ‖f‖₁` for every integrable `f ∈ L²`. -/
+/-- *The $`L^1 \to L^{\infty}` bound* for a multiplier with a Schwartz symbol {lean}`σ`: if the
+kernel $`\mathcal{F}^- \sigma` is bounded by {lean}`B`, then
+$`\|T_{\sigma} f\|_{\infty} \le B \|f\|_1` for every integrable $`f \in L^2`. -/
 theorem _root_.SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_top_le (σ : 𝓢(E, ℂ)) {B : ℝ}
     (hB : ∀ x, ‖𝓕⁻ σ x‖ ≤ B) {f : Lp F 2 (volume : Measure E)} (hf : Integrable f) :
     eLpNorm (fourierMultiplierCLM F (σ.toLp ∞) f) ∞ volume ≤
@@ -555,9 +584,9 @@ theorem _root_.SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_top_le (σ : 𝓢(E
   · exact eLpNormEssSup_le_of_ae_bound hbound
   all_goals exact Lp.aestronglyMeasurable _
 
-/-- If the symbols `m i` are eventually bounded in `L^∞` uniformly in `i` along a countably
-generated filter `l` and converge to `m₀` almost everywhere along `l`, then
-`T_{m i} f → T_{m₀} f` in `L²` along `l` for every `f ∈ L²`. -/
+/-- If the symbols $`m(i)` are eventually bounded in $`L^{\infty}` uniformly in $`i` along a
+countably generated filter {lean}`l` and converge to {lean}`m₀` almost everywhere along {lean}`l`,
+then $`T_{m i} f \to T_{m_0} f` in $`L^2` along {lean}`l` for every $`f \in L^2`. -/
 theorem tendsto_fourierMultiplierCLM_apply {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {m : ι → Lp ℂ ∞ (volume : Measure E)} {m₀ : Lp ℂ ∞ (volume : Measure E)} {C : ℝ}
     (hC : ∀ᶠ i in l, ‖m i‖ ≤ C) (hm : ∀ᵐ ξ, Tendsto (fun i ↦ m i ξ) l (𝓝 (m₀ ξ)))
@@ -590,9 +619,10 @@ theorem tendsto_fourierMultiplierCLM_apply {ι : Type*} {l : Filter ι} [l.IsCou
     simp only [h₁, h₂, Pi.smul_apply']
     exact h₃.smul_const _
 
-/-- **Approximate identities among multipliers.** If the symbols `m i` are eventually bounded
-almost everywhere by a constant along a countably generated filter `l` and tend to `1` almost
-everywhere along `l`, then `T_{m i} f → f` in `L²` along `l` for every `f ∈ L²`. -/
+/-- *Approximate identities among multipliers.* If the symbols $`m(i)` are eventually bounded almost
+everywhere by a constant along a countably generated filter {lean}`l` and tend to $`1` almost
+everywhere along {lean}`l`, then $`T_{m i} f \to f` in $`L^2` along {lean}`l` for every
+$`f \in L^2`. -/
 theorem tendsto_fourierMultiplierCLM_apply_self {ι : Type*} {l : Filter ι}
     [l.IsCountablyGenerated] {m : ι → Lp ℂ ∞ (volume : Measure E)} {C : ℝ}
     (hC : ∀ᶠ i in l, ∀ᵐ ξ, ‖m i ξ‖ ≤ C) (hm : ∀ᵐ ξ, Tendsto (fun i ↦ m i ξ) l (𝓝 1))
@@ -605,9 +635,9 @@ theorem tendsto_fourierMultiplierCLM_apply_self {ι : Type*} {l : Filter ι}
     (by filter_upwards [hm, h1.coeFn_toLp] with ξ h₁ h₂; rwa [h₂]) f
   rwa [fourierMultiplierCLM_of_ae_eq_const h1.coeFn_toLp, one_smul, id_apply] at h
 
-/-- If the partial sums `∑_{i ∈ t N} ψᵢ` of symbols are uniformly bounded by `C` and converge
-to `1` almost everywhere, then the partial sums `∑_{i ∈ t N} T_{m i} f` of the Fourier multipliers
-with these symbols converge to `f` in `L²` for every `f ∈ L²`. -/
+/-- If the partial sums $`\sum_{i \in t N} \psi_i` of symbols are uniformly bounded by {lean}`C` and
+converge to $`1` almost everywhere, then the partial sums $`\sum_{i \in t N} T_{m i} f` of the
+Fourier multipliers with these symbols converge to {lean}`f` in $`L^2` for every $`f \in L^2`. -/
 theorem tendsto_sum_fourierMultiplierCLM_of_tendsto {ι : Type*}
     {ψ : ι → E → ℂ} {m : ι → Lp ℂ ∞ (volume : Measure E)}
     (hm : ∀ i, m i =ᵐ[volume] ψ i) (t : ℕ → Finset ι) {C : ℝ}
@@ -629,8 +659,8 @@ theorem tendsto_sum_fourierMultiplierCLM_of_tendsto {ι : Type*}
       exact hle N ξ) (by filter_upwards [hae, hlim] with ξ h₁ h₂; simpa only [h₁] using h₂) f
   simpa only [fourierMultiplierCLM_sum, FunLike.coe_sum, Finset.sum_apply] using h
 
-/-- The `L²` distance between a difference quotient of `s ↦ T_{m s} f` and `T_{m'} h`, computed on
-the Fourier side. -/
+/-- The $`L^2` distance between a difference quotient of $`s \mapsto T_{m s} f` and $`T_{m'} h`,
+computed on the Fourier side. -/
 private theorem norm_slope_fourierMultiplierCLM_toLp_sub {m : ℝ → E → ℂ}
     (hm : ∀ s, MemLp (m s) ∞ volume) {m' : E → ℂ} (hm' : MemLp m' ∞ volume) (t s : ℝ)
     (f h : Lp F 2 (volume : Measure E)) :
@@ -653,11 +683,12 @@ private theorem norm_slope_fourierMultiplierCLM_toLp_sub {m : ℝ → E → ℂ}
   rw [h₁, Pi.sub_apply, h₂, Pi.smul_apply, h₃, Pi.sub_apply, h₄, h₅, h₆]
   simp only [sub_smul, smul_sub, smul_assoc]
 
-/-- **Differentiating a family of Fourier multipliers.** Let `m s` be bounded symbols depending
-on a real parameter `s`, and let `f, h ∈ L²` with `𝓕 h = a • 𝓕 f`. If, at almost every
-frequency, the symbol `s ↦ m s ξ` has derivative `a ξ * m' ξ` at `t`, and its increments satisfy
-`‖m s ξ - m t ξ‖ ≤ C ‖a ξ‖ |s - t|` almost everywhere for `s` near `t`, then `s ↦ T_{m s} f` has
-derivative `T_{m'} h` at `t` in `L²`. -/
+/-- *Differentiating a family of Fourier multipliers.* Let $`m(s)` be bounded symbols depending on a
+real parameter $`s`, and let $`f, h \in L^2` with $`\mathcal{F} h = a \cdot \mathcal{F} f`. If, at
+almost every frequency, the symbol $`s \mapsto m s \xi` has derivative $`a(\xi) \cdot m'(\xi)` at
+{lean}`t`, and its increments satisfy $`\|m s \xi - m t \xi\| \le C \|a \xi\| |s - t|` almost
+everywhere for $`s` near {lean}`t`, then $`s \mapsto T_{m s} f` has derivative $`T_{m'} h` at
+{lean}`t` in $`L^2`. -/
 theorem hasDerivAt_fourierMultiplierCLM_toLp_apply {m : ℝ → E → ℂ}
     (hm : ∀ s, MemLp (m s) ∞ volume) {m' : E → ℂ} (hm' : MemLp m' ∞ volume) {a : E → ℂ}
     {C : ℝ} {t : ℝ} {f h : Lp F 2 (volume : Measure E)}
@@ -714,20 +745,23 @@ theorem hasDerivAt_fourierMultiplierCLM_toLp_apply {m : ℝ → E → ℂ}
 
 /-! ### Sums of squared norms of multipliers
 
-By Plancherel's theorem, `‖T_m f‖₂² = ∫ ‖m ξ‖² ‖𝓕 f ξ‖² dξ`. So for symbols `ψ i` whose squared
-moduli sum to a bounded function `S`, the squared norms `‖T_{ψ i} f‖₂²` sum to
-`∫ S ξ ‖𝓕 f ξ‖² dξ`. A lower bound `c ≤ S` or an upper bound `S ≤ C` almost everywhere gives
-`c ‖f‖₂² ≤ ∑ᵢ ‖T_{ψ i} f‖₂²` or `∑ᵢ ‖T_{ψ i} f‖₂² ≤ C ‖f‖₂²`. Conversely, either inequality for
-all `f` forces `c ≤ S ξ₀` or `S ξ₀ ≤ C` at every point `ξ₀` where `S` is continuous, by testing it
-on a datum whose Fourier transform is the indicator of a small ball around `ξ₀`. So where `S` is
-continuous and attains its bounds, these are the best constants. -/
+By Plancherel's theorem, $`\|T_m f\|_2^2 = \int \|m(\xi)\|^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi`. So
+for symbols $`\psi i` whose squared moduli sum to a bounded function $`S`, the squared norms
+$`\|T_{\psi(i)} f\|_2^2` sum to $`\int S(\xi) \|\mathcal{F} f(\xi)\|^2 \, d\xi`. A lower bound
+$`c \le S` or an upper bound $`S \le C` almost everywhere gives
+$`c \|f\|_2^2 \le \sum_i \|T_{\psi(i)} f\|_2^2` or $`\sum_i \|T_{\psi(i)} f\|_2^2 \le C \|f\|_2^2`.
+Conversely, either inequality for all $`f` forces $`c \le S \xi_0` or $`S \xi_0 \le C` at every
+point $`\xi_0` where $`S` is continuous, by testing it on a datum whose Fourier transform is the
+indicator of a small ball around $`\xi_0`. So where $`S` is continuous and attains its bounds, these
+are the best constants. -/
 
 section SumSq
 
 variable {ι : Type*} {ψ : ι → E → ℂ} {S : E → ℝ} {C : ℝ} {m : ι → Lp ℂ ∞ (volume : Measure E)}
 
-/-- **Plancherel's identity for a multiplier.** For a bounded symbol `m` almost everywhere equal
-to a function `ψ`, `‖T_m f‖₂² = ∫ ‖ψ ξ‖² ‖𝓕 f ξ‖² dξ`. -/
+/-- *Plancherel's identity for a multiplier.* For a bounded symbol {lean}`m` almost everywhere equal
+to a function {lean}`ψ`, $`\|T_m f\|_2^2 = \int \|\psi(\xi)\|^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi`.
+-/
 theorem norm_fourierMultiplierCLM_sq_eq_integral {ψ : E → ℂ} {m : Lp ℂ ∞ (volume : Measure E)}
     (hm : m =ᵐ[volume] ψ) (f : Lp F 2 (volume : Measure E)) :
     ‖fourierMultiplierCLM F m f‖ ^ 2 =
@@ -739,8 +773,8 @@ theorem norm_fourierMultiplierCLM_sq_eq_integral {ψ : E → ℂ} {m : Lp ℂ �
     rw [h₁, Pi.smul_apply', h₂]
 
 omit [InnerProductSpace ℂ F] [CompleteSpace F] in
-/-- If `S ≥ 0` is almost everywhere a sum of squared moduli bounded by `C`, then
-`S ‖g ·‖²` is integrable for every `g ∈ L²`. -/
+/-- If $`S \ge 0` is almost everywhere a sum of squared moduli bounded by {lean}`C`, then
+$`S \|g(\cdot)\|^2` is integrable for every $`g \in L^2`. -/
 private theorem integrable_mul_norm_sq [Countable ι] (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
     (hSC : ∀ᵐ ξ ∂(volume : Measure E), S ξ ≤ C) (g : Lp F 2 (volume : Measure E)) :
@@ -754,17 +788,17 @@ private theorem integrable_mul_norm_sq [Countable ι] (hm : ∀ i, m i =ᵐ[volu
   rw [norm_mul, Real.norm_of_nonneg (h₁.nonneg fun _ ↦ by positivity), norm_pow, norm_norm]
   gcongr
 
-/-- By Plancherel's theorem, a multiple `c ‖f‖₂²` of the squared norm of `f ∈ L²` is the integral
-of `c ‖𝓕 f ξ‖²`. -/
+/-- By Plancherel's theorem, a multiple $`c \|f\|_2^2` of the squared norm of $`f \in L^2` is the
+integral of $`c \|\mathcal{F} f(\xi)\|^2`. -/
 private theorem mul_norm_sq_eq_integral (c : ℝ) (f : Lp F 2 (volume : Measure E)) :
     c * ‖f‖ ^ 2 = ∫ ξ, c * ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ ^ 2 := by
   rw [← norm_fourier_eq f, ← Lp.integral_norm_sq_eq_norm_sq, integral_const_mul]
 
-/-- **Plancherel's identity for a family of multipliers.** Let the bounded symbols `m i`, indexed
-by a countable type, be almost everywhere equal to functions `ψ i` whose squared moduli sum to
-`S ξ ≤ C` at almost every `ξ`. Then for every `f ∈ L²`,
+/-- *Plancherel's identity for a family of multipliers.* Let the bounded symbols $`m(i)`, indexed
+by a countable type, be almost everywhere equal to functions $`\psi i` whose squared moduli sum to
+$`S \xi \le C` at almost every $`\xi`. Then for every $`f \in L^2`,
 
-`∑ᵢ ‖T_{m i} f‖₂² = ∫ S ξ ‖𝓕 f ξ‖² dξ`. -/
+$`\sum_i \|T_{m(i)} f\|_2^2 = \int S(\xi) \|\mathcal{F} f(\xi)\|^2 \, d\xi`. -/
 theorem hasSum_norm_fourierMultiplierCLM_sq [Countable ι] (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
     (hSC : ∀ᵐ ξ ∂(volume : Measure E), S ξ ≤ C) (f : Lp F 2 (volume : Measure E)) :
@@ -781,8 +815,8 @@ theorem hasSum_norm_fourierMultiplierCLM_sq [Countable ι] (hm : ∀ i, m i =ᵐ
   filter_upwards [hS] with ξ h
   rw [tsum_mul_right, h.tsum_eq]
 
-/-- A lower bound `c ≤ S` on the sum `S` of the squared moduli of the symbols gives the lower
-bound `c ‖f‖₂² ≤ ∑ᵢ ‖T_{m i} f‖₂²`. -/
+/-- A lower bound $`c \le S` on the sum {lean}`S` of the squared moduli of the symbols gives the
+lower bound $`c \|f\|_2^2 \le \sum_i \|T_{m(i)} f\|_2^2`. -/
 theorem mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq [Countable ι]
     (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
@@ -795,8 +829,8 @@ theorem mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq [Countable ι]
   filter_upwards [hcS] with ξ h
   gcongr
 
-/-- An upper bound `S ≤ C` on the sum `S` of the squared moduli of the symbols gives the upper
-bound `∑ᵢ ‖T_{m i} f‖₂² ≤ C ‖f‖₂²`. -/
+/-- An upper bound $`S \le C` on the sum {lean}`S` of the squared moduli of the symbols gives the
+upper bound $`\sum_i \|T_{m(i)} f\|_2^2 \le C \|f\|_2^2`. -/
 theorem tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq [Countable ι]
     (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
@@ -808,10 +842,11 @@ theorem tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq [Countable ι]
   filter_upwards [hSC] with ξ h
   gcongr
 
-/-- **Concentration at a point of continuity.** If the sum `S` of the squared moduli of the
-symbols is continuous at `ξ₀`, then for every `ε > 0` some nonzero `f ∈ L²` has
-`|∑ᵢ ‖T_{m i} f‖₂² - S ξ₀ ‖f‖₂²| ≤ ε ‖f‖₂²`: its Fourier transform is the indicator of a ball
-around `ξ₀` on which `S` stays within `ε` of `S ξ₀`. -/
+/-- *Concentration at a point of continuity.* If the sum {lean}`S` of the squared moduli of the
+symbols is continuous at {lean}`ξ₀`, then for every $`\varepsilon > 0` some nonzero $`f \in L^2` has
+$`\left|\sum_i \|T_{m(i)} f\|_2^2 - S(\xi_0) \|f\|_2^2\right| \le \varepsilon \|f\|_2^2`: its
+Fourier transform is the indicator of a ball around {lean}`ξ₀` on which {lean}`S` stays within
+{lean}`ε` of {lean}`S ξ₀`. -/
 theorem exists_ne_zero_abs_tsum_norm_fourierMultiplierCLM_sq_sub_le [Countable ι]
     [Nontrivial F] (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
@@ -846,9 +881,9 @@ theorem exists_ne_zero_abs_tsum_norm_fourierMultiplierCLM_sq_sub_le [Countable �
   · have h0 : (g : E → F) ξ = 0 := hξ.trans (Set.indicator_of_notMem hB _)
     simp [h0]
 
-/-- **The lower constant is at most `S` at its points of continuity.** If
-`c ‖f‖₂² ≤ ∑ᵢ ‖T_{m i} f‖₂²` for every `f ∈ L²`, then `c ≤ S ξ₀` at every point `ξ₀` where the sum
-`S` of the squared moduli of the symbols is continuous. -/
+/-- *The lower constant is at most {lean}`S` at its points of continuity.* If
+$`c \|f\|_2^2 \le \sum_i \|T_{m(i)} f\|_2^2` for every $`f \in L^2`, then {lean}`c ≤ S ξ₀` at every
+point {lean}`ξ₀` where the sum {lean}`S` of the squared moduli of the symbols is continuous. -/
 theorem le_of_forall_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq [Countable ι]
     [Nontrivial F] (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
@@ -864,9 +899,10 @@ theorem le_of_forall_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq [Countable
   rw [add_mul]
   linarith [hc f, (abs_le.1 hfε).2]
 
-/-- **The upper constant is at least `S` at its points of continuity.** If
-`∑ᵢ ‖T_{m i} f‖₂² ≤ C' ‖f‖₂²` for every `f ∈ L²`, then `S ξ₀ ≤ C'` at every point `ξ₀` where the
-sum `S` of the squared moduli of the symbols is continuous. -/
+/-- *The upper constant is at least {lean}`S` at its points of continuity.* If
+$`\sum_i \|T_{m(i)} f\|_2^2 \le C' \|f\|_2^2` for every $`f \in L^2`, then {lean}`S ξ₀ ≤ C'` at
+every point {lean}`ξ₀` where the sum {lean}`S` of the squared moduli of the symbols is continuous.
+-/
 theorem le_of_forall_tsum_norm_fourierMultiplierCLM_sq_le_mul_norm_sq [Countable ι]
     [Nontrivial F] (hm : ∀ i, m i =ᵐ[volume] ψ i)
     (hS : ∀ᵐ ξ ∂(volume : Measure E), HasSum (fun i ↦ ‖ψ i ξ‖ ^ 2) (S ξ))
@@ -890,7 +926,7 @@ section Dilation
 
 open Measure
 
-/-- The Fourier-side identity behind `MeasureTheory.Lp.fourierMultiplierCLM_dilateLp`. -/
+/-- The Fourier-side identity behind {forward}`MeasureTheory.Lp.fourierMultiplierCLM_dilateLp`. -/
 private theorem coeFn_fourier_dilateLp_aux {r : ℝ} (hr : 0 < r) (m : Lp ℂ ∞ (volume : Measure E))
     (f : Lp F 2 (volume : Measure E)) :
     ⇑(m • dilateLp volume ℝ 2 r⁻¹ (inv_pos.2 hr) (𝓕 f) : Lp F 2 (volume : Measure E)) =ᵐ[volume]
@@ -905,9 +941,10 @@ private theorem coeFn_fourier_dilateLp_aux {r : ℝ} (hr : 0 < r) (m : Lp ℂ �
   simp only [Function.comp_apply] at h₄
   rw [h₁, Pi.smul_apply', h₂, h₃, Pi.smul_apply', h₄, inv_inv, inv_smul_smul₀ hr.ne', smul_comm]
 
-/-- **Conjugating a Fourier multiplier by a dilation dilates its symbol.** For `r > 0`, the
-multiplier with symbol `m` applied after the normalized dilation `D_r` of `L²` is `D_r` applied
-after the multiplier with the dilated symbol `m (r⁻¹ • ·)`, the dilation by `r` on `L^∞`. -/
+/-- *Conjugating a Fourier multiplier by a dilation dilates its symbol.* For $`r > 0`, the
+multiplier with symbol {lean}`m` applied after the normalized dilation $`D_r` of $`L^2` is $`D_r`
+applied after the multiplier with the dilated symbol $`m (r^{-1} \cdot \cdot)`, the dilation by
+{lean}`r` on $`L^{\infty}`. -/
 theorem fourierMultiplierCLM_dilateLp {r : ℝ} (hr : 0 < r) (m : Lp ℂ ∞ (volume : Measure E))
     (f : Lp F 2 (volume : Measure E)) :
     fourierMultiplierCLM F m (dilateLp volume ℝ 2 r hr f) =
@@ -933,9 +970,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] {k : E → ℝ}
 
-/-- **Convolution with an integrable kernel is a Fourier multiplier on `L²`.** If `k` is
-integrable and the symbol `m ∈ L^∞` is almost everywhere the Fourier transform of `k`, then
-convolution with `k` on `L²` is the multiplier with symbol `m`. -/
+/-- *Convolution with an integrable kernel is a Fourier multiplier on $`L^2`.* If {lean}`k` is
+integrable and the symbol $`m \in L^{\infty}` is almost everywhere the Fourier transform of
+{lean}`k`, then convolution with {lean}`k` on $`L^2` is the multiplier with symbol {lean}`m`. -/
 theorem convolutionLp_eq_fourierMultiplierCLM (hk : Integrable k)
     {m : Lp ℂ ∞ (volume : Measure E)} (hm : m =ᵐ[volume] 𝓕 (fun x ↦ (k x : ℂ))) :
     (convolutionLp (p := 2) ENNReal.ofNat_ne_top k volume :
@@ -970,9 +1007,10 @@ theorem convolutionLp_eq_fourierMultiplierCLM (hk : Integrable k)
   rw [hS]
   exact (Lp.fourierTransformₗᵢ E F).injective key
 
-/-- **The Fourier transform of a convolution on `L²`.** For an integrable kernel `k` and
-`f ∈ L²`, the `L²` Fourier transform of `k ⋆ f` is almost everywhere `ξ ↦ 𝓕 k ξ • 𝓕 f ξ`, with
-`k` viewed as complex valued. -/
+/-- *The Fourier transform of a convolution on $`L^2`.* For an integrable kernel {lean}`k` and
+$`f \in L^2`, the $`L^2` Fourier transform of {lean}`k ⋆ f` is almost everywhere
+$`\xi \mapsto \mathcal{F} k \xi \cdot \mathcal{F} f \xi`, with {lean}`k` viewed as complex valued.
+-/
 theorem coeFn_fourier_convolutionLp (hk : Integrable k) (f : Lp F 2 (volume : Measure E)) :
     ⇑(𝓕 (convolutionLp (p := 2) ENNReal.ofNat_ne_top k volume f) :
         Lp F 2 (volume : Measure E)) =ᵐ[volume]

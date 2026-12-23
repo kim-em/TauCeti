@@ -16,58 +16,73 @@ import TauCeti.Analysis.Normed.Group.AddCircle
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Topology.Circle.Metric
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise identities and estimates for the Fourier monomials
 
-Mathlib's lemmas about `fourier n : C(AddCircle T, ℂ)` mostly record its behaviour in the index
-`n`. This file records the facts about the dependence on the point that translation-invariant
-Fourier arguments use: the monomial turns a sum of points into a product, differentiating it
-produces the frequency factor `2πin/T` of norm `2π|n|/T`, and consequently it is Lipschitz in a
-real parameter with that constant and agrees with its tangent line to second order. Integrating
-by parts over one period moves this frequency factor across a monomial reparametrized by the lift
-of a degree-one circle map. Since the monomial has modulus `1`, the geometric kernel
-`(1 - c * e_m)⁻¹` for `‖c‖ < 1` expands as a uniformly convergent geometric series, which
-integrates term by term against an `L¹` function.
+Mathlib's lemmas about {forward_lean}`(fourier n : C(AddCircle T, ℂ))` mostly record its behaviour
+in the index $`n`. This file records the facts about the dependence on the point that
+translation-invariant Fourier arguments use: the monomial turns a sum of points into a product,
+differentiating it produces the frequency factor $`2\pi i n/T` of norm $`2\pi|n|/T`, and
+consequently it is Lipschitz in a real parameter with that constant and agrees with its tangent line
+to second order. Integrating by parts over one period moves this frequency factor across a monomial
+reparametrized by the lift of a degree-one circle map. Since the monomial has modulus $`1`, the
+geometric kernel $`(1 - c \cdot e_m)^{-1}` for $`\|c\| < 1` expands as a uniformly convergent
+geometric series, which integrates term by term against an $`L^1` function.
 
 ## Main statements
 
-* `TauCeti.norm_fourier_apply`: every Fourier monomial on `AddCircle T` has pointwise modulus `1`.
-* `TauCeti.fourier_pow`, `TauCeti.fourier_one_pow`: `fourier k ^ m = fourier (m * k)` and
-  `fourier 1 ^ m = fourier m` in `C(AddCircle T, ℂ)`.
-* `TauCeti.fourier_add_eq_mul`, `TauCeti.star_fourier`: `fourier (m + n) = fourier m * fourier n`
-  and `(fourier n)⋆ = fourier (-n)` in `C(AddCircle T, ℂ)`.
-* `TauCeti.fourier_apply_add`, `TauCeti.fourier_apply_sub`: `fourier n` turns sums and differences
-  of points into `fourier n x * fourier n y` and `fourier n x * fourier (-n) y`.
-* `TauCeti.contDiff_fourier_coe`: the lift `x ↦ e^{2πinx/T}` of `fourier n` to `ℝ` is smooth.
-* `TauCeti.norm_two_pi_I_mul_intCast_div`: `‖2πin/T‖ = 2π/T |n|` for `T > 0`.
-* `TauCeti.norm_fourier_coe_sub_le`: `‖e_n φ - e_n ψ‖ ≤ ‖2πin/T‖ |φ - ψ|` for real `φ, ψ`.
-* `TauCeti.norm_fourier_coe_sub_sub_le`: the second-order bound
-  `‖e_n φ - e_n ψ - (φ - ψ) (2πin/T) e_n ψ‖ ≤ ‖2πin/T‖² |φ - ψ|²`.
-* `TauCeti.norm_fourier_sub_one_le`: `‖e_n h - 1‖ ≤ ‖2πin/T‖ ‖h‖` on the circle, where `‖h‖` is
-  the distance from `h` to `0`.
-* `TauCeti.one_le_norm_fourier_sub_one`: `1 ≤ ‖e_n x - 1‖` for `T / (6 |n|) ≤ x ≤ T / (3 |n|)`.
-* `TauCeti.four_mul_abs_le_norm_exp_two_pi_I_mul_sub_one`: `4 |x| ≤ |e^{2πix} - 1|` for
-  `|x| ≤ 1 / 2`.
-* `TauCeti.integral_fourier_mul_deriv_fourier_comp`: for a `C¹` lift `F` with
-  `F (x + T) = F x + T`, `∫₀ᵀ e_{-n} (e_m ∘ F)' = (2πin/T) ∫₀ᵀ e_{-n} (e_m ∘ F)`.
-* `TauCeti.continuous_inv_one_sub_mul_fourier`,
-  `TauCeti.hasSum_integral_inv_one_sub_mul_fourier`: for `‖c‖ < 1` the geometric kernel
-  `(1 - c * e_m)⁻¹` is continuous, and integrating an `L¹` function `f` against it gives
-  `∑ n, c ^ n * f̂ (-(n * m))`.
-* `UnitAddTorus.mFourier_apply_add`, `UnitAddTorus.mFourier_apply_sub`,
-  `TauCeti.UnitAddTorus.mFourier_coe_apply` and
-  `UnitAddTorus.norm_mFourier_apply`: the same pointwise facts for the multivariate
-  monomials `mFourier n` on the torus `UnitAddTorus d`, whose value at the image of `x : d → ℝ`
-  is `exp (2πi ∑ i, n i * x i)`.
-* `TauCeti.UnitAddTorus.exp_two_pi_I_mul_equivFun_symm_eq_mFourier`: in the coordinates of a real
-  basis, the character `exp (2πi f)` of a real linear form `f` with integer values `n` on the basis
-  is `mFourier n`.
-* `TauCeti.UnitAddTorus.contDiff_mFourier_coe` and
-  `TauCeti.UnitAddTorus.norm_iteratedFDeriv_mFourier_coe_le`: this lift of `mFourier n` is smooth,
-  and its `k`-th derivative is bounded by `(2π ∑ i, |n i|) ^ k`.
-* `Matrix.mFourier_smulVecHom`, `Matrix.mFourier_comp_smulVecHom`: pulling `mFourier n` back
-  along the map of tori induced by an integer matrix `A` gives `mFourier (Aᵀ *ᵥ n)`.
+* {forward}`TauCeti.norm_fourier_apply`: every Fourier monomial on $`\operatorname{AddCircle}(T)`
+  has pointwise modulus $`1`.
+* {forward}`TauCeti.fourier_pow`, {forward}`TauCeti.fourier_one_pow`:
+  $`\operatorname{fourier}(k)^m = \operatorname{fourier}(m \cdot k)` and
+  $`\operatorname{fourier}(1)^m = \operatorname{fourier}(m)` in
+  $`C(\operatorname{AddCircle}(T), \mathbb{C})`.
+* {forward}`TauCeti.fourier_add_eq_mul`, {forward}`TauCeti.star_fourier`:
+  {forward_lean}`fourier (m + n) = fourier m * fourier n` and
+  $`\operatorname{fourier}(n)^\star = \operatorname{fourier}(-n)` in
+  $`C(\operatorname{AddCircle}(T), \mathbb{C})`.
+* {forward}`TauCeti.fourier_apply_add`, {forward}`TauCeti.fourier_apply_sub`:
+  {forward_lean}`fourier n` turns sums and differences of points into
+  {forward_lean}`fourier n x * fourier n y` and {forward_lean}`fourier n x * fourier (-n) y`.
+* {forward}`TauCeti.contDiff_fourier_coe`: the lift $`x \mapsto e^{2\pi i n x/T}` of
+  {forward_lean}`fourier n` to $`\mathbb{R}` is smooth.
+* {forward}`TauCeti.norm_two_pi_I_mul_intCast_div`: $`\|2\pi i n/T\| = 2\pi/T \, |n|` for $`T > 0`.
+* {forward}`TauCeti.norm_fourier_coe_sub_le`:
+  $`\|e_n(\varphi) - e_n(\psi)\| \le \|2\pi i n/T\| \, |\varphi - \psi|` for real $`\varphi, \psi`.
+* {forward}`TauCeti.norm_fourier_coe_sub_sub_le`: the second-order bound
+  $`\|e_n(\varphi) - e_n(\psi) - (\varphi - \psi)(2\pi i n/T) e_n(\psi)\| \le \|2\pi i n/T\|^2 |\varphi - \psi|^2`.
+* {forward}`TauCeti.norm_fourier_sub_one_le`: $`\|e_n(h) - 1\| \le \|2\pi i n/T\| \, \|h\|` on the
+  circle, where $`\|h\|` is the distance from $`h` to $`0`.
+* {forward}`TauCeti.one_le_norm_fourier_sub_one`: $`1 \le \|e_n x - 1\|` for
+  $`T / (6 |n|) \le x \le T / (3 |n|)`.
+* {forward}`TauCeti.four_mul_abs_le_norm_exp_two_pi_I_mul_sub_one`: $`4|x| \le |e^{2\pi i x} - 1|`
+  for $`|x| \le 1 / 2`.
+* {forward}`TauCeti.integral_fourier_mul_deriv_fourier_comp`: for a $`C^1` lift $`F` with
+  $`F(x + T) = F(x) + T`,
+  $`\int_0^T e_{-n} (e_m \circ F)' = (2\pi i n/T) \int_0^T e_{-n} (e_m \circ F)`.
+* {forward}`TauCeti.continuous_inv_one_sub_mul_fourier`,
+  {forward}`TauCeti.hasSum_integral_inv_one_sub_mul_fourier`: for $`\|c\| < 1` the geometric kernel
+  $`(1 - c \cdot e_m)^{-1}` is continuous, and integrating an $`L^1` function $`f` against it gives
+  $`\sum_n c^n \hat{f}(-(n m))`.
+* {forward}`UnitAddTorus.mFourier_apply_add`, {forward}`UnitAddTorus.mFourier_apply_sub`,
+  {forward}`TauCeti.UnitAddTorus.mFourier_coe_apply` and
+  {forward}`UnitAddTorus.norm_mFourier_apply`: the same pointwise facts for the multivariate
+  monomials $`\operatorname{mFourier}(n)` on the torus {forward_lean}`UnitAddTorus d`, whose value
+  at the image of $`x : d \to \mathbb{R}` is $`\exp\left(2\pi i \sum_i n(i) x(i)\right)`.
+* {forward}`TauCeti.UnitAddTorus.exp_two_pi_I_mul_equivFun_symm_eq_mFourier`: in the coordinates of
+  a real basis, the character $`\exp(2\pi i f)` of a real linear form $`f` with integer values $`n`
+  on the basis is $`\operatorname{mFourier}(n)`.
+* {forward}`TauCeti.UnitAddTorus.contDiff_mFourier_coe` and
+  {forward}`TauCeti.UnitAddTorus.norm_iteratedFDeriv_mFourier_coe_le`: this lift of
+  $`\operatorname{mFourier}(n)` is smooth, and its $`k`-th derivative is bounded by
+  $`\left(2\pi \sum_i |n(i)|\right)^k`.
+* {forward}`Matrix.mFourier_smulVecHom`, {forward}`Matrix.mFourier_comp_smulVecHom`: pulling
+  $`\operatorname{mFourier}(n)` back along the map of tori induced by an integer matrix $`A` gives
+  $`\operatorname{mFourier}(A^\top n)`.
 -/
 
 public section
@@ -75,8 +90,8 @@ public section
 open Complex Real
 open scoped ContDiff
 
-/-- On the circle of period `2π`, the Fourier monomial of order `n` at a real angle `θ`
-is `exp (n * θ * I)`. -/
+/-- On the circle of period $`2\pi`, the Fourier monomial of order {lean}`n` at a real angle
+{lean}`θ` is {lean}`exp (n * θ * I)`. -/
 theorem AddCircle.fourier_coe_two_pi (n : ℤ) (θ : ℝ) :
     fourier n (θ : AddCircle (2 * π)) = Complex.exp (n * θ * I) := by
   rw [fourier_coe_apply]
@@ -88,15 +103,15 @@ namespace TauCeti
 
 variable {T : ℝ}
 
-/-- Every Fourier monomial on `AddCircle T` has pointwise modulus `1`.
+/-- Every Fourier monomial on {lean}`AddCircle T` has pointwise modulus $`1`.
 
-Not `@[simp]`, because `simp` already reduces the left-hand side via `fourier_apply` and
-`Circle.norm_coe`. -/
+Not {attr}`@[simp]`, because {tactic}`simp` already reduces the left-hand side via
+{name}`AddCircle.fourier_apply` and {name}`Circle.norm_coe`. -/
 theorem norm_fourier_apply (k : ℤ) (x : AddCircle T) : ‖AddCircle.fourier k x‖ = 1 := by
   rw [AddCircle.fourier_apply]
   exact Circle.norm_coe _
 
-/-- Raising a Fourier monomial to the `m`-th power multiplies its frequency by `m`. -/
+/-- Raising a Fourier monomial to the {lean}`m`-th power multiplies its frequency by {lean}`m`. -/
 theorem fourier_pow (k : ℤ) (m : ℕ) :
     AddCircle.fourier (T := T) k ^ m = AddCircle.fourier (T := T) (m * k) := by
   induction m with
@@ -108,37 +123,41 @@ theorem fourier_pow (k : ℤ) (m : ℕ) :
     rw [pow_succ, mul_apply, ih, Nat.cast_add, Nat.cast_one, add_mul, one_mul,
       AddCircle.fourier_add]
 
-/-- The `m`-th power of the fundamental Fourier monomial `fourier 1` is `fourier m`. -/
+/-- The {lean}`m`-th power of the fundamental Fourier monomial {lean}`AddCircle.fourier 1` is
+{lean}`AddCircle.fourier m`. -/
 theorem fourier_one_pow (m : ℕ) :
     AddCircle.fourier (T := T) 1 ^ m = AddCircle.fourier (T := T) (m : ℤ) := by
   simpa using fourier_pow (T := T) 1 m
 
-/-- The Fourier monomials are multiplicative in the index as elements of `C(AddCircle T, ℂ)`. -/
+/-- The Fourier monomials are multiplicative in the index as elements of {lean}`C(AddCircle T, ℂ)`.
+-/
 theorem fourier_add_eq_mul (m n : ℤ) :
     AddCircle.fourier (T := T) (m + n) = AddCircle.fourier m * AddCircle.fourier n := by
   ext x
   rw [AddCircle.fourier_add, mul_apply]
 
-/-- The adjoint of the Fourier monomial `fourier n` in `C(AddCircle T, ℂ)` is `fourier (-n)`. -/
+/-- The adjoint of the Fourier monomial {lean}`AddCircle.fourier n` in {lean}`C(AddCircle T, ℂ)` is
+{lean}`AddCircle.fourier (-n)`. -/
 @[simp]
 theorem star_fourier (n : ℤ) : star (AddCircle.fourier (T := T) n) = AddCircle.fourier (-n) := by
   ext x
   rw [ContinuousMap.star_apply, Complex.star_def, ← AddCircle.fourier_neg]
 
-/-- Pointwise, the `m`-th power of the fundamental Fourier monomial is the monomial
-of natural frequency `m`. -/
+/-- Pointwise, the {lean}`m`-th power of the fundamental Fourier monomial is the monomial
+of natural frequency {lean}`m`. -/
 theorem fourier_one_pow_apply (m : ℕ) (x : AddCircle T) :
     AddCircle.fourier 1 x ^ m = AddCircle.fourier (m : ℤ) x := by
   simpa only [pow_apply] using
     congrArg (fun f : C(AddCircle T, ℂ) ↦ f x) (fourier_one_pow m)
 
 /-- A Fourier monomial turns a sum of points into a product:
-`fourier n (x + y) = fourier n x * fourier n y`. -/
+{lean}`AddCircle.fourier n (x + y) = AddCircle.fourier n x * AddCircle.fourier n y`. -/
 theorem fourier_apply_add (n : ℤ) (x y : AddCircle T) :
     AddCircle.fourier n (x + y) = AddCircle.fourier n x * AddCircle.fourier n y := by
   simp [AddCircle.toCircle_add]
 
-/-- A Fourier monomial turns a difference of points into `fourier n x * fourier (-n) y`. -/
+/-- A Fourier monomial turns a difference of points into
+{lean}`AddCircle.fourier n x * AddCircle.fourier (-n) y`. -/
 theorem fourier_apply_sub (n : ℤ) (x y : AddCircle T) :
     AddCircle.fourier n (x - y) = AddCircle.fourier n x * AddCircle.fourier (-n) y := by
   simp [sub_eq_add_neg, AddCircle.toCircle_add]
@@ -158,7 +177,7 @@ theorem _root_.AddCircle.cos_sub_mul_fourier (ψ β : AddCircle (2 * π)) (n : �
     AddCircle.fourier_add, AddCircle.fourier_add]
   ring
 
-/-- The lift `x ↦ e^{2πinx/T}` of a Fourier monomial to `ℝ` is smooth. -/
+/-- The lift $`x \mapsto e^{2\pi i n x/T}` of a Fourier monomial to $`\mathbb{R}` is smooth. -/
 @[fun_prop]
 theorem contDiff_fourier_coe (n : ℤ) {k : WithTop ℕ∞} :
     ContDiff ℝ k fun x : ℝ ↦ AddCircle.fourier n (x : AddCircle T) := by
@@ -166,16 +185,16 @@ theorem contDiff_fourier_coe (n : ℤ) {k : WithTop ℕ∞} :
   simp only [AddCircle.fourier_coe_apply]
   fun_prop
 
-/-- The frequency factor `2πin/T` by which differentiation multiplies the Fourier monomial
-`fourier n` (`hasDerivAt_fourier`) has norm `2π/T |n|`. -/
+/-- The frequency factor $`2\pi i n/T` by which differentiation multiplies the Fourier monomial
+{lean}`AddCircle.fourier n` ({name}`AddCircle.hasDerivAt_fourier`) has norm $`2\pi/T |n|`. -/
 theorem norm_two_pi_I_mul_intCast_div (hT : 0 < T) (n : ℤ) :
     ‖(2 * π * I * n / T : ℂ)‖ = 2 * π / T * |(n : ℝ)| := by
   simp only [norm_div, norm_mul, norm_I, Complex.norm_ofNat, Complex.norm_real,
     Complex.norm_intCast, Real.norm_eq_abs, abs_of_pos hT, abs_of_pos Real.pi_pos]
   ring
 
-/-- The Fourier monomial `x ↦ e^{2πinx/T}` is Lipschitz in a real parameter with constant
-`‖2πin/T‖`. -/
+/-- The Fourier monomial $`x \mapsto e^{2\pi i n x/T}` is Lipschitz in a real parameter with
+constant $`\|2\pi i n/T\|`. -/
 theorem norm_fourier_coe_sub_le (n : ℤ) (φ ψ : ℝ) :
     ‖AddCircle.fourier n (φ : AddCircle T) - AddCircle.fourier n (ψ : AddCircle T)‖ ≤
       ‖(2 * π * I * n / T : ℂ)‖ * |φ - ψ| := by
@@ -187,7 +206,8 @@ theorem norm_fourier_coe_sub_le (n : ℤ) (φ ψ : ℝ) :
   rwa [Real.norm_eq_abs] at h
 
 /-- The Fourier monomial agrees with its tangent line to second order in a real parameter:
-`‖e_n φ - e_n ψ - (φ - ψ) (2πin/T) e_n ψ‖ ≤ ‖2πin/T‖² |φ - ψ|²`. -/
+$`\|e_n(\varphi) - e_n(\psi) - (\varphi - \psi)(2\pi i n/T) e_n(\psi)\| \le \|2\pi i n/T\|^2 |\varphi - \psi|^2`.
+-/
 theorem norm_fourier_coe_sub_sub_le (n : ℤ) (φ ψ : ℝ) :
     ‖AddCircle.fourier n (φ : AddCircle T) - AddCircle.fourier n (ψ : AddCircle T) -
         (φ - ψ) * (2 * π * I * n / T * AddCircle.fourier n (ψ : AddCircle T))‖ ≤
@@ -216,16 +236,17 @@ theorem norm_fourier_coe_sub_sub_le (n : ℤ) (φ ψ : ℝ) :
     refine mul_le_mul_of_nonneg_left ((norm_fourier_coe_sub_le n y ψ).trans ?_) (norm_nonneg _)
     exact mul_le_mul_of_nonneg_left (Set.abs_sub_left_of_mem_uIcc hy) (norm_nonneg _)
 
-/-- The Fourier monomial is Lipschitz on the circle with constant `‖2πin/T‖`, measured from `0`:
-`‖e_n h - 1‖ ≤ ‖2πin/T‖ ‖h‖`, where `‖h‖` is the distance from `h` to `0`. -/
+/-- The Fourier monomial is Lipschitz on the circle with constant $`\|2\pi i n/T\|`, measured from
+$`0`: $`\|e_n(h) - 1\| \le \|2\pi i n/T\| \, \|h\|`, where $`\|h\|` is the distance from {lean}`h`
+to $`0`. -/
 theorem norm_fourier_sub_one_le (n : ℤ) (h : AddCircle T) :
     ‖AddCircle.fourier n h - 1‖ ≤ ‖(2 * π * I * n / T : ℂ)‖ * ‖h‖ := by
   obtain ⟨t, ht, hnorm⟩ := h.exists_coe_eq_and_abs_eq_norm
   simpa only [QuotientAddGroup.mk_zero, AddCircle.fourier_eval_zero, sub_zero, ht, hnorm] using
     norm_fourier_coe_sub_le (T := T) n t 0
 
-/-- `1 ≤ ‖e_n x - 1‖` for `T / (6 |n|) ≤ x ≤ T / (3 |n|)`, where the half angle `π n x / T` lies
-between `π / 6` and `π / 3` in absolute value. -/
+/-- $`1 \le \|e_n x - 1\|` for $`T / (6 |n|) \le x \le T / (3 |n|)`, where the half angle
+$`\pi n x / T` lies between $`\pi / 6` and $`\pi / 3` in absolute value. -/
 theorem one_le_norm_fourier_sub_one (hT : 0 < T) {n : ℤ} (hn : n ≠ 0) {x : ℝ}
     (hx₁ : T / (6 * |(n : ℝ)|) ≤ x) (hx₂ : x ≤ T / (3 * |(n : ℝ)|)) :
     1 ≤ ‖AddCircle.fourier n (x : AddCircle T) - 1‖ := by
@@ -259,9 +280,10 @@ theorem one_le_norm_fourier_sub_one (hT : 0 < T) {n : ℤ} (hn : n ≠ 0) {x : �
       exact neg_le_abs _
   linarith
 
-/-- **Jordan's inequality for the chord to `1`.** `4 |x| ≤ |e^{2πix} - 1|` for `|x| ≤ 1 / 2`: this
-is Jordan's chord bound `TauCeti.abs_mul_abs_sub_le_pi_div_two_mul_dist_circleMap` for the unit
-circle, between the angles `2πx` and `0`. -/
+/-- *Jordan's inequality for the chord to $`1`.* $`4|x| \le |e^{2\pi i x} - 1|` for
+$`|x| \le 1 / 2`: this is Jordan's chord bound
+{name}`TauCeti.abs_mul_abs_sub_le_pi_div_two_mul_dist_circleMap` for the unit circle, between the
+angles $`2\pi x` and $`0`. -/
 theorem four_mul_abs_le_norm_exp_two_pi_I_mul_sub_one {x : ℝ} (hx : |x| ≤ 1 / 2) :
     4 * |x| ≤ ‖cexp (2 * π * I * x) - 1‖ := by
   have hθ : |2 * π * x - 0| = 2 * π * |x| := by
@@ -274,10 +296,11 @@ theorem four_mul_abs_le_norm_exp_two_pi_I_mul_sub_one {x : ℝ} (hx : |x| ≤ 1 
   rw [← mul_le_mul_iff_of_pos_left (half_pos pi_pos)]
   linarith
 
-/-- **Integration by parts against a reparametrized monomial.** For a `C¹` lift `F` with
-`F (x + T) = F x + T`,
-`∫₀ᵀ e_{-n}(y) F'(y) (2πim/T) e_m(F y) dy = (2πin/T) ∫₀ᵀ e_{-n}(y) e_m(F y) dy`: the boundary
-terms of the integration by parts cancel because `y ↦ e_{-n}(y) e_m(F y)` is `T`-periodic. -/
+/-- *Integration by parts against a reparametrized monomial.* For a $`C^1` lift {lean}`F` with
+$`F(x + T) = F(x) + T`,
+$`\int_0^T e_{-n}(y) F'(y) (2\pi i m/T) e_m(F(y)) \, dy = (2\pi i n/T) \int_0^T e_{-n}(y) e_m(F(y)) \, dy`:
+the boundary terms of the integration by parts cancel because $`y \mapsto e_{-n}(y) e_m(F y)` is
+{lean}`T`-periodic. -/
 theorem integral_fourier_mul_deriv_fourier_comp {F F' : ℝ → ℝ}
     (hF : ∀ x, HasDerivAt F (F' x) x) (hper : ∀ x, F (x + T) = F x + T) (hF'c : Continuous F')
     (m n : ℤ) :
@@ -313,8 +336,8 @@ section GeometricKernel
 
 open MeasureTheory AddCircle
 
-/-- For `‖c‖ < 1` the geometric kernel `(1 - c * e_m)⁻¹` is continuous on the circle, since
-`c * e_m` never equals `1`. -/
+/-- For $`\|c\| < 1` the geometric kernel $`(1 - c \cdot e_m)^{-1}` is continuous on the circle,
+since $`c \cdot e_m` never equals $`1`. -/
 theorem continuous_inv_one_sub_mul_fourier {c : ℂ} (hc : ‖c‖ < 1) (m : ℤ) :
     Continuous fun t : AddCircle T ↦ (1 - c * AddCircle.fourier m t)⁻¹ :=
   (continuous_const.sub (continuous_const.mul (AddCircle.fourier m).continuous)).inv₀ fun t h ↦
@@ -322,8 +345,8 @@ theorem continuous_inv_one_sub_mul_fourier {c : ℂ} (hc : ‖c‖ < 1) (m : ℤ
 
 variable [Fact (0 < T)]
 
-/-- Integrating an `L¹` function against the geometric kernel `(1 - c * e_m)⁻¹` for `‖c‖ < 1`
-gives the series `∑ n, c ^ n * f̂ (-(n * m))` of its Fourier coefficients. -/
+/-- Integrating an $`L^1` function against the geometric kernel $`(1 - c \cdot e_m)^{-1}` for
+$`\|c\| < 1` gives the series $`\sum_n c^n \hat{f}(-(n m))` of its Fourier coefficients. -/
 theorem hasSum_integral_inv_one_sub_mul_fourier {f : AddCircle T → ℂ}
     (hf : Integrable f haarAddCircle) {c : ℂ} (hc : ‖c‖ < 1) (m : ℤ) :
     HasSum (fun n : ℕ ↦ c ^ n * AddCircle.fourierCoeff f (-(n * m)))
@@ -363,14 +386,14 @@ namespace UnitAddTorus
 variable {d : Type*} [Fintype d]
 
 /-- A multivariate Fourier monomial turns a sum of points into a product:
-`mFourier n (x + y) = mFourier n x * mFourier n y`. -/
+{lean}`mFourier n (x + y) = mFourier n x * mFourier n y`. -/
 theorem mFourier_apply_add (n : d → ℤ) (x y : UnitAddTorus d) :
     mFourier n (x + y) = mFourier n x * mFourier n y := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, TauCeti.fourier_apply_add,
     Finset.prod_mul_distrib]
 
 /-- A multivariate Fourier monomial turns a difference of points into a product with the
-monomial of the opposite index: `mFourier n (x - y) = mFourier n x * mFourier (-n) y`. -/
+monomial of the opposite index: {lean}`mFourier n (x - y) = mFourier n x * mFourier (-n) y`. -/
 theorem mFourier_apply_sub (n : d → ℤ) (x y : UnitAddTorus d) :
     mFourier n (x - y) = mFourier n x * mFourier (-n) y := by
   rw [sub_eq_add_neg, mFourier_apply_add]
@@ -390,8 +413,8 @@ open _root_.UnitAddTorus
 
 variable {d : Type*} [Fintype d]
 
-/-- The value of the multivariate Fourier monomial `mFourier n` at the image of `x : d → ℝ` is
-`exp (2πi ∑ i, n i * x i)`. -/
+/-- The value of the multivariate Fourier monomial {lean}`mFourier n` at the image of
+$`x : d \to \mathbb{R}` is $`\exp\left(2\pi i \sum_i n(i) x(i)\right)`. -/
 theorem mFourier_coe_apply (n : d → ℤ) (x : d → ℝ) :
     mFourier n (fun i ↦ (x i : UnitAddCircle)) = cexp (2 * π * I * ∑ i, (n i : ℂ) * x i) := by
   simp only [mFourier, ContinuousMap.coe_mk, AddCircle.fourier_coe_apply, ← Complex.exp_sum]
@@ -400,9 +423,10 @@ theorem mFourier_coe_apply (n : d → ℤ) (x : d → ℝ) :
   push_cast
   ring
 
-/-- In the coordinates `φ` of a real basis `b` of `V`, the character `exp (2πi f)` of a real linear
-form `f` with integer values `f (b i) = n i` on the basis vectors is the Fourier monomial
-`mFourier n` of the torus, at the image of `φ`. -/
+/-- In the coordinates {lean}`φ` of a real basis {lean}`b` of {lean}`V`, the character
+$`\exp(2\pi i f)` of a real linear form {lean}`f` with integer values {lean}`∀ i, f (b i) = n i` on
+the basis vectors is the Fourier monomial {lean}`mFourier n` of the torus, at the image of
+{lean}`φ`. -/
 theorem exp_two_pi_I_mul_equivFun_symm_eq_mFourier {V : Type*} [AddCommGroup V] [Module ℝ V]
     (b : Module.Basis d ℝ V) (f : V →ₗ[ℝ] ℝ) {n : d → ℤ} (hn : ∀ i, f (b i) = n i) (φ : d → ℝ) :
     Complex.exp (2 * π * Complex.I * f (b.equivFun.symm φ)) =
@@ -413,15 +437,15 @@ theorem exp_two_pi_I_mul_equivFun_symm_eq_mFourier {V : Type*} [AddCommGroup V] 
   exact congrArg (fun t ↦ Complex.exp (2 * π * Complex.I * t))
     (Finset.sum_congr rfl fun i _ ↦ mul_comm _ _)
 
-/-- The lift of the Fourier mode `mFourier n` to `d → ℝ` is smooth. -/
+/-- The lift of the Fourier mode {lean}`mFourier n` to $`d \to \mathbb{R}` is smooth. -/
 theorem contDiff_mFourier_coe (n : d → ℤ) :
     ContDiff ℝ ∞ fun y : d → ℝ ↦ mFourier n fun i ↦ (y i : UnitAddCircle) := by
   have h : ContDiff ℝ ∞ fun t : ℝ ↦ (t : ℂ) := Complex.ofRealCLM.contDiff
   simp only [mFourier_coe_apply]
   fun_prop
 
-/-- The lift of the Fourier mode `mFourier n` has `k`-th derivative bounded by
-`(2π ∑ i, |n i|) ^ k`. -/
+/-- The lift of the Fourier mode {lean}`mFourier n` has {lean}`k`-th derivative bounded by
+$`\left(2\pi \sum_i |n(i)|\right)^k`. -/
 theorem norm_iteratedFDeriv_mFourier_coe_le (n : d → ℤ) (k : ℕ) (x : d → ℝ) :
     ‖iteratedFDeriv ℝ k (fun y : d → ℝ ↦ mFourier n fun i ↦ (y i : UnitAddCircle)) x‖ ≤
       (2 * π * ∑ i, |(n i : ℝ)|) ^ k := by
@@ -465,8 +489,8 @@ open UnitAddTorus
 
 variable {d d' : Type*} [Fintype d] [Fintype d']
 
-/-- The Fourier monomial `mFourier n` at the image of `θ` under the map of unit tori induced by an
-integer matrix `A` is the monomial `mFourier (Aᵀ *ᵥ n)` at `θ`. -/
+/-- The Fourier monomial {lean}`mFourier n` at the image of {lean}`θ` under the map of unit tori
+induced by an integer matrix {lean}`A` is the monomial {lean}`mFourier (Aᵀ *ᵥ n)` at {lean}`θ`. -/
 @[simp]
 theorem mFourier_smulVecHom (A : Matrix d d' ℤ) (n : d → ℤ) (θ : UnitAddTorus d') :
     mFourier n (A.smulVecHom UnitAddCircle θ) = mFourier (Aᵀ *ᵥ n) θ := by
@@ -485,8 +509,8 @@ theorem mFourier_smulVecHom (A : Matrix d d' ℤ) (n : d → ℤ) (θ : UnitAddT
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The Fourier monomial `mFourier n` pulled back along the map of unit tori induced by an
-integer matrix `A` is the monomial `mFourier (Aᵀ *ᵥ n)`. -/
+/-- The Fourier monomial {lean}`mFourier n` pulled back along the map of unit tori induced by an
+integer matrix {lean}`A` is the monomial {lean}`mFourier (Aᵀ *ᵥ n)`. -/
 @[simp]
 theorem mFourier_comp_smulVecHom (A : Matrix d d' ℤ) (n : d → ℤ) :
     (mFourier n).comp (ContinuousMap.ofClass (A.smulVecHom UnitAddCircle) :

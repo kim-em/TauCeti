@@ -12,66 +12,72 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.Lp.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hausdorff–Young inequality
 
-On a finite-dimensional real inner product space `E` with the normalization
-`𝓕 f ξ = ∫ 𝐞(-⟪x, ξ⟫) f x` of the Fourier transform, the Fourier integral of an integrable complex
-function `f` satisfies, for `1 ≤ p ≤ 2` and the conjugate exponent `p'` (`1 / p + 1 / p' = 1`),
+On a finite-dimensional real inner product space $`E` with the normalization
+$`\mathcal{F} f(\xi) = \int \mathbf{e}(-\langle x, \xi \rangle) f(x)` of the Fourier transform, the
+Fourier integral of an integrable complex function $`f` satisfies, for $`1 \le p \le 2` and the
+conjugate exponent $`p'` ($`1 / p + 1 / p' = 1`),
 
-`‖𝓕 f‖_{p'} ≤ ‖f‖_p`
+$`\|\mathcal{F} f\|_{p'} \le \|f\|_p`
 
-(`MeasureTheory.Integrable.eLpNorm_fourier_le`). In particular `𝓕 f ∈ L^{p'}` whenever
-`f ∈ L¹ ∩ Lᵖ` (`MeasureTheory.Integrable.memLp_fourier`). The constant is `1`, with no dependence
-on the dimension, because the `2π` in the exponent makes both endpoint bounds exact.
+({forward}`MeasureTheory.Integrable.eLpNorm_fourier_le`). In particular $`\mathcal{F} f \in L^{p'}`
+whenever $`f \in L^1 \cap L^p` ({forward}`MeasureTheory.Integrable.memLp_fourier`). The constant is
+$`1`, with no dependence on the dimension, because the $`2\pi` in the exponent makes both endpoint
+bounds exact.
 
-The inequality interpolates its two endpoints, `‖𝓕 f‖_∞ ≤ ‖f‖₁`
-(`TauCeti.eLpNorm_fourier_top_le`) and Plancherel's theorem `‖𝓕 f‖₂ = ‖f‖₂` on `L¹ ∩ L²`
-(`TauCeti.Analysis.Fourier.LpSpace`), by the Riesz–Thorin theorem between `(1, ∞)` and `(2, 2)`
-(`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`), with `1 / p = (1 - θ) + θ / 2` and
-`1 / p' = θ / 2`. Riesz–Thorin needs an operator that is linear on all simple functions, and the
-Fourier integral is only additive on integrable functions; so it is applied to `g ↦ 𝓕 (1_s g)` for
-a set `s` of finite measure, which is linear on simple functions. Taking for `s` the support of an
-integrable simple function gives the inequality on integrable simple functions. A general
-integrable `f` is the limit in `L¹` of integrable simple functions `gₙ` with `‖gₙ‖_p → ‖f‖_p`
-(`MeasureTheory.MemLp.exists_simpleFunc_tendsto_eLpNorm_sub_and_eLpNorm`); the `L¹` convergence
-makes `𝓕 gₙ → 𝓕 f` uniformly
-(`MeasureTheory.Integrable.tendstoUniformly_fourier`), and
-Fatou's lemma for `L^{p'}` norms passes the inequality to the limit
-(`MeasureTheory.MemLp.eLpNorm_le_of_forall_simpleFunc`).
+The inequality interpolates its two endpoints, $`\|\mathcal{F} f\|_\infty \le \|f\|_1`
+({name}`TauCeti.eLpNorm_fourier_top_le`) and Plancherel's theorem $`\|\mathcal{F} f\|_2 = \|f\|_2`
+on $`L^1 \cap L^2` ({module}`TauCeti.Analysis.Fourier.LpSpace`), by the Riesz–Thorin theorem between
+$`(1, \infty)` and $`(2, 2)` ({name}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`), with
+$`1 / p = (1 - \theta) + \theta / 2` and $`1 / p' = \theta / 2`. Riesz–Thorin needs an operator that
+is linear on all simple functions, and the Fourier integral is only additive on integrable
+functions; so it is applied to $`g \mapsto \mathcal{F}(1_s g)` for a set $`s` of finite measure,
+which is linear on simple functions. Taking for $`s` the support of an integrable simple function
+gives the inequality on integrable simple functions. A general integrable $`f` is the limit in
+$`L^1` of integrable simple functions $`g_n` with $`\|g_n\|_p \to \|f\|_p`
+({name}`MeasureTheory.MemLp.exists_simpleFunc_tendsto_eLpNorm_sub_and_eLpNorm`); the $`L^1`
+convergence makes $`\mathcal{F} g_n \to \mathcal{F} f` uniformly
+({name}`MeasureTheory.Integrable.tendstoUniformly_fourier`), and Fatou's lemma for $`L^{p'}` norms
+passes the inequality to the limit ({name}`MeasureTheory.MemLp.eLpNorm_le_of_forall_simpleFunc`).
 
-The restriction `p ≤ 2` cannot be dropped: in every positive dimension and for every `p > 2`
-there is no constant `C` with `‖𝓕 f‖_{p'} ≤ C ‖f‖_p`, not even for Schwartz functions
-(`TauCeti.exists_mul_eLpNorm_lt_eLpNorm_fourier`). The counterexamples are the Gaussians of
-complex variance `f_t(x) = exp (-(π + i t) ‖x‖²)`, `t ∈ ℝ`. The modulus of `f_t` is
-`exp (-π ‖x‖²)`, so `‖f_t‖_p` does not depend on `t`. Its Fourier transform is a Gaussian of
-height `π^(n/2) ‖π + i t‖^(-n/2)` and of real parameter `π³ / ‖π + i t‖²`, so it is lower and
-wider as `|t|` grows (`SchwartzMap.eLpNorm_fourier_gaussian`), and
-`‖𝓕 f_t‖_{p'} = c ‖π + i t‖^(n/p' - n/2)`, which tends to infinity exactly because `p' < 2`.
-Together with the inequality this characterizes the exponents for which a Hausdorff–Young bound
-`‖𝓕 f‖_{p'} ≤ C ‖f‖_p` holds: for `1 ≤ p`, exactly those with `p ≤ 2`
-(`TauCeti.exists_forall_eLpNorm_fourier_le_mul_iff`).
+The restriction $`p \le 2` cannot be dropped: in every positive dimension and for every $`p > 2`
+there is no constant $`C` with $`\|\mathcal{F} f\|_{p'} \le C \|f\|_p`, not even for Schwartz
+functions ({forward}`TauCeti.exists_mul_eLpNorm_lt_eLpNorm_fourier`). The counterexamples are the
+Gaussians of complex variance $`f_t(x) = \exp(-(\pi + i t) \|x\|^2)`, $`t \in \mathbb{R}`. The
+modulus of $`f_t` is $`\exp(-\pi \|x\|^2)`, so $`\|f_t\|_p` does not depend on $`t`. Its Fourier
+transform is a Gaussian of height $`\pi^{n/2} \|\pi + i t\|^{-n/2}` and of real parameter
+$`\pi^3 / \|\pi + i t\|^2`, so it is lower and wider as $`|t|` grows
+({name}`SchwartzMap.eLpNorm_fourier_gaussian`), and
+$`\|\mathcal{F} f_t\|_{p'} = c \|\pi + i t\|^{n/p' - n/2}`, which tends to infinity exactly because
+$`p' < 2`. Together with the inequality this characterizes the exponents for which a Hausdorff–Young
+bound $`\|\mathcal{F} f\|_{p'} \le C \|f\|_p` holds: for $`1 \le p`, exactly those with $`p \le 2`
+({forward}`TauCeti.exists_forall_eLpNorm_fourier_le_mul_iff`).
 
 ## Main declarations
 
-* `MeasureTheory.Integrable.eLpNorm_fourier_le`: **the Hausdorff–Young inequality**
-  `‖𝓕 f‖_{p'} ≤ ‖f‖_p` for integrable `f` and `1 ≤ p ≤ 2`.
-* `MeasureTheory.Integrable.memLp_fourier`: the Fourier integral of `f ∈ L¹ ∩ Lᵖ`,
-  `1 ≤ p ≤ 2`, lies in `L^{p'}`.
-* `TauCeti.exists_mul_eLpNorm_lt_eLpNorm_fourier`: the inequality fails for `p > 2`, by any
-  finite constant, already for Gaussians.
-* `TauCeti.exists_forall_eLpNorm_fourier_le_mul_iff`: for `1 ≤ p`, a bound
-  `‖𝓕 f‖_{p'} ≤ C ‖f‖_p` with a finite constant holds if and only if `p ≤ 2`.
+* {forward}`MeasureTheory.Integrable.eLpNorm_fourier_le`: *the Hausdorff–Young inequality*
+  $`\|\mathcal{F} f\|_{p'} \le \|f\|_p` for integrable $`f` and $`1 \le p \le 2`.
+* {forward}`MeasureTheory.Integrable.memLp_fourier`: the Fourier integral of $`f \in L^1 \cap L^p`,
+  $`1 \le p \le 2`, lies in $`L^{p'}`.
+* {forward}`TauCeti.exists_mul_eLpNorm_lt_eLpNorm_fourier`: the inequality fails for $`p > 2`, by
+  any finite constant, already for Gaussians.
+* {forward}`TauCeti.exists_forall_eLpNorm_fourier_le_mul_iff`: for $`1 \le p`, a bound
+  $`\|\mathcal{F} f\|_{p'} \le C \|f\|_p` with a finite constant holds if and only if $`p \le 2`.
 
 ## References
 
-* F. Hausdorff, *Eine Ausdehnung des Parsevalschen Satzes über Fourierreihen*, Math. Z. 16
+* F. Hausdorff, _Eine Ausdehnung des Parsevalschen Satzes über Fourierreihen_, Math. Z. 16
   (1923).
 * W. H. Young, *On the determination of the summability of a function by means of its Fourier
   constants*, Proc. London Math. Soc. 12 (1913).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Proposition 2.2.16.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter V,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Proposition 2.2.16.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter V,
   Theorem 2.1.
 -/
 
@@ -85,8 +91,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti.HausdorffYoung
 
-/-- The Fourier integral of simple functions cut off to a set `s` of finite measure, as a linear
-map into almost-everywhere classes. It is the operator to which Riesz–Thorin is applied. -/
+/-- The Fourier integral of simple functions cut off to a set {lean}`s` of finite measure, as a
+linear map into almost-everywhere classes. It is the operator to which Riesz–Thorin is applied. -/
 private noncomputable def fourierIndicator {s : Set E} (hs : MeasurableSet s)
     (hsfin : volume s ≠ ∞) : (SimpleFunc E ℂ) →ₗ[ℂ] (E →ₘ[volume] ℂ) where
   toFun g := AEEqFun.mk (𝓕 (s.indicator g))
@@ -104,7 +110,8 @@ private noncomputable def fourierIndicator {s : Set E} (hs : MeasurableSet s)
     ext x
     by_cases hx : x ∈ s <;> simp [hx]
 
-/-- The norms of `fourierIndicator` are those of the Fourier integral of the cut-off function. -/
+/-- The norms of {name}`fourierIndicator` are those of the Fourier integral of the cut-off function.
+-/
 private theorem eLpNorm_fourierIndicator {s : Set E} (hs : MeasurableSet s)
     (hsfin : volume s ≠ ∞) (g : SimpleFunc E ℂ) (q : ℝ≥0∞) :
     eLpNorm (fourierIndicator hs hsfin g) q volume = eLpNorm (𝓕 (s.indicator g)) q volume :=
@@ -140,9 +147,9 @@ end TauCeti.HausdorffYoung
 namespace MeasureTheory.Integrable
 
 open TauCeti.HausdorffYoung in
-/-- **The Hausdorff–Young inequality.** For `1 ≤ p ≤ 2` the Fourier integral of an integrable
-complex function satisfies `‖𝓕 f‖_{p'} ≤ ‖f‖_p`, where `p' = p.conjExponent` is the conjugate
-exponent. -/
+/-- *The Hausdorff–Young inequality.* For $`1 \le p \le 2` the Fourier integral of an integrable
+complex function satisfies $`\|\mathcal{F} f\|_{p'} \le \|f\|_p`, where $`p' =`
+{lean}`p.conjExponent` is the conjugate exponent. -/
 theorem eLpNorm_fourier_le {f : E → ℂ} (hf : Integrable f) {p : ℝ≥0∞} (hp₁ : 1 ≤ p)
     (hp₂ : p ≤ 2) : eLpNorm (𝓕 f) p.conjExponent volume ≤ eLpNorm f p volume := by
   -- Approximate `f` by integrable simple functions; the `L¹` convergence makes the Fourier
@@ -154,8 +161,8 @@ theorem eLpNorm_fourier_le {f : E → ℂ} (hf : Integrable f) {p : ℝ≥0∞} 
     fun g hg hg₁ => ae_of_all _ fun ξ => (hf.tendstoUniformly_fourier
       (fun n => memLp_one_iff_integrable.1 (hg n)) hg₁).tendsto_at ξ
 
-/-- For `1 ≤ p ≤ 2` the Fourier integral of a function in `L¹ ∩ Lᵖ` lies in `L^{p'}`, where
-`p' = p.conjExponent` is the conjugate exponent. -/
+/-- For $`1 \le p \le 2` the Fourier integral of a function in $`L^1 \cap L^p` lies in $`L^{p'}`,
+where $`p' =` {lean}`p.conjExponent` is the conjugate exponent. -/
 theorem memLp_fourier {f : E → ℂ} (hf : Integrable f) {p : ℝ≥0∞} (hfp : MemLp f p)
     (hp₁ : 1 ≤ p) (hp₂ : p ≤ 2) : MemLp (𝓕 f) p.conjExponent := by
   have : Fact (1 ≤ p) := ⟨hp₁⟩
@@ -168,9 +175,10 @@ namespace TauCeti
 
 open SchwartzMap Complex
 
-/-- **The Hausdorff–Young inequality fails for `p > 2`.** On a nontrivial finite-dimensional real
-inner product space, for `2 < p` and every finite constant `C`, some Schwartz function `f`, a
-Gaussian of complex variance, has `C ‖f‖_p < ‖𝓕 f‖_{p'}`, where `p' = p.conjExponent`. -/
+/-- *The Hausdorff–Young inequality fails for $`p > 2`.* On a nontrivial finite-dimensional real
+inner product space, for $`2 < p` and every finite constant {lean}`C`, some Schwartz function $`f`,
+a Gaussian of complex variance, has $`C \|f\|_p < \|\mathcal{F} f\|_{p'}`, where
+$`p' =` {lean}`p.conjExponent`. -/
 theorem exists_mul_eLpNorm_lt_eLpNorm_fourier [Nontrivial E] {p : ℝ≥0∞} (hp : 2 < p)
     {C : ℝ≥0∞} (hC : C ≠ ∞) :
     ∃ f : 𝓢(E, ℂ), C * eLpNorm f p volume < eLpNorm (𝓕 ⇑f) p.conjExponent volume := by
@@ -220,10 +228,10 @@ theorem exists_mul_eLpNorm_lt_eLpNorm_fourier [Nontrivial E] {p : ℝ≥0∞} (h
   rw [hK, hF]
   exact (ENNReal.lt_ofReal_iff_toReal_lt (ENNReal.mul_ne_top hC hKtop)).2 ht
 
-/-- **The exponents of the Hausdorff–Young inequality.** On a nontrivial finite-dimensional real
-inner product space and for `1 ≤ p`, the Fourier integral satisfies a bound
-`‖𝓕 f‖_{p'} ≤ C ‖f‖_p` with a finite constant `C` for every integrable `f` if and only if
-`p ≤ 2`. For `p ≤ 2` this is the Hausdorff–Young inequality, with `C = 1`. -/
+/-- *The exponents of the Hausdorff–Young inequality.* On a nontrivial finite-dimensional real inner
+product space and for $`1 \le p`, the Fourier integral satisfies a bound
+$`\|\mathcal{F} f\|_{p'} \le C \|f\|_p` with a finite constant $`C` for every integrable $`f` if and
+only if $`p \le 2`. For $`p \le 2` this is the Hausdorff–Young inequality, with $`C = 1`. -/
 theorem exists_forall_eLpNorm_fourier_le_mul_iff [Nontrivial E] {p : ℝ≥0∞} (hp : 1 ≤ p) :
     (∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ f : E → ℂ, Integrable f →
       eLpNorm (𝓕 f) p.conjExponent volume ≤ C * eLpNorm f p volume) ↔ p ≤ 2 := by

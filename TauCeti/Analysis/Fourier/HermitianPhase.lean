@@ -7,32 +7,42 @@ module
 
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differencing the phase of a hermitian form
 
-Let `ψ : AddChar A Circle` be a character of a commutative star ring with `ψ(z + star z) = 1`,
-let `J` be a hermitian matrix with hermitian form `Q(x) = x* J x`, and let `τ + star τ = 1` and
-`star b = -b`. Then the phase `x ↦ ψ(τ b (Q(x) - α))` has a quadratic-plus-linear difference:
-its quotient between `x + d` and `x` is the constant `ψ(τ b Q(d))` times the linear character
-`x ↦ ψ(b (d* J) ⬝ᵥ x)`. Writing `u = d* J x`, hermitian symmetry makes the two cross terms
-of `τ b (Q(x + d) - Q(x))` equal to `τ b u` and `τ b (star u)`; after removing the linear part
-`b u`, they combine into a trace `z + star z` with `z = τ b (star u)`, which `ψ` kills.
+Let $`\psi`, an {name}`AddChar` from $`A` to {name}`Circle`, be a character of a commutative star
+ring with $`\psi(z + \operatorname{star}(z)) = 1`, let $`J` be a hermitian matrix with hermitian
+form $`Q(x) = x^* J x`, and let {forward_lean}`τ + star τ = 1` and {forward_lean}`star b = -b`. Then
+the phase $`x \mapsto \psi(\tau b (Q(x) - \alpha))` has a quadratic-plus-linear difference: its
+quotient between $`x + d` and $`x` is the constant $`\psi(\tau b Q(d))` times the linear character
+$`x \mapsto \psi(b (d^* J) \cdot x)`. Writing $`u = d^* J x`, hermitian symmetry makes the two cross
+terms of $`\tau b (Q(x + d) - Q(x))` equal to $`\tau b u` and $`\tau(b, \operatorname{star}(u))`;
+after removing the linear part $`b u`, they combine into a trace $`z + \operatorname{star}(z)` with
+$`z = \tau(b, \operatorname{star}(u))`, which $`\psi` kills.
 
 This is the phase identity behind Weyl differencing of quadratic Gauss integrals of hermitian
 forms.
 
 ## Main results
 
-* `AddChar.conj_mul_quadratic_add`: the difference of the hermitian phase at `x + d` and at `x`.
+* {forward}`AddChar.conj_mul_quadratic_add`: the difference of the hermitian phase at $`x + d` and
+  at $`x`.
 
 ## References
 
 This is a step of the Weyl differencing bound for class Gauss sums, whose plan follows
-`New.Floors.IntegralPlace.enorm_classGaussSum_sq_le` in
-`grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean` of
+the source's bound on the squared norm of class Gauss sums in
+[grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean][ClassGaussSums] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC).
+
+[ClassGaussSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,10 +55,11 @@ namespace AddChar
 variable {A ι : Type*} [CommRing A] [StarRing A] [Fintype ι]
   (ψ : AddChar A Circle) (τ : A) (J : Matrix ι ι A) (α b : A)
 
-/-- **Weyl differencing for a hermitian phase.** Let `ψ` be trivial on every `z + star z`, let
-`τ + star τ = 1`, let `J` be hermitian and `b` skew. Then the quotient
-`ψ(τ b (Q(x + d) - α)) / ψ(τ b (Q(x) - α))`, with `Q(x) = x* J x`, is `ψ(τ b Q(d))` times the
-linear character `x ↦ ψ(b (d* J) ⬝ᵥ x)`. -/
+/-- *Weyl differencing for a hermitian phase.* Let {lean}`ψ` be trivial on every
+$`z + \operatorname{star}(z)`, let {lean}`τ + star τ = 1`, let {lean}`J` be hermitian and {lean}`b`
+skew. Then the quotient $`\psi(\tau b (Q(x + d) - \alpha)) / \psi(\tau b (Q(x) - \alpha))`, with
+$`Q(x) = x^* J x`, is $`\psi(\tau b Q(d))` times the linear character
+$`x \mapsto \psi(b (d^* J) \cdot x)`. -/
 theorem conj_mul_quadratic_add (hψ : ∀ z, ψ (z + star z) = 1) (hτ : τ + star τ = 1)
     (hb : star b = -b) (hJ : J.IsHermitian) (x d : ι → A) :
     conj (ψ (τ * b * (star x ⬝ᵥ J *ᵥ x - α)) : ℂ) *

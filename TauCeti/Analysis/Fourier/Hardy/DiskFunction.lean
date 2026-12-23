@@ -10,32 +10,36 @@ public import Mathlib.Analysis.Normed.Group.Tannery
 public import TauCeti.Analysis.Fourier.Hardy.Basic
 public import TauCeti.MeasureTheory.Integral.Circle.Haar
 public import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic disk function of a Hardy function
 
-A boundary Hardy function `x`, with Fourier coefficients `x̂ n`, defines the power series
-`F_x w = ∑ n, x̂ n * w ^ n` on the open unit disk. Because the coefficients are square summable,
-they are bounded by `‖x‖`, so the series converges on the whole disk.
+A boundary Hardy function $`x`, with Fourier coefficients $`\hat{x}(n)`, defines the power series
+$`F_x(w) = \sum_{n} \hat{x}(n) \cdot w^n` on the open unit disk. Because the coefficients are square
+summable, they are bounded by $`\|x\|`, so the series converges on the whole disk.
 
 ## Main results
 
-* `TauCeti.HardySpace.diskFunction`: the function `F_x`.
-* `TauCeti.HardySpace.hasFPowerSeriesOnBall_diskFunction`: `F_x` is the sum of its Taylor series
-  on the unit disk; in particular it is holomorphic there
-  (`TauCeti.HardySpace.differentiableOn_diskFunction`) and the partial sums converge locally
-  uniformly (`TauCeti.HardySpace.tendstoLocallyUniformlyOn_diskFunction`).
-* `TauCeti.HardySpace.norm_diskFunction_le`: the pointwise bound
-  `‖F_x w‖ ≤ ‖x‖ / √(1 - ‖w‖ ^ 2)`, from the Cauchy–Schwarz inequality in `ℓ²`.
-* `TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub`: the circle restrictions
-  `t ↦ F_x (r * e (t))` converge to `x` in `L²` as `r → 1⁻`.
-* `TauCeti.HardySpace.tendsto_circleAverage_norm_sq_diskFunction`: the squared circle means
-  of `F_x` converge to the squared boundary norm as `r → 1⁻`.
+* {forward}`TauCeti.HardySpace.diskFunction`: the function $`F_x`.
+* {forward}`TauCeti.HardySpace.hasFPowerSeriesOnBall_diskFunction`: $`F_x` is the sum of its Taylor
+  series on the unit disk; in particular it is holomorphic there
+  ({forward}`TauCeti.HardySpace.differentiableOn_diskFunction`) and the partial sums converge
+  locally uniformly ({forward}`TauCeti.HardySpace.tendstoLocallyUniformlyOn_diskFunction`).
+* {forward}`TauCeti.HardySpace.norm_diskFunction_le`: the pointwise bound
+  $`\|F_x w\| \le \|x\| / \sqrt{1 - \|w\|^2}`, from the Cauchy–Schwarz inequality in
+  $`\mathcal{l}^2`.
+* {forward}`TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub`: the circle restrictions
+  $`t \mapsto F_x(r \cdot e(t))` converge to $`x` in $`L^2` as $`r \to 1^-`.
+* {forward}`TauCeti.HardySpace.tendsto_circleAverage_norm_sq_diskFunction`: the squared circle means
+  of $`F_x` converge to the squared boundary norm as $`r \to 1^-`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, second edition.
-* P. L. Duren, *Theory of Hᵖ Spaces*, chapter 1.
+* J. B. Conway, _A Course in Functional Analysis_, second edition.
+* P. L. Duren, _Theory of Hᵖ Spaces_, chapter 1.
 -/
 
 public section
@@ -51,13 +55,13 @@ namespace HardySpace
 
 variable (x : HardySpace) {w : ℂ}
 
-/-- The holomorphic function `w ↦ ∑ n, x̂ n * w ^ n` on the unit disk determined by a boundary
-Hardy function `x`, where `x̂ n` is its `n`-th Fourier coefficient. Outside the open unit disk
-the value is a junk value. -/
+/-- The holomorphic function $`w \mapsto \sum_{n} \hat{x}(n) \cdot w^n` on the unit disk determined
+by a boundary Hardy function {lean}`x`, where $`\hat{x}(n)` is its $`n`-th Fourier coefficient.
+Outside the open unit disk the value is a junk value. -/
 def diskFunction (w : ℂ) : ℂ :=
   ∑' n : ℕ, AddCircle.fourierCoeff (x : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) n * w ^ n
 
-/-- The disk function is the coefficient series `∑' n, x̂ n * w ^ n` at every point. -/
+/-- The disk function is the coefficient series $`\sum_{n} \hat{x}(n) \cdot w^n` at every point. -/
 theorem diskFunction_def (w : ℂ) :
     x.diskFunction w =
       ∑' n : ℕ, AddCircle.fourierCoeff (x : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) n * w ^ n :=
@@ -87,7 +91,7 @@ theorem diskFunction_apply_zero :
   rw [diskFunction, tsum_eq_single 0 (fun n hn => by simp [hn])]
   simp
 
-/-- The disk function of the `n`-th Hardy basis vector is the monomial `w ^ n`. -/
+/-- The disk function of the {lean}`n`-th Hardy basis vector is the monomial $`w^n`. -/
 @[simp]
 theorem diskFunction_hardyBasis (n : ℕ) (w : ℂ) : (hardyBasis n).diskFunction w = w ^ n := by
   rw [diskFunction, tsum_eq_single n fun m hm => by
@@ -95,8 +99,8 @@ theorem diskFunction_hardyBasis (n : ℕ) (w : ℂ) : (hardyBasis n).diskFunctio
       zero_mul]]
   rw [← hardyBasis_repr, HilbertBasis.repr_self, lp.single_apply, Pi.single_eq_same, one_mul]
 
-/-- The disk function of the Hardy function with coefficient sequence `a ∈ ℓ²` is the power series
-`∑ n, a n * w ^ n`. -/
+/-- The disk function of the Hardy function with coefficient sequence $`a \in \mathcal{l}^2` is the
+power series $`\sum_{n} a(n) \cdot w^n`. -/
 theorem diskFunction_hardyBasis_repr_symm (a : lp (fun _ : ℕ ↦ ℂ) 2) (w : ℂ) :
     (hardyBasis.repr.symm a).diskFunction w = ∑' n, a n * w ^ n := by
   rw [diskFunction_def]
@@ -169,8 +173,9 @@ theorem tendstoLocallyUniformlyOn_diskFunction :
   simpa [← ENNReal.coe_one, Metric.eball_coe, FormalMultilinearSeries.partialSum,
     FormalMultilinearSeries.ofScalars_apply_eq, mul_comm] using h
 
-/-- The pointwise bound `‖F_x w‖ ≤ ‖x‖ / √(1 - ‖w‖ ^ 2)` on the open unit disk, obtained by
-pairing the coefficient sequence of `x` with the square-summable sequence `(conj w ^ n)` in `ℓ²`. -/
+/-- The pointwise bound $`\|F_x w\| \le \|x\| / \sqrt{1 - \|w\|^2}` on the open unit disk, obtained
+by pairing the coefficient sequence of {lean}`x` with the square-summable sequence
+$`(\operatorname{conj}(w)^n)` in $`\mathcal{l}^2`. -/
 theorem norm_diskFunction_le (hw : ‖w‖ < 1) :
     ‖x.diskFunction w‖ ≤ ‖x‖ / √(1 - ‖w‖ ^ 2) := by
   have hw2 : ‖w‖ ^ 2 < 1 := by nlinarith [norm_nonneg w]
@@ -197,13 +202,13 @@ theorem norm_diskFunction_le (hw : ‖w‖ < 1) :
     _ = ‖x‖ / √(1 - ‖w‖ ^ 2) := by
       rw [LinearIsometryEquiv.norm_map, hknorm, div_eq_mul_inv, mul_comm]
 
-/-! ### Radial approximation in `L²` -/
+/-! ### Radial approximation in $`L^2` -/
 
 section Radial
 
 variable {r : ℝ}
 
-/-- The coefficients of the radial dilation `x_r = ∑ n, r ^ n x̂ n e_n`. -/
+/-- The coefficients of the radial dilation $`x_r = \sum_{n} r^n \hat{x}(n) e_n`. -/
 private abbrev radialCoeff (r : ℝ) (n : ℕ) : ℂ :=
   (r : ℂ) ^ n * AddCircle.fourierCoeff (x : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) n
 
@@ -216,7 +221,7 @@ private theorem summable_radialCoeff (hr : |r| < 1) :
     Summable fun n : ℕ => ‖x‖ * |r| ^ n :=
   (summable_geometric_of_lt_one (abs_nonneg r) hr).mul_left ‖x‖
 
-/-- The radial dilation `x_r = ∑ n, r ^ n x̂ n e_n` of a Hardy function. -/
+/-- The radial dilation $`x_r = \sum_{n} r^n \hat{x}(n) e_n` of a Hardy function. -/
 private def radial (r : ℝ) : HardySpace :=
   ∑' n : ℕ, x.radialCoeff r n • hardyBasis n
 
@@ -237,7 +242,7 @@ private theorem hardyBasis_repr_radial (hr : |r| < 1) (n : ℕ) :
   rw [innerSL_apply_apply, inner_smul_right (𝕜 := ℂ) (E := HardySpace),
     inner_self_eq_one_of_norm_eq_one (hardyBasis.orthonormal.1 n), mul_one]
 
-/-- The radial dilation is represented by the continuous function `t ↦ F_x (r * e (t))`. -/
+/-- The radial dilation is represented by the continuous function $`t \mapsto F_x(r \cdot e(t))`. -/
 private theorem coe_radial_ae_eq (hr : |r| < 1) :
     (x.radial r : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) =ᵐ[AddCircle.haarAddCircle]
       fun t => x.diskFunction (r * AddCircle.toCircle t) := by
@@ -265,7 +270,7 @@ private theorem coe_radial_ae_eq (hr : |r| < 1) :
     natCast_zsmul, AddCircle.toCircle_nsmul, Circle.coe_pow]
   ring
 
-/-- The radial dilations converge to the Hardy function as `r → 1⁻`. -/
+/-- The radial dilations converge to the Hardy function as $`r \to 1^-`. -/
 private theorem tendsto_radial : Tendsto x.radial (𝓝[<] 1) (𝓝 x) := by
   have hev : ∀ᶠ r in 𝓝[<] (1 : ℝ), 0 ≤ r ∧ r < 1 :=
     eventually_of_mem (Ioo_mem_nhdsLT (by norm_num : (0 : ℝ) < 1)) fun r hr => ⟨hr.1.le, hr.2⟩
@@ -305,8 +310,8 @@ private theorem tendsto_radial : Tendsto x.radial (𝓝[<] 1) (𝓝 x) := by
   have hroot := hsq.sqrt
   simpa only [Real.sqrt_zero, Real.sqrt_sq (norm_nonneg _)] using hroot
 
-/-- The circle restrictions `t ↦ F_x (r * e (t))` of the disk function converge to the boundary
-function `x` in `L²` as `r → 1⁻`. -/
+/-- The circle restrictions $`t \mapsto F_x(r \cdot e(t))` of the disk function converge to the
+boundary function {lean}`x` in $`L^2` as $`r \to 1^-`. -/
 theorem tendsto_eLpNorm_diskFunction_sub :
     Tendsto (fun r : ℝ => eLpNorm (fun t => x.diskFunction (r * AddCircle.toCircle t) -
       (x : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) t) 2 AddCircle.haarAddCircle)
@@ -347,8 +352,8 @@ theorem tendsto_circleAverage_norm_sq_diskFunction :
       simpa only [add_zero] using AddCircle.integral_haarAddCircle_comp_toCircle
         (T := 1) (fun w ↦ ‖x.diskFunction w‖ ^ 2) 0 r
 
-/-- A Hardy function is determined by its disk function: `F_x` vanishes on the open unit disk
-exactly when `x = 0`. -/
+/-- A Hardy function is determined by its disk function: $`F_x` vanishes on the open unit disk
+exactly when $`x = 0`. -/
 theorem eqOn_diskFunction_zero_iff : Set.EqOn x.diskFunction 0 (Metric.ball 0 1) ↔ x = 0 := by
   refine ⟨fun h ↦ ?_, ?_⟩
   · -- The squared circle means of `F_x` vanish, and they converge to `‖x‖ ^ 2`.

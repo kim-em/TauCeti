@@ -20,39 +20,44 @@ import TauCeti.Analysis.Complex.AmplitudeTransport
 import TauCeti.Analysis.Matrix.ComplexSymmetricCongruence
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.MeasureTheory.Integral.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary phase for holomorphic phases
 
-The main result `TauCeti.stationaryPhase_leadingTerm` is the leading term of the method of
-stationary phase for a holomorphic phase, in the `2n` real coordinates of `ℂⁿ`. Let `g` be
-holomorphic on `ball x₀ (2 * r)` and bounded there by `Λ`, with a critical point `x₀` and the
-gradient lower bound `‖x - x₀‖ ≤ Λ * ‖∇g x‖` on `closedBall x₀ r`. Then the Hessian `H` of `g` at
-`x₀` is nondegenerate, and for every `C^(2n+2)` amplitude `a` supported in `closedBall x₀ r` with
-derivatives bounded by `S`,
+The main result {forward}`TauCeti.stationaryPhase_leadingTerm` is the leading term of the method of
+stationary phase for a holomorphic phase, in the $`2n` real coordinates of $`\mathbb{C}^n`. Let $`g`
+be holomorphic on $`\operatorname{ball}(x_0, 2 \cdot r)` and bounded there by $`\Lambda`, with a
+critical point $`x_0` and the gradient lower bound $`\|x - x_0\| \le \Lambda \cdot \|\nabla g(x)\|`
+on $`\operatorname{closedBall}(x_0, r)`. Then the Hessian $`H` of $`g` at $`x_0` is nondegenerate,
+and for every $`C^{2n+2}` amplitude $`a` supported in $`\operatorname{closedBall}(x_0, r)` with
+derivatives bounded by $`S`,
 
-`(‖β‖ / 2π) ^ n • ∫ exp (i * Re (β * g x / t)) • a x dx`
-`  = exp (i * Re (β * g x₀ / t)) * (‖t‖ ^ n / ‖det H‖) • a x₀ + O(S * ‖t‖ ^ (n + 1))`,
+$`\left(\frac{\|\beta\|}{2\pi}\right)^n \cdot \int \exp\left(i \cdot \operatorname{Re}\left(\frac{\beta \cdot g(x)}{t}\right)\right) \cdot a(x) \, dx`
+$`= \exp\left(i \cdot \operatorname{Re}\left(\frac{\beta \cdot g(x_0)}{t}\right)\right) \cdot \frac{\|t\|^n}{\|\det H\|} \cdot a(x_0) + O(S \cdot \|t\|^{n + 1})`,
 
-with a constant depending only on `n`, `β`, `r` and `Λ`.
+with a constant depending only on $`n`, $`\beta`, $`r` and $`\Lambda`.
 
-The proof first treats the centered phase `Im g / s` with `x₀ = 0`
-(`exists_norm_integral_stationaryPhase_centered`). A cutoff splits the amplitude into a part near
-the critical point and a part away from it. Near the critical point, the Taylor matrix of the phase
-(`TauCeti.exists_bounded_analytic_taylor_matrix`), the quadratic chart and normalization
-(`TauCeti.exists_bounded_analytic_quadratic_chart`,
-`TauCeti.exists_bounded_complex_quadratic_normalization`), the inverse chart
-(`TauCeti.exists_bounded_analytic_inverse_chart`) and the transport of the amplitude
-(`TauCeti.exists_bounded_transported_amplitude`) reduce the integral to the quadratic model
-(`TauCeti.exists_norm_integral_sum_sq_sub_le`). Away from the critical point, the gradient bound
-makes the phase nonstationary (`TauCeti.norm_le_mul_norm_fderiv_re_of_norm_le_gradient`), and
-integration by parts (`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`) bounds the
-integral by `O(|s| ^ (n + 1))`. The general theorem follows by translating `x₀` to `0` and
-rotating `β * g / t` into this form.
+The proof first treats the centered phase $`\operatorname{Im} g / s` with $`x_0 = 0`
+({forward}`TauCeti.exists_norm_integral_stationaryPhase_centered`). A cutoff splits the amplitude
+into a part near the critical point and a part away from it. Near the critical point, the Taylor
+matrix of the phase ({name}`TauCeti.exists_bounded_analytic_taylor_matrix`), the quadratic chart and
+normalization ({name}`TauCeti.exists_bounded_analytic_quadratic_chart`,
+{name}`TauCeti.exists_bounded_complex_quadratic_normalization`), the inverse chart
+({name}`TauCeti.exists_bounded_analytic_inverse_chart`) and the transport of the amplitude
+({name}`TauCeti.exists_bounded_transported_amplitude`) reduce the integral to the quadratic model
+({name}`TauCeti.exists_norm_integral_sum_sq_sub_le`). Away from the critical point, the gradient
+bound makes the phase nonstationary
+({name}`TauCeti.norm_le_mul_norm_fderiv_re_of_norm_le_gradient`), and integration by parts
+({name}`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`) bounds the integral by
+$`O(|s|^{n + 1})`. The general theorem follows by translating $`x_0` to $`0` and rotating
+$`\beta \cdot g / t` into this form.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 7.7.5.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 7.7.5.
 -/
 
 public section
@@ -355,9 +360,9 @@ private theorem norm_stationaryPhase_rescale {V : Type u} [NormedAddCommGroup V]
 
 /-- The uniform leading term for a holomorphic phase with an isolated critical point.
 The measure is Lebesgue measure on the complex coordinates, multiplied by
-`(‖β‖ / (2 * Real.pi)) ^ n`.
+{lean}`(‖β‖ / (2 * Real.pi)) ^ n`.
 
-The proof follows L. Hörmander, *The Analysis of Linear Partial Differential Operators I*,
+The proof follows L. Hörmander, _The Analysis of Linear Partial Differential Operators I_,
 Theorem 7.7.5. -/
 theorem stationaryPhase_leadingTerm (n : ℕ) {β : ℂ} (hβ : β ≠ 0) {r Λ : ℝ} (hr : 0 < r) :
     ∃ C : ℝ, ∀ (x₀ : Fin n → ℂ) (g : (Fin n → ℂ) → ℂ),

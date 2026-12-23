@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.ExteriorPower.Incidence
 public import Mathlib.Analysis.Normed.Module.Normalize
 
+set_option doc.verso true
+
 /-!
 # Unit representatives of the top exterior line
 
@@ -19,7 +21,7 @@ allowed, the condition becomes absolute determinant one.
 
 ## References
 
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Ph.D. thesis,
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Ph.D. thesis,
   Tata Institute of Fundamental Research, 1994, Notations 1.13 and 2.17,
   and Theorem 2.23.
 -/
@@ -36,7 +38,7 @@ variable {V E : Type*} [AddCommGroup V] [Module ℝ V]
   {L : (⋀[ℝ]^(finrank ℝ D) V) →ₗ[ℝ] E}
   {p q : ⋀[ℝ]^(finrank ℝ D) V}
 
-/-- A choice of orientation of the top exterior line, with length measured by `L`. -/
+/-- A choice of orientation of the top exterior line, with length measured by {lean}`L`. -/
 structure IsUnitTopWedge (D : Submodule ℝ V) [FiniteDimensional ℝ D]
     (L : (⋀[ℝ]^(finrank ℝ D) V) →ₗ[ℝ] E) (p : ⋀[ℝ]^(finrank ℝ D) V) : Prop where
   /-- The vector lies on the top exterior line. -/

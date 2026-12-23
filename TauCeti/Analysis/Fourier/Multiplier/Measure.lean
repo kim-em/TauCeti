@@ -15,26 +15,28 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 
+set_option doc.verso true
+
 /-!
 # Fourier–Stieltjes multipliers
 
 Convolution with an integrable complex density against a positive measure acts on the inverse
-Fourier image of integrable frequency data by its Fourier–Stieltjes symbol. For `1 ≤ p ≤ ∞`,
-the `Lᵖ` seminorm of the inverse transform of the symbol times the datum is bounded by the
-integral of the absolute value of the density times the `Lᵖ` seminorm of the inverse transform
-of the datum. Taking the polar density of a finite complex measure gives its total variation
-as the bound. At exponent one this bound is sharp on every nonzero complex Banach
-fibre: the multiplier norm is exactly total variation. The lower bound tests the adjoint on
-Schwartz functions and uses their uniform density in C₀ and the Riesz representation norm.
+Fourier image of integrable frequency data by its Fourier–Stieltjes symbol. For
+$`1 \le p \le \infty`, the $`L^p` seminorm of the inverse transform of the symbol times the datum is
+bounded by the integral of the absolute value of the density times the $`L^p` seminorm of the
+inverse transform of the datum. Taking the polar density of a finite complex measure gives its total
+variation as the bound. At exponent one this bound is sharp on every nonzero complex Banach fibre:
+the multiplier norm is exactly total variation. The lower bound tests the adjoint on Schwartz
+functions and uses their uniform density in C₀ and the Riesz representation norm.
 
-The Fourier character is `exp(-2πi⟪y, ξ⟫)`. No spatial integrability assumption is needed on the
-inverse Fourier input. The convolution identity uses Mathlib’s
-`VectorFourier.integral_fourierIntegral_smul_eq_flip`; the estimate uses Minkowski’s integral
+The Fourier character is $`\exp(-2\pi i \langle y, \xi \rangle)`. No spatial integrability
+assumption is needed on the inverse Fourier input. The convolution identity uses Mathlib’s
+{name}`VectorFourier.integral_fourierIntegral_smul_eq_flip`; the estimate uses Minkowski’s integral
 inequality and translation invariance.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   §§5.2–5.3.
 -/
 
@@ -79,9 +81,9 @@ theorem integral_smul_fourierInv_eq (hk : Integrable k μ) (hv : Integrable v) (
       filter_upwards [] with ξ
       exact smul_comm _ _ _
 
-/-- For integrable frequency data and `1 ≤ p ≤ ∞`, the `Lᵖ` seminorm of the inverse
+/-- For integrable frequency data and $`1 \le p \le \infty`, the $`L^p` seminorm of the inverse
 transform of the density's Fourier–Stieltjes symbol times the datum is bounded by
-`∫⁻ y, ‖k y‖ₑ ∂μ` times the `Lᵖ` seminorm of the inverse transform of the datum. -/
+{lean}`∫⁻ y, ‖k y‖ₑ ∂μ` times the $`L^p` seminorm of the inverse transform of the datum. -/
 theorem eLpNorm_fourierInv_integral_smul_le (hk : Integrable k μ) (hv : Integrable v)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (𝓕⁻ (fun ξ ↦ (∫ y, 𝐞 (-⟪y, ξ⟫) • k y ∂μ) • v ξ)) p volume ≤
@@ -131,9 +133,9 @@ theorem integral_fourierInv_eq (η : ComplexMeasure V) (hv : Integrable v) (x : 
     ComplexMeasure.fourier_eq_integral] using
     TauCeti.integral_smul_fourierInv_eq (VectorMeasure.integrable_scalarRNDeriv η η.variation) hv x
 
-/-- For integrable frequency data and `1 ≤ p ≤ ∞`, multiplication by a finite complex
-measure's Fourier–Stieltjes transform bounds the inverse transform's `Lᵖ` seminorm by total
-variation times the input inverse transform's `Lᵖ` seminorm. -/
+/-- For integrable frequency data and $`1 \le p \le \infty`, multiplication by a finite complex
+measure's Fourier–Stieltjes transform bounds the inverse transform's $`L^p` seminorm by total
+variation times the input inverse transform's $`L^p` seminorm. -/
 theorem eLpNorm_fourierInv_smul_le (η : ComplexMeasure V) (hv : Integrable v)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (𝓕⁻ (fun ξ ↦ η.fourier ξ • v ξ)) p volume ≤
@@ -223,7 +225,7 @@ theorem variation_le_of_fourierMultiplierBound_one (μ : ComplexMeasure V) {C : 
     ENNReal.ofReal_coe_nnreal] using ENNReal.ofReal_le_ofReal hnorm
 
 /-- The Fourier–Stieltjes symbol of a finite complex measure has multiplier bound its
-mass of total variation, for every complex Banach fibre and every `1 ≤ p ≤ ∞`. -/
+mass of total variation, for every complex Banach fibre and every $`1 \le p \le \infty`. -/
 theorem fourierMultiplierBound_fourier (μ : ComplexMeasure V) {p : ℝ≥0∞} (hp : 1 ≤ p) :
     TauCeti.FourierMultiplierBound p (fun ξ ↦ μ.fourier ξ • ContinuousLinearMap.id ℂ X)
       (μ.variation Set.univ).toNNReal := by

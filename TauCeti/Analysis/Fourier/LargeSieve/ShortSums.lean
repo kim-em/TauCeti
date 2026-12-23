@@ -14,6 +14,8 @@ import TauCeti.Analysis.Fourier.Interval
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.MeasureTheory.Integral.SlidingWindow
 
+set_option doc.verso true
+
 /-!
 # Gallagher's short-sum mean-square inequality
 
@@ -24,7 +26,7 @@ applied to a sum of translates of an interval indicator.
 
 ## References
 
-* P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11 (1970),
+* P. X. Gallagher, _A large sieve density estimate near σ = 1_, Invent. Math. 11 (1970),
   329–339, Lemma 1.
 -/
 
@@ -35,9 +37,9 @@ open scoped FourierTransform RealInnerProductSpace
 
 namespace Finset
 
-/-- Gallagher's mean-square inequality for exponential sums with arbitrary real frequencies.
-The window radius `r` is nonnegative, the band satisfies `2π T r ≤ 1/2`, and the short sum at
-`x` uses precisely the frequencies in `[x - r, x + r)`. -/
+/-- Gallagher's mean-square inequality for exponential sums with arbitrary real frequencies. The
+window radius {lean}`r` is nonnegative, the band satisfies $`2\pi T r \le 1/2`, and the short sum at
+$`x` uses precisely the frequencies in $`[x - r, x + r)`. -/
 theorem mul_setIntegral_norm_sum_fourierChar_sq_le_integral_norm_sum_filter_sq {ι : Type*}
     (s : Finset ι) (a : ι → ℂ) (freq : ι → ℝ) {r T : ℝ} (hr : 0 ≤ r)
     (hT : 2 * Real.pi * T * r ≤ 1 / 2) :
@@ -81,8 +83,8 @@ theorem mul_setIntegral_norm_sum_fourierChar_sq_le_integral_norm_sum_filter_sq {
   exact Real.le_norm_fourier_indicator_Ioc (hband.trans hT)
 
 /-- Gallagher's inequality for a Dirichlet polynomial. The short sums range over integers in
-multiplicative intervals with endpoint ratio `exp (4πr)`. The index `0` contributes nothing to
-the left integral because its complex power vanishes away from `t = 0`, and nothing to the
+multiplicative intervals with endpoint ratio $`\exp(4\pi r)`. The index $`0` contributes nothing to
+the left integral because its complex power vanishes away from $`t = 0`, and nothing to the
 right integral because both endpoints of every window are positive. -/
 theorem mul_setIntegral_norm_sum_cpow_sq_le_integral_norm_sum_filter_sq
     (s : Finset ℕ) (a : ℕ → ℂ) {r T : ℝ} (hr : 0 ≤ r)

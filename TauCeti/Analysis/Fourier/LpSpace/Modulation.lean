@@ -10,39 +10,47 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modulation in L²
 
-Multiplying a square-integrable function by the character `x ↦ exp(2πi ⟪v, x⟫)` translates its
-`L²` Fourier transform by `v`. This is the dual of
-`MeasureTheory.Lp.coeFn_fourier_translateLp`, which turns translation into modulation, and it
-follows from it because the inverse Fourier transform on `L²` is the reflected Fourier transform
-(`MeasureTheory.Lp.coeFn_fourierInv`).
+Multiplying a square-integrable function by the character
+$`x \mapsto \exp(2\pi i \langle v, x\rangle)` translates its $`L^2` Fourier transform by $`v`. This
+is the dual of {name}`MeasureTheory.Lp.coeFn_fourier_translateLp`, which turns translation into
+modulation, and it follows from it because the inverse Fourier transform on $`L^2` is the reflected
+Fourier transform ({name}`MeasureTheory.Lp.coeFn_fourierInv`).
 
-The modulations `ζ ↦ 𝐞 ⟪ζ, y⟫ • g ζ` of a function `g` by the plane waves of frequency `y` form a
-family of elements of `L²` that is as smooth in `y` as `g` has square-integrable moments: if
-`ζ ↦ ‖ζ‖ ^ k • g ζ` is square integrable for every `k ≤ j`, the family is `C^j`, its derivative in
-the direction `h` being the modulation of `ζ ↦ 2πi ⟪ζ, h⟫ g ζ`. On the Fourier side these are the
-translates of the inverse Fourier transform of `g`; for `g = ⟨ζ⟩ ^ (-s)` they represent the point
-masses `δ_{-y}` in the Sobolev space `H^{-s}`, whose smoothness in `y` this expresses.
+The modulations $`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot g(\zeta)` of a function
+$`g` by the plane waves of frequency $`y` form a family of elements of $`L^2` that is as smooth in
+$`y` as $`g` has square-integrable moments: if $`\zeta \mapsto \|\zeta\|^k \cdot g \zeta` is square
+integrable for every $`k \le j`, the family is $`C^j`, its derivative in the direction $`h` being
+the modulation of $`\zeta \mapsto 2\pi i \langle \zeta, h\rangle g(\zeta)`. On the Fourier side
+these are the translates of the inverse Fourier transform of $`g`; for
+$`g = \langle\zeta\rangle^{-s}` they represent the point masses $`\delta_{-y}` in the Sobolev space
+$`H^{-s}`, whose smoothness in $`y` this expresses.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.fourier_eq_translateLp_of_ae_eq_fourierChar_smul`: if `g` is almost
-  everywhere `x ↦ exp(2πi ⟪v, x⟫) • f x`, then `𝓕 g = 𝓕 f (· - v)` in `L²`.
-* `MeasureTheory.Lp.continuous_of_ae_eq_fourierChar_inner_smul`,
-  `MeasureTheory.Lp.hasFDerivAt_of_ae_eq_fourierChar_inner_smul`: the modulations of `g` are
-  continuous in the frequency, and differentiable when `‖ζ‖ • g ζ` is square integrable.
-* `MeasureTheory.Lp.fderivModulation`,
-  `MeasureTheory.Lp.hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul`: the derivative
-  of the modulations, sending a direction `h` to the modulation of `ζ ↦ 2πi ⟪ζ, h⟫ g ζ`.
-* `MeasureTheory.Lp.contDiff_of_ae_eq_fourierChar_inner_smul`: the modulations of `g` are `C^j` in
-  the frequency when the first `j` moments of `g` are square integrable.
+* {forward}`MeasureTheory.Lp.fourier_eq_translateLp_of_ae_eq_fourierChar_smul`: if $`g` is almost
+  everywhere $`x \mapsto \exp(2\pi i \langle v, x\rangle) \cdot f(x)`, then
+  $`\mathcal{F} g = \mathcal{F} f (\cdot - v)` in $`L^2`.
+* {forward}`MeasureTheory.Lp.continuous_of_ae_eq_fourierChar_inner_smul`,
+  {forward}`MeasureTheory.Lp.hasFDerivAt_of_ae_eq_fourierChar_inner_smul`: the modulations of $`g`
+  are continuous in the frequency, and differentiable when $`\|\zeta\| \cdot g \zeta` is square
+  integrable.
+* {forward}`MeasureTheory.Lp.fderivModulation`,
+  {forward}`MeasureTheory.Lp.hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul`: the
+  derivative of the modulations, sending a direction $`h` to the modulation of
+  $`\zeta \mapsto 2\pi i \langle \zeta, h\rangle g(\zeta)`.
+* {forward}`MeasureTheory.Lp.contDiff_of_ae_eq_fourierChar_inner_smul`: the modulations of $`g` are
+  $`C^j` in the frequency when the first $`j` moments of $`g` are square integrable.
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I.
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I.
 -/
 
 public section
@@ -58,9 +66,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- **Modulation is translation on the Fourier side.** For `f ∈ L²`, if `g` is almost everywhere
-the modulation `x ↦ exp(2πi ⟪v, x⟫) • f x`, then the `L²` Fourier transform of `g` is the
-translate `ξ ↦ 𝓕 f (ξ - v)`. -/
+/-- *Modulation is translation on the Fourier side.* For $`f \in L^2`, if {lean}`g` is almost
+everywhere the modulation $`x \mapsto \exp(2\pi i \langle v, x\rangle) \cdot f(x)`, then the $`L^2`
+Fourier transform of {lean}`g` is the translate $`\xi \mapsto \mathcal{F} f (\xi - v)`. -/
 theorem fourier_eq_translateLp_of_ae_eq_fourierChar_smul {f g : Lp F 2 (volume : Measure E)}
     {v : E} (hg : g =ᵐ[volume] fun x ↦ (𝐞 (inner ℝ v x) : ℂ) • f x) :
     (𝓕 g : Lp F 2 (volume : Measure E)) = volume.translateLp 2 (-v) (𝓕 f) := by
@@ -80,8 +88,8 @@ section Smooth
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E]
   [OpensMeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℂ F] {μ : Measure E}
 
-/-- The modulations `ζ ↦ 𝐞 ⟪ζ, y⟫ • g ζ` of a square-integrable function `g` depend continuously
-on the frequency `y` in `L²`. -/
+/-- The modulations $`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot g(\zeta)` of a
+square-integrable function {lean}`g` depend continuously on the frequency $`y` in $`L^2`. -/
 theorem continuous_of_ae_eq_fourierChar_inner_smul {g : E → F} (hg : MemLp g 2 μ)
     {u : E → Lp F 2 μ} (hu : ∀ y, u y =ᵐ[μ] fun ζ ↦ (𝐞 ⟪ζ, y⟫ : ℂ) • g ζ) : Continuous u := by
   refine continuous_iff_continuousAt.2 fun y ↦ ?_
@@ -100,9 +108,11 @@ theorem continuous_of_ae_eq_fourierChar_inner_smul {g : E → F} (hg : MemLp g 2
   · filter_upwards [hu y', hu y] with ζ h1 h2
     simp [h1, h2]
 
-/-- **The derivative of the modulations.** If `g` and `ζ ↦ ‖ζ‖ • g ζ` are square integrable, the
-modulations `ζ ↦ 𝐞 ⟪ζ, y⟫ • g ζ` are differentiable in `L²`, with derivative in the direction `h`
-the modulation of `ζ ↦ 2πi ⟪ζ, h⟫ g ζ`. -/
+/-- *The derivative of the modulations.* If {lean}`g` and $`\zeta \mapsto \|\zeta\| \cdot g \zeta`
+are square integrable, the modulations
+$`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot g(\zeta)` are differentiable in $`L^2`,
+with derivative in the direction $`h` the modulation of
+$`\zeta \mapsto 2\pi i \langle \zeta, h\rangle g(\zeta)`. -/
 theorem hasFDerivAt_of_ae_eq_fourierChar_inner_smul {g : E → F} (hg : MemLp g 2 μ)
     (hg₁ : MemLp (fun ζ ↦ ‖ζ‖ • g ζ) 2 μ)
     {u : E → Lp F 2 μ} (hu : ∀ y, u y =ᵐ[μ] fun ζ ↦ (𝐞 ⟪ζ, y⟫ : ℂ) • g ζ)
@@ -159,10 +169,11 @@ theorem hasFDerivAt_of_ae_eq_fourierChar_inner_smul {g : E → F} (hg : MemLp g 
       simp [hr, Complex.real_smul]
     · simp
 
-/-- The derivative at `y` of the modulations of `g`: the continuous linear map sending a direction
-`h` to the modulation `ζ ↦ 𝐞 ⟪ζ, y⟫ • (2πi ⟪ζ, h⟫ g ζ)` in `L²`, as in
-`hasFDerivAt_of_ae_eq_fourierChar_inner_smul`. Its values are described almost everywhere by
-`MeasureTheory.Lp.coeFn_fderivModulation`. -/
+/-- The derivative at {lean}`y` of the modulations of {lean}`g`: the continuous linear map sending a
+direction $`h` to the modulation
+$`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot (2\pi i \langle \zeta, h\rangle g(\zeta))`
+in $`L^2`, as in {name}`hasFDerivAt_of_ae_eq_fourierChar_inner_smul`. Its values are described
+almost everywhere by {forward}`MeasureTheory.Lp.coeFn_fderivModulation`. -/
 noncomputable def fderivModulation [FiniteDimensional ℝ E] {g : E → F}
     (hg : ∀ h, MemLp (fun ζ ↦ (⟪ζ, h⟫ * (2 * π * Complex.I) : ℂ) • g ζ) 2 μ) (y : E) :
     E →L[ℝ] Lp F 2 μ :=
@@ -183,17 +194,20 @@ noncomputable def fderivModulation [FiniteDimensional ℝ E] {g : E → F}
         congr 1
         ring }
 
-/-- The derivative `fderivModulation hg y` sends a direction `h` to the class of the modulation
-`ζ ↦ 𝐞 ⟪ζ, y⟫ • (2πi ⟪ζ, h⟫ g ζ)`. -/
+/-- The derivative {lean}`fderivModulation hg y` sends a direction {lean}`h` to the class of the
+modulation
+$`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot (2\pi i \langle \zeta, h\rangle g(\zeta))`.
+-/
 theorem coeFn_fderivModulation [FiniteDimensional ℝ E] {g : E → F}
     (hg : ∀ h, MemLp (fun ζ ↦ (⟪ζ, h⟫ * (2 * π * Complex.I) : ℂ) • g ζ) 2 μ) (y h : E) :
     fderivModulation hg y h =ᵐ[μ] fun ζ ↦
       (𝐞 ⟪ζ, y⟫ : ℂ) • ((⟪ζ, h⟫ * (2 * π * Complex.I) : ℂ) • g ζ) :=
   ((memLp_top_fourierChar_inner y).smul (hg h)).coeFn_toLp
 
-/-- **The derivative of the modulations**, in terms of `fderivModulation`. If `g` and
-`ζ ↦ ‖ζ‖ • g ζ` are square integrable, the modulations `ζ ↦ 𝐞 ⟪ζ, y⟫ • g ζ` have derivative
-`fderivModulation hgh y` at `y` in `L²`. -/
+/-- *The derivative of the modulations*, in terms of {name}`fderivModulation`. If {lean}`g` and
+$`\zeta \mapsto \|\zeta\| \cdot g \zeta` are square integrable, the modulations
+$`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot g(\zeta)` have derivative
+{lean}`fderivModulation hgh y` at {lean}`y` in $`L^2`. -/
 theorem hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul [FiniteDimensional ℝ E]
     {g : E → F} (hg : MemLp g 2 μ) (hg₁ : MemLp (fun ζ ↦ ‖ζ‖ • g ζ) 2 μ)
     (hgh : ∀ h, MemLp (fun ζ ↦ (⟪ζ, h⟫ * (2 * π * Complex.I) : ℂ) • g ζ) 2 μ)
@@ -201,11 +215,12 @@ theorem hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul [FiniteDime
     HasFDerivAt u (fderivModulation hgh y) y :=
   hasFDerivAt_of_ae_eq_fourierChar_inner_smul hg hg₁ hu (coeFn_fderivModulation hgh y)
 
-/-- **Plane-wave modulations are smooth in `L²`.** Let `g` be a function whose moments
-`ζ ↦ ‖ζ‖ ^ k • g ζ`, `k ≤ j`, are square integrable. Then a family `u` of elements of `L²` that is
-almost everywhere the modulation `ζ ↦ 𝐞 ⟪ζ, y⟫ • g ζ` of `g` by the plane wave of frequency `y`
-is `C^j` in `y`. Its derivative is `MeasureTheory.Lp.fderivModulation`, by
-`MeasureTheory.Lp.hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul`. -/
+/-- *Plane-wave modulations are smooth in $`L^2`.* Let {lean}`g` be a function whose moments
+$`\zeta \mapsto \|\zeta\|^k \cdot g \zeta`, $`k \le j`, are square integrable. Then a family
+{lean}`u` of elements of $`L^2` that is almost everywhere the modulation
+$`\zeta \mapsto \mathbf{e}(\langle \zeta, y\rangle) \cdot g(\zeta)` of {lean}`g` by the plane wave
+of frequency $`y` is $`C^j` in $`y`. Its derivative is {name}`MeasureTheory.Lp.fderivModulation`, by
+{name}`MeasureTheory.Lp.hasFDerivAt_fderivModulation_of_ae_eq_fourierChar_inner_smul`. -/
 theorem contDiff_of_ae_eq_fourierChar_inner_smul [FiniteDimensional ℝ E] {j : ℕ} {g : E → F}
     (hg : ∀ k ≤ j, MemLp (fun ζ ↦ ‖ζ‖ ^ k • g ζ) 2 μ) {u : E → Lp F 2 μ}
     (hu : ∀ y, u y =ᵐ[μ] fun ζ ↦ (𝐞 ⟪ζ, y⟫ : ℂ) • g ζ) : ContDiff ℝ j u := by

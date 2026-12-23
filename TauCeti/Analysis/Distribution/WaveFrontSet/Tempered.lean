@@ -13,38 +13,43 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Analysis.Sobolev.BesselPotential.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wave front sets of tempered distributions
 
-A tempered distribution `S` on `E` restricts to a distribution on every open set `Ω`
-(`TemperedDistribution.toDistribution`), so it has a wave front set. Its localized Fourier
-transform with a cutoff `φ` is the value `S (φ e_η)` of `S` on the modulated cutoff
-`φ e_η`, `e_η x = 𝐞 (-⟪x, η⟫)` (`TemperedDistribution.localFourier_toDistribution`).
+A tempered distribution $`S` on $`E` restricts to a distribution on every open set $`\Omega`
+({name}`TemperedDistribution.toDistribution`), so it has a wave front set. Its localized Fourier
+transform with a cutoff $`\varphi` is the value $`S(\varphi e_{\eta})` of $`S` on the modulated
+cutoff $`\varphi e_{\eta}`, $`e_{\eta}(x) = \mathbf{e}(-\langle x, \eta\rangle)`
+({forward}`TemperedDistribution.localFourier_toDistribution`).
 
-For an element `u` of the Bessel-potential space `H^s` this value decays like `⟨η⟩ ^ (-s)`: the
-Fourier transform of `φ e_η` is the translate `𝓕 φ (· + η)`
-(`TestFunction.fourier_fourierAtomMulSchwartzMap`), so by Peetre's inequality the
-`H^{-s}` norm of `φ e_η` is at most a constant times `⟨η⟩ ^ (-s)`, and `u` pairs `H^s` with
-`H^{-s}` (`TestFunction.exists_norm_toDistr_fourierAtomMulSchwartzMap_le`). In particular a
-tempered distribution lying in every `H^s` has empty wave front set
-(`TemperedDistribution.waveFrontSet_toDistribution_eq_empty`).
+For an element $`u` of the Bessel-potential space $`H^s` this value decays like
+$`\langle\eta\rangle^{-s}`: the Fourier transform of $`\varphi e_{\eta}` is the translate
+$`\mathcal{F} \varphi (\cdot + \eta)` ({name}`TestFunction.fourier_fourierAtomMulSchwartzMap`), so
+by Peetre's inequality the $`H^{-s}` norm of $`\varphi e_{\eta}` is at most a constant times
+$`\langle\eta\rangle^{-s}`, and $`u` pairs $`H^s` with $`H^{-s}`
+({forward}`TestFunction.exists_norm_toDistr_fourierAtomMulSchwartzMap_le`). In particular a tempered
+distribution lying in every $`H^s` has empty wave front set
+({forward}`TemperedDistribution.waveFrontSet_toDistribution_eq_empty`).
 
 ## Main results
 
-* `TemperedDistribution.localFourier_toDistribution`: the localized Fourier transform of the
-  restriction of `S` is `η ↦ S (φ e_η)`, with `φ e_η` the Schwartz function
-  `TestFunction.fourierAtomMulSchwartzMap`.
-* `TestFunction.exists_norm_toBesselPotentialSpaceCLM_fourierAtomMulSchwartzMap_le`:
-  `‖φ e_η‖_{H^{-s}} ≤ C ⟨η⟩ ^ (-s)`.
-* `TestFunction.exists_norm_toDistr_fourierAtomMulSchwartzMap_le`:
-  `‖u (φ e_η)‖ ≤ C ‖u‖_{H^s} ⟨η⟩ ^ (-s)`.
-* `TemperedDistribution.waveFrontSet_toDistribution_eq_empty`: a tempered distribution in every
-  `H^s` has empty wave front set.
+* {forward}`TemperedDistribution.localFourier_toDistribution`: the localized Fourier transform of
+  the restriction of $`S` is $`\eta \mapsto S(\varphi e_{\eta})`, with $`\varphi e_{\eta}` the
+  Schwartz function {name}`TestFunction.fourierAtomMulSchwartzMap`.
+* {forward}`TestFunction.exists_norm_toBesselPotentialSpaceCLM_fourierAtomMulSchwartzMap_le`:
+  $`\|\varphi e_{\eta}\|_{H^{-s}} \le C \langle\eta\rangle^{-s}`.
+* {forward}`TestFunction.exists_norm_toDistr_fourierAtomMulSchwartzMap_le`:
+  $`\|u (\varphi e_{\eta})\| \le C \|u\|_{H^s} \langle\eta\rangle^{-s}`.
+* {forward}`TemperedDistribution.waveFrontSet_toDistribution_eq_empty`: a tempered distribution in
+  every $`H^s` has empty wave front set.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.1.
 -/
 
@@ -59,8 +64,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Open
 
 namespace TemperedDistribution
 
-/-- **The localized Fourier transform of a restricted tempered distribution.** The localized
-Fourier transform of the restriction of `S` to `Ω`, with cutoff `φ`, is `η ↦ S (φ e_η)`. -/
+/-- *The localized Fourier transform of a restricted tempered distribution.* The localized Fourier
+transform of the restriction of {lean}`S` to {lean}`Ω`, with cutoff {lean}`φ`, is
+$`\eta \mapsto S(\varphi e_{\eta})`.
+-/
 @[simp]
 theorem localFourier_toDistribution (S : 𝓢'(E, ℂ)) (φ : 𝓓(Ω, ℂ)) (η : E) :
     (toDistribution Ω S).localFourier φ η = S (φ.fourierAtomMulSchwartzMap η) := by
@@ -75,9 +82,10 @@ namespace TestFunction
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **The `H^{-s}` norm of a modulated cutoff.** For a cutoff `φ` and an order `s`, the norm of
-`φ e_η` in the Bessel-potential space `H^{-s}` is at most `C ⟨η⟩ ^ (-s)`, by Peetre's inequality,
-since the Fourier transform of `φ e_η` is a translate of that of `φ`. -/
+/-- *The $`H^{-s}` norm of a modulated cutoff.* For a cutoff {lean}`φ` and an order {lean}`s`, the
+norm of $`\varphi e_{\eta}` in the Bessel-potential space $`H^{-s}` is at most
+$`C \langle\eta\rangle^{-s}`, by Peetre's inequality, since the Fourier transform of
+$`\varphi e_{\eta}` is a translate of that of {lean}`φ`. -/
 theorem exists_norm_toBesselPotentialSpaceCLM_fourierAtomMulSchwartzMap_le (s : ℝ) (φ : 𝓓(Ω, ℂ)) :
     ∃ C, 0 ≤ C ∧ ∀ η : E,
       ‖SchwartzMap.toBesselPotentialSpaceCLM (-s) 2 (φ.fourierAtomMulSchwartzMap η)‖ ≤
@@ -122,9 +130,10 @@ theorem exists_norm_toBesselPotentialSpaceCLM_fourierAtomMulSchwartzMap_le (s : 
         rw [hcs, ENNReal.toReal_mul, toReal_eNorm, Real.norm_of_nonneg (by positivity)]
         ring
 
-/-- **Decay of the localized Fourier transform on `H^s`.** For a cutoff `φ` and an order `s`
-there is a constant `C` with `‖u (φ e_η)‖ ≤ C ‖u‖ ⟨η⟩ ^ (-s)` for every `u ∈ H^s` and every
-frequency `η`. -/
+/-- *Decay of the localized Fourier transform on $`H^s`.* For a cutoff {lean}`φ` and an order
+{lean}`s` there is a constant $`C` with
+$`\|u (\varphi e_{\eta})\| \le C \|u\| \langle\eta\rangle^{-s}` for every $`u \in H^s` and every
+frequency $`\eta`. -/
 theorem exists_norm_toDistr_fourierAtomMulSchwartzMap_le (s : ℝ) (φ : 𝓓(Ω, ℂ)) :
     ∃ C, 0 ≤ C ∧ ∀ (u : H^{s}(E, ℂ)) (η : E),
       ‖u.toDistr (φ.fourierAtomMulSchwartzMap η)‖ ≤ C * ‖u‖ * (1 + ‖η‖ ^ 2) ^ (-s / 2) := by
@@ -146,8 +155,8 @@ namespace TemperedDistribution
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Tempered distributions in every `H^s` have empty wave front set.** If `S` lies in the
-Bessel-potential space `H^s` for every real `s`, its restriction to any open set is microlocally
+/-- *Tempered distributions in every $`H^s` have empty wave front set.* If {lean}`S` lies in the
+Bessel-potential space $`H^s` for every real $`s`, its restriction to any open set is microlocally
 smooth everywhere. -/
 theorem waveFrontSet_toDistribution_eq_empty {S : 𝓢'(E, ℂ)} (hS : ∀ s : ℝ, MemSobolev s 2 S) :
     (toDistribution Ω S).waveFrontSet = ∅ := by

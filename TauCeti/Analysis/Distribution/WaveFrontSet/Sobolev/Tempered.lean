@@ -23,90 +23,102 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
 import TauCeti.Analysis.Sobolev.BesselPotential.PrescribedFourier
 import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
 import TauCeti.MeasureTheory.Measure.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev regularity on Bessel-potential spaces
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`, and `φ` a complex test function on `Ω`. The localized Fourier transform
-`η ↦ T (φ e_η)` of `Distribution.localFourier`, with `e_η x = 𝐞 (-⟪x, η⟫)`, is the Fourier
-transform of the tempered distribution `φ T` of `Distribution.cutoffTempered`:
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`, and $`\varphi` a complex test function on $`\Omega`. The localized Fourier
+transform $`\eta \mapsto T(\varphi e_{\eta})` of {name}`Distribution.localFourier`, with
+$`e_{\eta}(x) = \mathbf{e}(-\langle x, \eta\rangle)`, is the Fourier transform of the tempered
+distribution $`\varphi T` of {name}`Distribution.cutoffTempered`:
 
-`𝓕 (φ T) ψ = ∫ ψ η • T (φ e_η) dη`
+$`\mathcal{F}(\varphi T)(\psi) = \int \psi(\eta) \cdot T(\varphi e_{\eta}) \, d\eta`
 
-for every Schwartz function `ψ` (`Distribution.fourier_cutoffTempered_apply`). For compactly
-supported `ψ`, `φ 𝓕ψ` is the integral `∫ ψ η • φ e_η dη` of test functions over the compact support
-of `ψ`, and `T` passes under that integral
-(`Distribution.complexPairing_eq_integral_of_continuous_iteratedFDeriv`). Both sides are tempered
-distributions in `ψ`, since the localized Fourier transform grows at most polynomially, and the
-compactly supported Schwartz functions are dense. Pairing with an inverse Fourier transform, this
-reads `∫ 𝓕⁻ f η T (φ e_η) dη = T (φ f)` for every Schwartz function `f`
-(`Distribution.integral_fourierInv_mul_localFourier`).
+for every Schwartz function $`\psi` ({forward}`Distribution.fourier_cutoffTempered_apply`). For
+compactly supported $`\psi`, $`\varphi \mathcal{F}\psi` is the integral
+$`\int \psi(\eta) \cdot \varphi e_{\eta} \, d\eta` of test functions over the compact support of
+$`\psi`, and $`T` passes under that integral
+({name}`Distribution.complexPairing_eq_integral_of_continuous_iteratedFDeriv`). Both sides are
+tempered distributions in $`\psi`, since the localized Fourier transform grows at most polynomially,
+and the compactly supported Schwartz functions are dense. Pairing with an inverse Fourier transform,
+this reads $`\int \mathcal{F}^- f(\eta) \, T(\varphi e_{\eta}) \, d\eta = T(\varphi f)` for every
+Schwartz function $`f` ({forward}`Distribution.integral_fourierInv_mul_localFourier`).
 
-Consequently the Fourier description of local Sobolev regularity used for the `H^s` wave front
-set agrees with Mathlib's Bessel-potential spaces: `φ T ∈ H^s`, in the sense of
-`TemperedDistribution.MemSobolev`, exactly when `η ↦ ⟨η⟩ ^ s T (φ e_η)` is square integrable
-(`Distribution.memSobolev_cutoffTempered_iff`). So `T` is `H^s` near `x` exactly when `φ T ∈ H^s`
-for a cutoff `φ` with `φ x ≠ 0`, and then for every cutoff supported in a neighbourhood of `x`;
-and every `φ T` lies in some `H^s`. This transfers estimates on the Bessel-potential spaces `H^s`,
-such as the mapping properties of pseudodifferential operators, to distributions on open sets.
+Consequently the Fourier description of local Sobolev regularity used for the $`H^s` wave front set
+agrees with Mathlib's Bessel-potential spaces: $`\varphi T \in H^s`, in the sense of
+{name}`TemperedDistribution.MemSobolev`, exactly when
+$`\eta \mapsto \langle\eta\rangle^s T(\varphi e_{\eta})` is square integrable
+({forward}`Distribution.memSobolev_cutoffTempered_iff`). So $`T` is $`H^s` near $`x` exactly when
+$`\varphi T \in H^s` for a cutoff $`\varphi` with $`\varphi x \ne 0`, and then for every cutoff
+supported in a neighbourhood of $`x`; and every $`\varphi T` lies in some $`H^s`. This transfers
+estimates on the Bessel-potential spaces $`H^s`, such as the mapping properties of
+pseudodifferential operators, to distributions on open sets.
 
-Local regularity also gives global regularity of cut-off distributions: if `T` is `H^s` near every
-point of the support of `φ`, then `φ T ∈ H^s`
-(`Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt`). Indeed a partition of
-unity splits `φ` into finitely many test functions, each supported in a neighbourhood on which every
-cutoff gives an `H^s` product. So the distributions with empty `H^s` singular support are exactly
-those of `H^s_loc(Ω)`, all of whose cut-offs lie in `H^s`.
+Local regularity also gives global regularity of cut-off distributions: if $`T` is $`H^s` near every
+point of the support of $`\varphi`, then $`\varphi T \in H^s`
+({forward}`Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt`). Indeed a partition
+of unity splits $`\varphi` into finitely many test functions, each supported in a neighbourhood on
+which every cutoff gives an $`H^s` product. So the distributions with empty $`H^s` singular support
+are exactly those of $`H^s_{\mathrm{loc}}(\Omega)`, all of whose cut-offs lie in $`H^s`.
 
-A tempered distribution `u` is a distribution on `Ω` by restriction
-(`TemperedDistribution.toDistribution`), and then `φ u` is its product with the test function `φ`.
-So for tempered distributions, being `H^s` near a point is a statement about the products `φ u`;
-an element of `H^s` is `H^s` near every point; and a tempered distribution with compact support
-lies in `H^s` exactly when it is `H^s` near every point of its support
-(`TemperedDistribution.memSobolev_iff_sobolevSingularSupport_toDistribution_eq_empty`). This is
-how regularity of a tempered distribution near each point, as a pseudodifferential operator or
-elliptic regularity argument provides it, assembles into membership of a Bessel-potential space.
+A tempered distribution $`u` is a distribution on $`\Omega` by restriction
+({name}`TemperedDistribution.toDistribution`), and then $`\varphi u` is its product with the test
+function $`\varphi`. So for tempered distributions, being $`H^s` near a point is a statement about
+the products $`\varphi u`; an element of $`H^s` is $`H^s` near every point; and a tempered
+distribution with compact support lies in $`H^s` exactly when it is $`H^s` near every point of its
+support
+({forward}`TemperedDistribution.memSobolev_iff_sobolevSingularSupport_toDistribution_eq_empty`).
+This is how regularity of a tempered distribution near each point, as a pseudodifferential operator
+or elliptic regularity argument provides it, assembles into membership of a Bessel-potential space.
 
 ## Main results
 
-* `Distribution.fourier_cutoffTempered_apply`: the Fourier transform of `φ T` is the localized
-  Fourier transform of `T`.
-* `Distribution.integral_fourierInv_mul_localFourier`: pairing the localized Fourier transform
-  with `𝓕⁻ f` recovers `T (φ f)`.
-* `Distribution.smulLeftCLM_fourier_cutoffTempered_eq`,
-  `Distribution.memSobolev_cutoffTempered_iff`: `φ T ∈ H^s` exactly when the weighted localized
-  Fourier transform is square integrable, and it then represents the weighted Fourier transform of
-  `φ T`.
-* `Distribution.one_add_norm_sq_rpow_smul_localFourier_ae_eq`: for `φ T ∈ H^r`, the weighted
-  localized Fourier transform `⟨η⟩ ^ s T (φ e_η)` is `⟨η⟩ ^ (s - r)` times the Fourier transform
-  of the `L²` function `⟨D⟩ ^ r (φ T)` representing `φ T ∈ H^r`.
-* `Distribution.isLocallySobolevAt_iff_exists_memSobolev_cutoffTempered`,
-  `Distribution.IsLocallySobolevAt.exists_nhds_forall_memSobolev_cutoffTempered`: being `H^s` near
-  a point in terms of Mathlib's Bessel-potential spaces.
-* `Distribution.exists_memSobolev_cutoffTempered`: every `φ T` has a finite Sobolev order, and
-  `Distribution.exists_toDistr_postcomp_coord_eq_cutoffTempered` is the same for distributions with
-  values in a finite-dimensional space, read in a basis.
-* `Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt`: if `T` is `H^s` near every
-  point of the support of `φ`, then `φ T ∈ H^s`.
-* `Distribution.sobolevSingularSupport_eq_empty_iff_forall_memSobolev_cutoffTempered`: the
-  distributions with empty `H^s` singular support are those with `φ T ∈ H^s` for every `φ`.
-* `TemperedDistribution.isMicrolocallySobolevAt_toDistribution_iff`: microlocal `H^s` regularity
-  of a tempered distribution in terms of the Fourier transforms of the Bessel potentials
-  `⟨D⟩ ^ r (φ u)` of its products `φ u ∈ H^r`.
-* `TemperedDistribution.isLocallySobolevAt_toDistribution_iff`,
-  `TemperedDistribution.MemSobolev.sobolevSingularSupport_toDistribution_eq_empty`,
-  `TemperedDistribution.MemSobolev.sobolevWaveFrontSet_toDistribution_eq_empty`: local Sobolev
-  regularity of tempered distributions, and of elements of `H^s`.
-* `TemperedDistribution.memSobolev_of_isCompact_dsupport_of_forall_isLocallySobolevAt`,
-  `TemperedDistribution.memSobolev_iff_sobolevSingularSupport_toDistribution_eq_empty`: a tempered
-  distribution with compact support lies in `H^s` exactly when it is `H^s` near every point.
+* {forward}`Distribution.fourier_cutoffTempered_apply`: the Fourier transform of $`\varphi T` is the
+  localized Fourier transform of $`T`.
+* {forward}`Distribution.integral_fourierInv_mul_localFourier`: pairing the localized Fourier
+  transform with $`\mathcal{F}^- f` recovers $`T(\varphi f)`.
+* {forward}`Distribution.smulLeftCLM_fourier_cutoffTempered_eq`,
+  {forward}`Distribution.memSobolev_cutoffTempered_iff`: $`\varphi T \in H^s` exactly when the
+  weighted localized Fourier transform is square integrable, and it then represents the weighted
+  Fourier transform of $`\varphi T`.
+* {forward}`Distribution.one_add_norm_sq_rpow_smul_localFourier_ae_eq`: for $`\varphi T \in H^r`,
+  the weighted localized Fourier transform $`\langle\eta\rangle^s T (\varphi e_{\eta})` is
+  $`\langle\eta\rangle^{s - r}` times the Fourier transform of the $`L^2` function
+  $`\langle D\rangle^r (\varphi T)` representing $`\varphi T \in H^r`.
+* {forward}`Distribution.isLocallySobolevAt_iff_exists_memSobolev_cutoffTempered`,
+  {forward}`Distribution.IsLocallySobolevAt.exists_nhds_forall_memSobolev_cutoffTempered`: being
+  $`H^s` near a point in terms of Mathlib's Bessel-potential spaces.
+* {forward}`Distribution.exists_memSobolev_cutoffTempered`: every $`\varphi T` has a finite Sobolev
+  order, and {forward}`Distribution.exists_toDistr_postcomp_coord_eq_cutoffTempered` is the same for
+  distributions with values in a finite-dimensional space, read in a basis.
+* {forward}`Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt`: if $`T` is $`H^s`
+  near every point of the support of $`\varphi`, then $`\varphi T \in H^s`.
+* {forward}`Distribution.sobolevSingularSupport_eq_empty_iff_forall_memSobolev_cutoffTempered`: the
+  distributions with empty $`H^s` singular support are those with $`\varphi T \in H^s` for every
+  $`\varphi`.
+* {forward}`TemperedDistribution.isMicrolocallySobolevAt_toDistribution_iff`: microlocal $`H^s`
+  regularity of a tempered distribution in terms of the Fourier transforms of the Bessel potentials
+  $`\langle D\rangle^r (\varphi u)` of its products $`\varphi u \in H^r`.
+* {forward}`TemperedDistribution.isLocallySobolevAt_toDistribution_iff`,
+  {forward}`TemperedDistribution.MemSobolev.sobolevSingularSupport_toDistribution_eq_empty`,
+  {forward}`TemperedDistribution.MemSobolev.sobolevWaveFrontSet_toDistribution_eq_empty`: local
+  Sobolev regularity of tempered distributions, and of elements of $`H^s`.
+* {forward}`TemperedDistribution.memSobolev_of_isCompact_dsupport_of_forall_isLocallySobolevAt`,
+  {forward}`TemperedDistribution.memSobolev_iff_sobolevSingularSupport_toDistribution_eq_empty`: a
+  tempered distribution with compact support lies in $`H^s` exactly when it is $`H^s` near every
+  point.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Theorem 7.1.14 (the
-  Fourier transform of a compactly supported distribution is the function `η ↦ T (e_η)`).
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997, §11.1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §2.2 (localization by
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Theorem 7.1.14 (the
+  Fourier transform of a compactly supported distribution is the function
+  $`\eta \mapsto T (e_{\eta})`).
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997, §11.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §2.2 (localization by
   partitions of unity) and §7.1 (tempered distributions as distributions).
 -/
 
@@ -123,8 +135,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The derivatives in the point of the modulated cutoffs `x ↦ ψ η * (φ x * e_η x)` are jointly
-continuous in the frequency `η` and the point. -/
+/-- The derivatives in the point of the modulated cutoffs
+$`x \mapsto \psi(\eta) (\varphi(x) e_{\eta}(x))` are jointly continuous in the frequency $`\eta` and
+the point. -/
 private theorem continuous_iteratedFDeriv_mul_fourierAtom (φ : 𝓓(Ω, ℂ)) (ψ : 𝓢(E, ℂ)) (k : ℕ) :
     Continuous fun p : E × E ↦
       iteratedFDeriv ℝ k (fun x ↦ ψ p.1 * (φ x * TauCeti.fourierAtom p.1 x)) p.2 := by
@@ -135,8 +148,8 @@ private theorem continuous_iteratedFDeriv_mul_fourierAtom (φ : 𝓓(Ω, ℂ)) (
     (k := k) (mod_cast le_top)
   exact (continuousOn_univ.1 hc).comp continuous_swap
 
-/-- The Fourier transform of `φ T` on a compactly supported Schwartz function `ψ`:
-`𝓕 (φ T) ψ = ∫ ψ η • T (φ e_η) dη`. -/
+/-- The Fourier transform of $`\varphi T` on a compactly supported Schwartz function {lean}`ψ`:
+$`\mathcal{F}(\varphi T)(\psi) = \int \psi(\eta) \cdot T(\varphi e_{\eta}) \, d\eta`. -/
 private theorem fourier_cutoffTempered_apply_of_hasCompactSupport (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ))
     {ψ : 𝓢(E, ℂ)} (hψ : HasCompactSupport ψ) :
     𝓕 (T.cutoffTempered φ) ψ = ∫ η, ψ η • T.localFourier φ η := by
@@ -182,8 +195,9 @@ private theorem fourier_cutoffTempered_apply_of_hasCompactSupport (T : 𝓓'(Ω,
   refine integral_congr_ae (ae_of_all _ fun η ↦ ?_)
   simp only [f, map_smul, smul_eq_mul, localFourier_def]
 
-/-- **The Fourier transform of `φ T` is the localized Fourier transform of `T`.** For every
-Schwartz function `ψ`, `𝓕 (φ T) ψ = ∫ ψ η • T (φ e_η) dη`. -/
+/-- *The Fourier transform of $`\varphi T` is the localized Fourier transform of {lean}`T`.* For
+every Schwartz function {lean}`ψ`,
+$`\mathcal{F}(\varphi T)(\psi) = \int \psi(\eta) \cdot T(\varphi e_{\eta}) \, d\eta`. -/
 theorem fourier_cutoffTempered_apply (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (ψ : 𝓢(E, ℂ)) :
     𝓕 (T.cutoffTempered φ) ψ = ∫ η, ψ η • T.localFourier φ η := by
   -- The right-hand side is the tempered distribution `w M`, for `M = ⟨η⟩ ^ s T (φ e_η)` square
@@ -196,9 +210,9 @@ theorem fourier_cutoffTempered_apply (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (
         fourier_cutoffTempered_apply_of_hasCompactSupport T φ (hψ.comp_left ofReal_zero)]
   rw [h, TemperedDistribution.smulLeftCLM_one_add_norm_sq_rpow_neg_toLp_apply]
 
-/-- **Fourier inversion for `φ T`.** Pairing the localized Fourier transform of `T` with the inverse
-Fourier transform of a Schwartz function `f` gives `φ T` evaluated at `f`:
-`∫ 𝓕⁻ f η T (φ e_η) dη = T (φ f)`. -/
+/-- *Fourier inversion for $`\varphi T`.* Pairing the localized Fourier transform of {lean}`T` with
+the inverse Fourier transform of a Schwartz function {lean}`f` gives $`\varphi T` evaluated at
+{lean}`f`: $`\int \mathcal{F}^- f(\eta) \, T(\varphi e_{\eta}) \, d\eta = T(\varphi f)`. -/
 theorem integral_fourierInv_mul_localFourier (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (f : 𝓢(E, ℂ)) :
     ∫ η, 𝓕⁻ f η * T.localFourier φ η = T.cutoffTempered φ f := by
   rw [← FourierTransform.fourier_fourierInv_eq (F := 𝓢(E, ℂ)) f,
@@ -206,8 +220,8 @@ theorem integral_fourierInv_mul_localFourier (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω,
     FourierTransform.fourier_fourierInv_eq]
   simp only [smul_eq_mul]
 
-/-- The inverse Fourier transform of a real test function `ψ`, read as a complex Schwartz function,
-is the inverse Fourier transform of `x ↦ (ψ x : ℂ)`. -/
+/-- The inverse Fourier transform of a real test function {lean}`ψ`, read as a complex Schwartz
+function, is the inverse Fourier transform of $`x \mapsto (\psi x : \mathbb{C})`. -/
 theorem fourierInv_toSchwartzMapCLM_postcompCLM_ofRealCLM (ψ : 𝓓(Ω, ℝ)) :
     ⇑(𝓕⁻ (toSchwartzMapCLM ℝ (postcompCLM (𝕜 := ℝ) ofRealCLM ψ) : 𝓢(E, ℂ)) : 𝓢(E, ℂ)) =
       𝓕⁻ (fun x ↦ (ψ x : ℂ)) := by
@@ -216,8 +230,9 @@ theorem fourierInv_toSchwartzMapCLM_postcompCLM_ofRealCLM (ψ : 𝓓(Ω, ℝ)) :
   ext x
   simp
 
-/-- **Fourier inversion against a distribution.** If a cutoff `φ` is one on the support of a
-test function `ψ`, then `T ψ = ∫ 𝓕⁻ ψ (η) T (φ e_η) dη`. -/
+/-- *Fourier inversion against a distribution.* If a cutoff {lean}`φ` is one on the support of a
+test function {lean}`ψ`, then
+$`T(\psi) = \int \mathcal{F}^- \psi(\eta) \, T(\varphi e_{\eta}) \, d\eta`. -/
 theorem complexPairing_eq_integral_fourierInv_mul_localFourier (T : 𝓓'(Ω, ℂ)) {φ ψ : 𝓓(Ω, ℂ)}
     (hφ : ∀ x ∈ tsupport ψ, φ x = 1) :
     T.complexPairing ψ = ∫ η, 𝓕⁻ (toSchwartzMapCLM ℝ ψ) η * T.localFourier φ η := by
@@ -227,8 +242,9 @@ theorem complexPairing_eq_integral_fourierInv_mul_localFourier (T : 𝓓'(Ω, �
   · simp [hφ x hx]
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **Fourier inversion against a distribution, for real test functions.** If a cutoff `φ` is one
-on the support of a real test function `ψ`, then `T ψ = ∫ 𝓕⁻ ψ (η) T (φ e_η) dη`. -/
+/-- *Fourier inversion against a distribution, for real test functions.* If a cutoff {lean}`φ` is
+one on the support of a real test function {lean}`ψ`, then
+$`T(\psi) = \int \mathcal{F}^- \psi(\eta) \, T(\varphi e_{\eta}) \, d\eta`. -/
 theorem apply_eq_integral_fourierInv_mul_localFourier (T : 𝓓'(Ω, ℂ)) {φ : 𝓓(Ω, ℂ)}
     {ψ : 𝓓(Ω, ℝ)} (hφ : ∀ x ∈ tsupport ψ, φ x = 1) :
     T ψ = ∫ η, 𝓕⁻ (fun x ↦ (ψ x : ℂ)) η * T.localFourier φ η := by
@@ -236,9 +252,10 @@ theorem apply_eq_integral_fourierInv_mul_localFourier (T : 𝓓'(Ω, ℂ)) {φ :
     complexPairing_eq_integral_fourierInv_mul_localFourier T fun x hx ↦
       hφ x (tsupport_postcompCLM_subset _ ψ hx)]
 
-/-- **Fourier inversion for `φ T`, shifted.** Averaging the localized Fourier transform of `T`
-against the inverse Fourier transform of a Schwartz function `a` multiplies the cutoff by `a`:
-`∫ 𝓕⁻ a ζ T (φ e_(η + ζ)) dζ = T (a φ e_η)`. -/
+/-- *Fourier inversion for $`\varphi T`, shifted.* Averaging the localized Fourier transform of
+{lean}`T` against the inverse Fourier transform of a Schwartz function {lean}`a` multiplies the
+cutoff by {lean}`a`:
+$`\int \mathcal{F}^- a(\zeta) \, T(\varphi e_{\eta + \zeta}) \, d\zeta = T(a \varphi e_{\eta})`. -/
 theorem integral_fourierInv_mul_localFourier_add (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) (a : 𝓢(E, ℂ))
     {φa : 𝓓(Ω, ℂ)} (hφa : ∀ x, φa x = a x * φ x) (η : E) :
     ∫ ζ, 𝓕⁻ a ζ * T.localFourier φ (η + ζ) = T.localFourier φa η := by
@@ -256,8 +273,9 @@ section Sobolev
 
 variable {s : ℝ} {T : 𝓓'(Ω, ℂ)} {φ : 𝓓(Ω, ℂ)} {x : E}
 
-/-- On compactly supported Schwartz functions, the Bessel weight times `𝓕 (φ T)` is the weighted
-localized Fourier transform `η ↦ ⟨η⟩ ^ s T (φ e_η)`. -/
+/-- On compactly supported Schwartz functions, the Bessel weight times $`\mathcal{F}(\varphi T)` is
+the weighted localized Fourier transform $`\eta \mapsto \langle\eta\rangle^s T(\varphi e_{\eta})`.
+-/
 private theorem smulLeftCLM_fourier_cutoffTempered_apply (s : ℝ) (T : 𝓓'(Ω, ℂ))
     (φ : 𝓓(Ω, ℂ)) {ψ : 𝓢(E, ℂ)} (hψ : HasCompactSupport ψ) :
     TemperedDistribution.smulLeftCLM ℂ (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ))
@@ -275,8 +293,9 @@ private theorem smulLeftCLM_fourier_cutoffTempered_apply (s : ℝ) (T : 𝓓'(Ω
   simp only [smul_eq_mul, Complex.real_smul]
   ring
 
-/-- **The weighted Fourier transform of `φ T`.** If the weighted localized Fourier transform
-`η ↦ ⟨η⟩ ^ s T (φ e_η)` is square integrable, then it represents `⟨η⟩ ^ s 𝓕 (φ T)`. -/
+/-- *The weighted Fourier transform of $`\varphi T`.* If the weighted localized Fourier transform
+$`\eta \mapsto \langle\eta\rangle^s T(\varphi e_{\eta})` is square integrable, then it represents
+$`\langle\eta\rangle^s \mathcal{F} (\varphi T)`. -/
 theorem smulLeftCLM_fourier_cutoffTempered_eq
     (hG : MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 volume) :
     TemperedDistribution.smulLeftCLM ℂ (fun x : E ↦ (((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ) : ℂ))
@@ -286,9 +305,9 @@ theorem smulLeftCLM_fourier_cutoffTempered_eq
       Lp.toTemperedDistribution_apply]
     exact integral_congr_ae (hG.coeFn_toLp.mono fun η hη ↦ by simp only [hη])
 
-/-- **`φ T ∈ H^s` in Fourier terms.** The tempered distribution `φ T` lies in Mathlib's
-Bessel-potential space `H^s` exactly when the weighted localized Fourier transform
-`η ↦ ⟨η⟩ ^ s T (φ e_η)` is square integrable. -/
+/-- *$`\varphi T \in H^s` in Fourier terms.* The tempered distribution $`\varphi T` lies in
+Mathlib's Bessel-potential space $`H^s` exactly when the weighted localized Fourier transform
+$`\eta \mapsto \langle\eta\rangle^s T(\varphi e_{\eta})` is square integrable. -/
 theorem memSobolev_cutoffTempered_iff :
     MemSobolev s 2 (T.cutoffTempered φ) ↔
       MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 volume := by
@@ -312,12 +331,14 @@ theorem memSobolev_cutoffTempered_iff :
     simpa [hψ, G, Complex.real_smul] using h
   · exact fun hG ↦ ⟨hG.toLp G, smulLeftCLM_fourier_cutoffTempered_eq hG⟩
 
-/-- **The weighted localized Fourier transform of an element of `H^r`.** If `φ T ∈ H^r`, the
-`L²` function `u.toLp = ⟨D⟩ ^ r (φ T)`, the Bessel potential of the element `u = φ T` of
-`H^r`, has Fourier transform `⟨η⟩ ^ r T (φ e_η)`. So for every real `s`, the weighted localized
-Fourier transform `η ↦ ⟨η⟩ ^ s T (φ e_η)` is almost everywhere `⟨η⟩ ^ (s - r) 𝓕 u.toLp`. This
-translates square integrability statements about `𝓕 u.toLp`, such as the mapping properties of
-operators on `H^r`, into microlocal Sobolev regularity of `T`. -/
+/-- *The weighted localized Fourier transform of an element of $`H^r`.* If $`\varphi T \in H^r`, the
+$`L^2` function $`\langle D\rangle^r (\varphi T)`, the Bessel potential of the element
+$`u = \varphi T` of $`H^r`, has Fourier transform $`\langle\eta\rangle^r T (\varphi e_{\eta})`. So
+for every real {lean}`s`, the weighted localized Fourier transform
+$`\eta \mapsto \langle\eta\rangle^s T(\varphi e_{\eta})` is almost everywhere
+$`\langle\eta\rangle^{s - r} \mathcal{F}(\langle D\rangle^r u)`. This translates square
+integrability statements about $`\mathcal{F}(\langle D\rangle^r u)`, such as the mapping properties
+of operators on $`H^r`, into microlocal Sobolev regularity of {lean}`T`. -/
 theorem one_add_norm_sq_rpow_smul_localFourier_ae_eq {r : ℝ}
     (hT : MemSobolev r 2 (T.cutoffTempered φ)) (s : ℝ) :
     (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) =ᵐ[volume]
@@ -332,31 +353,31 @@ theorem one_add_norm_sq_rpow_smul_localFourier_ae_eq {r : ℝ}
   rw [hη, ← Complex.coe_smul, ← Complex.coe_smul, smul_smul, ← Complex.ofReal_mul,
     ← TauCeti.one_add_norm_sq_rpow_add, sub_add_cancel]
 
-/-- **Local Sobolev regularity on Bessel-potential spaces.** A distribution is `H^s` near `x`
-exactly when `φ T ∈ H^s` for some test function `φ` with `φ x ≠ 0`. -/
+/-- *Local Sobolev regularity on Bessel-potential spaces.* A distribution is $`H^s` near {lean}`x`
+exactly when $`\varphi T \in H^s` for some test function $`\varphi` with $`\varphi x \ne 0`. -/
 theorem isLocallySobolevAt_iff_exists_memSobolev_cutoffTempered :
     T.IsLocallySobolevAt s x ↔ ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ MemSobolev s 2 (T.cutoffTempered φ) := by
   simp only [isLocallySobolevAt_iff, memSobolev_cutoffTempered_iff]
 
-/-- If `T` is `H^s` near `x`, then `φ T ∈ H^s` for every test function `φ` supported in some
-neighbourhood of `x`. -/
+/-- If {lean}`T` is $`H^s` near {lean}`x`, then $`\varphi T \in H^s` for every test function
+$`\varphi` supported in some neighbourhood of {lean}`x`. -/
 theorem IsLocallySobolevAt.exists_nhds_forall_memSobolev_cutoffTempered
     (h : T.IsLocallySobolevAt s x) :
     ∃ U ∈ 𝓝 x, ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ U → MemSobolev s 2 (T.cutoffTempered φ) := by
   obtain ⟨U, hU, hL⟩ := h.exists_nhds
   exact ⟨U, hU, fun φ hφ ↦ memSobolev_cutoffTempered_iff.2 (hL φ hφ)⟩
 
-/-- **Finite Sobolev order.** Every cut-off distribution `φ T` lies in the Bessel-potential space
-`H^s` for some real order `s`. -/
+/-- *Finite Sobolev order.* Every cut-off distribution $`\varphi T` lies in the Bessel-potential
+space $`H^s` for some real order $`s`. -/
 theorem exists_memSobolev_cutoffTempered (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     ∃ s : ℝ, MemSobolev s 2 (T.cutoffTempered φ) :=
   (T.exists_memLp_one_add_norm_sq_rpow_smul_localFourier φ).imp fun _ h ↦
     memSobolev_cutoffTempered_iff.2 h
 
-/-- **Finite Sobolev order of a vector-valued distribution.** For a distribution `T` with values in
-a finite-dimensional space `V`, a basis `(e_j)` of `V` with dual basis `(c_j)` and a test function
-`φ`, some `u` in the Bessel-potential space `H^s(E, V)` of some real order `s` has the cut-off
-components `φ (c_j ∘ T)` as its coordinates `c_j ∘ u`. -/
+/-- *Finite Sobolev order of a vector-valued distribution.* For a distribution {lean}`T` with values
+in a finite-dimensional space {lean}`V`, a basis $`(e_j)` of {lean}`V` with dual basis $`(c_j)` and
+a test function {lean}`φ`, some $`u` in the Bessel-potential space $`H^s(E, V)` of some real order
+$`s` has the cut-off components $`\varphi (c_j \circ T)` as its coordinates $`c_j \circ u`. -/
 theorem exists_toDistr_postcomp_coord_eq_cutoffTempered {V ι : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [CompleteSpace V] [FiniteDimensional ℂ V] (b : Module.Basis ι ℂ V)
     (T : 𝓓'(Ω, V))
@@ -383,16 +404,16 @@ theorem exists_toDistr_postcomp_coord_eq_cutoffTempered {V ι : Type*} [NormedAd
   rw [Finset.sum_eq_single j (fun i _ hij ↦ by simp [hij]) (by simp)]
   simp
 
-/-- **From local to global regularity.** If `T` is `H^s` near every point of the support of a test
-function `φ`, then `φ T ∈ H^s`. -/
+/-- *From local to global regularity.* If {lean}`T` is $`H^s` near every point of the support of a
+test function {lean}`φ`, then $`\varphi T \in H^s`. -/
 theorem memSobolev_cutoffTempered_of_forall_isLocallySobolevAt
     (h : ∀ x ∈ tsupport φ, T.IsLocallySobolevAt s x) : MemSobolev s 2 (T.cutoffTempered φ) :=
   cutoffTempered_induction _ (memSobolev_fun_zero E ℂ s 2) (fun _ _ ↦ MemSobolev.add)
     fun x hx ↦ (h x hx).exists_nhds_forall_memSobolev_cutoffTempered
 
-/-- **Local `H^s` regularity on all of `Ω`.** A distribution has empty `H^s` singular support,
-that is, it is `H^s` near every point of `Ω`, exactly when `φ T ∈ H^s` for every test function
-`φ`: these are the distributions of `H^s_loc(Ω)`. -/
+/-- *Local $`H^s` regularity on all of {lean}`Ω`.* A distribution has empty $`H^s` singular support,
+that is, it is $`H^s` near every point of {lean}`Ω`, exactly when $`\varphi T \in H^s` for every
+test function $`\varphi`: these are the distributions of $`H^s_{\mathrm{loc}}(\Omega)`. -/
 theorem sobolevSingularSupport_eq_empty_iff_forall_memSobolev_cutoffTempered :
     T.sobolevSingularSupport s = ∅ ↔ ∀ φ : 𝓓(Ω, ℂ), MemSobolev s 2 (T.cutoffTempered φ) := by
   simp only [eq_empty_iff_forall_notMem, mem_sobolevSingularSupport_iff, not_and, not_not]
@@ -415,19 +436,21 @@ open Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {s : ℝ} {u : 𝓢'(E, ℂ)} {x : E}
 
-/-- A tempered distribution is `H^s` near `x`, as a distribution on `Ω`, exactly when `φ u ∈ H^s`
-for some test function `φ` on `Ω` with `φ x ≠ 0`. -/
+/-- A tempered distribution is $`H^s` near {lean}`x`, as a distribution on {lean}`Ω`, exactly when
+$`\varphi u \in H^s` for some test function $`\varphi` on {lean}`Ω` with $`\varphi x \ne 0`. -/
 theorem isLocallySobolevAt_toDistribution_iff :
     (toDistribution Ω u).IsLocallySobolevAt s x ↔
       ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ MemSobolev s 2 (smulLeftCLM ℂ (φ : E → ℂ) u) := by
   simp only [isLocallySobolevAt_iff_exists_memSobolev_cutoffTempered,
     cutoffTempered_toDistribution]
 
-/-- **Microlocal Sobolev regularity of a tempered distribution.** A tempered distribution `u` is
-microlocally `H^s` at `(x, ξ)`, as a distribution on `Ω`, exactly when for some test function `φ`
-on `Ω` with `φ x ≠ 0` and some open cone `Γ` containing `ξ`, the product `φ u` lies in some `H^r`
-and the Fourier transform `⟨η⟩ ^ r 𝓕 (φ u)` of the `L²` function `⟨D⟩ ^ r (φ u)`, weighted by
-`⟨η⟩ ^ (s - r)`, is square integrable on `Γ`. -/
+/-- *Microlocal Sobolev regularity of a tempered distribution.* A tempered distribution {lean}`u` is
+microlocally $`H^s` at $`(x, \xi)`, as a distribution on {lean}`Ω`, exactly when for some test
+function $`\varphi` on {lean}`Ω` with $`\varphi x \ne 0` and some open cone $`\Gamma` containing
+{lean}`ξ`, the product $`\varphi u` lies in some $`H^r` and the Fourier transform
+$`\langle\eta\rangle^r \mathcal{F} (\varphi u)` of the $`L^2` function
+$`\langle D\rangle^r (\varphi u)`, weighted by $`\langle\eta\rangle^{s - r}`, is square integrable
+on $`\Gamma`. -/
 theorem isMicrolocallySobolevAt_toDistribution_iff {ξ : E} :
     (toDistribution Ω u).IsMicrolocallySobolevAt s x ξ ↔
       ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧
@@ -456,7 +479,7 @@ theorem isMicrolocallySobolevAt_toDistribution_iff {ξ : E} :
   · rintro ⟨φ, hφ, Γ, hΓ, hξ, hcone, r, hr, hL⟩
     exact ⟨φ, hφ, Γ, hΓ, hξ, hcone, hL.ae_eq ((hae hr).filter_mono ae_restrict_le).symm⟩
 
-/-- A tempered distribution in `H^s` is `H^s` near every point, as a distribution on `Ω`. -/
+/-- A tempered distribution in $`H^s` is $`H^s` near every point, as a distribution on {lean}`Ω`. -/
 theorem MemSobolev.isLocallySobolevAt_toDistribution (hu : MemSobolev s 2 u) (hx : x ∈ Ω) :
     (toDistribution Ω u).IsLocallySobolevAt s x := by
   obtain ⟨φ, -, hφx⟩ :=
@@ -464,21 +487,23 @@ theorem MemSobolev.isLocallySobolevAt_toDistribution (hu : MemSobolev s 2 u) (hx
   refine isLocallySobolevAt_toDistribution_iff.2 ⟨φ, by simp [hφx], ?_⟩
   simpa using hu.smulLeftCLM (toSchwartzMapCLM ℝ φ)
 
-/-- A tempered distribution in `H^s` has empty `H^s` singular support as a distribution on `Ω`. -/
+/-- A tempered distribution in $`H^s` has empty $`H^s` singular support as a distribution on
+{lean}`Ω`. -/
 theorem MemSobolev.sobolevSingularSupport_toDistribution_eq_empty (hu : MemSobolev s 2 u) :
     (toDistribution Ω u).sobolevSingularSupport s = ∅ :=
   eq_empty_iff_forall_notMem.2 fun _ hx ↦
     (mem_sobolevSingularSupport_iff.1 hx).2 (hu.isLocallySobolevAt_toDistribution
       (mem_sobolevSingularSupport_iff.1 hx).1)
 
-/-- A tempered distribution in `H^s` has empty `H^s` wave front set as a distribution on `Ω`. -/
+/-- A tempered distribution in $`H^s` has empty $`H^s` wave front set as a distribution on
+{lean}`Ω`. -/
 theorem MemSobolev.sobolevWaveFrontSet_toDistribution_eq_empty (hu : MemSobolev s 2 u) :
     (toDistribution Ω u).sobolevWaveFrontSet s = ∅ :=
   sobolevSingularSupport_eq_empty_iff_sobolevWaveFrontSet_eq_empty.1
     hu.sobolevSingularSupport_toDistribution_eq_empty
 
-/-- **From local to global regularity for tempered distributions.** A tempered distribution with
-compact support which is `H^s` near every point of its support lies in `H^s`. -/
+/-- *From local to global regularity for tempered distributions.* A tempered distribution with
+compact support which is $`H^s` near every point of its support lies in $`H^s`. -/
 theorem memSobolev_of_isCompact_dsupport_of_forall_isLocallySobolevAt (hu : IsCompact (dsupport u))
     (h : ∀ x ∈ dsupport u, (toDistribution ⊤ u).IsLocallySobolevAt s x) : MemSobolev s 2 u := by
   set T := toDistribution (⊤ : Opens E) u
@@ -501,7 +526,7 @@ theorem memSobolev_of_isCompact_dsupport_of_forall_isLocallySobolevAt (hu : IsCo
   · exact (notMem_sobolevSingularSupport_iff (mem_univ y)).1 fun hy' ↦
       hy (dsupport_toDistribution_subset u (sobolevSingularSupport_subset_dsupport s T hy'))
 
-/-- A tempered distribution with compact support lies in `H^s` exactly when it is `H^s` near every
+/-- A tempered distribution with compact support lies in $`H^s` exactly when it is $`H^s` near every
 point. -/
 theorem memSobolev_iff_sobolevSingularSupport_toDistribution_eq_empty
     (hu : IsCompact (dsupport u)) :

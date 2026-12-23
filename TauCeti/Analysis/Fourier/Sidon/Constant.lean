@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Fourier.Sidon.Basic
 
+set_option doc.verso true
+
 /-!
 # The least Sidon constant
 
@@ -22,7 +24,7 @@ and a singleton has constant exactly one.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Definition 6.5.2 and Theorem 6.5.5.
 -/
 

@@ -8,56 +8,64 @@ module
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered
 import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions of every Sobolev order are smooth
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`. A smooth function is `H^s` near every point for every real `s`, so the `H^s` singular
-supports `Distribution.sobolevSingularSupport s T` lie in the singular support
-`Distribution.singularSupport T`. This file proves the converse: `T` is a smooth function near
-`x` exactly when, for every `s`, `T` is `H^s` near every point of a neighbourhood of `x` that does
-not depend on `s` (`Distribution.notMem_singularSupport_iff_eventually_forall_isLocallySobolevAt`).
-This is the step from elliptic regularity on the Sobolev scale, `P T ∈ H^s` near `x` ⟹
-`T ∈ H^(s + m)` near `x`, to `C^∞` regularity: if `P T` is smooth near `x`, such a statement makes
-`T` `H^s` near every point close to `x`, for every `s`, and this file then makes `T` smooth there.
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`. A smooth function is $`H^s` near every point for every real $`s`, so the $`H^s`
+singular supports {name}`Distribution.sobolevSingularSupport` $`s`, $`T` lie in the singular support
+{name}`Distribution.singularSupport` of $`T`. This file proves the converse: $`T` is a smooth
+function near $`x` exactly when, for every $`s`, $`T` is $`H^s` near every point of a neighbourhood
+of $`x` that does not depend on $`s`
+({forward}`Distribution.notMem_singularSupport_iff_eventually_forall_isLocallySobolevAt`). This is
+the step from elliptic regularity on the Sobolev scale, $`P T \in H^s` near $`x` ⟹
+$`T \in H^{s + m}` near $`x`, to $`C^{\infty}` regularity: if $`P T` is smooth near $`x`, such a
+statement makes $`T` $`H^s` near every point close to $`x`, for every $`s`, and this file then makes
+$`T` smooth there.
 
 The argument has two steps.
 
-* **One cutoff for all orders.** If `T` is `H^s` near every point of the support of a test
-  function `φ`, a partition of unity splits `φ` into finitely many test functions, each supported
-  in a neighbourhood on which every cut-off distribution lies in `H^s`; so `φ T ∈ H^s`. If this
-  holds for every `s`, then `φ T` lies in every Bessel-potential space `H^s`, and so it is a
-  smooth function (`Distribution.exists_contDiff_cutoffTempered_eq_integral`), by the Sobolev
-  embedding `TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev`.
-* **Localization.** Where `φ = 1`, the distribution `T` agrees with `φ T`.
+* *One cutoff for all orders.* If $`T` is $`H^s` near every point of the support of a test function
+  $`\varphi`, a partition of unity splits $`\varphi` into finitely many test functions, each
+  supported in a neighbourhood on which every cut-off distribution lies in $`H^s`; so
+  $`\varphi T \in H^s`. If this holds for every $`s`, then $`\varphi T` lies in every
+  Bessel-potential space $`H^s`, and so it is a smooth function
+  ({forward}`Distribution.exists_contDiff_cutoffTempered_eq_integral`), by the Sobolev embedding
+  {name}`TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev`.
+* *Localization.* Where $`\varphi = 1`, the distribution $`T` agrees with $`\varphi T`.
 
-The neighbourhood in this characterization cannot be dropped: `T` may be `H^s` near `x` for every
-`s` while singularities of ever higher regularity accumulate at `x`. Accordingly the singular
-support is the closure in `Ω` of the union of the `H^s` singular supports, rather than the union
-itself (`Distribution.singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport`). In
-particular `T` is smooth on all of `Ω` exactly when every `H^s` singular support is empty
-(`Distribution.singularSupport_eq_empty_iff_forall_sobolevSingularSupport_eq_empty`).
+The neighbourhood in this characterization cannot be dropped: $`T` may be $`H^s` near $`x` for every
+$`s` while singularities of ever higher regularity accumulate at $`x`. Accordingly the singular
+support is the closure in $`\Omega` of the union of the $`H^s` singular supports, rather than the
+union itself
+({forward}`Distribution.singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport`). In
+particular $`T` is smooth on all of $`\Omega` exactly when every $`H^s` singular support is empty
+({forward}`Distribution.singularSupport_eq_empty_iff_forall_sobolevSingularSupport_eq_empty`).
 
 ## Main results
 
-* `Distribution.exists_contDiff_cutoffTempered_eq_integral`: if `T` is `H^s` near every point of
-  the support of `φ` for every `s`, then `φ T` is a smooth function.
-* `Distribution.notMem_singularSupport_iff_eventually_forall_isLocallySobolevAt`: `T` is smooth
-  near `x` exactly when it is `H^s` near every point close to `x`, for every `s`.
-* `Distribution.singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport`: the singular
-  support is the closure in `Ω` of the union of the `H^s` singular supports.
-* `Distribution.disjoint_singularSupport_iff_forall_disjoint_sobolevSingularSupport`: an open set
-  avoids the singular support exactly when it avoids the `H^s` singular support for every `s`.
-* `Distribution.singularSupport_eq_empty_iff_forall_sobolevSingularSupport_eq_empty`: `T` is
-  smooth on `Ω` exactly when it is `H^s` near every point of `Ω` for every `s`.
+* {forward}`Distribution.exists_contDiff_cutoffTempered_eq_integral`: if $`T` is $`H^s` near every
+  point of the support of $`\varphi` for every $`s`, then $`\varphi T` is a smooth function.
+* {forward}`Distribution.notMem_singularSupport_iff_eventually_forall_isLocallySobolevAt`: $`T` is
+  smooth near $`x` exactly when it is $`H^s` near every point close to $`x`, for every $`s`.
+* {forward}`Distribution.singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport`: the
+  singular support is the closure in $`\Omega` of the union of the $`H^s` singular supports.
+* {forward}`Distribution.disjoint_singularSupport_iff_forall_disjoint_sobolevSingularSupport`: an
+  open set avoids the singular support exactly when it avoids the $`H^s` singular support for every
+  $`s`.
+* {forward}`Distribution.singularSupport_eq_empty_iff_forall_sobolevSingularSupport_eq_empty`: $`T`
+  is smooth on $`\Omega` exactly when it is $`H^s` near every point of $`\Omega` for every $`s`.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, 2008, Lecture I, (4.6)–(4.11)
-  (elliptic regularity, from `H^s_loc` to `C^∞`).
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, 2008, Lecture I, (4.6)–(4.11)
+  (elliptic regularity, from $`H^s_{\mathrm{loc}}` to $`C^{\infty}`).
 -/
 
 public section
@@ -72,9 +80,10 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {T : 𝓓'(Ω, ℂ)}
 
-/-- **Cut-off distributions of every Sobolev order are smooth.** If `T` is `H^s` near every point
-of the support of a test function `φ`, for every real `s`, then the tempered distribution `φ T`
-is a smooth function `g`: it pairs with every Schwartz function `ψ` as `∫ ψ • g`. -/
+/-- *Cut-off distributions of every Sobolev order are smooth.* If {lean}`T` is $`H^s` near every
+point of the support of a test function {lean}`φ`, for every real $`s`, then the tempered
+distribution $`\varphi T` is a smooth function $`g`: it pairs with every Schwartz function $`\psi`
+as $`\int \psi \cdot g`. -/
 theorem exists_contDiff_cutoffTempered_eq_integral {φ : 𝓓(Ω, ℂ)}
     (h : ∀ s, ∀ x ∈ tsupport φ, T.IsLocallySobolevAt s x) :
     ∃ g : E → ℂ, ContDiff ℝ ∞ g ∧ ∀ ψ : 𝓢(E, ℂ), T.cutoffTempered φ ψ = ∫ x, ψ x • g x := by
@@ -82,9 +91,9 @@ theorem exists_contDiff_cutoffTempered_eq_integral {φ : 𝓓(Ω, ℂ)}
     cutoffTempered_induction _ (memSobolev_fun_zero E ℂ s 2) (fun _ _ ↦ MemSobolev.add)
       fun x hx ↦ (h s x hx).exists_nhds_forall_memSobolev_cutoffTempered
 
-/-- **Smoothness from every Sobolev order.** A complex distribution is a smooth function near a
-point `x ∈ Ω` exactly when, for every real `s`, it is `H^s` near every point of a neighbourhood
-of `x` independent of `s`. -/
+/-- *Smoothness from every Sobolev order.* A complex distribution is a smooth function near a point
+$`x \in \Omega` exactly when, for every real $`s`, it is $`H^s` near every point of a neighbourhood
+of {lean}`x` independent of $`s`. -/
 theorem notMem_singularSupport_iff_eventually_forall_isLocallySobolevAt {x : E} (hx : x ∈ Ω) :
     x ∉ T.singularSupport ↔ ∀ᶠ y in 𝓝 x, ∀ s, T.IsLocallySobolevAt s y := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -106,8 +115,8 @@ theorem notMem_singularSupport_iff_eventually_forall_isLocallySobolevAt {x : E} 
   rw [← complexPairing_postcompCLM_ofRealCLM, ← cutoffTempered_apply T χc hφχ, hTg]
   simp [hψ, Complex.real_smul]
 
-/-- **The singular support is the closure of the `H^s` singular supports.** The singular support
-of a complex distribution is the closure in `Ω` of the union over all real `s` of its `H^s`
+/-- *The singular support is the closure of the $`H^s` singular supports.* The singular support
+of a complex distribution is the closure in {lean}`Ω` of the union over all real $`s` of its $`H^s`
 singular supports. -/
 theorem singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport (T : 𝓓'(Ω, ℂ)) :
     T.singularSupport = (Ω : Set E) ∩ closure (⋃ s, T.sobolevSingularSupport s) := by
@@ -127,8 +136,9 @@ theorem singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport (T : 𝓓
     obtain ⟨s, hs⟩ := mem_iUnion.1 hy'
     exact hy (sobolevSingularSupport_subset_singularSupport s T hs)
 
-/-- **Avoiding the singular support on an open set.** An open set `U` avoids the singular support
-of a complex distribution exactly when it avoids its `H^s` singular support for every real `s`. -/
+/-- *Avoiding the singular support on an open set.* An open set {lean}`U` avoids the singular
+support of a complex distribution exactly when it avoids its $`H^s` singular support for every real
+$`s`. -/
 theorem disjoint_singularSupport_iff_forall_disjoint_sobolevSingularSupport {U : Set E}
     (hU : IsOpen U) :
     Disjoint U T.singularSupport ↔ ∀ s, Disjoint U (T.sobolevSingularSupport s) := by
@@ -136,8 +146,8 @@ theorem disjoint_singularSupport_iff_forall_disjoint_sobolevSingularSupport {U :
   rw [singularSupport_eq_inter_closure_iUnion_sobolevSingularSupport]
   exact ((disjoint_iUnion_right.2 h).closure_right hU).mono_right inter_subset_right
 
-/-- A complex distribution is smooth near every point of `Ω` exactly when it is `H^s` near every
-point of `Ω`, for every real `s`. -/
+/-- A complex distribution is smooth near every point of {lean}`Ω` exactly when it is $`H^s` near
+every point of {lean}`Ω`, for every real $`s`. -/
 theorem singularSupport_eq_empty_iff_forall_sobolevSingularSupport_eq_empty :
     T.singularSupport = ∅ ↔ ∀ s, T.sobolevSingularSupport s = ∅ := by
   refine ⟨fun h s ↦ subset_empty_iff.1 (h ▸ sobolevSingularSupport_subset_singularSupport s T),

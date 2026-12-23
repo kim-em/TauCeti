@@ -15,46 +15,50 @@ import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.Probability.Distributions.Steinhaus.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pisier's comparison of Sidon sums with independent phase sums
 
-Let `φ` be a family of continuous characters of a compact group `G`, and suppose `φ` has Sidon
-bound `C` on a set of indices. For vectors `x₁, …, xₙ` of a complex normed space, distinct
-indices `k₁, …, kₙ` in that set and `1 ≤ p ≤ ∞`, the `Lᵖ` norm over `G` of the character sum
-`t ↦ ∑ φ_{kᵢ}(t) xᵢ` and the `Lᵖ` norm of the sum `∑ rᵢ xᵢ` with independent uniform phases `rᵢ`
-are comparable, with the factor `C` in both directions. The comparison rests on a multiplier
-theorem: multiplying the coefficients of a character sum by complex numbers of modulus at most
-one costs at most the factor `C` in every `Lᵖ(G)` norm with `1 ≤ p ≤ ∞`.
+Let $`\varphi` be a family of continuous characters of a compact group $`G`, and suppose $`\varphi`
+has Sidon bound $`C` on a set of indices. For vectors $`x_1, \ldots, x_n` of a complex normed space,
+distinct indices $`k_1, \ldots, k_n` in that set and $`1 \le p \le \infty`, the $`L^p` norm over
+$`G` of the character sum $`t \mapsto \sum_i \varphi_{k_i}(t) x_i` and the $`L^p` norm of the sum
+$`\sum_i r_i x_i` with independent uniform phases $`r_i` are comparable, with the factor $`C` in
+both directions. The comparison rests on a multiplier theorem: multiplying the coefficients of a
+character sum by complex numbers of modulus at most one costs at most the factor $`C` in every
+$`L^p(G)` norm with $`1 \le p \le \infty`.
 
 ## Main declarations
 
-* `TauCeti.FamilySidonBound.eLpNorm_sum_mul_smul_le`: the multiplier theorem for Sidon
+* {forward}`TauCeti.FamilySidonBound.eLpNorm_sum_mul_smul_le`: the multiplier theorem for Sidon
   character sums.
-* `TauCeti.FamilySidonBound.eLpNorm_sum_phase_smul_le`,
-  `TauCeti.FamilySidonBound.eLpNorm_sum_character_smul_le`: Pisier's two-sided comparison
+* {forward}`TauCeti.FamilySidonBound.eLpNorm_sum_phase_smul_le`,
+  {forward}`TauCeti.FamilySidonBound.eLpNorm_sum_character_smul_le`: Pisier's two-sided comparison
   between character sums and independent phase sums.
-* `TauCeti.SidonBound.eLpNorm_sum_phase_smul_le`,
-  `TauCeti.SidonBound.eLpNorm_sum_fourier_smul_le`: the comparison for trigonometric
+* {forward}`TauCeti.SidonBound.eLpNorm_sum_phase_smul_le`,
+  {forward}`TauCeti.SidonBound.eLpNorm_sum_fourier_smul_le`: the comparison for trigonometric
   polynomials with frequencies in a Sidon set of integers.
 
 ## Implementation notes
 
-The multiplier theorem holds for any s-finite right-invariant measure on `G`. By the interpolation
+The multiplier theorem holds for any s-finite right-invariant measure on $`G`. By the interpolation
 characterization of Sidon bounds, the multiplied sum is the convolution of the original one with
-a complex measure of total variation at most `C`. We test the convolution against a norming
+a complex measure of total variation at most $`C`. We test the convolution against a norming
 functional at each point, so only scalar integrals against the complex measure occur and no
 completeness of the target space is needed. The pointwise bound is then integrated by
 Minkowski's integral inequality and translation invariance.
 
 For the comparison, apply the multiplier theorem to each fixed tuple of phases. For each fixed
-point of `G`, multiplying independent phases by the character values does not change their joint
-law. Integrating over the product of `G` with the probability space then exchanges the two
+point of $`G`, multiplying independent phases by the character values does not change their joint
+law. Integrating over the product of $`G` with the probability space then exchanges the two
 sides.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Section 6.5, results 6.5.1 and 6.5.5 and the interpolation argument in the
   proof of 6.5.5.
 -/
@@ -70,10 +74,10 @@ variable {G ι κ X : Type*} [AddGroup G] [TopologicalSpace G] [CompactSpace G]
 
 variable [MeasurableSpace G] [BorelSpace G] [Fintype κ]
 
-/-- Pointwise convolution bound: if the moments of a complex measure `μ` at the characters
-`φᵢ` are `cᵢ`, the character sum with coefficients multiplied by the `cᵢ` is dominated at each
-point by the variation average of the translates of the original sum. Each value is tested
-against a norming functional, so only scalar integrals against `μ` occur. -/
+/-- Pointwise convolution bound: if the moments of a complex measure {lean}`μ` at the characters
+$`\varphi_i` are $`c_i`, the character sum with coefficients multiplied by the $`c_i` is dominated
+at each point by the variation average of the translates of the original sum. Each value is tested
+against a norming functional, so only scalar integrals against {lean}`μ` occur. -/
 private theorem enorm_sum_mul_smul_le_lintegral [SeminormedAddCommGroup X] [NormedSpace ℂ X]
     {φ : κ → C(G, ℂ)} (hφ : ∀ i s t, φ i (s + t) = φ i s * φ i t) {μ : VectorMeasure G ℂ}
     {c : κ → ℂ} (hc : ∀ i, μ.integralContinuousMap (φ i) = c i) (x : κ → X) (t : G) :
@@ -107,11 +111,11 @@ private theorem enorm_sum_mul_smul_le_lintegral [SeminormedAddCommGroup X] [Norm
         · exact hgs s
     _ = _ := one_mul _
 
-/-- **Multiplier theorem for Sidon character sums.** If the characters `φ_{kᵢ}` belong to a
-family with Sidon bound `C`, multiplying the coefficients of a character sum by complex numbers
-of modulus at most one increases its `Lᵖ` norm, `1 ≤ p ≤ ∞`, at most by the factor `C`. The
-measure on `G` may be any s-finite right-invariant measure and the target any complex
-seminormed space. -/
+/-- *Multiplier theorem for Sidon character sums.* If the characters $`\varphi_{k_i}` belong to a
+family with Sidon bound {lean}`C`, multiplying the coefficients of a character sum by complex
+numbers of modulus at most one increases its $`L^p` norm, $`1 \le p \le \infty`, at most by the
+factor {lean}`C`. The measure on {lean}`G` may be any s-finite right-invariant measure and the
+target any complex seminormed space. -/
 theorem FamilySidonBound.eLpNorm_sum_mul_smul_le [T2Space G] [MeasurableAdd G]
     [SeminormedAddCommGroup X] [NormedSpace ℂ X]
     {φ : ι → C(G, ℂ)} {Λ : Set ι} {C : ℝ≥0} (h : FamilySidonBound φ Λ C) {k : κ → ι}
@@ -166,8 +170,8 @@ section Phases
 variable [NormedAddCommGroup X] [NormedSpace ℂ X] {Ω : Type*} [MeasurableSpace Ω]
   {μ : Measure Ω} {r : κ → Ω → Circle}
 
-/-- For a probability measure `ν` on `G`, the `Lᵖ` norm of a phase sum is the iterated
-`Lᵖ` norm of the corresponding character-phase sum, first over the group and then over the
+/-- For a probability measure {lean}`ν` on {lean}`G`, the $`L^p` norm of a phase sum is the iterated
+$`L^p` norm of the corresponding character-phase sum, first over the group and then over the
 phases. -/
 private theorem eLpNorm_sum_phase_smul_eq {φ : ι → C(G, ℂ)} {Λ : Set ι} {C : ℝ≥0}
     (h : FamilySidonBound φ Λ C) {k : κ → ι} (hΛ : ∀ i, k i ∈ Λ)
@@ -185,7 +189,7 @@ private theorem eLpNorm_sum_phase_smul_eq {φ : ι → C(G, ℂ)} {Λ : Set ι} 
     (fun _ ↦ aestronglyMeasurable_const) p).symm
 
 omit [AddGroup G] [CompactSpace G] in
-/-- The iterated norm in `TauCeti.eLpNorm_sum_phase_smul_eq` is measurable in the phases. -/
+/-- The iterated norm in {name}`TauCeti.eLpNorm_sum_phase_smul_eq` is measurable in the phases. -/
 private theorem aestronglyMeasurable_eLpNorm_sum_mul_smul (φ : κ → C(G, ℂ))
     (hr : IndependentPhases μ r) (ν : Measure G) [SFinite ν] (x : κ → X) (p : ℝ≥0∞) :
     AEStronglyMeasurable (fun ω ↦ eLpNorm (fun t ↦ ∑ i, (φ i t * r i ω) • x i) p ν) μ := by
@@ -194,10 +198,11 @@ private theorem aestronglyMeasurable_eLpNorm_sum_mul_smul (φ : κ → C(G, ℂ)
   exact AEStronglyMeasurable.eLpNorm_prod_left
     (f := fun z : G × Ω ↦ ∑ i, (φ i z.1 * r i z.2) • x i) (μ := ν) (by fun_prop)
 
-/-- **Pisier's comparison, phase side.** If the continuous characters `φ_{kᵢ}` of a compact
-group are distinct members of a family with Sidon bound `C`, the `Lᵖ` norm, `1 ≤ p ≤ ∞`, of a
-sum with independent phases `rᵢ` is at most `C` times the `Lᵖ` norm over the group of the
-character sum with the same coefficients, for any right-invariant probability measure. -/
+/-- *Pisier's comparison, phase side.* If the continuous characters $`\varphi_{k_i}` of a compact
+group are distinct members of a family with Sidon bound {lean}`C`, the $`L^p` norm,
+$`1 \le p \le \infty`, of a sum with independent phases $`r_i` is at most {lean}`C` times the $`L^p`
+norm over the group of the character sum with the same coefficients, for any right-invariant
+probability measure. -/
 theorem FamilySidonBound.eLpNorm_sum_phase_smul_le [T2Space G] [MeasurableAdd G]
     {φ : ι → C(G, ℂ)} {Λ : Set ι} {C : ℝ≥0} (h : FamilySidonBound φ Λ C) {k : κ → ι}
     (hk : Function.Injective k) (hΛ : ∀ i, k i ∈ Λ)
@@ -221,10 +226,11 @@ theorem FamilySidonBound.eLpNorm_sum_phase_smul_le [T2Space G] [MeasurableAdd G]
     _ = _ := by
         simp [eLpNorm_const _ hp0 (IsProbabilityMeasure.ne_zero μ)]
 
-/-- **Pisier's comparison, character side.** If the continuous characters `φ_{kᵢ}` of a compact
-group are distinct members of a family with Sidon bound `C`, the `Lᵖ` norm, `1 ≤ p ≤ ∞`, over
-the group of a character sum is at most `C` times the `Lᵖ` norm of the sum with independent
-phases `rᵢ` and the same coefficients, for any right-invariant probability measure. -/
+/-- *Pisier's comparison, character side.* If the continuous characters $`\varphi_{k_i}` of a
+compact group are distinct members of a family with Sidon bound {lean}`C`, the $`L^p` norm,
+$`1 \le p \le \infty`, over the group of a character sum is at most {lean}`C` times the $`L^p` norm
+of the sum with independent phases $`r_i` and the same coefficients, for any right-invariant
+probability measure. -/
 theorem FamilySidonBound.eLpNorm_sum_character_smul_le [T2Space G] [MeasurableAdd G]
     {φ : ι → C(G, ℂ)} {Λ : Set ι} {C : ℝ≥0} (h : FamilySidonBound φ Λ C) {k : κ → ι}
     (hk : Function.Injective k) (hΛ : ∀ i, k i ∈ Λ)
@@ -258,11 +264,11 @@ theorem FamilySidonBound.eLpNorm_sum_character_smul_le [T2Space G] [MeasurableAd
         rw [hl, hr']
         exact hω
 
-/-- **Pisier's comparison on the circle, phase side.** If `Λ` is a set of integer frequencies
-with Sidon bound `C`, then for distinct frequencies `kᵢ ∈ Λ`, vectors `xᵢ` and `1 ≤ p ≤ ∞`, the
-`Lᵖ` norm of the sum with independent phases is at most `C` times the `Lᵖ` norm on the circle of
-the trigonometric polynomial `t ↦ ∑ e_{kᵢ}(t) xᵢ`, for any right-invariant probability measure
-on the period-one circle. -/
+/-- *Pisier's comparison on the circle, phase side.* If {lean}`Λ` is a set of integer frequencies
+with Sidon bound {lean}`C`, then for distinct frequencies $`k_i \in \Lambda`, vectors $`x_i` and
+$`1 \le p \le \infty`, the $`L^p` norm of the sum with independent phases is at most {lean}`C` times
+the $`L^p` norm on the circle of the trigonometric polynomial $`t \mapsto \sum_i e_{k_i}(t) x_i`,
+for any right-invariant probability measure on the period-one circle. -/
 theorem SidonBound.eLpNorm_sum_phase_smul_le {Λ : Set ℤ} {C : ℝ≥0} (h : SidonBound Λ C)
     {k : κ → ℤ} (hk : Function.Injective k) (hΛ : ∀ i, k i ∈ Λ) (hr : IndependentPhases μ r)
     {ν : Measure (AddCircle (1 : ℝ))} [IsProbabilityMeasure ν] [ν.IsAddRightInvariant]
@@ -272,11 +278,11 @@ theorem SidonBound.eLpNorm_sum_phase_smul_le {Λ : Set ℤ} {C : ℝ≥0} (h : S
   FamilySidonBound.eLpNorm_sum_phase_smul_le h hk hΛ
     (fun i ↦ fourier_apply_add (k i)) hr x hp
 
-/-- **Pisier's comparison on the circle, polynomial side.** If `Λ` is a set of integer
-frequencies with Sidon bound `C`, then for distinct frequencies `kᵢ ∈ Λ`, vectors `xᵢ` and
-`1 ≤ p ≤ ∞`, the `Lᵖ` norm on the circle of the trigonometric polynomial `t ↦ ∑ e_{kᵢ}(t) xᵢ` is
-at most `C` times the `Lᵖ` norm of the sum with independent phases, for any right-invariant
-probability measure on the period-one circle. -/
+/-- *Pisier's comparison on the circle, polynomial side.* If {lean}`Λ` is a set of integer
+frequencies with Sidon bound {lean}`C`, then for distinct frequencies $`k_i \in \Lambda`, vectors
+$`x_i` and $`1 \le p \le \infty`, the $`L^p` norm on the circle of the trigonometric polynomial
+$`t \mapsto \sum_i e_{k_i}(t) x_i` is at most {lean}`C` times the $`L^p` norm of the sum with
+independent phases, for any right-invariant probability measure on the period-one circle. -/
 theorem SidonBound.eLpNorm_sum_fourier_smul_le {Λ : Set ℤ} {C : ℝ≥0} (h : SidonBound Λ C)
     {k : κ → ℤ} (hk : Function.Injective k) (hΛ : ∀ i, k i ∈ Λ) (hr : IndependentPhases μ r)
     {ν : Measure (AddCircle (1 : ℝ))} [IsProbabilityMeasure ν] [ν.IsAddRightInvariant]

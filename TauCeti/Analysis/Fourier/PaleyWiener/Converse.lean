@@ -18,24 +18,26 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.Lp.Modulation
 
-/-!
-# The `L²` Paley–Wiener converse
+set_option doc.verso true
 
-An entire function of radial exponential type at most `t` with square-integrable real trace
-is the Paley–Wiener transform of a square-integrable density on `(-t,t]`.
+/-!
+# The $`L^2` Paley–Wiener converse
+
+An entire function of radial exponential type at most $`t` with square-integrable real trace
+is the Paley–Wiener transform of a square-integrable density on $`(-t,t]`.
 
 For a bounded real trace, the sharp horizontal growth estimate and sinc-square
 regularization give compact Fourier support, by contour shifting and Plancherel. For a
 general square-integrable trace, horizontal averages give the bounded approximants. The
-bandlimit is preserved by the two `L²` limits.
+bandlimit is preserved by the two $`L^2` limits.
 
-Since multiplication by `e^{iax}` preserves `Lᵖ` on `ℝ`
-(`MeasureTheory.MemLp.cexp_I_mul_ofReal_mul`), multiplication by `e^{iaz}` maps the
-Paley–Wiener space of bandwidth `s` into that of bandwidth `s + |a|`.
+Since multiplication by $`e^{iax}` preserves $`L^p` on $`\mathbb{R}`
+({name}`MeasureTheory.MemLp.cexp_I_mul_ofReal_mul`), multiplication by $`e^{iaz}` maps the
+Paley–Wiener space of bandwidth $`s` into that of bandwidth $`s + |a|`.
 
 ## References
 
-* R. E. A. C. Paley, N. Wiener, *Fourier transforms in the complex domain*, Amer. Math. Soc.
+* R. E. A. C. Paley, N. Wiener, _Fourier transforms in the complex domain_, Amer. Math. Soc.
   Colloq. Publ. 19, 1934.
 -/
 
@@ -115,16 +117,16 @@ private theorem ae_fourier_band_of_exp_type {F : ℂ → ℂ} {t : ℝ} (ht : 0 
     PhragmenLindelof.norm_le_mul_exp_abs_im_of_forall_pos_norm_le_exp hA hAt
       (norm_entireHorizontalAverage_ofReal_le hr hL) ((x : ℂ) + y * I)
 
-/-- **The Paley–Wiener theorem.** An entire function of exponential type at most `t`
-whose real restriction lies in `L²(ℝ)` has a Paley–Wiener density in `L²(-t,t)`. -/
+/-- *The Paley–Wiener theorem.* An entire function of exponential type at most {lean}`t`
+whose real restriction lies in $`L^2(\mathbb{R})` has a Paley–Wiener density in $`L^2(-t,t)`. -/
 theorem exists_paleyWienerFunction_of_exp_type {F : ℂ → ℂ} {t : ℝ} (ht : 0 ≤ t)
     (hF : Differentiable ℂ F) (hL : MemLp (fun x : ℝ ↦ F x) 2)
     (h : ∀ ε > 0, ∃ B : ℝ, ∀ z, ‖F z‖ ≤ B * Real.exp ((t + ε) * ‖z‖)) :
     ∃ φ : ℝ → ℂ, MemLp φ 2 (volume.restrict (Ioc (-t) t)) ∧ paleyWienerFunction t φ = F :=
   exists_paleyWienerFunction_of_ae_fourier_support ht hF hL (ae_fourier_band_of_exp_type ht hF hL h)
 
-/-- Multiplying a Paley–Wiener function of bandwidth `s` by `e^{iaz}` gives a Paley–Wiener
-function of bandwidth `s + |a|`. -/
+/-- Multiplying a Paley–Wiener function of bandwidth {lean}`s` by $`e^{iaz}` gives a Paley–Wiener
+function of bandwidth $`s + |a|`. -/
 theorem cexp_mul_mem_paleyWienerSpace {s : ℝ} (hs : 0 ≤ s) {F : ℂ → ℂ}
     (hF : F ∈ paleyWienerSpace s hs) (a : ℝ) :
     (fun z ↦ cexp (I * a * z) * F z) ∈

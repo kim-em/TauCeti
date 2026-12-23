@@ -10,50 +10,55 @@ public import TauCeti.Analysis.Fourier.HaagerupZsido.Basic
 import TauCeti.Analysis.Fourier.ExpNegAbs
 import TauCeti.Analysis.Fourier.HaagerupZsido.Mass
 import TauCeti.Analysis.Fourier.HaagerupZsido.OddPole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier integral of the Haagerup–Zsidó kernel
 
-The Haagerup–Zsidó kernel `k(t) = -i r(t)`, `r(t) = (sin t / 2) L(t)`, inverts the variable on the
-exterior of the unit interval:
+The Haagerup–Zsidó kernel $`k(t) = -i\, r(t)`, $`r(t) = (\sin t / 2)\, L(t)`, inverts the variable
+on the exterior of the unit interval:
 
-`∫_ℝ e^{itx} k(t) dt = 1 / x`   for `|x| ≥ 1`.
+$`\int_{\mathbb{R}} e^{itx} k(t)\, dt = 1 / x`   for $`|x| \ge 1`.
 
-Together with the exact mass `∫ ‖k‖ = π / 2`, this is the property that makes the kernel useful:
-for self-adjoint `A`, `B` whose spectra are separated pairwise by at least `1`, integrating
-`e^{itA} C e^{-itB}` against `k` solves the Sylvester equation `AX - XB = C`, and the mass bounds
-the solution by `(π / 2) ‖C‖`.
+Together with the exact mass $`\int \|k\| = \pi / 2`, this is the property that makes the kernel
+useful: for self-adjoint $`A`, $`B` whose spectra are separated pairwise by at least $`1`,
+integrating $`e^{itA} C e^{-itB}` against $`k` solves the Sylvester equation $`AX - XB = C`, and the
+mass bounds the solution by $`(\pi / 2) \|C\|`.
 
-For `x ≥ 1` the identity is computed by Fubini, using the absolute integrability of the
-superposition `r(t) = ∫_{y > 0} (sin t / 2) w(y) e^{-|t| y} dy`
-(`TauCeti.HaagerupZsido.integrable_kernelIntegrand`). Writing `sin t` through `e^{±it}`, the inner
-integral in `t` is a difference of two Lorentzians
-(`TauCeti.integral_exp_mul_I_mul_exp_neg_mul_abs`) centred at `x ∓ 1`, which differ by `2`. The
-rotation by `-i` in `k` makes the result real, and the remaining `y`-integral of `w(y)` against
-the two Lorentzians is `TauCeti.HaagerupZsido.integral_weight_mul_mul_inv_sub_inv`. The case
-`x ≤ -1` follows by oddness of the kernel.
+For $`x \ge 1` the identity is computed by Fubini, using the absolute integrability of the
+superposition $`r(t) = \int_{y > 0} (\sin t / 2) w(y) e^{-|t| y} dy`
+({name}`TauCeti.HaagerupZsido.integrable_kernelIntegrand`). Writing $`\sin t` through $`e^{\pm it}`,
+the inner integral in $`t` is a difference of two Lorentzians
+({name}`TauCeti.integral_exp_mul_I_mul_exp_neg_mul_abs`) centred at $`x \mp 1`, which differ by
+$`2`. The rotation by $`-i` in $`k` makes the result real, and the remaining $`y`-integral of
+$`w(y)` against the two Lorentzians is
+{name}`TauCeti.HaagerupZsido.integral_weight_mul_mul_inv_sub_inv`. The case $`x \le -1` follows by
+oddness of the kernel.
 
 ## Main results
 
-* `TauCeti.HaagerupZsido.integral_exp_mul_I_mul_reciprocalKernel`: `∫ e^{itx} k(t) dt = 1 / x` for
-  `|x| ≥ 1`;
-* `TauCeti.HaagerupZsido.integral_realKernel_mul_sin`: its real form `∫ r(t) sin (x t) dt = 1 / x`
-  for `|x| ≥ 1`;
-* `TauCeti.HaagerupZsido.integral_realKernel_mul_sin_mul_div`: its rescaled form
-  `∫ r(t) sin (a t / δ) dt = δ / a` for `0 < δ ≤ |a|`;
-* `TauCeti.HaagerupZsido.sum_sum_inv_sub_mul_eq_inv_mul_integral_realKernel_mul`: finite
-  combinations of reciprocals `(αᵢ - βⱼ)⁻¹` with gaps at least `δ` as kernel integrals of
-  `sin ((αᵢ - βⱼ) t / δ)`;
-* `TauCeti.HaagerupZsido.fourier_reciprocalKernel`: the same identity in Mathlib's normalisation of
-  the Fourier transform, `𝓕 k ξ = -1 / (2 π ξ)` for `2 π |ξ| ≥ 1`.
+* {forward}`TauCeti.HaagerupZsido.integral_exp_mul_I_mul_reciprocalKernel`:
+  $`\int e^{itx} k(t)\, dt = 1 / x` for $`|x| \ge 1`;
+* {forward}`TauCeti.HaagerupZsido.integral_realKernel_mul_sin`: its real form
+  $`\int r(t) \sin(x t)\, dt = 1 / x` for $`|x| \ge 1`;
+* {forward}`TauCeti.HaagerupZsido.integral_realKernel_mul_sin_mul_div`: its rescaled form
+  $`\int r(t) \sin(a t / \delta)\, dt = \delta / a` for $`0 < \delta \le |a|`;
+* {forward}`TauCeti.HaagerupZsido.sum_sum_inv_sub_mul_eq_inv_mul_integral_realKernel_mul`: finite
+  combinations of reciprocals $`(\alpha_i - \beta_j)^{-1}` with gaps at least $`\delta` as kernel
+  integrals of $`\sin ((\alpha_i - \beta_j) t / \delta)`;
+* {forward}`TauCeti.HaagerupZsido.fourier_reciprocalKernel`: the same identity in Mathlib's
+  normalisation of the Fourier transform, $`\mathcal{F} k \xi = -1 / (2 \pi \xi)` for
+  $`2 \pi |\xi| \ge 1`.
 
 ## References
 
-* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant `π / 2`; see the account in
-  S. Albeverio, K. A. Makarov, A. K. Motovilov, *Graph subspaces and the spectral shift function*,
-  Canad. J. Math. **55** (2003), 449–503.
+* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant $`\pi / 2`; see the account in
+  S. Albeverio, K. A. Makarov, A. K. Motovilov, _Graph subspaces and the spectral shift function_,
+  Canad. J. Math. *55* (2003), 449–503.
 * R. Bhatia, C. Davis, A. McIntosh, *Perturbation of spectral subspaces and solution of linear
-  operator equations*, Linear Algebra Appl. **52/53** (1983), 45–67.
+  operator equations*, Linear Algebra Appl. *52/53* (1983), 45–67.
 -/
 
 public section
@@ -63,8 +68,9 @@ open scoped FourierTransform Real
 
 namespace TauCeti.HaagerupZsido
 
-/-- For `y > 0`, the Fourier integral in `t` of the damped oscillation
-`(sin t / 2) w(y) e^{-|t| y}` is `i (w(y) y / 2) ((y² + (x - 1)²)⁻¹ - (y² + (x + 1)²)⁻¹)`. -/
+/-- For $`y > 0`, the Fourier integral in $`t` of the damped oscillation
+$`(\sin t / 2) w(y) e^{-|t| y}` is
+$`i (w(y) y / 2) ((y^2 + (x - 1)^2)^{-1} - (y^2 + (x + 1)^2)^{-1})`. -/
 private theorem integral_exp_mul_I_mul_kernelIntegrand {y : ℝ} (hy : 0 < y) (x : ℝ) :
     ∫ t : ℝ, Complex.exp ((x : ℂ) * t * Complex.I) * (kernelIntegrand (y, t) : ℂ) =
       Complex.I *
@@ -99,7 +105,7 @@ private theorem integral_exp_mul_I_mul_kernelIntegrand {y : ℝ} (hy : 0 < y) (x
   field_simp
   ring
 
-/-- The Fourier integral of the kernel on the half-line `x ≥ 1`. -/
+/-- The Fourier integral of the kernel on the half-line $`x \ge 1`. -/
 private theorem integral_exp_mul_I_mul_reciprocalKernel_of_one_le {x : ℝ} (hx : 1 ≤ x) :
     ∫ t : ℝ, Complex.exp ((x : ℂ) * t * Complex.I) * reciprocalKernel t = (x : ℂ)⁻¹ := by
   set f : ℝ → ℝ → ℂ := fun y t ↦
@@ -137,8 +143,8 @@ private theorem integral_exp_mul_I_mul_reciprocalKernel_of_one_le {x : ℝ} (hx 
   push_cast
   linear_combination (-(x : ℂ)⁻¹) * Complex.I_mul_I
 
-/-- **The exterior reciprocal Fourier identity.** For `|x| ≥ 1`, the Fourier integral of the
-Haagerup–Zsidó kernel is `∫ e^{itx} k(t) dt = 1 / x`. -/
+/-- *The exterior reciprocal Fourier identity.* For $`|x| \ge 1`, the Fourier integral of the
+Haagerup–Zsidó kernel is $`\int e^{itx} k(t)\, dt = 1 / x`. -/
 theorem integral_exp_mul_I_mul_reciprocalKernel {x : ℝ} (hx : 1 ≤ |x|) :
     ∫ t : ℝ, Complex.exp ((x : ℂ) * t * Complex.I) * reciprocalKernel t = (x : ℂ)⁻¹ := by
   rcases le_abs'.mp hx with hx | hx
@@ -152,10 +158,10 @@ theorem integral_exp_mul_I_mul_reciprocalKernel {x : ℝ} (hx : 1 ≤ |x|) :
       _ = (x : ℂ)⁻¹ := by rw [h]; push_cast; ring
   · exact integral_exp_mul_I_mul_reciprocalKernel_of_one_le hx
 
-/-- **The exterior reciprocal sine identity.** For `|x| ≥ 1`, the real Haagerup–Zsidó kernel
-satisfies `∫ r(t) sin (x t) dt = 1 / x`: the real part of
-`TauCeti.HaagerupZsido.integral_exp_mul_I_mul_reciprocalKernel`. Unlike the exponential form, it
-involves only real functions. -/
+/-- *The exterior reciprocal sine identity.* For $`|x| \ge 1`, the real Haagerup–Zsidó kernel
+satisfies $`\int r(t) \sin(x t)\, dt = 1 / x`: the real part of
+{name}`TauCeti.HaagerupZsido.integral_exp_mul_I_mul_reciprocalKernel`. Unlike the exponential form,
+it involves only real functions. -/
 theorem integral_realKernel_mul_sin {x : ℝ} (hx : 1 ≤ |x|) :
     ∫ t, realKernel t * Real.sin (x * t) = x⁻¹ := by
   have hint : Integrable fun t : ℝ ↦ Complex.exp ((x : ℂ) * t * Complex.I) * reciprocalKernel t :=
@@ -170,9 +176,9 @@ theorem integral_realKernel_mul_sin {x : ℝ} (hx : 1 ≤ |x|) :
   simp [this, reciprocalKernel_def, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im,
     mul_comm]
 
-/-- **The reciprocal sine identity at scale `δ`.** For `0 < δ ≤ |a|`, the real Haagerup–Zsidó
-kernel satisfies `∫ r(t) sin (a t / δ) dt = δ / a`: the rescaled form of
-`TauCeti.HaagerupZsido.integral_realKernel_mul_sin`. -/
+/-- *The reciprocal sine identity at scale {lean}`δ`.* For $`0 < \delta \le |a|`, the real
+Haagerup–Zsidó kernel satisfies $`\int r(t) \sin(a t / \delta)\, dt = \delta / a`: the rescaled form
+of {name}`TauCeti.HaagerupZsido.integral_realKernel_mul_sin`. -/
 theorem integral_realKernel_mul_sin_mul_div {a δ : ℝ} (hδ : 0 < δ) (ha : δ ≤ |a|) :
     ∫ t, realKernel t * Real.sin (a * (t / δ)) = δ * a⁻¹ := by
   have h1 : 1 ≤ |a / δ| := by
@@ -182,12 +188,13 @@ theorem integral_realKernel_mul_sin_mul_div {a δ : ℝ} (hδ : 0 < δ) (ha : δ
         integral_congr_ae (.of_forall fun t ↦ by ring_nf)
     _ = δ * a⁻¹ := by rw [integral_realKernel_mul_sin h1, inv_div, div_eq_mul_inv]
 
-/-- **The integral representation of reciprocal gaps.** If `0 < δ ≤ |αᵢ - βⱼ|` for all `i ∈ s`
-and `j ∈ t`, then every finite combination of the reciprocals `(αᵢ - βⱼ)⁻¹` with coefficients
-`cᵢⱼ` in `𝕜` is `δ⁻¹` times the integral, against the real Haagerup–Zsidó kernel, of the same
-combination of `sin ((αᵢ - βⱼ) t / δ)`:
+/-- *The integral representation of reciprocal gaps.* If $`0 < \delta \le |\alpha_i - \beta_j|` for
+all $`i \in s` and $`j \in t`, then every finite combination of the reciprocals
+$`(\alpha_i - \beta_j)^{-1}` with coefficients $`c_{ij}` in {lean}`𝕜` is $`\delta^{-1}` times the
+integral, against the real Haagerup–Zsidó kernel, of the same combination of
+$`\sin ((\alpha_i - \beta_j) t / \delta)`:
 
-`∑ᵢ ∑ⱼ (αᵢ - βⱼ)⁻¹ cᵢⱼ = δ⁻¹ ∫ r(t) ∑ᵢ ∑ⱼ sin ((αᵢ - βⱼ) t / δ) cᵢⱼ dt`.
+$`\sum_i \sum_j (\alpha_i - \beta_j)^{-1} c_{ij} = \delta^{-1} \int r(t) \sum_i \sum_j \sin((\alpha_i - \beta_j) t / \delta)\, c_{ij}\, dt`.
 
 This is the step that turns a solution of a Sylvester equation into an integral of phase-twisted
 coefficients. -/
@@ -215,9 +222,9 @@ theorem sum_sum_inv_sub_mul_eq_inv_mul_integral_realKernel_mul {𝕜 ι κ : Typ
   push_cast
   field_simp
 
-/-- **The exterior reciprocal identity in Mathlib's Fourier normalisation.** With
-`𝓕 f ξ = ∫ e^{-2πitξ} f(t) dt`, the Haagerup–Zsidó kernel satisfies `𝓕 k ξ = -1 / (2 π ξ)` whenever
-`2 π |ξ| ≥ 1`. -/
+/-- *The exterior reciprocal identity in Mathlib's Fourier normalisation.* With
+$`\mathcal{F} f \xi = \int e^{-2\pi i t\xi} f(t)\, dt`, the Haagerup–Zsidó kernel satisfies
+$`\mathcal{F} k \xi = -1 / (2 \pi \xi)` whenever $`2 \pi |\xi| \ge 1`. -/
 theorem fourier_reciprocalKernel {ξ : ℝ} (hξ : 1 ≤ 2 * π * |ξ|) :
     𝓕 reciprocalKernel ξ = -((2 * π * ξ : ℝ) : ℂ)⁻¹ := by
   have hx : 1 ≤ |-(2 * π * ξ)| := by

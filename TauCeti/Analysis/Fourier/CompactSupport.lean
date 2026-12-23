@@ -11,42 +11,49 @@ import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Analytic.ExponentialIntegral
 import TauCeti.Analysis.Fourier.IntegrableUniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of a compactly supported function
 
-The Fourier transform of an integrable function `f` with compact support extends to an entire
-function: the exponential `e^{-2πi⟪x, ξ⟫}` may be evaluated at complex frequencies, and on the
-compact support of `f` it is bounded locally uniformly in the frequency, so one may differentiate
-under the integral sign. The natural complex frequency space of a real normed space `V` is the
-space `V →L[ℝ] ℂ` of complex-valued real-linear functionals, on which the extension is
-`ζ ↦ ∫ e^{-2πi ζ(x)} f(x) dx`. For `V = ℝⁿ` this is a function on `ℂⁿ`.
+The Fourier transform of an integrable function $`f` with compact support extends to an entire
+function: the exponential $`e^{-2\pi i \langle x, \xi \rangle}` may be evaluated at complex
+frequencies, and on the compact support of $`f` it is bounded locally uniformly in the frequency, so
+one may differentiate under the integral sign. The natural complex frequency space of a real normed
+space $`V` is the space $`V \to \mathbb{C}` (continuous and $`\mathbb{R}`-linear) of complex-valued
+real-linear functionals, on which the extension is
+$`\zeta \mapsto \int e^{-2\pi i \zeta(x)} f(x) \, dx`. For $`V = \mathbb{R}^n` this is a function on
+$`\mathbb{C}^n`.
 
-By the identity theorem on complex lines, the Fourier transform of such an `f` cannot vanish on a
-nonempty open set unless `f = 0` almost everywhere. In particular, in positive dimension a nonzero
+By the identity theorem on complex lines, the Fourier transform of such an $`f` cannot vanish on a
+nonempty open set unless $`f = 0` almost everywhere. In particular, in positive dimension a nonzero
 integrable function and its Fourier transform are not both compactly supported.
 
 ## Main results
 
-* `MeasureTheory.Integrable.differentiable_integral_cexp_smul_of_hasCompactSupport`: for `f`
-  integrable with compact support, `ζ ↦ ∫ e^{-2πi ζ(x)} f(x) dμ` is complex differentiable on
-  `V →L[ℝ] ℂ`; at the real functional `x ↦ ⟪ξ, x⟫` it takes the value `𝓕 f ξ`
-  (`TauCeti.integral_cexp_innerSL_smul_eq_fourier`).
-* `TauCeti.exists_differentiable_fourier_of_hasCompactSupport`: the Fourier transform of such a
-  function on `ℝⁿ` is the restriction of an entire function on `ℂⁿ`.
-* `MeasureTheory.Integrable.ae_eq_zero_of_fourier_eventuallyEq_zero`: an integrable function with
-  compact support whose Fourier transform vanishes near one point is zero almost everywhere.
-* `TauCeti.ae_eq_zero_of_hasCompactSupport_fourier`: in positive dimension, an integrable function
-  is zero almost everywhere if it and its Fourier transform have compact support.
+* {forward}`MeasureTheory.Integrable.differentiable_integral_cexp_smul_of_hasCompactSupport`: for
+  $`f` integrable with compact support, $`\zeta \mapsto \int e^{-2\pi i \zeta(x)} f(x) \, d\mu` is
+  complex differentiable on $`V \to \mathbb{C}` (continuous and $`\mathbb{R}`-linear); at the real
+  functional $`x \mapsto \langle \xi, x \rangle` it takes the value $`\mathcal{F} f \xi`
+  ({forward}`TauCeti.integral_cexp_innerSL_smul_eq_fourier`).
+* {forward}`TauCeti.exists_differentiable_fourier_of_hasCompactSupport`: the Fourier transform of
+  such a function on $`\mathbb{R}^n` is the restriction of an entire function on $`\mathbb{C}^n`.
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_fourier_eventuallyEq_zero`: an integrable
+  function with compact support whose Fourier transform vanishes near one point is zero almost
+  everywhere.
+* {forward}`TauCeti.ae_eq_zero_of_hasCompactSupport_fourier`: in positive dimension, an integrable
+  function is zero almost everywhere if it and its Fourier transform have compact support.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Theorem 2.3.21, p. 129 (the entire
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Theorem 2.3.21, p. 129 (the entire
   extension, for compactly supported distributions).
-* E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction*, Chapter 5, Exercise 21, p. 167
-  (the support theorem, for continuous functions on `ℝ`).
-* The statements and the plan of the proofs are adapted from B. Braams, `lean-SFIT`
-  (<https://github.com/bjbraams/lean-SFIT>), file `SFIT/Fourier/PaleyWiener.lean`.
+* E. M. Stein and R. Shakarchi, _Fourier Analysis: An Introduction_, Chapter 5, Exercise 21, p. 167
+  (the support theorem, for continuous functions on $`\mathbb{R}`).
+* The statements and the plan of the proofs are adapted from B. Braams, lean-SFIT
+  ({url}`https://github.com/bjbraams/lean-SFIT`), file SFIT/Fourier/PaleyWiener.lean.
 -/
 
 public section
@@ -61,9 +68,9 @@ section Entire
 variable {V E : Type*} [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
   [NormedAddCommGroup E] [NormedSpace ℂ E] {f : V → E}
 
-/-- **The entire extension of the Fourier transform.** If `f` is integrable with compact support
-on a real normed space `V`, then `ζ ↦ ∫ e^{-2πi ζ(x)} f(x) dμ` is complex differentiable on the
-space of real-linear functionals `ζ : V → ℂ`. -/
+/-- *The entire extension of the Fourier transform.* If {lean}`f` is integrable with compact support
+on a real normed space {lean}`V`, then $`\zeta \mapsto \int e^{-2\pi i \zeta(x)} f(x) \, d\mu` is
+complex differentiable on the space of real-linear functionals $`\zeta : V \to \mathbb{C}`. -/
 theorem _root_.MeasureTheory.Integrable.differentiable_integral_cexp_smul_of_hasCompactSupport
     [NormedSpace ℝ V] {μ : Measure V} (hf : Integrable f μ) (hc : HasCompactSupport f) :
     Differentiable ℂ fun ζ : V →L[ℝ] ℂ ↦ ∫ x, Complex.exp (-2 * π * Complex.I * ζ x) • f x ∂μ := by
@@ -74,8 +81,9 @@ theorem _root_.MeasureTheory.Integrable.differentiable_integral_cexp_smul_of_has
   simpa [ev] using differentiable_integral_cexp_apply_smul_of_hasCompactSupport
     (Φ := fun x ↦ (-2 * π * Complex.I) • ev x) (by fun_prop) hf hc
 
-/-- At the real functional `x ↦ ⟪ξ, x⟫`, the extension `ζ ↦ ∫ e^{-2πi ζ(x)} f(x) dx` of the
-Fourier transform takes the value `𝓕 f ξ`. -/
+/-- At the real functional $`x \mapsto \langle \xi, x \rangle`, the extension
+$`\zeta \mapsto \int e^{-2\pi i \zeta(x)} f(x) \, dx` of the Fourier transform takes the value
+{lean}`𝓕 f ξ`. -/
 theorem integral_cexp_innerSL_smul_eq_fourier [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (f : V → E) (ξ : V) :
     ∫ x, Complex.exp (-2 * π * Complex.I * (Complex.ofRealCLM ∘L innerSL ℝ ξ) x) • f x =
@@ -89,8 +97,9 @@ theorem integral_cexp_innerSL_smul_eq_fourier [InnerProductSpace ℝ V] [FiniteD
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The entire extension of the Fourier transform on `ℝⁿ`.** The Fourier transform of an
-integrable function with compact support on `ℝⁿ` is the restriction of an entire function on `ℂⁿ`.
+/-- *The entire extension of the Fourier transform on $`\mathbb{R}^n`.* The Fourier transform of an
+integrable function with compact support on $`\mathbb{R}^n` is the restriction of an entire function
+on $`\mathbb{C}^n`.
 -/
 theorem exists_differentiable_fourier_of_hasCompactSupport {f : EuclideanSpace ℝ ι → E}
     (hf : Integrable f) (hc : HasCompactSupport f) :
@@ -114,9 +123,9 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   {f : V → E}
 
-/-- **The Fourier transform of a compactly supported function does not vanish on an open set.** If
-`f` is integrable with compact support and `𝓕 f` vanishes in a neighbourhood of one point, then
-`f = 0` almost everywhere. -/
+/-- *The Fourier transform of a compactly supported function does not vanish on an open set.* If
+{lean}`f` is integrable with compact support and {lean}`𝓕 f` vanishes in a neighbourhood of one
+point, then $`f = 0` almost everywhere. -/
 theorem _root_.MeasureTheory.Integrable.ae_eq_zero_of_fourier_eventuallyEq_zero
     (hf : Integrable f) (hc : HasCompactSupport f) {ξ₀ : V} (h : 𝓕 f =ᶠ[𝓝 ξ₀] 0) :
     f =ᵐ[volume] 0 := by
@@ -144,9 +153,9 @@ theorem _root_.MeasureTheory.Integrable.ae_eq_zero_of_fourier_eventuallyEq_zero
     (fun _ _ ↦ analyticAt_const) (hmap.frequently hreal.frequently)
   simpa [hU0] using (hUf 1).symm
 
-/-- **A function and its Fourier transform are not both compactly supported.** In positive
-dimension, an integrable function `f` such that `f` and `𝓕 f` have compact support vanishes almost
-everywhere. -/
+/-- *A function and its Fourier transform are not both compactly supported.* In positive dimension,
+an integrable function {lean}`f` such that {lean}`f` and {lean}`𝓕 f` have compact support vanishes
+almost everywhere. -/
 theorem ae_eq_zero_of_hasCompactSupport_fourier [Nontrivial V] (hf : Integrable f)
     (hc : HasCompactSupport f) (hc' : HasCompactSupport (𝓕 f)) : f =ᵐ[volume] 0 := by
   obtain ⟨ξ₀, hξ₀⟩ := (Set.ne_univ_iff_exists_notMem _).1 hc'.isCompact.ne_univ

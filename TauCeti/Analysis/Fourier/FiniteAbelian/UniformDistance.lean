@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance to the uniform distribution through characters
 
-For a function `f` on a finite commutative group `A`, Fourier inversion over the characters
-`ψ : A → ℂ` reads
+For a function $`f` on a finite commutative group $`A`, Fourier inversion over the characters
+$`\psi : A \to \mathbb{C}` reads
 
-`|A| f(a) = ∑_ψ f̂(ψ) ψ(-a)`, with `f̂(ψ) = ∑_b f(b) ψ(b)`.
+$`|A| f(a) = \sum_{\psi} \hat{f}(\psi) \psi(-a)`, with $`\hat{f}(\psi) = \sum_b f(b) \psi(b)`.
 
-The trivial character contributes `f̂(0) = ∑_b f(b)`, so the deviation of `f` from its mean is
-carried by the nontrivial characters alone, each value `ψ(-a)` having norm `1`. Summing over `a`
-bounds the `ℓ¹` distance from the mean by the total size of the nontrivial Fourier coefficients:
+The trivial character contributes $`\hat{f}(0) = \sum_b f(b)`, so the deviation of $`f` from its
+mean is carried by the nontrivial characters alone, each value $`\psi(-a)` having norm $`1`. Summing
+over $`a` bounds the $`\mathcal{l}^1` distance from the mean by the total size of the nontrivial
+Fourier coefficients:
 
-`∑_a ‖f(a) - (∑_b f(b)) / |A|‖ ≤ ∑_{ψ ≠ 0} ‖f̂(ψ)‖`.
+$`\sum_a \|f(a) - (\sum_b f(b)) / |A|\| \le \sum_{\psi \ne 0} \|\hat{f}(\psi)\|`.
 
-For a probability distribution this is an `ℓ¹` distance to the uniform distribution, and it is how
-equidistribution on a finite group is proved: bound every nontrivial Fourier coefficient.
+For a probability distribution this is an $`\mathcal{l}^1` distance to the uniform distribution, and
+it is how equidistribution on a finite group is proved: bound every nontrivial Fourier coefficient.
 
 When every nontrivial coefficient vanishes the deviation is zero. Applied to the number of times a
-map `a : ι → A` takes each value, this says that `a` takes every value equally often exactly when
-`∑ i, ψ (a i) = 0` for every nontrivial character `ψ`; for a self-map of `A` it is a criterion for
-bijectivity.
+map $`a : \iota \to A` takes each value, this says that $`a` takes every value equally often exactly
+when $`\sum_i \psi(a(i)) = 0` for every nontrivial character $`\psi`; for a self-map of $`A` it is a
+criterion for bijectivity.
 
 ## Main results
 
-* `TauCeti.card_mul_eq_sum_addChar`: Fourier inversion, `|A| f(a) = ∑_ψ f̂(ψ) ψ(-a)`.
-* `TauCeti.sum_norm_sub_mean_le_sum_norm_fourier`: the `ℓ¹` bound above.
-* `TauCeti.forall_sum_addChar_eq_zero_iff_card_mul_card_filter`: a map `a : ι → A` takes every
-  value equally often exactly when its nontrivial character sums vanish.
-* `TauCeti.bijective_iff_forall_sum_addChar_eq_zero`: a self-map of `A` is bijective exactly when
-  its nontrivial character sums vanish.
+* {forward}`TauCeti.card_mul_eq_sum_addChar`: Fourier inversion,
+  $`|A| f(a) = \sum_{\psi} \hat{f}(\psi) \psi(-a)`.
+* {forward}`TauCeti.sum_norm_sub_mean_le_sum_norm_fourier`: the $`\mathcal{l}^1` bound above.
+* {forward}`TauCeti.forall_sum_addChar_eq_zero_iff_card_mul_card_filter`: a map $`a : \iota \to A`
+  takes every value equally often exactly when its nontrivial character sums vanish.
+* {forward}`TauCeti.bijective_iff_forall_sum_addChar_eq_zero`: a self-map of $`A` is bijective
+  exactly when its nontrivial character sums vanish.
 
 ## References
 
-* E. M. Stein and R. Shakarchi, *Fourier Analysis: An Introduction*, Chapter 7, §2, for Fourier
+* E. M. Stein and R. Shakarchi, _Fourier Analysis: An Introduction_, Chapter 7, §2, for Fourier
   inversion on a finite abelian group.
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia of Mathematics and its
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Encyclopedia of Mathematics and its
   Applications 20, Cambridge University Press, 1997: Theorem 7.7, p. 350, for the bijectivity
   criterion over a finite field.
 -/
@@ -55,8 +60,9 @@ open Finset
 
 variable {A : Type*} [AddCommGroup A] [Fintype A]
 
-/-- **Fourier inversion on a finite commutative group**:
-`|A| f(a) = ∑_ψ (∑_b f(b) ψ(b)) ψ(-a)`, the sum running over the characters `ψ : A → ℂ`. -/
+/-- *Fourier inversion on a finite commutative group*:
+$`|A| f(a) = \sum_{\psi} (\sum_b f(b) \psi(b)) \psi(-a)`, the sum running over the characters
+$`\psi : A \to \mathbb{C}`. -/
 theorem card_mul_eq_sum_addChar (f : A → ℂ) (a : A) :
     (Fintype.card A : ℂ) * f a = ∑ ψ : AddChar A ℂ, (∑ b, f b * ψ b) * ψ (-a) := by
   classical
@@ -65,13 +71,13 @@ theorem card_mul_eq_sum_addChar (f : A → ℂ) (a : A) :
   simp_rw [← mul_sum, AddChar.sum_apply_eq_ite, mul_ite, mul_zero, ← sub_eq_add_neg, sub_eq_zero,
     sum_ite_eq', mem_univ, ite_true, mul_comm]
 
-/-- **The `ℓ¹` distance from the mean is bounded by the nontrivial Fourier coefficients**: for
-`f` on a finite commutative group,
+/-- *The $`\mathcal{l}^1` distance from the mean is bounded by the nontrivial Fourier coefficients*:
+for {lean}`f` on a finite commutative group,
 
-`∑_a ‖f(a) - (∑_b f(b)) / |A|‖ ≤ ∑_{ψ ≠ 0} ‖∑_b f(b) ψ(b)‖`.
+$`\sum_a \|f(a) - (\sum_b f(b)) / |A|\| \le \sum_{\psi \ne 0} \|\sum_b f(b) \psi(b)\|`.
 
-For a probability distribution `f` the left side is the `ℓ¹` distance to the uniform
-distribution. -/
+For a probability distribution {lean}`f` the left side is the $`\mathcal{l}^1` distance to the
+uniform distribution. -/
 theorem sum_norm_sub_mean_le_sum_norm_fourier (f : A → ℂ) :
     ∑ a, ‖f a - (∑ b, f b) / Fintype.card A‖ ≤
       ∑ ψ ∈ univ.erase (0 : AddChar A ℂ), ‖∑ b, f b * ψ b‖ := by
@@ -94,9 +100,10 @@ theorem sum_norm_sub_mean_le_sum_norm_fourier (f : A → ℂ) :
   rw [sum_const, card_univ, nsmul_eq_mul, ← mul_assoc,
     mul_inv_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero), one_mul]
 
-/-- **Equidistribution through characters**: a map `a : ι → A` from a finite type to a finite
-commutative group takes every value equally often, `|A| · #{i | a i = b} = |ι|` for every `b`,
-exactly when `∑ i, ψ (a i) = 0` for every nontrivial character `ψ : A → ℂ`. -/
+/-- *Equidistribution through characters*: a map $`a : \iota \to A` from a finite type to a finite
+commutative group takes every value equally often, $`|A| \cdot \#\{i \mid a(i) = b\} = |\iota|` for
+every $`b`, exactly when $`\sum_i \psi(a(i)) = 0` for every nontrivial character
+$`\psi : A \to \mathbb{C}`. -/
 theorem forall_sum_addChar_eq_zero_iff_card_mul_card_filter {ι : Type*} [Fintype ι]
     [DecidableEq A] (a : ι → A) :
     (∀ ψ : AddChar A ℂ, ψ ≠ 1 → ∑ i, ψ (a i) = 0) ↔
@@ -122,8 +129,8 @@ theorem forall_sum_addChar_eq_zero_iff_card_mul_card_filter {ι : Type*} [Fintyp
     rw [AddChar.sum_eq_zero_iff_ne_zero.2 hψ, mul_zero] at hsum
     exact (mul_eq_zero.1 hsum).resolve_left (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
 
-/-- A self-map `a` of a finite commutative group is a bijection exactly when
-`∑ x, ψ (a x) = 0` for every nontrivial character `ψ : A → ℂ`. -/
+/-- A self-map {lean}`a` of a finite commutative group is a bijection exactly when
+$`\sum_x \psi(a(x)) = 0` for every nontrivial character $`\psi : A \to \mathbb{C}`. -/
 theorem bijective_iff_forall_sum_addChar_eq_zero (a : A → A) :
     Function.Bijective a ↔ ∀ ψ : AddChar A ℂ, ψ ≠ 1 → ∑ x, ψ (a x) = 0 := by
   classical

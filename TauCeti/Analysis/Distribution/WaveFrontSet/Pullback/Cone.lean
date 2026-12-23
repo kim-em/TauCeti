@@ -7,40 +7,45 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pullback of a set of covectors
 
-Let `f : E → E'` be a map between real inner product spaces, `U` a subset of `E` and `Γ` a set of
-covectors `(y, η) ∈ E' × E'`. The pullback
+Let $`f : E \to E'` be a map between real inner product spaces, $`U` a subset of $`E` and $`\Gamma`
+a set of covectors $`(y, \eta) \in E' \times E'`. The pullback
 
-`f^* Γ = {(x, Df(x)ᵀ η) | x ∈ U, (f x, η) ∈ Γ}` (`TauCeti.covectorPullback f U Γ`)
+$`f^* \Gamma = \{(x, Df(x)^T \eta) \mid x \in U, (f(x), \eta) \in \Gamma\}`
+({forward_lean}`TauCeti.covectorPullback f U Γ`)
 
-pulls the covectors over `f x` back to `x` by the transpose of the derivative of `f` at `x`. It
-bounds the wave front set of the pullback of a distribution along a smooth map
-(Hörmander I, Theorem 8.2.4): `WF(f^* T) ⊆ f^* WF(T)`. It is monotone in `Γ`, and it is a cone
-whenever `Γ` is one.
+pulls the covectors over $`f(x)` back to $`x` by the transpose of the derivative of $`f` at $`x`. It
+bounds the wave front set of the pullback of a distribution along a smooth map (Hörmander I, Theorem
+8.2.4): $`\operatorname{WF}(f^* T) \subseteq f^* \operatorname{WF}(T)`. It is monotone in $`\Gamma`,
+and it is a cone whenever $`\Gamma` is one.
 
-When the transposed derivatives `Df(x)ᵀ` are injective, `f^* Γ` contains no zero covector if `Γ`
-contains none. If moreover they have left inverses `L x` depending continuously on `x`, then
-`f^* Γ` is closed in `U × (E \ {0})` whenever `Γ` is closed in `Ω' × (E' \ {0})`: a covector `ζ`
-over `x` lies in `f^* Γ` exactly when `Df(x)ᵀ (L x ζ) = ζ` and `(f x, L x ζ) ∈ Γ`.
+When the transposed derivatives $`Df(x)^T` are injective, $`f^* \Gamma` contains no zero covector if
+$`\Gamma` contains none. If moreover they have left inverses $`L(x)` depending continuously on $`x`,
+then $`f^* \Gamma` is closed in $`U \times (E \setminus \{0\})` whenever $`\Gamma` is closed in
+$`\Omega' \times (E' \setminus \{0\})`: a covector $`\zeta` over $`x` lies in $`f^* \Gamma` exactly
+when $`Df(x)^T (L(x)(\zeta)) = \zeta` and $`(f x, L x \zeta) \in \Gamma`.
 
 ## Main declarations
 
-* `TauCeti.covectorPullback`: the pullback `f^* Γ` of a set of covectors.
-* `TauCeti.mem_covectorPullback`, `TauCeti.covectorPullback_mono`,
-  `TauCeti.smul_mem_covectorPullback`: its membership, its monotonicity in `Γ` and its invariance
-  under positive scalings of covectors.
-* `TauCeti.ne_zero_of_mem_covectorPullback`: for injective transposed derivatives, `f^* Γ`
-  contains no zero covector if `Γ` contains none.
-* `TauCeti.isOpen_diff_covectorPullback_of_leftInverse`: for transposed derivatives with
-  continuous left inverses, `f^* Γ` is closed in `U × (E \ {0})` if `Γ` is closed in
-  `Ω' × (E' \ {0})`.
+* {forward}`TauCeti.covectorPullback`: the pullback $`f^* \Gamma` of a set of covectors.
+* {forward}`TauCeti.mem_covectorPullback`, {forward}`TauCeti.covectorPullback_mono`,
+  {forward}`TauCeti.smul_mem_covectorPullback`: its membership, its monotonicity in $`\Gamma` and
+  its invariance under positive scalings of covectors.
+* {forward}`TauCeti.ne_zero_of_mem_covectorPullback`: for injective transposed derivatives,
+  $`f^* \Gamma` contains no zero covector if $`\Gamma` contains none.
+* {forward}`TauCeti.isOpen_diff_covectorPullback_of_leftInverse`: for transposed derivatives with
+  continuous left inverses, $`f^* \Gamma` is closed in $`U \times (E \setminus \{0\})` if $`\Gamma`
+  is closed in $`\Omega' \times (E' \setminus \{0\})`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4.
 -/
 
@@ -54,9 +59,9 @@ namespace TauCeti
 variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [CompleteSpace E']
 
-/-- The pullback `f^* Γ = {(x, Df(x)ᵀ η) | x ∈ U, (f x, η) ∈ Γ}` of a set `Γ` of covectors along a
-map `f` over a set `U`: covectors over `f x` pull back by the transpose of the derivative of `f`
-at `x`. -/
+/-- The pullback $`f^* \Gamma = \{(x, Df(x)^T \eta) \mid x \in U, (f(x), \eta) \in \Gamma\}` of a
+set {lean}`Γ` of covectors along a map {lean}`f` over a set {lean}`U`: covectors over $`f(x)` pull
+back by the transpose of the derivative of {lean}`f` at $`x`. -/
 def covectorPullback (f : E → E') (U : Set E) (Γ : Set (E' × E')) : Set (E × E) :=
   {p | p.1 ∈ U ∧ ∃ η, (f p.1, η) ∈ Γ ∧ ((fderiv ℝ f p.1)†) η = p.2}
 
@@ -77,8 +82,8 @@ theorem smul_mem_covectorPullback {f : E → E'} {U : Set E} {Γ : Set (E' × E'
   obtain ⟨hx, η, hη, hηp⟩ := hp
   exact ⟨hx, t • η, hcone _ hη t ht, by rw [map_smul, hηp]⟩
 
-/-- If the transposed derivatives of `f` are injective over `U`, the pullback of a set of nonzero
-covectors contains no zero covector. -/
+/-- If the transposed derivatives of {lean}`f` are injective over {lean}`U`, the pullback of a set
+of nonzero covectors contains no zero covector. -/
 theorem ne_zero_of_mem_covectorPullback {f : E → E'} {U : Set E} {Γ : Set (E' × E')}
     (hinj : ∀ x ∈ U, Injective ((fderiv ℝ f x)†)) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {p : E × E}
     (hp : p ∈ covectorPullback f U Γ) : p.2 ≠ 0 := by
@@ -86,10 +91,11 @@ theorem ne_zero_of_mem_covectorPullback {f : E → E'} {U : Set E} {Γ : Set (E'
   rw [← hηp]
   exact (map_ne_zero_iff _ (hinj _ hx)).2 (hΓ0 _ hη)
 
-/-- **The pullback of a closed cone is closed.** Let `f` be continuous with continuous derivative
-on an open set `U`, mapping `U` into `Ω'`, and let the transposed derivatives `Df(x)ᵀ` have left
-inverses `L x` depending continuously on `x ∈ U`. If `Γ` is closed in `Ω' × (E' \ {0})`, then
-`f^* Γ` is closed in `U × (E \ {0})`. -/
+/-- *The pullback of a closed cone is closed.* Let {lean}`f` be continuous with continuous
+derivative on an open set {lean}`U`, mapping {lean}`U` into {lean}`Ω'`, and let the transposed
+derivatives $`Df(x)^T` have left inverses $`L(x)` depending continuously on $`x \in U`. If {lean}`Γ`
+is closed in $`\Omega' \times (E' \setminus \{0\})`, then $`f^* \Gamma` is closed in
+$`U \times (E \setminus \{0\})`. -/
 theorem isOpen_diff_covectorPullback_of_leftInverse {f : E → E'} {U : Set E} {Ω' : Set E'}
     {Γ : Set (E' × E')} (hU : IsOpen U) (hfU : MapsTo f U Ω') (hf : ContinuousOn f U)
     (hDf : ContinuousOn (fderiv ℝ f) U) (L : E → E →L[ℝ] E') (hL : ContinuousOn L U)

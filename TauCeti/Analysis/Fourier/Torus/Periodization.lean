@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Analysis.Fourier.Torus.Kernel
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodization of compactly supported functions to the torus
 
-For a compactly supported function `f : (d → ℝ) → ℂ`, the periodization
-`UnitAddTorus.periodize f` is the function on the torus `UnitAddTorus d = (ℝ / ℤ)^d`
-whose lift to `d → ℝ` is `x ↦ ∑ ℓ : d → ℤ, f (x + ℓ)` (`UnitAddTorus.periodize_coe`).
-Near each point only finitely many translates of `f` are nonzero, so the periodization of a
-smooth `f` is a smooth function on the torus (`UnitAddTorus.periodize_mem_smoothFunctions`).
+For a compactly supported function $`f : (d \to \mathbb{R}) \to \mathbb{C}`, the periodization
+{forward_lean}`UnitAddTorus.periodize f` is the function on the torus
+$`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` whose lift to $`d \to \mathbb{R}` is
+$`x \mapsto \sum_{\ell : d \to \mathbb{Z}} f(x + \ell)` ({forward}`UnitAddTorus.periodize_coe`).
+Near each point only finitely many translates of $`f` are nonzero, so the periodization of a smooth
+$`f` is a smooth function on the torus ({forward}`UnitAddTorus.periodize_mem_smoothFunctions`).
 
-When the support of `f` lies in a set `S` that meets none of its translates by nonzero integer
+When the support of $`f` lies in a set $`S` that meets none of its translates by nonzero integer
 vectors, for instance a set of diameter less than one
-(`UnitAddTorus.eq_zero_of_add_mem_of_diam_lt_one`) such as a closed ball of radius less than
-`1 / 2` (`UnitAddTorus.eq_zero_of_add_mem_closedBall`), at most one translate is nonzero at
-each point. Then the periodization agrees with `f` on `S`
-(`UnitAddTorus.periodize_coe_of_mem`), and its `C^N` norms are bounded by those of `f`
-(`UnitAddTorus.derivBound_periodize`). Periodization takes tensor products
-`f(x) g(y)` to tensor products on the product torus (`UnitAddTorus.periodize_tensor`).
+({forward}`UnitAddTorus.eq_zero_of_add_mem_of_diam_lt_one`) such as a closed ball of radius less
+than $`1 / 2` ({forward}`UnitAddTorus.eq_zero_of_add_mem_closedBall`), at most one translate is
+nonzero at each point. Then the periodization agrees with $`f` on $`S`
+({forward}`UnitAddTorus.periodize_coe_of_mem`), and its $`C^N` norms are bounded by those of $`f`
+({forward}`UnitAddTorus.derivBound_periodize`). Periodization takes tensor products $`f(x) g(y)` to
+tensor products on the product torus ({forward}`UnitAddTorus.periodize_tensor`).
 
-These are the facts that move the Fourier-series arguments on the torus, such as the Schwartz
-kernel theorem of `TauCeti.Analysis.Fourier.Torus.Kernel`, to smooth functions supported in a
-small compact subset of `d → ℝ`.
+These are the facts that move the Fourier-series arguments on the torus, such as the Schwartz kernel
+theorem of {module}`TauCeti.Analysis.Fourier.Torus.Kernel`, to smooth functions supported in a small
+compact subset of $`d \to \mathbb{R}`.
 
 ## Main definitions
 
-* `UnitAddTorus.periodize`: the periodization of a function on `d → ℝ`.
+* {forward}`UnitAddTorus.periodize`: the periodization of a function on $`d \to \mathbb{R}`.
 
 ## Main results
 
-* `UnitAddTorus.periodize_coe`: the lift of the periodization is the sum of the integer
+* {forward}`UnitAddTorus.periodize_coe`: the lift of the periodization is the sum of the integer
   translates.
-* `UnitAddTorus.periodize_mem_smoothFunctions`: the periodization of a smooth compactly
+* {forward}`UnitAddTorus.periodize_mem_smoothFunctions`: the periodization of a smooth compactly
   supported function is smooth.
-* `UnitAddTorus.periodize_coe_of_mem`, `UnitAddTorus.derivBound_periodize`: on a
-  set meeting none of its nonzero integer translates, the periodization agrees with `f`, and its
-  derivatives are bounded by those of `f`.
-* `UnitAddTorus.periodize_tensor`: periodization of tensor products.
+* {forward}`UnitAddTorus.periodize_coe_of_mem`, {forward}`UnitAddTorus.derivBound_periodize`: on a
+  set meeting none of its nonzero integer translates, the periodization agrees with $`f`, and its
+  derivatives are bounded by those of $`f`.
+* {forward}`UnitAddTorus.periodize_tensor`: periodization of tensor products.
 -/
 
 public section
@@ -59,12 +63,15 @@ open TauCeti.UnitAddTorus
 
 variable {d : Type*}
 
-/-- The periodization of `f : (d → ℝ) → ℂ`: the function on the torus whose lift to `d → ℝ` is
-`x ↦ ∑ ℓ : d → ℤ, f (x + ℓ)` (`UnitAddTorus.periodize_coe`). -/
+/-- The periodization of $`f : (d \to \mathbb{R}) \to \mathbb{C}`: the function on the torus whose
+lift to $`d \to \mathbb{R}` is $`x \mapsto \sum_{\ell : d \to \mathbb{Z}} f(x + \ell)`
+({forward}`UnitAddTorus.periodize_coe`).
+-/
 def periodize (f : (d → ℝ) → ℂ) (z : UnitAddTorus d) : ℂ :=
   ∑' ℓ : d → ℤ, f ((fun i ↦ (AddCircle.equivIco 1 0 (z i) : ℝ)) + fun i ↦ (ℓ i : ℝ))
 
-/-- The lift of the periodization to `d → ℝ` is the sum of the integer translates of `f`. -/
+/-- The lift of the periodization to $`d \to \mathbb{R}` is the sum of the integer translates of
+{lean}`f`. -/
 theorem periodize_coe (f : (d → ℝ) → ℂ) (x : d → ℝ) :
     periodize f (fun i ↦ (x i : UnitAddCircle)) = ∑' ℓ : d → ℤ, f (x + fun i ↦ (ℓ i : ℝ)) := by
   -- The chosen representative differs from `x` by an integer vector `m`.
@@ -123,8 +130,8 @@ theorem periodize_smul (c : ℂ) (f : (d → ℝ) → ℂ) : periodize (c • f)
   ext z
   exact tsum_mul_left
 
-/-- On a set meeting none of its nonzero integer translates and containing the support of `f`,
-the periodization of `f` agrees with `f`. -/
+/-- On a set meeting none of its nonzero integer translates and containing the support of {lean}`f`,
+the periodization of {lean}`f` agrees with {lean}`f`. -/
 theorem periodize_coe_of_mem {S : Set (d → ℝ)}
     (hS : ∀ x ∈ S, ∀ ℓ : d → ℤ, x + (fun i ↦ (ℓ i : ℝ)) ∈ S → ℓ = 0)
     (hfS : support f ⊆ S) {x : d → ℝ} (hx : x ∈ S) :
@@ -152,8 +159,8 @@ theorem periodize_mem_smoothFunctions (hf : ContDiff ℝ ∞ f) (hc : HasCompact
   rw [mem_smoothFunctions]
   simpa only [periodize_coe] using contDiff_tsum_comp_add hf hc
 
-/-- A set of diameter less than one, in the sup norm of `d → ℝ`, meets none of its translates by
-nonzero integer vectors. -/
+/-- A set of diameter less than one, in the sup norm of $`d \to \mathbb{R}`, meets none of its
+translates by nonzero integer vectors. -/
 theorem eq_zero_of_add_mem_of_diam_lt_one {S : Set (d → ℝ)} (hb : Bornology.IsBounded S)
     (hS : Metric.diam S < 1) {x : d → ℝ} (hx : x ∈ S) {ℓ : d → ℤ}
     (hxℓ : x + (fun i ↦ (ℓ i : ℝ)) ∈ S) : ℓ = 0 := by
@@ -164,8 +171,8 @@ theorem eq_zero_of_add_mem_of_diam_lt_one {S : Set (d → ℝ)} (hb : Bornology.
   exact ((Real.norm_eq_abs _).symm.trans_le (norm_le_pi_norm (fun i ↦ (ℓ i : ℝ)) i)).trans_lt
     (h.trans_lt hS)
 
-/-- A closed ball of radius less than `1 / 2`, in the sup norm of `d → ℝ`, meets none of its
-translates by nonzero integer vectors. -/
+/-- A closed ball of radius less than $`1 / 2`, in the sup norm of $`d \to \mathbb{R}`, meets none
+of its translates by nonzero integer vectors. -/
 theorem eq_zero_of_add_mem_closedBall {c : d → ℝ} {r : ℝ} (hr : r < 1 / 2) {x : d → ℝ}
     (hx : x ∈ Metric.closedBall c r) {ℓ : d → ℤ}
     (hxℓ : x + (fun i ↦ (ℓ i : ℝ)) ∈ Metric.closedBall c r) : ℓ = 0 :=
@@ -173,8 +180,9 @@ theorem eq_zero_of_add_mem_closedBall {c : d → ℝ} {r : ℝ} (hr : r < 1 / 2)
     ((Metric.diam_closedBall (Metric.nonempty_closedBall.1 ⟨x, hx⟩)).trans_lt (by linarith))
     hx hxℓ
 
-/-- If the support of a smooth compactly supported `f` lies in a set meeting none of its nonzero
-integer translates, the derivatives of the periodization of `f` are bounded by those of `f`. -/
+/-- If the support of a smooth compactly supported {lean}`f` lies in a set meeting none of its
+nonzero integer translates, the derivatives of the periodization of {lean}`f` are bounded by those
+of {lean}`f`. -/
 theorem derivBound_periodize {S : Set (d → ℝ)}
     (hS : ∀ x ∈ S, ∀ ℓ : d → ℤ, x + (fun i ↦ (ℓ i : ℝ)) ∈ S → ℓ = 0)
     (hf : ContDiff ℝ ∞ f) (hc : HasCompactSupport f) (hfS : tsupport f ⊆ S) {N : ℕ} {M : ℝ}
@@ -207,8 +215,8 @@ theorem derivBound_periodize {S : Set (d → ℝ)}
 
 variable {a b : Type*} [Finite a] [Finite b]
 
-/-- The periodization of a tensor product `f(x) g(y)` of compactly supported functions is the
-tensor product of their periodizations on the product torus `UnitAddTorus (a ⊕ b)`. -/
+/-- The periodization of a tensor product $`f(x) g(y)` of compactly supported functions is the
+tensor product of their periodizations on the product torus {lean}`UnitAddTorus (a ⊕ b)`. -/
 theorem periodize_tensor {f : (a → ℝ) → ℂ} {g : (b → ℝ) → ℂ} (hf : HasCompactSupport f)
     (hg : HasCompactSupport g) :
     periodize (fun x : a ⊕ b → ℝ ↦ f (fun i ↦ x (.inl i)) * g (fun i ↦ x (.inr i))) =

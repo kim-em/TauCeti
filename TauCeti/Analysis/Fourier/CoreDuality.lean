@@ -10,17 +10,19 @@ public import TauCeti.MeasureTheory.Function.Lp.BochnerDual
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import TauCeti.MeasureTheory.Integral.Bochner.OperatorField
 
+set_option doc.verso true
+
 /-!
 # Norming Bochner functions by Fourier-core tests
 
-A bounded measurable function with values in a Banach dual has its `L^q` norm determined by
-integral pairings with inverse Fourier transforms of integrable data lying in `L¹ ∩ Lᵖ`.
-The exponents `p < ∞` and `q` are conjugate. These tests suffice for adjoint Fourier multiplier
+A bounded measurable function with values in a Banach dual has its $`L^q` norm determined by
+integral pairings with inverse Fourier transforms of integrable data lying in $`L^1 \cap L^p`. The
+exponents $`p < \infty` and $`q` are conjugate. These tests suffice for adjoint Fourier multiplier
 estimates without identifying the full dual of a Bochner space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§5.2–5.3.
 -/
 
@@ -35,8 +37,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 namespace MeasureTheory.AEStronglyMeasurable
 
 /-- Bounded measurable dual-valued functions are normed by the inverse Fourier core. The test
-functions are inverse transforms of integrable data, required to lie in both `L¹` and `Lᵖ`.
-No reflexivity or representation theorem for the dual of Bochner `Lᵖ` is needed. -/
+functions are inverse transforms of integrable data, required to lie in both $`L^1` and $`L^p`.
+No reflexivity or representation theorem for the dual of Bochner $`L^p` is needed. -/
 theorem eLpNorm_le_of_forall_enorm_integral_apply_fourierInv_le
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [q.HolderConjugate p] (hp : p ≠ ∞)

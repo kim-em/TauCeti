@@ -12,15 +12,17 @@ import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.RealParameter
 import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Sin.Moment
 
+set_option doc.verso true
+
 /-!
 # Fourier series of the absolute value of sine
 
-The function `x ↦ |sin x|` has period `π`. Its constant Fourier coefficient is `2 / π` and
-its cosine series is absolutely convergent at every real angle. Pointwise inversion uses
-`AddCircle.hasSum_fourier_series_apply_of_summable` once the coefficients are shown summable.
+The function $`x \mapsto |\sin x|` has period $`\pi`. Its constant Fourier coefficient is $`2 / \pi`
+and its cosine series is absolutely convergent at every real angle. Pointwise inversion uses
+{name}`AddCircle.hasSum_fourier_series_apply_of_summable` once the coefficients are shown summable.
 
-The expansion appears in G. Pólya and G. Szegő, *Problems and Theorems in Analysis II*,
-Part VI, Problem 34, and is used in C. Pomerance, *Remarks on the Pólya–Vinogradov inequality*,
+The expansion appears in G. Pólya and G. Szegő, _Problems and Theorems in Analysis II_,
+Part VI, Problem 34, and is used in C. Pomerance, _Remarks on the Pólya–Vinogradov inequality_,
 Integers 11A (2011), Lemma 3.
 -/
 
@@ -31,12 +33,12 @@ open scoped Real
 
 local instance : Fact (0 < π) := ⟨Real.pi_pos⟩
 
-/-- The absolute value of sine, viewed as complex-valued, has period `π`. -/
+/-- The absolute value of sine, viewed as complex-valued, has period $`\pi`. -/
 theorem TauCeti.periodic_ofReal_abs_sin :
     Function.Periodic (fun x : ℝ ↦ (↑|Real.sin x| : ℂ)) π := fun x ↦ by
   simp [Real.sin_add_pi]
 
-/-- The Fourier coefficient of the absolute value of sine on the circle of period `π`. -/
+/-- The Fourier coefficient of the absolute value of sine on the circle of period $`\pi`. -/
 @[simp]
 theorem Int.fourierCoeff_abs_sin (k : ℤ) :
     AddCircle.fourierCoeff (T := π) periodic_ofReal_abs_sin.lift k =
@@ -88,8 +90,8 @@ theorem Int.fourierCoeff_abs_sin (k : ℤ) :
 
 namespace Real
 
-/-- The cosine series with coefficients `1 / (4m² - 1)` at frequencies `2m` sums to
-`1 / 2 - π / 4 * |sin x|`. The first term is `cos (2 * x) / 3`. -/
+/-- The cosine series with coefficients $`1 / (4m^2 - 1)` at frequencies $`2m` sums to
+{lean}`1 / 2 - π / 4 * |sin x|`. The first term is {lean}`cos (2 * x) / 3`. -/
 theorem hasSum_cos_two_mul_div_four_mul_sq_sub_one (x : ℝ) :
     HasSum (fun m : ℕ ↦ cos (2 * (m + 1 : ℝ) * x) / (4 * (m + 1 : ℝ) ^ 2 - 1))
       (1 / 2 - π / 4 * |sin x|) := by

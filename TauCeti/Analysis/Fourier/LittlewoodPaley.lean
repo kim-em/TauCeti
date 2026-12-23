@@ -25,132 +25,153 @@ import TauCeti.MeasureTheory.Function.Lp.SequenceValued
 import TauCeti.MeasureTheory.Function.Lp.SquareFunction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.CalderonZygmund.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Littlewood–Paley square function theorem
 
-Let `V` be a finite-dimensional real inner product space and let `φ` be a smooth bump function
-on `V`. Two families of Littlewood–Paley cutoffs are built from `φ`: the inhomogeneous
-partition `ψ₀ = φ, ψ₁, ψ₂, …` (`ContDiffBump.inhomogeneousLittlewoodPaley`), which sums to `1`
-everywhere, and the homogeneous cutoffs `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`, `j ∈ ℤ`
-(`ContDiffBump.littlewoodPaley`), which sum to `1` away from the origin. The Littlewood–Paley
-blocks `Δⱼ` (respectively `Pⱼ`) are the `L²` Fourier multipliers with these symbols, and the
-**Littlewood–Paley square function** of `f` is
+Let $`V` be a finite-dimensional real inner product space and let $`\varphi` be a smooth bump
+function on $`V`. Two families of Littlewood–Paley cutoffs are built from $`\varphi`: the
+inhomogeneous partition $`\psi_0 = \varphi, \psi_1, \psi_2, \ldots`
+({name}`ContDiffBump.inhomogeneousLittlewoodPaley`), which sums to $`1` everywhere, and the
+homogeneous cutoffs $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`,
+$`j \in \mathbb{Z}` ({name}`ContDiffBump.littlewoodPaley`), which sum to $`1` away from the origin.
+The Littlewood–Paley blocks $`\Delta_j` (respectively $`P_j`) are the $`L^2` Fourier multipliers
+with these symbols, and the *Littlewood–Paley square function* of $`f` is
 
-`S f = (∑ⱼ ‖Δⱼ f‖²)^{1/2}`, respectively `S f = (∑_{j ∈ ℤ} ‖Pⱼ f‖²)^{1/2}`.
+$`S f = (\sum_j \|\Delta_j f\|^2)^{1/2}`, respectively
+$`S f = (\sum_{j \in \mathbb{Z}} \|P_j f\|^2)^{1/2}`.
 
-This file proves the Littlewood–Paley theorem for both families: for a complex Hilbert space `F`
-and `1 < p < ∞` there is a constant `C`, depending on `φ`, `p` and `F`, with
+This file proves the Littlewood–Paley theorem for both families: for a complex Hilbert space $`F`
+and $`1 < p < \infty` there is a constant $`C`, depending on $`\varphi`, $`p` and $`F`, with
 
-`‖S f‖_p ≤ C ‖f‖_p` and `‖f‖_p ≤ C ‖S f‖_p`
+$`\|S f\|_p \le C \|f\|_p` and $`\|f\|_p \le C \|S f\|_p`
 
-for every `f ∈ L²(V, F)` (`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le` and
-`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`), and the same for
-the homogeneous square function
-(`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow_le` and
-`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`).
-Only the reverse homogeneous inequality assumes `V` nontrivial: in dimension `0` every homogeneous
+for every $`f \in L^2(V, F)`
+({forward}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le` and
+{forward}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`), and the
+same for the homogeneous square function
+({forward}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow_le` and
+{forward}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`).
+Only the reverse homogeneous inequality assumes $`V` nontrivial: in dimension $`0` every homogeneous
 cutoff vanishes, and so does the homogeneous square function. Neither side is assumed finite, so
-`f ∈ Lᵖ` exactly when `S f ∈ Lᵖ`: in every dimension for the inhomogeneous square function, and
-for nontrivial `V` for the homogeneous one. The constants of the homogeneous inequalities do not
-see any scale, which is what estimates with homogeneous Sobolev and Besov norms, such as the
+$`f \in L^p` exactly when $`S f \in L^p`: in every dimension for the inhomogeneous square function,
+and for nontrivial $`V` for the homogeneous one. The constants of the homogeneous inequalities do
+not see any scale, which is what estimates with homogeneous Sobolev and Besov norms, such as the
 Strichartz estimates for the wave equation, need.
 
-At `p = 2` the first inequality is stated for finite sums of inhomogeneous blocks as
-`TauCeti.exists_sum_norm_fourierMultiplierCLM_sq_le`: `∑_{j ∈ s} ‖Δⱼ f‖₂² ≤ L ‖f‖₂²`.
+At $`p = 2` the first inequality is stated for finite sums of inhomogeneous blocks as
+{forward}`TauCeti.exists_sum_norm_fourierMultiplierCLM_sq_le`:
+$`\sum_{j \in s} \|\Delta_j f\|_2^2 \le L \|f\|_2^2`.
 
-## The argument for `‖S f‖_p ≤ C ‖f‖_p`
+## The argument for $`\|S f\|_p \le C \|f\|_p`
 
-Both families are *dyadic*: the pieces are smooth, the `i`-th one is supported in a ball of radius
-`2 ^ e i` for an injective `e` with values in `ℤ`, its derivatives of order `k` are
-`O(2^{-k e i})`, and the sums of squares of the pieces are bounded. The proof works for any dyadic
-family, uniformly over its finite sets `s` of indices, and passes to the full square sum by monotone
-convergence (`MeasureTheory.eLpNorm_iSup_eq_iSup_eLpNorm`). For a general dyadic family this is
-`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le_of_dyadic`.
+Both families are _dyadic_: the pieces are smooth, the $`i`-th one is supported in a ball of radius
+$`2^e i` for an injective $`e` with values in $`\mathbb{Z}`, its derivatives of order $`k` are
+$`O(2^{-k e i})`, and the sums of squares of the pieces are bounded. The proof works for any dyadic
+family, uniformly over its finite sets $`s` of indices, and passes to the full square sum by
+monotone convergence ({name}`MeasureTheory.eLpNorm_iSup_eq_iSup_eLpNorm`). For a general dyadic
+family this is
+{forward}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le_of_dyadic`.
 
-The truncation `f ↦ (Δᵢ f)_{i ∈ s}` (`MeasureTheory.Lp.lpPi`) is a bounded operator
-`L²(V, F) → L²(V, ℓ²(F))` and the inequality is the Calderón–Zygmund theorem for it, applied
-uniformly in `s` (`TauCeti.exists_eLpNorm_le_of_hormander`).
+The truncation $`f \mapsto (\Delta_i f)_{i \in s}` ({name}`MeasureTheory.Lp.lpPi`) is a bounded
+operator $`L^2(V, F) \to L^2(V, \mathcal{l}^2(F))` and the inequality is the Calderón–Zygmund
+theorem for it, applied uniformly in $`s` ({name}`TauCeti.exists_eLpNorm_le_of_hormander`).
 
-* **`L²` bound.** Write `T` for the truncation; its adjoint is `T† (gᵢ) = ∑ᵢ Δᵢ gᵢ`. The operator
-  `T† T = ∑_{i ∈ s} Δᵢ²` on `L²(V, F)` is the multiplier with symbol `∑_{i ∈ s} ψᵢ²`, which is
-  bounded independently of `s`.
-* **Kernel.** Both the truncation and its adjoint are given by kernels dominated by differences
-  of the `ℓ²`-valued Schwartz function `K_s z = ∑_{i ∈ s} (𝓕⁻ ψᵢ) z eᵢ`, the inverse Fourier
-  transform of `ξ ↦ ∑_{i ∈ s} ψᵢ ξ eᵢ`.
-* **Hörmander's condition.** The pieces `ξ ↦ ψᵢ ξ eᵢ` are band-limited at the scales `2 ^ e i`
-  with derivatives `O(2^{-k e i})`, so `K_s` satisfies Hörmander's condition
-  `∫_{‖x‖ > 2 ‖h‖} ‖K_s (x - h) - K_s x‖ dx ≤ B` uniformly in `s`
-  (`SchwartzMap.exists_setIntegral_norm_fourierInv_sum_sub_sub_le`).
+* *$`L^2` bound.* Write $`T` for the truncation; its adjoint is
+  $`T^\dagger (g_i) = \sum_i \Delta_i g_i`. The operator $`T^\dagger T = \sum_{i \in s} \Delta_i^2`
+  on $`L^2(V, F)` is the multiplier with symbol $`\sum_{i \in s} \psi_i^2`, which is bounded
+  independently of $`s`.
+* *Kernel.* Both the truncation and its adjoint are given by kernels dominated by differences of the
+  $`\mathcal{l}^2`-valued Schwartz function $`K_s z = \sum_{i \in s} (\mathcal{F}^- \psi_i) z e_i`,
+  the inverse Fourier transform of $`\xi \mapsto \sum_{i \in s} \psi_i \xi e_i`.
+* *Hörmander's condition.* The pieces $`\xi \mapsto \psi_i \xi e_i` are band-limited at the scales
+  $`2^e i` with derivatives $`O(2^{-k e i})`, so $`K_s` satisfies Hörmander's condition
+  $`\int_{\|x\| > 2 \|h\|} \|K_s (x - h) - K_s x\| dx \le B` uniformly in $`s`
+  ({name}`SchwartzMap.exists_setIntegral_norm_fourierInv_sum_sub_sub_le`).
 
-The Calderón–Zygmund constant must not depend on `s`, so the vectors `(Δᵢ f)_{i ∈ s}` are placed
-in the single Hilbert space `ℓ²(F)` of all indices rather than in a space depending on `s`.
+The Calderón–Zygmund constant must not depend on $`s`, so the vectors $`(\Delta_i f)_{i \in s}` are
+placed in the single Hilbert space $`\mathcal{l}^2(F)` of all indices rather than in a space
+depending on $`s`.
 
-## The argument for `‖f‖_p ≤ C ‖S f‖_p`
+## The argument for $`\|f\|_p \le C \|S f\|_p`
 
-The reverse inequality follows from the first one at the conjugate exponent `q` by duality
-(`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`). The pieces
-`ψⱼ` and `ψₖ` have disjoint supports once `|j - k| ≥ L`
-(`ContDiffBump.exists_inhomogeneousLittlewoodPaley_mul_eq_zero`,
-`ContDiffBump.exists_littlewoodPaley_mul_eq_zero`), so `∑_{|k - j| < L} ψₖ ψⱼ = ψⱼ`
-(`ContDiffBump.enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley`,
-`ContDiffBump.sum_littlewoodPaley_mul_littlewoodPaley`), and the blocks are self-adjoint.
-Hence, for `f, g ∈ L²(V, F)` and a finite set `t` of indices,
+The reverse inequality follows from the first one at the conjugate exponent $`q` by duality
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.Duality.L2")}`MeasureTheory.Lp.exists_eLpNorm_le_one_and_lt_re_inner`).
+The pieces $`\psi_j` and $`\psi_k` have disjoint supports once $`|j - k| \ge L`
+({name}`ContDiffBump.exists_inhomogeneousLittlewoodPaley_mul_eq_zero`,
+{name}`ContDiffBump.exists_littlewoodPaley_mul_eq_zero`), so
+$`\sum_{|k - j| < L} \psi_k \psi_j = \psi_j`
+({name}`ContDiffBump.enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley`,
+{name}`ContDiffBump.sum_littlewoodPaley_mul_littlewoodPaley`), and the blocks are self-adjoint.
+Hence, for $`f, g \in L^2(V, F)` and a finite set $`t` of indices,
 
-`⟪∑_{j ∈ t} Δⱼ f, g⟫ = ∑_{j ∈ t} ∑_{|k - j| < L} ⟪Δⱼ f, Δₖ g⟫`,
+$`\langle \sum_{j \in t} \Delta_j f, g \rangle = \sum_{j \in t} \sum_{|k - j| < L} \langle \Delta_j f, \Delta_k g \rangle`,
 
-which Cauchy–Schwarz for the banded double sum (`ENNReal.tsum_sum_mul_le_of_card_le`) bounds
-by `2 L ∫ S f · S g` (`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`). The partial
-sums converge to `f` in `L²` by the inhomogeneous and homogeneous reconstruction theorems in
-`TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction`. Hölder's inequality and the first
-inequality at the exponent `q` then give `|⟪f, g⟫| ≤ 2 L C_q ‖S f‖_p ‖g‖_q`. This duality
-argument holds for any family of operators on `L²` with these properties
-(`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`).
+which Cauchy–Schwarz for the banded double sum
+({name (scope := "TauCeti.Analysis.MeanInequalities")}`ENNReal.tsum_sum_mul_le_of_card_le`) bounds
+by $`2 L \int S f \cdot S g` ({name}`TauCeti.enorm_inner_sum_le_mul_lintegral_tsum_enorm_sq_rpow`).
+The partial sums converge to $`f` in $`L^2` by the inhomogeneous and homogeneous reconstruction
+theorems in {module}`TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction`. Hölder's inequality
+and the first inequality at the exponent $`q` then give
+$`|\langle f, g \rangle| \le 2 L C_q \|S f\|_p \|g\|_q`. This duality argument holds for any family
+of operators on $`L^2` with these properties
+({name}`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`).
 
-## Homogeneous blocks on `Lᵖ`
+## Homogeneous blocks on $`L^p`
 
-The last section bounds a single homogeneous block `Pⱼ`, whose symbol is the dilate
-`ψ₀ (2^{-j} ·)` (`ContDiffBump.ae_eq_littlewoodPaley_zero_comp_smul`), so that its kernel has
-`‖𝓕⁻ ψⱼ‖_r = (2^j)^{n - n/r} ‖𝓕⁻ ψ₀‖_r` (`ContDiffBump.eLpNorm_fourierInv_littlewoodPaley`) and
-in particular `‖𝓕⁻ ψⱼ‖₁ = ‖𝓕⁻ ψ₀‖₁` (`ContDiffBump.eLpNorm_one_fourierInv_littlewoodPaley_eq`).
-The block is bounded on every `Lᵖ`, `1 ≤ p ≤ ∞`, uniformly in the scale:
-`‖Pⱼ f‖_p ≤ ‖𝓕⁻ ψ₀‖₁ ‖f‖_p` for `f ∈ L²`
-(`ContDiffBump.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`), and `‖Pⱼ‖ ≤ 1` on `L²`
-(`ContDiffBump.norm_fourierMultiplierCLM_littlewoodPaley_le`). The blocks near `Pⱼ` reproduce it
-(`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley`). On a nontrivial
-`V`, combining this identity with homogeneous `L²` reconstruction gives the pairing of the
-homogeneous Besov spaces `\dot B^γ_{2,1}` and `\dot B^{-γ}_{2,∞}`: if `‖Pₖ g‖₂ ≤ A 2^{kγ}` for
-every `k`, then `|⟪f, g⟫| ≤ K A ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂` (`ContDiffBump.exists_enorm_inner_le_mul_tsum`).
+The last section bounds a single homogeneous block $`P_j`, whose symbol is the dilate
+$`\psi_0 (2^{-j} \cdot)` ({forward}`ContDiffBump.ae_eq_littlewoodPaley_zero_comp_smul`), so that its
+kernel has $`\|\mathcal{F}^- \psi_j\|_r = (2^j)^{n - n/r} \|\mathcal{F}^- \psi_0\|_r`
+({name}`ContDiffBump.eLpNorm_fourierInv_littlewoodPaley`) and in particular
+$`\|\mathcal{F}^- \psi_j\|_1 = \|\mathcal{F}^- \psi_0\|_1`
+({name}`ContDiffBump.eLpNorm_one_fourierInv_littlewoodPaley_eq`). The block is bounded on every
+$`L^p`, $`1 \le p \le \infty`, uniformly in the scale:
+$`\|P_j f\|_p \le \|\mathcal{F}^- \psi_0\|_1 \|f\|_p` for $`f \in L^2`
+({forward}`ContDiffBump.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`), and $`\|P_j\| \le 1` on
+$`L^2` ({forward}`ContDiffBump.norm_fourierMultiplierCLM_littlewoodPaley_le`). The blocks near
+$`P_j` reproduce it
+({forward}`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley`). On a
+nontrivial $`V`, combining this identity with homogeneous $`L^2` reconstruction gives the pairing of
+the homogeneous Besov spaces $`\dot B^{\gamma}_{2,1}` and $`\dot B^{-\gamma}_{2,\infty}`: if
+$`\|P_k g\|_2 \le A 2^{k\gamma}` for every $`k`, then
+$`|\langle f, g \rangle| \le K A \sum_j 2^{j\gamma} \|P_j f\|_2`
+({forward}`ContDiffBump.exists_enorm_inner_le_mul_tsum`).
 
-For the vanishing of every homogeneous block in dimension zero and the `Lʳ` bound
-`‖A f‖_r ≤ ∑ⱼ ‖A Pⱼ f‖_r` on a nontrivial space (`A` bounded on `L²`, `1 ≤ r ≤ ∞`), see
-`TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction`.
+For the vanishing of every homogeneous block in dimension zero and the $`L^r` bound
+$`\|A f\|_r \le \sum_j \|A P_j f\|_r` on a nontrivial space ($`A` bounded on $`L^2`,
+$`1 \le r \le \infty`), see {module}`TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction`.
 
-Blocks `L` or more apart, for the overlap length `L` of the cutoffs, compose to zero
-(`ContDiffBump.fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley_eq_zero`), so a nonzero
-block is a nonzero datum with finitely many nonzero blocks
-(`ContDiffBump.exists_ne_zero_forall_notMem_fourierMultiplierCLM_eq_zero`). The blocks under the
-dyadic dilations of `L²` are in `TauCeti.Analysis.Fourier.LittlewoodPaley.Dilation`.
+Blocks $`L` or more apart, for the overlap length $`L` of the cutoffs, compose to zero
+({forward}`ContDiffBump.fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley_eq_zero`), so a
+nonzero block is a nonzero datum with finitely many nonzero blocks
+({forward}`ContDiffBump.exists_ne_zero_forall_notMem_fourierMultiplierCLM_eq_zero`). The blocks
+under the dyadic dilations of $`L^2` are in
+{module -checked}`TauCeti.Analysis.Fourier.LittlewoodPaley.Dilation`.
 
 ## Dyadic multipliers and squared blocks
 
-For a symbol `a` smooth and nonvanishing away from the origin, the dyadic dilates
-`σ (2^{-j} ·)` of one Schwartz function `σ` invert `a (2^{-j} ·)` on the support of every `ψⱼ`;
-this is `1 / a` when `a` is invariant under `ξ ↦ 2 ξ`, as for `Ψ`
-(`ContDiffBump.exists_eqOn_inv_of_contDiffOn`, `ContDiffBump.dyadicDilate`,
-`ContDiffBump.dyadicDilate_apply_of_littlewoodPaley_ne_zero`). The kernels of the corresponding
-multipliers are `L¹`-normalised dilates of `𝓕⁻ σ`, so the multipliers are bounded on every `Lᵖ`
-and in every mixed norm uniformly in `j` (`ContDiffBump.eLpNorm_dyadicMultiplier_le`,
-`ContDiffBump.eLpNorm_eLpNorm_dyadicMultiplier_le`). For the sum of squares `Ψ = ∑ⱼ ψⱼ²`
-(`ContDiffBump.sumSqLittlewoodPaley`) the inverting multipliers `Qₗ` reassemble a block from
-squared blocks: `Pₗ = ∑_{|j - l| < L} Pⱼ Pⱼ Qₗ Pₗ`
-(`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_dyadicMultiplier_invSumSq`).
+For a symbol $`a` smooth and nonvanishing away from the origin, the dyadic dilates
+$`\sigma (2^{-j} \cdot)` of one Schwartz function $`\sigma` invert $`a (2^{-j} \cdot)` on the
+support of every $`\psi_j`; this is $`1 / a` when $`a` is invariant under $`\xi \mapsto 2 \xi`, as
+for $`\Psi` ({forward}`ContDiffBump.exists_eqOn_inv_of_contDiffOn`,
+{forward}`ContDiffBump.dyadicDilate`,
+{forward}`ContDiffBump.dyadicDilate_apply_of_littlewoodPaley_ne_zero`). The kernels of the
+corresponding multipliers are $`L^1`-normalised dilates of $`\mathcal{F}^- \sigma`, so the
+multipliers are bounded on every $`L^p` and in every mixed norm uniformly in $`j`
+({forward}`ContDiffBump.eLpNorm_dyadicMultiplier_le`,
+{forward}`ContDiffBump.eLpNorm_eLpNorm_dyadicMultiplier_le`). For the sum of squares
+$`\Psi = \sum_j \psi_j^2` ({name}`ContDiffBump.sumSqLittlewoodPaley`) the inverting multipliers
+$`Q_l` reassemble a block from squared blocks: $`P_l = \sum_{|j - l| < L} P_j P_j Q_l P_l`
+({forward}`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_dyadicMultiplier_invSumSq`).
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Theorem 6.1.2 and Section 5.6
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Theorem 6.1.2 and Section 5.6
   (vector-valued inequalities).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV,
   Section 1.
 -/
 
@@ -171,12 +192,12 @@ namespace LittlewoodPaleySquare
 
 variable {ι : Type*}
 
-/-- A **dyadic family** of symbols: real smooth functions `ψ i`, given as the complex Schwartz
-functions `σ i`, such that `ψ i` vanishes outside the ball of radius `2 ^ e i` for an injective
-`e : ι → ℤ`, its derivatives of order `k` are bounded by `B_k / (2 ^ e i) ^ k` uniformly in `i`, and
-the sums of squares `∑ᵢ ψ i ξ ²` are bounded uniformly in `ξ` and in the finite set of indices.
-These are the hypotheses under which the square function of the Fourier multipliers with these
-symbols is bounded on `Lᵖ`. -/
+/-- A *dyadic family* of symbols: real smooth functions $`\psi i`, given as the complex Schwartz
+functions $`\sigma i`, such that $`\psi i` vanishes outside the ball of radius $`2^e i` for an
+injective $`e : \iota \to \mathbb{Z}`, its derivatives of order $`k` are bounded by
+$`B_k / (2^e i)^k` uniformly in $`i`, and the sums of squares $`\sum_i \psi(i)(\xi)^2` are bounded
+uniformly in $`\xi` and in the finite set of indices. These are the hypotheses under which the
+square function of the Fourier multipliers with these symbols is bounded on $`L^p`. -/
 private structure IsDyadic (ψ : ι → V → ℝ) (σ : ι → 𝓢(V, ℂ)) (e : ι → ℤ) : Prop where
   apply_eq : ∀ i ξ, σ i ξ = ψ i ξ
   contDiff : ∀ i, ContDiff ℝ ∞ (ψ i)
@@ -188,10 +209,10 @@ private structure IsDyadic (ψ : ι → V → ℝ) (σ : ι → 𝓢(V, ℂ)) (e
 variable {ψ : ι → V → ℝ} {σ : ι → 𝓢(V, ℂ)} {e : ι → ℤ}
 
 omit [FiniteDimensional ℝ V] in
-/-- A family of symbols supported in the balls of radius `2 ^ a i * R` for an injective
-`a : ι → ℤ`, with derivatives of order `k` bounded by `B_k / (2 ^ a i) ^ k` uniformly in `i` and
-with bounded sums of squares, is a dyadic family: rescaling `a` by a power of `2` above `R` absorbs
-the radius. -/
+/-- A family of symbols supported in the balls of radius $`2^{a(i)} R` for an injective
+$`a : \iota \to \mathbb{Z}`, with derivatives of order $`k` bounded by $`B_k / (2^a i)^k` uniformly
+in $`i` and with bounded sums of squares, is a dyadic family: rescaling {lean}`a` by a power of $`2`
+above {lean}`R` absorbs the radius. -/
 private theorem IsDyadic.of_scale {a : ι → ℤ} (ha : Function.Injective a)
     (hσ : ∀ i ξ, σ i ξ = ψ i ξ) (hψ : ∀ i, ContDiff ℝ ∞ (ψ i)) {R : ℝ}
     (hR : ∀ i ξ, ψ i ξ ≠ 0 → ‖ξ‖ < 2 ^ a i * R)
@@ -211,13 +232,14 @@ private theorem IsDyadic.of_scale {a : ι → ℤ} (ha : Function.Injective a)
     exact ⟨L, Nat.cast_nonneg L, hL⟩
 
 variable (V ι) in
-/-- Schwartz functions with values in `ℓ²(ι, ℂ)`, with the real structure induced by the complex
-one, which is the structure the Fourier transform on Schwartz space is stated for. -/
+/-- Schwartz functions with values in $`\mathcal{l}^2(\iota, \mathbb{C})`, with the real structure
+induced by the complex one, which is the structure the Fourier transform on Schwartz space is stated
+for. -/
 private abbrev L2Schwartz : Type _ :=
   @SchwartzMap V (lp (fun _ : ι ↦ ℂ) 2) _ _ _ NormedSpace.complexToReal
 
 variable (σ) in
-/-- The `ℓ²`-valued Schwartz function `ξ ↦ ψᵢ ξ eᵢ`. -/
+/-- The $`\mathcal{l}^2`-valued Schwartz function $`\xi \mapsto \psi_i \xi e_i`. -/
 private def vecSymbol [DecidableEq ι] (i : ι) : L2Schwartz V ι :=
   SchwartzMap.postcompCLM (lp.singleContinuousLinearMap ℂ (fun _ : ι ↦ ℂ) 2 i) (σ i)
 
@@ -229,7 +251,7 @@ private theorem vecSymbol_apply [DecidableEq ι] (i : ι) (ξ : V) :
   rfl
 
 omit [FiniteDimensional ℝ V] in
-/-- The `k`-th derivative of `ξ ↦ ψᵢ ξ eᵢ` is bounded by that of `ψᵢ`. -/
+/-- The {lean}`k`-th derivative of $`\xi \mapsto \psi_i \xi e_i` is bounded by that of $`\psi_i`. -/
 private theorem norm_iteratedFDeriv_vecSymbol_le [DecidableEq ι] (hP : IsDyadic ψ σ e) (i : ι)
     (k : ℕ) (ξ : V) :
     ‖iteratedFDeriv ℝ k (vecSymbol σ i : V → lp (fun _ : ι ↦ ℂ) 2) ξ‖ ≤
@@ -244,7 +266,7 @@ private theorem norm_iteratedFDeriv_vecSymbol_le [DecidableEq ι] (hP : IsDyadic
   exact mul_le_of_le_one_left (norm_nonneg _) hL
 
 omit [FiniteDimensional ℝ V] in
-/-- The function `ξ ↦ ψᵢ ξ eᵢ` is supported in the ball of radius `2 ^ e i`. -/
+/-- The function $`\xi \mapsto \psi_i \xi e_i` is supported in the ball of radius $`2^e i`. -/
 private theorem support_vecSymbol_subset [DecidableEq ι] (hP : IsDyadic ψ σ e) (i : ι) :
     Function.support (vecSymbol σ i) ⊆ closedBall 0 (2 ^ e i) := by
   intro ξ hξ
@@ -252,8 +274,8 @@ private theorem support_vecSymbol_subset [DecidableEq ι] (hP : IsDyadic ψ σ e
   exact mem_closedBall_zero_iff.2 (hP.norm_le i ξ fun h0 ↦ hξ (by simp [h0]))
 
 omit [FiniteDimensional ℝ V] in
-/-- A derivative bound `‖D^k ψᵢ‖ ≤ B 2^{-k e i}` gives the same bound for the iterated directional
-derivatives of `ξ ↦ ψᵢ ξ eᵢ` along an orthonormal basis. -/
+/-- A derivative bound $`\|D^k \psi_i\| \le B 2^{-k e i}` gives the same bound for the iterated
+directional derivatives of $`\xi \mapsto \psi_i \xi e_i` along an orthonormal basis. -/
 private theorem norm_iterate_lineDerivOp_vecSymbol_le [DecidableEq ι] (hP : IsDyadic ψ σ e)
     {κ : Type*} [Fintype κ] (b : OrthonormalBasis κ ℝ V) {k : ℕ} {B : ℝ}
     (hB : ∀ (i : ι) (ξ : V), ‖iteratedFDeriv ℝ k (ψ i) ξ‖ ≤ B / (2 ^ e i) ^ k)
@@ -269,7 +291,8 @@ private theorem norm_iterate_lineDerivOp_vecSymbol_le [DecidableEq ι] (hP : IsD
 variable [MeasurableSpace V] [BorelSpace V]
 
 variable (σ) in
-/-- The `ℓ²`-valued kernel `z ↦ ∑_{i ∈ s} (𝓕⁻ ψᵢ) z eᵢ` of the truncated square function. -/
+/-- The $`\mathcal{l}^2`-valued kernel $`z \mapsto \sum_{i \in s} (\mathcal{F}^- \psi_i) z e_i` of
+the truncated square function. -/
 private def kernel [DecidableEq ι] (s : Finset ι) : L2Schwartz V ι :=
   𝓕⁻ (∑ i ∈ s, vecSymbol σ i)
 
@@ -279,8 +302,8 @@ private theorem kernel_apply [DecidableEq ι] (s : Finset ι) (z : V) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   exact SchwartzMap.fourierInv_postcompCLM_apply _ (σ i) z
 
-/-- **Hörmander's condition for the `ℓ²`-valued kernels**, uniformly in the truncation:
-`∫_{‖x‖ > 2 ‖h‖} ‖K_s (x - h) - K_s x‖ dx ≤ B`. -/
+/-- *Hörmander's condition for the $`\mathcal{l}^2`-valued kernels*, uniformly in the truncation:
+$`\int_{\|x\| > 2 \|h\|} \|K_s (x - h) - K_s x\| dx \le B`. -/
 private theorem exists_setIntegral_norm_kernel_sub_sub_le [DecidableEq ι] (hP : IsDyadic ψ σ e) :
     ∃ B, 0 ≤ B ∧ ∀ (s : Finset ι) (h : V),
       ∫ x in {x | 2 * ‖h‖ < ‖x‖}, ‖kernel σ s (x - h) - kernel σ s x‖ ≤ B := by
@@ -320,13 +343,15 @@ private theorem exists_setIntegral_norm_kernel_sub_sub_le [DecidableEq ι] (hP :
 /-! ### The truncated square function as a vector-valued operator -/
 
 variable (σ) in
-/-- The kernel `v ↦ ((𝓕⁻ ψᵢ) (x - y) v)ᵢ` of `Lp.lpPi 2 s (block σ)`. -/
+/-- The kernel $`v \mapsto ((\mathcal{F}^- \psi_i) (x - y) v)_i` of the truncation
+$`f \mapsto (\Delta_i f)_{i \in s}`. -/
 private def sqKernel [DecidableEq ι] (s : Finset ι) (x y : V) : F →L[ℝ] lp (fun _ : ι ↦ F) 2 :=
   ∑ i ∈ s,
     (lp.singleContinuousLinearMap ℝ (fun _ : ι ↦ F) 2 i).comp (lsmul ℝ ℂ (𝓕⁻ (σ i) (x - y)))
 
 variable (σ) in
-/-- The kernel `(wᵢ) ↦ ∑ᵢ (𝓕⁻ ψᵢ) (x - y) wᵢ` of `sqFunAdj σ s`. -/
+/-- The kernel $`(w_i) \mapsto \sum_i (\mathcal{F}^- \psi_i)(x - y) w_i` of the operator
+$`(g_i) \mapsto \sum_{i \in s} \Delta_i g_i`. -/
 private def sqKernelAdj (s : Finset ι) (x y : V) : lp (fun _ : ι ↦ F) 2 →L[ℝ] F :=
   ∑ i ∈ s, (lsmul ℝ ℂ (𝓕⁻ (σ i) (x - y))).comp (lp.evalCLM ℝ (fun _ : ι ↦ F) 2 i)
 
@@ -368,7 +393,7 @@ private theorem stronglyMeasurable_sqKernelAdj (s : Finset ι) :
 variable [CompleteSpace F]
 
 variable (σ) in
-/-- The block `Δᵢ` with symbol `ψᵢ` on `L²(V, F)`, as a real-linear operator. -/
+/-- The block $`\Delta_i` with symbol $`\psi_i` on $`L^2(V, F)`, as a real-linear operator. -/
 private def block (i : ι) : Lp F 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V) :=
   (Lp.fourierMultiplierCLM F ((σ i).toLp ∞)).restrictScalars ℝ
 
@@ -380,18 +405,19 @@ private theorem coeFn_toLp_symbol (hP : IsDyadic ψ σ e) (i : ι) :
     (σ i).toLp ∞ (volume : Measure V) =ᵐ[volume] fun ξ ↦ (ψ i ξ : ℂ) :=
   (σ i).coeFn_toLp ENNReal.top_ne_zero volume |>.mono fun ξ h ↦ by rw [h, hP.apply_eq]
 
-/-- Any symbol in `L^∞` almost everywhere equal to `ψᵢ` is `(σ i).toLp ∞`. -/
+/-- Any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_i` is {lean}`(σ i).toLp ∞`. -/
 private theorem eq_toLp_symbol (hP : IsDyadic ψ σ e) {i : ι} {m : Lp ℂ ∞ (volume : Measure V)}
     (hm : m =ᵐ[volume] fun ξ ↦ (ψ i ξ : ℂ)) : m = (σ i).toLp ∞ volume :=
   Lp.ext (hm.trans (coeFn_toLp_symbol hP i).symm)
 
 variable (σ) in
-/-- The operator `(gᵢ) ↦ ∑_{i ∈ s} Δᵢ gᵢ`, the adjoint of `Lp.lpPi 2 s (block σ)`. -/
+/-- The operator $`(g_i) \mapsto \sum_{i \in s} \Delta_i g_i`, the adjoint of
+the truncation $`f \mapsto (\Delta_i f)_{i \in s}`. -/
 private def sqFunAdj (s : Finset ι) :
     Lp (lp (fun _ : ι ↦ F) 2) 2 (volume : Measure V) →L[ℝ] Lp F 2 (volume : Measure V) :=
   ∑ i ∈ s, block σ i ∘L (lp.evalCLM ℝ (fun _ : ι ↦ F) 2 i).compLpL 2 volume
 
-/-- The block `Δᵢ` is convolution with `𝓕⁻ ψᵢ`. -/
+/-- The block $`\Delta_i` is convolution with $`\mathcal{F}^- \psi_i`. -/
 private theorem coeFn_block (i : ι) (f : Lp F 2 (volume : Measure V)) :
     block σ i f =ᵐ[volume] fun x ↦ ∫ z, 𝓕⁻ (σ i) (x - z) • f z :=
   (σ i).coeFn_fourierMultiplierCLM_toLp f
@@ -433,7 +459,7 @@ private theorem ae_sqFunAdj_eq_integral (s : Finset ι)
   rw [hix i hi]
   exact integral_congr_ae ((hu i).mono fun z hz ↦ by simp [hz])
 
-/-- The symbols `ψᵢ` are real, so the blocks are self-adjoint. -/
+/-- The symbols $`\psi_i` are real, so the blocks are self-adjoint. -/
 private theorem isSelfAdjoint_fourierMultiplierCLM_toLp_symbol (hP : IsDyadic ψ σ e) (i : ι) :
     IsSelfAdjoint (Lp.fourierMultiplierCLM F ((σ i).toLp ∞ (volume : Measure V))) :=
   Lp.isSelfAdjoint_fourierMultiplierCLM
@@ -459,7 +485,8 @@ private theorem sqFunAdj_lpPi_block [DecidableEq ι] (s : Finset ι)
   simp only [sqFunAdj, sum_apply, comp_apply]
   exact Finset.sum_congr rfl fun i hi ↦ congrArg _ (Lp.evalCLM_compLp_lpPi 2 (block σ) hi f)
 
-/-- The symbol `∑ᵢ ψᵢ²` of `∑ᵢ Δᵢ²` is bounded uniformly in the set of indices. -/
+/-- The symbol $`\sum_i \psi_i^2` of $`\sum_i \Delta_i^2` is bounded uniformly in the set of
+indices. -/
 private theorem exists_norm_sum_toLp_symbol_smul_le (hP : IsDyadic ψ σ e) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ s : Finset ι,
       ‖∑ i ∈ s, ((σ i).toLp ∞ volume • (σ i).toLp ∞ volume : Lp ℂ ∞ (volume : Measure V))‖ ≤
@@ -478,9 +505,9 @@ private theorem exists_norm_sum_toLp_symbol_smul_le (hP : IsDyadic ψ σ e) :
   rw [abs_of_nonneg (Finset.sum_nonneg fun i _ ↦ mul_self_nonneg _)]
   simpa [sq] using hL s ξ
 
-/-- **The `L²` bound for the blocks**, uniformly in the set of indices:
-`∑_{i ∈ s} ‖Δᵢ f‖² = Re ⟪f, ∑_{i ∈ s} Δᵢ² f⟫ ≤ L ‖f‖²`, since `∑_{i ∈ s} Δᵢ²` is the multiplier
-with symbol `∑_{i ∈ s} ψᵢ²`. -/
+/-- *The $`L^2` bound for the blocks*, uniformly in the set of indices:
+$`\sum_{i \in s} \|\Delta_i f\|^2 = \operatorname{Re} \langle f, \sum_{i \in s} \Delta_i^2 f \rangle \le L \|f\|^2`,
+since $`\sum_{i \in s} \Delta_i^2` is the multiplier with symbol $`\sum_{i \in s} \psi_i^2`. -/
 private theorem exists_sum_norm_block_sq_le (hP : IsDyadic ψ σ e) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ (s : Finset ι) (f : Lp F 2 (volume : Measure V)),
       ∑ i ∈ s, ‖block σ i f‖ ^ 2 ≤ L * ‖f‖ ^ 2 := by
@@ -501,7 +528,8 @@ private theorem exists_sum_norm_block_sq_le (hP : IsDyadic ψ σ e) :
         exact (Lp.norm_fourierMultiplierCLM_apply_le _ f).trans (by gcongr; exact hL _)
     _ = L * ‖f‖ ^ 2 := by ring
 
-/-- **The `L²` bound**, uniformly in the truncation: `‖(Δᵢ f)_{i ∈ s}‖ ≤ √L ‖f‖`. -/
+/-- *The $`L^2` bound*, uniformly in the truncation:
+$`\|(\Delta_i f)_{i \in s}\| \le \sqrt{L} \|f\|`. -/
 private theorem exists_norm_sqFun_apply_le [DecidableEq ι] (hP : IsDyadic ψ σ e) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ (s : Finset ι) (f : Lp F 2 (volume : Measure V)),
       ‖Lp.lpPi 2 s (block σ) f‖ ≤ √L * ‖f‖ := by
@@ -514,7 +542,7 @@ private theorem exists_norm_sqFun_apply_le [DecidableEq ι] (hP : IsDyadic ψ σ
   refine le_of_eq_of_le (Finset.sum_congr rfl fun i _ ↦ ?_) (hL _ f)
   rw [← real_inner_self_eq_norm_sq, ← adjoint_inner_right, adjoint_block hP]
 
-/-- **The Calderón–Zygmund bound for the truncated square functions**, uniformly in the
+/-- *The Calderón–Zygmund bound for the truncated square functions*, uniformly in the
 truncation. -/
 private theorem exists_eLpNorm_sqFun_le [DecidableEq ι]
     (hP : IsDyadic ψ σ e) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -541,9 +569,9 @@ private theorem exists_eLpNorm_sqFun_le [DecidableEq ι]
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (opNorm_le_bound _ (Real.sqrt_nonneg _) (hL s))
 
-/-- **The square function inequality for a dyadic family**:
-`‖(∑ᵢ ‖Δᵢ f‖²)^{1/2}‖_p ≤ C ‖f‖_p`. The full square sum is the increasing limit of the square sums
-over the indices with `|e i| ≤ n`. -/
+/-- *The square function inequality for a dyadic family*:
+$`\|(\sum_i \|\Delta_i f\|^2)^{1/2}\|_p \le C \|f\|_p`. The full square sum is the increasing limit
+of the square sums over the indices with $`|e i| \le n`. -/
 private theorem exists_eLpNorm_tsum_le
     (hP : IsDyadic ψ σ e) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ m : ι → Lp ℂ (∞ : ℝ≥0∞) (volume : Measure V),
@@ -585,8 +613,9 @@ private theorem exists_eLpNorm_tsum_le
 
 /-! ### The reverse inequality -/
 
-/-- If the neighbours `W i` of each index satisfy `(∑_{k ∈ W i} ψₖ) ψᵢ = ψᵢ`, then
-`∑_{k ∈ W i} ψₖ ψᵢ = ψᵢ`, as an identity of symbols in `L^∞`. -/
+/-- If the neighbours {lean}`W i` of each index satisfy
+$`(\sum_{k \in W i} \psi_k) \psi_i = \psi_i`, then $`\sum_{k \in W i} \psi_k \psi_i = \psi_i`, as an
+identity of symbols in $`L^{\infty}`. -/
 private theorem sum_toLp_symbol_smul_toLp_symbol (hP : IsDyadic ψ σ e)
     (W : ι → Finset ι) (hW : ∀ i ξ, (∑ k ∈ W i, ψ k ξ) * ψ i ξ = ψ i ξ) (i : ι) :
     ∑ k ∈ W i, ((σ k).toLp ∞ volume • (σ i).toLp ∞ volume : Lp ℂ ∞ (volume : Measure V)) =
@@ -596,8 +625,8 @@ private theorem sum_toLp_symbol_smul_toLp_symbol (hP : IsDyadic ψ σ e)
     (.of_forall (hP.apply_eq k))) (.of_forall fun ξ ↦ ?_)
   rw [← Finset.sum_mul, ← Complex.ofReal_sum, ← Complex.ofReal_mul, hW]
 
-/-- The block `Δᵢ f` only sees the blocks of `g` with indices in `W i`:
-`⟪Δᵢ f, g⟫ = ∑_{k ∈ W i} ⟪Δᵢ f, Δₖ g⟫`. -/
+/-- The block $`\Delta_i f` only sees the blocks of {lean}`g` with indices in {lean}`W i`:
+$`\langle \Delta_i f, g \rangle = \sum_{k \in W(i)} \langle \Delta_i f, \Delta_k g \rangle`. -/
 private theorem inner_fourierMultiplierCLM_eq_sum (hP : IsDyadic ψ σ e)
     (W : ι → Finset ι) (hW : ∀ i ξ, (∑ k ∈ W i, ψ k ξ) * ψ i ξ = ψ i ξ) (i : ι)
     (f g : Lp F 2 (volume : Measure V)) :
@@ -614,10 +643,11 @@ private theorem inner_fourierMultiplierCLM_eq_sum (hP : IsDyadic ψ σ e)
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   exact (isSelfAdjoint_fourierMultiplierCLM_toLp_symbol hP k).isSymmetric _ _
 
-/-- **The reverse square function inequality for a dyadic family**:
-`‖f‖_p ≤ C ‖(∑ᵢ ‖Δᵢ f‖²)^{1/2}‖_p`, given neighbourhoods `W i` of bounded overlap (each has at
-most `L` elements and each index lies in at most `L` of them), on which the symbols sum to `1` on
-the support of `ψᵢ`, and partial sums of the blocks converging to the identity in `L²`. -/
+/-- *The reverse square function inequality for a dyadic family*:
+$`\|f\|_p \le C \|(\sum_i \|\Delta_i f\|^2)^{1/2}\|_p`, given neighbourhoods $`W(i)` of bounded
+overlap (each has at most {lean}`L` elements and each index lies in at most {lean}`L` of them), on
+which the symbols sum to $`1` on the support of $`\psi_i`, and partial sums of the blocks converging
+to the identity in $`L^2`. -/
 private theorem exists_eLpNorm_le_mul_eLpNorm_tsum [DecidableEq ι]
     (hP : IsDyadic ψ σ e) (W : ι → Finset ι) {L : ℕ} (hWL : ∀ i, (W i).card ≤ L)
     (hWL' : ∀ (s : Finset ι) (k : ι), (s.filter (k ∈ W ·)).card ≤ L)
@@ -666,15 +696,16 @@ private theorem isDyadic_inhomogeneousLittlewoodPaley (φ : ContDiffBump (0 : V)
 end LittlewoodPaleySquare
 
 open LittlewoodPaleySquare in
-/-- **The Littlewood–Paley square function inequality.** Let `V` be a finite-dimensional real
-inner product space, let `φ` be a smooth bump function on `V`, and let `1 < p < ∞`. Let
-`Δⱼ` be the `L²` Fourier multipliers with the pieces `ψ₀ = φ`, `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`
-of the inhomogeneous Littlewood–Paley partition as symbols. For every complex Hilbert space `F`
-there is a constant `C` such that for every `f ∈ L²(V, F)`,
+/-- *The Littlewood–Paley square function inequality.* Let {lean}`V` be a finite-dimensional real
+inner product space, let {lean}`φ` be a smooth bump function on {lean}`V`, and let
+$`1 < p < \infty`. Let $`\Delta_j` be the $`L^2` Fourier multipliers with the pieces
+$`\psi_0 = \varphi`, $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` of the
+inhomogeneous Littlewood–Paley partition as symbols. For every complex Hilbert space {lean}`F` there
+is a constant $`C` such that for every $`f \in L^2(V, F)`,
 
-`‖(∑ⱼ ‖Δⱼ f‖²)^{1/2}‖_p ≤ C ‖f‖_p`.
+$`\|(\sum_j \|\Delta_j f\|^2)^{1/2}\|_p \le C \|f\|_p`.
 
-Each symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+Each symbol enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le
     [MeasurableSpace V] [BorelSpace V] [CompleteSpace F] (φ : ContDiffBump (0 : V))
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -687,19 +718,21 @@ theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le
   exact exists_eLpNorm_tsum_le hP hp hp_top
 
 open LittlewoodPaleySquare in
-/-- **The square function inequality for a dyadic family of symbols.** Let `V` be a
-finite-dimensional real inner product space, let `1 < p < ∞`, and let `ψᵢ` be real smooth symbols
-indexed by `i : ι`, with an injective labelling `a : ι → ℤ` of the indices by scales, such that
-`ψᵢ` vanishes outside the ball of radius `2 ^ a i * R`, its derivatives of order `k` are bounded by
-`B_k / (2 ^ a i) ^ k` uniformly in `i`, and the sums of squares `∑ᵢ ψᵢ ξ ²` are bounded uniformly in
-`ξ` and in the finite set of indices. Let `Δᵢ` be the `L²` Fourier multipliers with these symbols.
-For every complex Hilbert space `F` there is a constant `C` such that for every `f ∈ L²(V, F)`,
+/-- *The square function inequality for a dyadic family of symbols.* Let {lean}`V` be a
+finite-dimensional real inner product space, let $`1 < p < \infty`, and let $`\psi_i` be real smooth
+symbols indexed by $`i : \iota`, with an injective labelling $`a : \iota \to \mathbb{Z}` of the
+indices by scales, such that $`\psi_i` vanishes outside the ball of radius $`2^{a(i)} R`, its
+derivatives of order $`k` are bounded by $`B_k / (2^a i)^k` uniformly in $`i`, and the sums of
+squares $`\sum_i \psi_i(\xi)^2` are bounded uniformly in $`\xi` and in the finite set of indices.
+Let $`\Delta_i` be the $`L^2` Fourier multipliers with these symbols. For every complex Hilbert
+space {lean}`F` there is a constant $`C` such that for every $`f \in L^2(V, F)`,
 
-`‖(∑ᵢ ‖Δᵢ f‖²)^{1/2}‖_p ≤ C ‖f‖_p`.
+$`\|(\sum_i \|\Delta_i f\|^2)^{1/2}\|_p \le C \|f\|_p`.
 
-Each symbol enters as any element of `L^∞` almost everywhere equal to `ψᵢ`. The Littlewood–Paley
-pieces are the main example (`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le`);
-weighted pieces such as `2^{js} ⟨ξ⟩^{-s} ψⱼ` give the Bessel-potential norms. -/
+Each symbol enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_i`. The
+Littlewood–Paley pieces are the main example
+({name}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le`); weighted pieces such as
+$`2^{js} \langle\xi\rangle^{-s} \psi_j` give the Bessel-potential norms. -/
 theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le_of_dyadic
     [MeasurableSpace V] [BorelSpace V] [CompleteSpace F] {ι : Type*} {ψ : ι → V → ℝ}
     {a : ι → ℤ} (ha : Function.Injective a) (hψ : ∀ i, ContDiff ℝ ∞ (ψ i)) {R : ℝ}
@@ -724,15 +757,15 @@ theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le_of_dyadic
   exact exists_eLpNorm_tsum_le hP hp hp_top
 
 open LittlewoodPaleySquare in
-/-- **The `L²` Littlewood–Paley inequality.** Let `V` be a finite-dimensional real inner product
-space, let `φ` be a smooth bump function on `V`, and let `Δⱼ` be the `L²` Fourier multipliers with
-the pieces `ψⱼ` of the inhomogeneous Littlewood–Paley partition as symbols. For every complex
-Hilbert space `F` there is a constant `L` such that for every `f ∈ L²(V, F)` and every finite set
-`s` of indices,
+/-- *The $`L^2` Littlewood–Paley inequality.* Let {lean}`V` be a finite-dimensional real inner
+product space, let {lean}`φ` be a smooth bump function on {lean}`V`, and let $`\Delta_j` be the
+$`L^2` Fourier multipliers with the pieces $`\psi_j` of the inhomogeneous Littlewood–Paley partition
+as symbols. For every complex Hilbert space {lean}`F` there is a constant $`L` such that for every
+$`f \in L^2(V, F)` and every finite set $`s` of indices,
 
-`∑_{j ∈ s} ‖Δⱼ f‖₂² ≤ L ‖f‖₂²`.
+$`\sum_{j \in s} \|\Delta_j f\|_2^2 \le L \|f\|_2^2`.
 
-Each symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+Each symbol enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_sum_norm_fourierMultiplierCLM_sq_le [MeasurableSpace V] [BorelSpace V]
     [CompleteSpace F] (φ : ContDiffBump (0 : V)) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ m : ℕ → Lp ℂ (∞ : ℝ≥0∞) (volume : Measure V),
@@ -747,16 +780,17 @@ theorem exists_sum_norm_fourierMultiplierCLM_sq_le [MeasurableSpace V] [BorelSpa
 /-! ### The reverse inequality -/
 
 open LittlewoodPaleySquare in
-/-- **The reverse Littlewood–Paley square function inequality.** Let `V` be a finite-dimensional
-real inner product space, let `φ` be a smooth bump function on `V`, and let `1 < p < ∞`.
-Let `Δⱼ` be the `L²` Fourier multipliers with the pieces `ψ₀ = φ`,
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` of the inhomogeneous Littlewood–Paley partition as symbols.
-For every complex Hilbert space `F` there is a constant `C` such that for every `f ∈ L²(V, F)`,
+/-- *The reverse Littlewood–Paley square function inequality.* Let {lean}`V` be a finite-dimensional
+real inner product space, let {lean}`φ` be a smooth bump function on {lean}`V`, and let
+$`1 < p < \infty`. Let $`\Delta_j` be the $`L^2` Fourier multipliers with the pieces
+$`\psi_0 = \varphi`, $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` of the
+inhomogeneous Littlewood–Paley partition as symbols. For every complex Hilbert space {lean}`F` there
+is a constant $`C` such that for every $`f \in L^2(V, F)`,
 
-`‖f‖_p ≤ C ‖(∑ⱼ ‖Δⱼ f‖²)^{1/2}‖_p`.
+$`\|f\|_p \le C \|(\sum_j \|\Delta_j f\|^2)^{1/2}\|_p`.
 
-Neither side is assumed finite: in particular `f ∈ Lᵖ` as soon as its square function is. Each
-symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+Neither side is assumed finite: in particular $`f \in L^p` as soon as its square function is. Each
+symbol enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow
     [MeasurableSpace V] [BorelSpace V] [CompleteSpace F] (φ : ContDiffBump (0 : V))
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -794,16 +828,17 @@ private theorem isDyadic_littlewoodPaley (φ : ContDiffBump (0 : V)) :
 end LittlewoodPaleySquare
 
 open LittlewoodPaleySquare in
-/-- **The homogeneous Littlewood–Paley square function inequality.** Let `V` be a
-finite-dimensional real inner product space, let `φ` be a smooth bump function on `V`, and let
-`1 < p < ∞`. Let `Pⱼ`, `j ∈ ℤ`, be the `L²` Fourier multipliers with the homogeneous
-Littlewood–Paley cutoffs `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` as symbols. For every complex Hilbert
-space `F` there is a constant `C` such that for every `f ∈ L²(V, F)`,
+/-- *The homogeneous Littlewood–Paley square function inequality.* Let {lean}`V` be a
+finite-dimensional real inner product space, let {lean}`φ` be a smooth bump function on {lean}`V`,
+and let $`1 < p < \infty`. Let $`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with
+the homogeneous Littlewood–Paley cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` as symbols. For every complex Hilbert
+space {lean}`F` there is a constant $`C` such that for every $`f \in L^2(V, F)`,
 
-`‖(∑_{j ∈ ℤ} ‖Pⱼ f‖²)^{1/2}‖_p ≤ C ‖f‖_p`.
+$`\|(\sum_{j \in \mathbb{Z}} \|P_j f\|^2)^{1/2}\|_p \le C \|f\|_p`.
 
-Each symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. In dimension `0`
-every cutoff vanishes, and so does the square function. -/
+Each symbol enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. In
+dimension $`0` every cutoff vanishes, and so does the square function. -/
 theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow_le
     [MeasurableSpace V] [BorelSpace V] [CompleteSpace F] (φ : ContDiffBump (0 : V))
     {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -816,16 +851,17 @@ theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow_l
   exact exists_eLpNorm_tsum_le hP hp hp_top
 
 open LittlewoodPaleySquare in
-/-- **The reverse homogeneous Littlewood–Paley square function inequality.** Let `V` be a real
-inner product space of finite dimension `n ≥ 1`, let `φ` be a smooth bump function on `V`, and
-let `1 < p < ∞`. Let `Pⱼ`, `j ∈ ℤ`, be the `L²` Fourier multipliers with the homogeneous
-Littlewood–Paley cutoffs `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` as symbols. For every complex Hilbert
-space `F` there is a constant `C` such that for every `f ∈ L²(V, F)`,
+/-- *The reverse homogeneous Littlewood–Paley square function inequality.* Let {lean}`V` be a real
+inner product space of finite dimension $`n \ge 1`, let {lean}`φ` be a smooth bump function on
+{lean}`V`, and let $`1 < p < \infty`. Let $`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier
+multipliers with the homogeneous Littlewood–Paley cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` as symbols. For every complex Hilbert
+space {lean}`F` there is a constant $`C` such that for every $`f \in L^2(V, F)`,
 
-`‖f‖_p ≤ C ‖(∑_{j ∈ ℤ} ‖Pⱼ f‖²)^{1/2}‖_p`.
+$`\|f\|_p \le C \|(\sum_{j \in \mathbb{Z}} \|P_j f\|^2)^{1/2}\|_p`.
 
-Neither side is assumed finite: in particular `f ∈ Lᵖ` as soon as its square function is. Each
-symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+Neither side is assumed finite: in particular $`f \in L^p` as soon as its square function is. Each
+symbol enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow
     [Nontrivial V] [MeasurableSpace V] [BorelSpace V] [CompleteSpace F]
     (φ : ContDiffBump (0 : V)) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
@@ -848,7 +884,7 @@ theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewood
 
 end TauCeti
 
-/-! ### Homogeneous Littlewood–Paley blocks on `Lᵖ` -/
+/-! ### Homogeneous Littlewood–Paley blocks on $`L^p` -/
 
 namespace ContDiffBump
 
@@ -857,7 +893,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- Every symbol in `L^∞` almost everywhere equal to `ψⱼ` is the class of the Schwartz
+/-- Every symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j` is the class of the Schwartz
 cutoff. -/
 private theorem eq_toLp_littlewoodPaleySchwartz {j : ℤ} {m : Lp ℂ ∞ (volume : Measure V)}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -867,24 +903,25 @@ private theorem eq_toLp_littlewoodPaleySchwartz {j : ℤ} {m : Lp ℂ ∞ (volum
     rw [h, coe_littlewoodPaleySchwartz]
 
 variable {φ} in
-/-- Every symbol in `L^∞` almost everywhere equal to `ψⱼ` is almost everywhere equal to the dilate
-`ψ₀ (2^{-j} ·)`. -/
+/-- Every symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j` is almost everywhere equal to
+the dilate $`\psi_0 (2^{-j} \cdot)`. -/
 theorem ae_eq_littlewoodPaley_zero_comp_smul {j : ℤ} {m : Lp ℂ ∞ (volume : Measure V)}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
     m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley 0 (((2 : ℝ) ^ j)⁻¹ • ξ) : ℂ) := by
   filter_upwards [hm] with ξ hξ
   rw [hξ, φ.littlewoodPaley_apply_eq_littlewoodPaley_zero_apply j]
 
-/-- The cutoff `ψⱼ` of a homogeneous Littlewood–Paley block, as a complex-valued function, is a
-Schwartz function, so it lies in every `Lᵖ` with `p ≠ 0`; for `p = ∞` it is an admissible `L²`
-multiplier symbol. -/
+/-- The cutoff $`\psi_j` of a homogeneous Littlewood–Paley block, as a complex-valued function, is a
+Schwartz function, so it lies in every $`L^p` with $`p \ne 0`; for $`p = \infty` it is an admissible
+$`L^2` multiplier symbol. -/
 theorem memLp_ofReal_littlewoodPaley (j : ℤ) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) p volume := by
   rw [← coe_littlewoodPaleySchwartz]
   exact (littlewoodPaleySchwartz φ j).memLp p hp volume
 
-/-- The pieces `ψⱼ` of the inhomogeneous partition, as complex symbols, are essentially bounded:
-they are continuous with compact support. This is what makes them `L²` Fourier multipliers. -/
+/-- The pieces $`\psi_j` of the inhomogeneous partition, as complex symbols, are essentially
+bounded: they are continuous with compact support. This is what makes them $`L^2` Fourier
+multipliers. -/
 theorem memLp_top_ofReal_inhomogeneousLittlewoodPaley (j : ℕ) (μ : Measure V) :
     MemLp (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) ∞ μ :=
   ((φ.contDiff_inhomogeneousLittlewoodPaley j (n := 0)).continuous.memLp_top_of_hasCompactSupport
@@ -892,10 +929,12 @@ theorem memLp_top_ofReal_inhomogeneousLittlewoodPaley (j : ℕ) (μ : Measure V)
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The homogeneous Littlewood–Paley blocks are bounded on `Lᵖ` uniformly in the scale.** For
-every symbol `m ∈ L^∞` almost everywhere equal to `ψⱼ`, `j ∈ ℤ`, every `f ∈ L²(V, F)` and every
-`1 ≤ p ≤ ∞`, `‖Pⱼ f‖_p ≤ ‖𝓕⁻ ψ₀‖₁ ‖f‖_p`, where `Pⱼ` is the `L²` Fourier multiplier with symbol
-`m`: `Pⱼ` is convolution with `𝓕⁻ ψⱼ`, a dilate of `𝓕⁻ ψ₀` with the same `L¹` norm. -/
+/-- *The homogeneous Littlewood–Paley blocks are bounded on $`L^p` uniformly in the scale.* For
+every symbol $`m \in L^{\infty}` almost everywhere equal to $`\psi_j`, $`j \in \mathbb{Z}`, every
+$`f \in L^2(V, F)` and every $`1 \le p \le \infty`,
+$`\|P_j f\|_p \le \|\mathcal{F}^- \psi_0\|_1 \|f\|_p`, where $`P_j` is the $`L^2` Fourier multiplier
+with symbol {lean}`m`: $`P_j` is convolution with $`\mathcal{F}^- \psi_j`, a dilate of
+$`\mathcal{F}^- \psi_0` with the same $`L^1` norm. -/
 theorem eLpNorm_fourierMultiplierCLM_littlewoodPaley_le {j : ℤ}
     {m : Lp ℂ ∞ (volume : Measure V)} (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
     (f : Lp F 2 (volume : Measure V)) {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -905,7 +944,7 @@ theorem eLpNorm_fourierMultiplierCLM_littlewoodPaley_le {j : ℤ}
   refine ((littlewoodPaleySchwartz φ j).eLpNorm_fourierMultiplierCLM_toLp_le f hp).trans_eq ?_
   rw [coe_littlewoodPaleySchwartz, φ.eLpNorm_one_fourierInv_littlewoodPaley_eq j]
 
-/-- The homogeneous Littlewood–Paley block `Pⱼ` has norm at most `1` on `L²`. -/
+/-- The homogeneous Littlewood–Paley block $`P_j` has norm at most $`1` on $`L^2`. -/
 theorem norm_fourierMultiplierCLM_littlewoodPaley_le {j : ℤ}
     {m : Lp ℂ ∞ (volume : Measure V)} (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
     ‖Lp.fourierMultiplierCLM (E := V) F m‖ ≤ 1 := by
@@ -914,10 +953,11 @@ theorem norm_fourierMultiplierCLM_littlewoodPaley_le {j : ℤ}
     rw [h, Complex.norm_real, Real.norm_eq_abs]
     exact φ.abs_littlewoodPaley_le_one j ξ)
 
-/-- **The neighbouring blocks reproduce `Pⱼ`.** If the cutoffs whose indices differ by at least
-`L` have disjoint supports, as for the `L` of `ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`,
-then `∑_{j - L < k < j + L} Pₖ Pⱼ f = Pⱼ f` for every `f ∈ L²(V, F)`, where `Pₖ` is the `L²`
-Fourier multiplier with any symbol in `L^∞` almost everywhere equal to `ψₖ`. -/
+/-- *The neighbouring blocks reproduce $`P_j`.* If the cutoffs whose indices differ by at least
+{lean}`L` have disjoint supports, as for the {lean}`L` of
+{lean}`ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`, then
+$`\sum_{j - L < k < j + L} P_k P_j f = P_j f` for every $`f \in L^2(V, F)`, where $`P_k` is the
+$`L^2` Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_k`. -/
 theorem sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : V, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
@@ -935,10 +975,11 @@ theorem sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley {L : ℕ}
   conv_rhs => rw [← hsym]
   rw [Lp.fourierMultiplierCLM_sum, FunLike.coe_sum, Finset.sum_apply]
 
-/-- **Far blocks compose to zero.** If the cutoffs whose indices differ by at least `L` have
-disjoint supports, as for the `L` of `ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`, then
-`Pⱼ Pₖ f = 0` for every `f ∈ L²(V, F)` once `|j - k| ≥ L`, where `Pⱼ` is the `L²` Fourier
-multiplier with any symbol in `L^∞` almost everywhere equal to `ψⱼ`. -/
+/-- *Far blocks compose to zero.* If the cutoffs whose indices differ by at least {lean}`L` have
+disjoint supports, as for the {lean}`L` of
+{lean}`ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`, then $`P_j P_k f = 0` for every
+$`f \in L^2(V, F)` once $`|j - k| \ge L`, where $`P_j` is the $`L^2` Fourier multiplier with any
+symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley_eq_zero {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : V, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
@@ -954,10 +995,10 @@ theorem fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley_eq_zero {L : �
   · exact hL j k (by omega) ξ
   · exact mul_comm (φ.littlewoodPaley j ξ) _ ▸ hL k j (by omega) ξ
 
-/-- **A nonzero datum with finitely many nonzero blocks.** On a nontrivial space, some nonzero
-`f₀ ∈ L²(V, F)` has only finitely many nonzero homogeneous Littlewood–Paley blocks: a nonzero block
-`f₀ = P_{j₀} g`, whose blocks `Pⱼ P_{j₀} g` vanish for `|j - j₀|` large. Each symbol enters as any
-element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+/-- *A nonzero datum with finitely many nonzero blocks.* On a nontrivial space, some nonzero
+$`f_0 \in L^2(V, F)` has only finitely many nonzero homogeneous Littlewood–Paley blocks: a nonzero
+block $`f_0 = P_{j_0} g`, whose blocks $`P_j P_{j_0} g` vanish for $`|j - j_0|` large. Each symbol
+enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_ne_zero_forall_notMem_fourierMultiplierCLM_eq_zero [Nontrivial V] [Nontrivial F]
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -982,15 +1023,16 @@ theorem exists_ne_zero_forall_notMem_fourierMultiplierCLM_eq_zero [Nontrivial V]
   rw [le_abs']
   omega
 
-/-- **Duality of the dyadic `ℓ¹` and `ℓ^∞` norms on `L²`.** On a nontrivial space, for every
-`γ ∈ ℝ` there is `K` such that for all `f, g ∈ L²(V, F)`, if the homogeneous Littlewood–Paley
-blocks of `g` satisfy `‖Pₖ g‖₂ ≤ A 2^{kγ}` for every `k ∈ ℤ`, then
+/-- *Duality of the dyadic $`\mathcal{l}^1` and $`\mathcal{l}^{\infty}` norms on $`L^2`.* On a
+nontrivial space, for every $`\gamma \in \mathbb{R}` there is $`K` such that for all
+$`f, g \in L^2(V, F)`, if the homogeneous Littlewood–Paley blocks of $`g` satisfy
+$`\|P_k g\|_2 \le A 2^{k\gamma}` for every $`k \in \mathbb{Z}`, then
 
-`|⟪f, g⟫| ≤ K A ∑ⱼ 2^{jγ} ‖Pⱼ f‖₂`.
+$`|\langle f, g \rangle| \le K A \sum_j 2^{j\gamma} \|P_j f\|_2`.
 
-In the language of homogeneous Besov spaces, this is the pairing of `\dot B^γ_{2,1}` with
-`\dot B^{-γ}_{2,∞}`. The constant depends only on `φ` and `γ`. Each symbol enters as any element of
-`L^∞` almost everywhere equal to `ψⱼ`. -/
+In the language of homogeneous Besov spaces, this is the pairing of $`\dot B^{\gamma}_{2,1}` with
+$`\dot B^{-\gamma}_{2,\infty}`. The constant depends only on {lean}`φ` and {lean}`γ`. Each symbol
+enters as any element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_enorm_inner_le_mul_tsum [Nontrivial V] (γ : ℝ) :
     ∃ K : ℝ≥0, ∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
       (∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →
@@ -1053,31 +1095,33 @@ namespace ContDiffBump
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (φ : ContDiffBump (0 : V))
 
-/-- The **dyadic dilate** `σ ((2^j φ.rIn / 2)⁻¹ ·)` of a Schwartz function `σ`. It carries the
-annulus `1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn` onto the annulus `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`, which
-contains the support of `ψⱼ`. -/
+/-- The *dyadic dilate* {lean}`fun ξ : V ↦ σ (((2 : ℝ) ^ j * (φ.rIn / 2))⁻¹ • ξ)` of a Schwartz
+function {lean}`σ`. It carries the annulus {lean}`{η : V | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn}` onto
+the annulus {lean}`{ξ : V | (2 : ℝ) ^ (j - 1) * φ.rIn ≤ ‖ξ‖ ∧ ‖ξ‖ ≤ (2 : ℝ) ^ j * φ.rOut}`, which
+contains the support of $`\psi_j`. -/
 def dyadicDilate (σ : 𝓢(V, ℂ)) (j : ℤ) : 𝓢(V, ℂ) :=
   SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (ContinuousLinearEquiv.smulLeft
     (Units.mk0 ((2 : ℝ) ^ j * (φ.rIn / 2))⁻¹ (inv_ne_zero
       (mul_pos (zpow_pos two_pos j) (half_pos φ.rIn_pos)).ne'))) σ
 
-/-- The values of the dyadic dilate `σ ((2^j φ.rIn / 2)⁻¹ ·)`. -/
+/-- The values of the dyadic dilate {lean}`fun ξ : V ↦ σ (((2 : ℝ) ^ j * (φ.rIn / 2))⁻¹ • ξ)`. -/
 @[simp]
 theorem dyadicDilate_apply (σ : 𝓢(V, ℂ)) (j : ℤ) (ξ : V) :
     φ.dyadicDilate σ j ξ = σ (((2 : ℝ) ^ j * (φ.rIn / 2))⁻¹ • ξ) := by
   rw [dyadicDilate, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply,
     ContinuousLinearEquiv.smulLeft_apply_apply, Units.smul_mk0]
 
-/-- Each dyadic dilate of `σ` is the rescaling of the one at scale `0`:
-`σⱼ ξ = σ₀ (2^{-j} ξ)`. -/
+/-- Each dyadic dilate of {lean}`σ` is the rescaling of the one at scale $`0`:
+$`\sigma_j \xi = \sigma_0 (2^{-j} \xi)`. -/
 theorem dyadicDilate_apply_eq_dyadicDilate_zero_apply (σ : 𝓢(V, ℂ)) (j : ℤ) (ξ : V) :
     φ.dyadicDilate σ j ξ = φ.dyadicDilate σ 0 (((2 : ℝ) ^ j)⁻¹ • ξ) := by
   rw [dyadicDilate_apply, dyadicDilate_apply, smul_smul, zpow_zero, one_mul, ← mul_inv,
     mul_comm (φ.rIn / 2)]
 
-/-- **Dyadic dilates invert a symbol on the supports of the cutoffs.** If `σ` equals
-`1 / a ((φ.rIn / 2) • η)` on the annulus `1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`, then wherever `ψⱼ ξ ≠ 0`
-the `j`-th dyadic dilate of `σ` is `1 / a (2^{-j} ξ)`. -/
+/-- *Dyadic dilates invert a symbol on the supports of the cutoffs.* If {lean}`σ` equals
+{lean}`fun η : V ↦ 1 / a ((φ.rIn / 2) • η)` on the annulus
+{lean}`{η : V | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn}`, then wherever $`\psi_j \xi \ne 0` the
+{lean}`j`-th dyadic dilate of {lean}`σ` is $`1 / a (2^{-j} \xi)`. -/
 theorem dyadicDilate_apply_of_littlewoodPaley_ne_zero {a : V → ℝ} {σ : 𝓢(V, ℂ)}
     (hσ : Set.EqOn σ (fun η ↦ (((a ((φ.rIn / 2) • η))⁻¹ : ℝ) : ℂ))
       {η | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn})
@@ -1106,10 +1150,11 @@ theorem dyadicDilate_apply_of_littlewoodPaley_ne_zero {a : V → ℝ} {σ : 𝓢
 
 variable [FiniteDimensional ℝ V]
 
-/-- A real symbol `a` smooth and nonvanishing away from the origin is inverted on an annulus by a
-Schwartz function: some `σ` equals `1 / a ((φ.rIn / 2) • η)` for `1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`, so
-its dyadic dilates invert `a (2^{-j} ·)` on the support of `ψⱼ`
-(`ContDiffBump.dyadicDilate_apply_of_littlewoodPaley_ne_zero`). -/
+/-- A real symbol {lean}`a` smooth and nonvanishing away from the origin is inverted on an annulus
+by a Schwartz function: some $`\sigma` equals {lean}`fun η : V ↦ 1 / a ((φ.rIn / 2) • η)` for
+{lean}`{η : V | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn}`, so its dyadic dilates invert
+$`a (2^{-j} \cdot)` on the support of $`\psi_j`
+({name}`ContDiffBump.dyadicDilate_apply_of_littlewoodPaley_ne_zero`). -/
 theorem exists_eqOn_inv_of_contDiffOn {a : V → ℝ} (ha : ContDiffOn ℝ ∞ a {0}ᶜ)
     (ha0 : ∀ ξ ≠ 0, a ξ ≠ 0) :
     ∃ σ : 𝓢(V, ℂ), Set.EqOn σ (fun η ↦ (((a ((φ.rIn / 2) • η))⁻¹ : ℝ) : ℂ))
@@ -1120,8 +1165,9 @@ theorem exists_eqOn_inv_of_contDiffOn {a : V → ℝ} (ha : ContDiffOn ℝ ∞ a
   · exact (ha.comp (contDiff_const_smul _).contDiffOn fun ξ hξ ↦ smul_ne_zero hr hξ) η hη
   · exact ha0 _ (smul_ne_zero hr hη)
 
-/-- A Schwartz function `θ` equal to `1 / Ψ ((φ.rIn / 2) • η)` on the annulus
-`1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`, where `Ψ = ∑ⱼ ψⱼ²`: `1 / Ψ` is smooth away from the origin. -/
+/-- A Schwartz function $`\theta` equal to $`1 / \Psi(c \cdot \eta)` with $`c` = {lean}`φ.rIn / 2`
+on the annulus {lean}`{η : V | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn}`, where
+$`\Psi = \sum_j \psi_j^2`: $`1 / \Psi` is smooth away from the origin. -/
 private theorem exists_invSumSq : ∃ σ : 𝓢(V, ℂ), Set.EqOn σ
     (fun η ↦ (((φ.sumSqLittlewoodPaley ((φ.rIn / 2) • η))⁻¹ : ℝ) : ℂ))
     {η | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn} :=
@@ -1129,22 +1175,23 @@ private theorem exists_invSumSq : ∃ σ : 𝓢(V, ℂ), Set.EqOn σ
     (fun _ hξ ↦ (φ.contDiffAt_sumSqLittlewoodPaley hξ).contDiffWithinAt)
     fun _ hξ ↦ (φ.sumSqLittlewoodPaley_pos hξ).ne'
 
-/-- A Schwartz function equal to `1 / Ψ ((φ.rIn / 2) • η)` on the annulus
-`1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`, where `Ψ = ∑ⱼ ψⱼ²` is `ContDiffBump.sumSqLittlewoodPaley`. Its
-`j`-th dyadic dilate inverts `Ψ` on the support of `ψⱼ`
-(`ContDiffBump.dyadicDilate_invSumSq_mul_sumSqLittlewoodPaley`). -/
+/-- A Schwartz function equal to $`1 / \Psi(c \cdot \eta)` with $`c` = {lean}`φ.rIn / 2` on the
+annulus {lean}`{η : V | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn}`, where $`\Psi = \sum_j \psi_j^2` is
+{name}`ContDiffBump.sumSqLittlewoodPaley`. Its $`j`-th dyadic dilate inverts $`\Psi` on the support
+of $`\psi_j` ({forward}`ContDiffBump.dyadicDilate_invSumSq_mul_sumSqLittlewoodPaley`). -/
 def invSumSq : 𝓢(V, ℂ) :=
   φ.exists_invSumSq.choose
 
-/-- `ContDiffBump.invSumSq` equals `1 / Ψ ((φ.rIn / 2) • η)` on the annulus
-`1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`, where `Ψ = ∑ⱼ ψⱼ²`. -/
+/-- {name}`ContDiffBump.invSumSq` equals $`1 / \Psi(c \cdot \eta)` with $`c` = {lean}`φ.rIn / 2` on
+the annulus {lean}`{η : V | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn}`, where $`\Psi = \sum_j \psi_j^2`.
+-/
 theorem eqOn_invSumSq : Set.EqOn φ.invSumSq
     (fun η ↦ (((φ.sumSqLittlewoodPaley ((φ.rIn / 2) • η))⁻¹ : ℝ) : ℂ))
     {η | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn} :=
   φ.exists_invSumSq.choose_spec
 
-/-- On the support of `ψⱼ`, the `j`-th dyadic dilate of `ContDiffBump.invSumSq` inverts
-`Ψ = ∑ⱼ ψⱼ²`. -/
+/-- On the support of $`\psi_j`, the {lean}`j`-th dyadic dilate of {name}`ContDiffBump.invSumSq`
+inverts $`\Psi = \sum_j \psi_j^2`. -/
 theorem dyadicDilate_invSumSq_mul_sumSqLittlewoodPaley {j : ℤ} {ξ : V}
     (hξ : φ.littlewoodPaley j ξ ≠ 0) :
     φ.dyadicDilate φ.invSumSq j ξ * (φ.sumSqLittlewoodPaley ξ : ℂ) = 1 := by
@@ -1155,10 +1202,11 @@ theorem dyadicDilate_invSumSq_mul_sumSqLittlewoodPaley {j : ℤ} {ξ : V}
     sumSqLittlewoodPaley_two_zpow_inv_smul, Complex.ofReal_inv]
   exact inv_mul_cancel₀ (Complex.ofReal_ne_zero.2 (φ.sumSqLittlewoodPaley_pos hξ0).ne')
 
-/-- **Reassembling a cutoff from squared cutoffs.** If the cutoffs whose indices differ by at least
-`L` have disjoint supports, as for the `L` of `ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`,
-then `∑_{|d| < L} ψ_{d + l}² θₗ ψₗ = ψₗ`, where `θₗ` is the `l`-th dyadic dilate of
-`ContDiffBump.invSumSq`. -/
+/-- *Reassembling a cutoff from squared cutoffs.* If the cutoffs whose indices differ by at least
+{lean}`L` have disjoint supports, as for the {lean}`L` of
+{lean}`ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`, then
+$`\sum_{|d| < L} \psi_{d + l}^2 \theta_l \psi_l = \psi_l`, where $`\theta_l` is the {lean}`l`-th
+dyadic dilate of {name}`ContDiffBump.invSumSq`. -/
 theorem sum_littlewoodPaley_mul_littlewoodPaley_mul_dyadicDilate_invSumSq {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : V, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
     (l : ℤ) (ξ : V) :
@@ -1187,21 +1235,21 @@ theorem sum_littlewoodPaley_mul_littlewoodPaley_mul_dyadicDilate_invSumSq {L : �
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- The kernel `𝓕⁻ σⱼ` of a dyadic dilate of a Schwartz function is a Schwartz function, so it lies
-in every `Lᵖ` with `p ≠ 0`. -/
+/-- The kernel $`\mathcal{F}^- \sigma_j` of a dyadic dilate of a Schwartz function is a Schwartz
+function, so it lies in every $`L^p` with $`p \ne 0`. -/
 theorem memLp_fourierInv_dyadicDilate (σ : 𝓢(V, ℂ)) (j : ℤ) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (𝓕⁻ ⇑(φ.dyadicDilate σ j)) p volume := by
   rw [← SchwartzMap.fourierInv_coe]
   exact (𝓕⁻ (φ.dyadicDilate σ j)).memLp p hp volume
 
-/-- The kernel `𝓕⁻ σⱼ` of a dyadic dilate of a Schwartz function has finite `Lᵖ` seminorm for
-every exponent `p`. -/
+/-- The kernel $`\mathcal{F}^- \sigma_j` of a dyadic dilate of a Schwartz function has finite $`L^p`
+seminorm for every exponent {lean}`p`. -/
 theorem eLpNorm_fourierInv_dyadicDilate_ne_top (σ : 𝓢(V, ℂ)) (j : ℤ) (p : ℝ≥0∞) :
     eLpNorm (𝓕⁻ ⇑(φ.dyadicDilate σ j)) p volume ≠ ⊤ := by
   rw [← SchwartzMap.fourierInv_coe]
   exact ((𝓕⁻ (φ.dyadicDilate σ j)).eLpNorm_lt_top p volume).ne
 
-/-- The kernels of the dyadic dilates of `σ` all have the same `L¹` norm. -/
+/-- The kernels of the dyadic dilates of {lean}`σ` all have the same $`L^1` norm. -/
 theorem eLpNorm_fourierInv_dyadicDilate (σ : 𝓢(V, ℂ)) (j : ℤ) :
     eLpNorm (𝓕⁻ ⇑(φ.dyadicDilate σ j)) 1 volume =
       eLpNorm (𝓕⁻ ⇑(φ.dyadicDilate σ 0)) 1 volume := by
@@ -1212,22 +1260,23 @@ theorem eLpNorm_fourierInv_dyadicDilate (σ : 𝓢(V, ℂ)) (j : ℤ) :
 
 variable (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- The **dyadic multiplier**: the `L²` Fourier multiplier whose symbol is the `j`-th dyadic dilate
-of the Schwartz function `σ`. -/
+/-- The *dyadic multiplier*: the $`L^2` Fourier multiplier whose symbol is the {lean}`j`-th dyadic
+dilate of the Schwartz function {lean}`σ`. -/
 def dyadicMultiplier (σ : 𝓢(V, ℂ)) (j : ℤ) :
     Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V) :=
   Lp.fourierMultiplierCLM F ((φ.dyadicDilate σ j).toLp ∞)
 
-/-- Unfolding `ContDiffBump.dyadicMultiplier`. -/
+/-- Unfolding {name}`ContDiffBump.dyadicMultiplier`. -/
 theorem dyadicMultiplier_def (σ : 𝓢(V, ℂ)) (j : ℤ) :
     φ.dyadicMultiplier F σ j = Lp.fourierMultiplierCLM F ((φ.dyadicDilate σ j).toLp ∞) :=
   (rfl)
 
 variable {F}
 
-/-- **Dyadic multipliers are bounded on `Lᵖ` uniformly in the scale.** For every `f ∈ L²(V, F)`
-and `1 ≤ p ≤ ∞`, `‖Mⱼ f‖_p ≤ ‖𝓕⁻ σ₀‖₁ ‖f‖_p`, where `Mⱼ` is the multiplier with symbol the `j`-th
-dyadic dilate `σⱼ` of `σ`: its kernel `𝓕⁻ σⱼ` has the same `L¹` norm as `𝓕⁻ σ₀`. -/
+/-- *Dyadic multipliers are bounded on $`L^p` uniformly in the scale.* For every $`f \in L^2(V, F)`
+and $`1 \le p \le \infty`, $`\|M_j f\|_p \le \|\mathcal{F}^- \sigma_0\|_1 \|f\|_p`, where $`M_j` is
+the multiplier with symbol the {lean}`j`-th dyadic dilate $`\sigma_j` of {lean}`σ`: its kernel
+$`\mathcal{F}^- \sigma_j` has the same $`L^1` norm as $`\mathcal{F}^- \sigma_0`. -/
 theorem eLpNorm_dyadicMultiplier_le (σ : 𝓢(V, ℂ)) (j : ℤ) (f : Lp F 2 (volume : Measure V))
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
     eLpNorm (φ.dyadicMultiplier F σ j f) p volume ≤
@@ -1235,10 +1284,11 @@ theorem eLpNorm_dyadicMultiplier_le (σ : 𝓢(V, ℂ)) (j : ℤ) (f : Lp F 2 (v
   rw [← φ.eLpNorm_fourierInv_dyadicDilate σ j]
   exact (φ.dyadicDilate σ j).eLpNorm_fourierMultiplierCLM_toLp_le f hp
 
-/-- **Dyadic multipliers in mixed norms.** For an almost everywhere strongly measurable
-`G : β → L²(V, F)`, the multiplier `Mⱼ` with symbol the `j`-th dyadic dilate of `σ` costs at most
-the factor `‖𝓕⁻ σ₀‖₁` in every mixed norm `L^p_b L^r_x` with `r ≥ 1`, uniformly in `j`; this is
-`MeasureTheory.eLpNorm_eLpNorm_apply_le` for `T = Mⱼ`. -/
+/-- *Dyadic multipliers in mixed norms.* For an almost everywhere strongly measurable
+$`G : \beta \to L^2(V, F)`, the multiplier $`M_j` with symbol the {lean}`j`-th dyadic dilate of
+{lean}`σ` costs at most the factor $`\|\mathcal{F}^- \sigma_0\|_1` in every mixed norm
+$`L^p_b L^r_x` with $`r \ge 1`, uniformly in {lean}`j`; this is
+{name}`MeasureTheory.eLpNorm_eLpNorm_apply_le` for $`T = M_j`. -/
 theorem eLpNorm_eLpNorm_dyadicMultiplier_le (σ : 𝓢(V, ℂ)) (j : ℤ) {β : Type*}
     [MeasurableSpace β] {ρ : Measure β} {G : β → Lp F 2 (volume : Measure V)}
     (hG : AEStronglyMeasurable G ρ) {p r : ℝ≥0∞} (hr : 1 ≤ r) :
@@ -1248,11 +1298,13 @@ theorem eLpNorm_eLpNorm_dyadicMultiplier_le (σ : 𝓢(V, ℂ)) (j : ℤ) {β : 
   eLpNorm_eLpNorm_apply_le (φ.dyadicMultiplier F σ j).continuous
     (fun f ↦ φ.eLpNorm_dyadicMultiplier_le σ j f hr) hG
 
-/-- **Reassembling a block from squared blocks.** If the cutoffs whose indices differ by at least
-`L` have disjoint supports, as for the `L` of `ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`,
-then `Pₗ f = ∑_{|d| < L} P_{d + l} P_{d + l} Qₗ Pₗ f` for every `f ∈ L²(V, F)`. Here `Pⱼ` is the
-`L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to `ψⱼ`, and `Qₗ` is the
-dyadic multiplier of `ContDiffBump.invSumSq`, which inverts `∑ⱼ ψⱼ²` on the support of `ψₗ`. -/
+/-- *Reassembling a block from squared blocks.* If the cutoffs whose indices differ by at least
+{lean}`L` have disjoint supports, as for the {lean}`L` of
+{lean}`ContDiffBump.exists_littlewoodPaley_mul_eq_zero φ`, then
+$`P_l f = \sum_{|d| < L} P_{d + l} P_{d + l} Q_l P_l f` for every $`f \in L^2(V, F)`. Here $`P_j` is
+the $`L^2` Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`,
+and $`Q_l` is the dyadic multiplier of {name}`ContDiffBump.invSumSq`, which inverts
+$`\sum_j \psi_j^2` on the support of $`\psi_l`. -/
 theorem sum_fourierMultiplierCLM_fourierMultiplierCLM_dyadicMultiplier_invSumSq {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : V, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}

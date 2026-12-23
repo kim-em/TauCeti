@@ -11,25 +11,27 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 
+set_option doc.verso true
+
 /-!
 # Frequency translations and dilations of Banach-valued Fourier multipliers
 
-An estimate for `𝓕⁻ (m g)` in terms of `𝓕⁻ g`, on all integrable frequency data whose inverse
-transform belongs to `Lᵖ`, has exactly the same admissible constants after translating or
-nontrivially dilating the symbol. The fibres may be arbitrary complex normed spaces.
+An estimate for $`\mathcal{F}^- (m g)` in terms of $`\mathcal{F}^- g`, on all integrable frequency
+data whose inverse transform belongs to $`L^p`, has exactly the same admissible constants after
+translating or nontrivially dilating the symbol. The fibres may be arbitrary complex normed spaces.
 
 The estimates are stated directly on the full inverse Fourier core. Consequently they apply
 before constructing bounded extensions and do not require spatial integrability of the input.
-For uniformly essentially bounded symbols, integrability of `m g` follows from strong
+For uniformly essentially bounded symbols, integrability of $`m g` follows from strong
 measurability on vectors. The statements themselves need no regularity of the symbol. In particular,
 they apply to discontinuous interval symbols. Translating and dilating such symbols is the
 operation used to compare norms of interval projections. The full multiplier bounds and optimal
 norms, including frequency reflection, are transported in
-`TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables`.
+{module -checked}`TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Sections 5.2–5.3.
 -/
 
@@ -63,7 +65,7 @@ theorem eLpNorm_fourierInv_symbol_comp_sub_const_le
   simpa [v, hn, ← hout] using h
 
 /-- Translating a symbol preserves exactly the admissible constants of its full-core
-`Lᵖ` estimate. Equivalently, modulation preserves the multiplier norm. -/
+$`L^p` estimate. Equivalently, modulation preserves the multiplier norm. -/
 theorem eLpNorm_fourierInv_symbol_comp_sub_const_le_iff (m : V → X →L[ℂ] Y) (a : V) :
     (∀ g : V → X, Integrable g → MemLp (𝓕⁻ g) p volume →
       eLpNorm (𝓕⁻ fun ξ ↦ m (ξ - a) (g ξ)) p volume ≤ C * eLpNorm (𝓕⁻ g) p volume) ↔
@@ -102,7 +104,7 @@ theorem eLpNorm_fourierInv_symbol_comp_smul_le
     ENNReal.ofReal_ne_top).1 h
 
 /-- Nonzero real dilations preserve exactly the admissible constants of the full-core
-`Lᵖ` estimate, including reflection and the endpoint exponents. -/
+$`L^p` estimate, including reflection and the endpoint exponents. -/
 theorem eLpNorm_fourierInv_symbol_comp_smul_le_iff (m : V → X →L[ℂ] Y) {c : ℝ} (hc : c ≠ 0) :
     (∀ g : V → X, Integrable g → MemLp (𝓕⁻ g) p volume →
       eLpNorm (𝓕⁻ fun ξ ↦ m (c • ξ) (g ξ)) p volume ≤ C * eLpNorm (𝓕⁻ g) p volume) ↔

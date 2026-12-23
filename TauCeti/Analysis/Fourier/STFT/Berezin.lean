@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # The Berezin transform of a localization operator
 
@@ -20,7 +22,7 @@ Testing an operator on shifted copies of a vector gives a bounded continuous
 function on phase space. For a localization operator the two STFT phases cancel.
 The resulting convolution uses the reflected product of the two coefficients.
 
-See Luef–Skrettingland, *Convolutions for localization operators*, §2.7, p. 8
+See Luef–Skrettingland, _Convolutions for localization operators_, §2.7, p. 8
 and Theorem 5.1, p. 16, with the same testing window in both slots.
 -/
 
@@ -42,7 +44,7 @@ private theorem norm_inner_shift_le (u : H) (T : H →L[ℂ] H) (z : E × E) :
     ‖⟪shift z u, T (shift z u)⟫_ℂ‖ ≤ ‖u‖ ^ 2 * ‖T‖ := by
   simpa using ContinuousLinearMap.norm_innerPositiveLinearMap_apply_le (shift z u) T
 
-/-- The Berezin transform with testing window `u`, linear in the operator. -/
+/-- The Berezin transform with testing window {lean}`u`, linear in the operator. -/
 def berezin (u : H) : (H →L[ℂ] H) →L[ℂ] (E × E →ᵇ ℂ) :=
   LinearMap.mkContinuous
     { toFun := fun T ↦ BoundedContinuousFunction.ofNormedAddCommGroup
@@ -71,7 +73,8 @@ theorem berezin_nonneg (u : H) {T : H →L[ℂ] H} (hT : T.IsPositive) (z : E ×
   rw [berezin_apply]
   exact hT.inner_nonneg_right _
 
-/-- The convolution kernel for analysis window `g`, synthesis window `h` and test window `u`. -/
+/-- The convolution kernel for analysis window {lean}`g`, synthesis window {lean}`h` and test window
+{lean}`u`. -/
 def berezinKernel (g h u : H) (v : E × E) : ℂ :=
   stft g u (-v) * conj (stft h u (-v))
 
@@ -95,7 +98,7 @@ theorem integrable_berezinKernel (g h u : H) : Integrable (berezinKernel g h u) 
   exact (Measure.measurePreserving_neg (volume : Measure (E × E))).integrable_comp_of_integrable
     ((memLp_stft g u).integrable_mul (memLp_stft h u).star)
 
-/-- The kernel has mass `⟪g, h⟫` when the testing window is normalized. -/
+/-- The kernel has mass {lean}`⟪g, h⟫_ℂ` when the testing window is normalized. -/
 @[simp] theorem integral_berezinKernel (g h u : H) :
     ∫ v, berezinKernel g h u v = (‖u‖ : ℂ) ^ 2 * ⟪g, h⟫_ℂ := by
   have : (volume : Measure (E × E)).IsNegInvariant := isNegInvariant_volume_prod

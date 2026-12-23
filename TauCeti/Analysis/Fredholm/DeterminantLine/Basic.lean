@@ -11,89 +11,94 @@ public import TauCeti.Analysis.Fredholm.Parametric
 public import TauCeti.LinearAlgebra.Determinant.Dual
 public import TauCeti.LinearAlgebra.Determinant.Exact
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a Fredholm operator
 
-A Fredholm operator `T : E →L[𝕜] F` has finite-dimensional kernel and cokernel, so its
-determinant line `det (ker T) ⊗ (det (F ⧸ range T))^*` (`LinearMap.detLine`) is a line over `𝕜`.
-Orientations of moduli spaces in Morse and Floer theory are orientations of these lines for
-the linearized operators.
+A Fredholm operator `T : E →L[𝕜] F` has finite-dimensional kernel and cokernel, so its determinant
+line `det (ker T) ⊗ (det (F ⧸ range T))^*` ({name}`LinearMap.detLine`) is a line over $`\mathbb{k}`.
+Orientations of moduli spaces in Morse and Floer theory are orientations of these lines for the
+linearized operators.
 
-Kernel and cokernel jump as the operator varies, so the determinant lines of a family are
-compared through a **stabilization**. Adjoin finitely many directions `D₂ : Λ →L[𝕜] F`, with `Λ`
-finite-dimensional, so that `D₁.coprod D₂ : E × Λ →L[𝕜] F` is onto. The stabilized operator has
-no cokernel, and it stays onto, with kernel of the same dimension, under small perturbations of
-`D₁`. The exact sequence
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0` of
-`TauCeti.Analysis.Fredholm.Parametric` then identifies the determinant line of `D₁` with
-`det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*` (`ContinuousLinearMap.detLineCoprodEquiv`). This is the
-fibrewise comparison through which the determinant lines of a continuous family of Fredholm
+Kernel and cokernel jump as the operator varies, so the determinant lines of a family are compared
+through a *stabilization*. Adjoin finitely many directions `D₂ : Λ →L[𝕜] F`, with $`\Lambda`
+finite-dimensional, so that `D₁.coprod D₂ : E × Λ →L[𝕜] F` is onto. The stabilized operator has no
+cokernel, and it stays onto, with kernel of the same dimension, under small perturbations of $`D_1`.
+The exact sequence `0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0` of
+{module}`TauCeti.Analysis.Fredholm.Parametric` then identifies the determinant line of $`D_1` with
+`det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*` ({forward}`ContinuousLinearMap.detLineCoprodEquiv`). This is
+the fibrewise comparison through which the determinant lines of a continuous family of Fredholm
 operators form a line bundle.
 
 Different stabilizations must give compatible identifications, since nearby operators may need
-different ones. If `ι : Λ → Λ'` is injective with `D₂' ∘ ι = D₂`, the stabilized kernels and the
-stabilizing spaces both grow by `Λ' ⧸ range ι`, and cancelling this common quotient gives an
-isomorphism `det (ker (D₁.coprod D₂')) ⊗ (det Λ')^* ≃ det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*`
-(`ContinuousLinearMap.detLineCoprodMapEquiv`) built from the stabilized operators alone. Through
-the identifications with the determinant line of `D₁` it is multiplication by
+different ones. If $`\iota : \Lambda \to \Lambda'` is injective with $`D_2' \circ \iota = D_2`, the
+stabilized kernels and the stabilizing spaces both grow by `Λ' ⧸ range ι`, and cancelling this
+common quotient gives an isomorphism
+`det (ker (D₁.coprod D₂')) ⊗ (det Λ')^* ≃ det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*`
+({forward}`ContinuousLinearMap.detLineCoprodMapEquiv`) built from the stabilized operators alone.
+Through the identifications with the determinant line of $`D_1` it is multiplication by
 `(-1) ^ (dim (F ⧸ range D₁) * (dim Λ' - dim Λ))`
-(`ContinuousLinearMap.detLineCoprodEquiv_detLineCoprodMapEquiv`). The map `ι` covers enlarging
-a stabilizer, including a stabilizer `Λ` to `Λ × Λ''`, and changing it by an isomorphism, so any
-two stabilizations are compared through their product.
+({forward}`ContinuousLinearMap.detLineCoprodEquiv_detLineCoprodMapEquiv`). The map $`\iota` covers
+enlarging a stabilizer, including a stabilizer $`\Lambda` to $`\Lambda \times \Lambda''`, and
+changing it by an isomorphism, so any two stabilizations are compared through their product.
 
-The sign depends on the dimension of the cokernel of `D₁`, which jumps along a family of
+The sign depends on the dimension of the cokernel of $`D_1`, which jumps along a family of
 operators. Multiplying the identification by `(-1) ^ (dim (F ⧸ range D₁) * dim Λ)` removes it: the
-normalized identifications (`ContinuousLinearMap.detLineStabilizationEquiv`) are compatible with
-every change of stabilizer on the nose. Consequently the changes of stabilizer satisfy the
-identity and cocycle laws (`ContinuousLinearMap.detLineCoprodMapEquiv_id`,
-`ContinuousLinearMap.detLineCoprodMapEquiv_comp`), which the transition functions of the
+normalized identifications ({forward}`ContinuousLinearMap.detLineStabilizationEquiv`) are compatible
+with every change of stabilizer on the nose. Consequently the changes of stabilizer satisfy the
+identity and cocycle laws ({forward}`ContinuousLinearMap.detLineCoprodMapEquiv_id`,
+{forward}`ContinuousLinearMap.detLineCoprodMapEquiv_comp`), which the transition functions of the
 determinant line bundle require.
 
-The normalized identifications are natural: a commuting square `Ψ`, `e₂` between stabilized
-operators `D₁.coprod D₂` and `D₁'.coprod D₂'`, which is `e₁` on `E × 0` and induces `eΛ` on the
-stabilizing spaces, intertwines them with the transport `LinearMap.detLineCongr` of determinant
-lines along the square formed by `e₁` and `e₂`
-(`ContinuousLinearMap.detLineStabilizationEquiv_congr`). More generally they are natural with
-respect to isomorphisms of the exact sequences of stabilization which need not come from the
-operators themselves (`ContinuousLinearMap.detLineStabilizationEquiv_congrKerCoker`).
+The normalized identifications are natural: a commuting square $`\Psi`, $`e_2` between stabilized
+operators `D₁.coprod D₂` and `D₁'.coprod D₂'`, which is $`e_1` on $`E \times 0` and induces `eΛ` on
+the stabilizing spaces, intertwines them with the transport {name}`LinearMap.detLineCongr` of
+determinant lines along the square formed by $`e_1` and $`e_2`
+({forward}`ContinuousLinearMap.detLineStabilizationEquiv_congr`). More generally they are natural
+with respect to isomorphisms of the exact sequences of stabilization which need not come from the
+operators themselves ({forward}`ContinuousLinearMap.detLineStabilizationEquiv_congrKerCoker`).
 
-For a Fredholm operator `T` between Hilbert spaces the kernel of the adjoint `T†` is the
-orthogonal complement of the range of `T`, and the cokernel of `T†` is a copy of the kernel of
-`T`. So the determinant line of `T†` is the dual of that of `T`
-(`ContinuousLinearMap.detLineAdjointEquivDual`), so over `ℝ` an orientation of either line
-orients the other. On exterior products of kernel vectors the pairing reads each kernel vector in
-the other operator's cokernel through its class
-(`ContinuousLinearMap.detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul`).
+For a Fredholm operator $`T` between Hilbert spaces the kernel of the adjoint `T†` is the orthogonal
+complement of the range of $`T`, and the cokernel of `T†` is a copy of the kernel of $`T`. So the
+determinant line of `T†` is the dual of that of $`T`
+({forward}`ContinuousLinearMap.detLineAdjointEquivDual`), so over $`\mathbb{R}` an orientation of
+either line orients the other. On exterior products of kernel vectors the pairing reads each kernel
+vector in the other operator's cokernel through its class
+({forward}`ContinuousLinearMap.detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul`).
 
 ## Main results
 
-* `ContinuousLinearMap.detLineCoprodEquiv`: for a surjective stabilization `D₁.coprod D₂` by a
-  finite-dimensional space `Λ`, the isomorphism
+* {forward}`ContinuousLinearMap.detLineCoprodEquiv`: for a surjective stabilization `D₁.coprod D₂`
+  by a finite-dimensional space $`\Lambda`, the isomorphism
   `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^* ≃ det (ker D₁) ⊗ (det (F ⧸ range D₁))^*`.
-* `ContinuousLinearMap.detLineCoprodEquiv_tmul`: its value on exterior products.
-* `ContinuousLinearMap.detLineCoprodMapEquiv`: the change-of-stabilizer isomorphism for an
-  injective map `ι : Λ → Λ'` of stabilizers.
-* `ContinuousLinearMap.detLineCoprodEquiv_detLineCoprodMapEquiv`: through
-  `ContinuousLinearMap.detLineCoprodEquiv`, the change of stabilizer is a sign.
-* `ContinuousLinearMap.detLineCoprodMapEquiv_detLineShortExactEquiv_tmul`: the value of the change
-  of stabilizer on the image of a tensor under the short exact sequence of kernels.
-* `ContinuousLinearMap.detLineStabilizationEquiv`: the sign-normalized stabilization isomorphism.
-* `ContinuousLinearMap.detLineStabilizationEquiv_detLineCoprodMapEquiv`: the normalized
+* {forward}`ContinuousLinearMap.detLineCoprodEquiv_tmul`: its value on exterior products.
+* {forward}`ContinuousLinearMap.detLineCoprodMapEquiv`: the change-of-stabilizer isomorphism for an
+  injective map $`\iota : \Lambda \to \Lambda'` of stabilizers.
+* {forward}`ContinuousLinearMap.detLineCoprodEquiv_detLineCoprodMapEquiv`: through
+  {forward}`ContinuousLinearMap.detLineCoprodEquiv`, the change of stabilizer is a sign.
+* {forward}`ContinuousLinearMap.detLineCoprodMapEquiv_detLineShortExactEquiv_tmul`: the value of the
+  change of stabilizer on the image of a tensor under the short exact sequence of kernels.
+* {forward}`ContinuousLinearMap.detLineStabilizationEquiv`: the sign-normalized stabilization
+  isomorphism.
+* {forward}`ContinuousLinearMap.detLineStabilizationEquiv_detLineCoprodMapEquiv`: the normalized
   identifications are compatible with every change of stabilizer.
-* `ContinuousLinearMap.detLineCoprodMapEquiv_id`, `ContinuousLinearMap.detLineCoprodMapEquiv_comp`:
-  the identity and cocycle laws for changes of stabilizer.
-* `ContinuousLinearMap.detLineStabilizationEquiv_congr`: the normalized identifications are
+* {forward}`ContinuousLinearMap.detLineCoprodMapEquiv_id`,
+  {forward}`ContinuousLinearMap.detLineCoprodMapEquiv_comp`: the identity and cocycle laws for
+  changes of stabilizer.
+* {forward}`ContinuousLinearMap.detLineStabilizationEquiv_congr`: the normalized identifications are
   natural with respect to commuting squares of stabilized operators.
-* `ContinuousLinearMap.detLineStabilizationEquiv_congrKerCoker`: the normalized identifications are
-  natural with respect to isomorphisms of the exact sequences of stabilization.
-* `ContinuousLinearMap.detLineAdjointEquivDual`: the determinant line of the adjoint of a Fredholm
-  operator between Hilbert spaces is the dual of its determinant line, with value
-  `ContinuousLinearMap.detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul`.
+* {forward}`ContinuousLinearMap.detLineStabilizationEquiv_congrKerCoker`: the normalized
+  identifications are natural with respect to isomorphisms of the exact sequences of stabilization.
+* {forward}`ContinuousLinearMap.detLineAdjointEquivDual`: the determinant line of the adjoint of a
+  Fredholm operator between Hilbert spaces is the dual of its determinant line, with value
+  {forward}`ContinuousLinearMap.detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368 (sign-normalized
@@ -117,13 +122,13 @@ variable {𝕜 E Λ F : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E] [To
   [FiniteDimensional 𝕜 D₁.ker] [FiniteDimensional 𝕜 Λ]
 
 variable (D₁ D₂) in
-/-- **The determinant line of a stabilized operator.** If adjoining the finite-dimensional
-directions `D₂ : Λ →L[𝕜] F` makes `D₁.coprod D₂ : E × Λ →L[𝕜] F` surjective and `D₁` has
+/-- *The determinant line of a stabilized operator.* If adjoining the finite-dimensional directions
+{lean}`D₂ : Λ →L[𝕜] F` makes {lean}`D₁.coprod D₂ : E × Λ →L[𝕜] F` surjective and {lean}`D₁` has
 finite-dimensional kernel, the exact sequence
 `0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0` identifies
 `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*` with the determinant line
-`det (ker D₁) ⊗ (det (F ⧸ range D₁))^*` of `D₁`. This is `TauCeti.detLineFourTermEquiv` for that
-sequence; its value is `ContinuousLinearMap.detLineCoprodEquiv_tmul`. -/
+`det (ker D₁) ⊗ (det (F ⧸ range D₁))^*` of {lean}`D₁`. This is {name}`TauCeti.detLineFourTermEquiv`
+for that sequence; its value is {forward}`ContinuousLinearMap.detLineCoprodEquiv_tmul`. -/
 noncomputable def detLineCoprodEquiv (h : Function.Surjective (D₁.coprod D₂)) :
     TauCeti.detLine 𝕜 (D₁.coprod D₂).ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ) ≃ₗ[𝕜]
       (D₁ : E →ₗ[𝕜] F).detLine :=
@@ -131,8 +136,8 @@ noncomputable def detLineCoprodEquiv (h : Function.Surjective (D₁.coprod D₂)
     (exact_kerCoprodHom_parameterProj D₁ D₂) (exact_parameterProj_parameterToCoker D₁ D₂)
     ((parameterToCoker_surjective_iff_coprod_surjective D₁ D₂).2 h)
 
-/-- `ContinuousLinearMap.detLineCoprodEquiv` is the four-term isomorphism
-`TauCeti.detLineFourTermEquiv` of the exact sequence
+/-- {name}`ContinuousLinearMap.detLineCoprodEquiv` is the four-term isomorphism
+{name}`TauCeti.detLineFourTermEquiv` of the exact sequence
 `0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0`. -/
 theorem detLineCoprodEquiv_def (h : Function.Surjective (D₁.coprod D₂)) :
     detLineCoprodEquiv D₁ D₂ h = TauCeti.detLineFourTermEquiv (kerCoprodHom_injective D₁ D₂)
@@ -140,14 +145,15 @@ theorem detLineCoprodEquiv_def (h : Function.Surjective (D₁.coprod D₂)) :
       ((parameterToCoker_surjective_iff_coprod_surjective D₁ D₂).2 h) :=
   (rfl)
 
-/-- **The value of `ContinuousLinearMap.detLineCoprodEquiv` on exterior products.** Let `u` be a
-family of `dim (ker D₁)` vectors of `ker D₁`, let `v` be a family of `dim (range p)` vectors of
-the kernel of `D₁.coprod D₂`, where `p` is the parameter projection
-`ContinuousLinearMap.parameterProj`, and let `z` be a family of `dim (F ⧸ range D₁)` parameters.
-Let `β` be the exterior product of the vectors `(u i, 0)` followed by `v`, and `γ` the exterior
-product of the parameter components `p ∘ v` followed by `z`. Then `β ⊗ φ` goes to `α ⊗ ψ`, with
-`α` the exterior product of `u` and `ψ` the functional taking the value `φ γ` at the exterior
-product of the classes of `D₂ ∘ z` in the cokernel. -/
+/-- *The value of {name}`ContinuousLinearMap.detLineCoprodEquiv` on exterior products.* Let
+{lean}`u` be a family of $`\dim(\ker D_1)` vectors of $`\ker D_1`, let {lean}`v` be a family of
+`dim (range p)` vectors of the kernel of {lean}`D₁.coprod D₂`, where $`p` is the parameter
+projection {name}`ContinuousLinearMap.parameterProj`, and let {lean}`z` be a family of
+`dim (F ⧸ range D₁)` parameters. Let {lean}`β` be the exterior product of the vectors `(u i, 0)`
+followed by {lean}`v`, and {lean}`γ` the exterior product of the parameter components $`p \circ v`
+followed by {lean}`z`. Then $`\beta \otimes \varphi` goes to $`\alpha \otimes \psi`, with $`\alpha`
+the exterior product of {lean}`u` and $`\psi` the functional taking the value {lean}`φ γ` at the
+exterior product of the classes of $`D_2 \circ z` in the cokernel. -/
 theorem detLineCoprodEquiv_tmul (h : Function.Surjective (D₁.coprod D₂))
     (u : Fin (finrank 𝕜 D₁.ker) → D₁.ker)
     (v : Fin (finrank 𝕜 (parameterProj D₁ D₂).range) → (D₁.coprod D₂).ker)
@@ -176,16 +182,17 @@ variable {𝕜 E Λ Λ' F : Type*} [Field 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [FiniteDimensional 𝕜 D₁.ker] [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 Λ']
 
 variable (D₁) in
-/-- **Changing the stabilizer.** Let `ι : Λ → Λ'` be an injective linear map with
-`D₂' ∘ ι = D₂`, and let `D₁.coprod D₂` be onto. Then the kernel of `D₁.coprod D₂'` contains that
-of `D₁.coprod D₂` through `(x, l) ↦ (x, ι l)` (`ContinuousLinearMap.kerCoprodMap`), both `Λ'`
-and that kernel have quotient `Λ' ⧸ range ι`, and cancelling this common quotient
-(`TauCeti.detLineShortExactCancelEquiv`) gives the isomorphism
-`det (ker (D₁.coprod D₂')) ⊗ (det Λ')^* ≃ det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*`. It is built
-from the two stabilized operators and `ι` alone, without reference to `ker D₁` or
-`F ⧸ range D₁`. Through `ContinuousLinearMap.detLineCoprodEquiv` it is the identity of the
-determinant line of `D₁` up to sign
-(`ContinuousLinearMap.detLineCoprodEquiv_detLineCoprodMapEquiv`). -/
+/-- *Changing the stabilizer.* Let $`\iota : \Lambda \to \Lambda'` be an injective linear map with
+$`D_2' \circ \iota = D_2`, and let {lean}`D₁.coprod D₂` be onto. Then the kernel of
+{lean}`D₁.coprod D₂'` contains that of {lean}`D₁.coprod D₂` through $`(x, l) \mapsto (x, \iota l)`
+({name}`ContinuousLinearMap.kerCoprodMap`), both {lean}`Λ'` and that kernel have quotient
+`Λ' ⧸ range ι`, and cancelling this common quotient ({name}`TauCeti.detLineShortExactCancelEquiv`)
+gives the isomorphism
+`det (ker (D₁.coprod D₂')) ⊗ (det Λ')^* ≃ det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*`. It is built from
+the two stabilized operators and {lean}`ι` alone, without reference to $`\ker D_1` or
+`F ⧸ range D₁`. Through {name}`ContinuousLinearMap.detLineCoprodEquiv` it is the identity of the
+determinant line of {lean}`D₁` up to sign
+({forward}`ContinuousLinearMap.detLineCoprodEquiv_detLineCoprodMapEquiv`). -/
 noncomputable def detLineCoprodMapEquiv (hι : ∀ l, D₂' (ι l) = D₂ l)
     (hι' : Function.Injective ι) (h : Function.Surjective (D₁.coprod D₂)) :
     TauCeti.detLine 𝕜 (D₁.coprod D₂').ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ') ≃ₗ[𝕜]
@@ -195,9 +202,9 @@ noncomputable def detLineCoprodMapEquiv (hι : ∀ l, D₂' (ι l) = D₂ l)
     (surjective_mkQ_comp_parameterProj hι h) hι' (LinearMap.exact_map_mkQ_range ι)
     (Submodule.mkQ_surjective _)
 
-/-- `ContinuousLinearMap.detLineCoprodMapEquiv` is the cancellation
-(`TauCeti.detLineShortExactCancelEquiv`) of the common quotient `Λ' ⧸ range ι` of the short exact
-sequences `0 → ker (D₁.coprod D₂) → ker (D₁.coprod D₂') → Λ' ⧸ range ι → 0` and
+/-- {name}`ContinuousLinearMap.detLineCoprodMapEquiv` is the cancellation
+({name}`TauCeti.detLineShortExactCancelEquiv`) of the common quotient `Λ' ⧸ range ι` of the short
+exact sequences `0 → ker (D₁.coprod D₂) → ker (D₁.coprod D₂') → Λ' ⧸ range ι → 0` and
 `0 → Λ → Λ' → Λ' ⧸ range ι → 0`. -/
 theorem detLineCoprodMapEquiv_def (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : Function.Injective ι)
     (h : Function.Surjective (D₁.coprod D₂)) [FiniteDimensional 𝕜 (D₁.coprod D₂).ker] :
@@ -207,10 +214,11 @@ theorem detLineCoprodMapEquiv_def (hι : ∀ l, D₂' (ι l) = D₂ l) (hι' : F
         (Submodule.mkQ_surjective _) :=
   (rfl)
 
-/-- **The value of `ContinuousLinearMap.detLineCoprodMapEquiv`.** It sends the image of `a ⊗ w`
-under the short exact sequence `0 → ker (D₁.coprod D₂) → ker (D₁.coprod D₂') → Λ' ⧸ range ι → 0`,
-tensored with `φ`, to `a ⊗ ψ`, where `ψ` takes the value of `φ` on the image of `a' ⊗ w` under
-`0 → Λ → Λ' → Λ' ⧸ range ι → 0` at every `a' ∈ det Λ`. -/
+/-- *The value of {name}`ContinuousLinearMap.detLineCoprodMapEquiv`.* It sends the image of
+$`a \otimes w` under the short exact sequence
+`0 → ker (D₁.coprod D₂) → ker (D₁.coprod D₂') → Λ' ⧸ range ι → 0`, tensored with {lean}`φ`, to
+$`a \otimes \psi`, where $`\psi` takes the value of {lean}`φ` on the image of $`a' \otimes w` under
+`0 → Λ → Λ' → Λ' ⧸ range ι → 0` at every $`a' \in \det \Lambda`. -/
 theorem detLineCoprodMapEquiv_detLineShortExactEquiv_tmul (hι : ∀ l, D₂' (ι l) = D₂ l)
     (hι' : Function.Injective ι) (h : Function.Surjective (D₁.coprod D₂))
     [FiniteDimensional 𝕜 (D₁.coprod D₂).ker] (a : TauCeti.detLine 𝕜 (D₁.coprod D₂).ker)
@@ -222,11 +230,11 @@ theorem detLineCoprodMapEquiv_detLineShortExactEquiv_tmul (hι : ∀ l, D₂' (�
         (Submodule.mkQ_surjective _)).toLinearMap ∘ₗ (TensorProduct.mk 𝕜 _ _).flip w) :=
   TauCeti.detLineShortExactCancelEquiv_tmul _ _ _ _ _ _ a w φ
 
-/-- **Independence of the stabilizer.** Under `ContinuousLinearMap.detLineCoprodEquiv`, the
-change-of-stabilizer isomorphism `ContinuousLinearMap.detLineCoprodMapEquiv` for an injective
-`ι : Λ → Λ'` with `D₂' ∘ ι = D₂` becomes multiplication by
-`(-1) ^ (dim (F ⧸ range D₁) * (dim Λ' - dim Λ))` on the determinant line of `D₁`. This is
-`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv` for the two exact sequences
+/-- *Independence of the stabilizer.* Under {name}`ContinuousLinearMap.detLineCoprodEquiv`, the
+change-of-stabilizer isomorphism {name}`ContinuousLinearMap.detLineCoprodMapEquiv` for an injective
+$`\iota : \Lambda \to \Lambda'` with $`D_2' \circ \iota = D_2` becomes multiplication by
+`(-1) ^ (dim (F ⧸ range D₁) * (dim Λ' - dim Λ))` on the determinant line of {lean}`D₁`. This is
+{name}`TauCeti.detLineFourTermEquiv_detLineShortExactCancelEquiv` for the two exact sequences
 `0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0` and
 `0 → ker D₁ → ker (D₁.coprod D₂') → Λ' → F ⧸ range D₁ → 0`. -/
 theorem detLineCoprodEquiv_detLineCoprodMapEquiv (hι : ∀ l, D₂' (ι l) = D₂ l)
@@ -266,37 +274,37 @@ variable {𝕜 E Λ Λ' Λ'' F : Type*} [Field 𝕜] [AddCommGroup E] [Module �
   [FiniteDimensional 𝕜 Λ'']
 
 variable (D₁ D₂) in
-/-- **The normalized stabilization isomorphism.** The isomorphism
-`ContinuousLinearMap.detLineCoprodEquiv` of `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*` with the
-determinant line of `D₁`, multiplied by the Koszul sign `(-1) ^ (dim (F ⧸ range D₁) * dim Λ)`.
+/-- *The normalized stabilization isomorphism.* The isomorphism
+{name}`ContinuousLinearMap.detLineCoprodEquiv` of `det (ker (D₁.coprod D₂)) ⊗ (det Λ)^*` with the
+determinant line of {lean}`D₁`, multiplied by the Koszul sign `(-1) ^ (dim (F ⧸ range D₁) * dim Λ)`.
 
-With this sign the change of stabilizer `ContinuousLinearMap.detLineCoprodMapEquiv` is compatible
-with the identifications on the nose
-(`ContinuousLinearMap.detLineStabilizationEquiv_detLineCoprodMapEquiv`), rather than up to the
-sign `(-1) ^ (dim (F ⧸ range D₁) * (dim Λ' - dim Λ))`, which depends on the dimension of the
-cokernel of `D₁` and so jumps along a family of operators. The changes of stabilizer therefore
-satisfy the identity and cocycle laws (`ContinuousLinearMap.detLineCoprodMapEquiv_id`,
-`ContinuousLinearMap.detLineCoprodMapEquiv_comp`). This normalization follows A. Zinger,
-*The determinant line bundle for Fredholm operators: construction, properties, and
-classification*, arXiv:1304.6368. -/
+With this sign the change of stabilizer {name}`ContinuousLinearMap.detLineCoprodMapEquiv` is
+compatible with the identifications on the nose
+({forward}`ContinuousLinearMap.detLineStabilizationEquiv_detLineCoprodMapEquiv`), rather than up to
+the sign `(-1) ^ (dim (F ⧸ range D₁) * (dim Λ' - dim Λ))`, which depends on the dimension of the
+cokernel of {lean}`D₁` and so jumps along a family of operators. The changes of stabilizer therefore
+satisfy the identity and cocycle laws ({forward}`ContinuousLinearMap.detLineCoprodMapEquiv_id`,
+{forward}`ContinuousLinearMap.detLineCoprodMapEquiv_comp`). This normalization follows A. Zinger,
+*The determinant line bundle for Fredholm operators: construction, properties, and classification*,
+arXiv:1304.6368. -/
 noncomputable def detLineStabilizationEquiv (h : Function.Surjective (D₁.coprod D₂)) :
     TauCeti.detLine 𝕜 (D₁.coprod D₂).ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ) ≃ₗ[𝕜]
       (D₁ : E →ₗ[𝕜] F).detLine :=
   (detLineCoprodEquiv D₁ D₂ h).trans
     (LinearEquiv.smulOfUnit ((-1) ^ (finrank 𝕜 (F ⧸ D₁.range) * finrank 𝕜 Λ)))
 
-/-- The normalized stabilization isomorphism is `ContinuousLinearMap.detLineCoprodEquiv` times the
-sign `(-1) ^ (dim (F ⧸ range D₁) * dim Λ)`. -/
+/-- The normalized stabilization isomorphism is {name}`ContinuousLinearMap.detLineCoprodEquiv` times
+the sign `(-1) ^ (dim (F ⧸ range D₁) * dim Λ)`. -/
 theorem detLineStabilizationEquiv_apply (h : Function.Surjective (D₁.coprod D₂))
     (x : TauCeti.detLine 𝕜 (D₁.coprod D₂).ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ)) :
     detLineStabilizationEquiv D₁ D₂ h x =
       (-1 : 𝕜) ^ (finrank 𝕜 (F ⧸ D₁.range) * finrank 𝕜 Λ) • detLineCoprodEquiv D₁ D₂ h x := by
   simp [detLineStabilizationEquiv, LinearEquiv.smulOfUnit, Units.smul_def]
 
-/-- **Stabilizer independence, normalized.** Through the normalized stabilization isomorphisms
-`ContinuousLinearMap.detLineStabilizationEquiv`, the change-of-stabilizer isomorphism
-`ContinuousLinearMap.detLineCoprodMapEquiv` for an injective `ι : Λ → Λ'` with `D₂' ∘ ι = D₂`
-is the identity of the determinant line of `D₁`. -/
+/-- *Stabilizer independence, normalized.* Through the normalized stabilization isomorphisms
+{name}`ContinuousLinearMap.detLineStabilizationEquiv`, the change-of-stabilizer isomorphism
+{name}`ContinuousLinearMap.detLineCoprodMapEquiv` for an injective $`\iota : \Lambda \to \Lambda'`
+with $`D_2' \circ \iota = D_2` is the identity of the determinant line of {lean}`D₁`. -/
 theorem detLineStabilizationEquiv_detLineCoprodMapEquiv (hι : ∀ l, D₂' (ι l) = D₂ l)
     (hι' : Function.Injective ι) (h : Function.Surjective (D₁.coprod D₂))
     (x : TauCeti.detLine 𝕜 (D₁.coprod D₂').ker ⊗[𝕜] Dual 𝕜 (TauCeti.detLine 𝕜 Λ')) :
@@ -316,7 +324,7 @@ theorem detLineCoprodMapEquiv_eq_trans_symm (hι : ∀ l, D₂' (ι l) = D₂ l)
   LinearEquiv.ext fun x ↦
     (LinearEquiv.eq_symm_apply _).2 (detLineStabilizationEquiv_detLineCoprodMapEquiv hι hι' h x)
 
-/-- **The identity law.** Changing a stabilizer along the identity is the identity. -/
+/-- *The identity law.* Changing a stabilizer along the identity is the identity. -/
 @[simp]
 theorem detLineCoprodMapEquiv_id (h : Function.Surjective (D₁.coprod D₂)) :
     detLineCoprodMapEquiv D₁ (D₂' := D₂) (ι := LinearMap.id) (fun _ ↦ rfl)
@@ -324,9 +332,10 @@ theorem detLineCoprodMapEquiv_id (h : Function.Surjective (D₁.coprod D₂)) :
   rw [detLineCoprodMapEquiv_eq_trans_symm]
   exact LinearEquiv.self_trans_symm _
 
-/-- **The cocycle law.** For injective maps `ι : Λ → Λ'` and `κ : Λ' → Λ''` of stabilizers with
-`D₂' ∘ ι = D₂` and `D₂'' ∘ κ = D₂'`, changing the stabilizer along `κ ∘ ι` is changing it along
-`κ` and then along `ι`. -/
+/-- *The cocycle law.* For injective maps $`\iota : \Lambda \to \Lambda'` and
+$`\kappa : \Lambda' \to \Lambda''` of stabilizers with $`D_2' \circ \iota = D_2` and
+$`D_2'' \circ \kappa = D_2'`, changing the stabilizer along $`\kappa \circ \iota` is changing it
+along {lean}`κ` and then along {lean}`ι`. -/
 theorem detLineCoprodMapEquiv_comp (hι : ∀ l, D₂' (ι l) = D₂ l) (hκ : ∀ l, D₂'' (κ l) = D₂' l)
     (hι' : Function.Injective ι) (hκ' : Function.Injective κ)
     (h : Function.Surjective (D₁.coprod D₂)) :
@@ -349,8 +358,8 @@ variable {𝕜 E Λ F E' Λ' F' : Type*} [Field 𝕜] [AddCommGroup E] [Module �
   {D₁ : E →L[𝕜] F} {D₂ : Λ →L[𝕜] F} {D₁' : E' →L[𝕜] F'} {D₂' : Λ' →L[𝕜] F'}
   {e₁ : E ≃ₗ[𝕜] E'} {e₂ : F ≃ₗ[𝕜] F'} {eΛ : Λ ≃ₗ[𝕜] Λ'} {Ψ : (E × Λ) ≃ₗ[𝕜] (E' × Λ')}
 
-/-- A commuting square of stabilized operators which is `e₁` on `E × 0` restricts to a commuting
-square of the original operators. -/
+/-- A commuting square of stabilized operators which is {lean}`e₁` on $`E \times 0` restricts to a
+commuting square of the original operators. -/
 theorem comp_eq_of_coprod_comp_eq
     (hΨ : (D₁'.coprod D₂' : E' × Λ' →ₗ[𝕜] F') ∘ₗ Ψ.toLinearMap =
       e₂.toLinearMap ∘ₗ (D₁.coprod D₂ : E × Λ →ₗ[𝕜] F))
@@ -372,9 +381,9 @@ theorem surjective_coprod_of_coprod_comp_eq
   simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, coe_coe] at this
   rw [this, hx, LinearEquiv.apply_symm_apply]
 
-/-- In a commuting square of stabilized operators with parameter component `eΛ`, the isomorphism
-of cokernels induced by `e₂` sends the class of `D₂ l` to that of `D₂' (eΛ l)`: the two differ by
-`D₁' (Ψ (0, l)).1`. -/
+/-- In a commuting square of stabilized operators with parameter component {lean}`eΛ`, the
+isomorphism of cokernels induced by {lean}`e₂` sends the class of {lean}`D₂ l` to that of
+{lean}`D₂' (eΛ l)`: the two differ by {lean}`D₁' (Ψ (0, l)).1`. -/
 theorem quotientEquiv_mkQ_of_coprod_comp_eq
     (hΨ : (D₁'.coprod D₂' : E' × Λ' →ₗ[𝕜] F') ∘ₗ Ψ.toLinearMap =
       e₂.toLinearMap ∘ₗ (D₁.coprod D₂ : E × Λ →ₗ[𝕜] F))
@@ -392,15 +401,16 @@ theorem quotientEquiv_mkQ_of_coprod_comp_eq
 variable [FiniteDimensional 𝕜 D₁.ker] [FiniteDimensional 𝕜 Λ] [FiniteDimensional 𝕜 D₁'.ker]
   [FiniteDimensional 𝕜 Λ']
 
-/-- **Naturality of the normalized stabilization isomorphism along exact sequences.** Let `eK`,
-`eS`, `eΛ` and `eC` be isomorphisms of the kernels, of the stabilized kernels, of the stabilizing
-spaces and of the cokernels of `D₁` and `D₁'`, commuting with the maps of the exact sequences
-`0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0`. Then the normalized stabilization
-isomorphisms intertwine the isomorphism induced by `eS` and `eΛ` with the isomorphism
-`LinearMap.detLineCongrKerCoker eK eC` of determinant lines. Unlike
-`ContinuousLinearMap.detLineStabilizationEquiv_congr`, the isomorphisms need not come from a
-commuting square of the operators themselves: `D₁` may act between infinite-dimensional spaces
-and `D₁'` be an endomorphism of a finite-dimensional space with the same kernel and cokernel. -/
+/-- *Naturality of the normalized stabilization isomorphism along exact sequences.* Let {lean}`eK`,
+{lean}`eS`, {lean}`eΛ` and {lean}`eC` be isomorphisms of the kernels, of the stabilized kernels, of
+the stabilizing spaces and of the cokernels of {lean}`D₁` and {lean}`D₁'`, commuting with the maps
+of the exact sequences `0 → ker D₁ → ker (D₁.coprod D₂) → Λ → F ⧸ range D₁ → 0`. Then the normalized
+stabilization isomorphisms intertwine the isomorphism induced by {lean}`eS` and {lean}`eΛ` with the
+isomorphism {lean}`LinearMap.detLineCongrKerCoker eK eC` of determinant lines. Unlike
+{forward}`ContinuousLinearMap.detLineStabilizationEquiv_congr`, the isomorphisms need not come from
+a commuting square of the operators themselves: {lean}`D₁` may act between infinite-dimensional
+spaces and {lean}`D₁'` be an endomorphism of a finite-dimensional space with the same kernel and
+cokernel. -/
 theorem detLineStabilizationEquiv_congrKerCoker (eK : D₁.ker ≃ₗ[𝕜] D₁'.ker)
     (eS : (D₁.coprod D₂).ker ≃ₗ[𝕜] (D₁'.coprod D₂').ker)
     (eC : (F ⧸ D₁.range) ≃ₗ[𝕜] (F' ⧸ D₁'.range))
@@ -426,12 +436,13 @@ theorem detLineStabilizationEquiv_congrKerCoker (eK : D₁.ker ≃ₗ[𝕜] D₁
     ((parameterToCoker_surjective_iff_coprod_surjective D₁' D₂').2 h') eK eS eΛ eC
     (LinearMap.ext fun u ↦ (hK u).symm) (LinearMap.ext hS) (LinearMap.ext hC) t
 
-/-- **Naturality of the normalized stabilization isomorphism.** Let `Ψ : E × Λ ≃ E' × Λ'` and
-`e₂ : F ≃ F'` form a commuting square of the stabilized operators `D₁.coprod D₂` and
-`D₁'.coprod D₂'`, with `Ψ (x, 0) = (e₁ x, 0)` and with parameter component `eΛ`. Then the
-normalized stabilization isomorphisms intertwine the isomorphism induced by the restriction of
-`Ψ` to the stabilized kernels and by `eΛ` with the transport `LinearMap.detLineCongr` of the
-determinant lines along the square formed by `e₁` and `e₂`. -/
+/-- *Naturality of the normalized stabilization isomorphism.* Let
+$`\Psi : E \times \Lambda \simeq E' \times \Lambda'` and $`e_2 : F \simeq F'` form a commuting
+square of the stabilized operators {lean}`D₁.coprod D₂` and {lean}`D₁'.coprod D₂'`, with
+$`\Psi (x, 0) = (e_1 x, 0)` and with parameter component {lean}`eΛ`. Then the normalized
+stabilization isomorphisms intertwine the isomorphism induced by the restriction of {lean}`Ψ` to the
+stabilized kernels and by {lean}`eΛ` with the transport {name}`LinearMap.detLineCongr` of the
+determinant lines along the square formed by {lean}`e₁` and {lean}`e₂`. -/
 theorem detLineStabilizationEquiv_congr
     (hΨ : (D₁'.coprod D₂' : E' × Λ' →ₗ[𝕜] F') ∘ₗ Ψ.toLinearMap =
       e₂.toLinearMap ∘ₗ (D₁.coprod D₂ : E × Λ →ₗ[𝕜] F))
@@ -463,14 +474,15 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSp
   [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   {T : E →L[𝕜] F}
 
-/-- **The determinant line of the adjoint.** For a Fredholm operator `T` between Hilbert spaces,
-the kernel of the adjoint `T†` is the orthogonal complement of the range of `T`, a copy of the
-cokernel of `T` (`ContinuousLinearMap.cokerEquivKerAdjoint`), and the cokernel of `T†` is a copy
-of the kernel of `T` (`ContinuousLinearMap.cokerAdjointEquivKer`). The determinant line of `T†`
-is therefore the dual of that of `T`: `x ⊗ ψ` pairs with `u ⊗ φ` to `φ (x) * ψ (u)`, where a vector
-of `ker T†` is read in `F ⧸ range T` and a vector of `ker T` in `E ⧸ range T†` through their
-classes (`ContinuousLinearMap.detLineAdjointEquivDual_tmul_tmul`). This is
-`LinearMap.detLineEquivDualOfKerCoker` for these two identifications. -/
+/-- *The determinant line of the adjoint.* For a Fredholm operator {lean}`T` between Hilbert spaces,
+the kernel of the adjoint {lean}`T†` is the orthogonal complement of the range of {lean}`T`, a copy
+of the cokernel of {lean}`T` ({name}`ContinuousLinearMap.cokerEquivKerAdjoint`), and the cokernel of
+{lean}`T†` is a copy of the kernel of {lean}`T` ({name}`ContinuousLinearMap.cokerAdjointEquivKer`).
+The determinant line of {lean}`T†` is therefore the dual of that of {lean}`T`: $`x \otimes \psi`
+pairs with $`u \otimes \varphi` to $`\varphi(x) \cdot \psi(u)`, where a vector of `ker T†` is read
+in `F ⧸ range T` and a vector of $`\ker T` in `E ⧸ range T†` through their classes
+({forward}`ContinuousLinearMap.detLineAdjointEquivDual_tmul_tmul`). This is
+{name}`LinearMap.detLineEquivDualOfKerCoker` for these two identifications. -/
 noncomputable def detLineAdjointEquivDual (hT : IsFredholm T) :
     (T† : F →ₗ[𝕜] E).detLine ≃ₗ[𝕜] Dual 𝕜 (T : E →ₗ[𝕜] F).detLine :=
   have := hT.finite_ker
@@ -478,9 +490,10 @@ noncomputable def detLineAdjointEquivDual (hT : IsFredholm T) :
   LinearMap.detLineEquivDualOfKerCoker (T.cokerEquivKerAdjoint hT.isClosed_range).symm.toLinearEquiv
     (T.cokerAdjointEquivKer hT.isClosed_range).toLinearEquiv
 
-/-- The pairing `ContinuousLinearMap.detLineAdjointEquivDual` of the determinant lines of `T†` and
-`T`. The kernel vectors of `T†` and of `T` enter through their classes in the cokernels of `T` and
-of `T†` (`ContinuousLinearMap.detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul`). -/
+/-- The pairing {name}`ContinuousLinearMap.detLineAdjointEquivDual` of the determinant lines of
+{lean}`T†` and {lean}`T`. The kernel vectors of {lean}`T†` and of {lean}`T` enter through their
+classes in the cokernels of {lean}`T` and of {lean}`T†`
+({forward}`ContinuousLinearMap.detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul`). -/
 @[simp]
 theorem detLineAdjointEquivDual_tmul_tmul (hT : IsFredholm T)
     (x : TauCeti.detLine 𝕜 (T† : F →ₗ[𝕜] E).ker)
@@ -495,10 +508,11 @@ theorem detLineAdjointEquivDual_tmul_tmul (hT : IsFredholm T)
   have := hT.finite_coker
   exact LinearMap.detLineEquivDualOfKerCoker_tmul_tmul _ _ x ψ u φ
 
-/-- **The pairing on exterior products.** For families `y` of `dim (ker T†)` vectors of `ker T†`
-and `u` of `dim (ker T)` vectors of `ker T`, `(y₁ ∧ ⋯) ⊗ ψ` pairs with `(u₁ ∧ ⋯) ⊗ φ` to the
-product of the value of `φ` at the exterior product of the classes of the `yᵢ` in `F ⧸ range T`
-and the value of `ψ` at the exterior product of the classes of the `uᵢ` in `E ⧸ range T†`. -/
+/-- *The pairing on exterior products.* For families {lean}`y` of `dim (ker T†)` vectors of `ker T†`
+and {lean}`u` of $`\dim(\ker T)` vectors of $`\ker T`, $`(y_1 \land \cdots) \otimes \psi` pairs with
+$`(u_1 \land \cdots) \otimes \varphi` to the product of the value of {lean}`φ` at the exterior
+product of the classes of the $`y_i` in `F ⧸ range T` and the value of {lean}`ψ` at the exterior
+product of the classes of the $`u_i` in `E ⧸ range T†`. -/
 theorem detLineAdjointEquivDual_ιMulti_tmul_ιMulti_tmul (hT : IsFredholm T)
     (y : Fin (finrank 𝕜 (T† : F →ₗ[𝕜] E).ker) → (T† : F →ₗ[𝕜] E).ker)
     (ψ : Dual 𝕜 (TauCeti.detLine 𝕜 (E ⧸ (T† : F →ₗ[𝕜] E).range)))

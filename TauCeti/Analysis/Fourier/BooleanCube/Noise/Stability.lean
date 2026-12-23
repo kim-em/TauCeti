@@ -14,63 +14,79 @@ public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noise stability on the Boolean cube
 
-The *noise stability* of a real function `f` on the cube `ι → ZMod 2` at a real parameter `ρ` is
-the correlation `𝔼 x, f x * noise ρ f x` of `f` with its image under the noise operator. For
-`|ρ| ≤ 1` and a sign-valued `f` it is the mean of `f x * f y` over pairs of points whose
-coordinates agree independently with probability `(1 + ρ) / 2`. Because the noise operator
-multiplies the Walsh coefficient at `S` by `ρ ^ #S`, the noise stability is the polynomial
-`∑ S, ρ ^ #S * walshCoeff f S ^ 2` in `ρ`. Its derivative at `ρ = 1` is the total influence and
-its derivative at `ρ = 0` is the weight of `f` on the singletons.
+The _noise stability_ of a real function $`f` on the cube {forward_lean}`ι → ZMod 2` at a real
+parameter $`\rho` is the correlation $`\mathbb{E}(x), f(x) \cdot \operatorname{noise}(\rho, f, x)`
+of $`f` with its image under the noise operator. For $`|\rho| \le 1` and a sign-valued $`f` it is
+the mean of $`f(x) \cdot f(y)` over pairs of points whose coordinates agree independently with
+probability $`(1 + \rho) / 2`. Because the noise operator multiplies the Walsh coefficient at $`S`
+by $`\rho^{\# S}`, the noise stability is the polynomial
+$`\sum_S \rho^{\# S} \cdot \operatorname{walshCoeff}(f, S)^2` in $`\rho`. Its derivative at
+$`\rho = 1` is the total influence and its derivative at $`\rho = 0` is the weight of $`f` on the
+singletons.
 
-The noise stability of the derivative `cubeDeriv i f` in direction `i` is the weight of `f` on the
-sets containing `i`, damped by `ρ ^ (#S - 1)`; summed over `i` it is the derivative of the noise
-stability in `ρ`. By Jensen's inequality, the part of the noise stability carried by the nonempty
-sets is at least `variance f * ρ ^ (totalInfluence f / variance f)` for `0 ≤ ρ`. These are the
-spectral identities through which bounds on the noise stability of the derivatives control the
-influences.
+The noise stability of the derivative $`\operatorname{cubeDeriv}(i, f)` in direction $`i` is the
+weight of $`f` on the sets containing $`i`, damped by $`\rho^{\# S - 1}`; summed over $`i` it is the
+derivative of the noise stability in $`\rho`. By Jensen's inequality, the part of the noise
+stability carried by the nonempty sets is at least
+$`\operatorname{variance}(f) \cdot \rho^{\operatorname{totalInfluence}(f) / \operatorname{variance}(f)}`
+for $`0 \le \rho`. These are the spectral identities through which bounds on the noise stability of
+the derivatives control the influences.
 
 Among the sign-valued functions of mean zero, the coordinate functions and their negatives are
-exactly the most stable ones for `0 < ρ < 1`: their stability is `ρ`, and every other such
-function has stability less than `ρ`.
+exactly the most stable ones for $`0 < \rho < 1`: their stability is $`\rho`, and every other such
+function has stability less than $`\rho`.
 
 ## Main definitions
 
-* `TauCeti.noiseStability ρ f`: the noise stability `𝔼 x, f x * noise ρ f x`.
+* {forward_lean (ns := TauCeti)}`noiseStability ρ f`: the noise stability
+  $`\mathbb{E}(x), f(x) \cdot \operatorname{noise}(\rho, f, x)`.
 
 ## Main results
 
-* `TauCeti.noiseStability_eq_sum`: `noiseStability ρ f = ∑ S, ρ ^ #S * walshCoeff f S ^ 2`, for
-  every real `ρ`.
-* `TauCeti.noiseStability_eq_eval`: as a function of `ρ` the noise stability is a polynomial.
-* `TauCeti.hasDerivAt_noiseStability`, `TauCeti.hasDerivAt_noiseStability_one`,
-  `TauCeti.hasDerivAt_noiseStability_zero`: the derivative in `ρ`; at `ρ = 1` it is
-  `totalInfluence f`, and at `ρ = 0` it is `∑ i, walshCoeff f {i} ^ 2`.
-* `TauCeti.noiseStability_cubeDeriv`: `noiseStability ρ (cubeDeriv i f)` is
-  `∑ S with i ∈ S, ρ ^ (#S - 1) * walshCoeff f S ^ 2`.
-* `TauCeti.sum_noiseStability_cubeDeriv_eq_sum_card_inter`: the sum of these over `i ∈ s` is
-  `∑ S, #(S ∩ s) * ρ ^ (#S - 1) * walshCoeff f S ^ 2`.
-* `TauCeti.sum_noiseStability_cubeDeriv`: the sum of these over all `i` is
-  `∑ S, #S * ρ ^ (#S - 1) * walshCoeff f S ^ 2`.
-* `TauCeti.noiseStability_eq_sq_expect_add_sum`: `noiseStability ρ f` is `(𝔼 x, f x) ^ 2` plus
-  the weight `∑ S with S.Nonempty, ρ ^ #S * walshCoeff f S ^ 2` of the nonempty sets.
-* `TauCeti.variance_mul_rpow_le_noiseStability_sub_sq`: for `0 ≤ ρ`,
-  `variance f * ρ ^ (totalInfluence f / variance f) ≤ noiseStability ρ f - (𝔼 x, f x) ^ 2`.
-* `TauCeti.noiseStability_eq_cubeNorm_sq`: `noiseStability ρ f = cubeNorm 2 (noise σ f) ^ 2`
-  whenever `σ ^ 2 = ρ`.
-* `TauCeti.noiseStability_le_sq_expect_add_mul_variance`: for `0 ≤ ρ ≤ 1`,
-  `noiseStability ρ f ≤ (𝔼 x, f x) ^ 2 + ρ * variance f`.
-* `TauCeti.noiseStability_le_of_expect_eq_zero`: a sign-valued function of mean zero has noise
-  stability at most `ρ` for `0 ≤ ρ ≤ 1`.
-* `TauCeti.noiseStability_eq_iff_of_expect_eq_zero`: for `0 < ρ < 1`, equality holds exactly for
-  the functions `walsh {i}` and `-walsh {i}`.
+* {forward}`TauCeti.noiseStability_eq_sum`:
+  $`\operatorname{noiseStability}(\rho, f) = \sum_S \rho^{\# S} \cdot \operatorname{walshCoeff}(f, S)^2`,
+  for every real $`\rho`.
+* {forward}`TauCeti.noiseStability_eq_eval`: as a function of $`\rho` the noise stability is a
+  polynomial.
+* {forward}`TauCeti.hasDerivAt_noiseStability`, {forward}`TauCeti.hasDerivAt_noiseStability_one`,
+  {forward}`TauCeti.hasDerivAt_noiseStability_zero`: the derivative in $`\rho`; at $`\rho = 1` it is
+  $`\operatorname{totalInfluence}(f)`, and at $`\rho = 0` it is
+  $`\sum_i \operatorname{walshCoeff}(f, \{i\})^2`.
+* {forward}`TauCeti.noiseStability_cubeDeriv`:
+  $`\operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))` is
+  $`\sum_{S \ni i} \rho^{\# S - 1} \cdot \operatorname{walshCoeff}(f, S)^2`.
+* {forward}`TauCeti.sum_noiseStability_cubeDeriv_eq_sum_card_inter`: the sum of these over
+  $`i \in s` is
+  $`\sum_S \#(S \cap s) \cdot \rho^{\# S - 1} \cdot \operatorname{walshCoeff}(f, S)^2`.
+* {forward}`TauCeti.sum_noiseStability_cubeDeriv`: the sum of these over all $`i` is
+  $`\sum_S \# S \cdot \rho^{\# S - 1} \cdot \operatorname{walshCoeff}(f, S)^2`.
+* {forward}`TauCeti.noiseStability_eq_sq_expect_add_sum`: $`\operatorname{noiseStability}(\rho, f)`
+  is $`(\mathbb{E} x, f x)^2` plus the weight
+  $`\sum_{S \ne \emptyset} \rho^{\# S} \cdot \operatorname{walshCoeff}(f, S)^2` of the nonempty
+  sets.
+* {forward}`TauCeti.variance_mul_rpow_le_noiseStability_sub_sq`: for $`0 \le \rho`,
+  $`\operatorname{variance}(f) \cdot \rho^{\operatorname{totalInfluence}(f) / \operatorname{variance}(f)} \le \operatorname{noiseStability}(\rho, f) - (\mathbb{E}(x), f(x))^2`.
+* {forward}`TauCeti.noiseStability_eq_cubeNorm_sq`:
+  $`\operatorname{noiseStability}(\rho, f) = \operatorname{cubeNorm}(2, \operatorname{noise}(\sigma, f))^2`
+  whenever $`\sigma^2 = \rho`.
+* {forward}`TauCeti.noiseStability_le_sq_expect_add_mul_variance`: for $`0 \le \rho \le 1`,
+  $`\operatorname{noiseStability}(\rho, f) \le (\mathbb{E}(x), f(x))^2 + \rho \cdot \operatorname{variance}(f)`.
+* {forward}`TauCeti.noiseStability_le_of_expect_eq_zero`: a sign-valued function of mean zero has
+  noise stability at most $`\rho` for $`0 \le \rho \le 1`.
+* {forward}`TauCeti.noiseStability_eq_iff_of_expect_eq_zero`: for $`0 < \rho < 1`, equality holds
+  exactly for the functions {forward_lean (ns := TauCeti)}`walsh {i}` and
+  {forward_lean (ns := TauCeti)}`-walsh {i}`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Chapter 2: Definition 2.48, Theorem 2.49 and Propositions 2.50 and 2.51;
   Chapter 9: the proofs of Corollary 9.25 and of the KKL Edge-Isoperimetric Theorem (§9.6).
 -/
@@ -84,10 +100,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **noise stability** of `f` at `ρ`: the correlation `𝔼 x, f x * noise ρ f x` of `f` with
-its image under the noise operator. For `|ρ| ≤ 1` and a sign-valued `f` it is the mean of
-`f x * f y` over pairs `(x, y)` in which each coordinate of `y` equals that of `x` with
-probability `(1 + ρ) / 2`, independently. -/
+/-- The *noise stability* of {lean}`f` at {lean}`ρ`: the correlation {lean}`𝔼 x, f x * noise ρ f x`
+of {lean}`f` with its image under the noise operator. For $`|\rho| \le 1` and a sign-valued
+{lean}`f` it is the mean of $`f(x) \cdot f(y)` over pairs $`(x, y)` in which each coordinate of $`y`
+equals that of $`x` with probability $`(1 + \rho) / 2`, independently. -/
 noncomputable def noiseStability (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) : ℝ :=
   𝔼 x, f x * noise ρ f x
 
@@ -95,37 +111,37 @@ noncomputable def noiseStability (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) : ℝ 
 lemma noiseStability_def (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ f = 𝔼 x, f x * noise ρ f x := (rfl)
 
-/-- **The spectral formula for noise stability.** For every real `ρ`, the noise stability is the
-sum of the squared Walsh coefficients weighted by `ρ ^ #S`. -/
+/-- *The spectral formula for noise stability.* For every real {lean}`ρ`, the noise stability is the
+sum of the squared Walsh coefficients weighted by $`\rho^{\# S}`. -/
 theorem noiseStability_eq_sum (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ f = ∑ S, ρ ^ #S * walshCoeff f S ^ 2 := by
   rw [noiseStability_def, expect_mul_eq_sum_walshCoeff]
   simp_rw [walshCoeff_noise]
   exact sum_congr rfl fun S _ ↦ by ring
 
-/-- As a function of `ρ`, the noise stability is the polynomial with coefficient
-`walshCoeff f S ^ 2` at `X ^ #S` for each set `S`. -/
+/-- As a function of {lean}`ρ`, the noise stability is the polynomial with coefficient
+$`\operatorname{walshCoeff}(f, S)^2` at $`X^{\# S}` for each set $`S`. -/
 theorem noiseStability_eq_eval (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ f =
       (∑ S, Polynomial.C (walshCoeff f S ^ 2) * Polynomial.X ^ #S).eval ρ := by
   simp [noiseStability_eq_sum, Polynomial.eval_finsetSum, mul_comm]
 
-/-- At `ρ = 1` the noise stability is the mean square. -/
+/-- At $`\rho = 1` the noise stability is the mean square. -/
 @[simp] lemma noiseStability_one_left (f : (ι → ZMod 2) → ℝ) :
     noiseStability 1 f = 𝔼 x, f x ^ 2 := by
   simp [noiseStability_def, sq]
 
-/-- At `ρ = 0` the noise stability is the square of the mean. -/
+/-- At $`\rho = 0` the noise stability is the square of the mean. -/
 @[simp] lemma noiseStability_zero_left (f : (ι → ZMod 2) → ℝ) :
     noiseStability 0 f = (𝔼 x, f x) ^ 2 := by
   simp [noiseStability_def, ← expect_mul, sq]
 
-/-- The noise stability of the Walsh character `walsh S` at `ρ` is `ρ ^ #S`. -/
+/-- The noise stability of the Walsh character {lean}`walsh S` at {lean}`ρ` is {lean}`ρ ^ #S`. -/
 @[simp] lemma noiseStability_walsh (ρ : ℝ) (S : Finset ι) :
     noiseStability ρ (walsh S) = ρ ^ #S := by
   simp [noiseStability_eq_sum]
 
-/-- The noise stability of the constant `c` is `c ^ 2`. -/
+/-- The noise stability of the constant {lean}`c` is $`c^2`. -/
 @[simp] lemma noiseStability_const (ρ c : ℝ) :
     noiseStability ρ (fun _ : ι → ZMod 2 ↦ c) = c ^ 2 := by
   simp [noiseStability_def, sq]
@@ -135,19 +151,20 @@ theorem noiseStability_eq_eval (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ (-f) = noiseStability ρ f := by
   simp [noiseStability_eq_sum]
 
-/-- Scaling a function by `c` scales its noise stability by `c ^ 2`. -/
+/-- Scaling a function by {lean}`c` scales its noise stability by $`c^2`. -/
 @[simp] lemma noiseStability_smul (ρ c : ℝ) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ (c • f) = c ^ 2 * noiseStability ρ f := by
   simp_rw [noiseStability_eq_sum, walshCoeff_smul, mul_sum]
   exact sum_congr rfl fun S _ ↦ by ring
 
-/-- For `0 ≤ ρ` the noise stability is nonnegative. -/
+/-- For $`0 \le \rho` the noise stability is nonnegative. -/
 lemma noiseStability_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) (f : (ι → ZMod 2) → ℝ) :
     0 ≤ noiseStability ρ f := by
   rw [noiseStability_eq_sum]
   positivity
 
-/-- The noise stability at `ρ` is the squared `L²` norm of `noise σ f` whenever `σ ^ 2 = ρ`. -/
+/-- The noise stability at {lean}`ρ` is the squared $`L^2` norm of {lean}`noise σ f` whenever
+$`\sigma^2 = \rho`. -/
 theorem noiseStability_eq_cubeNorm_sq {ρ σ : ℝ} (h : σ ^ 2 = ρ) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ f = cubeNorm 2 (noise σ f) ^ 2 := by
   rw [cubeNorm_two_sq, expect_sq_eq_sum_sq_walshCoeff, noiseStability_eq_sum, ← h]
@@ -156,7 +173,8 @@ theorem noiseStability_eq_cubeNorm_sq {ρ σ : ℝ} (h : σ ^ 2 = ρ) (f : (ι �
 
 /-! ### Derivatives in the noise parameter -/
 
-/-- The derivative of the noise stability in `ρ` is `∑ S, #S * ρ ^ (#S - 1) * walshCoeff f S ^ 2`.
+/-- The derivative of the noise stability in {lean}`ρ` is
+{lean}`∑ S, #S * ρ ^ (#S - 1) * walshCoeff f S ^ 2`.
 -/
 theorem hasDerivAt_noiseStability (f : (ι → ZMod 2) → ℝ) (ρ : ℝ) :
     HasDerivAt (fun ρ ↦ noiseStability ρ f)
@@ -164,13 +182,13 @@ theorem hasDerivAt_noiseStability (f : (ι → ZMod 2) → ℝ) (ρ : ℝ) :
   simp_rw [noiseStability_eq_sum]
   exact HasDerivAt.fun_sum fun S _ ↦ (hasDerivAt_pow #S ρ).mul_const _
 
-/-- The derivative of the noise stability at `ρ = 1` is the total influence. -/
+/-- The derivative of the noise stability at $`\rho = 1` is the total influence. -/
 theorem hasDerivAt_noiseStability_one (f : (ι → ZMod 2) → ℝ) :
     HasDerivAt (fun ρ ↦ noiseStability ρ f) (totalInfluence f) 1 := by
   convert hasDerivAt_noiseStability f 1 using 1
   simp [totalInfluence_eq_sum_card_mul_sq]
 
-/-- The derivative of the noise stability at `ρ = 0` is the Walsh weight of `f` on the
+/-- The derivative of the noise stability at $`\rho = 0` is the Walsh weight of {lean}`f` on the
 singletons. -/
 theorem hasDerivAt_noiseStability_zero (f : (ι → ZMod 2) → ℝ) :
     HasDerivAt (fun ρ ↦ noiseStability ρ f) (∑ i, walshCoeff f {i} ^ 2) 0 := by
@@ -187,8 +205,8 @@ theorem hasDerivAt_noiseStability_zero (f : (ι → ZMod 2) → ℝ) :
 
 /-! ### Noise stability of the coordinate derivatives -/
 
-/-- The noise stability of the derivative in direction `i` is the weight of `f` on the sets
-containing `i`, each damped by `ρ ^ (#S - 1)`. -/
+/-- The noise stability of the derivative in direction {lean}`i` is the weight of {lean}`f` on the
+sets containing {lean}`i`, each damped by $`\rho^{\# S - 1}`. -/
 theorem noiseStability_cubeDeriv (ρ : ℝ) (i : ι) (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ (cubeDeriv i f) = ∑ S with i ∈ S, ρ ^ (#S - 1) * walshCoeff f S ^ 2 := by
   rw [noiseStability_eq_sum]
@@ -197,9 +215,9 @@ theorem noiseStability_cubeDeriv (ρ : ℝ) (i : ι) (f : (ι → ZMod 2) → �
   exact sum_nbij' (insert i ·) (·.erase i) (by simp) (by simp) (by simp_all) (by simp_all)
     (by simp_all [card_insert_of_notMem])
 
-/-- Summed over a set `s` of coordinates, the noise stabilities of the derivatives give
-`∑ S, #(S ∩ s) * ρ ^ (#S - 1) * walshCoeff f S ^ 2`: each set `S` is counted once for each of its
-coordinates in `s`. -/
+/-- Summed over a set {lean}`s` of coordinates, the noise stabilities of the derivatives give
+{lean}`∑ S, #(S ∩ s) * ρ ^ (#S - 1) * walshCoeff f S ^ 2`: each set $`S` is counted once for each of
+its coordinates in {lean}`s`. -/
 theorem sum_noiseStability_cubeDeriv_eq_sum_card_inter (ρ : ℝ) (s : Finset ι)
     (f : (ι → ZMod 2) → ℝ) :
     ∑ i ∈ s, noiseStability ρ (cubeDeriv i f) =
@@ -209,7 +227,8 @@ theorem sum_noiseStability_cubeDeriv_eq_sum_card_inter (ρ : ℝ) (s : Finset ι
   simp [sum_const, nsmul_eq_mul, mul_assoc]
 
 /-- Summed over the coordinates, the noise stabilities of the derivatives give
-`∑ S, #S * ρ ^ (#S - 1) * walshCoeff f S ^ 2`, the derivative of the noise stability in `ρ`. -/
+{lean}`∑ S, #S * ρ ^ (#S - 1) * walshCoeff f S ^ 2`, the derivative of the noise stability in
+{lean}`ρ`. -/
 theorem sum_noiseStability_cubeDeriv (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) :
     ∑ i, noiseStability ρ (cubeDeriv i f) =
       ∑ S, (#S : ℝ) * ρ ^ (#S - 1) * walshCoeff f S ^ 2 := by
@@ -227,8 +246,8 @@ lemma noiseStability_eq_sq_expect_add_sum (ρ : ℝ) (f : (ι → ZMod 2) → �
   rw [noiseStability_eq_sum, h, ← add_sum_erase univ _ (mem_univ ∅)]
   simp
 
-/-- For `0 ≤ ρ ≤ 1`, the noise stability is at most the square of the mean plus `ρ` times the
-variance. -/
+/-- For $`0 \le \rho \le 1`, the noise stability is at most the square of the mean plus {lean}`ρ`
+times the variance. -/
 theorem noiseStability_le_sq_expect_add_mul_variance {ρ : ℝ} (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1)
     (f : (ι → ZMod 2) → ℝ) :
     noiseStability ρ f ≤ (𝔼 x, f x) ^ 2 + ρ * variance f := by
@@ -236,16 +255,17 @@ theorem noiseStability_le_sq_expect_add_mul_variance {ρ : ℝ} (h₀ : 0 ≤ ρ
   gcongr with S hS
   exact pow_le_of_le_one h₀ h₁ (mem_filter.1 hS).2.card_pos.ne'
 
-/-- **Coordinate functions maximize stability.** For `0 ≤ ρ ≤ 1`, a sign-valued function of mean
-zero has noise stability at most `ρ`. -/
+/-- *Coordinate functions maximize stability.* For $`0 \le \rho \le 1`, a sign-valued function of
+mean zero has noise stability at most {lean}`ρ`. -/
 theorem noiseStability_le_of_expect_eq_zero {ρ : ℝ} (h₀ : 0 ≤ ρ) (h₁ : ρ ≤ 1)
     {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) (hmean : 𝔼 x, f x = 0) :
     noiseStability ρ f ≤ ρ := by
   simpa [hmean, variance_eq_one_sub_sq_expect hf] using
     noiseStability_le_sq_expect_add_mul_variance h₀ h₁ f
 
-/-- **The equality case.** For `0 < ρ < 1`, a sign-valued function of mean zero has noise
-stability `ρ` if and only if it is a coordinate function `walsh {i}` or the negative of one. -/
+/-- *The equality case.* For $`0 < \rho < 1`, a sign-valued function of mean zero has noise
+stability {lean}`ρ` if and only if it is a coordinate function {forward_lean}`walsh {i}` or the
+negative of one. -/
 theorem noiseStability_eq_iff_of_expect_eq_zero {ρ : ℝ} (h₀ : 0 < ρ) (h₁ : ρ < 1)
     {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) (hmean : 𝔼 x, f x = 0) :
     noiseStability ρ f = ρ ↔ ∃ i, f = walsh {i} ∨ f = -walsh {i} := by
@@ -279,10 +299,10 @@ theorem noiseStability_eq_iff_of_expect_eq_zero {ρ : ℝ} (h₀ : 0 < ρ) (h₁
 
 /-! ### A lower bound through the total influence -/
 
-/-- For `0 ≤ ρ`, the noise stability exceeds the square of the mean by at least
-`variance f * ρ ^ (totalInfluence f / variance f)`. Equivalently, the weight
-`∑ S with S.Nonempty, ρ ^ #S * walshCoeff f S ^ 2` of the nonempty sets is at least `ρ` raised to
-the ratio of total influence to variance, times the variance. -/
+/-- For $`0 \le \rho`, the noise stability exceeds the square of the mean by at least
+{lean}`variance f * ρ ^ (totalInfluence f / variance f)`. Equivalently, the weight
+{lean}`∑ S with S.Nonempty, ρ ^ #S * walshCoeff f S ^ 2` of the nonempty sets is at least {lean}`ρ`
+raised to the ratio of total influence to variance, times the variance. -/
 theorem variance_mul_rpow_le_noiseStability_sub_sq {ρ : ℝ} (hρ : 0 ≤ ρ)
     (f : (ι → ZMod 2) → ℝ) :
     variance f * ρ ^ (totalInfluence f / variance f) ≤ noiseStability ρ f - (𝔼 x, f x) ^ 2 := by

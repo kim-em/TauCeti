@@ -10,16 +10,19 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.LinearAlgebra.Matrix.Circulant
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Positive definite group matrices on finite abelian groups
 
-The group matrix of `f` has entry `f (x - y)` in row `x` and column `y`. Over `ℂ` its
+The group matrix of $`f` has entry $`f(x - y)` in row $`x` and column $`y`. Over $`\mathbb{C}` its
 sesquilinear form is diagonal in the character basis. Each diagonal entry is the corresponding
-unnormalized Fourier coefficient times the group order `∑ x, ‖ψ x‖ ^ 2 = |G|` for a character `ψ`.
+unnormalized Fourier coefficient times the group order $`\sum_{x} \|\psi(x)\|^2 = |G|` for a
+character $`\psi`.
 
-Combining the eigenvector identity `Matrix.circulant_mulVec_addChar` with character
-orthogonality (`AddChar.sum_eq_ite`) gives the entries of this form. Over `ℂ` there are
-enough characters to test positive definiteness, so strict positivity of all the Fourier
+Combining the eigenvector identity {name}`Matrix.circulant_mulVec_addChar` with character
+orthogonality ({name}`AddChar.sum_eq_ite`) gives the entries of this form. Over $`\mathbb{C}` there
+are enough characters to test positive definiteness, so strict positivity of all the Fourier
 coefficients also forces the matrix to be Hermitian.
 -/
 

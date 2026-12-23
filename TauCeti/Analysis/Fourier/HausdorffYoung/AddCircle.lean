@@ -12,60 +12,69 @@ import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hausdorff–Young inequality for Fourier series
 
-On the circle `AddCircle T` with its normalized Haar measure, the Fourier coefficients
-`f̂ n = ∫ e_{-n} f` and the Fourier series `∑ c n e_n` exchange `Lᵖ` and `ℓ^{p'}`, for `1 ≤ p ≤ 2`
-and the conjugate exponent `p'` (`1 / p + 1 / p' = 1`). Sequences on `ℤ` are measured by the
-`Lᵖ` seminorms of the counting measure, which are the `ℓᵖ` norms
-(`MeasureTheory.eLpNorm_count_eq_tsum`).
+On the circle {name}`AddCircle` of period $`T` with its normalized Haar measure, the Fourier
+coefficients $`\hat{f}(n) = \int e_{-n} f` and the Fourier series $`\sum c(n) e_n` exchange $`L^p`
+and $`\mathcal{l}^{p'}`, for $`1 \le p \le 2` and the conjugate exponent $`p'`
+($`1 / p + 1 / p' = 1`). Sequences on $`\mathbb{Z}` are measured by the $`L^p` seminorms of the
+counting measure, which are the $`\mathcal{l}^p` norms
+({name}`MeasureTheory.eLpNorm_count_eq_tsum`).
 
-* **Hausdorff's inequality** `‖f̂‖_{ℓ^{p'}(ℤ)} ≤ ‖f‖_{Lᵖ}` (`TauCeti.eLpNorm_fourierCoeff_le`).
-  No hypothesis on `f` is needed: a function that is not integrable has all Fourier coefficients
-  `0`. In particular the Fourier coefficients of `f ∈ Lᵖ` lie in `ℓ^{p'}`
-  (`MeasureTheory.MemLp.memℓp_fourierCoeff`).
-* **Young's inequality** `‖∑ c n e_n‖_{L^{p'}} ≤ ‖c‖_{ℓᵖ(ℤ)}`: for trigonometric polynomials
-  (`TauCeti.eLpNorm_sum_fourier_smul_le`), and, for every `c ∈ ℓᵖ(ℤ)`, the sum in `L²` of the
-  Fourier series is a function with Fourier coefficients `c` and `L^{p'}` norm at most `‖c‖_{ℓᵖ}`
-  (`Memℓp.exists_memLp_and_fourierCoeff_eq_and_eLpNorm_le`).
+* *Hausdorff's inequality* $`\|\hat{f}\|_{\mathcal{l}^{p'}(\mathbb{Z})} \le \|f\|_{L^p}`
+  ({forward}`TauCeti.eLpNorm_fourierCoeff_le`). No hypothesis on $`f` is needed: a function that is
+  not integrable has all Fourier coefficients $`0`. In particular the Fourier coefficients of
+  $`f \in L^p` lie in $`\mathcal{l}^{p'}` ({forward}`MeasureTheory.MemLp.memℓp_fourierCoeff`).
+* *Young's inequality* $`\|\sum c(n) e_n\|_{L^{p'}} \le \|c\|_{\mathcal{l}^p(\mathbb{Z})}`: for
+  trigonometric polynomials ({forward}`TauCeti.eLpNorm_sum_fourier_smul_le`), and, for every
+  $`c \in \mathcal{l}^p(\mathbb{Z})`, the sum in $`L^2` of the Fourier series is a function with
+  Fourier coefficients $`c` and $`L^{p'}` norm at most $`\|c\|_{\mathcal{l}^p}`
+  ({forward}`Memℓp.exists_memLp_and_fourierCoeff_eq_and_eLpNorm_le`).
 
-At `p = 2` both are Parseval's identity, which in this normalization reads
-`‖f̂‖_{ℓ²(ℤ)} = ‖f‖_{L²}` (`MeasureTheory.MemLp.eLpNorm_fourierCoeff_two_eq`); at `p = 1` they are
-the trivial bounds `‖f̂‖_{ℓ^∞} ≤ ‖f‖_{L¹}` (`TauCeti.eLpNorm_fourierCoeff_top_le`) and
-`‖∑ c n e_n‖_{L^∞} ≤ ‖c‖_{ℓ¹}` (`TauCeti.eLpNorm_sum_fourier_smul_top_le`), since `|e_n| = 1`.
+At $`p = 2` both are Parseval's identity, which in this normalization reads
+$`\|\hat{f}\|_{\mathcal{l}^2(\mathbb{Z})} = \|f\|_{L^2}`
+({name}`MeasureTheory.MemLp.eLpNorm_fourierCoeff_two_eq`); at $`p = 1` they are the trivial bounds
+$`\|\hat{f}\|_{\mathcal{l}^{\infty}} \le \|f\|_{L^1}` ({name}`TauCeti.eLpNorm_fourierCoeff_top_le`)
+and $`\|\sum c(n) e_n\|_{L^{\infty}} \le \|c\|_{\mathcal{l}^1}`
+({name}`TauCeti.eLpNorm_sum_fourier_smul_top_le`), since $`|e_n| = 1`.
 
 ## The argument
 
 Both inequalities interpolate these endpoints by the Riesz–Thorin theorem between the bounds
-`L¹ → L^∞` and `L² → L²` (`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`), which is
-stated for linear maps on simple functions. For Hausdorff's inequality the map sends a simple
-function on the circle to its Fourier coefficients; the Haar measure is finite, so simple functions
-are integrable and the coefficients are linear on them. An integrable `f` is the limit in `L¹` of
-simple functions `gₙ` with `‖gₙ‖_p → ‖f‖_p`; the `L¹` convergence makes `ĝₙ → f̂` at every
-frequency, by the `ℓ^∞` bound, and Fatou's lemma for the `ℓ^{p'}` norms passes the inequality to
-the limit
-(`MeasureTheory.MemLp.eLpNorm_le_of_forall_simpleFunc`). This is the argument for the
-Fourier integral on a Euclidean space (`MeasureTheory.Integrable.eLpNorm_fourier_le`), with the
-counting measure on the frequency side.
+$`L^1 \to L^{\infty}` and $`L^2 \to L^2`
+({name}`TauCeti.eLpNorm_le_rpow_mul_rpow_mul_eLpNorm_of_two_le`), which is stated for linear maps on
+simple functions. For Hausdorff's inequality the map sends a simple function on the circle to its
+Fourier coefficients; the Haar measure is finite, so simple functions are integrable and the
+coefficients are linear on them. An integrable $`f` is the limit in $`L^1` of simple functions
+$`g_n` with $`\|g_n\|_p \to \|f\|_p`; the $`L^1` convergence makes $`\hat{g}_n \to \hat{f}` at every
+frequency, by the $`\mathcal{l}^{\infty}` bound, and Fatou's lemma for the $`\mathcal{l}^{p'}` norms
+passes the inequality to the limit ({name}`MeasureTheory.MemLp.eLpNorm_le_of_forall_simpleFunc`).
+This is the argument for the Fourier integral on a Euclidean space
+({name (scope := "TauCeti.Analysis.Fourier.HausdorffYoung")}`MeasureTheory.Integrable.eLpNorm_fourier_le`),
+with the counting measure on the frequency side.
 
-For Young's inequality the map sends a simple sequence `c` to the trigonometric polynomial
-`∑_{n ∈ s} c n e_n` over a fixed finite set `s`; its Fourier coefficients are those of `c` on `s`
-(`TauCeti.fourierCoeff_sum_fourier_smul`), so Parseval's identity gives the `L²` bound. A
-sequence `c ∈ ℓᵖ(ℤ)` lies in `ℓ²(ℤ)`, so it is the coefficient sequence of an `L²` function `F`,
-whose Fourier series converges to `F` in `L²`. Along a sequence of partial sums the convergence
-holds almost everywhere, and Fatou's lemma passes the inequality for the partial sums to `F`.
+For Young's inequality the map sends a simple sequence $`c` to the trigonometric polynomial
+$`\sum_{n \in s} c n e_n` over a fixed finite set $`s`; its Fourier coefficients are those of $`c`
+on $`s` ({name}`TauCeti.fourierCoeff_sum_fourier_smul`), so Parseval's identity gives the $`L^2`
+bound. A sequence $`c \in \mathcal{l}^p(\mathbb{Z})` lies in $`\mathcal{l}^2(\mathbb{Z})`, so it is
+the coefficient sequence of an $`L^2` function $`F`, whose Fourier series converges to $`F` in
+$`L^2`. Along a sequence of partial sums the convergence holds almost everywhere, and Fatou's lemma
+passes the inequality for the partial sums to $`F`.
 
 ## References
 
-* F. Hausdorff, *Eine Ausdehnung des Parsevalschen Satzes über Fourierreihen*, Math. Z. 16
+* F. Hausdorff, _Eine Ausdehnung des Parsevalschen Satzes über Fourierreihen_, Math. Z. 16
   (1923).
 * W. H. Young, *On the determination of the summability of a function by means of its Fourier
   constants*, Proc. London Math. Soc. 12 (1913).
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, 3rd ed., Chapter IV, §2.
-* A. Zygmund, *Trigonometric Series*, Chapter XII, §2.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Theorem 1.3.4 (Riesz–Thorin).
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, 3rd ed., Chapter IV, §2.
+* A. Zygmund, _Trigonometric Series_, Chapter XII, §2.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Theorem 1.3.4 (Riesz–Thorin).
 -/
 
 public section
@@ -92,7 +101,7 @@ private noncomputable def fourierCoeffSimpleFunc :
     congr 1
     exact funext (AddCircle.fourierCoeff_const_smul g c)
 
-/-- The norms of `fourierCoeffSimpleFunc` are those of the Fourier coefficients. -/
+/-- The norms of {name}`fourierCoeffSimpleFunc` are those of the Fourier coefficients. -/
 private theorem eLpNorm_fourierCoeffSimpleFunc (g : SimpleFunc (AddCircle T) ℂ) (q : ℝ≥0∞) :
     eLpNorm (fourierCoeffSimpleFunc g) q Measure.count = eLpNorm (AddCircle.fourierCoeff g) q
         Measure.count :=
@@ -119,9 +128,10 @@ end TauCeti.HausdorffYoung
 namespace TauCeti
 
 open HausdorffYoung in
-/-- **The Hausdorff–Young inequality for Fourier series.** For `1 ≤ p ≤ 2` the Fourier
-coefficients of a function `f` on the circle satisfy `‖f̂‖_{ℓ^{p'}(ℤ)} ≤ ‖f‖_{Lᵖ}`, where
-`p' = p.conjExponent` is the conjugate exponent and `ℓ^{p'}(ℤ)` carries the counting measure. -/
+/-- *The Hausdorff–Young inequality for Fourier series.* For $`1 \le p \le 2` the Fourier
+coefficients of a function {lean}`f` on the circle satisfy
+$`\|\hat{f}\|_{\mathcal{l}^{p'}(\mathbb{Z})} \le \|f\|_{L^p}`, where $`p'` = {lean}`p.conjExponent`
+is the conjugate exponent and $`\mathcal{l}^{p'}(\mathbb{Z})` carries the counting measure. -/
 theorem eLpNorm_fourierCoeff_le (f : AddCircle T → ℂ) {p : ℝ≥0∞} (hp₁ : 1 ≤ p) (hp₂ : p ≤ 2) :
     eLpNorm (AddCircle.fourierCoeff f) p.conjExponent Measure.count ≤ eLpNorm f p haarAddCircle :=
         by
@@ -145,8 +155,8 @@ end TauCeti
 
 namespace MeasureTheory.MemLp
 
-/-- For `1 ≤ p ≤ 2` the Fourier coefficients of a function in `Lᵖ` of the circle lie in
-`ℓ^{p'}(ℤ)`, where `p' = p.conjExponent` is the conjugate exponent. -/
+/-- For $`1 \le p \le 2` the Fourier coefficients of a function in $`L^p` of the circle lie in
+$`\mathcal{l}^{p'}(\mathbb{Z})`, where $`p'` = {lean}`p.conjExponent` is the conjugate exponent. -/
 theorem memℓp_fourierCoeff {f : AddCircle T → ℂ} {p : ℝ≥0∞}
     (hf : MemLp f p AddCircle.haarAddCircle)
     (hp₁ : 1 ≤ p) (hp₂ : p ≤ 2) : Memℓp (AddCircle.fourierCoeff f) p.conjExponent :=
@@ -156,12 +166,12 @@ theorem memℓp_fourierCoeff {f : AddCircle T → ℂ} {p : ℝ≥0∞}
 
 end MeasureTheory.MemLp
 
-/-! ### Young's inequality: from `ℓᵖ(ℤ)` to `L^{p'}` -/
+/-! ### Young's inequality: from $`\mathcal{l}^p(\mathbb{Z})` to $`L^{p'}` -/
 
 namespace TauCeti.HausdorffYoung
 
-/-- The trigonometric polynomials `∑_{n ∈ s} c n e_n` with coefficients a simple function `c`,
-as a linear map into almost-everywhere classes on the circle. It is the operator to which
+/-- The trigonometric polynomials $`\sum_{n \in s} c n e_n` with coefficients a simple function
+$`c`, as a linear map into almost-everywhere classes on the circle. It is the operator to which
 Riesz–Thorin is applied. -/
 private noncomputable def fourierSumSimpleFunc (s : Finset ℤ) :
     SimpleFunc ℤ ℂ →ₗ[ℂ] (AddCircle T →ₘ[haarAddCircle] ℂ) where
@@ -178,7 +188,7 @@ private noncomputable def fourierSumSimpleFunc (s : Finset ℤ) :
     ext x
     simp [Finset.mul_sum, mul_left_comm]
 
-/-- The norms of `fourierSumSimpleFunc` are those of the trigonometric polynomials. -/
+/-- The norms of {name}`fourierSumSimpleFunc` are those of the trigonometric polynomials. -/
 private theorem eLpNorm_fourierSumSimpleFunc (s : Finset ℤ) (c : SimpleFunc ℤ ℂ) (q : ℝ≥0∞) :
     eLpNorm (fourierSumSimpleFunc (T := T) s c) q haarAddCircle =
       eLpNorm (fun x : AddCircle T ↦ ∑ n ∈ s, AddCircle.fourier n x • c n) q haarAddCircle :=
@@ -189,9 +199,11 @@ end TauCeti.HausdorffYoung
 namespace TauCeti
 
 open HausdorffYoung in
-/-- **Young's inequality for trigonometric polynomials.** For `1 ≤ p ≤ 2` and every finite set
-`s ⊆ ℤ`, `‖∑_{n ∈ s} c n e_n‖_{L^{p'}} ≤ ‖c‖_{ℓᵖ(ℤ)}`, where `p' = p.conjExponent` is the
-conjugate exponent and `ℓᵖ(ℤ)` carries the counting measure. -/
+/-- *Young's inequality for trigonometric polynomials.* For $`1 \le p \le 2` and every finite set
+$`s \subseteq \mathbb{Z}`,
+$`\|\sum_{n \in s} c(n) e_n\|_{L^{p'}} \le \|c\|_{\mathcal{l}^p(\mathbb{Z})}`, where $`p'` =
+{lean}`p.conjExponent` is the conjugate exponent and $`\mathcal{l}^p(\mathbb{Z})` carries the
+counting measure. -/
 theorem eLpNorm_sum_fourier_smul_le (s : Finset ℤ) (c : ℤ → ℂ) {p : ℝ≥0∞} (hp₁ : 1 ≤ p)
     (hp₂ : p ≤ 2) :
     eLpNorm (fun x : AddCircle T ↦ ∑ n ∈ s,
@@ -222,11 +234,12 @@ end TauCeti
 
 namespace Memℓp
 
-/-- **The Hausdorff–Young inequality for Fourier series, in Young's form.** For `1 ≤ p ≤ 2`,
-every sequence `c ∈ ℓᵖ(ℤ)` is the sequence of Fourier coefficients of a function `f` on the
-circle, square integrable, with `‖f‖_{L^{p'}} ≤ ‖c‖_{ℓᵖ(ℤ)}`, where `p' = p.conjExponent` is the
-conjugate exponent and `ℓᵖ(ℤ)` carries the counting measure. The function `f` is the sum in `L²`
-of the Fourier series `∑ c n e_n`. -/
+/-- *The Hausdorff–Young inequality for Fourier series, in Young's form.* For $`1 \le p \le 2`,
+every sequence $`c \in \mathcal{l}^p(\mathbb{Z})` is the sequence of Fourier coefficients of a
+function $`f` on the circle, square integrable, with
+$`\|f\|_{L^{p'}} \le \|c\|_{\mathcal{l}^p(\mathbb{Z})}`, where $`p'` = {lean}`p.conjExponent` is the
+conjugate exponent and $`\mathcal{l}^p(\mathbb{Z})` carries the counting measure. The function $`f`
+is the sum in $`L^2` of the Fourier series $`\sum c(n) e_n`. -/
 theorem exists_memLp_and_fourierCoeff_eq_and_eLpNorm_le {c : ℤ → ℂ} {p : ℝ≥0∞} (hc : Memℓp c p)
     (hp₁ : 1 ≤ p) (hp₂ : p ≤ 2) :
     ∃ f : AddCircle T → ℂ, MemLp f 2 haarAddCircle ∧ AddCircle.fourierCoeff f = c ∧

@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.Hardy.Hankel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The classical Hankel matrix and the negative-mode flip
 
-The unitary `hardyFlip` from `Hardy.Basic` sends the negative Fourier mode `e₋ₙ₋₁`
-to `eₙ`. Composing it with the existing, orthogonal-complement-valued Hankel operator
-of the reflected symbol gives `classicalHankel a`, whose matrix is `â(i + j + 1)`.
+The unitary {forward_lean (ns := TauCeti)}`hardyFlip` from
+{module}`TauCeti.Analysis.Fourier.Hardy.Basic` sends the negative Fourier mode $`e_{-n-1}` to
+$`e_n`. Composing it with the existing, orthogonal-complement-valued Hankel operator of the
+reflected symbol gives {forward_lean (ns := TauCeti)}`classicalHankel a`, whose matrix is
+$`\hat{a}(i + j + 1)`.
 
-This comparison fixes the reflection convention in products of classical Hankel
-matrices. In particular, the Toeplitz product defect is the negative of
-`classicalHankel a ∘ classicalHankel (b ∘ Neg.neg)`. These are the Hankel operators
-used in finite Toeplitz product identities.
+This comparison fixes the reflection convention in products of classical Hankel matrices. In
+particular, the Toeplitz product defect is the negative of
+$`\operatorname{classicalHankel}(a) \circ \operatorname{classicalHankel}(b \circ \operatorname{neg})`.
+These are the Hankel operators used in finite Toeplitz product identities.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for the classical Hankel convention and its role in finite-section products.
 -/
 
@@ -34,7 +39,7 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- The classical Hankel symbol map. Its matrix in the Hardy basis is `â(i + j + 1)`;
+/-- The classical Hankel symbol map. Its matrix in the Hardy basis is $`\hat{a}(i + j + 1)`;
 the reflection distinguishes it from the negative-mode Hankel compression. -/
 def classicalHankel : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)) →L[ℂ]
     HardySpace →L[ℂ] HardySpace :=
@@ -60,7 +65,7 @@ theorem norm_classicalHankel_le (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1
   intro f
   simpa [classicalHankel_apply] using ContinuousLinearMap.le_of_opNorm_le _ h f
 
-/-- The classical Hankel matrix has constant anti-diagonals `â(i + j + 1)`. -/
+/-- The classical Hankel matrix has constant anti-diagonals $`\hat{a}(i + j + 1)`. -/
 theorem inner_hardyBasis_classicalHankel_hardyBasis
     (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) (i j : ℕ) :
     ⟪hardyBasis i, classicalHankel a (hardyBasis j)⟫_ℂ =
@@ -118,7 +123,7 @@ theorem adjoint_hankel_comp_hardyFlip_symm
       congr 1
       ring
 
-/-- **Classical Toeplitz product identity.** The product defect is minus the product of
+/-- *Classical Toeplitz product identity.* The product defect is minus the product of
 the classical Hankel operator of the left symbol and that of the reflected right symbol. -/
 theorem toeplitz_comp_sub_toeplitz_eq_neg_classicalHankel_comp_classicalHankel
     (a b : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :

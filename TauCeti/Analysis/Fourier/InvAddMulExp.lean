@@ -10,42 +10,50 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.Complex.PowerSeries.FourierCoeff
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier coefficients of `1 / (b + c e^{iθ})`
+# Fourier coefficients of $`1 / (b + c e^{i\theta})`
 
-For complex numbers `b`, `c` with `‖b‖ ≠ ‖c‖` and an integer `n`, this file computes
+For complex numbers $`b`, $`c` with $`\|b\| \ne \|c\|` and an integer $`n`, this file computes
 
-`∫₀^{2π} e^{inθ} / (b + c e^{iθ}) dθ`,
+$`\int_0^{2\pi} e^{in\theta} / (b + c e^{i\theta}) \, d\theta`,
 
-which is `2π` times the `(-n)`-th Fourier coefficient of `θ ↦ 1 / (b + c e^{iθ})`:
+which is $`2\pi` times the $`(-n)`-th Fourier coefficient of
+$`\theta \mapsto 1 / (b + c e^{i\theta})`:
 
-* if `‖c‖ < ‖b‖`, it is `2π (-c)^{-n} b^{n-1}` for `n ≤ 0` and `0` for `n ≥ 1`;
-* if `‖b‖ < ‖c‖`, it is `0` for `n ≤ 0` and `2π (-b)^{n-1} c^{-n}` for `n ≥ 1`.
+* if $`\|c\| < \|b\|`, it is $`2\pi (-c)^{-n} b^{n-1}` for $`n \le 0` and $`0` for $`n \ge 1`;
+* if $`\|b\| < \|c\|`, it is $`0` for $`n \le 0` and $`2\pi (-b)^{n-1} c^{-n}` for $`n \ge 1`.
 
-With `b = a` and `c = r > 0` these are the inner integrals of the kernel `G_w` of liquid type
-weights in the dimer model: `(2π)⁻¹ ∫₀^{2π} e^{inθ} / (a + r e^{iθ}) dθ` is
-`[|a| > r] (-r)^{-n} a^{n-1}` for `n ≤ 0` and `[|a| < r] (-a)^{n-1} r^{-n}` for `n ≥ 1`.
+With $`b = a` and $`c = r > 0` these are the inner integrals of the kernel $`G_w` of liquid type
+weights in the dimer model:
+$`(2\pi)^{-1} \int_0^{2\pi} e^{in\theta} / (a + r e^{i\theta}) \, d\theta` is
+$`[|a| > r] (-r)^{-n} a^{n-1}` for $`n \le 0` and $`[|a| < r] (-a)^{n-1} r^{-n}` for $`n \ge 1`.
 
 ## Proof
 
-For `‖c‖ < ‖b‖` the function `z ↦ 1 / (b + c z)` is holomorphic on the closed unit disc, so by
-Cauchy's theorem `∫₀^{2π} e^{imθ} / (b + c e^{iθ}) dθ = 0` for `m ≥ 1`
-(`DiffContOnCl.intervalIntegral_circleMap_zpow_smul_eq_zero`). For `n = -N ≤ 0` the integral is
-`2π` times the `N`-th Fourier coefficient of `θ ↦ 1 / (b + c e^{iθ})`, which is the `N`-th Taylor
-coefficient `b⁻¹ (-c / b)^N` of `z ↦ 1 / (b + c z)`, read off from the geometric series
-`1 / (b + c z) = Σ_k b⁻¹ (-c z / b)^k` (`DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum`).
-The case `‖b‖ < ‖c‖` follows from these two by the substitution `θ ↦ -θ`, which exchanges the
-roles of `b` and `c` and of `n` and `1 - n`.
+For $`\|c\| < \|b\|` the function $`z \mapsto 1 / (b + c z)` is holomorphic on the closed unit disc,
+so by Cauchy's theorem $`\int_0^{2\pi} e^{im\theta} / (b + c e^{i\theta}) \, d\theta = 0` for
+$`m \ge 1` ({name}`DiffContOnCl.intervalIntegral_circleMap_zpow_smul_eq_zero`). For $`n = -N \le 0`
+the integral is $`2\pi` times the $`N`-th Fourier coefficient of
+$`\theta \mapsto 1 / (b + c e^{i\theta})`, which is the $`N`-th Taylor coefficient
+$`b^{-1} (-c / b)^N` of $`z \mapsto 1 / (b + c z)`, read off from the geometric series
+$`1 / (b + c z) = \Sigma_k b^{-1} (-c z / b)^k`
+({name}`DiffContOnCl.fourierCoeffOn_circleMap_eq_of_hasSum`). The case $`\|b\| < \|c\|` follows from
+these two by the substitution $`\theta \mapsto -\theta`, which exchanges the roles of $`b` and $`c`
+and of $`n` and $`1 - n`.
 
 ## Main results
 
-* `TauCeti.integral_exp_div_add_of_norm_lt_of_nonpos`,
-  `TauCeti.integral_exp_div_add_of_norm_lt_of_pos`,
-  `TauCeti.integral_exp_div_add_of_lt_norm_of_nonpos`,
-  `TauCeti.integral_exp_div_add_of_lt_norm_of_pos`: the four cases above.
-* `TauCeti.integral_inv_add_mul_exp_neg`: `∫₀^{2π} 1 / (b + c e^{−iθ}) dθ = 2π / b` for
-  `‖c‖ < ‖b‖`, by the substitution `θ ↦ 2π − θ` in the case `n = 0`.
+* {forward}`TauCeti.integral_exp_div_add_of_norm_lt_of_nonpos`,
+  {forward}`TauCeti.integral_exp_div_add_of_norm_lt_of_pos`,
+  {forward}`TauCeti.integral_exp_div_add_of_lt_norm_of_nonpos`,
+  {forward}`TauCeti.integral_exp_div_add_of_lt_norm_of_pos`: the four cases above.
+* {forward}`TauCeti.integral_inv_add_mul_exp_neg`:
+  $`\int_0^{2\pi} 1 / (b + c e^{-i\theta}) \, d\theta = 2\pi / b` for $`\|c\| < \|b\|`, by the
+  substitution $`\theta \mapsto 2\pi - \theta` in the case $`n = 0`.
 -/
 
 public section
@@ -55,7 +63,7 @@ open scoped Real
 
 namespace TauCeti
 
-/-- For `‖c‖ < ‖b‖` the denominator `b + c z` does not vanish on the closed unit disc. -/
+/-- For $`\|c\| < \|b\|` the denominator $`b + c z` does not vanish on the closed unit disc. -/
 private theorem add_mul_ne_zero {b c z : ℂ} (hcb : ‖c‖ < ‖b‖) (hz : ‖z‖ ≤ 1) :
     b + c * z ≠ 0 := by
   intro h
@@ -65,7 +73,8 @@ private theorem add_mul_ne_zero {b c z : ℂ} (hcb : ‖c‖ < ‖b‖) (hz : �
     exact mul_le_of_le_one_right (norm_nonneg c) hz
   exact this.not_gt hcb
 
-/-- For `‖c‖ < ‖b‖` the function `z ↦ 1 / (b + c z)` is holomorphic on the closed unit disc. -/
+/-- For $`\|c\| < \|b\|` the function $`z \mapsto 1 / (b + c z)` is holomorphic on the closed unit
+disc. -/
 private theorem diffContOnCl_inv_add {b c : ℂ} (hcb : ‖c‖ < ‖b‖) :
     DiffContOnCl ℂ (fun z => (b + c * z)⁻¹) (ball (0 : ℂ) 1) := by
   refine DifferentiableOn.diffContOnCl fun z hz => ?_
@@ -73,20 +82,23 @@ private theorem diffContOnCl_inv_add {b c : ℂ} (hcb : ‖c‖ < ‖b‖) :
   exact (((differentiableAt_const b).add ((differentiableAt_const c).mul
     differentiableAt_id)).inv (add_mul_ne_zero hcb hz)).differentiableWithinAt
 
-/-- On the unit circle, `e^{inθ} / (b + c e^{iθ})` is `w ^ n * (b + c w)⁻¹` at `w = e^{iθ}`. -/
+/-- On the unit circle, $`e^{in\theta} / (b + c e^{i\theta})` is $`w^n (b + c w)^{-1}` at
+$`w = e^{i\theta}`. -/
 private theorem exp_div_add_eq (b c : ℂ) (n : ℤ) (θ : ℝ) :
     exp (n * θ * I) / (b + c * exp (θ * I)) =
       circleMap 0 1 θ ^ n * (b + c * circleMap 0 1 θ)⁻¹ := by
   rw [circleMap_zero, ofReal_one, one_mul, div_eq_mul_inv, mul_assoc, exp_intCast_mul]
 
-/-- For `‖c‖ < ‖b‖` and `n ≥ 1`, `∫₀^{2π} e^{inθ} / (b + c e^{iθ}) dθ = 0`. -/
+/-- For $`\|c\| < \|b\|` and $`n \ge 1`,
+$`\int_0^{2\pi} e^{in\theta} / (b + c e^{i\theta}) \, d\theta = 0`. -/
 theorem integral_exp_div_add_of_norm_lt_of_pos {b c : ℂ} (hcb : ‖c‖ < ‖b‖) {n : ℤ}
     (hn : 0 < n) :
     ∫ θ in (0 : ℝ)..2 * π, exp (n * θ * I) / (b + c * exp (θ * I)) = 0 := by
   simp_rw [exp_div_add_eq]
   simpa using (diffContOnCl_inv_add hcb).intervalIntegral_circleMap_zpow_smul_eq_zero zero_le_one hn
 
-/-- For `‖c‖ < ‖b‖` and `n ≤ 0`, `∫₀^{2π} e^{inθ} / (b + c e^{iθ}) dθ = 2π (-c)^{-n} b^{n-1}`. -/
+/-- For $`\|c\| < \|b\|` and $`n \le 0`,
+$`\int_0^{2\pi} e^{in\theta} / (b + c e^{i\theta}) \, d\theta = 2\pi (-c)^{-n} b^{n-1}`. -/
 theorem integral_exp_div_add_of_norm_lt_of_nonpos {b c : ℂ} (hcb : ‖c‖ < ‖b‖) {n : ℤ}
     (hn : n ≤ 0) :
     ∫ θ in (0 : ℝ)..2 * π, exp (n * θ * I) / (b + c * exp (θ * I)) =
@@ -115,13 +127,14 @@ theorem integral_exp_div_add_of_norm_lt_of_nonpos {b c : ℂ} (hcb : ‖c‖ < �
     · have h1q : 1 - -c * z / b = (b + c * z) / b := by field_simp; ring
       rw [h1q, inv_div, mul_div_assoc', inv_mul_cancel₀ hb, one_div]
 
-/-- The integrand `e^{inθ} / (b + c e^{iθ})` has period `2π`. -/
+/-- The integrand $`e^{in\theta} / (b + c e^{i\theta})` has period $`2\pi`. -/
 private theorem periodic_exp_div_add (b c : ℂ) (n : ℤ) :
     Function.Periodic (fun θ : ℝ => exp (n * θ * I) / (b + c * exp (θ * I))) (2 * π) := by
   simp_rw [exp_div_add_eq]
   exact (periodic_circleMap 0 1).comp fun w => w ^ n * (b + c * w)⁻¹
 
-/-- The substitution `θ ↦ -θ` exchanges `b` and `c` and sends `n` to `1 - n`. -/
+/-- The substitution $`\theta \mapsto -\theta` exchanges {lean}`b` and {lean}`c` and sends {lean}`n`
+to $`1 - n`. -/
 private theorem integral_exp_div_add_swap (b c : ℂ) (n : ℤ) :
     ∫ θ in (0 : ℝ)..2 * π, exp (n * θ * I) / (b + c * exp (θ * I)) =
       ∫ θ in (0 : ℝ)..2 * π, exp ((1 - n : ℤ) * θ * I) / (c + b * exp (θ * I)) := by
@@ -151,14 +164,16 @@ private theorem integral_exp_div_add_swap (b c : ℂ) (n : ℤ) :
     field_simp
     rw [add_comm (b * _) c, div_self h]
 
-/-- For `‖b‖ < ‖c‖` and `n ≤ 0`, `∫₀^{2π} e^{inθ} / (b + c e^{iθ}) dθ = 0`. -/
+/-- For $`\|b\| < \|c\|` and $`n \le 0`,
+$`\int_0^{2\pi} e^{in\theta} / (b + c e^{i\theta}) \, d\theta = 0`. -/
 theorem integral_exp_div_add_of_lt_norm_of_nonpos {b c : ℂ} (hbc : ‖b‖ < ‖c‖) {n : ℤ}
     (hn : n ≤ 0) :
     ∫ θ in (0 : ℝ)..2 * π, exp (n * θ * I) / (b + c * exp (θ * I)) = 0 := by
   rw [integral_exp_div_add_swap]
   exact integral_exp_div_add_of_norm_lt_of_pos hbc (by omega)
 
-/-- For `‖b‖ < ‖c‖` and `n ≥ 1`, `∫₀^{2π} e^{inθ} / (b + c e^{iθ}) dθ = 2π (-b)^{n-1} c^{-n}`. -/
+/-- For $`\|b\| < \|c\|` and $`n \ge 1`,
+$`\int_0^{2\pi} e^{in\theta} / (b + c e^{i\theta}) \, d\theta = 2\pi (-b)^{n-1} c^{-n}`. -/
 theorem integral_exp_div_add_of_lt_norm_of_pos {b c : ℂ} (hbc : ‖b‖ < ‖c‖) {n : ℤ}
     (hn : 0 < n) :
     ∫ θ in (0 : ℝ)..2 * π, exp (n * θ * I) / (b + c * exp (θ * I)) =
@@ -167,7 +182,7 @@ theorem integral_exp_div_add_of_lt_norm_of_pos {b c : ℂ} (hbc : ‖b‖ < ‖c
   congr 2 <;> ring_nf
 
 
-/-- For `‖c‖ < ‖b‖`, `∫₀^{2π} 1 / (b + c e^{−iθ}) dθ = 2π / b`. -/
+/-- For $`\|c\| < \|b\|`, $`\int_0^{2\pi} 1 / (b + c e^{-i\theta}) \, d\theta = 2\pi / b`. -/
 theorem integral_inv_add_mul_exp_neg {b c : ℂ} (hcb : ‖c‖ < ‖b‖) :
     ∫ θ in (0 : ℝ)..2 * π, (b + c * exp (-(θ * I)))⁻¹ = 2 * π / b := by
   have h := integral_exp_div_add_of_norm_lt_of_nonpos hcb (n := 0) le_rfl

@@ -10,74 +10,87 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.LineDeriv
 import TauCeti.Analysis.Distribution.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal Sobolev elliptic regularity for constant-coefficient operators
 
-Let `P = ∑ i ∈ t, c i ∂^(m i)` be a linear differential operator with complex constant
-coefficients `c i` and iterated directional derivatives `∂^(m i)` of orders `k i ≤ M`, acting on
-complex distributions `T` on an open subset `Ω` of a finite-dimensional real inner product space.
-A differential operator of order `M` costs at most `M` orders of microlocal Sobolev regularity,
-`WF_s(P T) ⊆ WF_(s + M)(T)`
-(`Distribution.sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`). This file
-proves that at a noncharacteristic covector nothing more is lost:
+Let $`P = \sum_{i \in t} c(i) \partial^{m(i)}` be a linear differential operator with complex
+constant coefficients $`c(i)` and iterated directional derivatives $`\partial^{m(i)}` of orders
+$`k i \le M`, acting on complex distributions $`T` on an open subset $`\Omega` of a
+finite-dimensional real inner product space. A differential operator of order $`M` costs at most
+$`M` orders of microlocal Sobolev regularity,
+$`\operatorname{WF}_s(P T) \subseteq \operatorname{WF}_{s + M}(T)`
+({name}`Distribution.sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`). This
+file proves that at a noncharacteristic covector nothing more is lost:
 
-`WF_(s + M)(T) ⊆ WF_s(P T) ∪ Char(P)`
+$`\operatorname{WF}_{s + M}(T) \subseteq \operatorname{WF}_s(P T) \cup \operatorname{Char}(P)`
 
-(`Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union`),
-for every real `s` and every distribution `T`, where `Char(P)` is the set
-`TauCeti.constCoeffCharacteristicSet t c m M` of covectors `ξ ≠ 0` at which the principal symbol
-vanishes. So `P T` is microlocally `H^s` at a noncharacteristic `(x, ξ)` exactly when `T` is
-microlocally `H^(s + M)` there, and an elliptic operator shifts the `H^s` wave front set exactly
-by its order: `WF_s(P T) = WF_(s + M)(T)`. For the Laplacian this is
-`WF_s(Δ T) = WF_(s + 2)(T)` (`Distribution.sobolevWaveFrontSet_laplacianCLM`). Projecting to
-the base gives local elliptic regularity `P T ∈ H^s_loc ⇒ T ∈ H^(s + M)_loc` on open subsets
-of `E`, for distributions of arbitrary order. This is the `H^s` refinement of
-`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_iteratedLineDerivOp_union`.
+({forward}`Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union`),
+for every real $`s` and every distribution $`T`, where $`\operatorname{Char}(P)` is the set
+{name}`TauCeti.constCoeffCharacteristicSet` applied to $`t`, $`c`, $`m` and $`M` of covectors
+$`\xi \ne 0` at which the principal symbol vanishes. So $`P T` is microlocally $`H^s` at a
+noncharacteristic $`(x, \xi)` exactly when $`T` is microlocally $`H^{s + M}` there, and an elliptic
+operator shifts the $`H^s` wave front set exactly by its order:
+$`\operatorname{WF}_s(P T) = \operatorname{WF}_{s + M}(T)`. For the Laplacian this is
+$`\operatorname{WF}_s(\Delta T) = \operatorname{WF}_{s + 2}(T)`
+({forward}`Distribution.sobolevWaveFrontSet_laplacianCLM`). Projecting to the base gives local
+elliptic regularity $`P T \in H^s_{\mathrm{loc}} \Rightarrow T \in H^{s + M}_{\mathrm{loc}}` on open
+subsets of $`E`, for distributions of arbitrary order. This is the $`H^s` refinement of
+{name}`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_iteratedLineDerivOp_union`.
 
 ## The argument
 
-Write `L(T, φ)(η) = T (φ e_η)` for the localized Fourier transform and
-`p(η) = ∑ i ∈ t, c i ∏ₗ 2πi ⟪m i l, η⟫` for the full symbol of `P` in the frequency variable of
-Mathlib's Fourier transform. Moving the derivatives onto the cutoff gives
+Write $`L(T, \varphi)(\eta) = T(\varphi e_\eta)` for the localized Fourier transform and
+$`p(\eta) = \sum_{i \in t} c(i) \prod_l 2\pi i \langle m(i)(l), \eta\rangle` for the full symbol of
+$`P` in the frequency variable of Mathlib's Fourier transform. Moving the derivatives onto the
+cutoff gives
 
-`p(η) L(T, φ)(η) = L(P T, φ)(η) - ∑ i ∈ t, c i D_i(η)`,
+$`p(\eta) L(T, \varphi)(\eta) = L(P T, \varphi)(\eta) - \sum_{i \in t} c(i) D_i(\eta)`,
 
-where `D_i = L(∂^(m i) T, φ) - (∏ₗ 2πi ⟪m i l, η⟫) L(T, φ)` is one order more regular than
-`∂^(m i) T`
-(`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp_sub_prod_mul`).
-Since the coefficients are constant, the same cutoff `φ` appears on both sides. Near a
-noncharacteristic `ξ`, `|p(η)| ≥ c (1 + ‖η‖) ^ M` on an open cone `Γ` outside a ball
-(`TauCeti.exists_mul_one_add_norm_pow_le_norm_sum_mul_prod`). Dividing by `p(η)` there shows: if
-the weighted localized Fourier transforms of `T` are square integrable on `Γ` with weight
-`⟨η⟩ ^ r`, uniformly over the cutoffs supported near `x`, then they are with weight
-`⟨η⟩ ^ min (r + 1) (s + M)`. Every distribution is `H^r` near `x` for some `r`
-(`Distribution.exists_forall_isLocallySobolevAt`), so finitely many steps reach `s + M`.
+where
+$`D_i = L(\partial^{m(i)} T, \varphi) - \left(\prod_l 2\pi i \langle m(i)(l), \eta\rangle\right) L(T, \varphi)`
+is one order more regular than $`\partial^{m(i)} T`
+({name}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp_sub_prod_mul`).
+Since the coefficients are constant, the same cutoff $`\varphi` appears on both sides. Near a
+noncharacteristic $`\xi`, $`|p(\eta)| \ge c (1 + \|\eta\|)^M` on an open cone $`\Gamma` outside a
+ball ({name}`TauCeti.exists_mul_one_add_norm_pow_le_norm_sum_mul_prod`). Dividing by $`p(\eta)`
+there shows: if the weighted localized Fourier transforms of $`T` are square integrable on $`\Gamma`
+with weight $`\langle\eta\rangle^r`, uniformly over the cutoffs supported near $`x`, then they are
+with weight $`\langle\eta\rangle^{\min(r + 1, s + M)}`. Every distribution is $`H^r` near $`x` for
+some $`r` ({name}`Distribution.exists_forall_isLocallySobolevAt`), so finitely many steps reach
+$`s + M`.
 
 ## Main results
 
-* `Distribution.IsMicrolocallySobolevAt.of_sum_smul_iteratedLineDerivOp`: if `P T` is microlocally
-  `H^s` at `(x, ξ)` and the principal symbol does not vanish at `ξ`, then `T` is microlocally
-  `H^(s + M)` there.
-* `Distribution.isMicrolocallySobolevAt_sum_smul_iteratedLineDerivOp_iff`: at a noncharacteristic
-  `ξ`, `P T` is microlocally `H^s` exactly when `T` is microlocally `H^(s + M)`.
-* `Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union`:
-  `WF_(s + M)(T) ⊆ WF_s(P T) ∪ Char(P)`.
-* `Distribution.sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`: an elliptic
-  operator satisfies `WF_s(P T) = WF_(s + M)(T)`.
-* `Distribution.sobolevSingularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`: an
-  elliptic operator satisfies `singsupp_s(P T) = singsupp_(s + M)(T)`.
-* `Distribution.IsLocallySobolevAt.of_sum_smul_iteratedLineDerivOp`: **local elliptic
-  regularity**, if `P` is elliptic and `P T` is `H^s` near `x`, then `T` is `H^(s + M)` near `x`.
-* `Distribution.isLocallySobolevAt_sum_smul_iteratedLineDerivOp_iff`: for elliptic `P`, `P T` is
-  `H^s` near `x` exactly when `T` is `H^(s + M)` near `x`.
-* `Distribution.sobolevWaveFrontSet_laplacianCLM`: `WF_s(Δ T) = WF_(s + 2)(T)`.
+* {forward}`Distribution.IsMicrolocallySobolevAt.of_sum_smul_iteratedLineDerivOp`: if $`P T` is
+  microlocally $`H^s` at $`(x, \xi)` and the principal symbol does not vanish at $`\xi`, then $`T`
+  is microlocally $`H^{s + M}` there.
+* {forward}`Distribution.isMicrolocallySobolevAt_sum_smul_iteratedLineDerivOp_iff`: at a
+  noncharacteristic $`\xi`, $`P T` is microlocally $`H^s` exactly when $`T` is microlocally
+  $`H^{s + M}`.
+* {forward}`Distribution.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union`:
+  $`\operatorname{WF}_{s + M}(T) \subseteq \operatorname{WF}_s(P T) \cup \operatorname{Char}(P)`.
+* {forward}`Distribution.sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`: an
+  elliptic operator satisfies $`\operatorname{WF}_s(P T) = \operatorname{WF}_{s + M}(T)`.
+* {forward}`Distribution.sobolevSingularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero`: an
+  elliptic operator satisfies
+  $`\operatorname{singsupp}_s(P T) = \operatorname{singsupp}_{s + M}(T)`.
+* {forward}`Distribution.IsLocallySobolevAt.of_sum_smul_iteratedLineDerivOp`: *local elliptic
+  regularity*, if $`P` is elliptic and $`P T` is $`H^s` near $`x`, then $`T` is $`H^{s + M}` near
+  $`x`.
+* {forward}`Distribution.isLocallySobolevAt_sum_smul_iteratedLineDerivOp_iff`: for elliptic $`P`,
+  $`P T` is $`H^s` near $`x` exactly when $`T` is $`H^{s + M}` near $`x`.
+* {forward}`Distribution.sobolevWaveFrontSet_laplacianCLM`:
+  $`\operatorname{WF}_s(\Delta T) = \operatorname{WF}_{s + 2}(T)`.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set and microlocal elliptic regularity on the Sobolev scale).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set and microlocal elliptic regularity on the Sobolev scale).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.3.1.
 -/
 
@@ -96,12 +109,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Division by the symbol at a high frequency.** Let `P = ∑ i ∈ t, c i ∂^(m i)` have orders at
-most `M`, and let its full symbol `p(η) = ∑ i ∈ t, c i ∏ₗ 2πi ⟪m i l, η⟫` satisfy
-`c' (1 + ‖η‖) ^ M ≤ |p(η)|` at the frequency `η`. Then for `u ≤ r + 1` and `u ≤ s + M`,
-`⟨η⟩ ^ u |L(T, φ)(η)|` is at most `c'⁻¹` times `⟨η⟩ ^ s |L(P T, φ)(η)|` plus the sum of
-`|c i| ⟨η⟩ ^ (r - k i + 1) |D_i(η)|`, where
-`D_i = L(∂^(m i) T, φ) - (∏ₗ 2πi ⟪m i l, η⟫) L(T, φ)`. -/
+/-- *Division by the symbol at a high frequency.* Let $`P = \sum_{i \in t} c(i) \partial^{m(i)}`
+have orders at most {lean}`M`, and let its full symbol
+$`p(\eta) = \sum_{i \in t} c(i) \prod_l 2\pi i \langle m(i)(l), \eta\rangle` satisfy
+$`c' (1 + \|\eta\|)^M \le |p(\eta)|` at the frequency {lean}`η`. Then for $`u \le r + 1` and
+$`u \le s + M`, $`\langle\eta\rangle^u |L(T, \varphi)(\eta)|` is at most $`c'^{-1}` times
+$`\langle\eta\rangle^s |L(P T, \varphi)(\eta)|` plus the sum of
+$`|c i| \langle\eta\rangle^{r - k i + 1} |D_i(\eta)|`, where
+$`D_i = L(\partial^{m(i)} T, \varphi) - \left(\prod_l 2\pi i \langle m(i)(l), \eta\rangle\right) L(T, \varphi)`.
+-/
 private theorem one_add_norm_sq_rpow_mul_norm_localFourier_le {ι : Type*} {t : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
     (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {η : E} {c' : ℝ} (hc' : 0 < c')
@@ -161,11 +177,12 @@ private theorem one_add_norm_sq_rpow_mul_norm_localFourier_le {ι : Type*} {t : 
         · ring
         · exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- **One step of the regularity induction.** Let `P = ∑ i ∈ t, c i ∂^(m i)` have orders at most
-`M`, and let its full symbol be bounded below by `c' (1 + ‖η‖) ^ M` for `η ∈ Γ` with `R ≤ ‖η‖`.
-If, for the cutoffs supported in `U`, the localized Fourier transforms of `T` are square integrable
-on `Γ` with the weight `⟨η⟩ ^ r` and those of `P T` with the weight `⟨η⟩ ^ s`, then those of `T`
-are with the weight `⟨η⟩ ^ min (r + 1) (s + M)`. -/
+/-- *One step of the regularity induction.* Let $`P = \sum_{i \in t} c(i) \partial^{m(i)}` have
+orders at most {lean}`M`, and let its full symbol be bounded below by $`c' (1 + \|\eta\|)^M` for
+$`\eta \in \Gamma` with $`R \le \|\eta\|`. If, for the cutoffs supported in {lean}`U`, the localized
+Fourier transforms of {lean}`T` are square integrable on {lean}`Γ` with the weight
+$`\langle\eta\rangle^r` and those of $`P T` with the weight $`\langle\eta\rangle^s`, then those of
+{lean}`T` are with the weight $`\langle\eta\rangle^{\min(r + 1, s + M)}`. -/
 private theorem memLp_one_add_norm_sq_rpow_smul_localFourier_min {ι : Type*} {t : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
     {T : 𝓓'(Ω, ℂ)} {U Γ : Set E} (hΓ : MeasurableSet Γ) {R c' : ℝ} (hc' : 0 < c')
@@ -218,9 +235,9 @@ private theorem memLp_one_add_norm_sq_rpow_smul_localFourier_min {ι : Type*} {t
     exact (one_add_norm_sq_rpow_mul_norm_localFourier_le hk T φ hc' (hp η hη hηR) hu₁
       (min_le_right _ _)).trans (le_add_of_nonneg_left (by positivity))
 
-/-- **The regularity induction.** Under the hypotheses of the one-step lemma, starting from the
-weight `⟨η⟩ ^ r`, `n` steps give square integrability with the weight
-`⟨η⟩ ^ min (r + n) (s + M)`. -/
+/-- *The regularity induction.* Under the hypotheses of the one-step lemma, starting from the
+weight $`\langle\eta\rangle^r`, {lean}`n` steps give square integrability with the weight
+$`\langle\eta\rangle^{\min(r + n, s + M)}`. -/
 private theorem memLp_one_add_norm_sq_rpow_smul_localFourier_min_add {ι : Type*}
     {t : Finset ι} {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ}
     (hk : ∀ i ∈ t, k i ≤ M) {T : 𝓓'(Ω, ℂ)} {U Γ : Set E} (hΓ : MeasurableSet Γ) {R c' : ℝ}
@@ -249,10 +266,12 @@ private theorem memLp_one_add_norm_sq_rpow_smul_localFourier_min_add {ι : Type*
     · rw [min_eq_right h]
       exact (min_le_right _ _).trans (by linarith)
 
-/-- **Microlocal Sobolev elliptic regularity for constant-coefficient operators.** Let
-`P = ∑ i ∈ t, c i ∂^(m i)` have orders `k i ≤ M`, and let `ξ` be noncharacteristic for `P`: the
-principal symbol `constCoeffPrincipalSymbol t c m M` does not vanish at `ξ`. If `P T` is
-microlocally `H^s` at `(x, ξ)`, then `T` is microlocally `H^(s + M)` there. -/
+/-- *Microlocal Sobolev elliptic regularity for constant-coefficient operators.* Let
+$`P = \sum_{i \in t} c(i) \partial^{m(i)}` have orders $`k i \le M`, and let {lean}`ξ` be
+noncharacteristic for $`P`: the principal symbol {lean}`constCoeffPrincipalSymbol t c m M` does not
+vanish at {lean}`ξ`. If $`P T` is microlocally $`H^s` at $`(x, \xi)`, then {lean}`T` is microlocally
+$`H^{s + M}` there.
+-/
 theorem IsMicrolocallySobolevAt.of_sum_smul_iteratedLineDerivOp {ι : Type*} {t : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
     {T : 𝓓'(Ω, ℂ)} {s : ℝ} {x ξ : E}
@@ -289,8 +308,9 @@ theorem IsMicrolocallySobolevAt.of_sum_smul_iteratedLineDerivOp {ι : Type*} {t 
     (hΓ₁.inter hΓ₂).measurableSet hc' (fun η hη hR ↦ hp 0 (mem_univ _) η hη.2 hR) hT hPT
     ⌈s + M - r⌉₊ hψ
 
-/-- At a noncharacteristic covector `(x, ξ)` of `P = ∑ i ∈ t, c i ∂^(m i)`, with orders
-`k i ≤ M`, `P T` is microlocally `H^s` exactly when `T` is microlocally `H^(s + M)`. -/
+/-- At a noncharacteristic covector $`(x, \xi)` of $`P = \sum_{i \in t} c(i) \partial^{m(i)}`, with
+orders $`k i \le M`, $`P T` is microlocally $`H^s` exactly when {lean}`T` is microlocally
+$`H^{s + M}`. -/
 theorem isMicrolocallySobolevAt_sum_smul_iteratedLineDerivOp_iff {ι : Type*} {t : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
     {T : 𝓓'(Ω, ℂ)} {s : ℝ} {x ξ : E} (hξ : constCoeffPrincipalSymbol t c m M ξ ≠ 0) :
@@ -300,10 +320,11 @@ theorem isMicrolocallySobolevAt_sum_smul_iteratedLineDerivOp_iff {ι : Type*} {t
   simpa using h.sum_smul_smulLeftCLM_iteratedLineDerivOp t c (g := fun _ _ ↦ 1)
     (fun _ ↦ contDiff_const) m hk
 
-/-- **Microlocal Sobolev elliptic regularity for constant-coefficient operators**:
-`WF_(s + M)(T) ⊆ WF_s(P T) ∪ Char(P)` for `P = ∑ i ∈ t, c i ∂^(m i)` with orders `k i ≤ M`, where
-`Char(P) = constCoeffCharacteristicSet t c m M` is the set of `(x, ξ)` with `ξ ≠ 0` at which the
-principal symbol vanishes. -/
+/-- *Microlocal Sobolev elliptic regularity for constant-coefficient operators*:
+$`\operatorname{WF}_{s + M}(T) \subseteq \operatorname{WF}_s(P T) \cup \operatorname{Char}(P)` for
+$`P = \sum_{i \in t} c(i) \partial^{m(i)}` with orders $`k i \le M`, where $`\operatorname{Char}(P)`
+= {lean}`constCoeffCharacteristicSet t c m M` is the set of $`(x, \xi)` with $`\xi \ne 0` at which
+the principal symbol vanishes. -/
 theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_union
     {ι : Type*} (s : ℝ) (t : Finset ι) (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ}
     (hk : ∀ i ∈ t, k i ≤ M) (T : 𝓓'(Ω, ℂ)) :
@@ -316,9 +337,9 @@ theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sum_smul_iteratedLineDeri
   exact hT (IsMicrolocallySobolevAt.of_sum_smul_iteratedLineDerivOp hk
     (by simpa [hx, hξ] using h.1) fun h0 ↦ h.2 ⟨hξ, h0⟩)
 
-/-- **An elliptic constant-coefficient operator shifts the `H^s` wave front set by its order.** If
-the principal symbol of `P = ∑ i ∈ t, c i ∂^(m i)` of order `M` vanishes at no `ξ ≠ 0`, then
-`WF_s(P T) = WF_(s + M)(T)`. -/
+/-- *An elliptic constant-coefficient operator shifts the $`H^s` wave front set by its order.* If
+the principal symbol of $`P = \sum_{i \in t} c(i) \partial^{m(i)}` of order {lean}`M` vanishes at no
+$`\xi \ne 0`, then $`\operatorname{WF}_s(P T) = \operatorname{WF}_{s + M}(T)`. -/
 theorem sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero {ι : Type*} (s : ℝ)
     (t : Finset ι) (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ}
     (hk : ∀ i ∈ t, k i ≤ M) (hσ : ∀ ξ : E, ξ ≠ 0 → constCoeffPrincipalSymbol t c m M ξ ≠ 0)
@@ -331,9 +352,9 @@ theorem sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero {ι :
     hk (hσ ξ hξ)).2 h')⟩, fun ⟨hξ, h⟩ ↦ ⟨hξ, fun h' ↦
       h ((isMicrolocallySobolevAt_sum_smul_iteratedLineDerivOp_iff hk (hσ ξ hξ)).1 h')⟩⟩
 
-/-- **An elliptic constant-coefficient operator shifts the `H^s` singular support by its
-order.** If the principal symbol of `P = ∑ i ∈ t, c i ∂^(m i)` of order `M` vanishes at no
-`ξ ≠ 0`, then `P T` is `H^s` near exactly the points near which `T` is `H^(s + M)`. -/
+/-- *An elliptic constant-coefficient operator shifts the $`H^s` singular support by its order.* If
+the principal symbol of $`P = \sum_{i \in t} c(i) \partial^{m(i)}` of order {lean}`M` vanishes at no
+$`\xi \ne 0`, then $`P T` is $`H^s` near exactly the points near which {lean}`T` is $`H^{s + M}`. -/
 theorem sobolevSingularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero {ι : Type*}
     (s : ℝ) (t : Finset ι) (c : ι → ℂ) {k : ι → ℕ} (m : ∀ i, Fin (k i) → E) {M : ℕ}
     (hk : ∀ i ∈ t, k i ≤ M) (hσ : ∀ ξ : E, ξ ≠ 0 → constCoeffPrincipalSymbol t c m M ξ ≠ 0)
@@ -342,9 +363,10 @@ theorem sobolevSingularSupport_sum_smul_iteratedLineDerivOp_of_forall_ne_zero {�
   rw [← fst_image_sobolevWaveFrontSet, ← fst_image_sobolevWaveFrontSet,
     sobolevWaveFrontSet_sum_smul_iteratedLineDerivOp_of_forall_ne_zero s t c m hk hσ]
 
-/-- **Local elliptic regularity for constant-coefficient operators**:
-`P T ∈ H^s_loc ⇒ T ∈ H^(s + M)_loc`. If the principal symbol of `P = ∑ i ∈ t, c i ∂^(m i)` of
-order `M` vanishes at no `ξ ≠ 0` and `P T` is `H^s` near `x`, then `T` is `H^(s + M)` near `x`. -/
+/-- *Local elliptic regularity for constant-coefficient operators*:
+$`P T \in H^s_{\mathrm{loc}} \Rightarrow T \in H^{s + M}_{\mathrm{loc}}`. If the principal symbol of
+$`P = \sum_{i \in t} c(i) \partial^{m(i)}` of order {lean}`M` vanishes at no $`\xi \ne 0` and $`P T`
+is $`H^s` near {lean}`x`, then {lean}`T` is $`H^{s + M}` near {lean}`x`. -/
 theorem IsLocallySobolevAt.of_sum_smul_iteratedLineDerivOp {ι : Type*} {t : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
     (hσ : ∀ ξ : E, ξ ≠ 0 → constCoeffPrincipalSymbol t c m M ξ ≠ 0) {T : 𝓓'(Ω, ℂ)} {s : ℝ}
@@ -353,8 +375,9 @@ theorem IsLocallySobolevAt.of_sum_smul_iteratedLineDerivOp {ι : Type*} {t : Fin
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt hP.mem).2 fun ξ hξ ↦
     (hP.isMicrolocallySobolevAt ξ).of_sum_smul_iteratedLineDerivOp hk (hσ ξ hξ)
 
-/-- If the principal symbol of `P = ∑ i ∈ t, c i ∂^(m i)` of order `M` vanishes at no `ξ ≠ 0`,
-then `P T` is `H^s` near `x` exactly when `T` is `H^(s + M)` near `x`. -/
+/-- If the principal symbol of $`P = \sum_{i \in t} c(i) \partial^{m(i)}` of order {lean}`M`
+vanishes at no $`\xi \ne 0`, then $`P T` is $`H^s` near {lean}`x` exactly when {lean}`T` is
+$`H^{s + M}` near {lean}`x`. -/
 theorem isLocallySobolevAt_sum_smul_iteratedLineDerivOp_iff {ι : Type*} {t : Finset ι}
     {c : ι → ℂ} {k : ι → ℕ} {m : ∀ i, Fin (k i) → E} {M : ℕ} (hk : ∀ i ∈ t, k i ≤ M)
     (hσ : ∀ ξ : E, ξ ≠ 0 → constCoeffPrincipalSymbol t c m M ξ ≠ 0) {T : 𝓓'(Ω, ℂ)} {s : ℝ}
@@ -364,8 +387,9 @@ theorem isLocallySobolevAt_sum_smul_iteratedLineDerivOp_iff {ι : Type*} {t : Fi
   simpa using h.sum_smul_smulLeftCLM_iteratedLineDerivOp t c (g := fun _ _ ↦ 1)
     (fun _ ↦ contDiff_const) m hk
 
-/-- **The Laplacian shifts the `H^s` wave front set by two.** The Laplacian
-`Δ = LineDeriv.laplacianCLM ℝ E 𝓓'(Ω, ℂ)` satisfies `WF_s(Δ T) = WF_(s + 2)(T)`. -/
+/-- *The Laplacian shifts the $`H^s` wave front set by two.* The Laplacian $`\Delta` =
+{lean}`LineDeriv.laplacianCLM ℝ E 𝓓'(Ω, ℂ)` satisfies
+$`\operatorname{WF}_s(\Delta T) = \operatorname{WF}_{s + 2}(T)`. -/
 @[simp]
 theorem sobolevWaveFrontSet_laplacianCLM (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (laplacianCLM ℝ E 𝓓'(Ω, ℂ) T).sobolevWaveFrontSet s = T.sobolevWaveFrontSet (s + 2) := by

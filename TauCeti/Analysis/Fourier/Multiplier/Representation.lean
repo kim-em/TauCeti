@@ -13,10 +13,12 @@ import TauCeti.Analysis.Fourier.IntegrableUniqueness
 import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Representation
 
+set_option doc.verso true
+
 /-!
 # Representing scalar L¹ Fourier multipliers by complex measures
 
-Every scalar symbol defining a bounded Fourier multiplier on `L¹` with a nonzero complex
+Every scalar symbol defining a bounded Fourier multiplier on $`L^1` with a nonzero complex
 Banach fibre is almost everywhere the Fourier–Stieltjes transform of a unique finite complex
 measure. The measure has regular variation bounded by any admissible multiplier constant.
 
@@ -27,7 +29,7 @@ including at atoms and for singular measures. No continuity of the original symb
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

@@ -10,13 +10,15 @@ public import TauCeti.Analysis.Fourier.Multiplier.Randomized
 import TauCeti.Analysis.Fourier.FinsetSum
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Randomized rectangular frequency projections
 
-A line Hilbert multiplier bound `C` controls finite sums of arbitrary rectangular frequency
-projections, randomized by independent uniform phases, with constant `C^d`. The rectangles
+A line Hilbert multiplier bound $`C` controls finite sums of arbitrary rectangular frequency
+projections, randomized by independent uniform phases, with constant $`C^d`. The rectangles
 may overlap, have unrelated side lengths, or be empty. The estimate holds on the full inverse
-Fourier core, for arbitrary complex Banach fibres and `1 ≤ p ≤ ∞`.
+Fourier core, for arbitrary complex Banach fibres and $`1 \le p \le \infty`.
 
 The constant is independent of the number of rectangles. These family estimates allow
 rectangular projections to localize randomized frequency decompositions and mixed derivatives
@@ -25,7 +27,7 @@ translations of the tensor Hilbert symbol retain its randomized bound.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.5.
 -/
 

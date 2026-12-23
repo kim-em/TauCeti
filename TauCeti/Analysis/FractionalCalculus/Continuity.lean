@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Analysis.MellinTransform.FractionalIntegral
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and the elementary bound of the Riemann–Liouville integral
 
 For the Riemann–Liouville fractional integral
-`I^μ f(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) f(t) dt` (`TauCeti.fractionalIntegral`), the substitution
-`t = x - x v` gives `I^μ f(x) = x^μ Γ(μ)⁻¹ ∫₀¹ v^(μ - 1) f(x - x v) dv` for `x ≥ 0`. The kernel
-`v^(μ - 1)` no longer depends on `x`, so for `μ > 0` dominated convergence with the integrable
-majorant `M v^(μ - 1)` gives the continuity of `I^μ f`, and the same majorant, with
-`∫₀¹ v^(μ - 1) dv = 1/μ` and `μ Γ(μ) = Γ(μ + 1)`, gives the bound `M x^μ / Γ(μ + 1)`. The bound is
-attained by `f = 1`.
+$`I^{\mu} f(x) = \Gamma(\mu)^{-1} \int_0^x (x - t)^{\mu - 1} f(t)\, dt`
+({name}`TauCeti.fractionalIntegral`), the substitution $`t = x - x v` gives
+$`I^{\mu} f(x) = x^{\mu} \Gamma(\mu)^{-1} \int_0^1 v^{\mu - 1} f(x - x v)\, dv` for $`x \ge 0`. The
+kernel $`v^{\mu - 1}` no longer depends on $`x`, so for $`\mu > 0` dominated convergence with the
+integrable majorant $`M v^{\mu - 1}` gives the continuity of $`I^{\mu} f`, and the same majorant,
+with $`\int_0^1 v^{\mu - 1}\, dv = 1/\mu` and $`\mu \Gamma(\mu) = \Gamma(\mu + 1)`, gives the bound
+$`M x^{\mu} / \Gamma(\mu + 1)`. The bound is attained by $`f = 1`.
 
 ## Main results
 
-* `TauCeti.fractionalIntegral_eq_rpow_smul_integral`: the substitution formula above, for every
-  `x` and every order `μ`.
-* `TauCeti.norm_fractionalIntegral_le`: for `μ > 0` and `x ≥ 0`, if `‖f‖ ≤ M` on `(0, x)`, then
-  `‖I^μ f(x)‖ ≤ M x^μ / Γ(μ + 1)`.
-* `TauCeti.continuousOn_fractionalIntegral`: for `μ ≥ 0` and `f` continuous on `[0, T]`, `I^μ f`
-  is continuous on `[0, T]` (for `μ = 0` through Mathlib's `Γ(0)⁻¹ = 0`, which makes `I^0 f`
-  vanish).
+* {forward}`TauCeti.fractionalIntegral_eq_rpow_smul_integral`: the substitution formula above, for
+  every $`x` and every order $`\mu`.
+* {forward}`TauCeti.norm_fractionalIntegral_le`: for $`\mu > 0` and $`x \ge 0`, if $`\|f\| \le M` on
+  $`(0, x)`, then $`\|I^{\mu} f(x)\| \le M x^{\mu} / \Gamma(\mu + 1)`.
+* {forward}`TauCeti.continuousOn_fractionalIntegral`: for $`\mu \ge 0` and $`f` continuous on
+  $`[0, T]`, $`I^{\mu} f` is continuous on $`[0, T]` (for $`\mu = 0` through Mathlib's
+  $`\Gamma(0)^{-1} = 0`, which makes $`I^0 f` vanish).
 
 ## References
 
-* K. Diethelm, *The Analysis of Fractional Differential Equations*, Lecture Notes in Mathematics
+* K. Diethelm, _The Analysis of Fractional Differential Equations_, Lecture Notes in Mathematics
   2004, Springer, Berlin, 2010, Theorem 2.2, p. 14, proof p. 15.
 -/
 
@@ -43,9 +47,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The substitution `t = x - x v` in the fractional integral: for every `x` and every order `μ`,
-`I^μ f(x) = x^μ Γ(μ)⁻¹ ∫₀¹ v^(μ - 1) f(x - x v) dv`. For `x < 0` both sides use Mathlib's real
-power of a negative base. -/
+/-- The substitution $`t = x - x v` in the fractional integral: for every {lean}`x` and every order
+{lean}`μ`, $`I^{\mu} f(x) = x^{\mu} \Gamma(\mu)^{-1} \int_0^1 v^{\mu - 1} f(x - x v)\, dv`. For
+$`x < 0` both sides use Mathlib's real power of a negative base. -/
 theorem fractionalIntegral_eq_rpow_smul_integral (μ : ℝ) (f : ℝ → E) (x : ℝ) :
     fractionalIntegral μ f x =
       x ^ μ • (Real.Gamma μ)⁻¹ • ∫ v in (0 : ℝ)..1, v ^ (μ - 1) • f (x - x * v) := by
@@ -73,8 +77,9 @@ theorem fractionalIntegral_eq_rpow_smul_integral (μ : ℝ) (f : ℝ → E) (x :
   congr 1
   ring
 
-/-- The elementary bound of the fractional integral: for `μ > 0` and `x ≥ 0`, if `‖f t‖ ≤ M` for
-`0 < t < x`, then `‖I^μ f(x)‖ ≤ M x^μ / Γ(μ + 1)`. No measurability of `f` is needed. -/
+/-- The elementary bound of the fractional integral: for $`\mu > 0` and $`x \ge 0`, if
+$`\|f t\| \le M` for $`0 < t < x`, then $`\|I^{\mu} f(x)\| \le M x^{\mu} / \Gamma(\mu + 1)`. No
+measurability of {lean}`f` is needed. -/
 theorem norm_fractionalIntegral_le {μ x M : ℝ} (hμ : 0 < μ) (hx : 0 ≤ x) {f : ℝ → E}
     (hf : ∀ t ∈ Ioo 0 x, ‖f t‖ ≤ M) :
     ‖fractionalIntegral μ f x‖ ≤ M * x ^ μ / Real.Gamma (μ + 1) := by
@@ -101,9 +106,9 @@ theorem norm_fractionalIntegral_le {μ x M : ℝ} (hμ : 0 < μ) (hx : 0 ≤ x) 
       ≤ x ^ μ * ((Real.Gamma μ)⁻¹ * (M / μ)) := by gcongr
     _ = M * x ^ μ / (μ * Real.Gamma μ) := by field_simp
 
-/-- The fractional integral of order `μ ≥ 0` of a function continuous on `[0, T]` is continuous
-on `[0, T]`. For `μ = 0` this holds because `I^0 f` vanishes identically, through Mathlib's
-`Γ(0)⁻¹ = 0`. -/
+/-- The fractional integral of order $`\mu \ge 0` of a function continuous on $`[0, T]` is
+continuous on $`[0, T]`. For $`\mu = 0` this holds because $`I^0 f` vanishes identically, through
+Mathlib's $`\Gamma(0)^{-1} = 0`. -/
 theorem continuousOn_fractionalIntegral {μ T : ℝ} (hμ : 0 ≤ μ) {f : ℝ → E}
     (hf : ContinuousOn f (Icc 0 T)) : ContinuousOn (fractionalIntegral μ f) (Icc 0 T) := by
   rcases hμ.eq_or_lt with rfl | hμ

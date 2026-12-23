@@ -9,27 +9,34 @@ public import TauCeti.Analysis.Fourier.Torus.Smooth
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel theorem on the torus
 
-Let `B` be a bilinear map on pairs of smooth functions on the tori `UnitAddTorus a` and
-`UnitAddTorus b`, with values in a complex Banach space `F`, which is continuous for the `C^N`
-norms: `‖B f g‖ ≤ C * M₁ * M₂` whenever `DerivBound N M₁ f` and `DerivBound N M₂ g`. This file
-proves that `B` has a unique kernel: a linear map `K` on the smooth functions on the product torus
-`UnitAddTorus (a ⊕ b)`, continuous for some `C^N'` norm, with `K (f ⊗ g) = B f g` for all smooth
-`f` and `g`. Here `(f ⊗ g)(x, y) = f x * g y` is `UnitAddTorus.tensor f g`.
+Let $`B` be a bilinear map on pairs of smooth functions on the tori {forward_lean}`UnitAddTorus a`
+and {forward_lean}`UnitAddTorus b`, with values in a complex Banach space $`F`, which is continuous
+for the $`C^N` norms: $`\|B(f, g)\| \le C \cdot M_1 \cdot M_2` whenever
+$`\operatorname{DerivBound}(N, M_1, f)` and $`\operatorname{DerivBound}(N, M_2, g)`. This file
+proves that $`B` has a unique kernel: a linear map $`K` on the smooth functions on the product torus
+{forward_lean}`UnitAddTorus (a ⊕ b)`, continuous for some $`C^{N'}` norm, with
+$`K (f \otimes g) = B f g` for all smooth $`f` and $`g`. Here
+$`(f \otimes g)(x, y) = f(x) \cdot g(y)` is {forward_lean}`UnitAddTorus.tensor f g`.
 
-The kernel `LinearMap.schwartzKernel B` is the double Fourier pairing
+The kernel {forward}`LinearMap.schwartzKernel` of $`B` is the double Fourier pairing
 
-`K h = ∑ (k, l), mFourierCoeff h (Sum.elim k l) • B (mFourier k) (mFourier l)`.
+$$`K(h) = \sum_{(k, l)} \operatorname{mFourierCoeff}(h, \operatorname{Sum.elim}(k, l))
+  \cdot B(\operatorname{mFourier}(k), \operatorname{mFourier}(l))`.
 
-Continuity of `B` bounds its values on the Fourier monomials polynomially in `(k, l)`, while the
-Fourier coefficients of a smooth `h` decay rapidly, so the series converges absolutely, with a
-bound by a `C^N'` norm of `h`. The coefficients of `f ⊗ g` are the products
-`mFourierCoeff f k * mFourierCoeff g l`, and expanding `f` and `g` in their Fourier series inside
-`B` gives `K (f ⊗ g) = B f g`. Uniqueness holds because a continuous linear map is determined by
-its values on the monomials, and `mFourier (k, l) = mFourier k ⊗ mFourier l`.
+Continuity of $`B` bounds its values on the Fourier monomials polynomially in $`(k, l)`, while the
+Fourier coefficients of a smooth $`h` decay rapidly, so the series converges absolutely, with a
+bound by a $`C^{N'}` norm of $`h`. The coefficients of $`f \otimes g` are the products
+$`\operatorname{mFourierCoeff}(f, k) \cdot \operatorname{mFourierCoeff}(g, l)`, and expanding $`f`
+and $`g` in their Fourier series inside $`B` gives $`K (f \otimes g) = B f g`. Uniqueness holds
+because a continuous linear map is determined by its values on the monomials, and
+$`\operatorname{mFourier}(k, l) = \operatorname{mFourier}(k) \otimes \operatorname{mFourier}(l)`.
 
 Smooth functions supported in a compact coordinate box are smooth functions on a torus after
 periodic extension, so this periodic statement is the local step of the Fourier-series proof of
@@ -37,24 +44,27 @@ the Schwartz kernel theorem for distributions.
 
 ## Main definitions
 
-* `UnitAddTorus.tensor f g`: the function `(x, y) ↦ f x * g y` on the product torus.
-* `LinearMap.schwartzKernel B hB`: the kernel of a continuous bilinear map `B`.
+* {forward_lean}`UnitAddTorus.tensor f g`: the function $`(x, y) \mapsto f(x) \cdot g(y)` on the
+  product torus.
+* {forward}`LinearMap.schwartzKernel` of $`B` and its continuity hypothesis hB: the kernel of a
+  continuous bilinear map $`B`.
 
 ## Main results
 
-* `UnitAddTorus.tensor_add_left`, `UnitAddTorus.tensor_smul_left` and their `right` versions:
-  `tensor` is bilinear.
-* `UnitAddTorus.tensor_mFourier`: `mFourier k ⊗ mFourier l = mFourier (k, l)`.
-* `UnitAddTorus.mFourierCoeff_tensor`: the Fourier coefficients of `f ⊗ g` are the
-  products of those of `f` and `g`.
-* `LinearMap.exists_norm_schwartzKernel_le`: the kernel is continuous for a `C^N'` norm.
-* `LinearMap.schwartzKernel_tensor`: `K (f ⊗ g) = B f g`.
-* `LinearMap.eq_schwartzKernel` and `LinearMap.existsUnique_schwartzKernel`: the kernel is the
-  unique continuous linear map with this property.
+* {forward}`UnitAddTorus.tensor_add_left`, {forward}`UnitAddTorus.tensor_smul_left` and their
+  {tactic}`right` versions: {forward (full := UnitAddTorus.tensor)}`tensor` is bilinear.
+* {forward}`UnitAddTorus.tensor_mFourier`:
+  $`\operatorname{mFourier}(k) \otimes \operatorname{mFourier}(l) = \operatorname{mFourier}(k, l)`.
+* {forward}`UnitAddTorus.mFourierCoeff_tensor`: the Fourier coefficients of $`f \otimes g` are the
+  products of those of $`f` and $`g`.
+* {forward}`LinearMap.exists_norm_schwartzKernel_le`: the kernel is continuous for a $`C^{N'}` norm.
+* {forward}`LinearMap.schwartzKernel_tensor`: $`K (f \otimes g) = B f g`.
+* {forward}`LinearMap.eq_schwartzKernel` and {forward}`LinearMap.existsUnique_schwartzKernel`: the
+  kernel is the unique continuous linear map with this property.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem, proved by Fourier series on a
   cube).
 -/
@@ -72,8 +82,8 @@ variable {a b : Type*}
 
 /-! ### Tensor products of functions on tori -/
 
-/-- The tensor product `(f ⊗ g)(x, y) = f x * g y` of functions on two tori, as a function on the
-product torus `UnitAddTorus (a ⊕ b)`. -/
+/-- The tensor product $`(f \otimes g)(x, y) = f(x) \cdot g(y)` of functions on two tori, as a
+function on the product torus {lean}`UnitAddTorus (a ⊕ b)`. -/
 def tensor (f : UnitAddTorus a → ℂ) (g : UnitAddTorus b → ℂ) : UnitAddTorus (a ⊕ b) → ℂ :=
   fun z ↦ f (fun i ↦ z (.inl i)) * g (fun i ↦ z (.inr i))
 
@@ -167,7 +177,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F
       DerivBound N M₂ (g : UnitAddTorus b → ℂ) → ‖B f g‖ ≤ C * M₁ * M₂)
 
 omit [CompleteSpace F] in
-/-- The constant in a continuity bound for `B` is nonnegative. -/
+/-- The constant in a continuity bound for {lean}`B` is nonnegative. -/
 private theorem nonneg_of_bound {C : ℝ} {N : ℕ}
     (hCN : ∀ (f : smoothFunctions a) (g : smoothFunctions b) (M₁ M₂ : ℝ),
       DerivBound N M₁ (f : UnitAddTorus a → ℂ) → DerivBound N M₂ (g : UnitAddTorus b → ℂ) →
@@ -179,7 +189,7 @@ private theorem nonneg_of_bound {C : ℝ} {N : ℕ}
   simpa using (norm_nonneg _).trans (hCN 0 0 1 1 h0 h0')
 
 omit [CompleteSpace F] in
-/-- The values of `B` on pairs of Fourier monomials grow at most polynomially. -/
+/-- The values of {lean}`B` on pairs of Fourier monomials grow at most polynomially. -/
 private theorem norm_apply_mFourierSmooth_le {C : ℝ} {N : ℕ}
     (hCN : ∀ (f : smoothFunctions a) (g : smoothFunctions b) (M₁ M₂ : ℝ),
       DerivBound N M₁ (f : UnitAddTorus a → ℂ) → DerivBound N M₂ (g : UnitAddTorus b → ℂ) →
@@ -222,9 +232,11 @@ private theorem summable_schwartzKernel (h : smoothFunctions (a ⊕ b)) :
   obtain ⟨C, N, hCN⟩ := hB
   exact summable_mFourierCoeff_smul_of_norm_le h.property (norm_apply_mFourierSmooth_le B hCN)
 
-/-- The kernel of a bilinear map `B` on smooth functions on two tori which is continuous for the
-`C^N` norms: the linear map on smooth functions on the product torus given by the double Fourier
-pairing `h ↦ ∑ (k, l), mFourierCoeff h (Sum.elim k l) • B (mFourier k) (mFourier l)`. -/
+/-- The kernel of a bilinear map {lean}`B` on smooth functions on two tori which is continuous for
+the $`C^N` norms: the linear map on smooth functions on the product torus given by the double
+Fourier pairing
+$`h \mapsto \sum_{(k, l)} \operatorname{mFourierCoeff}(h, \operatorname{Sum.elim}(k, l))
+\cdot B(\operatorname{mFourier}(k), \operatorname{mFourier}(l))`. -/
 def schwartzKernel : smoothFunctions (a ⊕ b) →ₗ[ℂ] F where
   toFun h := ∑' n, mFourierCoeff (h : UnitAddTorus (a ⊕ b) → ℂ) n •
     B (mFourierSmooth fun i ↦ n (.inl i)) (mFourierSmooth fun i ↦ n (.inr i))
@@ -244,7 +256,7 @@ theorem schwartzKernel_apply (h : smoothFunctions (a ⊕ b)) :
       B (mFourierSmooth fun i ↦ n (.inl i)) (mFourierSmooth fun i ↦ n (.inr i)) :=
   (rfl)
 
-/-- **Continuity of the kernel.** The kernel of `B` is continuous for a `C^N'` norm. -/
+/-- *Continuity of the kernel.* The kernel of {lean}`B` is continuous for a $`C^{N'}` norm. -/
 theorem exists_norm_schwartzKernel_le : ∃ (C' : ℝ) (N' : ℕ), ∀ (h : smoothFunctions (a ⊕ b)) M,
     DerivBound N' M (h : UnitAddTorus (a ⊕ b) → ℂ) → ‖schwartzKernel B hB h‖ ≤ C' * M := by
   have ⟨C, N, hCN⟩ := hB
@@ -255,8 +267,8 @@ theorem exists_norm_schwartzKernel_le : ∃ (C' : ℝ) (N' : ℕ), ∀ (h : smoo
   rw [schwartzKernel_apply]
   exact norm_tsum_mFourierCoeff_smul_le h.property (norm_apply_mFourierSmooth_le B hCN) hM
 
-/-- **The kernel theorem.** The kernel of `B` represents `B` on tensor products:
-`K (f ⊗ g) = B f g`. -/
+/-- *The kernel theorem.* The kernel of {lean}`B` represents {lean}`B` on tensor products:
+$`K (f \otimes g) = B f g`. -/
 theorem schwartzKernel_tensor (f : smoothFunctions a) (g : smoothFunctions b) :
     schwartzKernel B hB ⟨tensor f g, tensor_mem_smoothFunctions f.property g.property⟩ = B f g := by
   have ⟨C, N, hCN⟩ := hB
@@ -296,8 +308,8 @@ theorem schwartzKernel_tensor (f : smoothFunctions a) (g : smoothFunctions b) :
   congr 1 with ⟨k, l⟩
   simp [mFourierCoeff_tensor, mul_smul]
 
-/-- **Uniqueness of the kernel.** A linear map on smooth functions on the product torus, continuous
-for some `C^N` norm, which represents `B` on tensor products is the kernel of `B`. -/
+/-- *Uniqueness of the kernel.* A linear map on smooth functions on the product torus, continuous
+for some $`C^N` norm, which represents {lean}`B` on tensor products is the kernel of {lean}`B`. -/
 theorem eq_schwartzKernel {K : smoothFunctions (a ⊕ b) →ₗ[ℂ] F}
     (hK : ∃ (C : ℝ) (N : ℕ), ∀ (h : smoothFunctions (a ⊕ b)) M,
       DerivBound N M (h : UnitAddTorus (a ⊕ b) → ℂ) → ‖K h‖ ≤ C * M)
@@ -316,9 +328,9 @@ theorem eq_schwartzKernel {K : smoothFunctions (a ⊕ b) →ₗ[ℂ] F}
   rw [hn, hKB, schwartzKernel_tensor]
 
 include hB in
-/-- **The Schwartz kernel theorem on the torus.** A bilinear map on smooth functions on two tori
-which is continuous for the `C^N` norms has a unique kernel: a linear map on smooth functions on
-the product torus, continuous for some `C^N'` norm, which agrees with it on tensor products. -/
+/-- *The Schwartz kernel theorem on the torus.* A bilinear map on smooth functions on two tori
+which is continuous for the $`C^N` norms has a unique kernel: a linear map on smooth functions on
+the product torus, continuous for some $`C^{N'}` norm, which agrees with it on tensor products. -/
 theorem existsUnique_schwartzKernel : ∃! K : smoothFunctions (a ⊕ b) →ₗ[ℂ] F,
     (∃ (C : ℝ) (N : ℕ), ∀ (h : smoothFunctions (a ⊕ b)) M,
       DerivBound N M (h : UnitAddTorus (a ⊕ b) → ℂ) → ‖K h‖ ≤ C * M) ∧

@@ -16,77 +16,88 @@ public import TauCeti.RingTheory.Valuation.Pair
 import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Gauss integrals over residue classes
 
-For a subring `R` of a ring with a star operation, the class Gauss sum is
-`∫_{x₀ + g R^ι} ψ(τ b (x* J x - α)) dx`, for a chosen product measure.
-In a second countable Hausdorff topological ring with continuous star, for a
-sigma-finite measure finite on compact sets, a compact subring and a continuous
-character, the integrand is integrable and its integral varies continuously
-with the frequency `b` and norm `α`.
-Its absolute value is at most the `Measure.real` of the class, and its value at
-frequency zero is exactly that real measure: the class volume when finite, and zero
-when infinite. We also give conjugation and change-of-norm formulas.
+For a subring $`R` of a ring with a star operation, the class Gauss sum is
+$`\int_{x_0 + g R^{\iota}} \psi(\tau b (x^* J x - \alpha))\, dx`, for a chosen product measure. In a
+second countable Hausdorff topological ring with continuous star, for a sigma-finite measure finite
+on compact sets, a compact subring and a continuous character, the integrand is integrable and its
+integral varies continuously with the frequency $`b` and norm $`\alpha`. Its absolute value is at
+most the {name (full := MeasureTheory.Measure.real)}`Measure.real` of the class, and its value at
+frequency zero is exactly that real measure: the class volume when finite, and zero when infinite.
+We also give conjugation and change-of-norm formulas.
 
 The construction is useful for Fourier descriptions of local densities of hermitian
-forms. The elementary API does not require `J` to be hermitian: that hypothesis
+forms. The elementary API does not require $`J` to be hermitian: that hypothesis
 enters the differencing bound below and the density arguments built on it.
 
-Weyl differencing bounds the Gauss sum itself. Writing `|G|²` as a double integral and
-substituting `x' = x + d` with `d ∈ g R^ι`, the quadratic phase becomes, for hermitian `J` and
-skew `b`, a constant times the linear character `x ↦ ψ(b (d* J) ⬝ᵥ x)`
-(`AddChar.conj_mul_quadratic_add`). Its integral over the class vanishes as soon as it is
-nontrivial on the lattice `g R^ι` (`Subring.setIntegral_addChar_dotProduct_residueClass_eq_zero`).
-When `R` is self-dual for `ψ` and `J` has an inverse with entries in `R`, this nontriviality
-holds unless `d` lies in the lattice `g w R^ι`, where `w` measures the denominators of
-`g (star g) b`; hermitian invertibility of `J` alone does not suffice. Under these hypotheses,
-those of `Subring.norm_setIntegral_addChar_quadratic_residueClass_sq_le`, the squared absolute
-value of the class phase integral is at most the volume of `g w R^ι` times that of the class, for
-any translation-invariant, sigma-finite measure on `ι → A` that is finite on compact sets. For the
-product of normalized Haar measures this is `|G_J(g, x₀; α, b)|² ≤ |g|^#ι (|g| |w|)^#ι`
-(`Subring.norm_classGaussSum_sq_le`).
-Such bounds control the integrals over the frequencies that compute local densities of hermitian
-forms.
+Weyl differencing bounds the Gauss sum itself. Writing $`|G|^2` as a double integral and
+substituting $`x' = x + d` with $`d \in g R^{\iota}`, the quadratic phase becomes, for hermitian
+$`J` and skew $`b`, a constant times the linear character $`x \mapsto \psi(b (d^* J) \cdot x)`
+({name}`AddChar.conj_mul_quadratic_add`). Its integral over the class vanishes as soon as it is
+nontrivial on the lattice $`g R^{\iota}`
+({name}`Subring.setIntegral_addChar_dotProduct_residueClass_eq_zero`). When $`R` is self-dual for
+$`\psi` and $`J` has an inverse with entries in $`R`, this nontriviality holds unless $`d` lies in
+the lattice $`g w R^{\iota}`, where $`w` measures the denominators of
+$`g(\operatorname{star}(g), b)`; hermitian invertibility of $`J` alone does not suffice. Under these
+hypotheses, those of {forward}`Subring.norm_setIntegral_addChar_quadratic_residueClass_sq_le`, the
+squared absolute value of the class phase integral is at most the volume of $`g w R^{\iota}` times
+that of the class, for any translation-invariant, sigma-finite measure on $`\iota \to A` that is
+finite on compact sets. For the product of normalized Haar measures this is
+$`|G_J(g, x_0; \alpha, b)|^2 \le |g|^{\#\iota} (|g| |w|)^{\#\iota}`
+({forward}`Subring.norm_classGaussSum_sq_le`). Such bounds control the integrals over the
+frequencies that compute local densities of hermitian forms.
 
 Integrated over the skew frequencies, the differencing bound gives a bound by the ideal zeta sum
-`ζ_R(m) = ∑_I [R : I]^(-m)` of `R` (`Module.submoduleZeta`), uniformly in `x₀` and `α`.
-Let `R` be moreover a valuation pair in `A` (`Subring.IsValuationPair`), let `μ R = 1`, and let
-`ν` be a measure on the skew elements such that `(a, b) ↦ c a + b`, for some `c ∈ R`, carries
-`ν ⊗ ν` to `μ`. The frequencies `b` are sorted by the conductor `{c ∈ R | g (star g) b c ∈ R}`,
-which is a principal ideal `w R` because `R` is a valuation pair in `A`
-(`Subring.IsValuationPair.exists_unit_mul_mem_iff`), of index `Δ(w)⁻¹`
-(`Subring.cardQuot_span_singleton_eq_inv_distribHaarChar`). At such a frequency the Gauss sum
-has squared absolute value at most `Δ(g)^#ι (Δ(g) Δ(w))^#ι`, and the frequencies whose conductor
-contains `w R` have squared `ν`-measure at most `Δ(g)⁻² Δ(w)⁻¹`. When `2 m + 1 ≤ #ι` this gives
-`∫ |G_J(g, x₀; α, b)| dν(b) ≤ ζ_R(m) Δ(g)⁻¹ Δ(g)^#ι`
-(`Subring.lintegral_enorm_classGaussSum_le_submoduleZeta`). This is the input for bounds on the
-masses of classes on the quadrics of a hermitian form of rank at least `2 m + 1`.
+$`\zeta_R(m) = \sum_I [R : I]^{-m}` of $`R` ({name}`Module.submoduleZeta`), uniformly in $`x_0` and
+$`\alpha`. Let $`R` be moreover a valuation pair in $`A` ({name}`Subring.IsValuationPair`), let
+$`\mu R = 1`, and let $`\nu` be a measure on the skew elements such that $`(a, b) \mapsto c a + b`,
+for some $`c \in R`, carries $`\nu \otimes \nu` to $`\mu`. The frequencies $`b` are sorted by the
+conductor $`\{c \in R \mid g\, \operatorname{star}(g)\, b\, c \in R\}`, which is a principal ideal
+$`w R` because $`R` is a valuation pair in $`A`
+({name}`Subring.IsValuationPair.exists_unit_mul_mem_iff`), of index $`\Delta(w)^{-1}`
+({name}`Subring.cardQuot_span_singleton_eq_inv_distribHaarChar`). At such a frequency the Gauss sum
+has squared absolute value at most $`\Delta(g)^{\#\iota} (\Delta(g) \Delta(w))^{\#\iota}`, and the
+frequencies whose conductor contains $`w R` have squared $`\nu`-measure at most
+$`\Delta(g)^{-2} \Delta(w)^{-1}`. When $`2 m + 1 \le \#\iota` this gives
+$`\int |G_J(g, x_0; \alpha, b)|\, d\nu(b) \le \zeta_R(m) \Delta(g)^{-1} \Delta(g)^{\#\iota}`
+({forward}`Subring.lintegral_enorm_classGaussSum_le_submoduleZeta`). This is the input for bounds on
+the masses of classes on the quadrics of a hermitian form of rank at least $`2 m + 1`.
 
 ## Main results
 
-* `Subring.classGaussSum`: the quadratic Gauss integral over a class.
-* `Subring.norm_setIntegral_addChar_quadratic_residueClass_sq_le`: the Weyl differencing bound
-  for class phase integrals, by class volumes.
-* `Subring.norm_classGaussSum_sq_le`: the Weyl differencing bound for normalized Haar measure.
-* `Subring.lintegral_enorm_classGaussSum_le_submoduleZeta`: the bound of the frequency integral
-  of class Gauss sums by the ideal zeta sum of `R`.
+* {forward}`Subring.classGaussSum`: the quadratic Gauss integral over a class.
+* {forward}`Subring.norm_setIntegral_addChar_quadratic_residueClass_sq_le`: the Weyl differencing
+  bound for class phase integrals, by class volumes.
+* {forward}`Subring.norm_classGaussSum_sq_le`: the Weyl differencing bound for normalized Haar
+  measure.
+* {forward}`Subring.lintegral_enorm_classGaussSum_le_submoduleZeta`: the bound of the frequency
+  integral of class Gauss sums by the ideal zeta sum of $`R`.
 
 ## References
 
-The corresponding finite-place integral is `New.Floors.IntegralPlace.classGaussSum`, and the
-differencing bound is `New.Floors.IntegralPlace.enorm_classGaussSum_sq_le`, in
-`grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean` of
+The corresponding finite-place integral is the source's definition of the class Gauss sum, and the
+differencing bound is the source's differencing lemma for the class Gauss sum, in
+[grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean][ClassGaussSums] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC). The proof
-of the bound here follows the same plan (expand `|G|²`, substitute `x' = x + d`, use the
-vanishing of nontrivial character integrals), the classical Weyl differencing argument. The ideal
-zeta bound and its proof (sorting the frequencies by their conductor ideal, and the measure bound
-for the frequencies of one conductor) follow
-`New.Floors.IntegralPlace.lintegral_enorm_classGaussSum_le_idealZeta` and
-`New.Floors.IntegralPlace.skewMeasure_setOf_mul_mem_sq_le` in
-`grh/src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean` of the same commit.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC). The proof of the bound here follows the same plan (expand $`|G|^2`, substitute $`x' = x + d`,
+use the vanishing of nontrivial character integrals), the classical Weyl differencing argument. The
+ideal zeta bound and its proof (sorting the frequencies by their conductor ideal, and the measure
+bound for the frequencies of one conductor) follow
+the source's ideal zeta bound for the frequency integral and
+the source's measure bound for the skew frequencies in
+[grh/src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean][SemilocalDensityBounds] of the same
+commit.
+
+[ClassGaussSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SemilocalDensityBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean
 -/
 
 public section
@@ -99,8 +110,8 @@ namespace Subring
 variable {A ι : Type*} [Ring A] [Star A] [Fintype ι]
   [MeasurableSpace A]
 
-/-- The quadratic Gauss integral over `x₀ + g R^ι`, with phase
-`ψ(τ b (x* J x - α))` and product measure. -/
+/-- The quadratic Gauss integral over $`x_0 + g R^{\iota}`, with phase
+$`\psi(\tau b (x^* J x - \alpha))` and product measure. -/
 noncomputable def classGaussSum (R : Subring A) (μ : Measure A) (ψ : AddChar A Circle)
     (τ : A) (J : Matrix ι ι A) (g : Aˣ) (x₀ : ι → A) (α b : A) : ℂ :=
   ∫ x in R.residueClass g x₀,
@@ -116,14 +127,14 @@ theorem classGaussSum_def (R : Subring A) (μ : Measure A) (ψ : AddChar A Circl
 variable (R : Subring A) (μ : Measure A) (ψ : AddChar A Circle)
   (τ : A) (J : Matrix ι ι A) (g : Aˣ) (x₀ : ι → A) (α b : A)
 
-/-- At frequency zero, the Gauss integral equals the `Measure.real` of its class:
+/-- At frequency zero, the Gauss integral equals the {name}`Measure.real` of its class:
 the class volume when finite, and zero when infinite. -/
 @[simp]
 theorem classGaussSum_zero_frequency : classGaussSum R μ ψ τ J g x₀ α 0 =
     ((Measure.pi (fun _ : ι ↦ μ)).real (R.residueClass g x₀) : ℂ) := by
   simp [classGaussSum]
 
-/-- The trivial character gives the `Measure.real` of the class:
+/-- The trivial character gives the {name}`Measure.real` of the class:
 the class volume when finite, and zero when infinite. -/
 @[simp]
 theorem classGaussSum_zero_character : classGaussSum R μ 0 τ J g x₀ α b =
@@ -211,7 +222,7 @@ section Haar
 variable [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A]
   [BorelSpace A] [SigmaFinite μ] [μ.IsAddHaarMeasure] [μ.Regular]
 
-/-- For normalized Haar measure, the zero-frequency value is `Δ(g)^|ι|`. -/
+/-- For normalized Haar measure, the zero-frequency value is $`\Delta(g)^{|\iota|}`. -/
 theorem classGaussSum_zero_frequency_of_measure_eq_one (hμ : μ R = 1) :
     classGaussSum R μ ψ τ J g x₀ α 0 =
       ((distribHaarChar A g : ℝ) ^ Fintype.card ι : ℂ) := by
@@ -219,7 +230,7 @@ theorem classGaussSum_zero_frequency_of_measure_eq_one (hμ : μ R = 1) :
     R.measure_residueClass_of_measure_eq_one μ hμ]
   simp
 
-/-- For normalized Haar measure, the absolute value is bounded by `Δ(g)^|ι|`. -/
+/-- For normalized Haar measure, the absolute value is bounded by $`\Delta(g)^{|\iota|}`. -/
 theorem norm_classGaussSum_le_of_measure_eq_one (hμ : μ R = 1) :
     ‖classGaussSum R μ ψ τ J g x₀ α b‖ ≤
       (distribHaarChar A g : ℝ) ^ Fintype.card ι := by
@@ -233,9 +244,9 @@ section Differencing
 variable {A ι : Type*} [CommRing A] [StarRing A] [Fintype ι] (R : Subring A)
   (ψ : AddChar A Circle) (τ : A) (J : Matrix ι ι A) (g : Aˣ) (α b : A)
 
-/-- The algebraic core of the differencing bound: if `d ∈ g R^ι` and the linear form
-`b (d* J)` is integral against `g`, then `d` lies in the lattice `g w R^ι`, provided
-`w⁻¹ c ∈ R` for every `c ∈ R` with `g (star g) b c ∈ R`. -/
+/-- The algebraic core of the differencing bound: if $`d \in g R^{\iota}` and the linear form
+$`b (d^* J)` is integral against {lean}`g`, then {lean}`d` lies in the lattice $`g w R^{\iota}`,
+provided $`w^{-1} c \in R` for every $`c \in R` with $`g(\operatorname{star}(g), b, c) \in R`. -/
 private theorem mem_residueClass_mul_of_vecMul_mem [DecidableEq ι]
     (hRstar : ∀ r ∈ R, star r ∈ R) (hb : star b = -b) {K : Matrix ι ι A}
     (hKR : ∀ i j, K i j ∈ R) (hJK : J * K = 1)
@@ -277,10 +288,10 @@ section Volume
 variable (ν : Measure (ι → A)) [SigmaFinite ν] [ν.IsAddLeftInvariant]
   [IsFiniteMeasureOnCompacts ν]
 
-/-- **Weyl differencing for class phase integrals.** Substituting `x' = x + d` with
-`d ∈ g R^ι` writes `conj G · G`, for the integral `G` of the phase over the class, as an integral
-over `d` of `ψ(τ b d* J d)` times the integral over the class of the linear character
-`x ↦ ψ(b (d* J) ⬝ᵥ x)`. -/
+/-- *Weyl differencing for class phase integrals.* Substituting $`x' = x + d` with
+$`d \in g R^{\iota}` writes $`\operatorname{conj}(G) \cdot G`, for the integral $`G` of the phase
+over the class, as an integral over $`d` of $`\psi(\tau b d^* J d)` times the integral over the
+class of the linear character $`x \mapsto \psi(b (d^* J) \cdot x)`. -/
 private theorem conj_mul_setIntegral_addChar_quadratic_eq_integral (hR : IsCompact (R : Set A))
     (hψ : Continuous ψ) (hψstar : ∀ z, ψ (z + star z) = 1) (hτ : τ + star τ = 1)
     (hb : star b = -b) (hJ : J.IsHermitian) :
@@ -318,15 +329,17 @@ private theorem conj_mul_setIntegral_addChar_quadratic_eq_integral (hR : IsCompa
   rw [hdouble]
   simp_rw [f, ψ.conj_mul_quadratic_add τ J α b hψstar hτ hb hJ, integral_const_mul]
 
-/-- **Weyl differencing bound for class phase integrals, by class volumes.** Let `R` be a
-compact subring, stable under the involution, and let `ψ` be a continuous character with
-`ψ(z + star z) = 1` for which `R` is self-dual in the sense that `ψ(a R) = 1` forces `a ∈ R`.
-Let `τ + star τ = 1`, let `b` be skew, and let `J` be hermitian with an inverse whose entries
-lie in `R`. If `w` is a unit such that `w⁻¹ c ∈ R` for every `c ∈ R` with
-`g (star g) b c ∈ R`, then for every translation-invariant sigma-finite measure `ν` on `ι → A`
-finite on compact sets, the squared absolute value of `∫_{x₀ + g R^ι} ψ(τ b (x* J x - α)) dν`
-is at most the volume of the lattice `g w R^ι` times the volume of the class `x₀ + g R^ι`.
-For the product measure this is a bound on the class Gauss sum `Subring.classGaussSum`. -/
+/-- *Weyl differencing bound for class phase integrals, by class volumes.* Let {lean}`R` be a
+compact subring, stable under the involution, and let {lean}`ψ` be a continuous character with
+$`\psi(z + \operatorname{star}(z)) = 1` for which {lean}`R` is self-dual in the sense that
+$`\psi(a R) = 1` forces $`a \in R`. Let {lean}`τ + star τ = 1`, let {lean}`b` be skew, and let
+{lean}`J` be hermitian with an inverse whose entries lie in {lean}`R`. If {lean}`w` is a unit such
+that $`w^{-1} c \in R` for every $`c \in R` with $`g(\operatorname{star}(g), b, c) \in R`, then for
+every translation-invariant sigma-finite measure {lean}`ν` on $`\iota \to A` finite on compact sets,
+the squared absolute value of $`\int_{x_0 + g R^{\iota}} \psi(\tau b (x^* J x - \alpha))\, d\nu` is
+at most the volume of the lattice $`g w R^{\iota}` times the volume of the class
+$`x_0 + g R^{\iota}`. For the product measure this is a bound on the class Gauss sum
+{name}`Subring.classGaussSum`. -/
 theorem norm_setIntegral_addChar_quadratic_residueClass_sq_le [DecidableEq ι]
     (hR : IsCompact (R : Set A))
     (hRstar : ∀ r ∈ R, star r ∈ R) (hψ : Continuous ψ) (hψstar : ∀ z, ψ (z + star z) = 1)
@@ -372,13 +385,14 @@ theorem norm_setIntegral_addChar_quadratic_residueClass_sq_le [DecidableEq ι]
 
 end Volume
 
-/-- **Weyl differencing bound for class Gauss sums.** Let `R` be a compact subring, stable
-under the involution, with `μ R = 1`, and let `ψ` be a continuous character with
-`ψ(z + star z) = 1` for which `R` is self-dual in the sense that `ψ(a R) = 1` forces `a ∈ R`.
-Let `τ + star τ = 1`, let `b` be skew, and let `J` be hermitian with an inverse whose entries
-lie in `R`. If `w` is a unit such that `w⁻¹ c ∈ R` for every `c ∈ R` with
-`g (star g) b c ∈ R`, then
-`|G_J(g, x₀; α, b)|² ≤ |g|^#ι (|g| |w|)^#ι`, where `|·|` is the modulus `distribHaarChar A`. -/
+/-- *Weyl differencing bound for class Gauss sums.* Let {lean}`R` be a compact subring, stable under
+the involution, with {lean}`μ R = 1`, and let {lean}`ψ` be a continuous character with
+$`\psi(z + \operatorname{star}(z)) = 1` for which {lean}`R` is self-dual in the sense that
+$`\psi(a R) = 1` forces $`a \in R`. Let {lean}`τ + star τ = 1`, let {lean}`b` be skew, and let
+{lean}`J` be hermitian with an inverse whose entries lie in {lean}`R`. If {lean}`w` is a unit such
+that $`w^{-1} c \in R` for every $`c \in R` with $`g(\operatorname{star}(g), b, c) \in R`, then
+$`|G_J(g, x_0; \alpha, b)|^2 \le |g|^{\#\iota} (|g| |w|)^{\#\iota}`, where $`|\cdot|` is the modulus
+$`\operatorname{distribHaarChar}(A)`. -/
 theorem norm_classGaussSum_sq_le [LocallyCompactSpace A] [μ.IsAddHaarMeasure] [DecidableEq ι]
     (hR : IsCompact (R : Set A)) (hμ : μ R = 1)
     (hRstar : ∀ r ∈ R, star r ∈ R) (hψ : Continuous ψ) (hψstar : ∀ z, ψ (z + star z) = 1)
@@ -407,9 +421,10 @@ variable {A ι : Type*} [CommRing A] [StarRing A] [Fintype ι] [DecidableEq ι] 
   (μ : Measure A) [μ.IsAddHaarMeasure]
 
 omit [ContinuousStar A] in
-/-- If `(a, b) ↦ c a + b` with `c ∈ R` carries `ν ⊗ ν`, for an s-finite measure `ν` on the skew
-elements, to a Haar measure giving `R` volume one, then the skew `b` with `u b ∈ R` have squared
-measure at most `Δ(u)⁻¹`: the map sends pairs of them into `u⁻¹ R`. -/
+/-- If $`(a, b) \mapsto c a + b` with $`c \in R` carries $`\nu \otimes \nu`, for an s-finite measure
+{lean}`ν` on the skew elements, to a Haar measure giving {lean}`R` volume one, then the skew $`b`
+with $`u b \in R` have squared measure at most $`\Delta(u)^{-1}`: the map sends pairs of them into
+$`u^{-1} R`. -/
 private theorem measure_setOf_mul_mem_sq_le (hμ : μ R = 1) {ν : Measure (skewAdjoint A)}
     [SFinite ν] {c : A} (hc : c ∈ R)
     (hν : MeasurePreserving (fun p : skewAdjoint A × skewAdjoint A ↦ c * p.1 + p.2) (ν.prod ν) μ)
@@ -428,9 +443,10 @@ private theorem measure_setOf_mul_mem_sq_le (hμ : μ R = 1) {ν : Measure (skew
     _ = (distribHaarChar A u : ℝ≥0∞)⁻¹ := by
       rw [← distribHaarChar_mul, hμ, mul_one, map_inv, ENNReal.coe_inv distribHaarChar_pos.ne']
 
-/-- Under the hypotheses of `measure_setOf_mul_mem_sq_le`, the skew `b` whose conductor
-`{c ∈ R | g (star g) b c ∈ R}` contains `w R`, for a unit `w ∈ R`, have squared measure at most
-`Δ(g)⁻² Δ(w)⁻¹`: they satisfy `(g (star g) w) b ∈ R`, and `Δ(star g) = Δ(g)`. -/
+/-- Under the hypotheses of {name}`measure_setOf_mul_mem_sq_le`, the skew $`b` whose conductor
+$`\{c \in R \mid g\, \operatorname{star}(g)\, b\, c \in R\}` contains $`w R`, for a unit $`w \in R`,
+have squared measure at most $`\Delta(g)^{-2} \Delta(w)^{-1}`: they satisfy
+$`(g(\operatorname{star}(g), w))(b) \in R`, and $`\Delta(\operatorname{star}(g)) = \Delta(g)`. -/
 private theorem measure_setOf_conductor_sq_le (hμ : μ R = 1) {ν : Measure (skewAdjoint A)}
     [SFinite ν] {c : A} (hc : c ∈ R)
     (hν : MeasurePreserving (fun p : skewAdjoint A × skewAdjoint A ↦ c * p.1 + p.2) (ν.prod ν) μ)
@@ -451,9 +467,10 @@ private theorem measure_setOf_conductor_sq_le (hμ : μ R = 1) {ν : Measure (sk
   rw [h_char, ENNReal.mul_inv (.inr ENNReal.coe_ne_top) (.inr (hΔ w)),
     ENNReal.mul_inv (.inr ENNReal.coe_ne_top) (.inr (hΔ g)), sq]
 
-/-- The arithmetic of the ideal zeta bound: a Gauss sum `G` with `G² ≤ Δg^n (Δg Δw)^n` over a
-set of frequencies of squared measure `V² ≤ Δg⁻² Δw⁻¹`, with `Δw ≤ 1`, gives
-`Δw⁻ᵐ G V ≤ Δg⁻¹ Δg^n` as soon as `2 m + 1 ≤ n`. -/
+/-- The arithmetic of the ideal zeta bound: a Gauss sum {lean}`G` with
+$`G^2 \le \Delta g^n (\Delta g\, \Delta w)^n` over a set of frequencies of squared measure
+$`V^2 \le \Delta g^{-2} \Delta w^{-1}`, with {lean}`Δw ≤ 1`, gives
+$`\Delta w^{-m} G V \le \Delta g^{-1} \Delta g^n` as soon as $`2 m + 1 \le n`. -/
 private theorem inv_pow_mul_mul_le {Δg Δw G V : ℝ≥0∞} {m n : ℕ} (hm : 2 * m + 1 ≤ n)
     (hΔw : Δw ≠ 0) (hΔw_top : Δw ≠ ⊤) (hΔw_le : Δw ≤ 1) (hG : G ^ 2 ≤ Δg ^ n * (Δg * Δw) ^ n)
     (hV : V ^ 2 ≤ Δg⁻¹ ^ 2 * Δw⁻¹) :
@@ -470,15 +487,19 @@ private theorem inv_pow_mul_mul_le {Δg Δw G V : ℝ≥0∞} {m n : ℕ} (hm : 
       rw [ENNReal.mul_inv_cancel hΔw hΔw_top, one_pow, mul_one]
       exact mul_le_of_le_one_right' (pow_le_one₀ zero_le hΔw_le)
 
-/-- **Ideal zeta bound for the frequency integral of class Gauss sums.** Let `R` be a compact
-subring of a locally compact commutative ring `A` with a continuous involution, stable under the
-involution and a valuation pair in `A`, and let `μ` be a Haar measure with `μ R = 1`. Let `ψ` be
-a continuous character with `ψ(z + star z) = 1` for which `R` is self-dual, let `τ + star τ = 1`,
-and let `J` be hermitian with an inverse whose entries lie in `R`. Let `ν` be an s-finite measure
-on the skew elements such that `(a, b) ↦ c a + b`, for some `c ∈ R`, carries `ν ⊗ ν` to `μ`. If
-`2 m + 1 ≤ #ι`, then over the skew frequencies `b`, the class Gauss sums `G_J(g, x₀; α, b)` satisfy
-`∫ |G_J(g, x₀; α, b)| dν(b) ≤ ζ_R(m) Δ(g)⁻¹ Δ(g)^#ι`, where `ζ_R(m) = Module.submoduleZeta R R m`
-is the ideal zeta sum of `R` and `Δ = distribHaarChar A`. -/
+/-- *Ideal zeta bound for the frequency integral of class Gauss sums.* Let {lean}`R` be a compact
+subring of a locally compact commutative ring {lean}`A` with a continuous involution, stable under
+the involution and a valuation pair in {lean}`A`, and let {lean}`μ` be a Haar measure with
+{lean}`μ R = 1`. Let {lean}`ψ` be a continuous character with
+$`\psi(z + \operatorname{star}(z)) = 1` for which {lean}`R` is self-dual, let
+{lean}`τ + star τ = 1`, and let {lean}`J` be hermitian with an inverse whose entries lie in
+{lean}`R`. Let {lean}`ν` be an s-finite measure on the skew elements such that
+$`(a, b) \mapsto c a + b`, for some $`c \in R`, carries $`\nu \otimes \nu` to {lean}`μ`. If
+$`2 m + 1 \le \#\iota`, then over the skew frequencies $`b`, the class Gauss sums
+$`G_J(g, x_0; \alpha, b)` satisfy
+$`\int |G_J(g, x_0; \alpha, b)|\, d\nu(b) \le \zeta_R(m) \Delta(g)^{-1} \Delta(g)^{\#\iota}`, where
+$`\zeta_R(m)` = {lean}`Module.submoduleZeta R R m` is the ideal zeta sum of {lean}`R` and
+$`\Delta = \operatorname{distribHaarChar}(A)`. -/
 theorem lintegral_enorm_classGaussSum_le_submoduleZeta (hRv : R.IsValuationPair)
     (hR : IsCompact (R : Set A)) (hμ : μ R = 1) (hRstar : ∀ r ∈ R, star r ∈ R)
     (hψ : Continuous ψ) (hψstar : ∀ z, ψ (z + star z) = 1)

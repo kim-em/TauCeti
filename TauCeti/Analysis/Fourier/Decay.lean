@@ -19,78 +19,96 @@ import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Fourier.FourierTransformDeriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of Fourier transforms and Fourier coefficients of smooth functions
 
 A smooth compactly supported function is a Schwartz function, so its Fourier transform is again a
-Schwartz function and therefore decays faster than every negative power of `‖v‖`. This file records
-that decay in the elementary form `‖v‖ ^ k * ‖𝓕 f v‖ ≤ C`, which is the shape a Fourier transform
-is used in when it weights a comparison test. Without smoothness or compact support, integrating by
-parts `N` times gives the explicit bound `(2π ‖w‖) ^ N ‖𝓕 f w‖ ≤ ∫ ‖D^N f‖` when the
-derivatives below order `N` are differentiable and those up to order `N` are integrable. The file
-also records the angular-frequency form
-`∫ exp(-i ⟪v, ξ⟫) f v dv = 𝓕 f ((2π)⁻¹ ξ)` of the Fourier transform, whose integrand is
-integrable whenever `f` is.
+Schwartz function and therefore decays faster than every negative power of $`\|v\|`. This file
+records that decay in the elementary form $`\|v\|^k \|\mathcal{F} f(v)\| \le C`, which is the shape
+a Fourier transform is used in when it weights a comparison test. Without smoothness or compact
+support, integrating by parts $`N` times gives the explicit bound
+$`(2\pi \|w\|)^N \|\mathcal{F} f(w)\| \le \int \|D^N f\|` when the derivatives below order $`N` are
+differentiable and those up to order $`N` are integrable. The file also records the
+angular-frequency form
+$`\int \exp(-i \langle v, \xi\rangle) f(v)\, dv = \mathcal{F} f((2\pi)^{-1} \xi)` of the Fourier
+transform, whose integrand is integrable whenever $`f` is.
 
-The periodic analogue concerns Fourier coefficients on `AddCircle T`. Integrating by parts over a
-period, with no boundary term by periodicity, multiplies the `n`-th Fourier coefficient by
-`2πin / T` for each derivative. A `C^k` function on the circle therefore has Fourier coefficients
-of size `O(|n| ^ (-k))`. This is what makes smooth functions act boundedly, by multiplication, on
-the Fourier-coefficient Sobolev spaces of the circle. A function extending holomorphically to a
-strip around the real axis has exponentially decaying Fourier coefficients, by Cauchy's theorem.
+The periodic analogue concerns Fourier coefficients on {name}`AddCircle` $`T`. Integrating by parts
+over a period, with no boundary term by periodicity, multiplies the $`n`-th Fourier coefficient by
+$`2\pi i n / T` for each derivative. A $`C^k` function on the circle therefore has Fourier
+coefficients of size $`O(|n|^{-k})`. This is what makes smooth functions act boundedly, by
+multiplication, on the Fourier-coefficient Sobolev spaces of the circle. A function extending
+holomorphically to a strip around the real axis has exponentially decaying Fourier coefficients, by
+Cauchy's theorem.
 
 ## Main declarations
 
-* `TauCeti.exists_norm_pow_mul_norm_fourier_le`: for every exponent `k`, the Fourier transform of a
-  smooth compactly supported function on a finite-dimensional real inner product space satisfies
-  `‖v‖ ^ k * ‖𝓕 f v‖ ≤ C` for some `C > 0`.
-* `TauCeti.exists_one_add_norm_pow_mul_norm_fourier_le`: the same decay with the weight
-  `(1 + ‖v‖) ^ k`.
-* `TauCeti.norm_fourier_le_integral_norm_half_period_translate_sub`: for integrable `f` and
-  `w ≠ 0`, `‖𝓕 f w‖ ≤ ½ ∫ ‖f (v + h) - f v‖` with `h` of length `(2 ‖w‖)⁻¹`.
-* `TauCeti.exists_norm_fourier_le_mul_one_add_norm_sq_rpow`: if the `L¹` distance between `f` and
-  its translate by `h` is `O(‖h‖ ^ α)`, then `‖𝓕 f w‖ ≤ K (1 + ‖w‖²) ^ (-α / 2)`.
-* `TauCeti.pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv`: if derivatives below order `N`
-  are differentiable and those up to order `N` are integrable, then
-  `(2π ‖w‖) ^ N ‖𝓕 f w‖ ≤ ∫ ‖D^N f‖`.
-* `TauCeti.one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset`: if `f` is `C^N`, its closed
-  support `tsupport f` is contained in any set `S` of finite outer volume and its derivatives of
-  order at most `N` are bounded by `C`, then `(1 + ‖w‖) ^ N ‖𝓕 f w‖ ≤ 2 ^ N C vol(S)`.
-* `TauCeti.norm_fourier_le_of_tsupport_subset`: the same bound when the derivatives are bounded by
-  `C ⟨2π w⟩ ^ m` at the frequency `w`, in the form `‖𝓕 f w‖ ≤ C' ⟨w⟩ ^ (|m| - N)`.
-* `TauCeti.exists_norm_fourier_le_of_tsupport_subset`: for a family `f i w` with closed supports
-  in one set of finite volume and derivatives of every order bounded by `B_p ⟨2π w⟩ ^ m`, the
-  uniform bound `‖𝓕 (f i w) w‖ ≤ C ⟨w⟩ ^ (-r)` with `r` larger than the dimension.
-* `TauCeti.fourier_fderiv_apply`: the Fourier transform of the directional derivative `∂_v f` of an
-  integrable differentiable function with integrable derivative is `2πi ⟪w, v⟫ 𝓕 f w`.
-* `TauCeti.integral_exp_smul_eq_fourier`: the integral `∫ exp(-i ⟪v, ξ⟫) f v dv` in angular
-  frequency is the Fourier transform `𝓕 f ((2π)⁻¹ ξ)`.
-* `TauCeti.integrable_exp_neg_inner_smul`: multiplying an integrable function by the phase
-  `exp(-i ⟪v, ξ⟫)` keeps it integrable.
-* `TauCeti.norm_exp_neg_inner_mul_I` and `TauCeti.hasLineDerivAt_exp_neg_inner_mul_I`: the phase
-  `exp(-i ⟪v, ξ⟫)` has norm `1`, and its derivative along `w` is `-i ⟪w, ξ⟫ exp(-i ⟪v, ξ⟫)`.
-* `TauCeti.integral_exp_smul_eq_of_hasLineDerivAt`: integration by parts against the phase, if
-  `g'` is the derivative of `g` along `w`, then
-  `∫ exp(-i ⟪v, ξ⟫) g' v dv = i ⟪w, ξ⟫ ∫ exp(-i ⟪v, ξ⟫) g v dv`.
-* `TauCeti.exists_abs_pow_mul_norm_fourierCoeff_le`: if `f : AddCircle T → ℂ` is `C^k` as a
-  periodic function on `ℝ`, then `|n| ^ k * ‖fourierCoeff f n‖ ≤ C` for some `C`.
-* `TauCeti.summable_fourierCoeff_of_contDiff`: a `C²` function on the circle has summable Fourier
-  coefficients, and `TauCeti.summable_fourierCoeffOn_circleMap_of_contDiff` states this for
-  `θ ↦ φ(e^{iθ})` on `[0, 2π]`.
-* `TauCeti.hasSum_integral_cexp_mul_mul_cexp_of_contDiff`: a `C²` function `φ : ℝ → ℂ` with
-  `φ(x + T) = e(ν) φ(x)` is the sum `∑_{n ∈ ℤ} c_{ν + n} e((ν + n)x/T)` of its twisted Fourier
-  series, with `c_μ = T⁻¹ ∫₀^T e(-μt/T) φ(t) dt`.
-* `TauCeti.periodic_cexp_two_pi_mul_I_mul_div`: the Fourier monomial `z ↦ e^{2πinz/T}` on `ℂ` is
-  `T`-periodic.
-* `TauCeti.integral_eq_integral_add_mul_I_of_differentiableOn_strip`: the integral over a period of
-  a periodic function holomorphic on a strip `|Im z| ≤ |y|` is unchanged by shifting the line of
-  integration to `Im z = y`.
-* `Function.Periodic.intervalIntegral_comp_add_eq_of_differentiable`: for an entire periodic
-  function, the integral over a period of the line `ℝ + w` does not depend on `w : ℂ`.
-* `TauCeti.norm_fourierCoeff_le_of_differentiableOn_strip`: if `f : AddCircle T → ℂ` extends to a
-  periodic function holomorphic and bounded by `M` on the strip `|Im z| ≤ δ`, then
-  `‖fourierCoeff f n‖ ≤ M e^{-2π |n| δ / T}`.
+* {forward}`TauCeti.exists_norm_pow_mul_norm_fourier_le`: for every exponent $`k`, the Fourier
+  transform of a smooth compactly supported function on a finite-dimensional real inner product
+  space satisfies $`\|v\|^k \|\mathcal{F} f(v)\| \le C` for some $`C > 0`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_fourier_le`: the same decay with the weight
+  $`(1 + \|v\|)^k`.
+* {forward}`TauCeti.norm_fourier_le_integral_norm_half_period_translate_sub`: for integrable $`f`
+  and $`w \ne 0`, $`\|\mathcal{F} f(w)\| \le \frac{1}{2} \int \|f(v + h) - f(v)\|` with $`h` of
+  length $`(2 \|w\|)^{-1}`.
+* {forward}`TauCeti.exists_norm_fourier_le_mul_one_add_norm_sq_rpow`: if the $`L^1` distance between
+  $`f` and its translate by $`h` is $`O(\|h\|^{\alpha})`, then
+  $`\|\mathcal{F} f(w)\| \le K (1 + \|w\|^2)^{-\alpha / 2}`.
+* {forward}`TauCeti.pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv`: if derivatives below
+  order $`N` are differentiable and those up to order $`N` are integrable, then
+  $`(2\pi \|w\|)^N \|\mathcal{F} f(w)\| \le \int \|D^N f\|`.
+* {forward}`TauCeti.one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset`: if $`f` is $`C^N`, its
+  closed support $`\operatorname{tsupport}(f)` is contained in any set $`S` of finite outer volume
+  and its derivatives of order at most $`N` are bounded by $`C`, then
+  $`(1 + \|w\|)^N \|\mathcal{F} f w\| \le 2^N C \operatorname{vol}(S)`.
+* {forward}`TauCeti.norm_fourier_le_of_tsupport_subset`: the same bound when the derivatives are
+  bounded by $`C \langle2\pi w\rangle^m` at the frequency $`w`, in the form
+  $`\|\mathcal{F} f w\| \le C' \langle w\rangle^{|m| - N}`.
+* {forward}`TauCeti.exists_norm_fourier_le_of_tsupport_subset`: for a family $`f(i, w)` with closed
+  supports in one set of finite volume and derivatives of every order bounded by
+  $`B_p \langle2\pi w\rangle^m`, the uniform bound
+  $`\|\mathcal{F} (f i w) w\| \le C \langle w\rangle^{-r}` with $`r` larger than the dimension.
+* {forward}`TauCeti.fourier_fderiv_apply`: the Fourier transform of the directional derivative
+  $`\partial_v f` of an integrable differentiable function with integrable derivative is
+  $`2\pi i \langle w, v\rangle \mathcal{F} f(w)`.
+* {forward}`TauCeti.integral_exp_smul_eq_fourier`: the integral
+  $`\int \exp(-i \langle v, \xi\rangle) f(v)\, dv` in angular frequency is the Fourier transform
+  $`\mathcal{F} f ((2\pi)^{-1} \xi)`.
+* {forward}`TauCeti.integrable_exp_neg_inner_smul`: multiplying an integrable function by the phase
+  $`\exp(-i \langle v, \xi\rangle)` keeps it integrable.
+* {forward}`TauCeti.norm_exp_neg_inner_mul_I` and
+  {forward}`TauCeti.hasLineDerivAt_exp_neg_inner_mul_I`: the phase $`\exp(-i \langle v, \xi\rangle)`
+  has norm $`1`, and its derivative along $`w` is
+  $`-i \langle w, \xi\rangle \exp(-i \langle v, \xi\rangle)`.
+* {forward}`TauCeti.integral_exp_smul_eq_of_hasLineDerivAt`: integration by parts against the phase,
+  if $`g'` is the derivative of $`g` along $`w`, then
+  $`\int \exp(-i \langle v, \xi\rangle) g'(v)\, dv = i \langle w, \xi\rangle \int \exp(-i \langle v, \xi\rangle) g(v)\, dv`.
+* {forward}`TauCeti.exists_abs_pow_mul_norm_fourierCoeff_le`: if $`f`, a function from
+  {name}`AddCircle` $`T` to $`\mathbb{C}`, is $`C^k` as a periodic function on $`\mathbb{R}`, then
+  $`|n|^k \|\operatorname{fourierCoeff}(f, n)\| \le C` for some $`C`.
+* {forward}`TauCeti.summable_fourierCoeff_of_contDiff`: a $`C^2` function on the circle has summable
+  Fourier coefficients, and {forward}`TauCeti.summable_fourierCoeffOn_circleMap_of_contDiff` states
+  this for $`\theta \mapsto \varphi(e^{i\theta})` on $`[0, 2\pi]`.
+* {forward}`TauCeti.hasSum_integral_cexp_mul_mul_cexp_of_contDiff`: a $`C^2` function
+  $`\varphi : \mathbb{R} \to \mathbb{C}` with $`\varphi(x + T) = e(\nu) \varphi(x)` is the sum
+  $`\sum_{n \in \mathbb{Z}} c_{\nu + n} e((\nu + n)x/T)` of its twisted Fourier series, with
+  $`c_\mu = T^{-1} \int_0^T e(-\mu t/T) \varphi(t)\, dt`.
+* {forward}`TauCeti.periodic_cexp_two_pi_mul_I_mul_div`: the Fourier monomial
+  $`z \mapsto e^{2\pi i n z/T}` on $`\mathbb{C}` is $`T`-periodic.
+* {forward}`TauCeti.integral_eq_integral_add_mul_I_of_differentiableOn_strip`: the integral over a
+  period of a periodic function holomorphic on a strip $`|\operatorname{Im} z| \le |y|` is unchanged
+  by shifting the line of integration to $`\operatorname{Im} z = y`.
+* {forward}`Function.Periodic.intervalIntegral_comp_add_eq_of_differentiable`: for an entire
+  periodic function, the integral over a period of the line $`\mathbb{R} + w` does not depend on
+  $`w : \mathbb{C}`.
+* {forward}`TauCeti.norm_fourierCoeff_le_of_differentiableOn_strip`: if $`f`, a function from
+  {name}`AddCircle` $`T` to $`\mathbb{C}`, extends to a periodic function holomorphic and bounded by
+  $`M` on the strip $`|\operatorname{Im} z| \le \delta`, then
+  $`\|\operatorname{fourierCoeff}(f, n)\| \le M e^{-2\pi |n| \delta / T}`.
 -/
 
 public section
@@ -103,7 +121,7 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E] {f : V → E}
 
 /-- The Fourier transform of a smooth compactly supported function decays faster than every power
-of `‖v‖⁻¹`, because it is a Schwartz function. -/
+of $`\|v\|^{-1}`, because it is a Schwartz function. -/
 theorem exists_norm_pow_mul_norm_fourier_le (hf : ContDiff ℝ ∞ f) (hsupp : HasCompactSupport f)
     (k : ℕ) : ∃ C : ℝ, 0 < C ∧ ∀ v : V, ‖v‖ ^ k * ‖𝓕 f v‖ ≤ C := by
   obtain ⟨C, hC0, hC⟩ := (𝓕 (hsupp.toSchwartzMap hf) : SchwartzMap V E).decay k 0
@@ -115,7 +133,7 @@ theorem exists_norm_pow_mul_norm_fourier_le (hf : ContDiff ℝ ∞ f) (hsupp : H
   rwa [norm_iteratedFDeriv_zero, SchwartzMap.fourier_coe, hcoe0] at h
 
 /-- The Fourier transform of a smooth compactly supported function decays faster than every power
-of `(1 + ‖v‖)⁻¹`, because it is a Schwartz function. -/
+of $`(1 + \|v\|)^{-1}`, because it is a Schwartz function. -/
 theorem exists_one_add_norm_pow_mul_norm_fourier_le (hf : ContDiff ℝ ∞ f)
     (hsupp : HasCompactSupport f) (k : ℕ) : ∃ C : ℝ, ∀ v : V, (1 + ‖v‖) ^ k * ‖𝓕 f v‖ ≤ C := by
   have hcoe : ⇑(hsupp.toSchwartzMap hf) = f := funext (hsupp.toSchwartzMap_toFun hf)
@@ -127,9 +145,11 @@ theorem exists_one_add_norm_pow_mul_norm_fourier_le (hf : ContDiff ℝ ∞ f)
 
 open MeasureTheory in
 open scoped RealInnerProductSpace in
-/-- **The Fourier transform is bounded by an `L¹` translation difference.** For an integrable `f`
-and a frequency `w ≠ 0`, `‖𝓕 f w‖ ≤ ½ ∫ ‖f (v + h) - f v‖ dv` for the translation
-`h = (2 ‖w‖²)⁻¹ w`, a vector of length `(2 ‖w‖)⁻¹` with `⟪h, w⟫ = 1 / 2`. -/
+/-- *The Fourier transform is bounded by an $`L^1` translation difference.* For an integrable
+{lean}`f` and a frequency $`w \ne 0`,
+$`\|\mathcal{F} f(w)\| \le \frac{1}{2} \int \|f(v + h) - f(v)\|\, dv` for the translation
+$`h = (2 \|w\|^2)^{-1} w`, a vector of length $`(2 \|w\|)^{-1}` with $`\langle h, w\rangle = 1 / 2`.
+-/
 theorem norm_fourier_le_integral_norm_half_period_translate_sub (hf : Integrable f) {w : V}
     (hw : w ≠ 0) : ‖𝓕 f w‖ ≤ 2⁻¹ * ∫ v, ‖f (v + (2 * ‖w‖ ^ 2)⁻¹ • w) - f v‖ := by
   rw [Real.fourier_eq, fourierIntegral_eq_half_sub_half_period_translate hw hf, norm_smul]
@@ -139,9 +159,10 @@ theorem norm_fourier_le_integral_norm_half_period_translate_sub (hf : Integrable
   simp [norm_sub_rev]
 
 open MeasureTheory in
-/-- **Fourier decay from an `L¹` modulus of continuity.** If the `L¹` distance between an
-integrable `f` and its translate by `h` is at most `C ‖h‖ ^ α` for `‖h‖ ≤ 1`, then the Fourier
-transform of `f` decays like `⟨w⟩ ^ (-α)`: `‖𝓕 f w‖ ≤ K (1 + ‖w‖²) ^ (-α / 2)` for some `K`. -/
+/-- *Fourier decay from an $`L^1` modulus of continuity.* If the $`L^1` distance between an
+integrable {lean}`f` and its translate by $`h` is at most $`C \|h\|^{\alpha}` for $`\|h\| \le 1`,
+then the Fourier transform of {lean}`f` decays like $`\langle w\rangle^{-\alpha}`:
+$`\|\mathcal{F} f(w)\| \le K (1 + \|w\|^2)^{-\alpha / 2}` for some $`K`. -/
 theorem exists_norm_fourier_le_mul_one_add_norm_sq_rpow (hf : Integrable f) {C α : ℝ}
     (hC : ∀ h : V, ‖h‖ ≤ 1 → ∫ v, ‖f (v + h) - f v‖ ≤ C * ‖h‖ ^ α) :
     ∃ K, ∀ w : V, ‖𝓕 f w‖ ≤ K * (1 + ‖w‖ ^ 2) ^ (-α / 2) := by
@@ -192,9 +213,9 @@ theorem exists_norm_fourier_le_mul_one_add_norm_sq_rpow (hf : Integrable f) {C �
           exact le_max_right _ _
 
 open MeasureTheory Real in
-/-- **Integration by parts.** If the derivatives of `f` below order `N` are differentiable
-and its derivatives of order at most `N` are integrable, then
-`(2π ‖w‖) ^ N ‖𝓕 f w‖ ≤ ∫ ‖D^N f‖`. -/
+/-- *Integration by parts.* If the derivatives of {lean}`f` below order {lean}`N` are differentiable
+and its derivatives of order at most {lean}`N` are integrable, then
+$`(2\pi \|w\|)^N \|\mathcal{F} f(w)\| \le \int \|D^N f\|`. -/
 theorem pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv {N : ℕ}
     (hf : ∀ n < N, Differentiable ℝ (iteratedFDeriv ℝ n f))
     (hf' : ∀ n ≤ N, Integrable (iteratedFDeriv ℝ n f)) (w : V) :
@@ -221,11 +242,13 @@ theorem pow_mul_norm_fourier_le_integral_norm_iteratedFDeriv {N : ℕ}
   · exact le_of_mul_le_mul_right (heq ▸ hle) (lt_of_le_of_ne (by positivity) (Ne.symm h))
 
 open MeasureTheory Real in
-/-- **Explicit decay of the Fourier transform.** If `f` is `C^N`, its closed support `tsupport f`
-is contained in any set `S` of finite outer volume, and its derivatives of order at most `N` are
-bounded by `C`, then
-`(1 + ‖w‖) ^ N ‖𝓕 f w‖ ≤ 2 ^ N * (C * vol(S))`. The constant depends on `f` only through `C`
-and `S`, so the bound is uniform over families of functions with common such data. -/
+/-- *Explicit decay of the Fourier transform.* If {lean}`f` is $`C^N`, its closed support
+{lean}`tsupport f` is contained in any set {lean}`S` of finite outer volume, and its derivatives of
+order at most {lean}`N` are bounded by {lean}`C`, then
+$`(1 + \|w\|)^N \|\mathcal{F} f(w)\| \le 2^N (C \operatorname{vol}(S))`. The constant depends on
+{lean}`f` only through {lean}`C` and {lean}`S`, so the bound is uniform over families of functions
+with common such data.
+-/
 theorem one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset {N : ℕ} (hf : ContDiff ℝ N f)
     {S : Set V} (hS' : volume S ≠ ⊤) (hfS : tsupport f ⊆ S) {C : ℝ}
     (hC : ∀ p ≤ N, ∀ x, ‖iteratedFDeriv ℝ p f x‖ ≤ C) (w : V) :
@@ -269,12 +292,12 @@ theorem one_add_norm_pow_mul_norm_fourier_le_of_tsupport_subset {N : ℕ} (hf : 
       _ ≤ 2 ^ N * (C * volume.real (tsupport f)) := by gcongr
 
 open MeasureTheory Real in
-/-- **Fourier decay with a frequency-dependent bound.** If `f` is `C^N`, its closed support
-`tsupport f` is contained in a set `S` of finite outer volume, and its derivatives of order at most
-`N` are bounded by `C ⟨2π w⟩ ^ m`, then
-`‖𝓕 f w‖ ≤ 2 ^ N C vol(S) (2π) ^ |m| ⟨w⟩ ^ (|m| - N)`. This is the form needed for a family of
-functions indexed by a frequency `w`, such as rescaled slices of an amplitude, whose derivatives
-grow like a power of `⟨2π w⟩`. -/
+/-- *Fourier decay with a frequency-dependent bound.* If {lean}`f` is $`C^N`, its closed support
+{lean}`tsupport f` is contained in a set {lean}`S` of finite outer volume, and its derivatives of
+order at most {lean}`N` are bounded by $`C \langle2\pi w\rangle^m`, then
+$`\|\mathcal{F} f(w)\| \le 2^N C \operatorname{vol}(S) (2\pi)^{|m|} \langle w\rangle^{|m| - N}`.
+This is the form needed for a family of functions indexed by a frequency {lean}`w`, such as rescaled
+slices of an amplitude, whose derivatives grow like a power of $`\langle2\pi w\rangle`. -/
 theorem norm_fourier_le_of_tsupport_subset {N : ℕ} (hf : ContDiff ℝ N f) {S : Set V}
     (hS' : volume S ≠ ⊤) (hfS : tsupport f ⊆ S) {C m : ℝ} (w : V)
     (hC : ∀ p ≤ N, ∀ x, ‖iteratedFDeriv ℝ p f x‖ ≤ C * (1 + ‖(2 * π) • w‖ ^ 2) ^ (m / 2)) :
@@ -307,11 +330,13 @@ theorem norm_fourier_le_of_tsupport_subset {N : ℕ} (hf : ContDiff ℝ N f) {S 
     _ = _ := by rw [hsplit]
 
 open MeasureTheory Real in
-/-- **Uniform Fourier decay of a family.** Let `f i w` be smooth functions with closed supports in
-a set `S` of finite outer volume, indexed by `i` and a frequency `w`. If for every order `p` their
-derivatives of order `p` are bounded on `S` by `B_p ⟨2π w⟩ ^ m`, uniformly in `i` and `w`, then
-their Fourier transforms at `w` are bounded by `C ⟨w⟩ ^ (-r)`, uniformly in `i`, for some `r`
-larger than the dimension, so that the bound is integrable in `w`. -/
+/-- *Uniform Fourier decay of a family.* Let $`f(i, w)` be smooth functions with closed supports in
+a set {lean}`S` of finite outer volume, indexed by $`i` and a frequency $`w`. If for every order
+$`p` their derivatives of order $`p` are bounded on {lean}`S` by $`B_p \langle2\pi w\rangle^m`,
+uniformly in $`i` and $`w`, then their Fourier transforms at $`w` are bounded by
+$`C \langle w\rangle^{-r}`, uniformly in $`i`, for some $`r` larger than the dimension, so that the
+bound is integrable in $`w`.
+-/
 theorem exists_norm_fourier_le_of_tsupport_subset {ι : Type*} {f : ι → V → V → E}
     (hf : ∀ i w, ContDiff ℝ ∞ (f i w)) {S : Set V} (hS : volume S ≠ ⊤)
     (hfS : ∀ i w, tsupport (f i w) ⊆ S) {m : ℝ}
@@ -338,9 +363,9 @@ theorem exists_norm_fourier_le_of_tsupport_subset {ι : Type*} {f : ι → V →
 
 open MeasureTheory Real in
 open scoped RealInnerProductSpace in
-/-- **The Fourier transform of a directional derivative.** For an integrable differentiable
-function `f` with integrable derivative, the Fourier transform of `x ↦ ∂_v f(x)` at `w` is
-`2πi ⟪w, v⟫ 𝓕 f w`. -/
+/-- *The Fourier transform of a directional derivative.* For an integrable differentiable function
+{lean}`f` with integrable derivative, the Fourier transform of $`x \mapsto \partial_v f(x)` at
+{lean}`w` is $`2\pi i \langle w, v\rangle \mathcal{F} f(w)`. -/
 theorem fourier_fderiv_apply (hf : Integrable f) (h'f : Differentiable ℝ f)
     (hf' : Integrable (fderiv ℝ f)) (v w : V) :
     𝓕 (fun x ↦ fderiv ℝ f x v) w = ((2 * π * Complex.I * ⟪w, v⟫ : ℂ)) • 𝓕 f w := by
@@ -350,7 +375,8 @@ theorem fourier_fderiv_apply (hf : Integrable f) (h'f : Differentiable ℝ f)
 
 open Real in
 open scoped RealInnerProductSpace in
-/-- The Fourier transform in angular frequency: `∫ exp(-i ⟪v, ξ⟫) f v dv = 𝓕 f ((2π)⁻¹ ξ)`. -/
+/-- The Fourier transform in angular frequency:
+$`\int \exp(-i \langle v, \xi\rangle) f(v)\, dv = \mathcal{F} f((2\pi)^{-1} \xi)`. -/
 theorem integral_exp_smul_eq_fourier (f : V → E) (ξ : V) :
     ∫ v, Complex.exp (-(⟪v, ξ⟫ * Complex.I)) • f v = 𝓕 f ((2 * π)⁻¹ • ξ) := by
   rw [Real.fourier_eq']
@@ -362,7 +388,8 @@ theorem integral_exp_smul_eq_fourier (f : V → E) (ξ : V) :
 
 open MeasureTheory in
 open scoped RealInnerProductSpace in
-/-- Multiplying an integrable function by the phase `exp(-i ⟪v, ξ⟫)` keeps it integrable. -/
+/-- Multiplying an integrable function by the phase $`\exp(-i \langle v, \xi\rangle)` keeps it
+integrable. -/
 theorem integrable_exp_neg_inner_smul (hf : Integrable f) (ξ : V) :
     Integrable fun v ↦ Complex.exp (-(⟪v, ξ⟫ * Complex.I)) • f v :=
   hf.norm.mono' ((by fun_prop : Continuous fun v : V ↦
@@ -371,14 +398,15 @@ theorem integrable_exp_neg_inner_smul (hf : Integrable f) (ξ : V) :
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 open scoped RealInnerProductSpace in
-/-- The phase factor `exp(-i ⟪v, ξ⟫)` has norm `1`. -/
+/-- The phase factor $`\exp(-i \langle v, \xi\rangle)` has norm $`1`. -/
 theorem norm_exp_neg_inner_mul_I (v ξ : V) : ‖Complex.exp (-(⟪v, ξ⟫ * Complex.I))‖ = 1 := by
   rw [Complex.norm_exp]
   simp
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 open scoped RealInnerProductSpace in
-/-- The phase `v ↦ exp(-i ⟪v, ξ⟫)` has derivative `-i ⟪w, ξ⟫ exp(-i ⟪v, ξ⟫)` along `w`. -/
+/-- The phase $`v \mapsto \exp(-i \langle v, \xi\rangle)` has derivative
+$`-i \langle w, \xi\rangle \exp(-i \langle v, \xi\rangle)` along {lean}`w`. -/
 theorem hasLineDerivAt_exp_neg_inner_mul_I (v ξ w : V) :
     HasLineDerivAt ℝ (fun v : V ↦ Complex.exp (-(⟪v, ξ⟫ * Complex.I)))
       (-(⟪w, ξ⟫ * Complex.I) * Complex.exp (-(⟪v, ξ⟫ * Complex.I))) v w := by
@@ -398,9 +426,10 @@ theorem hasLineDerivAt_exp_neg_inner_mul_I (v ξ w : V) :
 
 open MeasureTheory in
 open scoped RealInnerProductSpace in
-/-- **Integration by parts against the phase.** If `g'` is the derivative of `g` along `w`, and
-`g` and `g'` are integrable, then
-`∫ exp(-i ⟪v, ξ⟫) g'(v) dv = i ⟪w, ξ⟫ ∫ exp(-i ⟪v, ξ⟫) g(v) dv`. -/
+/-- *Integration by parts against the phase.* If {lean}`g'` is the derivative of {lean}`g` along
+{lean}`w`, and {lean}`g` and {lean}`g'` are integrable, then
+$`\int \exp(-i \langle v, \xi\rangle) g'(v)\, dv = i \langle w, \xi\rangle \int \exp(-i \langle v, \xi\rangle) g(v)\, dv`.
+-/
 theorem integral_exp_smul_eq_of_hasLineDerivAt {g g' : V → E} {w : V} (hg : Integrable g)
     (hg' : Integrable g') (hgd : ∀ v, HasLineDerivAt ℝ g (g' v) v w) (ξ : V) :
     ∫ v, Complex.exp (-(⟪v, ξ⟫ * Complex.I)) • g' v =
@@ -425,9 +454,9 @@ open scoped Real Interval
 
 variable {T : ℝ} [hT : Fact (0 < T)]
 
-/-- **Decay of the Fourier coefficients of a `C^k` function on the circle.** If a function on
-`AddCircle T` is `C^k` as a periodic function on `ℝ`, then `|n| ^ k * ‖fourierCoeff f n‖` is
-bounded. -/
+/-- *Decay of the Fourier coefficients of a $`C^k` function on the circle.* If a function on
+{lean}`AddCircle T` is $`C^k` as a periodic function on $`\mathbb{R}`, then
+$`|n|^k \|\operatorname{fourierCoeff}(f, n)\|` is bounded. -/
 theorem exists_abs_pow_mul_norm_fourierCoeff_le {f : AddCircle T → ℂ} {k : ℕ}
     (hf : ContDiff ℝ k fun x : ℝ ↦ f x) :
     ∃ C, ∀ n : ℤ, |(n : ℝ)| ^ k * ‖AddCircle.fourierCoeff f n‖ ≤ C := by
@@ -457,8 +486,8 @@ theorem exists_abs_pow_mul_norm_fourierCoeff_le {f : AddCircle T → ℂ} {k : �
           field_simp
       _ ≤ T ^ k / (2 * π) ^ k * M := by gcongr
 
-/-- **A `C²` function on the circle has summable Fourier coefficients**, since they are
-`O(n⁻²)` (`exists_abs_pow_mul_norm_fourierCoeff_le`). -/
+/-- *A $`C^2` function on the circle has summable Fourier coefficients*, since they are
+$`O(n^{-2})` ({name}`exists_abs_pow_mul_norm_fourierCoeff_le`). -/
 theorem summable_fourierCoeff_of_contDiff {f : AddCircle T → ℂ}
     (hf : ContDiff ℝ 2 fun x : ℝ ↦ f x) : Summable (AddCircle.fourierCoeff f) := by
   obtain ⟨C, hC⟩ := exists_abs_pow_mul_norm_fourierCoeff_le hf
@@ -470,11 +499,13 @@ theorem summable_fourierCoeff_of_contDiff {f : AddCircle T → ℂ}
   rw [mul_one_div, le_div_iff₀ hn2, mul_comm]
   exact this
 
-/-- **The Fourier expansion of a `C²` function with a multiplier.** Let `φ : ℝ → ℂ` be `C²` with
-`φ(x + T) = e(ν) φ(x)`, where `e(t) = exp(2πit)`. Then for every real `x`,
-`φ(x) = ∑_{n ∈ ℤ} c_{ν + n} e((ν + n)x/T)` with `c_μ = T⁻¹ ∫₀^T e(-μt/T) φ(t) dt`. Indeed
-`t ↦ e(-νt/T) φ(t)` is a `T`-periodic `C²` function, so its Fourier series converges absolutely
-(`summable_fourierCoeff_of_contDiff`). -/
+/-- *The Fourier expansion of a $`C^2` function with a multiplier.* Let
+$`\varphi : \mathbb{R} \to \mathbb{C}` be $`C^2` with $`\varphi(x + T) = e(\nu) \varphi(x)`, where
+$`e(t) = \exp(2\pi i t)`. Then for every real {lean}`x`,
+$`\varphi(x) = \sum_{n \in \mathbb{Z}} c_{\nu + n} e((\nu + n)x/T)` with
+$`c_\mu = T^{-1} \int_0^T e(-\mu t/T) \varphi(t)\, dt`. Indeed $`t \mapsto e(-\nu t/T) \varphi(t)`
+is a {lean}`T`-periodic $`C^2` function, so its Fourier series converges absolutely
+({name}`summable_fourierCoeff_of_contDiff`). -/
 theorem hasSum_integral_cexp_mul_mul_cexp_of_contDiff {φ : ℝ → ℂ} (hφ : ContDiff ℝ 2 φ) {ν : ℝ}
     (hper : ∀ x, φ (x + T) = cexp (2 * π * I * ν) * φ x) (x : ℝ) :
     HasSum (fun n : ℤ ↦ ((T : ℂ)⁻¹ * ∫ t in (0 : ℝ)..T,
@@ -525,7 +556,9 @@ theorem hasSum_integral_cexp_mul_mul_cexp_of_contDiff {φ : ℝ → ℂ} (hφ : 
   ring
 
 omit hT in
-/-- The Fourier monomial `z ↦ e^{2πinz/T}`, extended to all of `ℂ`, is `T`-periodic. -/
+/-- The Fourier monomial $`z \mapsto e^{2\pi i n z/T}`, extended to all of $`\mathbb{C}`, is
+{lean}`T`-periodic.
+-/
 theorem periodic_cexp_two_pi_mul_I_mul_div (n : ℤ) :
     Function.Periodic (fun z : ℂ ↦ cexp (2 * π * I * n * z / T)) T := fun z ↦ by
   rcases eq_or_ne T 0 with rfl | hT0
@@ -536,11 +569,11 @@ theorem periodic_cexp_two_pi_mul_I_mul_div (n : ℤ) :
     field_simp, exp_add, exp_int_mul_two_pi_mul_I, mul_one]
 
 omit hT in
-/-- **Shifting a period integral off the real axis.** If `h` is `T`-periodic and holomorphic on the
-closed strip `|Im z| ≤ |y|`, then its integral over a period of the real axis equals its integral
-over a period of the horizontal line `Im z = y`. The integrals over the two vertical sides of the
-rectangle with corners `0` and `T + y i` cancel by periodicity, so this is Cauchy's theorem for
-that rectangle. -/
+/-- *Shifting a period integral off the real axis.* If {lean}`h` is {lean}`T`-periodic and
+holomorphic on the closed strip $`|\operatorname{Im} z| \le |y|`, then its integral over a period of
+the real axis equals its integral over a period of the horizontal line $`\operatorname{Im} z = y`.
+The integrals over the two vertical sides of the rectangle with corners $`0` and $`T + y i` cancel
+by periodicity, so this is Cauchy's theorem for that rectangle. -/
 theorem integral_eq_integral_add_mul_I_of_differentiableOn_strip {h : ℂ → ℂ} {y : ℝ}
     (hper : ∀ z : ℂ, |z.im| ≤ |y| → h (z + T) = h z)
     (hh : DifferentiableOn ℂ h {z | |z.im| ≤ |y|}) :
@@ -559,10 +592,11 @@ theorem integral_eq_integral_add_mul_I_of_differentiableOn_strip {h : ℂ → �
   exact key
 
 omit hT in
-/-- **Translating a period integral by a complex number.** If `h` is entire and `T`-periodic, then
-its integral over a period of the line `ℝ + w` equals its integral over a period of the real axis,
-for every `w : ℂ`. The real part of `w` does not matter by periodicity, and the imaginary part by
-`TauCeti.integral_eq_integral_add_mul_I_of_differentiableOn_strip`. -/
+/-- *Translating a period integral by a complex number.* If {lean}`h` is entire and
+{lean}`T`-periodic, then its integral over a period of the line $`\mathbb{R} + w` equals its
+integral over a period of the real axis, for every $`w : \mathbb{C}`. The real part of {lean}`w`
+does not matter by periodicity, and the imaginary part by
+{name}`TauCeti.integral_eq_integral_add_mul_I_of_differentiableOn_strip`. -/
 theorem _root_.Function.Periodic.intervalIntegral_comp_add_eq_of_differentiable {h : ℂ → ℂ}
     (hper : Function.Periodic h T) (hh : Differentiable ℂ h) (w : ℂ) :
     ∫ x in (0 : ℝ)..T, h (x + w) = ∫ x in (0 : ℝ)..T, h x := by
@@ -577,10 +611,11 @@ theorem _root_.Function.Periodic.intervalIntegral_comp_add_eq_of_differentiable 
   rw [hre, integral_eq_integral_add_mul_I_of_differentiableOn_strip (fun z _ ↦ hper z)
     hh.differentiableOn]
 
-/-- **Exponential decay of the Fourier coefficients of a function holomorphic in a strip.** If
-`f : AddCircle T → ℂ` is the restriction to `ℝ` of a function `g` which is `T`-periodic and
-holomorphic on the closed strip `|Im z| ≤ δ`, and bounded there by `M`, then
-`‖fourierCoeff f n‖ ≤ M e^{-2π |n| δ / T}`. -/
+/-- *Exponential decay of the Fourier coefficients of a function holomorphic in a strip.* If
+{lean}`f : AddCircle T → ℂ` is the restriction to $`\mathbb{R}` of a function {lean}`g` which is
+{lean}`T`-periodic and holomorphic on the closed strip $`|\operatorname{Im} z| \le \delta`, and
+bounded there by {lean}`M`, then
+$`\|\operatorname{fourierCoeff}(f, n)\| \le M e^{-2\pi |n| \delta / T}`. -/
 theorem norm_fourierCoeff_le_of_differentiableOn_strip {f : AddCircle T → ℂ} {g : ℂ → ℂ}
     {δ M : ℝ} (hδ : 0 ≤ δ) (hfg : ∀ x : ℝ, f x = g x)
     (hper : ∀ z : ℂ, |z.im| ≤ δ → g (z + T) = g z)
@@ -636,8 +671,9 @@ open scoped Real
 
 local instance decayTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos⟩
 
-/-- **`C²` data on the unit circle have summable Fourier coefficients.** If `θ ↦ φ(e^{iθ})` is of
-class `C²`, its Fourier coefficients on `[0, 2π]` are summable. -/
+/-- *$`C^2` data on the unit circle have summable Fourier coefficients.* If
+$`\theta \mapsto \varphi(e^{i\theta})` is of class $`C^2`, its Fourier coefficients on $`[0, 2\pi]`
+are summable. -/
 theorem summable_fourierCoeffOn_circleMap_of_contDiff {φ : ℂ → ℂ}
     (hφ : ContDiff ℝ 2 fun θ ↦ φ (circleMap 0 1 θ)) :
     Summable fun n : ℤ ↦ AddCircle.fourierCoeffOn Real.two_pi_pos (fun θ ↦ φ (circleMap 0 1 θ)) n

@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Plancherel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign-valued functions of degree at most one on the Boolean cube
 
-A real function `f` on the cube `ι → ZMod 2` has *degree at most one* when its Walsh coefficients
-vanish at every set of at least two coordinates, so that `f` is a constant plus a combination of
-the coordinate functions `walsh {i}`. This file shows that a sign-valued function (`f x = ±1`)
-of degree at most one is a constant sign or a coordinate function up to sign: it is `walsh S` or
-`-walsh S` for a set `S` with at most one element. Statements about sign-valued functions
-whose Walsh weight lies on the sets of size at most one, such as the equality case of the bound
-on the noise stability of functions of mean zero, reduce to this classification.
+A real function $`f` on the cube {forward_lean}`ι → ZMod 2` has _degree at most one_ when its Walsh
+coefficients vanish at every set of at least two coordinates, so that $`f` is a constant plus a
+combination of the coordinate functions {forward_lean (ns := TauCeti)}`walsh {i}`. This file shows
+that a sign-valued function ($`f x = \pm1`) of degree at most one is a constant sign or a coordinate
+function up to sign: it is {forward_lean (ns := TauCeti)}`walsh S` or
+{forward_lean (ns := TauCeti)}`-walsh S` for a set $`S` with at most one element. Statements about
+sign-valued functions whose Walsh weight lies on the sets of size at most one, such as the equality
+case of the bound on the noise stability of functions of mean zero, reduce to this classification.
 
 ## Main results
 
-* `TauCeti.walshCoeff_sum_mul_walsh_singleton_add_eq_zero`: a constant plus a combination of the
-  coordinate functions has degree at most one.
-* `TauCeti.forall_walshCoeff_eq_zero_iff_exists_eq_walsh`: a sign-valued function has degree at
-  most one if and only if it is `walsh S` or `-walsh S` for a set `S` with `#S ≤ 1`.
+* {forward}`TauCeti.walshCoeff_sum_mul_walsh_singleton_add_eq_zero`: a constant plus a combination
+  of the coordinate functions has degree at most one.
+* {forward}`TauCeti.forall_walshCoeff_eq_zero_iff_exists_eq_walsh`: a sign-valued function has
+  degree at most one if and only if it is {forward_lean (ns := TauCeti)}`walsh S` or
+  {forward_lean (ns := TauCeti)}`-walsh S` for a set $`S` with
+  {forward_lean (ns := TauCeti)}`(S : Finset ι).card ≤ 1`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Exercise 1.19 and the remark after the Poincaré Inequality in Section 2.3.
 -/
 
@@ -39,8 +45,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A constant plus a combination of the coordinate functions `walsh {i}` has degree at most one:
-its Walsh coefficients vanish at every set with at least two elements. -/
+/-- A constant plus a combination of the coordinate functions {forward_lean}`walsh {i}` has degree
+at most one: its Walsh coefficients vanish at every set with at least two elements. -/
 theorem walshCoeff_sum_mul_walsh_singleton_add_eq_zero (a : ι → ℝ) (c : ℝ) {S : Finset ι}
     (hS : 1 < #S) : walshCoeff (fun x ↦ ∑ i, a i * walsh {i} x + c) S = 0 := by
   have hf : (fun x ↦ ∑ i, a i * walsh {i} x + c) = (∑ i, a i • walsh {i}) + fun _ ↦ c := by
@@ -55,7 +61,7 @@ theorem walshCoeff_sum_mul_walsh_singleton_add_eq_zero (a : ι → ℝ) (c : ℝ
   simp [hf, walshCoeff_sum, hS₀, hS₁]
 
 /-- For a sign-valued function of degree at most one, the Walsh coefficient at a singleton is
-`0` or has square `1`. -/
+$`0` or has square $`1`. -/
 private lemma walshCoeff_singleton_eq_zero_or_sq_eq_one {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) (hdeg : ∀ S : Finset ι, 1 < #S → walshCoeff f S = 0)
     (i : ι) : walshCoeff f {i} = 0 ∨ walshCoeff f {i} ^ 2 = 1 := by
@@ -76,10 +82,10 @@ private lemma walshCoeff_singleton_eq_zero_or_sq_eq_one {f : (ι → ZMod 2) →
   rw [← h0]
   rcases hf 0 with h | h <;> rcases hf (Pi.single i 1) with h' | h' <;> norm_num [h, h']
 
-/-- **Sign-valued functions of degree at most one.** A sign-valued function on the cube has
-degree at most one, that is, Walsh coefficients vanishing at every set with at least two
-elements, if and only if it is `walsh S` or `-walsh S` for a set `S` with at most one element:
-a constant sign, a coordinate function or the negative of one. -/
+/-- *Sign-valued functions of degree at most one.* A sign-valued function on the cube has degree at
+most one, that is, Walsh coefficients vanishing at every set with at least two elements, if and only
+if it is {forward_lean}`walsh S` or {forward_lean}`-walsh S` for a set $`S` with at most one
+element: a constant sign, a coordinate function or the negative of one. -/
 theorem forall_walshCoeff_eq_zero_iff_exists_eq_walsh {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) :
     (∀ S : Finset ι, 1 < #S → walshCoeff f S = 0) ↔

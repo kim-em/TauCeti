@@ -8,46 +8,57 @@ module
 public import TauCeti.Analysis.Fourier.BooleanCube.Influence
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge-isoperimetric inequality on the Boolean cube
 
-The edges of the cube `ι → ZMod 2` join `x` to `x + Pi.single i 1`. This file proves that a set
-`A` of points of the cube contains few edges: the number of pairs `(x, i)` with `x ∈ A` and
-`x + Pi.single i 1 ∈ A` is at most `#A * logb 2 #A`. Equivalently, the number of pairs `(x, i)`
-with `x ∈ A` and `x + Pi.single i 1 ∉ A`, the edge boundary of `A` counted from inside, is at
-least `#A * (n - logb 2 #A)` where `n = Fintype.card ι`. Both bounds are attained by subcubes.
+The edges of the cube {forward_lean}`ι → ZMod 2` join $`x` to
+$`x + \operatorname{Pi.single}(i, 1)`. This file proves that a set $`A` of points of the cube
+contains few edges: the number of pairs $`(x, i)` with $`x \in A` and
+$`x + \operatorname{Pi.single}(i, 1) \in A` is at most $`\#A \cdot \operatorname{logb}(2, \#A)`.
+Equivalently, the number of pairs $`(x, i)` with $`x \in A` and
+$`x + \operatorname{Pi.single}(i, 1) \notin A`, the edge boundary of $`A` counted from inside, is
+at least $`\#A \cdot (n - \operatorname{logb}(2, \#A))` where $`n` equal to {name}`Fintype.card` of
+$`\iota`. Both bounds are attained by subcubes.
 
-For a sign-valued function `f`, the influence of a coordinate `i` is twice the density of the
-points `x` with `f x = -1` and `f (x + Pi.single i 1) = 1` (`TauCeti.influence_eq_two_mul_dens`),
-so the total influence is `2 * 2 ^ (-n)` times the edge boundary of `{x | f x = -1}`. The boundary
-bound becomes the edge-isoperimetric inequality `2 α logb 2 α⁻¹ ≤ totalInfluence f`, where `α` is
-the density of `{x | f x = -1}`. For `α ≤ 1 / 2` this improves on the Poincaré inequality
-`variance f ≤ totalInfluence f`, which gives `4 α (1 - α)` on the left; for `α > 1 / 2`, apply it
-to `-f` instead.
+For a sign-valued function $`f`, the influence of a coordinate $`i` is twice the density of the
+points $`x` with $`f(x) = -1` and $`f(x + \operatorname{Pi.single}(i, 1)) = 1`
+({name}`TauCeti.influence_eq_two_mul_dens`), so the total influence is $`2 \cdot 2^{-n}` times the
+edge boundary of $`\{x \mid f(x) = -1\}`. The boundary bound becomes the edge-isoperimetric
+inequality $`2 \alpha \operatorname{logb}(2, \alpha^{-1}) \le \operatorname{totalInfluence}(f)`,
+where $`\alpha` is the density of $`\{x \mid f(x) = -1\}`. For $`\alpha \le 1 / 2` this improves on
+the Poincaré inequality $`\operatorname{variance}(f) \le \operatorname{totalInfluence}(f)`, which
+gives $`4 \alpha (1 - \alpha)` on the left; for $`\alpha > 1 / 2`, apply it to $`-f` instead.
 
 ## Main results
 
-* `TauCeti.sum_card_filter_add_single_mem_le_card_mul_logb`: a set `A` of points of the cube
-  contains at most `#A * logb 2 #A` pairs `(x, i)` with both `x` and `x + Pi.single i 1` in `A`.
-* `TauCeti.card_mul_sub_logb_le_sum_card_filter_add_single_notMem`: the edge boundary of `A` has
-  at least `#A * (n - logb 2 #A)` elements.
-* `TauCeti.two_mul_dens_mul_logb_inv_le_totalInfluence`: the edge-isoperimetric inequality
-  `2 α logb 2 α⁻¹ ≤ totalInfluence f` for a sign-valued `f`.
+* {forward}`TauCeti.sum_card_filter_add_single_mem_le_card_mul_logb`: a set $`A` of points of the
+  cube contains at most $`\#A \cdot \operatorname{logb}(2, \#A)` pairs $`(x, i)` with both $`x` and
+  $`x + \operatorname{Pi.single}(i, 1)` in $`A`.
+* {forward}`TauCeti.card_mul_sub_logb_le_sum_card_filter_add_single_notMem`: the edge boundary of
+  $`A` has at least $`\#A \cdot (n - \operatorname{logb}(2, \#A))` elements.
+* {forward}`TauCeti.two_mul_dens_mul_logb_inv_le_totalInfluence`: the edge-isoperimetric inequality
+  $`2 \alpha \operatorname{logb}(2, \alpha^{-1}) \le \operatorname{totalInfluence}(f)` for a
+  sign-valued $`f`.
 
 ## Implementation notes
 
-The edge bound is proved on the fixed cube `ι → ZMod 2` by induction on a set `s` of coordinates:
-the pairs `(x, i)` with `i ∈ s` are counted against `∑ x ∈ A, logb 2 #F`, where `F` is the set of
-points of `A` that agree with `x` outside `s`. Adding a coordinate `j` merges the fibres of `x` and
-of `x + Pi.single j 1`, of sizes `a` and `b`; the new edges in direction `j` number at most
-`min a b` on each side, and `min 1 (b / a) ≤ logb 2 (1 + b / a)` pays for them point by point.
+The edge bound is proved on the fixed cube {forward_lean}`ι → ZMod 2` by induction on a set $`s` of
+coordinates: the pairs $`(x, i)` with $`i \in s` are counted against
+$`\sum_{x \in A} \operatorname{logb}(2, \#F)`, where $`F` is the set of points of $`A` that agree
+with $`x` outside $`s`. Adding a coordinate $`j` merges the fibres of $`x` and of
+$`x + \operatorname{Pi.single}(j, 1)`, of sizes $`a` and $`b`; the new edges in direction
+$`j` number at most $`\min(a, b)` on each side, and
+$`\min(1, b / a) \le \operatorname{logb}(2, 1 + b / a)` pays for them point by point.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 2.3, Theorem 2.39 (the edge-isoperimetric inequality).
-* L. H. Harper, *Optimal assignments of numbers to vertices*, J. Soc. Indust. Appl. Math. 12
+* L. H. Harper, _Optimal assignments of numbers to vertices_, J. Soc. Indust. Appl. Math. 12
   (1964).
 -/
 
@@ -61,7 +72,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Fibres of a set of points along a set of coordinates -/
 
-/-- The points of `A` that agree with `x` at every coordinate outside `s`. -/
+/-- The points of {lean}`A` that agree with {lean}`x` at every coordinate outside {lean}`s`. -/
 private def cubeFiber (A : Finset (ι → ZMod 2)) (s : Finset ι) (x : ι → ZMod 2) :
     Finset (ι → ZMod 2) :=
   {y ∈ A | ∀ i ∉ s, y i = x i}
@@ -84,7 +95,8 @@ private lemma cubeFiber_univ (A : Finset (ι → ZMod 2)) (x : ι → ZMod 2) :
     cubeFiber A univ x = A :=
   filter_true_of_mem fun _ _ i hi ↦ absurd (mem_univ i) hi
 
-/-- Averaging a function over the fibre of each point of `A` does not change its sum over `A`. -/
+/-- Averaging a function over the fibre of each point of {lean}`A` does not change its sum over
+{lean}`A`. -/
 private lemma sum_sum_cubeFiber_div_card (A : Finset (ι → ZMod 2)) (s : Finset ι)
     (g : (ι → ZMod 2) → ℝ) :
     ∑ x ∈ A, (∑ y ∈ cubeFiber A s x, g y) / #(cubeFiber A s x) = ∑ x ∈ A, g x := by
@@ -104,7 +116,8 @@ private lemma sum_sum_cubeFiber_div_card (A : Finset (ι → ZMod 2)) (s : Finse
           Nat.cast_ne_zero.2 (card_ne_zero.2 ⟨y, self_mem_cubeFiber s hy⟩)
         rw [sum_const, nsmul_eq_mul, mul_div_cancel₀ _ this]
 
-/-- Freeing one more coordinate `j` merges the fibres of `x` and of `x + Pi.single j 1`. -/
+/-- Freeing one more coordinate {lean}`j` merges the fibres of {lean}`x` and of
+{lean}`x + Pi.single j 1`. -/
 private lemma card_cubeFiber_insert (A : Finset (ι → ZMod 2)) {s : Finset ι} {j : ι}
     (hj : j ∉ s) (x : ι → ZMod 2) :
     #(cubeFiber A (insert j s) x) =
@@ -134,7 +147,7 @@ private lemma card_cubeFiber_insert (A : Finset (ι → ZMod 2)) {s : Finset ι}
     have h₂ := (mem_cubeFiber.1 hy').2 j hj
     simp_all
 
-/-- The edges in a new direction `j` are paid for by the growth of the fibres. -/
+/-- The edges in a new direction {lean}`j` are paid for by the growth of the fibres. -/
 private lemma card_filter_add_single_mem_le_sum_logb_sub (A : Finset (ι → ZMod 2))
     {s : Finset ι} {j : ι} (hj : j ∉ s) :
     (#{x ∈ A | x + Pi.single j 1 ∈ A} : ℝ) ≤
@@ -163,7 +176,7 @@ private lemma card_filter_add_single_mem_le_sum_logb_sub (A : Finset (ι → ZMo
   gcongr
   exact le_min (Nat.cast_le.2 (card_filter_le _ _)) (Nat.cast_le.2 (hle x))
 
-/-- The edges in the directions of `s` are paid for by the fibres along `s`. -/
+/-- The edges in the directions of {lean}`s` are paid for by the fibres along {lean}`s`. -/
 private lemma sum_card_filter_add_single_mem_le_sum_logb (A : Finset (ι → ZMod 2))
     (s : Finset ι) :
     ∑ i ∈ s, (#{x ∈ A | x + Pi.single i 1 ∈ A} : ℝ) ≤ ∑ x ∈ A, logb 2 #(cubeFiber A s x) := by
@@ -181,17 +194,18 @@ private lemma sum_card_filter_add_single_mem_le_sum_logb (A : Finset (ι → ZMo
 
 /-! ### Edges inside a set and its edge boundary -/
 
-/-- **Edges inside a set of points of the cube.** The number of pairs `(x, i)` with `x ∈ A` and
-`x + Pi.single i 1 ∈ A` is at most `#A * logb 2 #A`. Each edge `{x, x + Pi.single i 1}` contained
-in `A` is counted twice, so `A` contains at most `(#A / 2) * logb 2 #A` edges of the cube. -/
+/-- *Edges inside a set of points of the cube.* The number of pairs $`(x, i)` with $`x \in A` and
+$`x + \operatorname{Pi.single}(i, 1) \in A` is at most {lean}`#A * logb 2 #A`. Each edge
+$`\{x, x + \operatorname{Pi.single}(i, 1)\}` contained in {lean}`A` is counted twice, so
+{lean}`A` contains at most {lean}`(#A / 2) * logb 2 #A` edges of the cube. -/
 theorem sum_card_filter_add_single_mem_le_card_mul_logb (A : Finset (ι → ZMod 2)) :
     ∑ i, (#{x ∈ A | x + Pi.single i 1 ∈ A} : ℝ) ≤ #A * logb 2 #A := by
   simpa [cubeFiber_univ, sum_const, nsmul_eq_mul] using
     sum_card_filter_add_single_mem_le_sum_logb A univ
 
-/-- **The edge boundary of a set of points of the cube.** The number of pairs `(x, i)` with
-`x ∈ A` and `x + Pi.single i 1 ∉ A` is at least `#A * (n - logb 2 #A)`, where `n` is the number of
-coordinates. -/
+/-- *The edge boundary of a set of points of the cube.* The number of pairs $`(x, i)` with
+$`x \in A` and $`x + \operatorname{Pi.single}(i, 1) \notin A` is at least
+{forward_lean}`#A * (n - logb 2 #A)`, where $`n` is the number of coordinates. -/
 theorem card_mul_sub_logb_le_sum_card_filter_add_single_notMem (A : Finset (ι → ZMod 2)) :
     (#A : ℝ) * (Fintype.card ι - logb 2 #A) ≤
       ∑ i, (#{x ∈ A | x + Pi.single i 1 ∉ A} : ℝ) := by
@@ -203,9 +217,11 @@ theorem card_mul_sub_logb_le_sum_card_filter_add_single_notMem (A : Finset (ι �
 
 /-! ### The edge-isoperimetric inequality for sign-valued functions -/
 
-/-- **The edge-isoperimetric inequality** on the cube: if `f` is sign-valued and `α` is the
-density of the set where `f = -1`, then `2 α logb 2 α⁻¹ ≤ totalInfluence f`. For `α = 0` the left
-side is `0`. Applied to `-f`, it gives the same bound with `1 - α` in place of `α`. -/
+/-- *The edge-isoperimetric inequality* on the cube: if {lean}`f` is sign-valued and $`\alpha` is
+the density of the set where $`f = -1`, then
+$`2 \alpha \operatorname{logb}(2, \alpha^{-1}) \le \operatorname{totalInfluence}(f)`. For
+$`\alpha = 0` the left side is $`0`. Applied to $`-f`, it gives the same bound with $`1 - \alpha` in
+place of $`\alpha`. -/
 theorem two_mul_dens_mul_logb_inv_le_totalInfluence {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) :
     2 * (({x | f x = -1} : Finset (ι → ZMod 2)).dens : ℝ) *

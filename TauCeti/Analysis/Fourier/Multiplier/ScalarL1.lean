@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Function.L1Space.TensorExtension
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Scalar Fourier multipliers on Bochner L¹
 
@@ -24,7 +26,7 @@ operators to be used for scalar-symbol multipliers on arbitrary Banach spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorem 2.1.3 and Sections 5.2–5.3.
 -/
 
@@ -41,8 +43,8 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 namespace ContinuousLinearMap
 
 /-- The projective tensor extension of a scalar L¹ multiplier acts by the same scalar symbol
-on every integrable frequency datum `a` whose inverse Fourier transform lies in L¹ and for
-which `fun ξ ↦ m ξ • a ξ` is integrable. -/
+on every integrable frequency datum {lean}`a` whose inverse Fourier transform lies in L¹ and for
+which {lean}`fun ξ ↦ m ξ • a ξ` is integrable. -/
 theorem lpOneTensorExtension_fourierInv
     (T : Lp ℂ 1 (volume : Measure V) →L[ℂ] Lp ℂ 1 (volume : Measure V))
     (hT : ∀ (a : V → ℂ) (_ha : Integrable a) (hap : MemLp (𝓕⁻ a) 1 volume),

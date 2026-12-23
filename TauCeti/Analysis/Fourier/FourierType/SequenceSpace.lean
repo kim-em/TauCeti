@@ -14,41 +14,45 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier type of sequence spaces
 
-Let `V` be a finite-dimensional real inner product space with its Lebesgue measure, `X` a complex
-Banach space, `ι` an index type and `1 ≤ p, q, r ≤ ∞`. This file determines when the sequence space
-`ℓʳ(ι; X)`, Mathlib's `lp (fun _ : ι ↦ X) r`, has a Fourier bound at `(p, q)` in the sense of
-`TauCeti.FourierBound`.
+Let $`V` be a finite-dimensional real inner product space with its Lebesgue measure, $`X` a complex
+Banach space, $`\iota` an index type and $`1 \le p, q, r \le \infty`. This file determines when the
+sequence space $`\mathcal{l}^r(\iota; X)`, Mathlib's {name}`lp` for the constant family $`X`, has
+a Fourier bound at $`(p, q)` in the sense of {name}`TauCeti.FourierBound`.
 
-* `TauCeti.FourierBound.lp`: for `p ≤ r ≤ q < ∞` and countable `ι`, a Fourier bound `A` for `X`
-  is a Fourier bound for `ℓʳ(ι; X)`. The Fourier transform acts coordinatewise, and Minkowski's
-  inequality for mixed norms (`TauCeti.eLpNorm_eLpNorm_swap_le`) moves the `ℓʳ` norm inside the
-  `L^q` norm, since `r ≤ q`, and back outside the `Lᵖ` norm, since `p ≤ r`:
-  `‖𝓕 f‖_{L^q(ℓʳ)} ≤ ‖(‖𝓕 fᵢ‖_q)ᵢ‖_{ℓʳ} ≤ A ‖(‖fᵢ‖_p)ᵢ‖_{ℓʳ} ≤ A ‖f‖_{Lᵖ(ℓʳ)}`.
-* `TauCeti.not_fourierBound_lp_of_lt`: for `r < p`, a nonzero `V`, a nonzero `X` and an infinite
-  `ι`, the space `ℓʳ(ι; X)` has no Fourier bound at `(p, q)`. Place `N` disjoint translates of
-  `𝟙_{B(0, 1)}` in `N` different coordinates: the `Lᵖ` norm grows like `N ^ (1 / p)`, while the
-  `L^q` norm of the Fourier transform grows like `N ^ (1 / r)`.
-* `TauCeti.not_fourierBound_lp_of_gt`: in the same way for `q < r`, again for a nonzero `V`, a
-  nonzero `X` and an infinite `ι`, with `𝟙_{B(0, 1)}` modulated by `N` well-separated
-  frequencies: the `Lᵖ` norm grows like `N ^ (1 / r)`, while the `L^q` norm of the Fourier
-  transform grows like `N ^ (1 / q)`.
-* `TauCeti.FourierBound.exists_fourierBound_lp_iff`: for a nonzero `V`, if a nonzero `X` has a
-  Fourier bound at the conjugate exponents `(p, q)` and `ι` is countably infinite, then
-  `ℓʳ(ι; X)` has a Fourier bound at `(p, q)` if and only if `p ≤ r ≤ q`.
-* `TauCeti.exists_fourierBound_lp_complex_iff`: by the Hausdorff–Young inequality, for a nonzero
-  `V`, a countably infinite `ι` and `1 ≤ p ≤ 2` with conjugate exponent `q`, the scalar space
-  `ℓʳ(ι)` has Fourier type `p` if and only if `p ≤ r ≤ q`, that is, if and only if `p` is at most
-  both `r` and the conjugate exponent of `r`.
+* {forward}`TauCeti.FourierBound.lp`: for $`p \le r \le q < \infty` and countable $`\iota`, a
+  Fourier bound $`A` for $`X` is a Fourier bound for $`\mathcal{l}^r(\iota; X)`. The Fourier
+  transform acts coordinatewise, and Minkowski's inequality for mixed norms
+  ({name}`TauCeti.eLpNorm_eLpNorm_swap_le`) moves the $`\mathcal{l}^r` norm inside the $`L^q` norm,
+  since $`r \le q`, and back outside the $`L^p` norm, since $`p \le r`:
+  $`\|\mathcal{F} f\|_{L^q(\mathcal{l}^r)} \le \|(\|\mathcal{F} f_i\|_q)_i\|_{\mathcal{l}^r} \le A \|(\|f_i\|_p)_i\|_{\mathcal{l}^r} \le A \|f\|_{L^p(\mathcal{l}^r)}`.
+* {forward}`TauCeti.not_fourierBound_lp_of_lt`: for $`r < p`, a nonzero $`V`, a nonzero $`X` and an
+  infinite $`\iota`, the space $`\mathcal{l}^r(\iota; X)` has no Fourier bound at $`(p, q)`. Place
+  $`N` disjoint translates of $`𝟙_{B(0, 1)}` in $`N` different coordinates: the $`L^p` norm grows
+  like $`N^{1 / p}`, while the $`L^q` norm of the Fourier transform grows like $`N^{1 / r}`.
+* {forward}`TauCeti.not_fourierBound_lp_of_gt`: in the same way for $`q < r`, again for a nonzero
+  $`V`, a nonzero $`X` and an infinite $`\iota`, with $`𝟙_{B(0, 1)}` modulated by $`N`
+  well-separated frequencies: the $`L^p` norm grows like $`N^{1 / r}`, while the $`L^q` norm of the
+  Fourier transform grows like $`N^{1 / q}`.
+* {forward}`TauCeti.FourierBound.exists_fourierBound_lp_iff`: for a nonzero $`V`, if a nonzero $`X`
+  has a Fourier bound at the conjugate exponents $`(p, q)` and $`\iota` is countably infinite, then
+  $`\mathcal{l}^r(\iota; X)` has a Fourier bound at $`(p, q)` if and only if $`p \le r \le q`.
+* {forward}`TauCeti.exists_fourierBound_lp_complex_iff`: by the Hausdorff–Young inequality, for a
+  nonzero $`V`, a countably infinite $`\iota` and $`1 \le p \le 2` with conjugate exponent $`q`, the
+  scalar space $`\mathcal{l}^r(\iota)` has Fourier type $`p` if and only if $`p \le r \le q`, that
+  is, if and only if $`p` is at most both $`r` and the conjugate exponent of $`r`.
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Section 2.4, on Fourier type.
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend. Sem.
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_, Rend. Sem.
   Mat. Univ. Padova 42 (1969).
 -/
 
@@ -65,8 +69,9 @@ variable {V X ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fini
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] [Fact (1 ≤ r)] {A : ℝ≥0}
 
-/-- **Fourier bounds for `ℓʳ`-valued functions.** For `p ≤ r ≤ q < ∞` and a countable index type
-`ι`, a Fourier bound for `X` at `(p, q)` is a Fourier bound for `ℓʳ(ι; X)`. -/
+/-- *Fourier bounds for $`\mathcal{l}^r`-valued functions.* For $`p \le r \le q < \infty` and a
+countable index type {lean}`ι`, a Fourier bound for {lean}`X` at $`(p, q)` is a Fourier bound for
+$`\mathcal{l}^r(\iota; X)`. -/
 theorem FourierBound.lp [Countable ι] (hpr : p ≤ r) (hrq : r ≤ q) (hq : q ≠ ∞)
     (h : FourierBound X V p q A) : FourierBound (_root_.lp (fun _ : ι ↦ X) r) V p q A := by
   let _ : MeasurableSpace ι := ⊤
@@ -119,13 +124,13 @@ theorem FourierBound.lp [Countable ι] (hpr : p ≤ r) (hrq : r ≤ q) (hq : q �
         ext x
         exact lp.eLpNorm_count (f x)
 
-/-! ### Necessity of `p ≤ r ≤ q` -/
+/-! ### Necessity of $`p \le r \le q` -/
 
 section Necessity
 
-/-- If `a N ^ s ≤ K N ^ t` for every natural number `N`, where `0 < s`, `t < s`, `a ≠ 0` and
-`K < ∞`, we have a contradiction. This passes to real numbers and applies
-`Real.le_of_forall_natCast_rpow_le_mul_rpow`. -/
+/-- If $`a N^s \le K N^t` for every natural number $`N`, where $`0 < s`, $`t < s`, $`a \ne 0` and
+$`K < \infty`, we have a contradiction. This passes to real numbers and applies
+{name}`Real.le_of_forall_natCast_rpow_le_mul_rpow`. -/
 private theorem false_of_forall_mul_natCast_rpow_le {s t : ℝ} (hs : 0 < s) (hts : t < s)
     {a K : ℝ≥0∞} (ha : a ≠ 0) (hK : K ≠ ∞)
     (h : ∀ N : ℕ, a * (N : ℝ≥0∞) ^ s ≤ K * (N : ℝ≥0∞) ^ t) : False := by
@@ -146,8 +151,8 @@ private theorem false_of_forall_mul_natCast_rpow_le {s t : ℝ} (hs : 0 < s) (ht
   rw [div_mul_eq_mul_div, le_div_iff₀ hb]
   linarith
 
-/-- The Fourier transform of `𝟙_{B(0, 1)}` does not vanish at the origin, where it is
-`|B(0, 1)|`. -/
+/-- The Fourier transform of $`𝟙_{B(0, 1)}` does not vanish at the origin, where it is
+$`|B(0, 1)|`. -/
 private theorem fourier_indicator_ball_apply_zero_ne_zero :
     𝓕 ((Metric.ball (0 : V) 1).indicator fun _ ↦ (1 : ℂ)) 0 ≠ 0 := by
   rw [Real.fourier_apply_zero, integral_indicator measurableSet_ball, setIntegral_const,
@@ -156,8 +161,8 @@ private theorem fourier_indicator_ball_apply_zero_ne_zero :
     measure_ball_lt_top.ne).ne'
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- For a unit vector `w`, the balls of radius `R` centred at the points `3 n R w`, `n ∈ ℕ`, are
-pairwise disjoint. -/
+/-- For a unit vector {lean}`w`, the balls of radius {lean}`R` centred at the points $`3 n R w`,
+$`n \in \mathbb{N}`, are pairwise disjoint. -/
 private theorem pairwise_disjoint_ball_smul {w : V} (hw : ‖w‖ = 1) {R : ℝ} (hR : 0 < R) :
     Pairwise (Disjoint on fun n : ℕ ↦ Metric.ball ((3 * n * R : ℝ) • w) R) := by
   intro m n hmn
@@ -175,13 +180,13 @@ private theorem integrable_indicator_ball {E : Type*} [NormedAddCommGroup E] (c 
     (v : E) : Integrable ((Metric.ball c R).indicator fun _ ↦ v) :=
   (integrableOn_const measure_ball_lt_top.ne).integrable_indicator measurableSet_ball
 
-/-- Scaling by `N ^ s` for `0 ≤ s` multiplies the `Lᵖ` norm by `N ^ s`. -/
+/-- Scaling by $`N^s` for $`0 \le s` multiplies the $`L^p` norm by $`N^s`. -/
 private theorem eLpNorm_natCast_rpow_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (N : ℕ) {s : ℝ} (hs : 0 ≤ s) (φ : V → E) (p : ℝ≥0∞) :
     eLpNorm (((N : ℝ) ^ s) • φ) p volume = (N : ℝ≥0∞) ^ s * eLpNorm φ p volume := by
   rw [eLpNorm_const_smul, Real.eNorm_rpow_of_nonneg (Nat.cast_nonneg N) hs, Real.eNorm_natCast]
 
-/-- The `L^q` norm of the Fourier transform of `𝟙_{B(0, 1)}` is not zero. -/
+/-- The $`L^q` norm of the Fourier transform of $`𝟙_{B(0, 1)}` is not zero. -/
 private theorem eLpNorm_fourier_indicator_ball_ne_zero :
     eLpNorm (𝓕 ((Metric.ball (0 : V) 1).indicator fun _ ↦ (1 : ℂ))) q volume ≠ 0 := by
   have hc : Continuous (𝓕 ((Metric.ball (0 : V) 1).indicator fun _ ↦ (1 : ℂ))) :=
@@ -197,7 +202,9 @@ section SumSingle
 variable [DecidableEq ι]
 
 variable (r) in
-/-- The `ℓʳ(ι; X)`-valued function whose coordinate `i` is `z i` for `i ∈ S` and zero otherwise. -/
+/-- The $`\mathcal{l}^r(\iota; X)`-valued function whose coordinate $`i` is $`z(i)` for $`i \in S`
+and zero otherwise.
+-/
 private def sumSingle (S : Finset ι) (z : ι → V → X) (x : V) : _root_.lp (fun _ : ι ↦ X) r :=
   ∑ i ∈ S, lp.single r i (z i x)
 
@@ -215,7 +222,8 @@ private theorem integrable_sumSingle (S : Finset ι) {z : ι → V → X}
     simpa only [lp.singleContinuousLinearMap_apply] using
       (lp.singleContinuousLinearMap ℂ (fun _ : ι ↦ X) r i).integrable_comp (hz i)
 
-/-- The Fourier transform of `sumSingle r S z` has the coordinates `𝓕 (z i)`, `i ∈ S`. -/
+/-- The Fourier transform of {lean}`sumSingle r S z` has the coordinates $`\mathcal{F}(z(i))`,
+$`i \in S`. -/
 private theorem fourier_sumSingle_apply {S : Finset ι} {z : ι → V → X}
     (hz : ∀ i, Integrable (z i)) {j : ι} (hj : j ∈ S) (ξ : V) :
     𝓕 (sumSingle r S z) ξ j = 𝓕 (z j) ξ := by
@@ -225,7 +233,8 @@ private theorem fourier_sumSingle_apply {S : Finset ι} {z : ι → V → X}
 
 omit [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
   [BorelSpace V] [NormedSpace ℂ X] [CompleteSpace X] in
-/-- If its coordinates have norm at most `a`, then `‖sumSingle r S z x‖ ≤ |S| ^ (1 / r) a`. -/
+/-- If its coordinates have norm at most {lean}`a`, then
+$`\|\operatorname{sumSingle}(r, S, z, x)\| \le |S|^{1 / r} a`. -/
 private theorem norm_sumSingle_le {S : Finset ι} {z : ι → V → X} {x : V} {a : ℝ} (ha : 0 ≤ a)
     (h : ∀ i ∈ S, ‖z i x‖ ≤ a) : ‖sumSingle r S z x‖ ≤ (#S : ℝ) ^ r.toReal⁻¹ * a := by
   rcases eq_or_ne r ∞ with rfl | hr
@@ -242,8 +251,8 @@ private theorem norm_sumSingle_le {S : Finset ι} {z : ι → V → X} {x : V} {
         Finset.sum_le_sum fun i hi ↦ Real.rpow_le_rpow (norm_nonneg _) (h i hi) hr'.le
     _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
 
-/-- For finite `r`, if the Fourier transforms of its coordinates have norm at least `a` at `ξ`,
-then `|S| ^ (1 / r) a ≤ ‖𝓕 (sumSingle r S z) ξ‖`. -/
+/-- For finite {lean}`r`, if the Fourier transforms of its coordinates have norm at least {lean}`a`
+at {lean}`ξ`, then $`|S|^{1 / r} a \le \|\mathcal{F}(\operatorname{sumSingle}(r, S, z))(\xi)\|`. -/
 private theorem card_rpow_mul_le_norm_fourier_sumSingle (hr : r ≠ ∞) {S : Finset ι}
     {z : ι → V → X} (hz : ∀ i, Integrable (z i)) {ξ : V} {a : ℝ} (ha : 0 ≤ a)
     (h : ∀ i ∈ S, a ≤ ‖𝓕 (z i) ξ‖) : (#S : ℝ) ^ r.toReal⁻¹ * a ≤ ‖𝓕 (sumSingle r S z) ξ‖ := by
@@ -262,19 +271,21 @@ end SumSingle
 
 section Translates
 
-/-- `N` coordinates carrying the indicators of the disjoint unit balls centred at `3 n w`, with
-value `v`. Here `g` enumerates the coordinates used. -/
+/-- $`N` coordinates carrying the indicators of the disjoint unit balls centred at $`3 n w`, with
+value {lean}`v`. Here {lean}`g` enumerates the coordinates used. -/
 private def translateTest (g : ℕ ↪ ι) (w : V) (v : X) (i : ι) : V → X :=
   (Metric.ball ((3 * Function.invFun g i : ℝ) • w) 1).indicator fun _ ↦ v
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [NormedSpace ℂ X]
   [CompleteSpace X] in
-/-- The coordinate `g n` carries the indicator of the ball centred at `3 n w`. -/
+/-- The coordinate {lean}`g n` carries the indicator of the ball centred at $`3 n w`. -/
 private theorem translateTest_apply (g : ℕ ↪ ι) (w : V) (v : X) (n : ℕ) :
     translateTest g w v (g n) = (Metric.ball ((3 * n : ℝ) • w) 1).indicator fun _ ↦ v := by
   rw [translateTest, Function.leftInverse_invFun g.injective n]
 
-/-- `‖𝓕 (translateTest g w v i) ξ‖ = ‖𝓕 𝟙_{B(0, 1)} ξ‖` for a unit vector `v`. -/
+/--
+$`\|\mathcal{F}(\operatorname{translateTest}(g, w, v, i))(\xi)\| = \|\mathcal{F} 𝟙_{B(0, 1)}(\xi)\|`
+for a unit vector {lean}`v`. -/
 private theorem norm_fourier_translateTest (g : ℕ ↪ ι) (w : V) {v : X} (hv : ‖v‖ = 1) (i : ι)
     (ξ : V) : ‖𝓕 (translateTest g w v i) ξ‖ =
       ‖𝓕 ((Metric.ball (0 : V) 1).indicator fun _ ↦ (1 : ℂ)) ξ‖ := by
@@ -288,8 +299,8 @@ private theorem norm_fourier_translateTest (g : ℕ ↪ ι) (w : V) {v : X} (hv 
   rw [this, fourier_smul_const, fourier_comp_sub_const, norm_smul, Circle.norm_smul, hv, mul_one]
 
 omit [CompleteSpace X] [Fact (1 ≤ p)] in
-/-- The translates have disjoint supports, so `‖sumSingle‖ ≤ 1` on their union and vanishes
-elsewhere: `‖·‖_p ≤ (N |B(0, 1)|) ^ (1 / p)`. -/
+/-- The translates have disjoint supports, so $`\|\operatorname{sumSingle}\| \le 1` on their union
+and vanishes elsewhere: $`\|\cdot\|_p \le (N |B(0, 1)|)^{1 / p}`. -/
 private theorem eLpNorm_sumSingle_translateTest_le [DecidableEq ι] (g : ℕ ↪ ι) {w : V}
     (hw : ‖w‖ = 1) {v : X} (hv : ‖v‖ = 1) (N : ℕ) :
     eLpNorm (sumSingle r ((Finset.range N).map g) (translateTest g w v)) p volume ≤
@@ -346,9 +357,9 @@ private theorem memLp_sumSingle_translateTest [DecidableEq ι] (g : ℕ ↪ ι) 
 
 end Translates
 
-/-- **`ℓʳ` has no Fourier bound at `(p, q)` for `r < p`.** For a nonzero Banach space `X`, a nonzero
-space `V` and an infinite index type `ι`, if `r < p`, then `ℓʳ(ι; X)` has no Fourier bound at
-`(p, q)`. -/
+/-- *$`\mathcal{l}^r` has no Fourier bound at $`(p, q)` for $`r < p`.* For a nonzero Banach space
+{lean}`X`, a nonzero space {lean}`V` and an infinite index type {lean}`ι`, if $`r < p`, then
+$`\mathcal{l}^r(\iota; X)` has no Fourier bound at $`(p, q)`. -/
 theorem not_fourierBound_lp_of_lt [Nontrivial X] [Nontrivial V] [Infinite ι] (hrp : r < p) :
     ¬ FourierBound (_root_.lp (fun _ : ι ↦ X) r) V p q A := by
   classical
@@ -394,13 +405,14 @@ theorem not_fourierBound_lp_of_lt [Nontrivial X] [Nontrivial V] [Infinite ι] (h
 
 section Modulations
 
-/-- `N` coordinates carrying `φ • v` modulated by the frequencies `3 n δ w`. Here `g` enumerates
-the coordinates used. -/
+/-- $`N` coordinates carrying $`\varphi \cdot v` modulated by the frequencies $`3 n \delta w`. Here
+{lean}`g` enumerates the coordinates used. -/
 private def modulationTest (g : ℕ ↪ ι) (δ : ℝ) (w : V) (φ : V → ℂ) (v : X) (i : ι) : V → X :=
   fun x ↦ 𝐞 (inner ℝ x ((3 * Function.invFun g i * δ : ℝ) • w)) • (φ x • v)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [CompleteSpace X] in
-/-- The coordinate `g n` carries `φ • v` modulated by the frequency `3 n δ w`. -/
+/-- The coordinate {lean}`g n` carries $`\varphi \cdot v` modulated by the frequency
+$`3 n \delta w`. -/
 private theorem modulationTest_apply (g : ℕ ↪ ι) (δ : ℝ) (w : V) (φ : V → ℂ) (v : X) (n : ℕ) :
     modulationTest g δ w φ v (g n) = fun x ↦ 𝐞 (inner ℝ x ((3 * n * δ : ℝ) • w)) • (φ x • v) := by
   unfold modulationTest
@@ -411,9 +423,9 @@ private theorem integrable_modulationTest (g : ℕ ↪ ι) (δ : ℝ) (w : V) {�
     (hφ : Integrable φ) (v : X) (i : ι) : Integrable (modulationTest g δ w φ v i) :=
   (hφ.smul_const v).fourierChar_smul (by fun_prop)
 
-/-- If `‖𝓕 φ‖ > m` on `B(0, δ)`, then the Fourier transform of `N` coordinates modulated by
-frequencies `3 n δ w` has `L^q` norm at least `m (N |B(0, δ)|) ^ (1 / q)`, since the balls
-`B(3 n δ w, δ)` are disjoint. -/
+/-- If $`\|\mathcal{F} \varphi\| > m` on $`B(0, \delta)`, then the Fourier transform of {lean}`N`
+coordinates modulated by frequencies $`3 n \delta w` has $`L^q` norm at least
+$`m (N |B(0, \delta)|)^{1 / q}`, since the balls $`B(3 n \delta w, \delta)` are disjoint. -/
 private theorem le_eLpNorm_fourier_sumSingle_modulationTest [DecidableEq ι] (hq : q ≠ ∞)
     (g : ℕ ↪ ι) {δ : ℝ} (hδ : 0 < δ) {w : V} (hw : ‖w‖ = 1) {φ : V → ℂ} (hφ : Integrable φ)
     {v : X} (hv : ‖v‖ = 1) {m : ℝ} (hm : 0 < m)
@@ -458,8 +470,8 @@ private theorem le_eLpNorm_fourier_sumSingle_modulationTest [DecidableEq ι] (hq
         exact hlow ξ
 
 omit [CompleteSpace X] [Fact (1 ≤ p)] in
-/-- All `N` coordinates of the modulated test function at `x` have the norm of `φ x`, so its `Lᵖ`
-norm is at most `N ^ (1 / r) ‖φ‖_p`. -/
+/-- All {lean}`N` coordinates of the modulated test function at $`x` have the norm of $`\varphi x`,
+so its $`L^p` norm is at most $`N^{1 / r} \|\varphi\|_p`. -/
 private theorem eLpNorm_sumSingle_modulationTest_le [DecidableEq ι] (g : ℕ ↪ ι) (δ : ℝ) (w : V)
     {φ : V → ℂ} (hφ : Integrable φ) {v : X} (hv : ‖v‖ = 1) (N : ℕ) :
     eLpNorm (sumSingle r ((Finset.range N).map g) (modulationTest g δ w φ v)) p volume ≤
@@ -486,9 +498,9 @@ private theorem memLp_sumSingle_modulationTest [DecidableEq ι] (g : ℕ ↪ ι)
 
 end Modulations
 
-/-- **`ℓʳ` has no Fourier bound at `(p, q)` for `q < r`.** For a nonzero Banach space `X`, a nonzero
-space `V` and an infinite index type `ι`, if `q < r`, then `ℓʳ(ι; X)` has no Fourier bound at
-`(p, q)`. -/
+/-- *$`\mathcal{l}^r` has no Fourier bound at $`(p, q)` for $`q < r`.* For a nonzero Banach space
+{lean}`X`, a nonzero space {lean}`V` and an infinite index type {lean}`ι`, if $`q < r`, then
+$`\mathcal{l}^r(\iota; X)` has no Fourier bound at $`(p, q)`. -/
 theorem not_fourierBound_lp_of_gt [Nontrivial X] [Nontrivial V] [Infinite ι] (hqr : q < r) :
     ¬ FourierBound (_root_.lp (fun _ : ι ↦ X) r) V p q A := by
   classical
@@ -535,11 +547,12 @@ theorem not_fourierBound_lp_of_gt [Nontrivial X] [Nontrivial V] [Infinite ι] (h
 
 end Necessity
 
-/-! ### Fourier type of `ℓʳ` -/
+/-! ### Fourier type of $`\mathcal{l}^r` -/
 
-/-- **Fourier type of `ℓʳ(ι; X)`.** Let `X` be a nonzero Banach space with a Fourier bound at the
-conjugate exponents `(p, q)` on a nonzero space `V`, and `ι` countably infinite. Then `ℓʳ(ι; X)`
-has a Fourier bound at `(p, q)` if and only if `p ≤ r ≤ q`. -/
+/-- *Fourier type of $`\mathcal{l}^r(\iota; X)`.* Let {lean}`X` be a nonzero Banach space with a
+Fourier bound at the conjugate exponents $`(p, q)` on a nonzero space {lean}`V`, and {lean}`ι`
+countably infinite. Then $`\mathcal{l}^r(\iota; X)` has a Fourier bound at $`(p, q)` if and only if
+$`p \le r \le q`. -/
 theorem FourierBound.exists_fourierBound_lp_iff [Nontrivial X] [Nontrivial V] [Countable ι]
     [Infinite ι] (hpq : p⁻¹ + q⁻¹ = 1) (h : FourierBound X V p q A) :
     (∃ B, FourierBound (_root_.lp (fun _ : ι ↦ X) r) V p q B) ↔ p ≤ r ∧ r ≤ q := by
@@ -551,9 +564,10 @@ theorem FourierBound.exists_fourierBound_lp_iff [Nontrivial X] [Nontrivial V] [C
     exact ⟨1, fourierBound_one_top⟩
   · exact ⟨A, h.lp hpr hrq hq⟩
 
-/-- **Fourier type of scalar `ℓʳ`.** For `1 ≤ p ≤ 2` with conjugate exponent `q`, a nonzero
-space `V` and a countably infinite `ι`, the space `ℓʳ(ι)` has a Fourier bound at `(p, q)` on `V`
-if and only if `p ≤ r ≤ q`. -/
+/-- *Fourier type of scalar $`\mathcal{l}^r`.* For $`1 \le p \le 2` with conjugate exponent
+{lean}`q`, a nonzero space {lean}`V` and a countably infinite {lean}`ι`, the space
+$`\mathcal{l}^r(\iota)` has a Fourier bound at $`(p, q)` on {lean}`V` if and only if
+$`p \le r \le q`. -/
 theorem exists_fourierBound_lp_complex_iff [Nontrivial V] [Countable ι] [Infinite ι]
     (hp₂ : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) :
     (∃ B, FourierBound (_root_.lp (fun _ : ι ↦ ℂ) r) V p q B) ↔ p ≤ r ∧ r ≤ q :=

@@ -10,13 +10,15 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Contour.HorizontalLineShift
 
+set_option doc.verso true
+
 /-!
 # Fourier support from horizontal decay
 
 For an entire function with a horizontal majorant of the form
-`C exp(a |y|) / (1 + x²)`, shift the Fourier integral into the half-plane where its
+$`C \exp(a |y|) / (1 + x^2)`, shift the Fourier integral into the half-plane where its
 exponential kernel damps the growth. The Fourier transform vanishes off the interval
-`[-a / (2π), a / (2π)]`.
+$`[-a / (2\pi), a / (2\pi)]`.
 -/
 
 public section

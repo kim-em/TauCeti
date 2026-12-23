@@ -7,46 +7,55 @@ module
 
 public import TauCeti.Analysis.Fourier.ZMod.BitReversal
 public import TauCeti.Analysis.Fourier.ZMod.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radix-2 factorizations of the Fourier matrix
 
-For `N = 2ᵗ` and a stage `1 ≤ n ≤ t`, the butterfly matrix `Bₙ = Id(N/2ⁿ) ⊗ F₂ ⊗ Id(2ⁿ⁻¹)`
-(`TauCeti.butterflyMatrix`) combines, in every block of `2ⁿ` consecutive indices, the entries at
-the positions `r` and `r + 2ⁿ⁻¹` into their sum and difference, and the twiddle matrix
-`Tₙ = Id(N/2ⁿ) ⊗ diag(Id(2ⁿ⁻¹), Wₙ)` (`TauCeti.twiddleMatrix`) multiplies the entry at position
-`r + 2ⁿ⁻¹` of every such block by `exp(-2πi r / 2ⁿ)`. With the bit-reversal permutation matrix
-`R`, the Fourier matrix factors as
+For $`N = 2^t` and a stage $`1 \le n \le t`, the butterfly matrix
+$`B_n = \operatorname{Id}(N/2^n) \otimes F_2 \otimes \operatorname{Id}(2^{n-1})`
+({forward}`TauCeti.butterflyMatrix`) combines, in every block of $`2^n` consecutive indices, the
+entries at the positions $`r` and $`r + 2^{n-1}` into their sum and difference, and the twiddle
+matrix
+$`T_n = \operatorname{Id}(N/2^n) \otimes \operatorname{diag}(\operatorname{Id}(2^{n-1}), W_n)`
+({forward}`TauCeti.twiddleMatrix`) multiplies the entry at position $`r + 2^{n-1}` of every such
+block by $`\exp(-2\pi i r / 2^n)`. With the bit-reversal permutation matrix $`R`, the Fourier matrix
+factors as
 
-`F(N) = R T₁ B₁ T₂ B₂ ⋯ Tₜ Bₜ` (Sande–Tukey, `TauCeti.dftMatrix_eq_prod_sandeTukeyFactors`)
+$`F(N) = R T_1 B_1 T_2 B_2 \cdots T_t B_t` (Sande–Tukey,
+{forward}`TauCeti.dftMatrix_eq_prod_sandeTukeyFactors`)
 
-and, transposing, `F(N) = Bₜ Tₜ ⋯ B₁ T₁ R` (Cooley–Tukey,
-`TauCeti.dftMatrix_eq_prod_cooleyTukeyFactors`).
+and, transposing, $`F(N) = B_t T_t \cdots B_1 T_1 R` (Cooley–Tukey,
+{forward}`TauCeti.dftMatrix_eq_prod_cooleyTukeyFactors`).
 
-The proof computes the partial products: `T₁ B₁ ⋯ Tₙ Bₙ` is block diagonal with blocks of size
-`2ⁿ`, and its entry at `(i, j)` in a common block is `exp(-2πi rev_n(i) j / 2ⁿ)`, where `rev_n`
-reverses the low `n` bits. One more stage multiplies by `Tₙ₊₁ Bₙ₊₁`; in each entry of the product
-a single term survives, and `rev_{n+1}(i) = 2 rev_n(i) + bit_n(i)` gives the new exponent. At
-`n = t` the product is `R F(N)`, and `R² = 1`.
+The proof computes the partial products: $`T_1 B_1 \cdots T_n B_n` is block diagonal with blocks of
+size $`2^n`, and its entry at $`(i, j)` in a common block is
+$`\exp(-2\pi i \operatorname{rev}_n(i) j / 2^n)`, where $`\operatorname{rev}_n` reverses the low
+$`n` bits. One more stage multiplies by $`T_{n+1} B_{n+1}`; in each entry of the product a single
+term survives, and
+$`\operatorname{rev}_{n+1}(i) = 2 \operatorname{rev}_n(i) + \operatorname{bit}_n(i)` gives the new
+exponent. At $`n = t` the product is $`R \, F(N)`, and $`R^2 = 1`.
 
 ## Main definitions
 
-* `TauCeti.butterflyMatrix t n`: the butterfly factor of stage `n`.
-* `TauCeti.twiddleMatrix t n`: the twiddle factor of stage `n`.
-* `TauCeti.sandeTukeyFactors t`: the factors `R, T₁, B₁, …, Tₜ, Bₜ`.
-* `TauCeti.cooleyTukeyFactors t`: the factors `Bₜ, Tₜ, …, B₁, T₁, R`.
+* {forward_lean}`TauCeti.butterflyMatrix t n`: the butterfly factor of stage $`n`.
+* {forward_lean}`TauCeti.twiddleMatrix t n`: the twiddle factor of stage $`n`.
+* {forward_lean}`TauCeti.sandeTukeyFactors t`: the factors $`R, T_1, B_1, \ldots, T_t, B_t`.
+* {forward_lean}`TauCeti.cooleyTukeyFactors t`: the factors $`B_t, T_t, \ldots, B_1, T_1, R`.
 
 ## Main results
 
-* `TauCeti.dftMatrix_eq_prod_sandeTukeyFactors`: the Sande–Tukey factorization.
-* `TauCeti.dftMatrix_eq_prod_cooleyTukeyFactors`: the Cooley–Tukey factorization.
+* {forward}`TauCeti.dftMatrix_eq_prod_sandeTukeyFactors`: the Sande–Tukey factorization.
+* {forward}`TauCeti.dftMatrix_eq_prod_cooleyTukeyFactors`: the Cooley–Tukey factorization.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl, M. Tasche, *Numerical Fourier Analysis*, Applied and Numerical
+* G. Plonka, D. Potts, G. Steidl, M. Tasche, _Numerical Fourier Analysis_, Applied and Numerical
   Harmonic Analysis, Birkhäuser, 2018, §5.2.3, (5.10), p. 244, and the transposed
   factorizations, pp. 246–247.
-* J. Stoer, R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Texts in Applied
+* J. Stoer, R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Texts in Applied
   Mathematics 12, Springer, 2002, (2.3.2.4)–(2.3.2.5), pp. 82–83.
 -/
 
@@ -58,30 +67,34 @@ open scoped Real
 
 namespace TauCeti
 
-/-- The butterfly factor `Bₙ = Id(2ᵗ⁻ⁿ) ⊗ F₂ ⊗ Id(2ⁿ⁻¹)` of stage `n`, `1 ≤ n ≤ t`: the entry at
-`(i, j)` is nonzero only if `i` and `j` lie in the same block of `2ⁿ` indices and agree modulo
-`2ⁿ⁻¹`, and it is `-1` if both have bit `n - 1` set and `1` otherwise. -/
+/-- The butterfly factor
+$`B_n = \operatorname{Id}(2^{t-n}) \otimes F_2 \otimes \operatorname{Id}(2^{n-1})` of stage
+{lean}`n`, $`1 \le n \le t`: the entry at $`(i, j)` is nonzero only if $`i` and $`j` lie in the same
+block of $`2^n` indices and agree modulo $`2^{n-1}`, and it is $`-1` if both have bit $`n - 1` set
+and $`1` otherwise. -/
 def butterflyMatrix (t n : ℕ) : Matrix (ZMod (2 ^ t)) (ZMod (2 ^ t)) ℂ :=
   Matrix.of fun i j =>
     if i.val / 2 ^ n = j.val / 2 ^ n ∧ i.val % 2 ^ (n - 1) = j.val % 2 ^ (n - 1) then
       (if i.val.testBit (n - 1) && j.val.testBit (n - 1) then -1 else 1)
     else 0
 
-/-- The twiddle factor `Tₙ = Id(2ᵗ⁻ⁿ) ⊗ diag(Id(2ⁿ⁻¹), Wₙ)` of stage `n`, with
-`Wₙ = diag(exp(-2πi r / 2ⁿ))_{r < 2ⁿ⁻¹}`. -/
+/-- The twiddle factor
+$`T_n = \operatorname{Id}(2^{t-n}) \otimes \operatorname{diag}(\operatorname{Id}(2^{n-1}), W_n)` of
+stage {lean}`n`, with $`W_n = \operatorname{diag}(\exp(-2\pi i r / 2^n))_{r < 2^{n-1}}`. -/
 noncomputable def twiddleMatrix (t n : ℕ) : Matrix (ZMod (2 ^ t)) (ZMod (2 ^ t)) ℂ :=
   diagonal fun i =>
     if 2 ^ (n - 1) ≤ i.val % 2 ^ n then
       cexp (-(2 * π * I * ((i.val % 2 ^ n - 2 ^ (n - 1) : ℕ) : ℂ) / (2 ^ n : ℕ)))
     else 1
 
-/-- The factors `R, T₁, B₁, T₂, B₂, …, Tₜ, Bₜ` of the Sande–Tukey FFT with natural input order,
-where `R` is the bit-reversal permutation matrix. -/
+/-- The factors $`R, T_1, B_1, T_2, B_2, \ldots, T_t, B_t` of the Sande–Tukey FFT with natural input
+order, where $`R` is the bit-reversal permutation matrix. -/
 noncomputable def sandeTukeyFactors (t : ℕ) : List (Matrix (ZMod (2 ^ t)) (ZMod (2 ^ t)) ℂ) :=
   (bitReversalPerm t).permMatrix ℂ ::
     (List.range t).flatMap fun i => [twiddleMatrix t (i + 1), butterflyMatrix t (i + 1)]
 
-/-- The factors `Bₜ, Tₜ, …, B₁, T₁, R` of the Cooley–Tukey FFT with bit-reversed input order. -/
+/-- The factors $`B_t, T_t, \ldots, B_1, T_1, R` of the Cooley–Tukey FFT with bit-reversed input
+order. -/
 noncomputable def cooleyTukeyFactors (t : ℕ) : List (Matrix (ZMod (2 ^ t)) (ZMod (2 ^ t)) ℂ) :=
   ((List.range t).reverse.flatMap fun i => [butterflyMatrix t (i + 1), twiddleMatrix t (i + 1)])
     ++ [(bitReversalPerm t).permMatrix ℂ]
@@ -155,7 +168,7 @@ theorem cooleyTukeyFactors_eq_reverse (t : ℕ) :
 
 /-! ### The partial products -/
 
-/-- The root of unity `exp(-2πi m / N)`. -/
+/-- The root of unity $`\exp(-2\pi i m / N)`. -/
 private noncomputable def expNeg (N m : ℕ) : ℂ :=
   cexp (-(2 * π * I * (m : ℂ) / (N : ℂ)))
 
@@ -195,7 +208,7 @@ private theorem expNeg_two_mul_self (n : ℕ) : expNeg (2 ^ (n + 1)) (2 ^ n) = -
 private theorem expNeg_zero (N : ℕ) : expNeg N 0 = 1 := by
   simp [expNeg]
 
-/-- The entries of the Fourier matrix of length `2ᵗ`. -/
+/-- The entries of the Fourier matrix of length $`2^t`. -/
 private theorem dftMatrix_apply_eq_expNeg (t : ℕ) (k j : ZMod (2 ^ t)) :
     dftMatrix (2 ^ t) k j = expNeg (2 ^ t) (k.val * j.val) := by
   rw [dftMatrix_apply, expNeg]
@@ -206,7 +219,7 @@ private theorem dftMatrix_apply_eq_expNeg (t : ℕ) (k j : ZMod (2 ^ t)) :
   push_cast
   ring_nf
 
-/-- The product of the stages `1, …, n`. -/
+/-- The product of the stages $`1, \ldots, n`. -/
 private theorem prod_flatMap_range_succ (t n : ℕ) :
     ((List.range (n + 1)).flatMap fun m ↦ [twiddleMatrix t (m + 1), butterflyMatrix t (m + 1)]).prod
       = ((List.range n).flatMap fun m ↦
@@ -214,14 +227,14 @@ private theorem prod_flatMap_range_succ (t n : ℕ) :
         twiddleMatrix t (n + 1) * butterflyMatrix t (n + 1) := by
   simp [List.range_succ, List.flatMap_append, List.prod_append, mul_assoc]
 
-/-- The twiddle factor of stage `n + 1` in terms of `expNeg`. -/
+/-- The twiddle factor of stage $`n + 1` in terms of {name}`expNeg`. -/
 private theorem twiddleMatrix_succ_eq_diagonal (t n : ℕ) :
     twiddleMatrix t (n + 1) = diagonal fun k : ZMod (2 ^ t) =>
       if 2 ^ n ≤ k.val % 2 ^ (n + 1) then expNeg (2 ^ (n + 1)) (k.val % 2 ^ (n + 1) - 2 ^ n)
       else 1 := by
   simp only [twiddleMatrix_eq_diagonal, Nat.add_sub_cancel, expNeg]
 
-/-- The pivot index `2ⁿ ⌊i / 2ⁿ⌋ + (j mod 2ⁿ)` is a valid index. -/
+/-- The pivot index $`2^n \lfloor i / 2^n \rfloor + (j \bmod 2^n)` is a valid index. -/
 private theorem pivot_lt {t n : ℕ} (hn : n ≤ t) {i : ℕ} (j : ℕ) (hi : i < 2 ^ t) :
     2 ^ n * (i / 2 ^ n) + j % 2 ^ n < 2 ^ t := by
   have hpos : 0 < 2 ^ n := by positivity
@@ -236,7 +249,8 @@ private theorem pivot_lt {t n : ℕ} (hn : n ≤ t) {i : ℕ} (j : ℕ) (hi : i 
 private theorem div_two_pow_succ (x n : ℕ) : x / 2 ^ (n + 1) = x / 2 ^ n / 2 := by
   rw [Nat.div_div_eq_div_mul, pow_succ]
 
-/-- The twiddle entry at an index with low digits `r < 2ⁿ` and bit `n` equal to `b`. -/
+/-- The twiddle entry at an index with low digits $`r < 2^n` and bit {lean}`n` equal to {lean}`b`.
+-/
 private theorem twiddle_entry {n r b : ℕ} (hr : r < 2 ^ n) (hb : b < 2) :
     (if 2 ^ n ≤ r + 2 ^ n * b then expNeg (2 ^ (n + 1)) (r + 2 ^ n * b - 2 ^ n) else 1) =
       expNeg (2 ^ (n + 1)) (b * r) := by
@@ -244,14 +258,15 @@ private theorem twiddle_entry {n r b : ℕ} (hr : r < 2 ^ n) (hb : b < 2) :
   · simp [hr, expNeg_zero]
   · simp
 
-/-- The butterfly sign for bits `b`, `b'` at position `n`. -/
+/-- The butterfly sign for bits {lean}`b`, {lean}`b'` at position {lean}`n`. -/
 private theorem butterfly_entry {n b b' : ℕ} (hb : b < 2) (hb' : b' < 2) :
     (if decide (b = 1) && decide (b' = 1) then (-1 : ℂ) else 1) =
       expNeg (2 ^ (n + 1)) (2 ^ n * (b * b')) := by
   interval_cases b <;> interval_cases b' <;> simp [expNeg_zero, expNeg_two_mul_self]
 
-/-- The single surviving term of an entry of `(T₁ B₁ ⋯ Tₙ Bₙ) Tₙ₊₁ Bₙ₊₁`, at the pivot
-`k₀ = 2ⁿ a + (j mod 2ⁿ)`, where `r = rev_n(i)` and `a = ⌊i / 2ⁿ⌋`. -/
+/-- The single surviving term of an entry of $`(T_1 B_1 \cdots T_n B_n) T_{n+1} B_{n+1}`, at the
+pivot $`k_0 = 2^n a + (j \bmod 2^n)`, where $`r = \operatorname{rev}_n(i)` and
+$`a = \lfloor i / 2^n\rfloor`. -/
 private theorem pivot_term {n r a j : ℕ} :
     expNeg (2 ^ n) (r * (2 ^ n * a + j % 2 ^ n)) *
         (if 2 ^ n ≤ j % 2 ^ n + 2 ^ n * (a % 2) then
@@ -274,8 +289,10 @@ private theorem pivot_term {n r a j : ℕ} :
         2 ^ (n + 1) * (r * (j / 2 ^ n % 2) + (r * 2 + a % 2) * (j / 2 ^ (n + 1))) by ring,
     expNeg_add_mul (by positivity)]
 
-/-- **The partial products.** For `n ≤ t`, the product `T₁ B₁ ⋯ Tₙ Bₙ` is block diagonal with
-blocks of size `2ⁿ`, with entry `exp(-2πi rev_n(i) j / 2ⁿ)` at `(i, j)` in a common block. -/
+/-- *The partial products.* For $`n \le t`, the product $`T_1 B_1 \cdots T_n B_n` is block diagonal
+with blocks of size $`2^n`, with entry $`\exp(-2\pi i \operatorname{rev}_n(i) j / 2^n)` at $`(i, j)`
+in a common block.
+-/
 private theorem prod_stages_apply {t n : ℕ} (hn : n ≤ t) (i j : ZMod (2 ^ t)) :
     ((List.range n).flatMap fun m ↦ [twiddleMatrix t (m + 1), butterflyMatrix t (m + 1)]).prod i j
       = if i.val / 2 ^ n = j.val / 2 ^ n then expNeg (2 ^ n) (bitReverse n i.val * j.val)
@@ -323,8 +340,8 @@ private theorem prod_stages_apply {t n : ℕ} (hn : n ≤ t) (i j : ZMod (2 ^ t)
 
 /-! ### The factorizations -/
 
-/-- **The Sande–Tukey factorization** (Plonka–Potts–Steidl–Tasche, (5.10)):
-`F(2ᵗ) = R T₁ B₁ T₂ B₂ ⋯ Tₜ Bₜ`, with `R` the bit-reversal permutation matrix. -/
+/-- *The Sande–Tukey factorization* (Plonka–Potts–Steidl–Tasche, (5.10)):
+$`F(2^t) = R T_1 B_1 T_2 B_2 \cdots T_t B_t`, with $`R` the bit-reversal permutation matrix. -/
 theorem dftMatrix_eq_prod_sandeTukeyFactors (t : ℕ) :
     dftMatrix (2 ^ t) = (sandeTukeyFactors t).prod := by
   ext k j
@@ -346,16 +363,16 @@ private theorem transpose_of_mem_sandeTukeyFactors {t : ℕ}
   · simp only [List.not_mem_nil, or_false] at hm
     rcases hm with rfl | rfl <;> simp
 
-/-- **The Cooley–Tukey factorization**, the transpose of the Sande–Tukey factorization
-(Plonka–Potts–Steidl–Tasche, p. 246): `F(2ᵗ) = Bₜ Tₜ ⋯ B₁ T₁ R`. -/
+/-- *The Cooley–Tukey factorization*, the transpose of the Sande–Tukey factorization
+(Plonka–Potts–Steidl–Tasche, p. 246): $`F(2^t) = B_t T_t \cdots B_1 T_1 R`. -/
 theorem dftMatrix_eq_prod_cooleyTukeyFactors (t : ℕ) :
     dftMatrix (2 ^ t) = (cooleyTukeyFactors t).prod := by
   rw [← transpose_dftMatrix, dftMatrix_eq_prod_sandeTukeyFactors, transpose_list_prod,
     List.map_congr_left fun _ ↦ transpose_of_mem_sandeTukeyFactors, List.map_id',
     cooleyTukeyFactors_eq_reverse]
 
-/-- **The radix-2 factorizations** of the Fourier matrix of length `2ᵗ`: Sande–Tukey
-`F = R T₁ B₁ ⋯ Tₜ Bₜ` and Cooley–Tukey `F = Bₜ Tₜ ⋯ B₁ T₁ R`. -/
+/-- *The radix-2 factorizations* of the Fourier matrix of length $`2^t`: Sande–Tukey
+$`F = R T_1 B_1 \cdots T_t B_t` and Cooley–Tukey $`F = B_t T_t \cdots B_1 T_1 R`. -/
 theorem dftMatrix_eq_prod_sandeTukeyFactors_and_cooleyTukeyFactors (t : ℕ) :
     dftMatrix (2 ^ t) = (sandeTukeyFactors t).prod ∧
       dftMatrix (2 ^ t) = (cooleyTukeyFactors t).prod :=

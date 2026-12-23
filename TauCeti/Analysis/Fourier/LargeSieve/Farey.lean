@@ -8,27 +8,30 @@ module
 public import Mathlib.Data.ZMod.Units
 public import TauCeti.Analysis.Fourier.LargeSieve.Basic
 import TauCeti.Analysis.Normed.Group.AddCircle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The additive large sieve at reduced fractions
 
-The reduced fractions `u / q` with `1 ≤ q ≤ Q` and `u` a unit of `ZMod q` (represented by its
-natural value in `[0, q)`) are pairwise `1 / Q ^ 2`-separated in `UnitAddCircle`
-(`TauCeti.one_div_mul_le_norm_div_sub_div`). Bombieri's additive large sieve
-(`Finset.sum_norm_sum_Ico_fourierChar_sq_le`) with `δ = 1 / Q ^ 2` therefore gives
-`∑_{q ≤ Q} ∑_{u ∈ (ZMod q)ˣ} |S(u / q)| ^ 2 ≤ (H + 2 Q ^ 2) ∑_n |a_n| ^ 2` for every exponential
-sum `S(t) = ∑_{M ≤ n < M + H} a_n e(n t)`. This is the additive half of the large sieve for
-Dirichlet characters.
+The reduced fractions $`u / q` with $`1 \le q \le Q` and $`u` a unit of {forward_lean}`ZMod q`
+(represented by its natural value in $`[0, q)`) are pairwise $`1 / Q^2`-separated in
+{name}`UnitAddCircle` ({name}`TauCeti.one_div_mul_le_norm_div_sub_div`). Bombieri's additive large
+sieve ({name}`Finset.sum_norm_sum_Ico_fourierChar_sq_le`) with $`\delta = 1 / Q^2` therefore gives
+$`\sum_{q \le Q} \sum_{u \in (\operatorname{ZMod} q)^\times} |S(u / q)|^2 \le (H + 2 Q^2) \sum_n |a_n|^2`
+for every exponential sum $`S(t) = \sum_{M \le n < M + H} a_n e(n t)`. This is the additive half of
+the large sieve for Dirichlet characters.
 
 ## Main results
 
-* `TauCeti.sum_range_sum_units_norm_sum_Ico_fourierChar_sq_le`: the inequality above, with the
-  moduli `q + 1` indexed by `q ∈ range Q`.
+* {forward}`TauCeti.sum_range_sum_units_norm_sum_Ico_fourierChar_sq_le`: the inequality above, with
+  the moduli $`q + 1` indexed by {forward_lean}`q ∈ Finset.range Q`.
 
 ## References
 
-* K. S. Kedlaya, *Notes on analytic number theory*, Chapter 16, §16.1, Theorem 16.1 (with the
-  weaker constant `H + 2 Q ^ 2` in place of `H - 1 + Q ^ 2`).
+* K. S. Kedlaya, _Notes on analytic number theory_, Chapter 16, §16.1, Theorem 16.1 (with the
+  weaker constant $`H + 2 Q^2` in place of $`H - 1 + Q^2`).
 -/
 
 public section
@@ -37,12 +40,12 @@ open Finset
 
 namespace TauCeti
 
-/-- **The additive large sieve over reduced residues.** For every integer `M`, natural numbers
-`H` and `Q`, and coefficients `a`,
-`∑_{1 ≤ q ≤ Q} ∑_{u ∈ (ZMod q)ˣ} |∑_{M ≤ n < M + H} a_n e(n u / q)| ^ 2 ≤`
-`(H + 2 Q ^ 2) ∑_{M ≤ n < M + H} |a_n| ^ 2`, where `u / q` uses the natural value of `u` and
-the modulus `q + 1` is indexed by `q ∈ range Q`. The modulus `1` contributes its unit at phase
-`0`. -/
+/-- *The additive large sieve over reduced residues.* For every integer {lean}`M`, natural numbers
+{lean}`H` and {lean}`Q`, and coefficients {lean}`a`,
+$`\sum_{1 \le q \le Q} \sum_{u \in (\operatorname{ZMod} q)^\times} \left|\sum_{M \le n < M + H} a_n e(n u / q)\right|^2 \le`
+$`(H + 2 Q^2) \sum_{M \le n < M + H} |a_n|^2`, where $`u / q` uses the natural value of $`u` and the
+modulus $`q + 1` is indexed by {forward_lean}`q ∈ range Q`. The modulus $`1` contributes its unit at
+phase $`0`. -/
 theorem sum_range_sum_units_norm_sum_Ico_fourierChar_sq_le (Q : ℕ) (M : ℤ) (H : ℕ)
     (a : ℤ → ℂ) :
     ∑ q ∈ range Q, ∑ u : (ZMod (q + 1))ˣ, ‖∑ n ∈ Ico M (M + H), a n *

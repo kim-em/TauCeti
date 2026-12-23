@@ -20,49 +20,60 @@ import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.MeasureTheory.Function.AEEqOfIntegral.Continuous
 import TauCeti.MeasureTheory.Integral.AddChar
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier analysis for separating character families on compact abelian groups
 
-When `G` is a compact topological additive group and `χ : AddChar I (AddChar G Circle)` is a family
-of continuous characters that separates points of `G` (which forces `G` to be Hausdorff and
-abelian), the characters form a `star`-closed submonoid of `C(G, ℂ)` separating points. By the
-complex Stone–Weierstrass theorem their linear span is dense in `C(G, ℂ)`
-(`AddChar.dense_span_range_addCharContinuousMap`). Consequently:
+When $`G` is a compact topological additive group and
+$`\chi : \operatorname{AddChar}(I, \operatorname{AddChar}(G, \mathrm{Circle}))` is a family of
+continuous characters that separates points of $`G` (which forces $`G` to be Hausdorff and abelian),
+the characters form a {name}`star`-closed submonoid of $`C(G, \mathbb{C})` separating points. By the
+complex Stone–Weierstrass theorem their linear span is dense in $`C(G, \mathbb{C})`
+({forward}`AddChar.dense_span_range_addCharContinuousMap`). Consequently:
 
-* For any nonzero finite right-invariant measure `μ` on `G`, a continuous Banach-space-valued
+* For any nonzero finite right-invariant measure $`\mu` on $`G`, a continuous Banach-space-valued
   function whose Fourier coefficients vanish at all characters respecting its quasi-periods must
-  vanish identically (`AddChar.eq_zero_of_forall_integral_addChar_smul_eq_zero`).
-* If `μ` is a right-invariant probability measure and `χ` is injective, any continuous function
-  `f : C(G, ℂ)` with summable Fourier coefficients is the uniform (and pointwise) sum of its
-  Fourier series (`AddChar.hasSum_addChar_smul_continuousMap`, `AddChar.hasSum_addChar_mul`),
-  proved via term-by-term extraction (`AddChar.tsum_eq_integral_tsum_smul`).
+  vanish identically ({forward}`AddChar.eq_zero_of_forall_integral_addChar_smul_eq_zero`).
+* If $`\mu` is a right-invariant probability measure and $`\chi` is injective, any continuous
+  function $`f : C(G, \mathbb{C})` with summable Fourier coefficients is the uniform (and pointwise)
+  sum of its Fourier series ({forward}`AddChar.hasSum_addChar_smul_continuousMap`,
+  {forward}`AddChar.hasSum_addChar_mul`), proved via term-by-term extraction
+  ({name}`AddChar.tsum_eq_integral_tsum_smul`).
 
 ## Main definitions and results
 
-* `AddChar.toContinuousMapCircle`: the complex-valued continuous lift of a single character.
-* `AddChar.addCharContinuousMap`: the bundled `AddChar I C(G, ℂ)` of a continuous character family,
-  with conjugation law `star_addCharContinuousMap`.
-* `AddChar.dense_span_range_addCharContinuousMap`: Stone–Weierstrass density of the linear span of
-  a point-separating family of continuous characters in `C(G, ℂ)`.
-* `AddChar.eq_zero_of_forall_integral_addChar_smul_eq_zero`: a continuous function into a complex
-  Banach space vanishes if its Fourier coefficients vanish at every character respecting its
+* {name}`AddChar.toContinuousMapCircle`: the complex-valued continuous lift of a single character.
+* {name}`AddChar.addCharContinuousMap`: the bundled $`\operatorname{AddChar}(I, C(G, \mathbb{C}))`
+  of a continuous character family, with conjugation law
+  {name (full := AddChar.star_addCharContinuousMap)}`star_addCharContinuousMap`.
+* {forward}`AddChar.dense_span_range_addCharContinuousMap`: Stone–Weierstrass density of the linear
+  span of a point-separating family of continuous characters in $`C(G, \mathbb{C})`.
+* {forward}`AddChar.eq_zero_of_forall_integral_addChar_smul_eq_zero`: a continuous function into a
+  complex Banach space vanishes if its Fourier coefficients vanish at every character respecting its
   quasi-periods.
-* `AddChar.hasSum_addChar_smul_continuousMap` and `AddChar.hasSum_addChar_mul`: uniform and
-  pointwise Fourier inversion for continuous functions with summable Fourier coefficients.
+* {forward}`AddChar.hasSum_addChar_smul_continuousMap` and {forward}`AddChar.hasSum_addChar_mul`:
+  uniform and pointwise Fourier inversion for continuous functions with summable Fourier
+  coefficients.
 
 ## Provenance
 
-Adapted from `New.stone_weierstrass_span`, `New.IsDualFamily.quotMean_eq_ite`,
-`New.IsDualFamily.tsum_coeff_eq_quotMean`, `New.IsDualFamily.fourier_inversion`, and
-`New.IsDualFamily.eq_zero_of_quotMean_mul_eq_zero` in
-`src/Lib/General/Analysis/FourierTransforms.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's Stone–Weierstrass span lemma, its lemma computing a quotient mean as an
+if-then-else, its lemma expressing the coefficient sum as a quotient mean, its Fourier inversion
+theorem for dual families, and its vanishing criterion from vanishing quotient means of products in
+[src/Lib/General/Analysis/FourierTransforms.lean][FourierTransforms] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press, 2016, Chapter 4.
-* W. Rudin, *Fourier Analysis on Groups*, Wiley, 1962, Chapter 1.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press, 2016, Chapter 4.
+* W. Rudin, _Fourier Analysis on Groups_, Wiley, 1962, Chapter 1.
+
+[FourierTransforms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/FourierTransforms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -80,10 +91,10 @@ section CompactAbelian
 
 variable {G I : Type*} [AddGroup G] [TopologicalSpace G]
 
-/-- **Stone–Weierstrass density for a separating character family.** On a compact topological
-additive group `G`, if an additive family `χ : AddChar I (AddChar G Circle)` of continuous
-characters separates points of `G`, then the `ℂ`-linear span of `{x ↦ (χ i x : ℂ) | i : I}` is
-dense in `C(G, ℂ)`. -/
+/-- *Stone–Weierstrass density for a separating character family.* On a compact topological additive
+group {lean}`G`, if an additive family {lean}`χ : AddChar I (AddChar G Circle)` of continuous
+characters separates points of {lean}`G`, then the $`\mathbb{C}`-linear span of
+$`\{x \mapsto (\chi(i)(x) : \mathbb{C}) \mid i \in I\}` is dense in $`C(G, \mathbb{C})`. -/
 theorem dense_span_range_addCharContinuousMap [CompactSpace G] [AddGroup I]
     (χ : AddChar I (AddChar G Circle)) (hcont : ∀ i : I, Continuous (χ i))
     (hsep : ∀ x : G, (∀ i : I, χ i x = 1) → x = 0) :
@@ -120,12 +131,13 @@ theorem dense_span_range_addCharContinuousMap [CompactSpace G] [AddGroup I]
 
 variable [MeasurableSpace G]
 
-/-- **Quasi-period vanishing criterion.** Let `f : G → E` be a continuous function from a compact
-topological additive group `G` (with a nonzero finite right-invariant measure `μ`) into a complex
-Banach space `E`, and let `χ : AddChar I (AddChar G Circle)` be a separating family of continuous
-characters. If `∫ y, (χ i y : ℂ) • f y ∂μ = 0` for every `i : I` that respects all quasi-periods
-of `f` (meaning `(χ i a : ℂ) = c` whenever `∀ x, c • f (x + a) = f x`), then `f = 0`. In
-particular, if all Fourier coefficients `∫ y, (χ i y : ℂ) • f y ∂μ` vanish, then `f = 0`. -/
+/-- *Quasi-period vanishing criterion.* Let $`f : G \to E` be a continuous function from a compact
+topological additive group {lean}`G` (with a nonzero finite right-invariant measure {lean}`μ`) into
+a complex Banach space {lean}`E`, and let {lean}`χ : AddChar I (AddChar G Circle)` be a separating
+family of continuous characters. If $`\int (\chi(i)(y) : \mathbb{C}) \cdot f(y) \, d\mu(y) = 0` for
+every $`i : I` that respects all quasi-periods of {lean}`f` (meaning $`(\chi i a : \mathbb{C}) = c`
+whenever $`\forall x,\ c \cdot f(x + a) = f(x)`), then $`f = 0`. In particular, if all Fourier
+coefficients $`\int (\chi(i)(y) : \mathbb{C}) \cdot f(y) \, d\mu(y)` vanish, then $`f = 0`. -/
 theorem eq_zero_of_forall_integral_addChar_smul_eq_zero [CompactSpace G] [OpensMeasurableSpace G]
     [MeasurableAdd G] [AddGroup I]
     (χ : AddChar I (AddChar G Circle)) (μ : Measure G)
@@ -180,11 +192,13 @@ theorem eq_zero_of_forall_integral_addChar_smul_eq_zero [CompactSpace G] [OpensM
       (hLf_int.integral_smul_eq_zero_of_span_closure_eq_top htop hLf_zero)
   exact congrFun hLf_eq x
 
-/-- **Uniform Fourier inversion on a compact additive group.** Let `f : C(G, ℂ)` be a continuous
-function on a compact topological additive group `G` with a right-invariant probability measure
-`μ`, and let `χ : AddChar I (AddChar G Circle)` be a separating injective family of continuous
-characters. If the Fourier coefficients `a i = ∫ y, (χ (-i) y : ℂ) * f y ∂μ` are summable, then
-`fun i ↦ a i • addCharContinuousMap χ hcont i` converges unconditionally to `f` in `C(G, ℂ)`. -/
+/-- *Uniform Fourier inversion on a compact additive group.* Let $`f : C(G, \mathbb{C})` be a
+continuous function on a compact topological additive group {lean}`G` with a right-invariant
+probability measure {lean}`μ`, and let {lean}`χ : AddChar I (AddChar G Circle)` be a separating
+injective family of continuous characters. If the Fourier coefficients
+$`a(i) = \int (\chi(-i)(y) : \mathbb{C}) \cdot f(y) \, d\mu(y)` are summable, then
+{lean}`fun i ↦ a i • addCharContinuousMap χ hcont i` converges unconditionally to {lean}`f` in
+$`C(G, \mathbb{C})`. -/
 theorem hasSum_addChar_smul_continuousMap [CompactSpace G] [OpensMeasurableSpace G]
     [MeasurableAdd G] [AddGroup I]
     (χ : AddChar I (AddChar G Circle)) (μ : Measure G)
@@ -226,9 +240,9 @@ theorem hasSum_addChar_smul_continuousMap [CompactSpace G] [OpensMeasurableSpace
   have heq : g = f := DFunLike.ext _ _ fun y ↦ sub_eq_zero.mp (congrFun hgf y)
   exact heq ▸ hsum_C.hasSum
 
-/-- **Pointwise Fourier inversion on a compact additive group.** Under the hypotheses of
-`AddChar.hasSum_addChar_smul_continuousMap`, `fun i ↦ (χ i x : ℂ) * a i` has sum `f x` for
-every `x : G`. -/
+/-- *Pointwise Fourier inversion on a compact additive group.* Under the hypotheses of
+{name}`AddChar.hasSum_addChar_smul_continuousMap`, {lean}`fun i ↦ (χ i x : ℂ) * a i` has sum
+{lean}`f x` for every $`x : G`. -/
 theorem hasSum_addChar_mul [CompactSpace G] [OpensMeasurableSpace G] [MeasurableAdd G]
     [AddGroup I]
     (χ : AddChar I (AddChar G Circle)) (μ : Measure G)

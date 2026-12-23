@@ -10,18 +10,20 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.CompactSupport
 import TauCeti.MeasureTheory.Integral.Lebesgue.ShellSum
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 
+set_option doc.verso true
+
 /-!
 # Periodic averaging with decaying windows
 
-Polynomial decay `(1 + ‖x‖)^(-s)`, with `s` larger than the dimension, gives a uniform
-integral estimate for every integrable periodic input. For Bochner `Lᵖ` averaging the decay
-condition is imposed on the `p`-th power of the window norm. The resulting limit applies to
-arbitrary `Lᵖ` torus functions and measurable windows, including Schwartz windows. Neither
+Polynomial decay $`(1 + \|x\|)^{-s}`, with $`s` larger than the dimension, gives a uniform
+integral estimate for every integrable periodic input. For Bochner $`L^p` averaging the decay
+condition is imposed on the $`p`-th power of the window norm. The resulting limit applies to
+arbitrary $`L^p` torus functions and measurable windows, including Schwartz windows. Neither
 boundedness nor continuity of the periodic input is needed.
 
 Continuous compactly supported windows satisfy the decay hypothesis for every decay exponent
 and every positive norm power, by
-`HasCompactSupport.exists_norm_rpow_le_mul_one_add_norm_rpow`.
+{name}`HasCompactSupport.exists_norm_rpow_le_mul_one_add_norm_rpow`.
 
 The uniform bound comes from dyadic shells: their volume grows with the dimension, while
 the window decays at the strictly larger exponent. Approximation of the periodic input in
@@ -29,7 +31,7 @@ integral norm then extends continuous periodic averaging.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2 and 5.7.
 -/
 
@@ -182,8 +184,8 @@ private theorem exists_integral_norm_window_pow_mul_le_of_decay
     (hw.norm.aemeasurable.pow_const _).aestronglyMeasurable hs C (fun x ↦ by
       simpa only [Real.norm_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _)] using hdecay x)
 
-/-- A measurable window whose `p`-th power decays faster than dimension makes every
-Bochner `Lᵖ` torus input integrable to the `p`-th power after any nonzero real dilation. -/
+/-- A measurable window whose {lean}`p`-th power decays faster than dimension makes every
+Bochner $`L^p` torus input integrable to the {lean}`p`-th power after any nonzero real dilation. -/
 theorem memLp_window_smul_comp_proj_of_decay
     {𝕜 X : Type*} [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
@@ -221,8 +223,8 @@ theorem memLp_window_smul_comp_proj_of_decay
     simp only [Function.comp_apply, one_smul, inv_smul_smul₀ hR, norm_smul,
       Real.mul_rpow (norm_nonneg _) (norm_nonneg _)])
 
-/-- Periodic averaging for arbitrary Bochner `Lᵖ` inputs and measurable windows with
-polynomially decaying `p`-th power. Every finite positive exponent is allowed. -/
+/-- Periodic averaging for arbitrary Bochner $`L^p` inputs and measurable windows with
+polynomially decaying {lean}`p`-th power. Every finite positive exponent is allowed. -/
 theorem tendsto_lpNorm_window_smul_comp_proj_of_decay
     {𝕜 X : Type*} [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
@@ -241,8 +243,8 @@ theorem tendsto_lpNorm_window_smul_comp_proj_of_decay
   exact (memLp_window_smul_comp_proj_of_decay hp0 hp hw hs C hdecay hf
     (zero_lt_one.trans_le hR).ne').aestronglyMeasurable
 
-/-- The normalized expanding-window averaging limit for arbitrary Bochner `Lᵖ` torus
-inputs. The decay hypothesis is on the `p`-th power of the measurable window, and its exponent
+/-- The normalized expanding-window averaging limit for arbitrary Bochner $`L^p` torus
+inputs. The decay hypothesis is on the {lean}`p`-th power of the measurable window, and its exponent
 is strictly larger than dimension. -/
 theorem tendsto_rpow_mul_lpNorm_window_smul_of_decay
     {𝕜 X : Type*} [NormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]

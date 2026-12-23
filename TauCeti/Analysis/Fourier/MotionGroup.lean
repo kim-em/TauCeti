@@ -8,26 +8,32 @@ module
 public import Mathlib.Analysis.Fourier.FourierTransform
 public import TauCeti.GroupTheory.SpecificGroups.MotionGroup.Basic
 import TauCeti.Analysis.Fourier.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform and Euclidean motions
 
-The Fourier transform intertwines the action of the motion group `ℝⁿ ⋊ SO(n)` on functions with
-multiplication by a character and a rotation of the frequency: for `g = (a, k)`,
-`𝓕 (f ∘ g⁻¹) ξ = e^{−2π i ⟪a, ξ⟫} 𝓕 f (k⁻¹ ξ)`. This is the starting point of the
-Fourier-Hankel description of the representations of the motion group.
+The Fourier transform intertwines the action of the motion group
+$`\mathbb{R}^n \rtimes \operatorname{SO}(n)` on functions with multiplication by a character and a
+rotation of the frequency: for $`g = (a, k)`,
+$`\mathcal{F}(f \circ g^{-1})(\xi) = e^{-2\pi i \langle a, \xi \rangle} \mathcal{F} f(k^{-1} \xi)`.
+This is the starting point of the Fourier-Hankel description of the representations of the motion
+group.
 
 ## Main results
 
-* `TauCeti.MotionGroup.fourier_comp_motionApply`: the formula above, for functions with values in
-  any complex normed space.
+* {forward}`TauCeti.MotionGroup.fourier_comp_motionApply`: the formula above, for functions with
+  values in any complex normed space.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   Kluwer, 1991, §4.1 and §4.4; Vol. 2, 1993, §9.1.
-* B. Braams, `lean-SFVK`, file `SFVK/MotionGroups/Hankel.lean` (`fourier_comp_motionApply`),
-  <https://github.com/bjbraams/lean-SFVK>: the proof by translation and rotation invariance is
+* B. Braams, [lean-SFVK](https://github.com/bjbraams/lean-SFVK), file SFVK/MotionGroups/Hankel.lean
+  ({forward (full := TauCeti.MotionGroup.fourier_comp_motionApply)}`fourier_comp_motionApply`),
+  {url}`https://github.com/bjbraams/lean-SFVK`: the proof by translation and rotation invariance is
   adapted from there.
 -/
 
@@ -44,8 +50,9 @@ namespace MotionGroup
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The Fourier transform of a moved function.** For a motion `g = (a, k)`, the Fourier
-transform of `x ↦ f (g⁻¹ x)` at `ξ` is `e^{−2π i ⟪a, ξ⟫} 𝓕 f (k⁻¹ ξ)`. -/
+/-- *The Fourier transform of a moved function.* For a motion $`g = (a, k)`, the Fourier transform
+of {lean}`fun x => f (motionApply g⁻¹ x)` at {lean}`ξ` is
+$`e^{-2\pi i \langle a, \xi \rangle} \mathcal{F} f(k^{-1} \xi)`. -/
 theorem fourier_comp_motionApply (g : MotionGroup n) (f : EuclideanSpace ℝ (Fin n) → F)
     (ξ : EuclideanSpace ℝ (Fin n)) :
     𝓕 (fun x => f (motionApply g⁻¹ x)) ξ =

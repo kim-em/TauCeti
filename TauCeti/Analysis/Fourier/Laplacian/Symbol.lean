@@ -11,54 +11,65 @@ public import Mathlib.Analysis.Fourier.LpSpace
 public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier symbols of the Laplacian and of its square root
 
-In Mathlib's normalization of the Fourier transform, `𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`, the
-derivative `∂ᵥ` is the Fourier multiplier with symbol `2πi⟪ξ, v⟫`, so the Laplacian `Δ` is the
-Fourier multiplier with the real symbol `-4π² ‖ξ‖²`, and its nonnegative square root
-`D = √(-Δ)` is the Fourier multiplier with the real symbol `2π ‖ξ‖`. These are the phases of the
-free Schrödinger propagator `exp(itΔ)` and of the half-wave propagators `exp(±itD)`.
+In Mathlib's normalization of the Fourier transform,
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i \langle x, \xi \rangle} f(x) \, dx`, the derivative
+$`\partial_v` is the Fourier multiplier with symbol $`2\pi i \langle \xi, v \rangle`, so the
+Laplacian $`\Delta` is the Fourier multiplier with the real symbol $`-4\pi^2 \|\xi\|^2`, and its
+nonnegative square root $`D = \sqrt{-\Delta}` is the Fourier multiplier with the real symbol
+$`2\pi \|\xi\|`. These are the phases of the free Schrödinger propagator $`\exp(it\Delta)` and of
+the half-wave propagators $`\exp(\pm itD)`.
 
-The symbols are bundled as continuous maps, the form in which `TauCeti.phasePropagator` takes
-its phase. On Schwartz functions the Laplacian is the multiplier with symbol
-`TauCeti.laplacianSymbol` (`SchwartzMap.laplacian_eq_fourierMultiplierCLM_laplacianSymbol`, from
-Mathlib's `SchwartzMap.laplacian_eq_fourierMultiplierCLM`). The symbol of `D` is not smooth at the
-origin, so `D` is not a multiplier on Schwartz functions; its relation to the Laplacian is the
-symbol identity `(2π ‖ξ‖)² = -(-4π² ‖ξ‖²)` (`TauCeti.sq_sqrtNegLaplacianSymbol`).
+The symbols are bundled as continuous maps, the form in which
+{name (scope := "TauCeti.Analysis.Fourier.PhaseGroup")}`TauCeti.phasePropagator` takes its phase. On
+Schwartz functions the Laplacian is the multiplier with symbol {forward}`TauCeti.laplacianSymbol`
+({forward}`SchwartzMap.laplacian_eq_fourierMultiplierCLM_laplacianSymbol`, from Mathlib's
+{name}`SchwartzMap.laplacian_eq_fourierMultiplierCLM`). The symbol of $`D` is not smooth at the
+origin, so $`D` is not a multiplier on Schwartz functions; its relation to the Laplacian is the
+symbol identity $`(2\pi \|\xi\|)^2 = -(-4\pi^2 \|\xi\|^2)`
+({forward}`TauCeti.sq_sqrtNegLaplacianSymbol`).
 
 ## Main declarations
 
-* `TauCeti.laplacianSymbol`: the symbol `-4π² ‖ξ‖²` of the Laplacian, nonpositive by
-  `TauCeti.laplacianSymbol_nonpos`.
-* `SchwartzMap.laplacian_eq_fourierMultiplierCLM_laplacianSymbol`: on Schwartz functions, `Δ` is the
-  Fourier multiplier with symbol `TauCeti.laplacianSymbol`.
-* `SchwartzMap.fourier_laplacian_apply_eq_laplacianSymbol_smul`: pointwise on the Fourier side,
-  `𝓕 (Δ u) ξ = -4π² ‖ξ‖² 𝓕 u ξ` for Schwartz functions `u`.
-* `TauCeti.hasTemperateGrowth_laplacianSymbol`: it has temperate growth.
-* `TauCeti.sqrtNegLaplacianSymbol`: the symbol `2π ‖ξ‖` of `√(-Δ)`.
-* `TauCeti.sq_sqrtNegLaplacianSymbol`: its square is the symbol of `-Δ`.
-* `TauCeti.ae_sqrtNegLaplacianSymbol_ne_zero` shows that the symbol of `D` is nonzero almost
-  everywhere in positive dimension.
-* `SchwartzMap.memLp_sqrtNegLaplacianSymbol_smul`: multiplying a Schwartz map by the symbol of
-  `D` yields an `L²` function.
-* `SchwartzMap.sqrtNegLaplacianFourierToLp` and `SchwartzMap.coeFn_sqrtNegLaplacianFourierToLp`:
-  the linear map sending Schwartz data to `D f̂` in `L²`, and its almost-everywhere formula.
-* `SchwartzMap.continuous_sqrtNegLaplacianFourierToLp` proves continuity of the weighted Fourier
-  transform from Schwartz space to `L²` for any complex normed target.
-* `SchwartzMap.denseRange_sqrtNegLaplacianFourierToLp` proves that its range is dense in `L²`
-  in positive dimension for any complex Hilbert target.
-* `TauCeti.laplacian_fourier` and `TauCeti.laplacian_fourierInv`: the Laplacian of the Fourier
-  integral `𝓕 h`, or `𝓕⁻ h`, of a function `h` with integrable moments of order at most two is the
-  Fourier integral of `-4π² ‖ξ‖² h`. No smoothness of `h` is needed.
-* `MeasureTheory.Lp.laplacian_toTemperedDistribution_eq_iff`: for `f, h ∈ L²`, the distributional
-  Laplacian of `f` is `h` exactly when `𝓕 h = -4π² ‖ξ‖² • 𝓕 f` almost everywhere, for the
-  Fourier transform on `L²`.
-* `MeasureTheory.Lp.laplacian_fourierMultiplierCLM_apply`: every `L²` Fourier multiplier commutes
-  with `Δ`: if `Δ f = h ∈ L²`, then `Δ (T_m f) = T_m h`.
-* `MeasureTheory.Lp.re_inner_nonpos_of_laplacian_toTemperedDistribution_eq`: `-Δ` is nonnegative,
-  `re ⟪f, Δ f⟫ ≤ 0` whenever `Δ f ∈ L²`.
+* {forward}`TauCeti.laplacianSymbol`: the symbol $`-4\pi^2 \|\xi\|^2` of the Laplacian, nonpositive
+  by {forward}`TauCeti.laplacianSymbol_nonpos`.
+* {forward}`SchwartzMap.laplacian_eq_fourierMultiplierCLM_laplacianSymbol`: on Schwartz functions,
+  $`\Delta` is the Fourier multiplier with symbol {forward}`TauCeti.laplacianSymbol`.
+* {forward}`SchwartzMap.fourier_laplacian_apply_eq_laplacianSymbol_smul`: pointwise on the Fourier
+  side, $`\mathcal{F}(\Delta u)(\xi) = -4\pi^2 \|\xi\|^2 \mathcal{F} u(\xi)` for Schwartz functions
+  $`u`.
+* {forward}`TauCeti.hasTemperateGrowth_laplacianSymbol`: it has temperate growth.
+* {forward}`TauCeti.sqrtNegLaplacianSymbol`: the symbol $`2\pi \|\xi\|` of $`\sqrt{-\Delta}`.
+* {forward}`TauCeti.sq_sqrtNegLaplacianSymbol`: its square is the symbol of $`-\Delta`.
+* {forward}`TauCeti.ae_sqrtNegLaplacianSymbol_ne_zero` shows that the symbol of $`D` is nonzero
+  almost everywhere in positive dimension.
+* {forward}`SchwartzMap.memLp_sqrtNegLaplacianSymbol_smul`: multiplying a Schwartz map by the symbol
+  of $`D` yields an $`L^2` function.
+* {forward}`SchwartzMap.sqrtNegLaplacianFourierToLp` and
+  {forward}`SchwartzMap.coeFn_sqrtNegLaplacianFourierToLp`: the linear map sending Schwartz data to
+  $`D \hat{f}` in $`L^2`, and its almost-everywhere formula.
+* {forward}`SchwartzMap.continuous_sqrtNegLaplacianFourierToLp` proves continuity of the weighted
+  Fourier transform from Schwartz space to $`L^2` for any complex normed target.
+* {forward}`SchwartzMap.denseRange_sqrtNegLaplacianFourierToLp` proves that its range is dense in
+  $`L^2` in positive dimension for any complex Hilbert target.
+* {forward}`TauCeti.laplacian_fourier` and {forward}`TauCeti.laplacian_fourierInv`: the Laplacian of
+  the Fourier integral $`\mathcal{F} h`, or $`\mathcal{F}^- h`, of a function $`h` with integrable
+  moments of order at most two is the Fourier integral of $`-4\pi^2 \|\xi\|^2 h`. No smoothness of
+  $`h` is needed.
+* {forward}`MeasureTheory.Lp.laplacian_toTemperedDistribution_eq_iff`: for $`f, h \in L^2`, the
+  distributional Laplacian of $`f` is $`h` exactly when
+  $`\mathcal{F} h = -4\pi^2 \|\xi\|^2 \cdot \mathcal{F} f` almost everywhere, for the Fourier
+  transform on $`L^2`.
+* {forward}`MeasureTheory.Lp.laplacian_fourierMultiplierCLM_apply`: every $`L^2` Fourier multiplier
+  commutes with $`\Delta`: if $`\Delta f = h \in L^2`, then $`\Delta(T_m f) = T_m h`.
+* {forward}`MeasureTheory.Lp.re_inner_nonpos_of_laplacian_toTemperedDistribution_eq`: $`-\Delta` is
+  nonnegative, $`\operatorname{re} \langle f, \Delta f \rangle \le 0` whenever $`\Delta f \in L^2`.
 -/
 
 public section
@@ -72,8 +83,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The symbol `ξ ↦ -4π² ‖ξ‖²` of the Laplacian, in Mathlib's normalization of the Fourier
-transform. -/
+/-- The symbol $`\xi \mapsto -4\pi^2 \|\xi\|^2` of the Laplacian, in Mathlib's normalization of the
+Fourier transform. -/
 def laplacianSymbol : C(E, ℝ) :=
   ⟨fun ξ ↦ -(4 * π ^ 2 * ‖ξ‖ ^ 2), by fun_prop⟩
 
@@ -86,8 +97,8 @@ theorem laplacianSymbol_nonpos (ξ : E) : laplacianSymbol ξ ≤ 0 := by
   rw [laplacianSymbol_apply, neg_nonpos]
   positivity
 
-/-- The symbol `ξ ↦ 2π ‖ξ‖` of `D = √(-Δ)`, in Mathlib's normalization of the Fourier
-transform. -/
+/-- The symbol $`\xi \mapsto 2\pi \|\xi\|` of $`D = \sqrt{-\Delta}`, in Mathlib's normalization of
+the Fourier transform. -/
 def sqrtNegLaplacianSymbol : C(E, ℝ) :=
   ⟨fun ξ ↦ 2 * π * ‖ξ‖, by fun_prop⟩
 
@@ -99,7 +110,7 @@ theorem sqrtNegLaplacianSymbol_nonneg (ξ : E) : 0 ≤ sqrtNegLaplacianSymbol ξ
   rw [sqrtNegLaplacianSymbol_apply]
   positivity
 
-/-- `D² = -Δ` on the level of symbols. -/
+/-- $`D^2 = -\Delta` on the level of symbols. -/
 theorem sq_sqrtNegLaplacianSymbol (ξ : E) :
     sqrtNegLaplacianSymbol ξ ^ 2 = -laplacianSymbol ξ := by
   rw [sqrtNegLaplacianSymbol_apply, laplacianSymbol_apply]
@@ -109,13 +120,13 @@ section Homogeneity
 
 variable [NormedSpace ℝ E]
 
-/-- The symbol of the Laplacian is homogeneous of degree `2`. -/
+/-- The symbol of the Laplacian is homogeneous of degree $`2`. -/
 theorem laplacianSymbol_smul (c : ℝ) (ξ : E) :
     laplacianSymbol (c • ξ) = c ^ 2 * laplacianSymbol ξ := by
   rw [laplacianSymbol_apply, laplacianSymbol_apply, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
   ring
 
-/-- The symbol of `√(-Δ)` is positively homogeneous of degree `1`. -/
+/-- The symbol of $`\sqrt{-\Delta}` is positively homogeneous of degree $`1`. -/
 theorem sqrtNegLaplacianSymbol_smul (c : ℝ) (ξ : E) :
     sqrtNegLaplacianSymbol (c • ξ) = |c| * sqrtNegLaplacianSymbol ξ := by
   rw [sqrtNegLaplacianSymbol_apply, sqrtNegLaplacianSymbol_apply, norm_smul, Real.norm_eq_abs]
@@ -123,7 +134,7 @@ theorem sqrtNegLaplacianSymbol_smul (c : ℝ) (ξ : E) :
 
 end Homogeneity
 
-/-- Multiplication by `sqrtNegLaplacianSymbol` sends Schwartz maps to `L²` for a measure
+/-- Multiplication by {name}`sqrtNegLaplacianSymbol` sends Schwartz maps to $`L^2` for a measure
 of temperate growth, even though the symbol need not be smooth at the origin. -/
 theorem _root_.SchwartzMap.memLp_sqrtNegLaplacianSymbol_smul
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -140,7 +151,8 @@ theorem _root_.SchwartzMap.memLp_sqrtNegLaplacianSymbol_smul
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The complex-linear map taking a Schwartz function to its `L²` Fourier displacement `D f̂`. -/
+/-- The complex-linear map taking a Schwartz function to its $`L^2` Fourier displacement
+$`D \hat{f}`. -/
 def _root_.SchwartzMap.sqrtNegLaplacianFourierToLp
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] :
     𝓢(E, F) →ₗ[ℂ] Lp F 2 (volume : Measure E) where
@@ -154,14 +166,16 @@ def _root_.SchwartzMap.sqrtNegLaplacianFourierToLp
       simp only [Pi.smul_apply, FourierTransform.fourier_smul, smul_apply, smul_comm _ c])).trans
       (MemLp.toLp_const_smul c _)
 
-/-- The weighted Fourier displacement is the `MemLp.toLp` class of `ξ ↦ D ξ • 𝓕 f ξ`. -/
+/-- The weighted Fourier displacement is the {name}`MemLp.toLp` class of
+$`\xi \mapsto D \xi \cdot \mathcal{F} f \xi`. -/
 @[simp low]
 theorem _root_.SchwartzMap.sqrtNegLaplacianFourierToLp_apply
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] (f : 𝓢(E, F)) :
     SchwartzMap.sqrtNegLaplacianFourierToLp f =
       ((𝓕 f).memLp_sqrtNegLaplacianSymbol_smul volume).toLp _ := by rfl
 
-/-- The weighted Fourier displacement has representative `ξ ↦ D ξ • 𝓕 f ξ` almost everywhere. -/
+/-- The weighted Fourier displacement has representative
+$`\xi \mapsto D \xi \cdot \mathcal{F} f \xi` almost everywhere. -/
 theorem _root_.SchwartzMap.coeFn_sqrtNegLaplacianFourierToLp
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] (f : 𝓢(E, F)) :
     SchwartzMap.sqrtNegLaplacianFourierToLp f =ᵐ[volume]
@@ -169,7 +183,7 @@ theorem _root_.SchwartzMap.coeFn_sqrtNegLaplacianFourierToLp
   rw [SchwartzMap.sqrtNegLaplacianFourierToLp_apply]
   exact ((𝓕 f).memLp_sqrtNegLaplacianSymbol_smul volume).coeFn_toLp
 
-/-- The symbol of `√(-Δ)` is nonzero almost everywhere in positive dimension. -/
+/-- The symbol of $`\sqrt{-\Delta}` is nonzero almost everywhere in positive dimension. -/
 theorem ae_sqrtNegLaplacianSymbol_ne_zero [Nontrivial E] :
     ∀ᵐ ξ : E ∂volume, sqrtNegLaplacianSymbol ξ ≠ 0 := by
   filter_upwards [(volume : Measure E).ae_ne 0] with ξ hξ
@@ -177,7 +191,7 @@ theorem ae_sqrtNegLaplacianSymbol_ne_zero [Nontrivial E] :
   positivity
 
 open SchwartzMap FourierTransform in
-/-- Continuity of the weighted Fourier transform from Schwartz space to `L²`. -/
+/-- Continuity of the weighted Fourier transform from Schwartz space to $`L^2`. -/
 theorem _root_.SchwartzMap.continuous_sqrtNegLaplacianFourierToLp
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] :
     Continuous (sqrtNegLaplacianFourierToLp : 𝓢(E, F) →ₗ[ℂ] Lp F 2 (volume : Measure E)) := by
@@ -205,7 +219,7 @@ theorem _root_.SchwartzMap.continuous_sqrtNegLaplacianFourierToLp
       hc.tendsto 0
 
 open SchwartzMap FourierTransform InnerProductSpace in
-/-- The weighted Fourier transforms of Schwartz functions are dense in `L²` in every
+/-- The weighted Fourier transforms of Schwartz functions are dense in $`L^2` in every
 positive dimension, for any complex Hilbert target. -/
 theorem _root_.SchwartzMap.denseRange_sqrtNegLaplacianFourierToLp [Nontrivial E]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] :
@@ -252,7 +266,7 @@ theorem hasTemperateGrowth_laplacianSymbol : (laplacianSymbol : E → ℝ).HasTe
   fun_prop
 
 /-- On Schwartz functions, the Laplacian is the Fourier multiplier with symbol
-`TauCeti.laplacianSymbol`. -/
+{name}`TauCeti.laplacianSymbol`. -/
 theorem _root_.SchwartzMap.laplacian_eq_fourierMultiplierCLM_laplacianSymbol (f : 𝓢(E, F)) :
     Δ f = SchwartzMap.fourierMultiplierCLM F (laplacianSymbol : E → ℝ) f := by
   have h : (laplacianSymbol : E → ℝ) = (-(2 * π) ^ 2 : ℝ) • fun ξ : E ↦ ‖ξ‖ ^ 2 := by
@@ -264,7 +278,8 @@ theorem _root_.SchwartzMap.laplacian_eq_fourierMultiplierCLM_laplacianSymbol (f 
     _root_.smul_apply]
 
 omit [CompleteSpace F] in
-/-- `𝓕 (Δ u) ξ = -4π² ‖ξ‖² 𝓕 u ξ` for Schwartz functions, with the symbol of the Laplacian. -/
+/-- $`\mathcal{F}(\Delta u)(\xi) = -4\pi^2 \|\xi\|^2 \mathcal{F} u(\xi)` for Schwartz functions,
+with the symbol of the Laplacian. -/
 theorem _root_.SchwartzMap.fourier_laplacian_apply_eq_laplacianSymbol_smul (u : 𝓢(E, F))
     (ξ : E) : 𝓕 (Δ u) ξ = (laplacianSymbol ξ : ℂ) • 𝓕 u ξ := by
   rw [SchwartzMap.fourier_laplacian_apply, ← Complex.coe_smul]
@@ -273,8 +288,9 @@ theorem _root_.SchwartzMap.fourier_laplacian_apply_eq_laplacianSymbol_smul (u : 
   ring
 
 omit [CompleteSpace F] in
-/-- **The Laplacian of a Fourier integral.** If `h` has integrable moments `‖ξ‖ⁿ ‖h ξ‖` of order
-`n ≤ 2`, then the Laplacian of `𝓕 h` is the Fourier integral of `-4π² ‖ξ‖² h`. -/
+/-- *The Laplacian of a Fourier integral.* If {lean}`h` has integrable moments
+$`\|\xi\|^n \|h(\xi)\|` of order $`n \le 2`, then the Laplacian of {lean}`𝓕 h` is the Fourier
+integral of $`-4\pi^2 \|\xi\|^2 h`. -/
 theorem laplacian_fourier {h : E → F} (hh : ∀ n ≤ 2, Integrable (fun ξ ↦ ‖ξ‖ ^ n * ‖h ξ‖))
     (hm : AEStronglyMeasurable h) :
     Δ (𝓕 h) = 𝓕 (fun ξ ↦ (laplacianSymbol ξ : ℂ) • h ξ) := by
@@ -305,9 +321,9 @@ theorem laplacian_fourier {h : E → F} (hh : ∀ n ≤ 2, Integrable (fun ξ �
   linear_combination (4 * π ^ 2 * ‖v‖ ^ 2 : ℂ) * Complex.I_sq
 
 omit [CompleteSpace F] in
-/-- **The Laplacian of an inverse Fourier integral.** If `h` has integrable moments
-`‖ξ‖ⁿ ‖h ξ‖` of order `n ≤ 2`, then the Laplacian of `𝓕⁻ h` is the inverse Fourier integral of
-`-4π² ‖ξ‖² h`. -/
+/-- *The Laplacian of an inverse Fourier integral.* If {lean}`h` has integrable moments
+$`\|\xi\|^n \|h(\xi)\|` of order $`n \le 2`, then the Laplacian of $`\mathcal{F}^- h` is the inverse
+Fourier integral of $`-4\pi^2 \|\xi\|^2 h`. -/
 theorem laplacian_fourierInv {h : E → F} (hh : ∀ n ≤ 2, Integrable (fun ξ ↦ ‖ξ‖ ^ n * ‖h ξ‖))
     (hm : AEStronglyMeasurable h) :
     Δ (𝓕⁻ h) = 𝓕⁻ (fun ξ ↦ (laplacianSymbol ξ : ℂ) • h ξ) := by
@@ -320,9 +336,9 @@ theorem laplacian_fourierInv {h : E → F} (hh : ∀ n ≤ 2, Integrable (fun ξ
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The Laplacian of an `L²` function on the Fourier side.** For `f, h ∈ L²`, the distributional
-Laplacian of `f` is `h` exactly when the Fourier transform of `h` is `-4π² ‖ξ‖²` times that of `f`
-almost everywhere. -/
+/-- *The Laplacian of an $`L^2` function on the Fourier side.* For $`f, h \in L^2`, the
+distributional Laplacian of {lean}`f` is {lean}`h` exactly when the Fourier transform of {lean}`h`
+is $`-4\pi^2 \|\xi\|^2` times that of {lean}`f` almost everywhere. -/
 theorem _root_.MeasureTheory.Lp.laplacian_toTemperedDistribution_eq_iff
     (f h : Lp F 2 (volume : Measure E)) :
     Δ (f : 𝓢'(E, F)) = (h : 𝓢'(E, F)) ↔
@@ -364,8 +380,9 @@ theorem _root_.MeasureTheory.Lp.laplacian_toTemperedDistribution_eq_iff
     filter_upwards [hae] with ξ hξ
     rw [hξ]
 
-/-- **`L²` Fourier multipliers commute with `Δ`.** If the distributional Laplacian of `f ∈ L²` is
-the `L²` function `h`, then the Laplacian of `T_m f` is `T_m h`, for every symbol `m ∈ L^∞`. -/
+/-- *$`L^2` Fourier multipliers commute with $`\Delta`.* If the distributional Laplacian of
+$`f \in L^2` is the $`L^2` function {lean}`h`, then the Laplacian of $`T_m f` is $`T_m h`, for every
+symbol $`m \in L^{\infty}`. -/
 theorem _root_.MeasureTheory.Lp.laplacian_fourierMultiplierCLM_apply
     (m : Lp ℂ ∞ (volume : Measure E)) {f h : Lp F 2 (volume : Measure E)}
     (hfh : Δ (f : 𝓢'(E, F)) = (h : 𝓢'(E, F))) :
@@ -377,8 +394,10 @@ theorem _root_.MeasureTheory.Lp.laplacian_fourierMultiplierCLM_apply
     with ξ h₁ h₂ h₃
   rw [h₂, h₃, Pi.smul_apply', Pi.smul_apply', h₁, smul_comm]
 
-/-- **`-Δ` is nonnegative on `L²`.** If the distributional Laplacian of `f ∈ L²` is the `L²`
-function `h`, then `re ⟪f, h⟫ ≤ 0`; indeed `-re ⟪f, Δ f⟫ = ∫ 4π² ‖ξ‖² ‖𝓕 f ξ‖² dξ`. -/
+/-- *$`-\Delta` is nonnegative on $`L^2`.* If the distributional Laplacian of $`f \in L^2` is the
+$`L^2` function {lean}`h`, then {lean}`(⟪f, h⟫).re ≤ 0`; indeed
+$`-\operatorname{re} \langle f, \Delta f \rangle = \int 4\pi^2 \|\xi\|^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi`.
+-/
 theorem _root_.MeasureTheory.Lp.re_inner_nonpos_of_laplacian_toTemperedDistribution_eq
     {f h : Lp F 2 (volume : Measure E)} (hfh : Δ (f : 𝓢'(E, F)) = (h : 𝓢'(E, F))) :
     (⟪f, h⟫).re ≤ 0 := by

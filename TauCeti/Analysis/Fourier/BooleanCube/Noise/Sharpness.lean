@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.Fourier.BooleanCube.Noise.Vector
 public import TauCeti.Analysis.Fourier.BooleanCube.Noise.TwoPointMoment
 
+set_option doc.verso true
+
 /-!
 # Necessary conditions for vector-valued cube hypercontractivity
 
-Functions of one coordinate test hypercontractivity on every Boolean cube of positive
-dimension. The uniform moment of `x + walsh {i} • y` is exactly `twoPointMoment p x y`
-(`cubeNorm_norm_add_walsh_singleton_smul`), and noise
-multiplies `y` by its parameter. Consequently, on every nonzero real normed space,
-contractivity from `L^p` to `L^q`, for `1 ≤ p ≤ q` and `0 ≤ ρ`, forces both `ρ ≤ 1` and
-`ρ ^ 2 * (q - 1) ≤ p - 1`. The first condition is needed even when `p = q = 1`.
-Complex normed spaces are covered by restriction of scalars. Neither completeness nor
+Functions of one coordinate test hypercontractivity on every Boolean cube of positive dimension. The
+uniform moment of $`x + \operatorname{walsh}(\{i\}) \cdot y` is exactly
+$`\operatorname{twoPointMoment}(p, x, y)`
+({name (full := TauCeti.cubeNorm_norm_add_walsh_singleton_smul)}`cubeNorm_norm_add_walsh_singleton_smul`),
+and noise multiplies $`y` by its parameter. Consequently, on every nonzero real normed space,
+contractivity from $`L^p` to $`L^q`, for $`1 \le p \le q` and $`0 \le \rho`, forces both
+$`\rho \le 1` and $`\rho^2 \cdot (q - 1) \le p - 1`. The first condition is needed even when
+$`p = q = 1`. Complex normed spaces are covered by restriction of scalars. Neither completeness nor
 measurability assumptions are needed on these finite probability spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Lemma 6.2.2 and Theorem 6.2.3, pp. 18–21.
 -/
 
@@ -35,10 +38,10 @@ namespace TauCeti
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι]
   [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Necessity of the hypercontractive threshold.** If vector-valued noise contracts
-`L^p` into `L^q` on a cube with at least one coordinate and a target with a vector of
+/-- *Necessity of the hypercontractive threshold.* If vector-valued noise contracts
+$`L^p` into $`L^q` on a cube with at least one coordinate and a target with a vector of
 nonzero norm, then its nonnegative parameter satisfies the sharp two-point conditions.
-In particular, at `p = 1 < q` only the averaging parameter can contract. -/
+In particular, at $`p = 1 < q` only the averaging parameter can contract. -/
 theorem le_one_and_sq_mul_sub_le_of_cubeNorm_norm_cubeNoise_le
     [Nonempty ι] [NontrivialTopology E] {p q ρ : ℝ}
     (hp : 1 ≤ p) (hpq : p ≤ q) (hρ : 0 ≤ ρ)

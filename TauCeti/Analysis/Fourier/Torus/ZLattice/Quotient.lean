@@ -14,14 +14,16 @@ public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Fourier.Monomial
 
+set_option doc.verso true
+
 /-!
 # Fourier modes on a lattice quotient
 
 A lattice basis identifies the quotient by the lattice with the unit torus. Pulling back its
 Fourier modes gives the characters of the lattice quotient. In an inner product space, the
 frequency of a mode is the adjoint of the real coordinate map applied to its integer index:
-if the columns of the lattice basis form a matrix `A`, this is `A⁻ᵀ n`. These frequencies range
-over exactly `ZLattice.dual L.toIntSubmodule`.
+if the columns of the lattice basis form a matrix $`A`, this is $`A^{-T} n`. These frequencies range
+over exactly {name}`ZLattice.dual` of {name}`AddSubgroup.toIntSubmodule` applied to $`L`.
 
 Circle coordinates preserve Haar probability, so finite Fourier sums have precisely their
 usual torus norms. This transports multiplier estimates without covolume factors.
@@ -46,7 +48,7 @@ theorem quotientLatticeEquiv_mk_eq_proj (x : E) :
   ext i
   simp
 
-/-- The Fourier mode indexed by `n` on the quotient by a full period lattice. -/
+/-- The Fourier mode indexed by {lean}`n` on the quotient by a full period lattice. -/
 def latticeFourier (n : d → ℤ) : C(E ⧸ L, ℂ) :=
   (mFourier n).comp b.quotientLatticeEquiv.toHomeomorph.toContinuousMap
 
@@ -87,7 +89,7 @@ theorem measurePreserving_quotientLatticeEquiv
       rw [measure_univ, TauCeti.UnitAddTorus.volume_eq_pi_haarAddCircle]
       simp)
 
-/-- Finite Fourier sums on a lattice quotient and in circle coordinates have equal `Lᵖ`
+/-- Finite Fourier sums on a lattice quotient and in circle coordinates have equal $`L^p`
 seminorms, with Haar probability on both quotients. -/
 theorem eLpNorm_sum_latticeFourier_smul {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℂ X] {μ : Measure (E ⧸ L)} [μ.IsAddHaarMeasure] [IsProbabilityMeasure μ]

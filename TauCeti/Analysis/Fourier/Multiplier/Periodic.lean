@@ -10,21 +10,23 @@ public import TauCeti.Analysis.Fourier.Uniqueness
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # Extending periodic Fourier multipliers
 
-An operator-valued symbol on the integers defines a bounded map on Bochner `Lᵖ` of the
+An operator-valued symbol on the integers defines a bounded map on Bochner $`L^p` of the
 circle exactly when its action on vector-valued trigonometric polynomials has a uniform
-bound. For `1 ≤ p < ∞`, the extension is unique and keeps the same bound. Its Fourier
+bound. For $`1 \le p < \infty`, the extension is unique and keeps the same bound. Its Fourier
 coefficients are obtained by applying the symbol to the input coefficients.
 
 The circle has arbitrary positive period and Haar probability measure. The Banach fibres
-need not be reflexive. The construction uses `Finsupp.lsum` for finite Fourier synthesis
-and `LinearMap.extendOfNorm` for extension from its dense range.
+need not be reflexive. The construction uses {name}`Finsupp.lsum` for finite Fourier synthesis
+and {name}`LinearMap.extendOfNorm` for extension from its dense range.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2 and 5.7.
 -/
 
@@ -65,7 +67,7 @@ variable {T : ℝ} [Fact (0 < T)] {E F : Type*}
 
 omit [CompleteSpace E] [CompleteSpace F] in
 /-- Finite polynomial tests for a periodic multiplier have the same constant whether
-written with function seminorms or with norms of finite Fourier synthesis in `Lp`. -/
+written with function seminorms or with norms of finite Fourier synthesis in {name}`Lp`. -/
 theorem periodicMultiplier_polynomial_bound_iff (m : ℤ → E →L[ℂ] F) (C : ℝ≥0) :
     (∀ (s : Finset ℤ) (c : ℤ → E),
       ‖∑ n ∈ s, fourierModeLp (T := T) p n (m n (c n))‖ ≤
@@ -85,7 +87,7 @@ theorem periodicMultiplier_polynomial_bound_iff (m : ℤ → E →L[ℂ] F) (C :
   norm_cast
 
 /-- A uniform finite Fourier polynomial bound gives a unique periodic multiplier on all
-of Bochner `Lᵖ`, without increasing the constant. The conclusion specifies every Fourier
+of Bochner $`L^p`, without increasing the constant. The conclusion specifies every Fourier
 coefficient, including the constant mode. -/
 theorem exists_periodicMultiplier_extension (hp : p ≠ ∞) (m : ℤ → E →L[ℂ] F)
     (C : ℝ≥0)

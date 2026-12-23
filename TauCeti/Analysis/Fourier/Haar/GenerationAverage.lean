@@ -15,6 +15,8 @@ import TauCeti.MeasureTheory.Group.FundamentalDomain.Unfolding
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 
+set_option doc.verso true
+
 /-!
 # Averaging a translated Haar-shift generation
 
@@ -25,7 +27,7 @@ identity holds at every spatial point for locally integrable Banach-valued input
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1.
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The rank-one Haar shift on the cell `[a, a + 1)`, before summing over a generation. -/
+/-- The rank-one Haar shift on the cell $`[a, a + 1)`, before summing over a generation. -/
 def haarShiftTerm (k : ℝ → ℝ) (f : ℝ → X) (a x : ℝ) : X :=
   k (x - a) • ∫ y, haarStep (y - a) • f y
 
@@ -49,7 +51,7 @@ theorem haarShiftTerm_def (k : ℝ → ℝ) (f : ℝ → X) (a x : ℝ) :
     haarShiftTerm k f a x = k (x - a) • ∫ y, haarStep (y - a) • f y := (rfl)
 
 /-- One translated unit-scale Haar-shift generation. The generator is normally supported
-on `[0, 1)`, so at each spatial point at most one term is nonzero. -/
+on $`[0, 1)`, so at each spatial point at most one term is nonzero. -/
 def haarShiftGeneration (k : ℝ → ℝ) (f : ℝ → X) (a x : ℝ) : X :=
   ∑' n : ℤ, haarShiftTerm k f (a + n) x
 
@@ -272,8 +274,8 @@ theorem haarShiftTerm_dilate (k : ℝ → ℝ) (f : ℝ → X) {r : ℝ} (hr : 0
     (fun y ↦ haarStep ((y - a) / r) • f y) r, abs_of_pos (inv_pos.mpr hr)]
 
 omit [CompleteSpace X] in
-/-- At scale `r`, the generation uses the cells `[a + r n, a + r (n + 1))` and the
-Haar coefficients divided by `r`. -/
+/-- At scale {lean}`r`, the generation uses the cells $`[a + r n, a + r (n + 1))` and the
+Haar coefficients divided by {lean}`r`. -/
 theorem haarShiftGeneration_dilate_eq (k : ℝ → ℝ) (f : ℝ → X) {r : ℝ}
     (hr : 0 < r) (a x : ℝ) :
     haarShiftGeneration k (fun y ↦ f (r * y)) (a / r) (x / r) =
@@ -289,9 +291,10 @@ theorem haarShiftGeneration_dilate_eq (k : ℝ → ℝ) (f : ℝ → X) {r : ℝ
     ring
   simp_rw [heq]
 
-/-- Averaging a generation on cells of length `r > 0` gives convolution with
-`r⁻¹ * shiftCorrelation k (· / r)`. Rescaling the input and both coordinates in the unit
-generation includes the usual division of each Haar coefficient by the cell length. -/
+/-- Averaging a generation on cells of length $`r > 0` gives convolution with
+$`r^{-1} \cdot \operatorname{shiftCorrelation}(k, \cdot / r)`. Rescaling the input and both
+coordinates in the unit generation includes the usual division of each Haar coefficient by the cell
+length. -/
 theorem integral_haarShiftGeneration_dilate {k : ℝ → ℝ} {f : ℝ → X} {M r : ℝ}
     (hr : 0 < r) (hk : Measurable k) (hM : ∀ t, ‖k t‖ ≤ M)
     (hks : support k ⊆ Ico 0 1) (hf : LocallyIntegrable f) (b x : ℝ) :

@@ -10,17 +10,20 @@ import TauCeti.Analysis.MellinTransform.Fourier
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary convergence of truncated Mellin transforms
 
-Under a Fourier bound from `Lᵖ` to `Lᵠ`, compact truncations of a function with finite
-power-weighted `Lᵖ(dt / t)` norm have Mellin transforms converging in `Lᵠ` on the corresponding
+Under a Fourier bound from $`L^p` to $`L^q`, compact truncations of a function with finite
+power-weighted $`L^p(dt / t)` norm have Mellin transforms converging in $`L^q` on the corresponding
 vertical line. The limit need not be given by an absolutely convergent Mellin integral.
 The source exponent is finite; the target exponent may be infinity.
 
-`TauCeti.FourierBound.exists_tendsto_eLpNorm_mellin_indicator_Icc` constructs the limit
-and bounds its norm by `(2π)^(1/q) A` times the weighted source norm.
+{forward}`TauCeti.FourierBound.exists_tendsto_eLpNorm_mellin_indicator_Icc` constructs the limit
+and bounds its norm by $`(2\pi)^{1/q} A` times the weighted source norm.
 
 For mean representations of a Banach couple, this gives convergence of both boundary traces
 of the truncated Mellin strip functions. It is the approximation needed to pass from compact
@@ -28,7 +31,7 @@ representations to their complex interpolation limits.
 
 ## References
 
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend.
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_, Rend.
   Sem. Mat. Univ. Padova 42 (1969), 15–26, Théorème 3.1.
 -/
 
@@ -103,9 +106,9 @@ private theorem exists_fourier_log_truncation_limit (h : FourierBound X ℝ p q 
     exact ((hU _ ((hiₙ n).congr (hGₙ n).coeFn_toLp.symm)).trans
       (.of_forall (Real.fourier_congr_ae (hGₙ n).coeFn_toLp))).sub .rfl
 
-/-- A Fourier bound gives an `Lᵠ` limit of Mellin transforms truncated to
-`[1 / (n + 1), n + 1]`, on every vertical line where the power-weighted input is in finite
-`Lᵖ(dt / t)`. The limit has the same bound as the absolutely convergent Mellin transform. -/
+/-- A Fourier bound gives an $`L^q` limit of Mellin transforms truncated to
+$`[1 / (n + 1), n + 1]`, on every vertical line where the power-weighted input is in finite
+$`L^p(dt / t)`. The limit has the same bound as the absolutely convergent Mellin transform. -/
 theorem FourierBound.exists_tendsto_eLpNorm_mellin_indicator_Icc
     (h : FourierBound X ℝ p q A) (hp : p ≠ ⊤) {f : ℝ → X} {σ : ℝ}
     (hf : MemLp (fun t ↦ t ^ σ • f t) p multHaar) :

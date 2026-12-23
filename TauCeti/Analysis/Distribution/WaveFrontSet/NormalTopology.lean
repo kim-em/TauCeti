@@ -14,98 +14,112 @@ import TauCeti.Analysis.Distribution.TestFunction.Montel
 import TauCeti.Analysis.LocallyConvex.Bounded
 import TauCeti.Analysis.Normed.Module.Seminorm.WeightedSup
 import TauCeti.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributions with wave front set in a cone and their normal topology
 
-Let `Ω` be an open subset of a finite-dimensional real inner product space `E` and `Γ` a subset
-of `E × E`, typically a closed cone in `Ω × (E \ {0})`. Hörmander's space `𝓓'_Γ(Ω)` consists of
-the complex distributions `T` on `Ω` whose wave front set lies in `Γ`
-(`TauCeti.WaveFrontSpace Ω Γ`). It is the natural carrier of the operations of microlocal
-analysis whose existence depends on the position of the wave front set: pullback along a map
-whose normal set misses `Γ`, and products of distributions whose wave front sets contain no
-opposite covectors. Brouder, Dang and Hélein prove these operations continuous for the *normal
-topology*, which adds to the topology of `𝓓'(Ω)` the seminorms
+Let $`\Omega` be an open subset of a finite-dimensional real inner product space $`E` and $`\Gamma`
+a subset of $`E \times E`, typically a closed cone in $`\Omega \times (E \setminus \{0\})`.
+Hörmander's space $`\mathcal{D}'_{\Gamma}(\Omega)` consists of the complex distributions $`T` on
+$`\Omega` whose wave front set lies in $`\Gamma` ({forward}`TauCeti.WaveFrontSpace`). It is the
+natural carrier of the operations of microlocal analysis whose existence depends on the position of
+the wave front set: pullback along a map whose normal set misses $`\Gamma`, and products of
+distributions whose wave front sets contain no opposite covectors. Brouder, Dang and Hélein prove
+these operations continuous for the *normal topology*, which adds to the topology of
+$`\mathcal{D}'(\Omega)` the seminorms
 
-`‖T‖_{φ,V,N} = sup_{η ∈ V} (1 + ‖η‖)^N |T (φ e_η)|`,
+$`\|T\|_{\varphi,V,N} = \sup_{\eta \in V} (1 + \|\eta\|)^N |T (\varphi e_{\eta})|`,
 
-one for every test function `φ`, every closed cone `V` such that no point of `Γ` lies over the
-support of `φ` in a direction of `V`, and every `N ∈ ℕ`. Here `η ↦ T (φ e_η)` is the localized
-Fourier transform `Distribution.localFourier T φ`, the Fourier transform of `φ T`.
+one for every test function $`\varphi`, every closed cone $`V` such that no point of $`\Gamma` lies
+over the support of $`\varphi` in a direction of $`V`, and every $`N \in \mathbb{N}`. Here
+$`\eta \mapsto T(\varphi e_\eta)` is the localized Fourier transform
+$`\operatorname{localFourier}(T, \varphi)`, the Fourier transform of $`\varphi T`.
 
-These seminorms are finite on `𝓓'_Γ(Ω)`. This is the uniform version of the definition of the
-wave front set: if no point of the wave front set of `T` lies over the support of `φ` in a
-direction of the closed cone `V`, then the localized Fourier transform of `T` with cutoff `φ`
-decreases rapidly on all of `V`
-(`Distribution.exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint`): the
-definition gives, around each direction of `V`, an open cone of decay uniform over the support of
-`φ`, and finitely many of these cones cover `V \ {0}`
-(`TauCeti.exists_finset_diff_singleton_subset_biUnion`).
+These seminorms are finite on $`\mathcal{D}'_{\Gamma}(\Omega)`. This is the uniform version of the
+definition of the wave front set: if no point of the wave front set of $`T` lies over the support of
+$`\varphi` in a direction of the closed cone $`V`, then the localized Fourier transform of $`T` with
+cutoff $`\varphi` decreases rapidly on all of $`V`
+({name}`Distribution.exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint`): the
+definition gives, around each direction of $`V`, an open cone of decay uniform over the support of
+$`\varphi`, and finitely many of these cones cover $`V \setminus \{0\}`
+({name (scope := "TauCeti.Analysis.Normed.Module.Cone")}`TauCeti.exists_finset_diff_singleton_subset_biUnion`).
 
-The normal topology is the coarsest topology finer than both the topology of `𝓓'(Ω)` and the
-locally convex topology defined by these seminorms. Here `𝓓'(Ω)` carries Mathlib's topology of
-uniform convergence on compact sets of test functions; Brouder, Dang and Hélein use the strong
-topology of uniform convergence on bounded sets, which is the same since bounded sets of test
-functions are relatively compact. The normal topology makes `𝓓'_Γ(Ω)` a Hausdorff complex
-topological vector space, in which a net converges exactly when it converges in `𝓓'(Ω)` and in
-every seminorm (in fact, convergence in `𝓓'(Ω)` with eventual boundedness in every seminorm
-suffices), and a map into `𝓓'_Γ(Ω)` is continuous exactly when its composite with the inclusion
-into `𝓓'(Ω)` and its composites with all the seminorms are continuous. For `Γ ⊆ Γ'` the inclusion
-`𝓓'_Γ(Ω) → 𝓓'_Γ'(Ω)` is continuous, and multiplication by a smooth real-valued function,
-differentiation and restriction to an open subset are continuous linear maps of these spaces.
-Continuity into `𝓓'_Γ(Ω)` is local: a map is continuous when its restrictions to the members of
-an open cover of `Ω` are, since a seminorm `‖T‖_{φ,V,N}` is bounded by the seminorms
-`‖T|_{U i}‖_{χ i φ,V,N}` for a partition of unity `χ i` subordinate to the cover.
+The normal topology is the coarsest topology finer than both the topology of $`\mathcal{D}'(\Omega)`
+and the locally convex topology defined by these seminorms. Here $`\mathcal{D}'(\Omega)` carries
+Mathlib's topology of uniform convergence on compact sets of test functions; Brouder, Dang and
+Hélein use the strong topology of uniform convergence on bounded sets, which is the same since
+bounded sets of test functions are relatively compact. The normal topology makes
+$`\mathcal{D}'_{\Gamma}(\Omega)` a Hausdorff complex topological vector space, in which a net
+converges exactly when it converges in $`\mathcal{D}'(\Omega)` and in every seminorm (in fact,
+convergence in $`\mathcal{D}'(\Omega)` with eventual boundedness in every seminorm suffices), and a
+map into $`\mathcal{D}'_{\Gamma}(\Omega)` is continuous exactly when its composite with the
+inclusion into $`\mathcal{D}'(\Omega)` and its composites with all the seminorms are continuous. For
+$`\Gamma \subseteq \Gamma'` the inclusion
+$`\mathcal{D}'_{\Gamma}(\Omega) \to \mathcal{D}'_{\Gamma'}(\Omega)` is continuous, and
+multiplication by a smooth real-valued function, differentiation and restriction to an open subset
+are continuous linear maps of these spaces. Continuity into $`\mathcal{D}'_{\Gamma}(\Omega)` is
+local: a map is continuous when its restrictions to the members of an open cover of $`\Omega` are,
+since a seminorm $`\|T\|_{\varphi,V,N}` is bounded by the seminorms
+$`\|T|_{U i}\|_{\chi i \varphi,V,N}` for a partition of unity $`\chi i` subordinate to the cover.
 
 ## Main declarations
 
-* `TauCeti.waveFrontSubmodule Ω Γ`: the distributions whose wave front set lies in `Γ`.
-* `TauCeti.WaveFrontSeminormIndex Ω Γ`: the data `(φ, V, N)` of a seminorm.
-* `TauCeti.WaveFrontSpace Ω Γ`: the space `𝓓'_Γ(Ω)` with the normal topology.
-* `TauCeti.WaveFrontSpace.seminorm`: the seminorm `‖T‖_{φ,V,N}`, the best constant in the
-  decay estimate (`TauCeti.WaveFrontSpace.seminorm_le_iff`).
-* `TauCeti.WaveFrontSpace.instContinuousSMulComplex`: `𝓓'_Γ(Ω)` is a complex topological vector
-  space.
-* `TauCeti.WaveFrontSpace.tendsto_nhds_iff`,
-  `TauCeti.WaveFrontSpace.tendsto_nhds_of_eventually_seminorm_le`,
-  `TauCeti.WaveFrontSpace.continuous_iff`, `TauCeti.WaveFrontSpace.continuous_of_le`,
-  `TauCeti.WaveFrontSpace.continuous_linearMap_iff`: convergence and continuity of maps into
-  `𝓓'_Γ(Ω)`.
-* `TauCeti.WaveFrontSpace.continuous_linearMap_of_forall_isCompact_le`: a linear map into
-  `𝓓'_Γ(Ω)` is continuous when its values on compact sets of test functions and its decay
-  estimates are bounded by continuous seminorms.
-* `TauCeti.WaveFrontSpace.continuous_of_forall_restrictCLM`: continuity into `𝓓'_Γ(Ω)` is local,
-  checked on the restrictions to the members of an open cover of `Ω`.
-* `TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le`: on a compact set of
-  test functions, the values of the members of `𝓓'_Γ(Ω)` are bounded by a continuous seminorm.
-  The same holds on a bounded set of test functions supported in a fixed compact set
-  (`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le_of_isVonNBounded`).
-* `TauCeti.WaveFrontSpace.bddAbove_image_norm_apply`: a bounded set of `𝓓'_Γ(Ω)` is bounded at
-  every test function.
-* `TauCeti.WaveFrontSpace.exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_bddAbove`:
-  on a set of `𝓓'_Γ(Ω)` on which the seminorms are bounded, the localized Fourier transforms
-  decay rapidly on each admissible cone, uniformly over the set.
-* `TauCeti.WaveFrontSpace.continuous_of_forall_isVonNBounded_le`: a linear map into the continuous
-  linear maps `G →L[ℂ] 𝓓'_Γ(Ω)`, with the topology of uniform convergence on bounded sets, is
-  continuous when its estimates are uniform over the bounded sets of `G`; this is how
-  hypocontinuity of bilinear operations is proved.
-* `TauCeti.WaveFrontSpace.inclusionCLM`, `TauCeti.WaveFrontSpace.smulLeftCLM`,
-  `TauCeti.WaveFrontSpace.lineDerivCLM`, `TauCeti.WaveFrontSpace.restrictCLM`: the
+* {forward}`TauCeti.waveFrontSubmodule`: the distributions on $`\Omega` whose wave front set lies
+  in $`\Gamma`.
+* {forward}`TauCeti.WaveFrontSeminormIndex`: the data $`(\varphi, V, N)` of a seminorm.
+* {forward}`TauCeti.WaveFrontSpace`: the space $`\mathcal{D}'_{\Gamma}(\Omega)` with the normal
+  topology.
+* {forward}`TauCeti.WaveFrontSpace.seminorm`: the seminorm $`\|T\|_{\varphi,V,N}`, the best constant
+  in the decay estimate ({forward}`TauCeti.WaveFrontSpace.seminorm_le_iff`).
+* {forward}`TauCeti.WaveFrontSpace.instContinuousSMulComplex`: $`\mathcal{D}'_{\Gamma}(\Omega)` is a
+  complex topological vector space.
+* {forward}`TauCeti.WaveFrontSpace.tendsto_nhds_iff`,
+  {forward}`TauCeti.WaveFrontSpace.tendsto_nhds_of_eventually_seminorm_le`,
+  {forward}`TauCeti.WaveFrontSpace.continuous_iff`,
+  {forward}`TauCeti.WaveFrontSpace.continuous_of_le`,
+  {forward}`TauCeti.WaveFrontSpace.continuous_linearMap_iff`: convergence and continuity of maps
+  into $`\mathcal{D}'_{\Gamma}(\Omega)`.
+* {forward}`TauCeti.WaveFrontSpace.continuous_linearMap_of_forall_isCompact_le`: a linear map into
+  $`\mathcal{D}'_{\Gamma}(\Omega)` is continuous when its values on compact sets of test functions
+  and its decay estimates are bounded by continuous seminorms.
+* {forward}`TauCeti.WaveFrontSpace.continuous_of_forall_restrictCLM`: continuity into
+  $`\mathcal{D}'_{\Gamma}(\Omega)` is local, checked on the restrictions to the members of an open
+  cover of $`\Omega`.
+* {forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le`: on a compact
+  set of test functions, the values of the members of $`\mathcal{D}'_{\Gamma}(\Omega)` are bounded
+  by a continuous seminorm. The same holds on a bounded set of test functions supported in a fixed
+  compact set
+  ({forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le_of_isVonNBounded`).
+* {forward}`TauCeti.WaveFrontSpace.bddAbove_image_norm_apply`: a bounded set of
+  $`\mathcal{D}'_{\Gamma}(\Omega)` is bounded at every test function.
+* {forward}`TauCeti.WaveFrontSpace.exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_bddAbove`:
+  on a set of $`\mathcal{D}'_{\Gamma}(\Omega)` on which the seminorms are bounded, the localized
+  Fourier transforms decay rapidly on each admissible cone, uniformly over the set.
+* {forward}`TauCeti.WaveFrontSpace.continuous_of_forall_isVonNBounded_le`: a linear map into the
+  continuous linear maps over $`\mathbb{C}` from $`G` to $`\mathcal{D}'_{\Gamma}(\Omega)`, with the
+  topology of uniform convergence on bounded sets, is continuous when its estimates are uniform over
+  the bounded sets of $`G`; this is how hypocontinuity of bilinear operations is proved.
+* {forward}`TauCeti.WaveFrontSpace.inclusionCLM`, {forward}`TauCeti.WaveFrontSpace.smulLeftCLM`,
+  {forward}`TauCeti.WaveFrontSpace.lineDerivCLM`, {forward}`TauCeti.WaveFrontSpace.restrictCLM`: the
   inclusion for a larger cone, multiplication by a smooth real-valued function (which localizes
   the cone over its support), differentiation and restriction as continuous linear maps.
-* `TauCeti.WaveFrontSpace.seminorm_inclusionCLM`,
-  `TauCeti.WaveFrontSpace.seminorm_smulLeftCLM`,
-  `TauCeti.WaveFrontSpace.seminorm_lineDerivCLM_le`,
-  `TauCeti.WaveFrontSpace.seminorm_restrictCLM`: the seminorm estimates behind their
-  continuity, in terms of the transported data `TauCeti.WaveFrontSeminormIndex.mono`,
-  `TauCeti.WaveFrontSeminormIndex.smulLeft`, `TauCeti.WaveFrontSeminormIndex.withOrder`,
-  `TauCeti.WaveFrontSeminormIndex.lineDeriv` and
-  `TauCeti.WaveFrontSeminormIndex.restrict`.
+* {forward}`TauCeti.WaveFrontSpace.seminorm_inclusionCLM`,
+  {forward}`TauCeti.WaveFrontSpace.seminorm_smulLeftCLM`,
+  {forward}`TauCeti.WaveFrontSpace.seminorm_lineDerivCLM_le`,
+  {forward}`TauCeti.WaveFrontSpace.seminorm_restrictCLM`: the seminorm estimates behind their
+  continuity, in terms of the transported data {forward}`TauCeti.WaveFrontSeminormIndex.mono`,
+  {forward}`TauCeti.WaveFrontSeminormIndex.smulLeft`,
+  {forward}`TauCeti.WaveFrontSeminormIndex.withOrder`,
+  {forward}`TauCeti.WaveFrontSeminormIndex.lineDeriv` and
+  {forward}`TauCeti.WaveFrontSeminormIndex.restrict`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, §8.2, Definition 8.2.2 (the space `𝓓'_Γ` and its convergence).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
+  Springer, 1990, §8.2, Definition 8.2.2 (the space $`\mathcal{D}'_{\Gamma}` and its convergence).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on
   distributions having a specified wave front set (with a counterexample by Semyon Alesker)*,
   Studia Math. 232 (2016), arXiv:1409.7662v2, §3 (the normal topology and its seminorms).
@@ -129,28 +143,31 @@ section SeminormIndex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
 
 variable (Ω) in
-/-- The data `(φ, V, N)` of a seminorm `‖T‖_{φ,V,N} = sup_{η ∈ V} (1 + ‖η‖)^N |T (φ e_η)|` of the
-normal topology on `𝓓'_Γ(Ω)`: a test function `φ`, a closed cone `V` of frequencies such that
-no point of `Γ` lies over the support of `φ` in a direction of `V`, and an order `N`. -/
+/-- The data $`(\varphi, V, N)` of a seminorm
+$`\|T\|_{\varphi,V,N} = \sup_{\eta \in V} (1 + \|\eta\|)^N |T (\varphi e_{\eta})|` of the normal
+topology on $`\mathcal{D}'_{\Gamma}(\Omega)`: a test function $`\varphi`, a closed cone $`V` of
+frequencies such that no point of {lean}`Γ` lies over the support of $`\varphi` in a direction of
+$`V`, and an order $`N`. -/
 structure WaveFrontSeminormIndex (Γ : Set (E × E)) where
-  /-- The cutoff `φ`. -/
+  /-- The cutoff $`\varphi`. -/
   cutoff : 𝓓(Ω, ℂ)
-  /-- The closed cone `V` of frequencies. -/
+  /-- The closed cone $`V` of frequencies. -/
   cone : Set E
-  /-- The order `N` of decay. -/
+  /-- The order $`N` of decay. -/
   order : ℕ
-  /-- The cone `V` is closed. -/
+  /-- The cone $`V` is closed. -/
   isClosed_cone : IsClosed cone
-  /-- The cone `V` is invariant under positive dilations. -/
+  /-- The cone $`V` is invariant under positive dilations. -/
   smul_mem_cone : ∀ t : ℝ, 0 < t → ∀ η ∈ cone, t • η ∈ cone
-  /-- No point of `Γ` lies over the support of `φ` in a direction of `V`. -/
+  /-- No point of {lean}`Γ` lies over the support of $`\varphi` in a direction of $`V`. -/
   disjoint : Disjoint (tsupport cutoff ×ˢ cone) Γ
 
 namespace WaveFrontSeminormIndex
 
 variable {Γ Γ' : Set (E × E)}
 
-/-- The data of a seminorm of `𝓓'_Γ'(Ω)` is that of a seminorm of `𝓓'_Γ(Ω)` when `Γ ⊆ Γ'`. -/
+/-- The data of a seminorm of $`\mathcal{D}'_{\Gamma'}(\Omega)` is that of a seminorm of
+$`\mathcal{D}'_{\Gamma}(\Omega)` when $`\Gamma \subseteq \Gamma'`. -/
 def mono (h : Γ ⊆ Γ') (i : WaveFrontSeminormIndex Ω Γ') : WaveFrontSeminormIndex Ω Γ :=
   { i with disjoint := i.disjoint.mono_right h }
 
@@ -169,8 +186,8 @@ theorem mono_order (h : Γ ⊆ Γ') (i : WaveFrontSeminormIndex Ω Γ') :
     (i.mono h).order = i.order :=
   (rfl)
 
-/-- The data `(φ, V, M)` of the seminorm `‖·‖_{φ,V,M}` for the data `i = (φ, V, N)`: the order
-of decay replaced by `M`. -/
+/-- The data $`(\varphi, V, M)` of the seminorm $`\|\cdot\|_{\varphi,V,M}` for the data
+$`i = (\varphi, V, N)`: the order of decay replaced by {lean}`M`. -/
 def withOrder (i : WaveFrontSeminormIndex Ω Γ) (M : ℕ) : WaveFrontSeminormIndex Ω Γ :=
   { i with order := M }
 
@@ -189,9 +206,10 @@ theorem withOrder_order (i : WaveFrontSeminormIndex Ω Γ) (M : ℕ) :
     (i.withOrder M).order = M :=
   (rfl)
 
-/-- The data `(g φ, V, N)` of the seminorm `‖g ·‖_{φ,V,N}` of `𝓓'_Γ(Ω)` for the data
-`i = (φ, V, N)` of a seminorm of `𝓓'_Γ'(Ω)`, when `Γ'` contains the part of `Γ` over the support of
-`g`: the cutoff `g φ` has support in those of `g` and `φ`. -/
+/-- The data $`(g \varphi, V, N)` of the seminorm $`\|g \cdot\|_{\varphi,V,N}` of
+$`\mathcal{D}'_{\Gamma}(\Omega)` for the data $`i = (\varphi, V, N)` of a seminorm of
+$`\mathcal{D}'_{\Gamma'}(\Omega)`, when {lean}`Γ'` contains the part of {lean}`Γ` over the support
+of {lean}`g`: the cutoff $`g \varphi` has support in those of {lean}`g` and $`\varphi`. -/
 def smulLeft {g : E → ℝ} (hΓ : Γ ∩ tsupport g ×ˢ univ ⊆ Γ')
     (i : WaveFrontSeminormIndex Ω Γ') : WaveFrontSeminormIndex Ω Γ :=
   { i with
@@ -216,8 +234,9 @@ theorem smulLeft_order {g : E → ℝ} (hΓ : Γ ∩ tsupport g ×ˢ univ ⊆ Γ
     (i : WaveFrontSeminormIndex Ω Γ') : (i.smulLeft hΓ).order = i.order :=
   (rfl)
 
-/-- The data `(∂_v φ, V, N)` of the seminorm `‖·‖_{∂_v φ,V,N}` for the data `i = (φ, V, N)`: the
-derivative `∂_v φ` has support in that of `φ`. -/
+/-- The data $`(\partial_v \varphi, V, N)` of the seminorm $`\|\cdot\|_{\partial_v \varphi,V,N}` for
+the data $`i = (\varphi, V, N)`: the derivative $`\partial_v \varphi` has support in that of
+$`\varphi`. -/
 def lineDeriv (v : E) (i : WaveFrontSeminormIndex Ω Γ) : WaveFrontSeminormIndex Ω Γ :=
   { i with
     cutoff := ∂_{v} i.cutoff
@@ -239,9 +258,10 @@ theorem lineDeriv_order (v : E) (i : WaveFrontSeminormIndex Ω Γ) :
   (rfl)
 
 variable (Ω) in
-/-- The data of the seminorm `‖T|_{Ω'}‖_{φ,V,N}` for the data `i = (φ, V, N)` on `Ω'`, as data
-on `Ω`: the cutoff `φ` extended by zero (or `0` when `¬ Ω' ≤ Ω`), which is admissible for `Γ` when
-the part of `Γ` over `Ω'` lies in `Γ'`. -/
+/-- The data of the seminorm $`\|T|_{\Omega'}\|_{\varphi,V,N}` for the data $`i = (\varphi, V, N)`
+on {lean}`Ω'`, as data on {lean}`Ω`: the cutoff $`\varphi` extended by zero (or $`0` when
+$`\neg \Omega' \le \Omega`), which is admissible for {lean}`Γ` when the part of {lean}`Γ` over
+{lean}`Ω'` lies in {lean}`Γ'`. -/
 def restrict {Ω' : Opens E} (hΓ : Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ')
     (i : WaveFrontSeminormIndex Ω' Γ') : WaveFrontSeminormIndex Ω Γ :=
   { i with
@@ -282,7 +302,7 @@ end WaveFrontSeminormIndex
 
 end SeminormIndex
 
-/-! ### The space `𝓓'_Γ(Ω)` -/
+/-! ### The space $`\mathcal{D}'_{\Gamma}(\Omega)` -/
 
 section Space
 
@@ -290,8 +310,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Opens E}
 
 variable (Ω) in
-/-- The complex distributions on `Ω` whose wave front set lies in `Γ`, as a submodule of
-`𝓓'(Ω)`. -/
+/-- The complex distributions on {lean}`Ω` whose wave front set lies in {lean}`Γ`, as a submodule of
+$`\mathcal{D}'(\Omega)`. -/
 def waveFrontSubmodule (Γ : Set (E × E)) : Submodule ℂ 𝓓'(Ω, ℂ) where
   carrier := {T | T.waveFrontSet ⊆ Γ}
   add_mem' {S T} hS hT := (waveFrontSet_add_subset S T).trans (union_subset hS hT)
@@ -304,10 +324,10 @@ theorem mem_waveFrontSubmodule {Γ : Set (E × E)} {T : 𝓓'(Ω, ℂ)} :
   Iff.rfl
 
 variable (Ω) in
-/-- **Hörmander's space `𝓓'_Γ(Ω)`**: the complex distributions on `Ω` whose wave front set lies
-in `Γ`, with the *normal topology*, the coarsest topology finer than both the topology of
-`𝓓'(Ω)` and the locally convex topology defined by the seminorms
-`TauCeti.WaveFrontSpace.seminorm`. -/
+/-- *Hörmander's space $`\mathcal{D}'_{\Gamma}(\Omega)`*: the complex distributions on {lean}`Ω`
+whose wave front set lies in {lean}`Γ`, with the _normal topology_, the coarsest topology finer than
+both the topology of $`\mathcal{D}'(\Omega)` and the locally convex topology defined by the
+seminorms {forward}`TauCeti.WaveFrontSpace.seminorm`. -/
 def WaveFrontSpace (Γ : Set (E × E)) : Type _ :=
   waveFrontSubmodule Ω Γ
 
@@ -321,7 +341,7 @@ instance : AddCommGroup (WaveFrontSpace Ω Γ) :=
 instance : Module ℂ (WaveFrontSpace Ω Γ) :=
   inferInstanceAs (Module ℂ (waveFrontSubmodule Ω Γ))
 
-/-- The underlying distribution of an element of `𝓓'_Γ(Ω)`. -/
+/-- The underlying distribution of an element of $`\mathcal{D}'_{\Gamma}(\Omega)`. -/
 def toDistribution : WaveFrontSpace Ω Γ →ₗ[ℂ] 𝓓'(Ω, ℂ) :=
   (waveFrontSubmodule Ω Γ).subtype
 
@@ -333,12 +353,13 @@ theorem toDistribution_injective :
 theorem ext {u v : WaveFrontSpace Ω Γ} (h : u.toDistribution = v.toDistribution) : u = v :=
   toDistribution_injective h
 
-/-- The wave front set of an element of `𝓓'_Γ(Ω)` lies in `Γ`. -/
+/-- The wave front set of an element of $`\mathcal{D}'_{\Gamma}(\Omega)` lies in {lean}`Γ`. -/
 theorem waveFrontSet_toDistribution_subset (u : WaveFrontSpace Ω Γ) :
     u.toDistribution.waveFrontSet ⊆ Γ :=
   u.property
 
-/-- A distribution with wave front set in `Γ` as an element of `𝓓'_Γ(Ω)`. -/
+/-- A distribution with wave front set in {lean}`Γ` as an element of
+$`\mathcal{D}'_{\Gamma}(\Omega)`. -/
 def mk (T : 𝓓'(Ω, ℂ)) (hT : T.waveFrontSet ⊆ Γ) : WaveFrontSpace Ω Γ :=
   ⟨T, hT⟩
 
@@ -352,7 +373,8 @@ theorem mk_toDistribution (u : WaveFrontSpace Ω Γ) :
     mk u.toDistribution u.waveFrontSet_toDistribution_subset = u :=
   (rfl)
 
-/-- The distributions in `𝓓'_Γ(Ω)` are those with wave front set in `Γ`. -/
+/-- The distributions in $`\mathcal{D}'_{\Gamma}(\Omega)` are those with wave front set in
+{lean}`Γ`. -/
 theorem range_toDistribution :
     LinearMap.range (toDistribution : WaveFrontSpace Ω Γ →ₗ[ℂ] 𝓓'(Ω, ℂ)) =
       waveFrontSubmodule Ω Γ :=
@@ -362,22 +384,25 @@ theorem range_toDistribution :
 
 section Seminorm
 
-/-- The localized Fourier transform `T ↦ T (φ e_η)` at a frequency `η ∈ V`, as a linear map. -/
+/-- The localized Fourier transform $`T \mapsto T(\varphi e_\eta)` at a frequency $`\eta \in V`, as
+a linear map.
+-/
 private def localFourierLinearMap (i : WaveFrontSeminormIndex Ω Γ) (η : i.cone) :
     WaveFrontSpace Ω Γ →ₗ[ℂ] ℂ where
   toFun u := u.toDistribution.localFourier i.cutoff η
   map_add' u v := by simp
   map_smul' c u := by simp
 
-/-- The seminorm `‖T‖_{φ,V,N} = sup_{η ∈ V} (1 + ‖η‖)^N |T (φ e_η)|` of the normal topology on
-`𝓓'_Γ(Ω)`, for the data `i = (φ, V, N)`: the best constant `C` in the decay estimate
-`(1 + ‖η‖)^N ‖T (φ e_η)‖ ≤ C` for `η ∈ V`. -/
+/-- The seminorm $`\|T\|_{\varphi,V,N} = \sup_{\eta \in V} (1 + \|\eta\|)^N |T (\varphi e_{\eta})|`
+of the normal topology on $`\mathcal{D}'_{\Gamma}(\Omega)`, for the data $`i = (\varphi, V, N)`: the
+best constant $`C` in the decay estimate $`(1 + \|\eta\|)^N \|T (\varphi e_{\eta})\| \le C` for
+$`\eta \in V`. -/
 protected def seminorm (i : WaveFrontSeminormIndex Ω Γ) : Seminorm ℂ (WaveFrontSpace Ω Γ) :=
   Seminorm.weightedSup (localFourierLinearMap i) (fun η ↦ ((1 + ‖(η : E)‖) ^ i.order)⁻¹)
     fun _ ↦ by positivity
 
-/-- Every element of `𝓓'_Γ(Ω)` satisfies the decay estimates defining
-`WaveFrontSpace.seminorm i`. -/
+/-- Every element of $`\mathcal{D}'_{\Gamma}(\Omega)` satisfies the decay estimates defining
+{lean}`WaveFrontSpace.seminorm i`. -/
 private theorem exists_bound_localFourierLinearMap (i : WaveFrontSeminormIndex Ω Γ)
     (u : WaveFrontSpace Ω Γ) :
     ∃ C, ∀ η : i.cone, ‖localFourierLinearMap i η u‖ ≤ C * ((1 + ‖(η : E)‖) ^ i.order)⁻¹ :=
@@ -386,7 +411,8 @@ private theorem exists_bound_localFourierLinearMap (i : WaveFrontSeminormIndex �
     i.order
   ⟨C, fun η ↦ (le_mul_inv_iff₀' (by positivity)).2 (hC η η.property)⟩
 
-/-- The seminorm `‖T‖_{φ,V,N}` bounds `(1 + ‖η‖)^N ‖T (φ e_η)‖` for `η ∈ V`. -/
+/-- The seminorm $`\|T\|_{\varphi,V,N}` bounds $`(1 + \|\eta\|)^N \|T (\varphi e_{\eta})\|` for
+$`\eta \in V`. -/
 theorem le_seminorm (i : WaveFrontSeminormIndex Ω Γ) (u : WaveFrontSpace Ω Γ) {η : E}
     (hη : η ∈ i.cone) :
     (1 + ‖η‖) ^ i.order * ‖u.toDistribution.localFourier i.cutoff η‖ ≤
@@ -394,15 +420,15 @@ theorem le_seminorm (i : WaveFrontSeminormIndex Ω Γ) (u : WaveFrontSpace Ω Γ
   (le_mul_inv_iff₀' (by positivity)).1 <| Seminorm.norm_le_weightedSup (localFourierLinearMap i)
     _ _ (exists_bound_localFourierLinearMap i) u ⟨η, hη⟩
 
-/-- A constant in the decay estimate bounds the seminorm `‖T‖_{φ,V,N}`. -/
+/-- A constant in the decay estimate bounds the seminorm $`\|T\|_{\varphi,V,N}`. -/
 theorem seminorm_le_bound (i : WaveFrontSeminormIndex Ω Γ) (u : WaveFrontSpace Ω Γ) {C : ℝ}
     (hC : 0 ≤ C)
     (h : ∀ η ∈ i.cone, (1 + ‖η‖) ^ i.order * ‖u.toDistribution.localFourier i.cutoff η‖ ≤ C) :
     WaveFrontSpace.seminorm i u ≤ C :=
   Seminorm.weightedSup_le _ _ _ hC fun η ↦ (le_mul_inv_iff₀' (by positivity)).2 (h η η.property)
 
-/-- The seminorm `‖T‖_{φ,V,N}` is at most `C ≥ 0` exactly when `C` is a constant in the decay
-estimate `(1 + ‖η‖)^N ‖T (φ e_η)‖ ≤ C` for `η ∈ V`. -/
+/-- The seminorm $`\|T\|_{\varphi,V,N}` is at most $`C \ge 0` exactly when {lean}`C` is a constant
+in the decay estimate $`(1 + \|\eta\|)^N \|T (\varphi e_{\eta})\| \le C` for $`\eta \in V`. -/
 theorem seminorm_le_iff {i : WaveFrontSeminormIndex Ω Γ} {u : WaveFrontSpace Ω Γ} {C : ℝ}
     (hC : 0 ≤ C) :
     WaveFrontSpace.seminorm i u ≤ C ↔
@@ -410,7 +436,7 @@ theorem seminorm_le_iff {i : WaveFrontSeminormIndex Ω Γ} {u : WaveFrontSpace �
   ⟨fun h _ hη ↦ (le_seminorm i u hη).trans h, seminorm_le_bound i u hC⟩
 
 variable (Ω Γ) in
-/-- The family of seminorms of the normal topology on `𝓓'_Γ(Ω)`. -/
+/-- The family of seminorms of the normal topology on $`\mathcal{D}'_{\Gamma}(\Omega)`. -/
 def seminormFamily : SeminormFamily ℂ (WaveFrontSpace Ω Γ) (WaveFrontSeminormIndex Ω Γ) :=
   WaveFrontSpace.seminorm
 
@@ -425,12 +451,13 @@ end Seminorm
 
 section Topology
 
-/-- The topology of the seminorms `‖T‖_{φ,V,N}` alone. -/
+/-- The topology of the seminorms $`\|T\|_{\varphi,V,N}` alone. -/
 private abbrev seminormTopology : TopologicalSpace (WaveFrontSpace Ω Γ) :=
   (seminormFamily Ω Γ).moduleFilterBasis.topology
 
-/-- The **normal topology** on `𝓓'_Γ(Ω)`: the coarsest topology finer than both the topology of
-`𝓓'(Ω)` and the locally convex topology defined by the seminorms `‖T‖_{φ,V,N}`. -/
+/-- The *normal topology* on $`\mathcal{D}'_{\Gamma}(\Omega)`: the coarsest topology finer than both
+the topology of $`\mathcal{D}'(\Omega)` and the locally convex topology defined by the seminorms
+$`\|T\|_{\varphi,V,N}`. -/
 instance instTopologicalSpace : TopologicalSpace (WaveFrontSpace Ω Γ) :=
   TopologicalSpace.induced toDistribution inferInstance ⊓
     (seminormFamily Ω Γ).moduleFilterBasis.topology
@@ -456,15 +483,17 @@ instance : IsTopologicalAddGroup (WaveFrontSpace Ω Γ) :=
 instance : T2Space (WaveFrontSpace Ω Γ) :=
   .of_injective_continuous toDistribution_injective continuous_toDistribution
 
-/-- The neighbourhoods of `u` in the normal topology are the intersections of a neighbourhood for
-the topology of `𝓓'(Ω)` and a neighbourhood for the seminorms `‖·‖_{φ,V,N}`. -/
+/-- The neighbourhoods of {lean}`u` in the normal topology are the intersections of a neighbourhood
+for the topology of $`\mathcal{D}'(\Omega)` and a neighbourhood for the seminorms
+$`\|\cdot\|_{\varphi,V,N}`. -/
 private theorem nhds_eq (u : WaveFrontSpace Ω Γ) :
     𝓝 u = comap toDistribution (𝓝 u.toDistribution) ⊓ @nhds _ seminormTopology u := by
   rw [← nhds_induced]
   exact nhds_inf (t₁ := .induced toDistribution inferInstance) (t₂ := seminormTopology)
 
-/-- **Convergence in `𝓓'_Γ(Ω)`.** A filter converges to `u` in the normal topology exactly when it
-converges to `u` in `𝓓'(Ω)` and every seminorm `‖· - u‖_{φ,V,N}` tends to zero along it. -/
+/-- *Convergence in $`\mathcal{D}'_{\Gamma}(\Omega)`.* A filter converges to {lean}`u` in the normal
+topology exactly when it converges to {lean}`u` in $`\mathcal{D}'(\Omega)` and every seminorm
+$`\|\cdot - u\|_{\varphi,V,N}` tends to zero along it. -/
 theorem tendsto_nhds_iff {α : Type*} {l : Filter α} {f : α → WaveFrontSpace Ω Γ}
     {u : WaveFrontSpace Ω Γ} :
     Tendsto f l (𝓝 u) ↔ Tendsto (fun a ↦ (f a).toDistribution) l (𝓝 u.toDistribution) ∧
@@ -475,9 +504,10 @@ theorem tendsto_nhds_iff {α : Type*} {l : Filter α} {f : α → WaveFrontSpace
     withSeminorms_seminormFamily.tendsto_nhds f u
   rw [nhds_eq, tendsto_inf, tendsto_comap_iff, hseminorm, Function.comp_def]
 
-/-- A filter converging in `𝓓'(Ω, ℂ)` along which every seminorm `‖·‖_{φ,V,N}` is eventually
-bounded converges in the normal topology: the extra order `N + 1` controls large frequencies and
-convergence in `𝓓'(Ω, ℂ)` controls bounded frequencies uniformly. -/
+/-- A filter converging in $`\mathcal{D}'(\Omega, \mathbb{C})` along which every seminorm
+$`\|\cdot\|_{\varphi,V,N}` is eventually bounded converges in the normal topology: the extra order
+$`N + 1` controls large frequencies and convergence in $`\mathcal{D}'(\Omega, \mathbb{C})` controls
+bounded frequencies uniformly. -/
 theorem tendsto_nhds_of_eventually_seminorm_le {α : Type*} {l : Filter α}
     {f : α → WaveFrontSpace Ω Γ} {u : WaveFrontSpace Ω Γ}
     (h₁ : Tendsto (fun a ↦ (f a).toDistribution) l (𝓝 u.toDistribution))
@@ -528,9 +558,10 @@ theorem tendsto_nhds_of_eventually_seminorm_le {α : Type*} {l : Filter α}
       _ ≤ B / (1 + R) := div_le_div₀ hB hle h1R h1η
       _ ≤ ε / 2 := hBR
 
-/-- A map from a topological space into `𝓓'_Γ(Ω)` whose composite with the inclusion into `𝓓'(Ω)`
-is continuous, and each of whose seminorms `‖f ·‖_{φ,V,N}` is bounded pointwise by a continuous
-real-valued function, is continuous. -/
+/-- A map from a topological space into $`\mathcal{D}'_{\Gamma}(\Omega)` whose composite with the
+inclusion into $`\mathcal{D}'(\Omega)` is continuous, and each of whose seminorms
+$`\|f \cdot\|_{\varphi,V,N}` is bounded pointwise by a continuous real-valued function, is
+continuous. -/
 theorem continuous_of_le {X : Type*} [TopologicalSpace X] {f : X → WaveFrontSpace Ω Γ}
     (h₁ : Continuous fun x ↦ (f x).toDistribution)
     (h₂ : ∀ i, ∃ g : X → ℝ, Continuous g ∧ ∀ x, WaveFrontSpace.seminorm i (f x) ≤ g x) :
@@ -542,18 +573,20 @@ theorem continuous_of_le {X : Type*} [TopologicalSpace X] {f : X → WaveFrontSp
   filter_upwards [hg.continuousAt.eventually (gt_mem_nhds (lt_add_one (g x₀)))] with x hx
   exact (hle x).trans hx.le
 
-/-- **Continuity of maps into `𝓓'_Γ(Ω)`.** A map from a topological space into `𝓓'_Γ(Ω)` is
-continuous exactly when its composite with the inclusion into `𝓓'(Ω)` and its composites with all
-the seminorms `‖·‖_{φ,V,N}` are continuous. -/
+/-- *Continuity of maps into $`\mathcal{D}'_{\Gamma}(\Omega)`.* A map from a topological space into
+$`\mathcal{D}'_{\Gamma}(\Omega)` is continuous exactly when its composite with the inclusion into
+$`\mathcal{D}'(\Omega)` and its composites with all the seminorms $`\|\cdot\|_{\varphi,V,N}` are
+continuous. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → WaveFrontSpace Ω Γ} :
     Continuous f ↔ Continuous (fun x ↦ (f x).toDistribution) ∧
       ∀ i, Continuous fun x ↦ WaveFrontSpace.seminorm i (f x) :=
   ⟨fun h ↦ ⟨continuous_toDistribution.comp h, fun i ↦ (continuous_seminorm i).comp h⟩,
     fun ⟨h₁, h₂⟩ ↦ continuous_of_le h₁ fun i ↦ ⟨_, h₂ i, fun _ ↦ le_rfl⟩⟩
 
-/-- `𝓓'_Γ(Ω)` is a complex topological vector space: multiplication by scalars is jointly
-continuous, since it is so on `𝓓'(Ω)` (`CompactConvergenceCLM.instContinuousSMul`) and each
-seminorm satisfies `‖c • u‖_{φ,V,N} = ‖c‖ ‖u‖_{φ,V,N}`. -/
+/-- $`\mathcal{D}'_{\Gamma}(\Omega)` is a complex topological vector space: multiplication by
+scalars is jointly continuous, since it is so on $`\mathcal{D}'(\Omega)`
+({name}`CompactConvergenceCLM.instContinuousSMul`) and each seminorm satisfies
+$`\|c \cdot u\|_{\varphi,V,N} = \|c\| \|u\|_{\varphi,V,N}`. -/
 instance instContinuousSMulComplex : ContinuousSMul ℂ (WaveFrontSpace Ω Γ) where
   continuous_smul := continuous_iff.2
     ⟨(continuous_fst.smul (continuous_toDistribution.comp continuous_snd)).congr
@@ -562,12 +595,14 @@ instance instContinuousSMulComplex : ContinuousSMul ℂ (WaveFrontSpace Ω Γ) w
       simp only [map_smul_eq_mul]
       exact continuous_fst.norm.mul ((continuous_seminorm i).comp continuous_snd)⟩
 
-/-- `𝓓'_Γ(Ω)` is a real topological vector space, by restriction of the complex scalars. -/
+/-- $`\mathcal{D}'_{\Gamma}(\Omega)` is a real topological vector space, by restriction of the
+complex scalars. -/
 instance instContinuousSMulReal : ContinuousSMul ℝ (WaveFrontSpace Ω Γ) :=
   IsScalarTower.continuousSMul ℂ
 
-/-- A linear map into `𝓓'_Γ(Ω)` whose composite with the inclusion into `𝓓'(Ω)` is continuous,
-and each of whose seminorms `‖A ·‖_{φ,V,N}` is bounded by a continuous seminorm, is continuous. -/
+/-- A linear map into $`\mathcal{D}'_{\Gamma}(\Omega)` whose composite with the inclusion into
+$`\mathcal{D}'(\Omega)` is continuous, and each of whose seminorms $`\|A \cdot\|_{\varphi,V,N}` is
+bounded by a continuous seminorm, is continuous. -/
 theorem continuous_linearMap_of_le {F : Type*} [AddCommGroup F] [Module ℂ F] [TopologicalSpace F]
     (A : F →ₗ[ℂ] WaveFrontSpace Ω Γ)
     (h₁ : Continuous (toDistribution ∘ₗ A))
@@ -577,21 +612,25 @@ theorem continuous_linearMap_of_le {F : Type*} [AddCommGroup F] [Module ℂ F] [
     let ⟨q, hq, hle⟩ := h₂ i
     ⟨q, hq, hle⟩
 
-/-- **Continuity of linear maps into `𝓓'_Γ(Ω)`.** A linear map from a topological space into
-`𝓓'_Γ(Ω)` is continuous exactly when its composite with the inclusion into `𝓓'(Ω)` and its
-composites with all the seminorms `‖·‖_{φ,V,N}` are continuous. -/
+/-- *Continuity of linear maps into $`\mathcal{D}'_{\Gamma}(\Omega)`.* A linear map from a
+topological space into $`\mathcal{D}'_{\Gamma}(\Omega)` is continuous exactly when its composite
+with the inclusion into $`\mathcal{D}'(\Omega)` and its composites with all the seminorms
+$`\|\cdot\|_{\varphi,V,N}` are continuous. -/
 theorem continuous_linearMap_iff {F : Type*} [AddCommGroup F] [Module ℂ F] [TopologicalSpace F]
     (A : F →ₗ[ℂ] WaveFrontSpace Ω Γ) :
     Continuous A ↔ Continuous (toDistribution ∘ₗ A) ∧
       ∀ i, Continuous ((WaveFrontSpace.seminorm i).comp A) :=
   continuous_iff
 
-/-- **Continuity of linear maps into `𝓓'_Γ(Ω)` from estimates.** A linear map `A` into `𝓓'_Γ(Ω)`
-is continuous when two families of estimates hold with continuous seminorms `q`:
-- for every compact set `Q` of complex test functions supported in a common compact subset of
-  `Ω`, the bound `‖A u (φ)‖ ≤ q u` on `Q`, stated as `‖(A u).localFourier φ 0‖ ≤ q u`;
-- for every seminorm index `(φ, V, N)`, the decay estimate
-  `(1 + ‖η‖) ^ N ‖(A u).localFourier φ η‖ ≤ q u` for `η ∈ V`. -/
+/-- *Continuity of linear maps into $`\mathcal{D}'_{\Gamma}(\Omega)` from estimates.* A linear map
+{lean}`A` into $`\mathcal{D}'_{\Gamma}(\Omega)` is continuous when two families of estimates hold
+with continuous seminorms $`q`:
+- for every compact set $`Q` of complex test functions supported in a common compact subset of
+  {lean}`Ω`, the bound $`\|A u (\varphi)\| \le q u` on $`Q`, stated as
+  $`\|\operatorname{localFourier}(A(u), \varphi, 0)\| \le q(u)`;
+- for every seminorm index $`(\varphi, V, N)`, the decay estimate
+  $`(1 + \|\eta\|)^N \|\operatorname{localFourier}(A(u), \varphi, \eta)\| \le q(u)` for
+  $`\eta \in V`. -/
 theorem continuous_linearMap_of_forall_isCompact_le {F : Type*} [AddCommGroup F] [Module ℂ F]
     [TopologicalSpace F] [IsTopologicalAddGroup F] (A : F →ₗ[ℂ] WaveFrontSpace Ω Γ)
     (h₁ : ∀ K : Compacts E, (K : Set E) ⊆ Ω → ∀ Q : Set 𝓓(Ω, ℂ), IsCompact Q →
@@ -616,10 +655,10 @@ theorem continuous_linearMap_of_forall_isCompact_le {F : Type*} [AddCommGroup F]
   · obtain ⟨q, hq, hqi⟩ := h₂ i
     exact ⟨q, hq, fun u ↦ seminorm_le_bound i _ (apply_nonneg _ _) (hqi u)⟩
 
-/-- **Distributions on a compact set of test functions.** For a compact set `Q` of complex test
-functions, `‖T φ‖` is bounded, uniformly for `φ ∈ Q`, by a continuous seminorm of `T` in
-`𝓓'_Γ(Ω)`: the normal topology is finer than the topology of `𝓓'(Ω)`, the topology of uniform
-convergence on compact sets of test functions. -/
+/-- *Distributions on a compact set of test functions.* For a compact set {lean}`Q` of complex test
+functions, $`\|T \varphi\|` is bounded, uniformly for $`\varphi \in Q`, by a continuous seminorm of
+$`T` in $`\mathcal{D}'_{\Gamma}(\Omega)`: the normal topology is finer than the topology of
+$`\mathcal{D}'(\Omega)`, the topology of uniform convergence on compact sets of test functions. -/
 theorem exists_continuous_seminorm_norm_complexPairing_le {Q : Set 𝓓(Ω, ℂ)} (hQ : IsCompact Q) :
     ∃ q : Seminorm ℂ (WaveFrontSpace Ω Γ), Continuous q ∧
       ∀ u : WaveFrontSpace Ω Γ, ∀ φ ∈ Q, ‖u.toDistribution.complexPairing φ‖ ≤ q u := by
@@ -656,11 +695,12 @@ theorem exists_continuous_seminorm_norm_complexPairing_le {Q : Set 𝓓(Ω, ℂ)
     _ ≤ r / 4 + r / 4 := (norm_add_le _ _).trans (add_le_add h1.le (by simpa using h2.le))
     _ = r / 2 * 1 := by ring
 
-/-- **Distributions on a bounded set of test functions supported in a compact set.** For a von
-Neumann bounded set `S` of smooth functions supported in a compact set `K ⊆ Ω`, `‖T φ‖` is
-bounded, uniformly for `φ ∈ S`, by a continuous seminorm of `T` in `𝓓'_Γ(Ω)`. Such a set is
-relatively compact (`ContDiffMapSupportedIn.isCompact_closure_of_isVonNBounded`), so this follows
-from `TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le`. -/
+/-- *Distributions on a bounded set of test functions supported in a compact set.* For a von Neumann
+bounded set {lean}`S` of smooth functions supported in a compact set $`K \subseteq \Omega`,
+$`\|T \varphi\|` is bounded, uniformly for $`\varphi \in S`, by a continuous seminorm of $`T` in
+$`\mathcal{D}'_{\Gamma}(\Omega)`. Such a set is relatively compact
+({name}`ContDiffMapSupportedIn.isCompact_closure_of_isVonNBounded`), so this follows from
+{name}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le`. -/
 theorem exists_continuous_seminorm_norm_complexPairing_le_of_isVonNBounded {K : Compacts E}
     (hK : (K : Set E) ⊆ Ω) {S : Set 𝓓_{K}(E, ℂ)} (hS : Bornology.IsVonNBounded ℂ S) :
     ∃ q : Seminorm ℂ (WaveFrontSpace Ω Γ), Continuous q ∧ ∀ u : WaveFrontSpace Ω Γ, ∀ φ ∈ S,
@@ -670,8 +710,9 @@ theorem exists_continuous_seminorm_norm_complexPairing_le_of_isVonNBounded {K : 
       (TestFunction.continuous_ofSupportedIn hK))
   exact ⟨q, hq, fun u φ hφ ↦ hqS u _ (mem_image_of_mem _ (subset_closure hφ))⟩
 
-/-- **Bounded sets of `𝓓'_Γ(Ω)` are bounded at every test function.** The values `T φ` at a real
-test function `φ` of the members `T` of a von Neumann bounded set of `𝓓'_Γ(Ω)` are bounded. -/
+/-- *Bounded sets of $`\mathcal{D}'_{\Gamma}(\Omega)` are bounded at every test function.* The
+values $`T \varphi` at a real test function {lean}`φ` of the members $`T` of a von Neumann bounded
+set of $`\mathcal{D}'_{\Gamma}(\Omega)` are bounded. -/
 theorem bddAbove_image_norm_apply {B : Set (WaveFrontSpace Ω Γ)}
     (hB : Bornology.IsVonNBounded ℂ B) (φ : 𝓓(Ω, ℝ)) :
     BddAbove ((fun T : 𝓓'(Ω, ℂ) ↦ ‖T φ‖) '' (toDistribution '' B)) := by
@@ -684,12 +725,13 @@ theorem bddAbove_image_norm_apply {B : Set (WaveFrontSpace Ω Γ)}
   rw [complexPairing_postcompCLM_ofRealCLM] at h
   exact h.trans (hR ⟨u, hu, rfl⟩)
 
-/-- **Uniform decay of the localized Fourier transforms on a seminorm-bounded set.** Let `B` be a
-set of `𝓓'_Γ(Ω)` on which every seminorm `‖·‖_{φ,V,N}` is bounded. For a cutoff `χ` and a closed
-cone `A` such that no point of `Γ` lies over `tsupport χ` in a direction of `A`, and for every
-order `M`, the localized Fourier transforms `T.localFourier χ` of the members `T` of `B` satisfy
-`(1 + ‖η‖) ^ M ‖T.localFourier χ η‖ ≤ C` on `A`, with one constant `C` for all of `B`: they are
-bounded by the seminorm `‖·‖_{χ,A,M}`. -/
+/-- *Uniform decay of the localized Fourier transforms on a seminorm-bounded set.* Let {lean}`B` be
+a set of $`\mathcal{D}'_{\Gamma}(\Omega)` on which every seminorm $`\|\cdot\|_{\varphi,V,N}` is
+bounded. For a cutoff {lean}`χ` and a closed cone {lean}`A` such that no point of {lean}`Γ` lies
+over {lean}`tsupport χ` in a direction of {lean}`A`, and for every order {lean}`M`, the localized
+Fourier transforms $`\operatorname{localFourier}(T, \chi)` of the members $`T` of {lean}`B` satisfy
+$`(1 + \|\eta\|)^M \|\operatorname{localFourier}(T, \chi, \eta)\| \le C` on {lean}`A`, with one
+constant $`C` for all of {lean}`B`: they are bounded by the seminorm $`\|\cdot\|_{\chi,A,M}`. -/
 theorem exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_bddAbove
     {B : Set (WaveFrontSpace Ω Γ)}
     (hB : ∀ j : WaveFrontSeminormIndex Ω Γ, BddAbove (WaveFrontSpace.seminorm j '' B))
@@ -701,15 +743,16 @@ theorem exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_bddAbove
     rintro _ ⟨u, hu, rfl⟩ η hη
     exact (le_seminorm _ u hη).trans (hR ⟨u, hu, rfl⟩)⟩
 
-/-- **Continuity into continuous linear maps to `𝓓'_Γ(Ω)`.** Let `A` be a linear map from `F` to
-the continuous linear maps `G →L[ℂ] 𝓓'_Γ(Ω)`, which carry the topology of uniform convergence on
-bounded sets. Then `A` is continuous when, for every von Neumann bounded set `S ⊆ G`, the two
-families of estimates of `TauCeti.WaveFrontSpace.continuous_linearMap_of_le` hold uniformly over
-`v ∈ S`, with continuous seminorms `q` of `F`:
-- for every compact set `Q` of real test functions, `‖A u v ψ‖ ≤ q u` for `ψ ∈ Q`;
-- for every seminorm index `(φ, V, N)`, `‖A u v‖_{φ,V,N} ≤ q u`.
-The bilinear map `(u, v) ↦ A u v` is then hypocontinuous with respect to the bounded sets of `G`:
-as `u` tends to `0`, `A u v` tends to `0` uniformly for `v` in a bounded set. -/
+/-- *Continuity into continuous linear maps to $`\mathcal{D}'_{\Gamma}(\Omega)`.* Let {lean}`A` be a
+linear map from {lean}`F` to the continuous linear maps over $`\mathbb{C}` from $`G` to
+$`\mathcal{D}'_{\Gamma}(\Omega)`, which carry the topology of uniform convergence on bounded sets.
+Then {lean}`A` is continuous when, for every von Neumann bounded set $`S \subseteq G`, the two
+families of estimates of {name}`TauCeti.WaveFrontSpace.continuous_linearMap_of_le` hold uniformly
+over $`v \in S`, with continuous seminorms $`q` of {lean}`F`:
+- for every compact set $`Q` of real test functions, $`\|A u v \psi\| \le q u` for $`\psi \in Q`;
+- for every seminorm index $`(\varphi, V, N)`, $`\|A u v\|_{\varphi,V,N} \le q u`. The bilinear map
+  $`(u, v) \mapsto A u v` is then hypocontinuous with respect to the bounded sets of {lean}`G`: as
+  $`u` tends to $`0`, $`A u v` tends to $`0` uniformly for $`v` in a bounded set. -/
 theorem continuous_of_forall_isVonNBounded_le {F G : Type*} [AddCommGroup F] [Module ℂ F]
     [TopologicalSpace F] [IsTopologicalAddGroup F] [AddCommGroup G] [Module ℂ G]
     [TopologicalSpace G] (A : F →ₗ[ℂ] G →L[ℂ] WaveFrontSpace Ω Γ)
@@ -756,12 +799,12 @@ theorem continuous_of_forall_isVonNBounded_le {F G : Type*} [AddCommGroup F] [Mo
 
 end Topology
 
-/-! ### Continuous linear maps between the spaces `𝓓'_Γ(Ω)` -/
+/-! ### Continuous linear maps between the spaces $`\mathcal{D}'_{\Gamma}(\Omega)` -/
 
 section Operations
 
-/-- Two seminorms `‖·‖_{φ,V,N}` agree when their cones and orders agree and the two localized
-Fourier transforms agree on the cone. -/
+/-- Two seminorms $`\|\cdot\|_{\varphi,V,N}` agree when their cones and orders agree and the two
+localized Fourier transforms agree on the cone. -/
 private theorem seminorm_eq_of_localFourier_eq {Ω' : Opens E} {i : WaveFrontSeminormIndex Ω Γ}
     {j : WaveFrontSeminormIndex Ω' Γ'} {u : WaveFrontSpace Ω Γ} {v : WaveFrontSpace Ω' Γ'}
     (hcone : i.cone = j.cone) (horder : i.order = j.order)
@@ -776,8 +819,9 @@ private theorem seminorm_eq_of_localFourier_eq {Ω' : Opens E} {i : WaveFrontSem
       rw [← horder, ← h η (hcone ▸ hη)]
       exact le_seminorm i u (hcone ▸ hη))
 
-/-- Lift a `ℂ`-linear map of distributions that sends `𝓓'_Γ(Ω)` into `𝓓'_Γ'(Ω')` to a `ℂ`-linear
-map `𝓓'_Γ(Ω) →ₗ[ℂ] 𝓓'_Γ'(Ω')`. -/
+/-- Lift a $`\mathbb{C}`-linear map of distributions that sends $`\mathcal{D}'_{\Gamma}(\Omega)`
+into $`\mathcal{D}'_{\Gamma'}(\Omega')` to a $`\mathbb{C}`-linear map from
+$`\mathcal{D}'_{\Gamma}(\Omega)` to $`\mathcal{D}'_{\Gamma'}(\Omega')`. -/
 private def mkLinearMap {Ω' : Opens E} (f : 𝓓'(Ω, ℂ) →ₗ[ℝ] 𝓓'(Ω', ℂ))
     (hsmul : ∀ (c : ℂ) T, f (c • T) = c • f T)
     (hwf : ∀ T, T.waveFrontSet ⊆ Γ → (f T).waveFrontSet ⊆ Γ') :
@@ -786,7 +830,8 @@ private def mkLinearMap {Ω' : Opens E} (f : 𝓓'(Ω, ℂ) →ₗ[ℝ] 𝓓'(Ω
   map_add' _ _ := ext (by simp)
   map_smul' _ _ := ext (by simp [hsmul])
 
-/-- The inclusion `𝓓'_Γ(Ω) → 𝓓'_Γ'(Ω)` for `Γ ⊆ Γ'`, a continuous linear map. -/
+/-- The inclusion $`\mathcal{D}'_{\Gamma}(\Omega) \to \mathcal{D}'_{\Gamma'}(\Omega)` for
+$`\Gamma \subseteq \Gamma'`, a continuous linear map. -/
 def inclusionCLM (h : Γ ⊆ Γ') : WaveFrontSpace Ω Γ →L[ℂ] WaveFrontSpace Ω Γ' :=
   let A := mkLinearMap (LinearMap.id : 𝓓'(Ω, ℂ) →ₗ[ℝ] 𝓓'(Ω, ℂ)) (fun _ _ ↦ rfl)
     (fun _ hT ↦ hT.trans h)
@@ -800,7 +845,8 @@ theorem toDistribution_inclusionCLM (h : Γ ⊆ Γ') (u : WaveFrontSpace Ω Γ) 
     (inclusionCLM h u).toDistribution = u.toDistribution :=
   (rfl)
 
-/-- The seminorms of `𝓓'_Γ'(Ω)` restrict to seminorms of `𝓓'_Γ(Ω)` along the inclusion. -/
+/-- The seminorms of $`\mathcal{D}'_{\Gamma'}(\Omega)` restrict to seminorms of
+$`\mathcal{D}'_{\Gamma}(\Omega)` along the inclusion. -/
 @[simp]
 theorem seminorm_inclusionCLM (h : Γ ⊆ Γ') (i : WaveFrontSeminormIndex Ω Γ')
     (u : WaveFrontSpace Ω Γ) :
@@ -811,11 +857,13 @@ section SmulLeft
 
 variable {g : E → ℝ}
 
-/-- Multiplication `T ↦ g T` by a smooth real function, a continuous linear map from `𝓓'_Γ(Ω)` to
-`𝓓'_Γ'(Ω)` whenever `Γ'` contains the part of `Γ` over the support of `g`, since
-`WF(g T) ⊆ WF(T) ∩ (supp g × E)`: the seminorm `‖g T‖_{φ,V,N}` is the seminorm `‖T‖_{gφ,V,N}`.
-For `Γ' = Γ` this is multiplication on `𝓓'_Γ(Ω)`; for a cutoff `g` it localizes the cone over the
-support of `g`. -/
+/-- Multiplication $`T \mapsto g T` by a smooth real function, a continuous linear map from
+$`\mathcal{D}'_{\Gamma}(\Omega)` to $`\mathcal{D}'_{\Gamma'}(\Omega)` whenever {lean}`Γ'` contains
+the part of {lean}`Γ` over the support of {lean}`g`, since
+$`\operatorname{WF}(g T) \subseteq \operatorname{WF}(T) \cap (\operatorname{supp} g \times E)`: the
+seminorm $`\|g T\|_{\varphi,V,N}` is the seminorm $`\|T\|_{g\varphi,V,N}`. For $`\Gamma' = \Gamma`
+this is multiplication on $`\mathcal{D}'_{\Gamma}(\Omega)`; for a cutoff {lean}`g` it localizes the
+cone over the support of {lean}`g`. -/
 def smulLeftCLM (hg : ContDiff ℝ ∞ g) (hΓ : Γ ∩ tsupport g ×ˢ univ ⊆ Γ') :
     WaveFrontSpace Ω Γ →L[ℂ] WaveFrontSpace Ω Γ' :=
   let A := mkLinearMap (Distribution.smulLeftCLM Ω ℂ ⊤ g).toLinearMap (fun _ _ ↦ by ext; simp)
@@ -833,7 +881,7 @@ theorem toDistribution_smulLeftCLM (hg : ContDiff ℝ ∞ g) (hΓ : Γ ∩ tsupp
     (smulLeftCLM hg hΓ u).toDistribution = Distribution.smulLeftCLM Ω ℂ ⊤ g u.toDistribution :=
   (rfl)
 
-/-- The seminorm `‖g T‖_{φ,V,N}` is the seminorm `‖T‖_{gφ,V,N}`. -/
+/-- The seminorm $`\|g T\|_{\varphi,V,N}` is the seminorm $`\|T\|_{g\varphi,V,N}`. -/
 @[simp]
 theorem seminorm_smulLeftCLM (hg : ContDiff ℝ ∞ g) (hΓ : Γ ∩ tsupport g ×ˢ univ ⊆ Γ')
     (i : WaveFrontSeminormIndex Ω Γ') (u : WaveFrontSpace Ω Γ) :
@@ -845,9 +893,10 @@ theorem seminorm_smulLeftCLM (hg : ContDiff ℝ ∞ g) (hΓ : Γ ∩ tsupport g 
 
 end SmulLeft
 
-/-- The bound `‖∂_v T‖_{φ,V,N} ≤ 2π ‖v‖ ‖T‖_{φ,V,N+1} + ‖T‖_{∂_v φ,V,N}` for any `u'` whose
-underlying distribution is `∂_v T`, before `TauCeti.WaveFrontSpace.lineDerivCLM` is
-defined. -/
+/-- The bound
+$`\|\partial_v T\|_{\varphi,V,N} \le 2\pi \|v\| \|T\|_{\varphi,V,N+1} + \|T\|_{\partial_v \varphi,V,N}`
+for any {lean}`u'` whose underlying distribution is $`\partial_v T`, before
+{forward}`TauCeti.WaveFrontSpace.lineDerivCLM` is defined. -/
 private theorem seminorm_lineDerivOp_le (v : E) (i : WaveFrontSeminormIndex Ω Γ)
     (u : WaveFrontSpace Ω Γ) (u' : WaveFrontSpace Ω Γ)
     (hu' : u'.toDistribution = ∂_{v} u.toDistribution) :
@@ -860,8 +909,9 @@ private theorem seminorm_lineDerivOp_le (v : E) (i : WaveFrontSeminormIndex Ω �
     (add_le_add (mul_le_mul_of_nonneg_left (le_seminorm (i.withOrder (i.order + 1)) u hη)
       (by positivity)) (le_seminorm (i.lineDeriv v) u hη))
 
-/-- Differentiation `T ↦ ∂_v T` on `𝓓'_Γ(Ω)`, a continuous linear map: the seminorm
-`‖∂_v T‖_{φ,V,N}` is at most `2π ‖v‖ ‖T‖_{φ,V,N+1} + ‖T‖_{∂_v φ,V,N}`. -/
+/-- Differentiation $`T \mapsto \partial_v T` on $`\mathcal{D}'_{\Gamma}(\Omega)`, a continuous
+linear map: the seminorm $`\|\partial_v T\|_{\varphi,V,N}` is at most
+$`2\pi \|v\| \|T\|_{\varphi,V,N+1} + \|T\|_{\partial_v \varphi,V,N}`. -/
 def lineDerivCLM (v : E) : WaveFrontSpace Ω Γ →L[ℂ] WaveFrontSpace Ω Γ :=
   let A := mkLinearMap (Distribution.lineDerivCLM v).toLinearMap
     (fun _ _ ↦ by ext; simp [Distribution.lineDerivCLM_apply])
@@ -881,8 +931,9 @@ theorem toDistribution_lineDerivCLM (v : E) (u : WaveFrontSpace Ω Γ) :
     (lineDerivCLM v u).toDistribution = ∂_{v} u.toDistribution :=
   (rfl)
 
-/-- **The seminorms of a derivative.** For `T ∈ 𝓓'_Γ(Ω)`,
-`‖∂_v T‖_{φ,V,N} ≤ 2π ‖v‖ ‖T‖_{φ,V,N+1} + ‖T‖_{∂_v φ,V,N}`. -/
+/-- *The seminorms of a derivative.* For $`T \in \mathcal{D}'_{\Gamma}(\Omega)`,
+$`\|\partial_v T\|_{\varphi,V,N} \le 2\pi \|v\| \|T\|_{\varphi,V,N+1} + \|T\|_{\partial_v \varphi,V,N}`.
+-/
 theorem seminorm_lineDerivCLM_le (v : E) (i : WaveFrontSeminormIndex Ω Γ)
     (u : WaveFrontSpace Ω Γ) :
     WaveFrontSpace.seminorm i (lineDerivCLM v u) ≤
@@ -894,8 +945,9 @@ section Restriction
 
 variable {Ω' : Opens E}
 
-/-- Restriction maps distributions with wave front set in `Γ` into those with wave front set in
-`Γ'` whenever `Γ ∩ (Ω' × univ) ⊆ Γ'` (including when `¬ Ω' ≤ Ω`, where restriction is zero). -/
+/-- Restriction maps distributions with wave front set in {lean}`Γ` into those with wave front set
+in {lean}`Γ'` whenever {lean}`Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ'` (including when
+$`\neg \Omega' \le \Omega`, where restriction is zero). -/
 private theorem waveFrontSet_restrictCLM_subset (hΓ : Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ')
     {T : 𝓓'(Ω, ℂ)} (hT : T.waveFrontSet ⊆ Γ) :
     (Distribution.restrictCLM T : 𝓓'(Ω', ℂ)).waveFrontSet ⊆ Γ' := by
@@ -909,9 +961,11 @@ private theorem waveFrontSet_restrictCLM_subset (hΓ : Γ ∩ (Ω' : Set E) ×ˢ
       simp [Distribution.restrictCLM_apply, hmono]
     simp [h0]
 
-/-- Restriction `T ↦ T|_{Ω'}` from `𝓓'_Γ(Ω)` to `𝓓'_Γ'(Ω')`, when the part of `Γ` over `Ω'` lies
-in `Γ'`, a continuous linear map (zero unless `Ω' ≤ Ω`): the seminorm `‖T|_{Ω'}‖_{φ,V,N}` is the
-seminorm `‖T‖_{φ,V,N}` with `φ` extended by zero. -/
+/-- Restriction $`T \mapsto T|_{\Omega'}` from $`\mathcal{D}'_{\Gamma}(\Omega)` to
+$`\mathcal{D}'_{\Gamma'}(\Omega')`, when the part of {lean}`Γ` over {lean}`Ω'` lies in {lean}`Γ'`, a
+continuous linear map (zero unless $`\Omega' \le \Omega`): the seminorm
+$`\|T|_{\Omega'}\|_{\varphi,V,N}` is the seminorm $`\|T\|_{\varphi,V,N}` with $`\varphi` extended by
+zero. -/
 def restrictCLM (hΓ : Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ') :
     WaveFrontSpace Ω Γ →L[ℂ] WaveFrontSpace Ω' Γ' :=
   let A := mkLinearMap (Distribution.restrictCLM (n := ⊤) (F := ℂ)).toLinearMap
@@ -928,8 +982,8 @@ theorem toDistribution_restrictCLM (hΓ : Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ'
     (restrictCLM hΓ u).toDistribution = Distribution.restrictCLM u.toDistribution :=
   (rfl)
 
-/-- The seminorm `‖T|_{Ω'}‖_{φ,V,N}` is the seminorm `‖T‖_{φ,V,N}` with `φ` extended by zero
-(both zero unless `Ω' ≤ Ω`). -/
+/-- The seminorm $`\|T|_{\Omega'}\|_{\varphi,V,N}` is the seminorm $`\|T\|_{\varphi,V,N}` with
+$`\varphi` extended by zero (both zero unless $`\Omega' \le \Omega`). -/
 @[simp]
 theorem seminorm_restrictCLM (hΓ : Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ')
     (i : WaveFrontSeminormIndex Ω' Γ') (u : WaveFrontSpace Ω Γ) :
@@ -939,10 +993,11 @@ theorem seminorm_restrictCLM (hΓ : Γ ∩ (Ω' : Set E) ×ˢ univ ⊆ Γ')
     rw [toDistribution_restrictCLM, localFourier_restrictCLM,
       WaveFrontSeminormIndex.restrict_cutoff]
 
-/-- **Continuity into `𝓓'_Γ(Ω)` is local.** Let the open sets `U i` cover `Ω`. A map into
-`𝓓'_Γ(Ω)` is continuous when its restrictions to all the `U i`, with wave front sets in the parts
-of `Γ` over the `U i`, are. For the seminorm `‖·‖_{φ,V,N}`, write `φ = ∑ i, χ i φ` with smooth
-cutoffs `χ i` supported in `U i`: then `‖T‖_{φ,V,N} ≤ ∑ i, ‖T|_{U i}‖_{χ i φ,V,N}`. -/
+/-- *Continuity into $`\mathcal{D}'_{\Gamma}(\Omega)` is local.* Let the open sets $`U(i)` cover
+{lean}`Ω`. A map into $`\mathcal{D}'_{\Gamma}(\Omega)` is continuous when its restrictions to all
+the $`U(i)`, with wave front sets in the parts of {lean}`Γ` over the $`U(i)`, are. For the seminorm
+$`\|\cdot\|_{\varphi,V,N}`, write $`\varphi = \sum_i \chi(i) \varphi` with smooth cutoffs $`\chi i`
+supported in $`U(i)`: then $`\|T\|_{\varphi,V,N} \le \sum_i \|T|_{U(i)}\|_{\chi(i) \varphi,V,N}`. -/
 theorem continuous_of_forall_restrictCLM {X : Type*} [TopologicalSpace X] {ι : Type*}
     {U : ι → Opens E} (hU : ⨆ i, U i = Ω) {f : X → WaveFrontSpace Ω Γ}
     (hf : ∀ i, Continuous fun x ↦

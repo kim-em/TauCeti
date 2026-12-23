@@ -8,24 +8,31 @@ module
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hörmander's condition for multiplying distributions
 
-At a point `x`, Hörmander's condition excludes a covector of `WF(S)` whose negative lies in
-`WF(T)` at the same point. Over a set `K`, `Distribution.NoOppositeCovectorsOn S T K` compares
-covectors based at any two points of `K`. The pointwise condition implies this stronger condition
-on a neighbourhood of `x` (`Distribution.exists_mem_nhds_noOppositeCovectorsOn`).
+At a point $`x`, Hörmander's condition excludes a covector of $`\operatorname{WF}(S)` whose negative
+lies in $`\operatorname{WF}(T)` at the same point. Over a set $`K`,
+{forward}`Distribution.NoOppositeCovectorsOn` of $`S`, $`T` and $`K` compares covectors based at any
+two points of $`K`. The pointwise condition implies this stronger condition on a neighbourhood of
+$`x` ({forward}`Distribution.exists_mem_nhds_noOppositeCovectorsOn`).
 
-Under this condition over the support of a cutoff `φ`, the product of localized Fourier transforms
-`S.localFourier φ η * T.localFourier φ' (-η)` decays rapidly, uniformly for `φ'` supported in
-`tsupport φ` with bounded derivatives. The resulting integral bound
-(`Distribution.NoOppositeCovectorsOn.exists_integrable_and_norm_integral_le`) is used to construct
-the cut-off product in `TauCeti.Analysis.Distribution.WaveFrontSet.Product`.
+Under this condition over the support of a cutoff $`\varphi`, the product of localized Fourier
+transforms
+$`\operatorname{localFourier}(S, \varphi, \eta) \cdot \operatorname{localFourier}(T, \varphi', -\eta)`
+decays rapidly, uniformly for $`\varphi'` supported in $`\operatorname{tsupport}(\varphi)` with
+bounded derivatives. The resulting integral bound
+({forward}`Distribution.NoOppositeCovectorsOn.exists_integrable_and_norm_integral_le`) is used to
+construct the cut-off product in
+{module -checked}`TauCeti.Analysis.Distribution.WaveFrontSet.Product`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10.
 -/
 
@@ -43,20 +50,22 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Open
 
 /-! ### The wave front condition -/
 
-/-- The distributions `S` and `T` have **no opposite covectors over `K`** if no covector `(x, ξ)`
-of the wave front set of `S` is opposite to a covector `(y, -ξ)` of the wave front set of `T`, for
-points `x, y ∈ K`. Over a single point this is Hörmander's condition for the product `S T`; over
-the support of a cutoff `φ` it is the condition under which `φ² S T` is constructed. -/
+/-- The distributions {lean}`S` and {lean}`T` have *no opposite covectors over {lean}`K`* if no
+covector $`(x, \xi)` of the wave front set of {lean}`S` is opposite to a covector $`(y, -\xi)` of
+the wave front set of {lean}`T`, for points $`x, y \in K`. Over a single point this is Hörmander's
+condition for the product $`S T`; over the support of a cutoff $`\varphi` it is the condition under
+which $`\varphi^2 S T` is constructed. -/
 def NoOppositeCovectorsOn (S T : 𝓓'(Ω, ℂ)) (K : Set E) : Prop :=
   ∀ x ∈ K, ∀ y ∈ K, ∀ ξ : E, (x, ξ) ∈ S.waveFrontSet → (y, -ξ) ∉ T.waveFrontSet
 
-/-- Unfolding `NoOppositeCovectorsOn`. -/
+/-- Unfolding {name}`NoOppositeCovectorsOn`. -/
 theorem noOppositeCovectorsOn_iff : NoOppositeCovectorsOn S T K ↔
     ∀ x ∈ K, ∀ y ∈ K, ∀ ξ : E, (x, ξ) ∈ S.waveFrontSet → (y, -ξ) ∉ T.waveFrontSet :=
   Iff.rfl
 
-/-- Over a single point `x`, `S` and `T` have no opposite covectors if and only if no covector
-`(x, ξ)` of the wave front set of `S` has its opposite `(x, -ξ)` in the wave front set of `T`. -/
+/-- Over a single point {lean}`x`, {lean}`S` and {lean}`T` have no opposite covectors if and only if
+no covector $`(x, \xi)` of the wave front set of {lean}`S` has its opposite $`(x, -\xi)` in the wave
+front set of {lean}`T`. -/
 theorem noOppositeCovectorsOn_singleton_iff {x : E} : NoOppositeCovectorsOn S T {x} ↔
     ∀ ξ : E, (x, ξ) ∈ S.waveFrontSet → (x, -ξ) ∉ T.waveFrontSet := by
   simp [noOppositeCovectorsOn_iff]
@@ -81,29 +90,30 @@ theorem NoOppositeCovectorsOn.smul_right (h : NoOppositeCovectorsOn S T K) (c : 
     NoOppositeCovectorsOn S (c • T) K :=
   (h.symm.smul_left c).symm
 
-/-- The condition passes to the complex conjugates of `S` and `T`: conjugation reflects the
-frequencies of both wave front sets (`Distribution.waveFrontSet_conj`), so opposite covectors stay
-opposite. -/
+/-- The condition passes to the complex conjugates of {lean}`S` and {lean}`T`: conjugation reflects
+the frequencies of both wave front sets ({name}`Distribution.waveFrontSet_conj`), so opposite
+covectors stay opposite. -/
 theorem NoOppositeCovectorsOn.mapCLM_conj (h : NoOppositeCovectorsOn S T K) :
     NoOppositeCovectorsOn (mapCLM conjCLE.toContinuousLinearMap S)
       (mapCLM conjCLE.toContinuousLinearMap T) K := fun x hx y hy ξ hS hT ↦
   h x hx y hy (-ξ) (by simpa [waveFrontSet_conj] using hS)
     (by simpa [waveFrontSet_conj] using hT)
 
-/-- If `T` has no wave front set over `K`, then `S` and `T` have no opposite covectors over `K`,
-whatever `S` is. -/
+/-- If {lean}`T` has no wave front set over {lean}`K`, then {lean}`S` and {lean}`T` have no opposite
+covectors over {lean}`K`, whatever {lean}`S` is. -/
 theorem noOppositeCovectorsOn_of_forall_notMem_waveFrontSet_right
     (hT : ∀ y ∈ K, ∀ ξ : E, (y, ξ) ∉ T.waveFrontSet) : NoOppositeCovectorsOn S T K :=
   fun _ _ y hy ξ _ ↦ hT y hy (-ξ)
 
-/-- If `S` has no wave front set over `K`, then `S` and `T` have no opposite covectors over `K`,
-whatever `T` is. -/
+/-- If {lean}`S` has no wave front set over {lean}`K`, then {lean}`S` and {lean}`T` have no opposite
+covectors over {lean}`K`, whatever {lean}`T` is. -/
 theorem noOppositeCovectorsOn_of_forall_notMem_waveFrontSet_left
     (hS : ∀ x ∈ K, ∀ ξ : E, (x, ξ) ∉ S.waveFrontSet) : NoOppositeCovectorsOn S T K :=
   (noOppositeCovectorsOn_of_forall_notMem_waveFrontSet_right hS).symm
 
-/-- If `(x, ν)` and `(y, -ν)` are not both in the wave front sets of `S` and `T` and `S` is not
-microlocally smooth at `(x, ν)`, then `T` is microlocally smooth at `(y, -ν)`. -/
+/-- If $`(x, \nu)` and $`(y, -\nu)` are not both in the wave front sets of {lean}`S` and {lean}`T`
+and {lean}`S` is not microlocally smooth at $`(x, \nu)`, then {lean}`T` is microlocally smooth at
+$`(y, -\nu)`. -/
 private theorem isMicrolocallySmoothAt_neg_of_not_isMicrolocallySmoothAt {x y ν : E} (hx : x ∈ Ω)
     (hy : y ∈ Ω) (hν : ν ≠ 0) (h : (x, ν) ∈ S.waveFrontSet → (y, -ν) ∉ T.waveFrontSet)
     (hS : ¬ S.IsMicrolocallySmoothAt x ν) : T.IsMicrolocallySmoothAt y (-ν) := by
@@ -120,17 +130,18 @@ theorem NoOppositeCovectorsOn.add_right (h : NoOppositeCovectorsOn S T K)
     (h' : NoOppositeCovectorsOn S T' K) : NoOppositeCovectorsOn S (T + T') K :=
   (h.symm.add_left h'.symm).symm
 
-/-- The condition passes to the restrictions of `S` and `T` to an open subset `Ω' ≤ Ω`, whose wave
-front sets are those of `S` and `T` over `Ω'` (`Distribution.waveFrontSet_restrictCLM`). -/
+/-- The condition passes to the restrictions of {lean}`S` and {lean}`T` to an open subset
+$`\Omega' \le \Omega`, whose wave front sets are those of {lean}`S` and {lean}`T` over {lean}`Ω'`
+({name}`Distribution.waveFrontSet_restrictCLM`). -/
 theorem NoOppositeCovectorsOn.restrictCLM {Ω' : Opens E} (hΩ' : Ω' ≤ Ω)
     (h : NoOppositeCovectorsOn S T K) :
     NoOppositeCovectorsOn (restrictCLM S : 𝓓'(Ω', ℂ)) (restrictCLM T) K := fun x hx y hy ξ hS hT ↦
   h x hx y hy ξ ((waveFrontSet_restrictCLM hΩ' S).subset hS).1
     ((waveFrontSet_restrictCLM hΩ' T).subset hT).1
 
-/-- **Hörmander's pointwise condition is open.** If no covector `(x, ξ)` of `WF(S)` is opposite to a
-covector `(x, -ξ)` of `WF(T)` at a point `x ∈ Ω`, then `S` and `T` have no opposite covectors over
-some neighbourhood of `x`. -/
+/-- *Hörmander's pointwise condition is open.* If no covector $`(x, \xi)` of $`\operatorname{WF}(S)`
+is opposite to a covector $`(x, -\xi)` of $`\operatorname{WF}(T)` at a point $`x \in \Omega`, then
+{lean}`S` and {lean}`T` have no opposite covectors over some neighbourhood of {lean}`x`. -/
 theorem exists_mem_nhds_noOppositeCovectorsOn {x : E} (hx : x ∈ Ω)
     (h : ∀ ξ : E, (x, ξ) ∈ S.waveFrontSet → (x, -ξ) ∉ T.waveFrontSet) :
     ∃ U ∈ 𝓝 x, NoOppositeCovectorsOn S T U := by
@@ -167,7 +178,8 @@ theorem exists_mem_nhds_noOppositeCovectorsOn {x : E} (hx : x ∈ Ω)
   · exact (mem_waveFrontSet_iff.1 hT).2.2 (hT' z (mem_iInter₂.1 hz ν hνt) ξ hξG)
 
 /-- The point mass and itself have opposite covectors over every set containing its point, in every
-positive dimension: `δ_{x₀} · δ_{x₀}` is not covered by the wave front condition. -/
+positive dimension: $`\delta_{x_0} \cdot \delta_{x_0}` is not covered by the wave front condition.
+-/
 theorem not_noOppositeCovectorsOn_delta_delta [Nontrivial E] {x₀ : E} (hx₀ : x₀ ∈ Ω)
     (hK : x₀ ∈ K) :
     ¬ NoOppositeCovectorsOn (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ)))
@@ -179,15 +191,15 @@ theorem not_noOppositeCovectorsOn_delta_delta [Nontrivial E] {x₀ : E} (hx₀ :
   · rw [waveFrontSet_delta hx₀]
     exact ⟨rfl, neg_ne_zero.2 hξ⟩
 
-/-- The wave front condition passes to a multiple `g S` of the first factor by a function `g`
-smooth on `Ω`, since `WF(g S) ⊆ WF(S)`. -/
+/-- The wave front condition passes to a multiple $`g S` of the first factor by a function {lean}`g`
+smooth on {lean}`Ω`, since $`\operatorname{WF}(g S) \subseteq \operatorname{WF}(S)`. -/
 theorem NoOppositeCovectorsOn.smulLeftCLMOfContDiffOn_left {g : E → ℝ}
     (h : NoOppositeCovectorsOn S T K) (hg : ContDiffOn ℝ ∞ g Ω) :
     NoOppositeCovectorsOn (smulLeftCLMOfContDiffOn hg S) T K :=
   fun x hx y hy ξ hξ ↦ h x hx y hy ξ (waveFrontSet_smulLeftCLMOfContDiffOn_subset S hg hξ).1
 
-/-- The wave front condition passes to a multiple `g T` of the second factor by a function `g`
-smooth on `Ω`, since `WF(g T) ⊆ WF(T)`. -/
+/-- The wave front condition passes to a multiple $`g T` of the second factor by a function
+{lean}`g` smooth on {lean}`Ω`, since $`\operatorname{WF}(g T) \subseteq \operatorname{WF}(T)`. -/
 theorem NoOppositeCovectorsOn.smulLeftCLMOfContDiffOn_right {g : E → ℝ}
     (h : NoOppositeCovectorsOn S T K) (hg : ContDiffOn ℝ ∞ g Ω) :
     NoOppositeCovectorsOn S (smulLeftCLMOfContDiffOn hg T) K :=
@@ -197,8 +209,9 @@ section
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- If `T` coincides with a smooth function `g` on an open set `U ⊇ K`, then `S` and `T` have no
-opposite covectors over `K`, whatever `S` is: `T` has no wave front set over `U`. -/
+/-- If {lean}`T` coincides with a smooth function {lean}`g` on an open set $`U \supseteq K`, then
+{lean}`S` and {lean}`T` have no opposite covectors over {lean}`K`, whatever {lean}`S` is: {lean}`T`
+has no wave front set over {lean}`U`. -/
 theorem noOppositeCovectorsOn_of_apply_eq_integral_right {U : Set E} (hU : IsOpen U) {g : E → ℂ}
     (hg : ContDiffOn ℝ ∞ g U) (hT : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → T χ = ∫ y, χ y • g y)
     (hKU : K ⊆ U) : NoOppositeCovectorsOn S T K :=
@@ -206,8 +219,8 @@ theorem noOppositeCovectorsOn_of_apply_eq_integral_right {U : Set E} (hU : IsOpe
     (mem_waveFrontSet_iff.1 hT').2.2 (isMicrolocallySmoothAt_of_apply_eq_integral hU hg hT
       (hKU hy) (mem_waveFrontSet_iff.1 hT').1 _)
 
-/-- If `S` coincides with a smooth function `g` on an open set `U ⊇ K`, then `S` and `T` have no
-opposite covectors over `K`, whatever `T` is. -/
+/-- If {lean}`S` coincides with a smooth function {lean}`g` on an open set $`U \supseteq K`, then
+{lean}`S` and {lean}`T` have no opposite covectors over {lean}`K`, whatever {lean}`T` is. -/
 theorem noOppositeCovectorsOn_of_apply_eq_integral_left {U : Set E} (hU : IsOpen U) {g : E → ℂ}
     (hg : ContDiffOn ℝ ∞ g U) (hS : ∀ χ : 𝓓(Ω, ℝ), tsupport χ ⊆ U → S χ = ∫ y, χ y • g y)
     (hKU : K ⊆ U) : NoOppositeCovectorsOn S T K :=
@@ -217,9 +230,10 @@ end
 
 /-! ### Fourier estimates under the wave front condition -/
 
-/-- Near a nonzero covector `ν`, one of the two factors `S (φ e_η)` and `T (φ' e_(-η))` decays
-rapidly in a cone and the other grows at most polynomially, uniformly over the cutoffs `φ'`
-supported in the support of `φ` with bounded derivatives. -/
+/-- Near a nonzero covector {lean}`ν`, one of the two factors $`S (\varphi e_{\eta})` and
+$`T (\varphi' e_{-\eta})` decays rapidly in a cone and the other grows at most polynomially,
+uniformly over the cutoffs $`\varphi'` supported in the support of {lean}`φ` with bounded
+derivatives. -/
 private theorem NoOppositeCovectorsOn.exists_isOpen_cone_forall_one_add_norm_pow_mul_le
     {φ : 𝓓(Ω, ℂ)} (h : NoOppositeCovectorsOn S T (tsupport φ))
     (N : ℕ) {ν : E} (hν0 : ν ≠ 0) :
@@ -270,11 +284,13 @@ private theorem NoOppositeCovectorsOn.exists_isOpen_cone_forall_one_add_norm_pow
       _ ≤ CS * (C * B) := by gcongr
       _ = CS * C * B := by ring
 
-/-- **Rapid decay of the product of localized Fourier transforms.** If `S` and `T` have no opposite
-covectors over the support of `φ`, then `S (φ e_η) T (φ' e_(-η))` decays rapidly in `η`, uniformly
-over the cutoffs `φ'` supported in the support of `φ` with bounded derivatives: for every `N` there
-are `r` and `C` such that `(1 + ‖η‖) ^ N ‖S (φ e_η)‖ ‖T (φ' e_(-η))‖ ≤ C B` whenever the
-derivatives of `φ'` of order at most `r` are bounded by `B`. -/
+/-- *Rapid decay of the product of localized Fourier transforms.* If {lean}`S` and {lean}`T` have no
+opposite covectors over the support of {lean}`φ`, then
+$`S (\varphi e_{\eta}) T (\varphi' e_{-\eta})` decays rapidly in $`\eta`, uniformly over the cutoffs
+$`\varphi'` supported in the support of {lean}`φ` with bounded derivatives: for every {lean}`N`
+there are $`r` and $`C` such that
+$`(1 + \|\eta\|)^N \|S (\varphi e_{\eta})\| \|T (\varphi' e_{-\eta})\| \le C B` whenever the
+derivatives of $`\varphi'` of order at most $`r` are bounded by $`B`. -/
 theorem NoOppositeCovectorsOn.exists_forall_one_add_norm_pow_mul_le {φ : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) (N : ℕ) :
     ∃ (r : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ φ' : 𝓓(Ω, ℂ), tsupport φ' ⊆ tsupport φ → ∀ B : ℝ,
@@ -315,10 +331,11 @@ theorem NoOppositeCovectorsOn.exists_forall_one_add_norm_pow_mul_le {φ : 𝓓(�
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **Absolute convergence of the product integral.** If `S` and `T` have no opposite covectors over
-the support of `φ`, then `η ↦ S (φ e_η) T (φ' e_(-η))` is integrable for every cutoff `φ'`
-supported in the support of `φ`, and its integral is bounded by `C B` whenever the derivatives of
-`φ'` of order at most `r` are bounded by `B`. -/
+/-- *Absolute convergence of the product integral.* If {lean}`S` and {lean}`T` have no opposite
+covectors over the support of {lean}`φ`, then
+$`\eta \mapsto S (\varphi e_{\eta}) T (\varphi' e_{-\eta})` is integrable for every cutoff
+$`\varphi'` supported in the support of {lean}`φ`, and its integral is bounded by $`C B` whenever
+the derivatives of $`\varphi'` of order at most $`r` are bounded by $`B`. -/
 theorem NoOppositeCovectorsOn.exists_integrable_and_norm_integral_le {φ : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) :
     ∃ (r : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ φ' : 𝓓(Ω, ℂ), tsupport φ' ⊆ tsupport φ → ∀ B : ℝ,
@@ -345,8 +362,9 @@ theorem NoOppositeCovectorsOn.exists_integrable_and_norm_integral_le {φ : 𝓓(
   rw [integral_const_mul]
   ring
 
-/-- The integrand of the product of `S` and `T` cut off by `φ` and `φ'` is integrable when `S` and
-`T` have no opposite covectors over the support of `φ ⊇ supp φ'`. -/
+/-- The integrand of the product of {lean}`S` and {lean}`T` cut off by {lean}`φ` and {lean}`φ'` is
+integrable when {lean}`S` and {lean}`T` have no opposite covectors over the support of
+$`\varphi \supseteq \operatorname{supp}(\varphi')`. -/
 theorem NoOppositeCovectorsOn.integrable_localFourier_mul_localFourier {φ φ' : 𝓓(Ω, ℂ)}
     (h : NoOppositeCovectorsOn S T (tsupport φ)) (hφ' : tsupport φ' ⊆ tsupport φ) :
     Integrable (fun η ↦ S.localFourier φ η * T.localFourier φ' (-η)) := by

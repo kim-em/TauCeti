@@ -11,12 +11,14 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso true
+
 /-!
 # Sinc regularization of entire functions
 
 Multiplication by a scaled sinc square gives quadratic horizontal decay at the cost of a
 small increase in exponential type. The regularizations converge strongly on the real
-`L²` trace.
+$`L^2` trace.
 -/
 
 public section
@@ -57,11 +59,11 @@ private theorem norm_entireSinc_mul_abs_re_le (z : ℂ) :
     _ = ‖sin z‖ := div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hz)
     _ ≤ _ := norm_sin_le_exp_abs_im z
 
-/-- Multiply a function by the square of the entire sinc at scale `r`. -/
+/-- Multiply a function by the square of the entire sinc at scale {lean}`r`. -/
 def entireSincRegularization (r : ℝ) (F : ℂ → ℂ) (z : ℂ) : ℂ :=
   entireSinc (r * z) ^ 2 * F z
 
-/-- The sinc multiplier is the transform of the constant function on `[-1,1]`, divided by two. -/
+/-- The sinc multiplier is the transform of the constant function on $`[-1,1]`, divided by two. -/
 theorem entireSincRegularization_def (r : ℝ) (F : ℂ → ℂ) (z : ℂ) :
     entireSincRegularization r F z =
       ((2 : ℂ)⁻¹ * paleyWienerFunction 1 1 (r * z)) ^ 2 * F z := by
@@ -112,7 +114,7 @@ private theorem norm_sinc_sq_mul_one_add_sq_le {r : ℝ} (hr : 0 < r) (x y : ℝ
       ring
 
 /-- Sinc-square regularization gives a quadratic horizontal tail and raises the horizontal
-exponential exponent by at most `2r`. -/
+exponential exponent by at most $`2r`. -/
 theorem norm_entireSincRegularization_le_of_horizontal_bound {F : ℂ → ℂ} {r a C : ℝ}
     (hr : 0 < r) (h : ∀ x y : ℝ, ‖F (x + y * I)‖ ≤ C * Real.exp (a * |y|)) (x y : ℝ) :
     ‖entireSincRegularization r F (x + y * I)‖ ≤
@@ -139,7 +141,7 @@ private theorem continuous_sinc_regularization_ofReal (F : ℂ → ℂ) (x : ℝ
   exact (((differentiable_entireSinc.continuous.comp
     (continuous_ofReal.mul continuous_const)).pow 2).mul continuous_const)
 
-/-- The sinc-square regularizations tend to the original real trace in `L²`. -/
+/-- The sinc-square regularizations tend to the original real trace in $`L^2`. -/
 theorem tendsto_toLp_entireSincRegularization {F : ℂ → ℂ}
     (h : MemLp (fun x : ℝ ↦ F x) 2) {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {r : ι → ℝ} (hr : Tendsto r l (𝓝 0)) :

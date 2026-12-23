@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Hilbert transforms and symmetric Fourier sums
 
 The periodic Hilbert transform of a vector-valued trigonometric polynomial multiplies its
-coefficient at frequency `n` by `-i sign(n)`, and kills the constant coefficient. This file
-compares its bounds with uniform bounds for symmetric Fourier partial sums, on the full
-space of trigonometric polynomials with values in any complex Banach space, on a circle of
-any positive period with normalized Haar measure. The symbol `σ` is odd and purely imaginary,
-and satisfies Cotlar's identity `σ m σ n = 1 + σ (m + n) (σ m + σ n)` whenever `n ≠ 0`
-(`Int.periodicHilbertSymbol_mul_periodicHilbertSymbol`).
+coefficient at frequency $`n` by $`-i \operatorname{sign}(n)`, and kills the constant coefficient.
+This file compares its bounds with uniform bounds for symmetric Fourier partial sums, on the full
+space of trigonometric polynomials with values in any complex Banach space, on a circle of any
+positive period with normalized Haar measure. The symbol $`\sigma` is odd and purely imaginary, and
+satisfies Cotlar's identity $`\sigma m \sigma n = 1 + \sigma (m + n) (\sigma m + \sigma n)` whenever
+$`n \ne 0` ({forward}`Int.periodicHilbertSymbol_mul_periodicHilbertSymbol`).
 
-A Hilbert bound `h` gives a partial-sum bound `h + 1`; a partial-sum bound `K` gives a
-Hilbert bound `2 * (K + 1)`. These finite tests are the inputs to bounded extension by density.
+A Hilbert bound $`h` gives a partial-sum bound $`h + 1`; a partial-sum bound $`K` gives a
+Hilbert bound $`2 \cdot (K + 1)`. These finite tests are the inputs to bounded extension by density.
 No boundedness or UMD assumption on the Banach space is imposed in the definitions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.4.
 -/
 
@@ -47,13 +50,13 @@ def periodicHilbertSymbol (n : ℤ) : ℂ :=
 theorem periodicHilbertSymbol_zero : periodicHilbertSymbol 0 = 0 := by
   simp [periodicHilbertSymbol]
 
-/-- The periodic Hilbert symbol at positive frequencies is `-i`. -/
+/-- The periodic Hilbert symbol at positive frequencies is $`-i`. -/
 @[simp]
 theorem periodicHilbertSymbol_of_pos {n : ℤ} (hn : 0 < n) :
     periodicHilbertSymbol n = -Complex.I := by
   simp [periodicHilbertSymbol, hn.not_gt, hn.ne']
 
-/-- The periodic Hilbert symbol at negative frequencies is `i`. -/
+/-- The periodic Hilbert symbol at negative frequencies is $`i`. -/
 @[simp]
 theorem periodicHilbertSymbol_of_neg {n : ℤ} (hn : n < 0) :
     periodicHilbertSymbol n = Complex.I := by
@@ -81,8 +84,9 @@ theorem conj_periodicHilbertSymbol (n : ℤ) :
     starRingEnd ℂ (periodicHilbertSymbol n) = -periodicHilbertSymbol n := by
   rcases lt_trichotomy n 0 with hn | rfl | hn <;> simp [*]
 
-/-- The symbol form of **Cotlar's identity**: for a nonzero frequency `n`,
-`σ m σ n = 1 + σ (m + n) (σ m + σ n)` for the periodic Hilbert symbol `σ`. -/
+/-- The symbol form of *Cotlar's identity*: for a nonzero frequency {lean}`n`,
+$`\sigma m \sigma n = 1 + \sigma (m + n) (\sigma m + \sigma n)` for the periodic Hilbert symbol
+$`\sigma`. -/
 theorem periodicHilbertSymbol_mul_periodicHilbertSymbol (m : ℤ) {n : ℤ} (hn : n ≠ 0) :
     periodicHilbertSymbol m * periodicHilbertSymbol n =
       1 + periodicHilbertSymbol (m + n) * (periodicHilbertSymbol m + periodicHilbertSymbol n) := by
@@ -107,7 +111,7 @@ section
 
 variable {T : ℝ} {E : Type*} [AddCommMonoid E] [SMul ℂ E]
 
-/-- The periodic Hilbert transform of the polynomial with coefficients `c` on `s`. -/
+/-- The periodic Hilbert transform of the polynomial with coefficients {lean}`c` on {lean}`s`. -/
 def periodicHilbertSum (s : Finset ℤ) (c : ℤ → E) (x : AddCircle T) : E :=
   ∑ n ∈ s, AddCircle.fourier n x • periodicHilbertSymbol n • c n
 
@@ -226,8 +230,8 @@ private theorem symmetric_sum_eq_hilbert (N : ℕ) (s : Finset ℤ) (c : ℤ →
       rw [symmetric_interval_symbol N n]
       module
 
-/-- A periodic Hilbert bound `C` on all vector-valued trigonometric polynomials gives the
-uniform bound `C + 1` for their symmetric Fourier partial sums. -/
+/-- A periodic Hilbert bound {lean}`C` on all vector-valued trigonometric polynomials gives the
+uniform bound $`C + 1` for their symmetric Fourier partial sums. -/
 theorem eLpNorm_sum_filter_fourier_smul_le_of_periodicHilbertSum_bound [CompleteSpace E]
     {p : ℝ≥0∞} (hp : 1 ≤ p) {C : ℝ≥0}
     (h : ∀ (s : Finset ℤ) (c : ℤ → E),
@@ -297,8 +301,8 @@ private theorem periodicHilbertSum_eq_nonpositive (s : Finset ℤ) (c : ℤ → 
       ite_eq_right hn.ne', zero_smul]
     module
 
-/-- A uniform symmetric Fourier partial-sum bound `C` on all vector-valued trigonometric
-polynomials gives the periodic Hilbert bound `2 * (C + 1)`. -/
+/-- A uniform symmetric Fourier partial-sum bound {lean}`C` on all vector-valued trigonometric
+polynomials gives the periodic Hilbert bound $`2 \cdot (C + 1)`. -/
 theorem eLpNorm_periodicHilbertSum_le_of_sum_filter_fourier_smul_bound [CompleteSpace E]
     {p : ℝ≥0∞} (hp : 1 ≤ p) {C : ℝ≥0}
     (h : ∀ (N : ℕ) (s : Finset ℤ) (c : ℤ → E),

@@ -12,64 +12,74 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import TauCeti.Analysis.Fredholm.Compatibility
 import TauCeti.Analysis.Fredholm.FiniteRank
 import TauCeti.Analysis.InnerProductSpace.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral equations with degenerate kernels
 
-A **degenerate** (or separable) kernel is a finite sum `k(x, y) = ∑ⱼ fⱼ(x) conj (gⱼ(y))`. Its
-integral operator on `L²` is `K u = ∑ⱼ ⟪gⱼ, u⟫ fⱼ`, a finite sum of the rank-one operators
-`InnerProductSpace.rankOne 𝕜 (f j) (g j)`, with the inner product conjugate-linear in its first
-argument. This file treats the equation of the second kind
+A *degenerate* (or separable) kernel is a finite sum
+$`k(x, y) = \sum_j f_j(x) \operatorname{conj}(g_j(y))`. Its integral operator on $`L^2` is
+$`K u = \sum_j \langle g_j, u \rangle f_j`, a finite sum of the rank-one operators
+{name}`InnerProductSpace.rankOne` over 𝕜 of $`f(j)` and $`g(j)`, with the inner product
+conjugate-linear in its first argument. This file treats the equation of the second kind
 
-`u + K u = h`
+$`u + K u = h`
 
-on an arbitrary inner product space `E` over `𝕜 = ℝ` or `ℂ`, for vectors `f, g : ι → E` indexed by a
-finite type, and identifies `K` with the integral operator of the kernel when `E = L²`.
+on an arbitrary inner product space $`E` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, for
+vectors $`f, g : \iota \to E` indexed by a finite type, and identifies $`K` with the integral
+operator of the kernel when $`E = L^2`.
 
-The equation reduces to a linear system of size `#ι`. Writing `cᵢ = ⟪gᵢ, u⟫`, a vector `u` solves
-it exactly when `c` solves
+The equation reduces to a linear system of size $`\#\iota`. Writing $`c_i = \langle g_i, u \rangle`,
+a vector $`u` solves it exactly when $`c` solves
 
-`cᵢ + ∑ⱼ ⟪gᵢ, fⱼ⟫ cⱼ = ⟪gᵢ, h⟫`,
+$`c_i + \sum_j \langle g_i, f_j \rangle c_j = \langle g_i, h \rangle`,
 
-and then `u = h - ∑ⱼ cⱼ fⱼ`; conversely every solution `c` of the system arises this way
-(`TauCeti.one_add_sum_rankOne_apply_eq_and_iff`). The matrix of the system is `1 + G` with
-`Gᵢⱼ = ⟪gᵢ, fⱼ⟫`. Hence `u + K u = h` is solvable exactly when the system is
-(`TauCeti.mem_range_one_add_sum_rankOne_iff`), the homogeneous equation has as many independent
-solutions as the homogeneous system (`TauCeti.finrank_ker_one_add_sum_rankOne`), and `1 + K` is
-bijective exactly when `det (1 + G) ≠ 0` (`TauCeti.bijective_one_add_sum_rankOne_iff`).
+and then $`u = h - \sum_j c_j f_j`; conversely every solution $`c` of the system arises this way
+({forward}`TauCeti.one_add_sum_rankOne_apply_eq_and_iff`). The matrix of the system is $`1 + G` with
+$`G_{ij} = \langle g_i, f_j \rangle`. Hence $`u + K u = h` is solvable exactly when the system is
+({forward}`TauCeti.mem_range_one_add_sum_rankOne_iff`), the homogeneous equation has as many
+independent solutions as the homogeneous system
+({forward}`TauCeti.finrank_ker_one_add_sum_rankOne`), and $`1 + K` is bijective exactly when
+$`\det (1 + G) \ne 0` ({forward}`TauCeti.bijective_one_add_sum_rankOne_iff`).
 
-The operator `1 + K` is Fredholm of index zero (`TauCeti.index_one_add_sum_rankOne`), since `K` has
-finite rank; no completeness is needed. On a Hilbert space the adjoint of `1 + K` is
-`1 + ∑ⱼ rankOne (g j) (f j)`, an operator of the same form, and the compatibility conditions read:
-`u + K u = h` is solvable exactly when `⟪z, h⟫ = 0` for every solution `z` of the adjoint
-homogeneous equation `z + ∑ⱼ ⟪fⱼ, z⟫ gⱼ = 0`
-(`TauCeti.mem_range_one_add_sum_rankOne_iff_forall_inner_eq_zero`). This holds on every inner
-product space, by passing to the finite-dimensional span of `h`, the `fⱼ` and the `gⱼ`.
+The operator $`1 + K` is Fredholm of index zero ({forward}`TauCeti.index_one_add_sum_rankOne`),
+since $`K` has finite rank; no completeness is needed. On a Hilbert space the adjoint of $`1 + K` is
+$`1 + \sum_j \operatorname{rankOne}(g_j, f_j)`, an operator of the same form, and the compatibility
+conditions read: $`u + K u = h` is solvable exactly when $`\langle z, h \rangle = 0` for every
+solution $`z` of the adjoint homogeneous equation $`z + \sum_j \langle f_j, z \rangle g_j = 0`
+({forward}`TauCeti.mem_range_one_add_sum_rankOne_iff_forall_inner_eq_zero`). This holds on every
+inner product space, by passing to the finite-dimensional span of $`h`, the $`f_j` and the $`g_j`.
 
-For `f : ι → L²(μ)` and `g : ι → L²(ν)`, the operator `∑ⱼ rankOne (f j) (g j)` is the integral
-operator `TauCeti.integralOperatorL2` of the kernel `∑ⱼ fⱼ ⊗ conj gⱼ`
-(`TauCeti.integralOperatorL2_sum_prodMul_star`), so it computes
-`x ↦ ∫ y, (∑ⱼ fⱼ(x) conj (gⱼ(y))) u(y) dν` almost everywhere
-(`TauCeti.sum_rankOne_apply_ae_eq_integral`). No continuity is assumed of the functions `fⱼ`,
-`gⱼ` or of the kernel, and its norm is at most `∑ⱼ ‖fⱼ‖₂ ‖gⱼ‖₂` (`TauCeti.norm_sum_rankOne_le`).
+For $`f : \iota \to L^2(\mu)` and $`g : \iota \to L^2(\nu)`, the operator
+$`\sum_j \operatorname{rankOne}(f_j, g_j)` is the integral operator
+{name}`TauCeti.integralOperatorL2` of the kernel $`\sum_j f_j \otimes \operatorname{conj}(g_j)`
+({forward}`TauCeti.integralOperatorL2_sum_prodMul_star`), so it computes
+$`x \mapsto \int \Big(\sum_j f_j(x) \operatorname{conj}(g_j(y))\Big) u(y) \, d\nu(y)` almost
+everywhere ({forward}`TauCeti.sum_rankOne_apply_ae_eq_integral`). No continuity is assumed of the
+functions $`f_j`, $`g_j` or of the kernel, and its norm is at most $`\sum_j \|f_j\|_2 \|g_j\|_2`
+({name}`TauCeti.norm_sum_rankOne_le`).
 
 ## Main results
 
-* `TauCeti.one_add_sum_rankOne_apply_eq_and_iff`: the reduction of `u + K u = h` to the linear
-  system `(1 + G) c = (⟪gᵢ, h⟫)ᵢ`.
-* `TauCeti.mem_range_one_add_sum_rankOne_iff`, `TauCeti.finrank_ker_one_add_sum_rankOne`,
-  `TauCeti.bijective_one_add_sum_rankOne_iff`: solvability, the homogeneous solutions and unique
-  solvability, read from the system.
-* `TauCeti.isFredholm_one_add_sum_rankOne`, `TauCeti.index_one_add_sum_rankOne`: `1 + K` is
-  Fredholm of index zero.
-* `TauCeti.mem_range_one_add_sum_rankOne_iff_forall_inner_eq_zero`: the compatibility conditions.
-* `TauCeti.sum_rankOne_apply_ae_eq_integral`: on `L²`, `K` is integration against the degenerate
-  kernel.
+* {forward}`TauCeti.one_add_sum_rankOne_apply_eq_and_iff`: the reduction of $`u + K u = h` to the
+  linear system $`(1 + G) c = (\langle g_i, h \rangle)_i`.
+* {forward}`TauCeti.mem_range_one_add_sum_rankOne_iff`,
+  {forward}`TauCeti.finrank_ker_one_add_sum_rankOne`,
+  {forward}`TauCeti.bijective_one_add_sum_rankOne_iff`: solvability, the homogeneous solutions and
+  unique solvability, read from the system.
+* {forward}`TauCeti.isFredholm_one_add_sum_rankOne`, {forward}`TauCeti.index_one_add_sum_rankOne`:
+  $`1 + K` is Fredholm of index zero.
+* {forward}`TauCeti.mem_range_one_add_sum_rankOne_iff_forall_inner_eq_zero`: the compatibility
+  conditions.
+* {forward}`TauCeti.sum_rankOne_apply_ae_eq_integral`: on $`L^2`, $`K` is integration against the
+  degenerate kernel.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, §11.1 (degenerate kernels).
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, vol. I, Interscience, 1953,
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, §11.1 (degenerate kernels).
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, vol. I, Interscience, 1953,
   Chapter III, §2.
 -/
 
@@ -86,11 +96,12 @@ section Seminormed
 
 variable [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] [DecidableEq ι]
 
-/-- **Reduction of a degenerate-kernel equation to a linear system.** Let
-`K u = ∑ⱼ ⟪gⱼ, u⟫ fⱼ`. A vector `u` solves `u + K u = h` with coefficients `cᵢ = ⟪gᵢ, u⟫` exactly
-when `c` solves the linear system `cᵢ + ∑ⱼ ⟪gᵢ, fⱼ⟫ cⱼ = ⟪gᵢ, h⟫` and `u = h - ∑ⱼ cⱼ fⱼ`. So
-`u ↦ (⟪gᵢ, u⟫)ᵢ` and `c ↦ h - ∑ⱼ cⱼ fⱼ` are inverse bijections between the solutions of the
-equation and those of the system. -/
+/-- *Reduction of a degenerate-kernel equation to a linear system.* Let
+$`K u = \sum_j \langle g_j, u \rangle f_j`. A vector {lean}`u` solves $`u + K u = h` with
+coefficients $`c_i = \langle g_i, u \rangle` exactly when {lean}`c` solves the linear system
+$`c_i + \sum_j \langle g_i, f_j \rangle c_j = \langle g_i, h \rangle` and $`u = h - \sum_j c_j f_j`.
+So $`u \mapsto (\langle g_i, u \rangle)_i` and $`c \mapsto h - \sum_j c_j f_j` are inverse
+bijections between the solutions of the equation and those of the system. -/
 theorem one_add_sum_rankOne_apply_eq_and_iff (f g : ι → E) {u h : E} {c : ι → 𝕜} :
     ((1 + ∑ j, rankOne 𝕜 (f j) (g j)) u = h ∧ (fun i ↦ ⟪g i, u⟫_𝕜) = c) ↔
       (1 + Matrix.of fun i j ↦ ⟪g i, f j⟫_𝕜) *ᵥ c = (fun i ↦ ⟪g i, h⟫_𝕜) ∧
@@ -115,9 +126,9 @@ theorem one_add_sum_rankOne_apply_eq_and_iff (f g : ι → E) {u h : E} {c : ι 
       simp [inner_smul_right, mul_comm]
     simp [hu]
 
-/-- **Solvability of a degenerate-kernel equation.** `u + K u = h`, with
-`K u = ∑ⱼ ⟪gⱼ, u⟫ fⱼ`, has a solution exactly when the linear system
-`cᵢ + ∑ⱼ ⟪gᵢ, fⱼ⟫ cⱼ = ⟪gᵢ, h⟫` has one. -/
+/-- *Solvability of a degenerate-kernel equation.* $`u + K u = h`, with
+$`K u = \sum_j \langle g_j, u \rangle f_j`, has a solution exactly when the linear system
+$`c_i + \sum_j \langle g_i, f_j \rangle c_j = \langle g_i, h \rangle` has one. -/
 theorem mem_range_one_add_sum_rankOne_iff (f g : ι → E) {h : E} :
     h ∈ LinearMap.range ((1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E) : E →ₗ[𝕜] E) ↔
       ∃ c, (1 + Matrix.of fun i j ↦ ⟪g i, f j⟫_𝕜) *ᵥ c = fun i ↦ ⟪g i, h⟫_𝕜 := by
@@ -127,9 +138,10 @@ theorem mem_range_one_add_sum_rankOne_iff (f g : ι → E) {h : E} :
   · rintro ⟨c, hc⟩
     exact ⟨_, ((one_add_sum_rankOne_apply_eq_and_iff f g).2 ⟨hc, rfl⟩).1⟩
 
-/-- The homogeneous equation `u + ∑ⱼ ⟪gⱼ, u⟫ fⱼ = 0` has as many linearly independent solutions as
-the homogeneous system `cᵢ + ∑ⱼ ⟪gᵢ, fⱼ⟫ cⱼ = 0`: `u ↦ (⟪gᵢ, u⟫)ᵢ` is a linear isomorphism
-between the two solution spaces, with inverse `c ↦ -∑ⱼ cⱼ fⱼ`. -/
+/-- The homogeneous equation $`u + \sum_j \langle g_j, u \rangle f_j = 0` has as many linearly
+independent solutions as the homogeneous system $`c_i + \sum_j \langle g_i, f_j \rangle c_j = 0`:
+$`u \mapsto (\langle g_i, u \rangle)_i` is a linear isomorphism between the two solution spaces,
+with inverse $`c \mapsto -\sum_j c_j f_j`. -/
 theorem finrank_ker_one_add_sum_rankOne (f g : ι → E) :
     finrank 𝕜 (LinearMap.ker ((1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E) : E →ₗ[𝕜] E)) =
       finrank 𝕜 (LinearMap.ker (1 + Matrix.of fun i j ↦ ⟪g i, f j⟫_𝕜).mulVecLin) := by
@@ -155,8 +167,9 @@ theorem finrank_ker_one_add_sum_rankOne (f g : ι → E) :
   · ext u : 2
     exact ((hmem u _).1 ⟨u.property, rfl⟩).2.symm
 
-/-- **Fredholm's criterion for degenerate kernels.** `u ↦ u + ∑ⱼ ⟪gⱼ, u⟫ fⱼ` is bijective exactly
-when the matrix `1 + G`, `Gᵢⱼ = ⟪gᵢ, fⱼ⟫`, has nonzero determinant. -/
+/-- *Fredholm's criterion for degenerate kernels.*
+$`u \mapsto u + \sum_j \langle g_j, u \rangle f_j` is bijective exactly when the matrix $`1 + G`,
+$`G_{ij} = \langle g_i, f_j \rangle`, has nonzero determinant. -/
 theorem bijective_one_add_sum_rankOne_iff (f g : ι → E) :
     Function.Bijective (1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E) ↔
       (1 + Matrix.of fun i j ↦ ⟪g i, f j⟫_𝕜).det ≠ 0 := by
@@ -187,14 +200,14 @@ section Normed
 
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- `u ↦ u + ∑ⱼ ⟪gⱼ, u⟫ fⱼ` is a Fredholm operator, as a finite-rank perturbation of the
-identity. -/
+/-- $`u \mapsto u + \sum_j \langle g_j, u \rangle f_j` is a Fredholm operator, as a finite-rank
+perturbation of the identity. -/
 theorem isFredholm_one_add_sum_rankOne (f g : ι → E) :
     (1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E).IsFredholm :=
   ContinuousLinearMap.IsFredholm.id.add_hasFiniteRange (hasFiniteRange_sum_rankOne f g)
 
-/-- `u ↦ u + ∑ⱼ ⟪gⱼ, u⟫ fⱼ` has Fredholm index zero: the homogeneous equation and the
-compatibility conditions are equal in number. -/
+/-- $`u \mapsto u + \sum_j \langle g_j, u \rangle f_j` has Fredholm index zero: the homogeneous
+equation and the compatibility conditions are equal in number. -/
 @[simp]
 theorem index_one_add_sum_rankOne (f g : ι → E) :
     (1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E).index = 0 := by
@@ -203,8 +216,9 @@ theorem index_one_add_sum_rankOne (f g : ι → E) :
     ContinuousLinearMap.index_id]
 
 /-- The compatibility conditions on a Hilbert space, where they are those of
-`ContinuousLinearMap.mem_range_iff_forall_mem_ker_adjoint_inner_eq_zero`, the adjoint of
-`1 + ∑ⱼ rankOne (f j) (g j)` being `1 + ∑ⱼ rankOne (g j) (f j)`. -/
+{name}`ContinuousLinearMap.mem_range_iff_forall_mem_ker_adjoint_inner_eq_zero`, the adjoint of
+$`1 + \sum_j \operatorname{rankOne}(f_j, g_j)` being $`1 + \sum_j \operatorname{rankOne}(g_j, f_j)`.
+-/
 private theorem mem_range_one_add_sum_rankOne_iff_of_completeSpace [CompleteSpace E]
     (f g : ι → E) {h : E} :
     h ∈ LinearMap.range ((1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E) : E →ₗ[𝕜] E) ↔
@@ -213,9 +227,10 @@ private theorem mem_range_one_add_sum_rankOne_iff_of_completeSpace [CompleteSpac
     (isFredholm_one_add_sum_rankOne f g).isClosed_range]
   simp [map_sum, ContinuousLinearMap.adjoint_one, adjoint_rankOne]
 
-/-- **Compatibility conditions for a degenerate-kernel equation.** `u + ∑ⱼ ⟪gⱼ, u⟫ fⱼ = h` is
-solvable exactly when `⟪z, h⟫ = 0` for every solution `z` of the adjoint homogeneous equation
-`z + ∑ⱼ ⟪fⱼ, z⟫ gⱼ = 0`. The space need not be complete. -/
+/-- *Compatibility conditions for a degenerate-kernel equation.*
+$`u + \sum_j \langle g_j, u \rangle f_j = h` is solvable exactly when $`\langle z, h \rangle = 0`
+for every solution $`z` of the adjoint homogeneous equation
+$`z + \sum_j \langle f_j, z \rangle g_j = 0`. The space need not be complete. -/
 theorem mem_range_one_add_sum_rankOne_iff_forall_inner_eq_zero (f g : ι → E) {h : E} :
     h ∈ LinearMap.range ((1 + ∑ j, rankOne 𝕜 (f j) (g j) : E →L[𝕜] E) : E →ₗ[𝕜] E) ↔
       ∀ z : E, z + ∑ j, ⟪f j, z⟫_𝕜 • g j = 0 → ⟪z, h⟫_𝕜 = 0 := by
@@ -246,21 +261,21 @@ theorem mem_range_one_add_sum_rankOne_iff_forall_inner_eq_zero (f g : ι → E) 
 
 end Normed
 
-/-! ### Degenerate kernels on `L²` -/
+/-! ### Degenerate kernels on $`L^2` -/
 
 section L2
 
 variable {α β : Type*} {mα : MeasurableSpace α} {mβ : MeasurableSpace β}
   {μ : Measure α} {ν : Measure β} [SFinite ν]
 
-/-- The integral operator of the degenerate kernel `∑ⱼ fⱼ ⊗ conj gⱼ` is the finite-rank operator
-`u ↦ ∑ⱼ ⟪gⱼ, u⟫ fⱼ`. -/
+/-- The integral operator of the degenerate kernel $`\sum_j f_j \otimes \operatorname{conj}(g_j)` is
+the finite-rank operator $`u \mapsto \sum_j \langle g_j, u \rangle f_j`. -/
 theorem integralOperatorL2_sum_prodMul_star (f : ι → Lp 𝕜 2 μ) (g : ι → Lp 𝕜 2 ν) :
     integralOperatorL2 μ ν (∑ j, Lp.prodMul (f j) (star (g j))) = ∑ j, rankOne 𝕜 (f j) (g j) := by
   simp [integralOperatorL2_prodMul_star]
 
-/-- The operator `u ↦ ∑ⱼ ⟪gⱼ, u⟫ fⱼ` on `L²` is integration against the degenerate kernel
-`∑ⱼ fⱼ(x) conj (gⱼ(y))`, almost everywhere. -/
+/-- The operator $`u \mapsto \sum_j \langle g_j, u \rangle f_j` on $`L^2` is integration against the
+degenerate kernel $`\sum_j f_j(x) \operatorname{conj}(g_j(y))`, almost everywhere. -/
 theorem sum_rankOne_apply_ae_eq_integral (f : ι → Lp 𝕜 2 μ) (g : ι → Lp 𝕜 2 ν)
     (u : Lp 𝕜 2 ν) :
     (∑ j, rankOne 𝕜 (f j) (g j)) u =ᵐ[μ]

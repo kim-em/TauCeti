@@ -9,43 +9,52 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.LaplacianResolv
 public import TauCeti.Analysis.Fourier.Laplacian.Symbol
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The resolvent `(c - Δ)⁻¹` on `L²`
+# The resolvent $`(c - \Delta)^{-1}` on $`L^2`
 
-On a finite-dimensional real inner product space `E`, the Laplacian on `L²(E, F)` is the Fourier
-multiplier with the nonpositive symbol `Λ(ξ) = -4π² ‖ξ‖²` (`TauCeti.laplacianSymbol`). So for
-`c > 0` the resolvent `P_c = (c - Δ)⁻¹` is the Fourier multiplier with the symbol
-`(c - Λ(ξ))⁻¹ = (c + 4π² ‖ξ‖²)⁻¹` (`TauCeti.laplacianResolventSymbol`), and
-`Q_c = Δ (c - Δ)⁻¹` is the Fourier multiplier with the symbol `Λ(ξ) (c - Λ(ξ))⁻¹`
-(`TauCeti.laplacianMulResolventSymbol`). Both symbols are real and bounded (by `c⁻¹` and `1`), so
-`P_c` and `Q_c` are bounded self-adjoint operators on `L²`
-(`MeasureTheory.Lp.laplacianResolventCLM`, `MeasureTheory.Lp.laplacianMulResolventCLM`).
-The symbols satisfy `c (c - Λ)⁻¹ - Λ (c - Λ)⁻¹ = 1`, so `c P_c - Q_c = 1`
-(`MeasureTheory.Lp.smul_laplacianResolventCLM_sub_laplacianMulResolventCLM`).
+On a finite-dimensional real inner product space $`E`, the Laplacian on $`L^2(E, F)` is the Fourier
+multiplier with the nonpositive symbol $`\Lambda(\xi) = -4\pi^2 \|\xi\|^2`
+({name}`TauCeti.laplacianSymbol`). So for $`c > 0` the resolvent $`P_c = (c - \Delta)^{-1}` is the
+Fourier multiplier with the symbol $`(c - \Lambda(\xi))^{-1} = (c + 4\pi^2 \|\xi\|^2)^{-1}`
+({forward}`TauCeti.laplacianResolventSymbol`), and $`Q_c = \Delta (c - \Delta)^{-1}` is the Fourier
+multiplier with the symbol $`\Lambda(\xi) (c - \Lambda(\xi))^{-1}`
+({forward}`TauCeti.laplacianMulResolventSymbol`). Both symbols are real and bounded (by $`c^{-1}`
+and $`1`), so $`P_c` and $`Q_c` are bounded self-adjoint operators on $`L^2`
+({forward}`MeasureTheory.Lp.laplacianResolventCLM`,
+{forward}`MeasureTheory.Lp.laplacianMulResolventCLM`). The symbols satisfy
+$`c (c - \Lambda)^{-1} - \Lambda (c - \Lambda)^{-1} = 1`, so $`c P_c - Q_c = 1`
+({forward}`MeasureTheory.Lp.smul_laplacianResolventCLM_sub_laplacianMulResolventCLM`).
 
-The resolvent maps `L²` into the domain of the Laplacian: the distributional Laplacian of `P_c χ`
-is the `L²` function `Q_c χ` for every `χ ∈ L²`
-(`MeasureTheory.Lp.laplacian_laplacianResolventCLM_apply`). Its symbol does not vanish, so `P_c`
-is injective (`MeasureTheory.Lp.laplacianResolventCLM_injective`). On `L²` it agrees with the
-resolvent `TemperedDistribution.laplacianResolvent F c` on tempered distributions
-(`MeasureTheory.Lp.laplacianResolvent_toTemperedDistribution_eq`).
+The resolvent maps $`L^2` into the domain of the Laplacian: the distributional Laplacian of
+$`P_c \chi` is the $`L^2` function $`Q_c \chi` for every $`\chi \in L^2`
+({forward}`MeasureTheory.Lp.laplacian_laplacianResolventCLM_apply`). Its symbol does not vanish, so
+$`P_c` is injective ({forward}`MeasureTheory.Lp.laplacianResolventCLM_injective`). On $`L^2` it
+agrees with the resolvent {name}`TemperedDistribution.laplacianResolvent` applied to $`F` and $`c`
+on tempered distributions
+({forward}`MeasureTheory.Lp.laplacianResolvent_toTemperedDistribution_eq`).
 
 ## Main declarations
 
-* `MeasureTheory.Lp.laplacianResolventCLM`: the resolvent `(c - Δ)⁻¹` on `L²`.
-* `MeasureTheory.Lp.laplacianMulResolventCLM`: the bounded operator `Δ (c - Δ)⁻¹` on `L²`.
-* `MeasureTheory.Lp.coeFn_fourier_laplacianResolventCLM`,
-  `MeasureTheory.Lp.coeFn_fourier_laplacianMulResolventCLM`: on the Fourier side both act as
-  multiplication by their symbols.
-* `MeasureTheory.Lp.laplacian_laplacianResolventCLM_apply`: `Δ ((c - Δ)⁻¹ χ) = Δ (c - Δ)⁻¹ χ`.
-* `MeasureTheory.Lp.smul_laplacianResolventCLM_sub_laplacianMulResolventCLM`: `c P_c - Q_c = 1`,
-  so `(c - Δ) P_c χ = χ`.
-* `MeasureTheory.Lp.laplacianResolvent_toTemperedDistribution_eq`: `P_c` is the restriction to
-  `L²` of the resolvent `TemperedDistribution.laplacianResolvent F c`.
-* `MeasureTheory.Lp.isSelfAdjoint_laplacianResolventCLM`,
-  `MeasureTheory.Lp.isSelfAdjoint_laplacianMulResolventCLM`: both are self-adjoint.
-* `MeasureTheory.Lp.laplacianResolventCLM_injective`: the resolvent is injective.
+* {forward}`MeasureTheory.Lp.laplacianResolventCLM`: the resolvent $`(c - \Delta)^{-1}` on $`L^2`.
+* {forward}`MeasureTheory.Lp.laplacianMulResolventCLM`: the bounded operator
+  $`\Delta (c - \Delta)^{-1}` on $`L^2`.
+* {forward}`MeasureTheory.Lp.coeFn_fourier_laplacianResolventCLM`,
+  {forward}`MeasureTheory.Lp.coeFn_fourier_laplacianMulResolventCLM`: on the Fourier side both act
+  as multiplication by their symbols.
+* {forward}`MeasureTheory.Lp.laplacian_laplacianResolventCLM_apply`:
+  $`\Delta ((c - \Delta)^{-1} \chi) = \Delta (c - \Delta)^{-1} \chi`.
+* {forward}`MeasureTheory.Lp.smul_laplacianResolventCLM_sub_laplacianMulResolventCLM`:
+  $`c P_c - Q_c = 1`, so $`(c - \Delta) P_c \chi = \chi`.
+* {forward}`MeasureTheory.Lp.laplacianResolvent_toTemperedDistribution_eq`: $`P_c` is the
+  restriction to $`L^2` of the resolvent {name}`TemperedDistribution.laplacianResolvent` applied to
+  $`F` and $`c`.
+* {forward}`MeasureTheory.Lp.isSelfAdjoint_laplacianResolventCLM`,
+  {forward}`MeasureTheory.Lp.isSelfAdjoint_laplacianMulResolventCLM`: both are self-adjoint.
+* {forward}`MeasureTheory.Lp.laplacianResolventCLM_injective`: the resolvent is injective.
 -/
 
 public section
@@ -59,13 +68,13 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The symbol `(c + 4π² ‖ξ‖²)⁻¹ = (c - Λ(ξ))⁻¹` of the resolvent `(c - Δ)⁻¹`, where `Λ` is the
-symbol `-4π² ‖ξ‖²` of `Δ`. -/
+/-- The symbol $`(c + 4\pi^2 \|\xi\|^2)^{-1} = (c - \Lambda(\xi))^{-1}` of the resolvent
+$`(c - \Delta)^{-1}`, where $`\Lambda` is the symbol $`-4\pi^2 \|\xi\|^2` of $`\Delta`. -/
 def laplacianResolventSymbol (c : ℝ) (ξ : E) : ℝ :=
   (c - laplacianSymbol ξ)⁻¹
 
-/-- The symbol `Λ(ξ) (c - Λ(ξ))⁻¹` of `Δ (c - Δ)⁻¹`, where `Λ` is the symbol `-4π² ‖ξ‖²` of
-`Δ`. -/
+/-- The symbol $`\Lambda(\xi) (c - \Lambda(\xi))^{-1}` of $`\Delta (c - \Delta)^{-1}`, where
+$`\Lambda` is the symbol $`-4\pi^2 \|\xi\|^2` of $`\Delta`. -/
 def laplacianMulResolventSymbol (c : ℝ) (ξ : E) : ℝ :=
   laplacianSymbol ξ * laplacianResolventSymbol c ξ
 
@@ -80,8 +89,8 @@ theorem laplacianMulResolventSymbol_apply (c : ℝ) (ξ : E) :
   rw [laplacianMulResolventSymbol, laplacianResolventSymbol_apply, laplacianSymbol_apply,
     div_eq_mul_inv]
 
-/-- The symbol identity `c (c - Λ)⁻¹ - Λ (c - Λ)⁻¹ = 1` behind
-`c (c - Δ)⁻¹ - Δ (c - Δ)⁻¹ = 1`, for `c > 0`. -/
+/-- The symbol identity $`c (c - \Lambda)^{-1} - \Lambda (c - \Lambda)^{-1} = 1` behind
+$`c (c - \Delta)^{-1} - \Delta (c - \Delta)^{-1} = 1`, for $`c > 0`. -/
 theorem mul_laplacianResolventSymbol_sub_laplacianMulResolventSymbol {c : ℝ} (hc : 0 < c)
     (ξ : E) : c * laplacianResolventSymbol c ξ - laplacianMulResolventSymbol c ξ = 1 := by
   rw [laplacianMulResolventSymbol, ← sub_mul, laplacianResolventSymbol,
@@ -98,7 +107,7 @@ theorem continuous_laplacianResolventSymbol {c : ℝ} (hc : 0 < c) :
 
 variable [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The symbol of `(c - Δ)⁻¹` is bounded by `c⁻¹`, for `c > 0`. -/
+/-- The symbol of $`(c - \Delta)^{-1}` is bounded by $`c^{-1}`, for $`c > 0`. -/
 theorem memLp_laplacianResolventSymbol {c : ℝ} (hc : 0 < c) :
     MemLp (fun ξ : E ↦ (laplacianResolventSymbol c ξ : ℂ)) ∞ volume := by
   refine memLp_top_of_bound (Complex.continuous_ofReal.comp
@@ -107,7 +116,7 @@ theorem memLp_laplacianResolventSymbol {c : ℝ} (hc : 0 < c) :
   rw [Complex.norm_real, Real.norm_of_nonneg (laplacianResolventSymbol_pos hc ξ).le]
   exact inv_anti₀ hc (by linarith [laplacianSymbol_nonpos ξ])
 
-/-- The symbol of `Δ (c - Δ)⁻¹` is bounded by `1`, for `c > 0`. -/
+/-- The symbol of $`\Delta (c - \Delta)^{-1}` is bounded by $`1`, for $`c > 0`. -/
 theorem memLp_laplacianMulResolventSymbol {c : ℝ} (hc : 0 < c) :
     MemLp (fun ξ : E ↦ (laplacianMulResolventSymbol c ξ : ℂ)) ∞ volume := by
   refine memLp_top_of_bound (Complex.continuous_ofReal.comp
@@ -129,50 +138,50 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {c : ℝ}
 
-/-- The resolvent `(c - Δ)⁻¹` on `L²(E, F)`, for `c > 0`: the Fourier multiplier with symbol
-`TauCeti.laplacianResolventSymbol c`. -/
+/-- The resolvent $`(c - \Delta)^{-1}` on $`L^2(E, F)`, for $`c > 0`: the Fourier multiplier with
+symbol {lean}`TauCeti.laplacianResolventSymbol (E := E) c`. -/
 def laplacianResolventCLM (hc : 0 < c) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   fourierMultiplierCLM F ((memLp_laplacianResolventSymbol hc).toLp _)
 
-/-- The bounded operator `Δ (c - Δ)⁻¹` on `L²(E, F)`, for `c > 0`: the Fourier multiplier with
-symbol `TauCeti.laplacianMulResolventSymbol c`. -/
+/-- The bounded operator $`\Delta (c - \Delta)^{-1}` on $`L^2(E, F)`, for $`c > 0`: the Fourier
+multiplier with symbol {lean}`TauCeti.laplacianMulResolventSymbol (E := E) c`. -/
 def laplacianMulResolventCLM (hc : 0 < c) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   fourierMultiplierCLM F ((memLp_laplacianMulResolventSymbol hc).toLp _)
 
 variable {F}
 
-/-- The resolvent `(c - Δ)⁻¹` is the Fourier multiplier with symbol
-`TauCeti.laplacianResolventSymbol c`. -/
+/-- The resolvent $`(c - \Delta)^{-1}` is the Fourier multiplier with symbol
+{lean}`TauCeti.laplacianResolventSymbol (E := E) c`. -/
 theorem laplacianResolventCLM_eq_fourierMultiplierCLM (hc : 0 < c) :
     laplacianResolventCLM (E := E) F hc =
       fourierMultiplierCLM F ((memLp_laplacianResolventSymbol hc).toLp _) :=
   (rfl)
 
-/-- The operator `Δ (c - Δ)⁻¹` is the Fourier multiplier with symbol
-`TauCeti.laplacianMulResolventSymbol c`. -/
+/-- The operator $`\Delta (c - \Delta)^{-1}` is the Fourier multiplier with symbol
+{lean}`TauCeti.laplacianMulResolventSymbol (E := E) c`. -/
 theorem laplacianMulResolventCLM_eq_fourierMultiplierCLM (hc : 0 < c) :
     laplacianMulResolventCLM (E := E) F hc =
       fourierMultiplierCLM F ((memLp_laplacianMulResolventSymbol hc).toLp _) :=
   (rfl)
 
-/-- On the Fourier side, the resolvent `(c - Δ)⁻¹` is multiplication by its symbol
-`(c + 4π² ‖ξ‖²)⁻¹`. -/
+/-- On the Fourier side, the resolvent $`(c - \Delta)^{-1}` is multiplication by its symbol
+$`(c + 4\pi^2 \|\xi\|^2)^{-1}`. -/
 theorem coeFn_fourier_laplacianResolventCLM (hc : 0 < c) (χ : Lp F 2 (volume : Measure E)) :
     𝓕 (laplacianResolventCLM F hc χ) =ᵐ[volume]
       fun ξ ↦ (laplacianResolventSymbol c ξ : ℂ) • 𝓕 χ ξ :=
   coeFn_fourier_fourierMultiplierCLM_toLp χ (memLp_laplacianResolventSymbol hc)
 
-/-- On the Fourier side, `Δ (c - Δ)⁻¹` is multiplication by its symbol
-`-4π² ‖ξ‖² (c + 4π² ‖ξ‖²)⁻¹`. -/
+/-- On the Fourier side, $`\Delta (c - \Delta)^{-1}` is multiplication by its symbol
+$`-4\pi^2 \|\xi\|^2 (c + 4\pi^2 \|\xi\|^2)^{-1}`. -/
 theorem coeFn_fourier_laplacianMulResolventCLM (hc : 0 < c) (χ : Lp F 2 (volume : Measure E)) :
     𝓕 (laplacianMulResolventCLM F hc χ) =ᵐ[volume]
       fun ξ ↦ (laplacianMulResolventSymbol c ξ : ℂ) • 𝓕 χ ξ :=
   coeFn_fourier_fourierMultiplierCLM_toLp χ (memLp_laplacianMulResolventSymbol hc)
 
-/-- **The resolvent maps `L²` into the domain of the Laplacian**: the distributional Laplacian of
-`(c - Δ)⁻¹ χ` is the `L²` function `Δ (c - Δ)⁻¹ χ`. -/
+/-- *The resolvent maps $`L^2` into the domain of the Laplacian*: the distributional Laplacian of
+$`(c - \Delta)^{-1} \chi` is the $`L^2` function $`\Delta (c - \Delta)^{-1} \chi`. -/
 theorem laplacian_laplacianResolventCLM_apply (hc : 0 < c) (χ : Lp F 2 (volume : Measure E)) :
     Δ ((laplacianResolventCLM F hc χ : Lp F 2 (volume : Measure E)) : 𝓢'(E, F)) =
       (laplacianMulResolventCLM F hc χ : 𝓢'(E, F)) := by
@@ -181,8 +190,9 @@ theorem laplacian_laplacianResolventCLM_apply (hc : 0 < c) (χ : Lp F 2 (volume 
     coeFn_fourier_laplacianResolventCLM hc χ] with ξ h₁ h₂
   rw [h₁, h₂, smul_smul, laplacianMulResolventSymbol, Complex.ofReal_mul]
 
-/-- `c (c - Δ)⁻¹ - Δ (c - Δ)⁻¹ = 1` on `L²`: together with
-`laplacian_laplacianResolventCLM_apply`, this says that `(c - Δ) (c - Δ)⁻¹ χ = χ`. -/
+/-- $`c (c - \Delta)^{-1} - \Delta (c - \Delta)^{-1} = 1` on $`L^2`: together with
+{name}`laplacian_laplacianResolventCLM_apply`, this says that
+$`(c - \Delta) (c - \Delta)^{-1} \chi = \chi`. -/
 theorem smul_laplacianResolventCLM_sub_laplacianMulResolventCLM (hc : 0 < c) :
     (c : ℂ) • laplacianResolventCLM (E := E) F hc - laplacianMulResolventCLM F hc = 1 := by
   rw [laplacianResolventCLM_eq_fourierMultiplierCLM,
@@ -194,16 +204,17 @@ theorem smul_laplacianResolventCLM_sub_laplacianMulResolventCLM (hc : 0 < c) :
   rw [h, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ← Complex.ofReal_mul, ← Complex.ofReal_sub,
     mul_laplacianResolventSymbol_sub_laplacianMulResolventSymbol hc, Complex.ofReal_one]
 
-/-- Pointwise form of `smul_laplacianResolventCLM_sub_laplacianMulResolventCLM`:
-`c (c - Δ)⁻¹ χ - Δ (c - Δ)⁻¹ χ = χ`. -/
+/-- Pointwise form of {name}`smul_laplacianResolventCLM_sub_laplacianMulResolventCLM`:
+$`c (c - \Delta)^{-1} \chi - \Delta (c - \Delta)^{-1} \chi = \chi`. -/
 theorem smul_laplacianResolventCLM_apply_sub_laplacianMulResolventCLM_apply (hc : 0 < c)
     (χ : Lp F 2 (volume : Measure E)) :
     (c : ℂ) • laplacianResolventCLM F hc χ - laplacianMulResolventCLM F hc χ = χ := by
   simpa using congr($(smul_laplacianResolventCLM_sub_laplacianMulResolventCLM (E := E) (F := F)
     hc) χ)
 
-/-- The resolvent `(c - Δ)⁻¹` on `L²` is the restriction of the resolvent
-`TemperedDistribution.laplacianResolvent F c` on tempered distributions. -/
+/-- The resolvent $`(c - \Delta)^{-1}` on $`L^2` is the restriction of the resolvent
+{name}`TemperedDistribution.laplacianResolvent` applied to $`F` and $`c` on tempered distributions.
+-/
 theorem laplacianResolvent_toTemperedDistribution_eq (hc : 0 < c)
     (χ : Lp F 2 (volume : Measure E)) :
     TemperedDistribution.laplacianResolvent F c (χ : 𝓢'(E, F)) =
@@ -213,19 +224,19 @@ theorem laplacianResolvent_toTemperedDistribution_eq (hc : 0 < c)
     ← laplacian_laplacianResolventCLM_apply hc, sub_eq_neg_add, Complex.coe_smul]
   exact TemperedDistribution.laplacianResolvent_neg_laplacian_add_smul hc _
 
-/-- The resolvent `(c - Δ)⁻¹` is self-adjoint, since its symbol is real. -/
+/-- The resolvent $`(c - \Delta)^{-1}` is self-adjoint, since its symbol is real. -/
 theorem isSelfAdjoint_laplacianResolventCLM (hc : 0 < c) :
     IsSelfAdjoint (laplacianResolventCLM (E := E) F hc) :=
   isSelfAdjoint_fourierMultiplierCLM
     (star_eq_self_of_ae_eq_ofReal (memLp_laplacianResolventSymbol hc).coeFn_toLp)
 
-/-- The operator `Δ (c - Δ)⁻¹` is self-adjoint, since its symbol is real. -/
+/-- The operator $`\Delta (c - \Delta)^{-1}` is self-adjoint, since its symbol is real. -/
 theorem isSelfAdjoint_laplacianMulResolventCLM (hc : 0 < c) :
     IsSelfAdjoint (laplacianMulResolventCLM (E := E) F hc) :=
   isSelfAdjoint_fourierMultiplierCLM
     (star_eq_self_of_ae_eq_ofReal (memLp_laplacianMulResolventSymbol hc).coeFn_toLp)
 
-/-- The resolvent `(c - Δ)⁻¹` is injective on `L²`, since its symbol does not vanish. -/
+/-- The resolvent $`(c - \Delta)^{-1}` is injective on $`L^2`, since its symbol does not vanish. -/
 theorem laplacianResolventCLM_injective (hc : 0 < c) :
     Function.Injective (laplacianResolventCLM (E := E) F hc) := by
   refine (injective_iff_map_eq_zero (laplacianResolventCLM (E := E) F hc)).2 fun x hx ↦ ?_

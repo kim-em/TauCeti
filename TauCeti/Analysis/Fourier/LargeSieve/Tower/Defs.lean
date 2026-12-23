@@ -9,23 +9,32 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.Analysis.Matrix.HadamardPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Data and hypotheses of the abstract large sieve for a tower
 
-A point of the tower is a list of positive-size blocks with pivots in `Eˣ`, graded by total
-size (`Point`). The structure `TowerData` collects the kernels, the regularized Gram kernels of
-strings, the lattices and the scales of a tower, each on the levels, blocks and regularization
-parameters where it carries meaning; total accessors such as `TowerData.kernel` extend them by
-zero. The structure `TowerBounds` collects the support, periodicity, wave, Poisson, lift and
-block hypotheses under which the tower inequality in `TauCeti.Analysis.Fourier.LargeSieve.Tower`
-holds.
+A point of the tower is a list of positive-size blocks with pivots in $`E^x`, graded by total size
+({forward (full := TauCeti.LargeSieve.Point)}`Point`). The structure
+{forward (full := TauCeti.LargeSieve.TowerData)}`TowerData` collects the kernels, the regularized
+Gram kernels of strings, the lattices and the scales of a tower, each on the levels, blocks and
+regularization parameters where it carries meaning; total accessors such as
+{forward (full := TauCeti.LargeSieve.TowerData.kernel)}`TowerData.kernel` extend them by zero. The
+structure {forward (full := TauCeti.LargeSieve.TowerBounds)}`TowerBounds` collects the support,
+periodicity, wave, Poisson, lift and block hypotheses under which the tower inequality in
+{module -checked}`TauCeti.Analysis.Fourier.LargeSieve.Tower` holds.
 
 ## References
 
-* Levent Alpöge's `Formalism.FourierDecayAlt.TB.Data` in
-  `src/Formalism/HermitianCurvature/StatementTB.lean` at commit `40e56ba` of
-  <https://github.com/leanprover-community/riemann-hypothesis>.
+* Levent Alpöge's tower-bound data structure in
+  [src/Formalism/HermitianCurvature/StatementTB.lean][StatementTB] at commit
+  [40e56ba][riemannhypothesis-40e56ba] of
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`.
+
+[StatementTB]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HermitianCurvature/StatementTB.lean
+[riemannhypothesis-40e56ba]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
 
 public section
@@ -35,8 +44,9 @@ open scoped BigOperators ComplexConjugate ComplexOrder InnerProductSpace Matrix 
 
 namespace TauCeti.LargeSieve
 
-/-- A list of blocks with pivots in `T`, indexed by the sum of its block sizes.
-In `snoc h hj t`, the last block has size `i - j` and starts at level `j + 1`. -/
+/-- A list of blocks with pivots in {lean}`T`, indexed by the sum of its block sizes. In
+{forward}`TauCeti.LargeSieve.Point.snoc` applied to $`h`, $`hj` and $`t`, the last block has size
+$`i - j` and starts at level $`j + 1`. -/
 inductive Point (T : Type*) : ℕ → Type _
   | nil : Point T 0
   | snoc {i j : ℕ} (h : Point T j) (hj : j < i) (t : T) : Point T i
@@ -45,7 +55,7 @@ namespace Point
 
 variable {T U : Type*}
 
-/-- There is exactly one point at level zero, namely `nil`. -/
+/-- There is exactly one point at level zero, namely {name}`nil`. -/
 instance : Unique (Point T 0) where
   default := .nil
   uniq p := by
@@ -114,7 +124,7 @@ theorem map_injective {g : T → U} (hg : Function.Injective g) {i : ℕ} :
     (snoc h hj t).Fits S ↔ h.Fits S ∧ t ∈ S (j + 1) (i - j) := by
   rw [Fits]
 
-/-- `Point.Fits` is monotone in the pivot sets. -/
+/-- {name}`Point.Fits` is monotone in the pivot sets. -/
 theorem Fits.mono {S S' : ℕ → ℕ → Set T} (hS : ∀ a b, S a b ⊆ S' a b) {i : ℕ} {p : Point T i}
     (hp : p.Fits S) : p.Fits S' := by
   induction p with
@@ -149,19 +159,19 @@ attribute [instance] fintype
 
 end Point
 
-/-- The data of a tower of height `L + 1` with `f` lattice coordinates and a finite string
-index type `W`.
+/-- The data of a tower of height $`L + 1` with {lean}`f` lattice coordinates and a finite string
+index type {lean}`W`.
 
 The families are given only where they carry meaning: kernels and Gram kernels on the levels
-`0, …, L + 1`, the level data of the wave and Poisson steps on the positive levels
-`1, …, L + 1`; the support lattices and lift scales omit the top-level unit block. The Fourier
+$`0, \ldots, L + 1`, the level data of the wave and Poisson steps on the positive levels
+$`1, \ldots, L + 1`; the support lattices and lift scales omit the top-level unit block. The Fourier
 coefficients are given only for positive semidefinite matrices and frequencies in the dual
 lattice. The total accessors extend these families by zero outside their domains. -/
 @[ext]
 structure TowerData (E W : Type*) [Field E] (L f : ℕ) where
   /-- The decay exponent of the majorants, also the letter cost of one wave or lift step. -/
   exponent : ℕ
-  /-- The absolute value at each of the `f` lattice coordinates. -/
+  /-- The absolute value at each of the {lean}`f` lattice coordinates. -/
   absAt : Fin f → E → ℝ
   /-- The number of letters of a string, bounding which strings an average may use. -/
   letters : W → ℕ
@@ -172,35 +182,38 @@ structure TowerData (E W : Type*) [Field E] (L f : ℕ) where
   weight : W → ℝ
   weight_pos : ∀ w, 0 < weight w
   empty_weight : weight empty = 1
-  /-- The tower kernel on the points of level `i`, for `i ≤ L + 1`. -/
+  /-- The tower kernel on the points of level {lean}`i`, for $`i \le L + 1`. -/
   kernelOn : (i : Fin (L + 2)) → Matrix (Point Eˣ i) (Point Eˣ i) ℂ
-  /-- The Gram kernel `gramOn ε i w` of string `w` on level `i ≤ L + 1`, at regularization
-  `ε > 0`. -/
+  /-- The Gram kernel $`\operatorname{gramOn}(\varepsilon, i, w)` of string $`w` on level
+  $`i \le L + 1`, at regularization $`\varepsilon > 0`. -/
   gramOn : Set.Ioi (0 : ℝ) → (i : Fin (L + 2)) → W → Matrix (Point Eˣ i) (Point Eˣ i) ℂ
-  /-- The periodicity lattice `latticeOn b s` for a final block of size `s` at level `b`. -/
+  /-- The periodicity lattice $`\operatorname{latticeOn}(b, s)` for a final block of size $`s` at
+  level {lean}`b`. -/
   latticeOn : (b : Set.Icc 1 (L + 1)) → Set.Icc 1 (L + 2 - b) → AddSubgroup E
   /-- The support lattice for a final block other than the top-level unit block, containing the
   differences of inverse pivots on which the kernel is supported. -/
   supportLatticeOn : (b : Set.Icc 1 (L + 1)) →
     {s : Set.Icc 1 (L + 2 - b) // ¬ (b.val = L + 1 ∧ s.val = 1)} → AddSubgroup E
-  /-- The dual lattice at level `i`, containing the frequencies of the wave and Poisson bounds. -/
+  /-- The dual lattice at level $`i`, containing the frequencies of the wave and Poisson bounds. -/
   dualLatticeOn : Set.Icc 1 (L + 1) → AddSubgroup E
-  /-- The coordinate scales of the wave majorant at level `i`. -/
+  /-- The coordinate scales of the wave majorant at level $`i`. -/
   waveScaleOn : Set.Icc 1 (L + 1) → Fin f → ℝ
   /-- The coordinate scales of the lift majorant for a final block other than the top-level unit
   block. -/
   liftScaleOn : (b : Set.Icc 1 (L + 1)) →
     {s : Set.Icc 1 (L + 2 - b) // ¬ (b.val = L + 1 ∧ s.val = 1)} → Fin f → ℝ
-  /-- The relative periodization error at level `i`. -/
+  /-- The relative periodization error at level $`i`. -/
   errorOn : Set.Icc 1 (L + 1) → ℝ
   /-- The separation of the lattices, which controls the lattice sums and the volumes. -/
   separation : ℝ
-  /-- The volume factor `volumeOn b k` entering the block bound for blocks starting at
-  level `b`, for the proper prefix sizes `k` of such blocks, that is `b + k ≤ L + 1`. -/
+  /-- The volume factor $`\operatorname{volumeOn}(b, k)` entering the block bound for blocks
+  starting at level {lean}`b`, for the proper prefix sizes $`k` of such blocks, that is
+  $`b + k \le L + 1`. -/
   volumeOn : (b : Set.Icc 1 (L + 1)) → Set.Icc 1 (L + 1 - b) → ℝ
-  /-- The Fourier coefficient at `x` of the pairing of a positive semidefinite `κ` on prefixes
-  `Y` at level `i - 1` with the Gram kernel `gramOn ε i w`, for `x` in the dual lattice. For
-  admissible strings, `TowerBounds.wave` requires its zero coefficient to be the pairing itself. -/
+  /-- The Fourier coefficient at $`x` of the pairing of a positive semidefinite $`\kappa` on
+  prefixes {lean}`Y` at level $`i - 1` with the Gram kernel
+  $`\operatorname{gramOn}(\varepsilon, i, w)`, for $`x` in the dual lattice. For admissible strings,
+  {forward}`TowerBounds.wave` requires its zero coefficient to be the pairing itself. -/
   frequencyOn : (ε : Set.Ioi (0 : ℝ)) → (i : Set.Icc 1 (L + 1)) → W →
     (Y : Finset (Point Eˣ (i - 1))) → {κ : Matrix Y Y ℂ // κ.PosSemidef} →
     {x : E // x ∈ dualLatticeOn i} → ℂ
@@ -216,53 +229,56 @@ section Total
 Each family is extended by zero (or by the zero subgroup) outside its domain, so that the
 hypotheses and proofs can index it by natural numbers and real regularization parameters. -/
 
-/-- The tower kernel on the points of level `i`, and `0` above level `L + 1`. -/
+/-- The tower kernel on the points of level {lean}`i`, and $`0` above level $`L + 1`. -/
 def kernel (i : ℕ) : Matrix (Point Eˣ i) (Point Eˣ i) ℂ :=
   if h : i < L + 2 then D.kernelOn ⟨i, h⟩ else 0
 
-/-- The Gram kernel `gram ε i w` of string `w` on level `i` at regularization `ε`, and `0`
-unless `0 < ε` and `i ≤ L + 1`. -/
+/-- The Gram kernel $`\operatorname{gram}(\varepsilon, i, w)` of string {lean}`w` on level {lean}`i`
+at regularization {lean}`ε`, and $`0` unless $`0 < \varepsilon` and $`i \le L + 1`. -/
 noncomputable def gram (ε : ℝ) (i : ℕ) (w : W) : Matrix (Point Eˣ i) (Point Eˣ i) ℂ :=
   if h : 0 < ε ∧ i < L + 2 then D.gramOn ⟨ε, h.1⟩ ⟨i, h.2⟩ w else 0
 
-/-- The periodicity lattice for a final block of size `s` at level `b`, and `⊥` outside the
-blocks of the tower. -/
+/-- The periodicity lattice for a final block of size {lean}`s` at level {lean}`b`, and
+{lean}`(⊥ : AddSubgroup E)` outside the blocks of the tower. -/
 def lattice (b s : ℕ) : AddSubgroup E :=
   if h : b ∈ Set.Icc 1 (L + 1) ∧ s ∈ Set.Icc 1 (L + 2 - b) then
     D.latticeOn ⟨b, h.1⟩ ⟨s, h.2⟩ else ⊥
 
-/-- The support lattice for a final block of size `s` at level `b`, and `⊥` outside the blocks
-of the tower or on the top-level unit block. -/
+/-- The support lattice for a final block of size {lean}`s` at level {lean}`b`, and
+{lean}`(⊥ : AddSubgroup E)` outside the blocks of the tower or on the top-level unit block. -/
 def supportLattice (b s : ℕ) : AddSubgroup E :=
   if h : b ∈ Set.Icc 1 (L + 1) ∧ s ∈ Set.Icc 1 (L + 2 - b) ∧ ¬ (b = L + 1 ∧ s = 1) then
     D.supportLatticeOn ⟨b, h.1⟩ ⟨⟨s, h.2.1⟩, h.2.2⟩ else ⊥
 
-/-- The dual lattice at level `i`, and `⊥` outside the positive levels of the tower. -/
+/-- The dual lattice at level {lean}`i`, and {lean}`(⊥ : AddSubgroup E)` outside the positive levels
+of the tower. -/
 def dualLattice (i : ℕ) : AddSubgroup E :=
   if h : i ∈ Set.Icc 1 (L + 1) then D.dualLatticeOn ⟨i, h⟩ else ⊥
 
-/-- The wave scales at level `i`, and `0` outside the positive levels of the tower. -/
+/-- The wave scales at level {lean}`i`, and $`0` outside the positive levels of the tower. -/
 def waveScale (i : ℕ) : Fin f → ℝ :=
   if h : i ∈ Set.Icc 1 (L + 1) then D.waveScaleOn ⟨i, h⟩ else 0
 
-/-- The lift scales for a final block of size `s` at level `b`, and `0` outside the blocks of
-the tower or on the top-level unit block. -/
+/-- The lift scales for a final block of size {lean}`s` at level {lean}`b`, and $`0` outside the
+blocks of the tower or on the top-level unit block. -/
 def liftScale (b s : ℕ) : Fin f → ℝ :=
   if h : b ∈ Set.Icc 1 (L + 1) ∧ s ∈ Set.Icc 1 (L + 2 - b) ∧ ¬ (b = L + 1 ∧ s = 1) then
     D.liftScaleOn ⟨b, h.1⟩ ⟨⟨s, h.2.1⟩, h.2.2⟩ else 0
 
-/-- The periodization error at level `i`, and `0` outside the positive levels of the tower. -/
+/-- The periodization error at level {lean}`i`, and $`0` outside the positive levels of the tower.
+-/
 def error (i : ℕ) : ℝ :=
   if h : i ∈ Set.Icc 1 (L + 1) then D.errorOn ⟨i, h⟩ else 0
 
-/-- The volume factor for a prefix block of size `k` at level `b`, and `0` unless `1 ≤ b`,
-`1 ≤ k` and `b + k ≤ L + 1`. -/
+/-- The volume factor for a prefix block of size {lean}`k` at level {lean}`b`, and $`0` unless
+$`1 \le b`, $`1 \le k` and $`b + k \le L + 1`. -/
 def volume (b k : ℕ) : ℝ :=
   if h : b ∈ Set.Icc 1 (L + 1) ∧ k ∈ Set.Icc 1 (L + 1 - b) then
     D.volumeOn ⟨b, h.1⟩ ⟨k, h.2⟩ else 0
 
-/-- The Fourier coefficient of the pairing at level `i` and regularization `ε`, and `0` unless
-`0 < ε`, `i` is a positive level, `κ` is positive semidefinite, and `x` lies in the dual lattice. -/
+/-- The Fourier coefficient of the pairing at level {lean}`i` and regularization {lean}`ε`, and $`0`
+unless $`0 < \varepsilon`, {lean}`i` is a positive level, {lean}`κ` is positive semidefinite, and
+{lean}`x` lies in the dual lattice. -/
 noncomputable def frequency (ε : ℝ) (i : ℕ) (w : W) (Y : Finset (Point Eˣ (i - 1)))
     (κ : Matrix Y Y ℂ) (x : E) : ℂ := by
   classical
@@ -496,43 +512,46 @@ end TowerData
 
 open TowerData
 
-/-- The hypotheses of the abstract tower inequality `TauCeti.LargeSieve.tower_inequality` on
-tower data `D`: positivity and support of the kernels, periodicity of the kernel slices, the wave
-and Poisson bounds for unit blocks, the lift bound for distinct pivots, the block bound for
+/-- The hypotheses of the abstract tower inequality
+{name (scope := "TauCeti.Analysis.Fourier.LargeSieve.Tower")}`TauCeti.LargeSieve.tower_inequality`
+on tower data {lean}`D`: positivity and support of the kernels, periodicity of the kernel slices,
+the wave and Poisson bounds for unit blocks, the lift bound for distinct pivots, the block bound for
 larger blocks, the lattice sums of the majorants and the limit of the level-zero Gram entry.
 
-For a prefix at level `j` of a point at level `i`, the final block starts at level `j + 1` and
-has size `i - j`. The parameters are the lattice-sum constant `C₁`, which enters through
-`TowerData.latticeError`, the block constant `C₄`, and the limit `jmath` of the normalized
-level-zero Gram entry of a string as the regularization `ε` tends to `0` from above. -/
+For a prefix at level $`j` of a point at level $`i`, the final block starts at level $`j + 1` and
+has size $`i - j`. The parameters are the lattice-sum constant {lean}`C₁`, which enters through
+{name}`TowerData.latticeError`, the block constant {lean}`C₄`, and the limit {lean}`jmath` of the
+normalized level-zero Gram entry of a string as the regularization $`\varepsilon` tends to $`0` from
+above. -/
 structure TowerBounds {E W : Type*} [Field E] [Fintype W] {L f : ℕ}
     (D : TowerData E W L f) (C₁ C₄ jmath : ℝ) : Prop where
-  /-- The decay exponent is at least `4`. -/
+  /-- The decay exponent is at least $`4`. -/
   exponent_ge : 4 ≤ D.exponent
   /-- The lattices are separated by a positive amount. -/
   separation_pos : 0 < D.separation
   /-- The periodization error at each positive level is nonnegative. -/
   errorOn_nonneg : ∀ i, 0 ≤ D.errorOn i
-  /-- The volume factor of each proper prefix of a block lies in `[0, separation ^ (-2 f)]`. -/
+  /-- The volume factor of each proper prefix of a block lies in
+  $`[0, \operatorname{separation}^{-2 f}]`. -/
   volume_mem : ∀ b s, 1 ≤ b → 1 ≤ s → b + s ≤ L + 1 →
     D.volume b s ∈ Set.Icc (0 : ℝ) (D.separation ^ (2 * f))⁻¹
   /-- The kernel at each level is positive semidefinite. -/
   kernel_posSemidef : ∀ i ≤ L + 1, (D.kernel i).PosSemidef
-  /-- The kernel at level `0` is `1` at the empty point. -/
+  /-- The kernel at level $`0` is $`1` at the empty point. -/
   kernel_zero : D.kernel 0 .nil .nil = 1
   /-- The Gram kernels at positive regularization are positive semidefinite. -/
   gram_posSemidef : ∀ ε > 0, ∀ i ≤ L + 1, ∀ w, (D.gram ε i w).PosSemidef
-  /-- On two points whose prefixes have the same level `j` and whose final pivots are distinct,
-  a nonzero kernel value requires that the final block is not a unit block at the top level and
-  that the inverse pivots differ by an element of the support lattice of the block. -/
+  /-- On two points whose prefixes have the same level {lean}`j` and whose final pivots are
+  distinct, a nonzero kernel value requires that the final block is not a unit block at the top
+  level and that the inverse pivots differ by an element of the support lattice of the block. -/
   support : ∀ {i j} (hj : j < i), i ≤ L + 1 →
     ∀ (p q : Point Eˣ j) (t u : Eˣ), t ≠ u →
     D.kernel i (.snoc p hj t) (.snoc q hj u) ≠ 0 →
     (i ≠ L + 1 ∨ i - j ≠ 1) ∧ (↑t⁻¹ : E) - (↑u⁻¹ : E) ∈ D.supportLattice (j + 1) (i - j)
-  /-- For all pivot sets `Sg`, the diagonal slices of the kernel on prefixes fitting `Sg` are
-  dominated by majorants `Th i j t` that depend only on the coset of the final pivot `t`
-  modulo the periodicity lattice, and whose sum over pivots in distinct cosets is at most
-  `1 + error i` times the kernel at the prefix level. -/
+  /-- For all pivot sets {lean}`Sg`, the diagonal slices of the kernel on prefixes fitting
+  {lean}`Sg` are dominated by majorants $`\operatorname{Th}(i, j, t)` that depend only on the coset
+  of the final pivot $`t` modulo the periodicity lattice, and whose sum over pivots in distinct
+  cosets is at most $`1 + \operatorname{error}(i)` times the kernel at the prefix level. -/
   periodic : ∀ Sg : ℕ → ℕ → Finset Eˣ,
     ∃ Th : (i j : ℕ) → Eˣ → Matrix (Point Eˣ j) (Point Eˣ j) ℂ,
       ∀ {i j} (hj : j < i), i ≤ L + 1 →
@@ -551,7 +570,7 @@ structure TowerBounds {E W : Type*} [Field E] [Fintype W] {L f : ℕ}
   /-- The wave bound: at a positive level, for a string within the letter budget, the zero
   Fourier coefficient of the pairing is the pairing itself, and each nonzero coefficient
   on the dual lattice is bounded by the wave majorant times the average pairing over one
-  of `2 ^ f` probability vectors of strings using at most `exponent` more letters. -/
+  of $`2^f` probability vectors of strings using at most {name}`exponent` more letters. -/
   wave : ∀ ε > 0, ∀ i, 1 ≤ i → i ≤ L + 1 → ∀ w,
     D.letters w + D.exponent ≤ 4 * D.exponent * (L + 1) →
     ∃ P : Fin (2 ^ f) → StdSimplex ℝ W, (∀ a, D.stringBudget w D.exponent (P a)) ∧
@@ -561,7 +580,7 @@ structure TowerBounds {E W : Type*} [Field E] [Fintype W] {L f : ℕ}
           ∃ a, ‖D.frequency ε i w Y κ x‖ ≤ D.majorant (D.waveScale i) x *
             ∑ u, (P a).weights u * D.pairing ε u Y κ
   /-- The Poisson bound for unit blocks: the sum of the diagonal block pairings over the
-  pivots of one coset is at most the zero Fourier coefficient plus any bound `B` for the
+  pivots of one coset is at most the zero Fourier coefficient plus any bound {lean}`B` for the
   sum of the nonzero coefficients on the dual lattice. -/
   poisson : ∀ ε > 0, ∀ j, j + 1 ≤ L + 1 →
     ∀ w (Y : Finset (Point Eˣ j)) (κ : Matrix Y Y ℂ), κ.PosSemidef →
@@ -572,10 +591,10 @@ structure TowerBounds {E W : Type*} [Field E] [Fintype W] {L f : ℕ}
         (D.blockPairing ε (Nat.lt_succ_self j) w Y κ t t).re ≤
         ‖D.frequency ε (j + 1) w Y κ 0‖ + B
   /-- The lift bound: away from the top-level unit blocks, an off-diagonal block pairing at
-  distinct pivots `t`, `u` is bounded by the lift majorant at the difference of the
-  inverse pivots times the average, over one of `3 ^ f` probability vectors of pairs of
-  strings using at most `exponent` more letters, of the mean of the two diagonal pairings.
-  The probability vectors may depend on the prefix set `Y`. -/
+  distinct pivots $`t`, $`u` is bounded by the lift majorant at the difference of the
+  inverse pivots times the average, over one of $`3^f` probability vectors of pairs of
+  strings using at most {name}`exponent` more letters, of the mean of the two diagonal pairings.
+  The probability vectors may depend on the prefix set {lean}`Y`. -/
   lift : ∀ ε > 0, ∀ {i j} (hj : j < i), i ≤ L + 1 → (i ≠ L + 1 ∨ i - j ≠ 1) → ∀ w
     (Y : Finset (Point Eˣ j)),
     ∃ P : Fin (3 ^ f) → StdSimplex ℝ (W × W), (∀ a, D.pairBudget w D.exponent (P a)) ∧
@@ -588,11 +607,11 @@ structure TowerBounds {E W : Type*} [Field E] [Fintype W] {L f : ℕ}
               t t).re +
              (D.blockPairing ε hj v.2 Y (κ.submatrix (fun p => (p, u)) (fun q => (q, u)))
               u u).re) / 2)
-  /-- The block bound for blocks of size at least `2`: for a string within the letter budget,
+  /-- The block bound for blocks of size at least $`2`: for a string within the letter budget,
   the sum of the diagonal block pairings over the pivots of one coset is at most
-  `C₄ ^ (f * (i - j))` times the product of the volume factors times the average
+  $`C_4^{f \cdot (i - j)}` times the product of the volume factors times the average
   pairing over a probability vector of strings within the larger letter allowance. The
-  probability vector may depend on the prefix set `Y`. -/
+  probability vector may depend on the prefix set {lean}`Y`. -/
   block : ∀ ε > 0, ∀ {i j} (hj : j < i), i ≤ L + 1 → 2 ≤ i - j → ∀ w,
     D.letters w + (i - j + 1) * D.exponent ≤ 4 * D.exponent * (L + 1) →
     ∀ Y : Finset (Point Eˣ j),
@@ -604,17 +623,17 @@ structure TowerBounds {E W : Type*} [Field E] [Fintype W] {L f : ℕ}
         C₄ ^ (f * (i - j)) * (∏ k ∈ Finset.Ico 1 (i - j), D.volume (j + 1) k) *
           ∑ u, P.weights u * D.pairing ε u Y κ
   /-- The wave majorant summed over finitely many nonzero dual-lattice points at a positive
-  level is at most the lattice-sum allowance `D.latticeError C₁`. -/
+  level is at most the lattice-sum allowance {lean}`D.latticeError C₁`. -/
   wave_sum : ∀ i, 1 ≤ i → i ≤ L + 1 → ∀ S : Finset E,
     (∀ x ∈ S, x ∈ D.dualLattice i ∧ x ≠ 0) →
     ∑ x ∈ S, D.majorant (D.waveScale i) x ≤ D.latticeError C₁
   /-- The lift majorant summed over finitely many nonzero support-lattice points of a block
-  away from the top-level unit blocks is at most `D.latticeError C₁`. -/
+  away from the top-level unit blocks is at most {lean}`D.latticeError C₁`. -/
   lift_sum : ∀ {i j}, j < i → i ≤ L + 1 → (i ≠ L + 1 ∨ i - j ≠ 1) →
     ∀ S : Finset E, (∀ x ∈ S, x ∈ D.supportLattice (j + 1) (i - j) ∧ x ≠ 0) →
     ∑ x ∈ S, D.majorant (D.liftScale (j + 1) (i - j)) x ≤ D.latticeError C₁
   /-- For a string within the letter budget, the normalized level-zero Gram entry at the
-  empty point tends to `jmath` as `ε` tends to `0` from above. -/
+  empty point tends to {lean}`jmath` as $`\varepsilon` tends to $`0` from above. -/
   level_zero : ∀ w, D.letters w ≤ 4 * D.exponent * (L + 1) →
     Tendsto (fun ε => (D.gram ε 0 w .nil .nil).re / D.weight w) (𝓝[>] 0) (𝓝 jmath)
 
@@ -622,7 +641,7 @@ namespace TowerBounds
 
 variable {E W : Type*} [Field E] [Fintype W] {L f : ℕ} {D : TowerData E W L f} {C₁ C₄ jmath : ℝ}
 
-/-- The periodization error is nonnegative at every level, since it is `0` off the positive
+/-- The periodization error is nonnegative at every level, since it is $`0` off the positive
 levels of the tower. -/
 theorem error_nonneg (H : TowerBounds D C₁ C₄ jmath) (i : ℕ) : 0 ≤ D.error i := by
   by_cases hi : i ∈ Set.Icc 1 (L + 1)

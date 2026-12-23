@@ -12,65 +12,77 @@ public import TauCeti.Analysis.Distribution.SchwartzSpace.ZLattice
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation over a lattice
 
-Let `L` be a full lattice in a finite-dimensional real inner product space `E`, with dual lattice
-`L^∨`. For a Schwartz function `f : 𝓢(E, ℂ)` and `v : E`, **Poisson's summation formula** reads
+Let $`L` be a full lattice in a finite-dimensional real inner product space $`E`, with dual lattice
+$`L^\vee`. For a Schwartz function $`f : \mathcal{S}(E, \mathbb{C})` and $`v : E`, *Poisson's
+summation formula* reads
 
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, 𝓕 f m * exp (2πi ⟪v, m⟫)`
+$`\sum_{\ell \in L} f(v + \ell) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \mathcal{F} f(m) \exp(2\pi i \langle v, m\rangle)`
 
-(`SchwartzMap.tsum_eq_tsum_dual_fourier`), with Mathlib's Fourier transform
-`𝓕 f w = ∫ x, exp (-2πi ⟪x, w⟫) f x`. Both sides are summable
-(`ZLattice.summable_poisson_left`, `ZLattice.summable_poisson_right`).
+({forward}`SchwartzMap.tsum_eq_tsum_dual_fourier`), with Mathlib's Fourier transform
+$`\mathcal{F} f(w) = \int \exp(-2\pi i \langle x, w\rangle) f(x) \, dx`. Both sides are summable
+({name}`ZLattice.summable_poisson_left`, {name}`ZLattice.summable_poisson_right`).
 
-The sign of the phase is fixed by this convention for `𝓕`. Reindexing the dual side by
-`m ↦ -m` reflects the transform as well as the phase, which gives the reflected form
-`∑' m : L^∨, 𝓕 f (-m) * exp (-2πi ⟪v, m⟫)` of the right-hand side for every `f`. The form
-`∑' m : L^∨, 𝓕 f m * exp (-2πi ⟪v, m⟫)` used in sources with the opposite sign convention for the
-Fourier transform holds when `f` is even, such as a Gaussian. Evenness is sufficient, not
-necessary: the periodization can be even although `f` is not. For a general `f` the expression
-is the formula at `-v`, so it need not equal the periodization at `v`.
+The sign of the phase is fixed by this convention for $`\mathcal{F}`. Reindexing the dual side by
+$`m \mapsto -m` reflects the transform as well as the phase, which gives the reflected form
+$`\sum_{m \in L^\vee} \mathcal{F} f(-m) \exp(-2\pi i \langle v, m\rangle)` of the right-hand side
+for every $`f`. The form $`\sum_{m \in L^\vee} \mathcal{F} f(m) \exp(-2\pi i \langle v, m\rangle)`
+used in sources with the opposite sign convention for the Fourier transform holds when $`f` is even,
+such as a Gaussian. Evenness is sufficient, not necessary: the periodization can be even although
+$`f` is not. For a general $`f` the expression is the formula at $`-v`, so it need not equal the
+periodization at $`v`.
 
-The base case is the lattice `Λ = span ℤ (range o)` spanned by an orthonormal basis `o`, indexed
-by a finite type `ι`; for `E = EuclideanSpace ℝ ι` and the standard basis this is `ℤ^ι`. It is
-its own dual (`ZLattice.dual_span_orthonormalBasis`) and has covolume one, so the formula reads
-`∑' ℓ : Λ, f (v + ℓ) = ∑' m : Λ, 𝓕 f m * exp (2πi ⟪v, m⟫)`
-(`SchwartzMap.tsum_eq_tsum_fourier_span_orthonormalBasis`). Its proof is the classical one, in
-all dimensions at once rather than one coordinate at a time. The periodization
-`P x = ∑' ℓ : Λ, f (x + ℓ)` is continuous and `Λ`-periodic, so it descends to a continuous
-function on the torus `UnitAddTorus ι = (ℝ/ℤ)^ι` through the coordinates of `o`. Its `n`-th
-Fourier coefficient is an integral over the fundamental domain `D` of `Λ`; unfolding the
-periodization and reassembling the translates `ℓ + D` into `E`
-(`MeasureTheory.IsAddFundamentalDomain.integral_eq_tsum''`) shows that this coefficient is the
-value of `𝓕 f` at the lattice point with coordinates `n`. These coefficients are summable, since
-`𝓕 f` is again a Schwartz function, so the multivariate Fourier series of the periodization
-converges to it pointwise (`UnitAddTorus.hasSum_mFourier_series_apply_of_summable`). The
-one-dimensional case of this argument is Mathlib's `Real.tsum_eq_tsum_fourier`.
+The base case is the lattice $`\Lambda = \operatorname{span}_{\mathbb{Z}}(\operatorname{range}(o))`
+spanned by an orthonormal basis $`o`, indexed by a finite type $`\iota`; for
+{forward_lean}`E = EuclideanSpace ℝ ι` and the standard basis this is $`\mathbb{Z}^{\iota}`. It is
+its own dual ({name}`ZLattice.dual_span_orthonormalBasis`) and has covolume one, so the formula
+reads
+$`\sum_{\ell \in \Lambda} f(v + \ell) = \sum_{m \in \Lambda} \mathcal{F} f(m) \exp(2\pi i \langle v, m\rangle)`
+({forward}`SchwartzMap.tsum_eq_tsum_fourier_span_orthonormalBasis`). Its proof is the classical one,
+in all dimensions at once rather than one coordinate at a time. The periodization
+$`P(x) = \sum_{\ell \in \Lambda} f(x + \ell)` is continuous and $`\Lambda`-periodic, so it descends
+to a continuous function on the torus
+$`\operatorname{UnitAddTorus}(\iota) = (\mathbb{R}/\mathbb{Z})^{\iota}` through the coordinates of
+$`o`. Its $`n`-th Fourier coefficient is an integral over the fundamental domain $`D` of $`\Lambda`;
+unfolding the periodization and reassembling the translates $`\mathcal{l} + D` into $`E`
+({name}`MeasureTheory.IsAddFundamentalDomain.integral_eq_tsum''`) shows that this coefficient is the
+value of $`\mathcal{F} f` at the lattice point with coordinates $`n`. These coefficients are
+summable, since $`\mathcal{F} f` is again a Schwartz function, so the multivariate Fourier series of
+the periodization converges to it pointwise
+({name}`UnitAddTorus.hasSum_mFourier_series_apply_of_summable`). The one-dimensional case of this
+argument is Mathlib's
+{name (scope := "Mathlib.Analysis.Fourier.PoissonSummation")}`Real.tsum_eq_tsum_fourier`.
 
-A general full lattice is reduced to the base case by a linear change of variables rather than
-by induction on the dimension. Every full lattice is the image `A Λ` of `Λ` under a linear
-automorphism `A` with `|det A| = covolume L`, and its dual is carried onto `Λ` by the adjoint of
-`A` (`ZLattice.exists_comap_span_orthonormalBasis_eq`). Applying the base case to `f ∘ A` and
-the Fourier change of variables `ContinuousLinearEquiv.fourier_comp`, which introduces the factor
-`|det A|⁻¹`, gives the formula for `L`.
+A general full lattice is reduced to the base case by a linear change of variables rather than by
+induction on the dimension. Every full lattice is the image $`A \Lambda` of $`\Lambda` under a
+linear automorphism $`A` with $`|\det A| = \operatorname{covolume}(L)`, and its dual is carried onto
+$`\Lambda` by the adjoint of $`A` ({name}`ZLattice.exists_comap_span_orthonormalBasis_eq`). Applying
+the base case to $`f \circ A` and the Fourier change of variables
+{name}`ContinuousLinearEquiv.fourier_comp`, which introduces the factor $`|\det A|^{-1}`, gives the
+formula for $`L`.
 
 ## Main statements
 
-* `SchwartzMap.tsum_eq_tsum_fourier_span_orthonormalBasis`: Poisson summation over the lattice
-  spanned by an orthonormal basis.
-* `SchwartzMap.tsum_eq_tsum_dual_fourier`: Poisson summation over a full lattice.
-* `SchwartzMap.tsum_eq_tsum_dual_fourier_neg`: its reflected form, for every `f`.
-* `SchwartzMap.tsum_eq_tsum_dual_fourier_of_even`: the form with phase `exp (-2πi ⟪v, m⟫)`, for
-  even `f`.
-* `SchwartzMap.lintegral_eNorm_tsum_fourier_mul_mFourier_le`: the Fourier series on the torus with
-  coefficients `𝓕 f` at those points, which is the periodization of `f`, has `L¹` norm at most
-  `‖f‖_{L¹(E)}`. This bounds the kernels of Fourier multipliers on the torus.
+* {forward}`SchwartzMap.tsum_eq_tsum_fourier_span_orthonormalBasis`: Poisson summation over the
+  lattice spanned by an orthonormal basis.
+* {forward}`SchwartzMap.tsum_eq_tsum_dual_fourier`: Poisson summation over a full lattice.
+* {forward}`SchwartzMap.tsum_eq_tsum_dual_fourier_neg`: its reflected form, for every $`f`.
+* {forward}`SchwartzMap.tsum_eq_tsum_dual_fourier_of_even`: the form with phase
+  $`\exp(-2\pi i \langle v, m\rangle)`, for even $`f`.
+* {forward}`SchwartzMap.lintegral_eNorm_tsum_fourier_mul_mFourier_le`: the Fourier series on the
+  torus with coefficients $`\mathcal{F} f` at those points, which is the periodization of $`f`, has
+  $`L^1` norm at most $`\|f\|_{L^1(E)}`. This bounds the kernels of Fourier multipliers on the
+  torus.
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Ch. VII,
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Ch. VII,
   Corollary 2.6.
 -/
 
@@ -85,16 +97,17 @@ namespace OrthonormalBasis
 
 variable (o : OrthonormalBasis ι ℝ E)
 
-/-! ### The torus of the lattice spanned by `o` -/
+/-! ### The torus of the lattice spanned by $`o` -/
 
-/-- The coordinates of `x` in the orthonormal basis `o`, read on the torus `(ℝ/ℤ)^ι`. -/
+/-- The coordinates of {lean}`x` in the orthonormal basis {lean}`o`, read on the torus
+$`(\mathbb{R}/\mathbb{Z})^{\iota}`. -/
 private noncomputable def toTorus (x : E) : UnitAddTorus ι :=
   fun i ↦ (o.repr x i : UnitAddCircle)
 
 private theorem toTorus_def (x : E) : o.toTorus x = fun i ↦ (o.repr x i : UnitAddCircle) := rfl
 
 /-- Two vectors have the same image on the torus exactly when they differ by a vector of the
-lattice spanned by `o`. -/
+lattice spanned by {lean}`o`. -/
 private theorem toTorus_eq_toTorus_iff {x y : E} :
     o.toTorus x = o.toTorus y ↔ x - y ∈ span ℤ (range o.toBasis) := by
   rw [o.toBasis.mem_span_iff_repr_mem ℤ]
@@ -104,13 +117,14 @@ private theorem toTorus_add (x : E) (ℓ : span ℤ (range o.toBasis)) :
     o.toTorus (x + ℓ) = o.toTorus x :=
   o.toTorus_eq_toTorus_iff.2 (by rw [add_sub_cancel_left]; exact ℓ.property)
 
-/-- The torus is the quotient of `E` by the lattice spanned by `o`. -/
+/-- The torus is the quotient of {lean}`E` by the lattice spanned by {lean}`o`. -/
 private theorem isQuotientMap_toTorus : Topology.IsQuotientMap o.toTorus :=
   TauCeti.UnitAddTorus.isOpenQuotientMap_coe.isQuotientMap.comp
     ((EuclideanSpace.equiv ι ℝ).toHomeomorph.isQuotientMap.comp o.repr.toHomeomorph.isQuotientMap)
 
-/-- The exponential monomial of index `n` on the torus is the character `x ↦ exp (2πi ⟪x, m⟫)`
-of the lattice vector `m` with coordinates `n`. -/
+/-- The exponential monomial of index {lean}`n` on the torus is the character
+$`x \mapsto \exp(2\pi i \langle x, m\rangle)` of the lattice vector $`m` with coordinates {lean}`n`.
+-/
 private theorem mFourier_toTorus (n : ι → ℤ) (x : E) :
     mFourier n (o.toTorus x) = 𝐞 ⟪x, (o.latticeEquiv n : E)⟫ := by
   have h : ⟪x, (o.latticeEquiv n : E)⟫ = ∑ i, o.repr x i * n i := by
@@ -131,7 +145,8 @@ private theorem mFourier_neg_toTorus (n : ι → ℤ) (x : E) :
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The coordinates in the basis `o`, as a measurable equivalence onto `ι → ℝ`. -/
+/-- The coordinates in the basis {lean}`o`, as a measurable equivalence onto
+$`\iota \to \mathbb{R}`. -/
 private noncomputable def coords : E ≃ᵐ (ι → ℝ) :=
   o.measurableEquiv.trans (MeasurableEquiv.toLp 2 (ι → ℝ)).symm
 
@@ -142,8 +157,8 @@ private theorem measurePreserving_coords : MeasurePreserving o.coords :=
   (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp ι).comp
     o.measurePreserving_measurableEquiv
 
-/-- The cube `(0, 1]^ι` in the coordinates of `o` is the fundamental domain of the lattice
-spanned by `o`, up to a null set. -/
+/-- The cube $`(0, 1]^{\iota}` in the coordinates of {lean}`o` is the fundamental domain of the
+lattice spanned by {lean}`o`, up to a null set. -/
 private theorem coords_preimage_ae_eq_fundamentalDomain :
     o.coords ⁻¹' {y : ι → ℝ | ∀ i, y i ∈ Ioc ((0 : ι → ℝ) i) ((0 : ι → ℝ) i + 1)} =ᵐ[volume]
       ZSpan.fundamentalDomain o.toBasis := by
@@ -172,7 +187,8 @@ variable (f : 𝓢(E, ℂ)) (o : OrthonormalBasis ι ℝ E)
 
 variable [FiniteDimensional ℝ E]
 
-/-- The periodization `x ↦ ∑' ℓ, f (x + ℓ)` of `f` over the lattice spanned by `o`, on `E`. -/
+/-- The periodization $`x \mapsto \sum_{\ell} f(x + \ell)` of {lean}`f` over the lattice spanned by
+{lean}`o`, on {lean}`E`. -/
 private noncomputable def periodizationAux : C(E, ℂ) :=
   ⟨fun x ↦ ∑' ℓ : span ℤ (range o.toBasis), f (x + ℓ), ZLattice.continuous_tsum_poisson_left _ f⟩
 
@@ -184,7 +200,7 @@ private theorem factorsThrough_periodizationAux :
   simp only [periodizationAux, ContinuousMap.coe_mk, add_assoc]
   exact (Equiv.addLeft ℓ₀).tsum_eq fun ℓ ↦ f (y + ℓ)
 
-/-- The periodization of `f` over the lattice spanned by `o`, on the torus. -/
+/-- The periodization of {lean}`f` over the lattice spanned by {lean}`o`, on the torus. -/
 private noncomputable def periodization : C(UnitAddTorus ι, ℂ) :=
   o.isQuotientMap_toTorus.lift (f := ⟨o.toTorus, o.isQuotientMap_toTorus.continuous⟩)
     (periodizationAux f o) (factorsThrough_periodizationAux f o)
@@ -199,8 +215,8 @@ private theorem periodization_toTorus (x : E) :
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The `n`-th Fourier coefficient of the periodization, as an integral over the fundamental
-domain of the lattice spanned by `o`. -/
+/-- The {lean}`n`-th Fourier coefficient of the periodization, as an integral over the fundamental
+domain of the lattice spanned by {lean}`o`. -/
 private theorem mFourierCoeff_periodization_eq_setIntegral (n : ι → ℤ) :
     mFourierCoeff (periodization f o) n =
       ∫ x in ZSpan.fundamentalDomain o.toBasis,
@@ -242,8 +258,8 @@ private theorem setIntegral_mul_tsum (n : ι → ℤ) :
   simp_rw [← tsum_mul_left]
   exact (integral_tsum_of_summable_integral_norm hint hsum).symm
 
-/-- The `n`-th Fourier coefficient of the periodization is the Fourier transform of `f` at the
-lattice vector with coordinates `n`. -/
+/-- The {lean}`n`-th Fourier coefficient of the periodization is the Fourier transform of {lean}`f`
+at the lattice vector with coordinates {lean}`n`. -/
 private theorem mFourierCoeff_periodization (n : ι → ℤ) :
     mFourierCoeff (periodization f o) n = 𝓕 (f : E → ℂ) (o.latticeEquiv n) := by
   have : VAddInvariantMeasure (span ℤ (range o.toBasis)) E volume :=
@@ -268,10 +284,11 @@ private theorem summable_mFourierCoeff_periodization :
 
 /-! ### Poisson summation -/
 
-/-- **Poisson's summation formula** over the lattice `L` spanned by an orthonormal basis `o` of a
-finite-dimensional real inner product space: for a Schwartz function `f` and `v : E`,
-`∑' ℓ : L, f (v + ℓ) = ∑' m : L, 𝓕 f m * exp (2πi ⟪v, m⟫)`. For the standard basis of
-`EuclideanSpace ℝ ι` this is Poisson summation over `ℤ^ι`. -/
+/-- *Poisson's summation formula* over the lattice $`L` spanned by an orthonormal basis {lean}`o` of
+a finite-dimensional real inner product space: for a Schwartz function {lean}`f` and $`v : E`,
+$`\sum_{\ell \in L} f(v + \ell) = \sum_{m \in L} \mathcal{F} f(m) \exp(2\pi i \langle v, m\rangle)`.
+For the standard basis of {lean}`EuclideanSpace ℝ ι` this is Poisson summation over
+$`\mathbb{Z}^{\iota}`. -/
 theorem tsum_eq_tsum_fourier_span_orthonormalBasis (v : E) :
     ∑' ℓ : span ℤ (Set.range o), f (v + ℓ) =
       ∑' m : span ℤ (Set.range o), 𝓕 (f : E → ℂ) m * cexp (2 * π * I * ⟪v, (m : E)⟫) := by
@@ -291,10 +308,12 @@ theorem tsum_eq_tsum_fourier_span_orthonormalBasis (v : E) :
 -- Mathlib's Fourier analysis on the torus `(ℝ/ℤ)^ι` uses the product of the Haar probability
 -- measures on the circle factors, given by this instance; integrate for that same measure.
 attribute [local instance 2000] instMeasureSpaceUnitAddCircle in
-/-- **The `L¹` norm of the periodization.** The Fourier series on the torus `(ℝ/ℤ)^ι` whose
-coefficients are the values of `𝓕 f` at the points `∑ i, n i • o i` of the lattice spanned by an
-orthonormal basis `o` has `L¹` norm at most `‖f‖_{L¹(E)}`. By Poisson summation this series is the
-periodization `∑ ℓ, f (· + ℓ)` of `f`, and the translates of a fundamental domain tile `E`. -/
+/-- *The $`L^1` norm of the periodization.* The Fourier series on the torus
+$`(\mathbb{R}/\mathbb{Z})^{\iota}` whose coefficients are the values of {lean}`𝓕 f` at the points
+$`\sum_i n(i) \, o(i)` of the lattice spanned by an orthonormal basis {lean}`o` has $`L^1` norm at
+most $`\|f\|_{L^1(E)}`. By Poisson summation this series is the periodization
+$`\sum_{\ell} f(\cdot + \ell)` of {lean}`f`, and the translates of a fundamental domain tile
+{lean}`E`. -/
 theorem lintegral_eNorm_tsum_fourier_mul_mFourier_le :
     ∫⁻ z, ‖∑' n : ι → ℤ, 𝓕 (f : E → ℂ) (∑ i, (n i : ℝ) • o i) * mFourier n z‖ₑ ≤
       ∫⁻ x, ‖f x‖ₑ := by
@@ -334,10 +353,11 @@ namespace SchwartzMap
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   (f : 𝓢(E, ℂ)) (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- **Poisson's summation formula** over a full lattice `L` of a finite-dimensional real inner
-product space: for a Schwartz function `f` and `v : E`,
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, 𝓕 f m * exp (2πi ⟪v, m⟫)`.
-The sign of the phase is the one forced by Mathlib's `𝓕 f w = ∫ x, exp (-2πi ⟪x, w⟫) f x`. -/
+/-- *Poisson's summation formula* over a full lattice {lean}`L` of a finite-dimensional real inner
+product space: for a Schwartz function {lean}`f` and $`v : E`,
+$`\sum_{\ell \in L} f(v + \ell) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \mathcal{F} f(m) \exp(2\pi i \langle v, m\rangle)`.
+The sign of the phase is the one forced by Mathlib's
+$`\mathcal{F} f(w) = \int \exp(-2\pi i \langle x, w\rangle) f(x) \, dx`. -/
 theorem tsum_eq_tsum_dual_fourier (v : E) :
     ∑' ℓ : L, f (v + ℓ) = (ZLattice.covolume L : ℂ)⁻¹ *
       ∑' m : ZLattice.dual L, 𝓕 (f : E → ℂ) m * cexp (2 * π * I * ⟪v, (m : E)⟫) := by
@@ -370,21 +390,22 @@ theorem tsum_eq_tsum_dual_fourier (v : E) :
           ← hdet, Complex.real_smul, mul_assoc]
     _ = _ := tsum_mul_left
 
-/-- Poisson's summation formula in **reflected form**: reindexing the dual side by `m ↦ -m`
+/-- Poisson's summation formula in *reflected form*: reindexing the dual side by $`m \mapsto -m`
 reflects both the Fourier transform and the phase,
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, 𝓕 f (-m) * exp (-2πi ⟪v, m⟫)`. -/
+$`\sum_{\ell \in L} f(v + \ell) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \mathcal{F} f(-m) \exp(-2\pi i \langle v, m\rangle)`.
+-/
 theorem tsum_eq_tsum_dual_fourier_neg (v : E) :
     ∑' ℓ : L, f (v + ℓ) = (ZLattice.covolume L : ℂ)⁻¹ *
       ∑' m : ZLattice.dual L, 𝓕 (f : E → ℂ) (-m) * cexp (-(2 * π * I * ⟪v, (m : E)⟫)) := by
   rw [tsum_eq_tsum_dual_fourier, ← (Equiv.neg (ZLattice.dual L)).tsum_eq]
   simp [inner_neg_right]
 
-/-- Poisson's summation formula with the **phase `exp (-2πi ⟪v, m⟫)`**, for an even Schwartz
-function `f`:
-`∑' ℓ : L, f (v + ℓ) = (covolume L)⁻¹ * ∑' m : L^∨, 𝓕 f m * exp (-2πi ⟪v, m⟫)`.
-Evenness is a sufficient hypothesis. In general the right-hand side is
-`∑' ℓ : L, f (-v + ℓ)`, by `SchwartzMap.tsum_eq_tsum_dual_fourier` at `-v`, so equality
-holds whenever the periodization is even and need not hold for an arbitrary `f`. -/
+/-- Poisson's summation formula with the *phase $`\exp(-2\pi i \langle v, m\rangle)`*, for an even
+Schwartz function {lean}`f`:
+$`\sum_{\ell \in L} f(v + \ell) = \operatorname{covolume}(L)^{-1} \sum_{m \in L^\vee} \mathcal{F} f(m) \exp(-2\pi i \langle v, m\rangle)`.
+Evenness is a sufficient hypothesis. In general the right-hand side is {lean}`∑' ℓ : L, f (-v + ℓ)`,
+by {name}`SchwartzMap.tsum_eq_tsum_dual_fourier` at $`-v`, so equality holds whenever the
+periodization is even and need not hold for an arbitrary {lean}`f`. -/
 theorem tsum_eq_tsum_dual_fourier_of_even (hf : ∀ x, f (-x) = f x) (v : E) :
     ∑' ℓ : L, f (v + ℓ) = (ZLattice.covolume L : ℂ)⁻¹ *
       ∑' m : ZLattice.dual L, 𝓕 (f : E → ℂ) m * cexp (-(2 * π * I * ⟪v, (m : E)⟫)) := by

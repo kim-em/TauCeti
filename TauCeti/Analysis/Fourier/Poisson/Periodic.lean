@@ -11,19 +11,23 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.SchwartzSpace.ZLattice
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation with periodic coefficients
 
-`SchwartzMap.tsum_apply_int_mul_add_eq_tsum_fourier` applies Mathlib’s
-`SchwartzMap.tsum_eq_tsum_fourier` after dilation to sum along a real progression.
-`SchwartzMap.tsum_mul_periodic_eq_tsum_invDFT_fourier` splits an integer sum over its residue
-classes and applies `SchwartzMap.tsum_eq_tsum_fourier` to each class. The dual coefficients
-are the normalized inverse discrete Fourier transform on `ZMod N`.
-`SchwartzMap.tsum_mul_dirichletCharacter_eq_gaussSum_mul_tsum_fourier` evaluates this inverse
-transform for primitive characters using `DirichletCharacter.IsPrimitive.invDFT_apply`.
+{forward}`SchwartzMap.tsum_apply_int_mul_add_eq_tsum_fourier` applies Mathlib’s
+{name}`SchwartzMap.tsum_eq_tsum_fourier` after dilation to sum along a real progression.
+{forward}`SchwartzMap.tsum_mul_periodic_eq_tsum_invDFT_fourier` splits an integer sum over its
+residue classes and applies {name}`SchwartzMap.tsum_eq_tsum_fourier` to each class. The dual
+coefficients are the normalized inverse discrete Fourier transform on {forward_lean}`ZMod N`.
+{forward}`SchwartzMap.tsum_mul_dirichletCharacter_eq_gaussSum_mul_tsum_fourier` evaluates this
+inverse transform for primitive characters using
+{name}`DirichletCharacter.IsPrimitive.invDFT_apply`.
 
-This is the analytic step in Heath-Brown's *A mean value estimate for real character sums*,
+This is the analytic step in Heath-Brown's _A mean value estimate for real character sums_,
 Lemma 11, where the periodic coefficients are the values of a Jacobi symbol.
 -/
 
@@ -34,7 +38,7 @@ open ZMod
 
 namespace SchwartzMap
 
-/-- Poisson summation on the real progression `a + T ℤ`. At `T = 0` both totalized sums
+/-- Poisson summation on the real progression $`a + T \mathbb{Z}`. At $`T = 0` both totalized sums
 are zero. -/
 theorem tsum_apply_int_mul_add_eq_tsum_fourier (f : 𝓢(ℝ, ℂ)) (T a : ℝ) :
     (∑' n : ℤ, f (n * T + a)) = ∑' n : ℤ,
@@ -56,7 +60,7 @@ theorem tsum_apply_int_mul_add_eq_tsum_fourier (f : 𝓢(ℝ, ℂ)) (T a : ℝ) 
         smul_eq_mul, ← div_eq_inv_mul]
 
 /-- Poisson summation for a Schwartz function weighted by a periodic family of complex numbers.
-The dual series is sampled at integer multiples of `1 / N`. -/
+The dual series is sampled at integer multiples of $`1 / N`. -/
 theorem tsum_mul_periodic_eq_tsum_invDFT_fourier (f : 𝓢(ℝ, ℂ))
     {N : ℕ} [NeZero N] (Φ : ZMod N → ℂ) :
     (∑' n : ℤ, Φ n * f n) = ∑' n : ℤ, (ZMod.dft.symm Φ) n * (𝓕 f) ((n : ℝ) / N) := by
@@ -95,8 +99,8 @@ theorem tsum_mul_periodic_eq_tsum_invDFT_fourier (f : 𝓢(ℝ, ℂ))
       rw [smul_eq_mul]
       ring
 
-/-- Poisson summation weighted by a primitive Dirichlet character. On the dual side the
-inverse character weights the Fourier samples at `n / N`, with the Gauss sum divided by `N`. -/
+/-- Poisson summation weighted by a primitive Dirichlet character. On the dual side the inverse
+character weights the Fourier samples at $`n / N`, with the Gauss sum divided by {lean}`N`. -/
 theorem tsum_mul_dirichletCharacter_eq_gaussSum_mul_tsum_fourier (f : 𝓢(ℝ, ℂ))
     {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N} (hχ : χ.IsPrimitive) :
     (∑' n : ℤ, χ n * f n) = (gaussSum χ stdAddChar / (N : ℂ)) *

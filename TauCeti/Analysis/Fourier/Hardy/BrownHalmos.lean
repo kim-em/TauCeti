@@ -8,35 +8,39 @@ module
 public import TauCeti.Analysis.Fourier.Hardy.Toeplitz
 public import TauCeti.Analysis.Fourier.LaurentOperator
 import TauCeti.Analysis.InnerProductSpace.Projection.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brown–Halmos characterization of Toeplitz operators
 
-The forward shift on boundary Hardy space is the Toeplitz operator `S = T_z` of the Fourier
-monomial `z = e₁`; it sends the Hardy basis vector `eₙ` to `eₙ₊₁`. A bounded operator `T` on
-`H²` is a Toeplitz operator `T_a` for an essentially bounded symbol `a` exactly when its matrix
-in the Hardy basis is constant along diagonals, that is, exactly when `S† T S = T`; the symbol
-is then unique. This is the theorem of Brown and Halmos, and it is the way an abstractly given
-operator is recognized as a Toeplitz operator.
+The forward shift on boundary Hardy space is the Toeplitz operator $`S = T_z` of the Fourier
+monomial $`z = e_1`; it sends the Hardy basis vector $`e_n` to $`e_{n+1}`. A bounded operator $`T`
+on $`H^2` is a Toeplitz operator $`T_a` for an essentially bounded symbol $`a` exactly when its
+matrix in the Hardy basis is constant along diagonals, that is, exactly when $`S^\dagger T S = T`;
+the symbol is then unique. This is the theorem of Brown and Halmos, and it is the way an abstractly
+given operator is recognized as a Toeplitz operator.
 
-* `TauCeti.exists_toeplitz_eq_iff_inner_hardyBasis_succ`: `T` is a Toeplitz operator if and
-  only if `⟪e_{i+1}, T e_{j+1}⟫ = ⟪e_i, T e_j⟫` for all `i, j`.
-* `TauCeti.existsUnique_toeplitz_eq_iff_adjoint_comp_comp_eq`: **Brown–Halmos.** `T = T_a` for a
-  unique essentially bounded symbol `a` if and only if `S† T S = T`.
+* {forward}`TauCeti.exists_toeplitz_eq_iff_inner_hardyBasis_succ`: $`T` is a Toeplitz operator if
+  and only if $`\langle e_{i+1}, T(e_{j+1})\rangle = \langle e_i, T(e_j)\rangle` for all $`i, j`.
+* {forward}`TauCeti.existsUnique_toeplitz_eq_iff_adjoint_comp_comp_eq`: *Brown–Halmos.* $`T = T_a`
+  for a unique essentially bounded symbol $`a` if and only if $`S^\dagger T S = T`.
 
-For the converse direction, write `c_{i-j} = ⟪e_i, T e_j⟫`. The circle function
-`b = T e₀ + conj (T† e₀) - c₀`, built from the first column and the first row of the matrix, has
-Fourier coefficients `b̂(k) = c_k` for every `k ∈ ℤ`. For trigonometric polynomials `f` and `q`,
-multiplying both by a sufficiently high Fourier mode `e_N` moves them into `H²`, and then
-`⟪f, b q⟫ = ⟪e_N f, T (e_N q)⟫`, so `‖b q‖₂ ≤ ‖T‖ ‖q‖₂`. The multiplier criterion
-`TauCeti.eLpNorm_top_le_of_forall_mem_span_fourier` therefore makes `b` essentially bounded, and
-`T_b` has the same matrix as `T`.
+For the converse direction, write $`c_{i-j} = \langle e_i, T(e_j)\rangle`. The circle function
+$`b = T(e_0) + \operatorname{conj}(T^\dagger(e_0)) - c_0`, built from the first column and the first
+row of the matrix, has Fourier coefficients $`\hat{b}(k) = c_k` for every $`k \in \mathbb{Z}`. For
+trigonometric polynomials $`f` and $`q`, multiplying both by a sufficiently high Fourier mode $`e_N`
+moves them into $`H^2`, and then $`\langle f, b q\rangle = \langle e_N f, T(e_N q)\rangle`, so
+$`\|b q\|_2 \le \|T\| \|q\|_2`. The multiplier criterion
+{name}`TauCeti.eLpNorm_top_le_of_forall_mem_span_fourier` therefore makes $`b` essentially bounded,
+and $`T_b` has the same matrix as $`T`.
 
 ## References
 
-* A. Brown and P. R. Halmos, *Algebraic properties of Toeplitz operators*, J. Reine Angew. Math.
+* A. Brown and P. R. Halmos, _Algebraic properties of Toeplitz operators_, J. Reine Angew. Math.
   213 (1964), 89–102, Theorem 6.
-* A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators*, second edition, §2.
+* A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_, second edition, §2.
 -/
 
 public section
@@ -48,8 +52,8 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- Along each diagonal, a Hardy matrix invariant under the shift `(i, j) ↦ (i + 1, j + 1)` is
-invariant under every translation `(i, j) ↦ (i + k, j + k)`. -/
+/-- Along each diagonal, a Hardy matrix invariant under the shift $`(i, j) \mapsto (i + 1, j + 1)`
+is invariant under every translation $`(i, j) \mapsto (i + k, j + k)`. -/
 private theorem inner_hardyBasis_add_eq {T : HardySpace →L[ℂ] HardySpace}
     (h : ∀ i j : ℕ, ⟪hardyBasis (i + 1), T (hardyBasis (j + 1))⟫_ℂ =
       ⟪hardyBasis i, T (hardyBasis j)⟫_ℂ) (i j k : ℕ) :
@@ -59,8 +63,8 @@ private theorem inner_hardyBasis_add_eq {T : HardySpace →L[ℂ] HardySpace}
   | succ k ih => rw [← add_assoc, ← add_assoc, h, ih]
 
 /-- A Hardy matrix that is constant along diagonals is the matrix of Fourier coefficients
-`b̂(i - j)` of a square-integrable circle function `b`, namely
-`b = T e₀ + conj (T† e₀) - ⟪e₀, T e₀⟫`. -/
+$`\hat{b}(i - j)` of a square-integrable circle function $`b`, namely
+$`b = T(e_0) + \operatorname{conj}(T^\dagger(e_0)) - \langle e_0, T(e_0)\rangle`. -/
 private theorem exists_fourierCoeff_eq_inner {T : HardySpace →L[ℂ] HardySpace}
     (h : ∀ i j : ℕ, ⟪hardyBasis (i + 1), T (hardyBasis (j + 1))⟫_ℂ =
       ⟪hardyBasis i, T (hardyBasis j)⟫_ℂ) :
@@ -112,9 +116,9 @@ private theorem exists_fourierCoeff_eq_inner {T : HardySpace →L[ℂ] HardySpac
     have hd : (i : ℤ) - ((i + d : ℕ) : ℤ) = -d := by omega
     rw [hd, hrow, ← inner_hardyBasis_add_eq h 0 d i, zero_add, add_comm]
 
-/-- For trigonometric polynomials `f` and `q`, the matrix coefficient of multiplication by a
-symbol `b` of the shift-invariant Hardy matrix of `T` is the matrix coefficient of `T` at the
-translates `e_N f` and `e_N q`, for all sufficiently large `N`. -/
+/-- For trigonometric polynomials {lean}`f` and {lean}`q`, the matrix coefficient of multiplication
+by a symbol {lean}`b` of the shift-invariant Hardy matrix of {lean}`T` is the matrix coefficient of
+{lean}`T` at the translates $`e_N f` and $`e_N q`, for all sufficiently large $`N`. -/
 private theorem eventually_inner_multiplicationOperator_eq {T : HardySpace →L[ℂ] HardySpace}
     {b : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))}
     (hb : ∀ i j : ℕ, AddCircle.fourierCoeff b ((i : ℤ) - j) = ⟪hardyBasis i, T (hardyBasis j)⟫_ℂ)
@@ -169,8 +173,8 @@ private theorem eventually_inner_multiplicationOperator_eq {T : HardySpace →L[
       inner_smul_right,
       hq, map_smul, map_smul, map_smul, inner_smul_right]
 
-/-- Multiplication by a symbol `b` of the shift-invariant Hardy matrix of `T` is bounded by `‖T‖`
-on trigonometric polynomials. -/
+/-- Multiplication by a symbol {lean}`b` of the shift-invariant Hardy matrix of {lean}`T` is bounded
+by $`\|T\|` on trigonometric polynomials. -/
 private theorem norm_multiplicationOperator_toLp_apply_le {T : HardySpace →L[ℂ] HardySpace}
     {b : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))}
     (hb : ∀ i j : ℕ, AddCircle.fourierCoeff b ((i : ℤ) - j) = ⟪hardyBasis i, T (hardyBasis j)⟫_ℂ)
@@ -205,7 +209,7 @@ private theorem norm_multiplicationOperator_toLp_apply_le {T : HardySpace →L[�
   · exact le_of_mul_le_mul_right hv hpos
 
 /-- An operator on Hardy space whose matrix in the Hardy basis is constant along diagonals is a
-Toeplitz operator: there is an essentially bounded symbol `a` with `T = T_a`. -/
+Toeplitz operator: there is an essentially bounded symbol $`a` with $`T = T_a`. -/
 private theorem exists_toeplitz_eq_of_inner_hardyBasis_succ {T : HardySpace →L[ℂ] HardySpace}
     (h : ∀ i j : ℕ, ⟪hardyBasis (i + 1), T (hardyBasis (j + 1))⟫_ℂ =
       ⟪hardyBasis i, T (hardyBasis j)⟫_ℂ) :
@@ -232,7 +236,7 @@ private theorem exists_toeplitz_eq_of_inner_hardyBasis_succ {T : HardySpace →L
   refine ⟨hb_mem.toLp b, HilbertBasis.ext_inner_apply hardyBasis hardyBasis fun i j ↦ ?_⟩
   rw [inner_hardyBasis_toeplitz_hardyBasis, AddCircle.fourierCoeff_congr_ae hb_mem.coeFn_toLp, hb]
 
-/-- An operator on Hardy space is a Toeplitz operator `T_a` for an essentially bounded symbol `a`
+/-- An operator on Hardy space is a Toeplitz operator $`T_a` for an essentially bounded symbol $`a`
 if and only if its matrix in the Hardy basis is constant along diagonals. -/
 theorem exists_toeplitz_eq_iff_inner_hardyBasis_succ (T : HardySpace →L[ℂ] HardySpace) :
     (∃ a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)), toeplitz a = T) ↔
@@ -245,9 +249,9 @@ theorem exists_toeplitz_eq_iff_inner_hardyBasis_succ (T : HardySpace →L[ℂ] H
   push_cast
   ring
 
-/-- **Brown–Halmos theorem.** A bounded operator `T` on Hardy space is a Toeplitz operator `T_a`
-for a unique essentially bounded symbol `a` if and only if `S† T S = T`, where `S = T_z` is the
-forward shift. -/
+/-- *Brown–Halmos theorem.* A bounded operator {lean}`T` on Hardy space is a Toeplitz operator
+$`T_a` for a unique essentially bounded symbol $`a` if and only if $`S^\dagger T S = T`, where
+$`S = T_z` is the forward shift. -/
 theorem existsUnique_toeplitz_eq_iff_adjoint_comp_comp_eq (T : HardySpace →L[ℂ] HardySpace) :
     (∃! a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)), toeplitz a = T) ↔
       ContinuousLinearMap.adjoint (toeplitz (AddCircle.fourierLp (T := 1) ∞ 1)) ∘L T ∘L

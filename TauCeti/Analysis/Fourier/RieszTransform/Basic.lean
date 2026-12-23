@@ -10,59 +10,70 @@ public import TauCeti.Analysis.Fourier.MihlinHormander
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 import TauCeti.Analysis.Fourier.Postcomposition
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz transforms
 
-Let `E` be a finite-dimensional real inner product space and `F` a complex Hilbert space. The
-**Riesz transform** in the direction `v ∈ E` is the Fourier multiplier on `L²(E, F)` with symbol
+Let $`E` be a finite-dimensional real inner product space and $`F` a complex Hilbert space. The
+*Riesz transform* in the direction $`v \in E` is the Fourier multiplier on $`L^2(E, F)` with symbol
 
-`ξ ↦ -i ⟪ξ, v⟫ / ‖ξ‖` (`TauCeti.rieszSymbol`),
+$`\xi \mapsto -i \langle \xi, v\rangle / \|\xi\|` ({forward}`TauCeti.rieszSymbol`),
 
-given the value `0` at the origin (`TauCeti.rieszTransform`). For an orthonormal basis `eⱼ` the
-operators `Rⱼ = R_{eⱼ}` are the classical Riesz transforms, with symbols `-i ξⱼ / ‖ξ‖`; in
-dimension one, `R₁` is the Hilbert transform, with symbol `-i sign ξ`. The symbol is linear in
-`v`, so `v ↦ R_v` is linear and `R_v = ∑ⱼ ⟪v, eⱼ⟫ Rⱼ`.
+given the value $`0` at the origin ({forward}`TauCeti.rieszTransform`). For an orthonormal basis
+$`e_j` the operators $`R_j = R_{e_j}` are the classical Riesz transforms, with symbols
+$`-i \xi_j / \|\xi\|`; in dimension one, $`R_1` is the Hilbert transform, with symbol
+$`-i \operatorname{sign}(\xi)`. The symbol is linear in $`v`, so $`v \mapsto R_v` is linear and
+$`R_v = \sum_j \langle v, e_j\rangle R_j`.
 
-The symbol is bounded by `‖v‖` and homogeneous of degree `0`; for `v ≠ 0` it is discontinuous at
-the origin. Hence:
+The symbol is bounded by $`\|v\|` and homogeneous of degree $`0`; for $`v \ne 0` it is discontinuous
+at the origin. Hence:
 
-* `R_v` is bounded on `L²` with `‖R_v‖ = ‖v‖`, and skew-adjoint: `R_v† = -R_v`.
-* `R_v` commutes with every conjugate-linear isometric involution of `F`. In particular, for
-  `F = ℂ` it commutes with complex conjugation, so it maps real functions to real functions.
-* `R_v R_w = -T_{m_{v,w}}`, where `T_{m_{v,w}} = ∂_v ∂_w Δ⁻¹` is the Hessian multiplier with
-  symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` (`TauCeti.hessianSymbolLp`). On Schwartz functions this is the
-  classical identity `∂_v ∂_w u = -R_v R_w Δu`, through which `Lᵖ` bounds for the Riesz transforms
-  give the Calderón–Zygmund estimate `‖D²u‖_p ≤ C ‖Δu‖_p`.
-* `∑ⱼ Rⱼ² = -1` and `∑ⱼ ‖Rⱼ f‖² = ‖f‖²` for every orthonormal basis. In dimension one the
-  Hilbert symbol squares to `-1` off the origin, so its odd powers are the symbol up to sign
-  (`TauCeti.rieszSymbol_one_pow_of_odd`).
-* By the Mihlin–Hörmander theorem, `R_v` is bounded in every `Lᵖ` norm, `1 < p < ∞`:
-  `‖R_v f‖_p ≤ C ‖v‖ ‖f‖_p` with `C` depending only on `E` and `p`.
+* $`R_v` is bounded on $`L^2` with $`\|R_v\| = \|v\|`, and skew-adjoint: $`R_v^\dagger = -R_v`.
+* $`R_v` commutes with every conjugate-linear isometric involution of $`F`. In particular, for
+  $`F = \mathbb{C}` it commutes with complex conjugation, so it maps real functions to real
+  functions.
+* $`R_v R_w = -T_{m_{v,w}}`, where $`T_{m_{v,w}} = \partial_v \partial_w \Delta^{-1}` is the Hessian
+  multiplier with symbol $`\langle \xi, v\rangle \langle \xi, w\rangle / \|\xi\|^2`
+  ({name}`TauCeti.hessianSymbolLp`). On Schwartz functions this is the classical identity
+  $`\partial_v \partial_w u = -R_v R_w \Delta u`, through which $`L^p` bounds for the Riesz
+  transforms give the Calderón–Zygmund estimate $`\|D^2 u\|_p \le C \|\Delta u\|_p`.
+* $`\sum_j R_j^2 = -1` and $`\sum_j \|R_j f\|^2 = \|f\|^2` for every orthonormal basis. In dimension
+  one the Hilbert symbol squares to $`-1` off the origin, so its odd powers are the symbol up to
+  sign ({forward}`TauCeti.rieszSymbol_one_pow_of_odd`).
+* By the Mihlin–Hörmander theorem, $`R_v` is bounded in every $`L^p` norm, $`1 < p < \infty`:
+  $`\|R_v f\|_p \le C \|v\| \|f\|_p` with $`C` depending only on $`E` and $`p`.
 
 The Riesz transforms are the basic examples of Calderón–Zygmund operators. Their kernel,
-`c_n ⟪x - y, v⟫ / ‖x - y‖ ^ (n + 1)` with `c_n = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)`, is
-identified in `TauCeti.Analysis.Fourier.RieszTransform.Kernel`.
+$`c_n \langle x - y, v\rangle / \|x - y\|^{n + 1}` with
+$`c_n = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}`, is identified in
+{module -checked}`TauCeti.Analysis.Fourier.RieszTransform.Kernel`.
 
 ## Main declarations
 
-* `TauCeti.rieszSymbol`, `TauCeti.rieszSymbolLp`: the symbol and its class in `L^∞`.
-* `TauCeti.rieszTransform`: the Riesz transform `R_v` on `L²(E, F)`.
-* `TauCeti.norm_rieszTransform`, `TauCeti.adjoint_rieszTransform`: `‖R_v‖ = ‖v‖` and
-  `R_v† = -R_v`.
-* `TauCeti.star_rieszTransform_apply`: `star (R_v f) = R_v (star f)`.
-* `TauCeti.rieszTransform_compL_rieszTransform`: `R_v R_w = -T_{m_{v,w}}`.
-* `TauCeti.sum_rieszTransform_compL_rieszTransform`,
-  `TauCeti.sum_norm_rieszTransform_apply_sq`: `∑ⱼ Rⱼ² = -1` and `∑ⱼ ‖Rⱼ f‖² = ‖f‖²`.
-* `SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_neg_rieszTransform`: `∂_v ∂_w u = -R_v R_w Δu`.
-* `TauCeti.exists_eLpNorm_rieszTransform_le`: the `Lᵖ` bound, `1 < p < ∞`.
+* {forward}`TauCeti.rieszSymbol`, {forward}`TauCeti.rieszSymbolLp`: the symbol and its class in
+  $`L^{\infty}`.
+* {forward}`TauCeti.rieszTransform`: the Riesz transform $`R_v` on $`L^2(E, F)`.
+* {forward}`TauCeti.norm_rieszTransform`, {forward}`TauCeti.adjoint_rieszTransform`:
+  $`\|R_v\| = \|v\|` and $`R_v^\dagger = -R_v`.
+* {forward}`TauCeti.star_rieszTransform_apply`:
+  $`\operatorname{star}(R_v(f)) = R_v(\operatorname{star}(f))`.
+* {forward}`TauCeti.rieszTransform_compL_rieszTransform`: $`R_v R_w = -T_{m_{v,w}}`.
+* {forward}`TauCeti.sum_rieszTransform_compL_rieszTransform`,
+  {forward}`TauCeti.sum_norm_rieszTransform_apply_sq`: $`\sum_j R_j^2 = -1` and
+  $`\sum_j \|R_j f\|^2 = \|f\|^2`.
+* {forward}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_neg_rieszTransform`:
+  $`\partial_v \partial_w u = -R_v R_w \Delta u`.
+* {forward}`TauCeti.exists_eLpNorm_rieszTransform_le`: the $`L^p` bound, $`1 < p < \infty`.
 
 ## References
 
-* M. Riesz, *Sur les fonctions conjuguées*, Math. Z. **27** (1928), 218–244.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* M. Riesz, _Sur les fonctions conjuguées_, Math. Z. *27* (1928), 218–244.
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 5.1.4.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 5.1.4.
 -/
 
 public section
@@ -79,8 +90,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The symbol -/
 
-/-- The symbol `ξ ↦ -i ⟪ξ, v⟫ / ‖ξ‖` of the Riesz transform in the direction `v`. At the origin
-it takes the value `0`. -/
+/-- The symbol $`\xi \mapsto -i \langle \xi, v\rangle / \|\xi\|` of the Riesz transform in the
+direction {lean}`v`. At the origin it takes the value $`0`. -/
 def rieszSymbol (v ξ : E) : ℂ :=
   -Complex.I * ((⟪ξ, v⟫ / ‖ξ‖ : ℝ) : ℂ)
 
@@ -107,7 +118,7 @@ theorem rieszSymbol_smul_left (c : ℝ) (v ξ : E) :
   push_cast
   ring
 
-/-- The symbol is homogeneous of degree `0`. -/
+/-- The symbol is homogeneous of degree $`0`. -/
 @[simp]
 theorem rieszSymbol_smul_right {t : ℝ} (ht : 0 < t) (v ξ : E) :
     rieszSymbol v (t • ξ) = rieszSymbol v ξ := by
@@ -119,7 +130,7 @@ theorem rieszSymbol_smul_right {t : ℝ} (ht : 0 < t) (v ξ : E) :
 theorem rieszSymbol_neg_right (v ξ : E) : rieszSymbol v (-ξ) = -rieszSymbol v ξ := by
   simp [rieszSymbol, neg_div]
 
-/-- The symbol is bounded by `‖v‖`, by the Cauchy–Schwarz inequality. -/
+/-- The symbol is bounded by $`\|v\|`, by the Cauchy–Schwarz inequality. -/
 theorem norm_rieszSymbol_le (v ξ : E) : ‖rieszSymbol v ξ‖ ≤ ‖v‖ := by
   rw [rieszSymbol, norm_mul, norm_neg, Complex.norm_I, one_mul, Complex.norm_real,
     Real.norm_eq_abs, abs_div, abs_norm]
@@ -128,7 +139,7 @@ theorem norm_rieszSymbol_le (v ξ : E) : ‖rieszSymbol v ξ‖ ≤ ‖v‖ := b
   · rw [div_le_iff₀ (norm_pos_iff.2 hξ), mul_comm]
     exact abs_real_inner_le_norm _ _
 
-/-- In the direction `ξ = v` the symbol attains its bound `‖v‖`. -/
+/-- In the direction $`\xi = v` the symbol attains its bound $`\|v\|`. -/
 @[simp]
 theorem norm_rieszSymbol_self (v : E) : ‖rieszSymbol v v‖ = ‖v‖ := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -140,15 +151,17 @@ theorem norm_rieszSymbol_self (v : E) : ‖rieszSymbol v v‖ = ‖v‖ := by
 theorem star_rieszSymbol (v ξ : E) : star (rieszSymbol v ξ) = -rieszSymbol v ξ := by
   simp [rieszSymbol]
 
-/-- The product of two Riesz symbols is minus the Hessian symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²`. -/
+/-- The product of two Riesz symbols is minus the Hessian symbol
+$`\langle \xi, v\rangle \langle \xi, w\rangle / \|\xi\|^2`. -/
 theorem rieszSymbol_mul_rieszSymbol (v w ξ : E) :
     rieszSymbol v ξ * rieszSymbol w ξ = -hessianSymbol v w ξ := by
   have hI : -Complex.I * -Complex.I = -1 := by simp
   rw [rieszSymbol, rieszSymbol, hessianSymbol_apply, mul_mul_mul_comm, hI, ← Complex.ofReal_mul,
     div_mul_div_comm, ← sq, neg_one_mul]
 
-/-- On the line, an odd power of the Hilbert symbol `-i sgn t` is the symbol itself up to the
-sign `(-1) ^ (k / 2)`: its square is `-1` off the origin, and it vanishes at the origin. -/
+/-- On the line, an odd power of the Hilbert symbol $`-i \operatorname{sgn}(t)` is the symbol itself
+up to the sign $`(-1)^{k / 2}`: its square is $`-1` off the origin, and it vanishes at the origin.
+-/
 theorem rieszSymbol_one_pow_of_odd {k : ℕ} (hk : Odd k) (t : ℝ) :
     rieszSymbol (1 : ℝ) t ^ k = (-1) ^ (k / 2) * rieszSymbol (1 : ℝ) t := by
   obtain ⟨j, rfl⟩ := hk
@@ -157,8 +170,8 @@ theorem rieszSymbol_one_pow_of_odd {k : ℕ} (hk : Odd k) (t : ℝ) :
   · simp
   · simp [hessianSymbol_apply, ← sq, ht]
 
-/-- For an orthonormal basis `eⱼ`, the squares of the symbols `-i ξⱼ / ‖ξ‖` sum to `-1` away
-from the origin. -/
+/-- For an orthonormal basis $`e_j`, the squares of the symbols $`-i \xi_j / \|\xi\|` sum to $`-1`
+away from the origin. -/
 theorem sum_rieszSymbol_mul_rieszSymbol {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {ξ : E} (hξ : ξ ≠ 0) : ∑ i, rieszSymbol (b i) ξ * rieszSymbol (b i) ξ = -1 := by
   simp only [rieszSymbol_mul_rieszSymbol, Finset.sum_neg_distrib, sum_hessianSymbol_self b hξ]
@@ -185,7 +198,8 @@ theorem memLp_rieszSymbol [OpensMeasurableSpace E] (v : E) (μ : Measure E) :
 
 variable [BorelSpace E] [FiniteDimensional ℝ E]
 
-/-- The symbol `ξ ↦ -i ⟪ξ, v⟫ / ‖ξ‖` of the Riesz transform, as an element of `L^∞`. -/
+/-- The symbol $`\xi \mapsto -i \langle \xi, v\rangle / \|\xi\|` of the Riesz transform, as an
+element of $`L^{\infty}`. -/
 def rieszSymbolLp (v : E) : Lp ℂ ∞ (volume : Measure E) :=
   (memLp_rieszSymbol v volume).toLp _
 
@@ -220,8 +234,8 @@ theorem star_rieszSymbolLp (v : E) : star (rieszSymbolLp v) = -rieszSymbolLp v :
     coeFn_rieszSymbolLp v] with ξ hstar hneg hξ
   rw [hstar, hneg, Pi.star_apply, Pi.neg_apply, hξ, star_rieszSymbol]
 
-/-- The product of the Riesz symbols in the directions `v` and `w` is minus the symbol of
-`∂_v ∂_w Δ⁻¹`. -/
+/-- The product of the Riesz symbols in the directions {lean}`v` and {lean}`w` is minus the symbol
+of $`\partial_v \partial_w \Delta^{-1}`. -/
 theorem rieszSymbolLp_smul_rieszSymbolLp (v w : E) :
     (rieszSymbolLp v • rieszSymbolLp w : Lp ℂ ∞ (volume : Measure E)) = -hessianSymbolLp v w := by
   apply Lp.ext
@@ -230,14 +244,14 @@ theorem rieszSymbolLp_smul_rieszSymbolLp (v w : E) :
     coeFn_hessianSymbolLp v w] with ξ h₁ h₂ h₃ h₄ h₅
   rw [h₁, h₂, Pi.smul_apply', Pi.neg_apply, h₃, h₄, h₅, smul_eq_mul, rieszSymbol_mul_rieszSymbol]
 
-/-- The `L^∞` norm of the Riesz symbol is at most `‖v‖`. -/
+/-- The $`L^{\infty}` norm of the Riesz symbol is at most $`\|v\|`. -/
 theorem norm_rieszSymbolLp_le (v : E) : ‖rieszSymbolLp v‖ ≤ ‖v‖ := by
   refine Lp.norm_le_of_ae_bound_top (norm_nonneg v) ?_
   filter_upwards [coeFn_rieszSymbolLp v] with ξ hξ
   rw [hξ]
   exact norm_rieszSymbol_le v ξ
 
-/-- The `L^∞` norm of the Riesz symbol is exactly `‖v‖`. -/
+/-- The $`L^{\infty}` norm of the Riesz symbol is exactly $`\|v\|`. -/
 @[simp]
 theorem norm_rieszSymbolLp (v : E) : ‖rieszSymbolLp v‖ = ‖v‖ := by
   refine (norm_rieszSymbolLp_le v).antisymm ?_
@@ -247,13 +261,13 @@ theorem norm_rieszSymbolLp (v : E) : ‖rieszSymbolLp v‖ = ‖v‖ := by
   simpa using Lp.norm_le_norm_top_of_ae_eq_of_continuousAt (coeFn_rieszSymbolLp v)
     ((contDiffOn_rieszSymbol v).continuousOn.continuousAt (isOpen_compl_singleton.mem_nhds hv))
 
-/-! ### The Riesz transform on `L²` -/
+/-! ### The Riesz transform on $`L^2` -/
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
 variable (F) in
-/-- The **Riesz transform** `R_v` in the direction `v`: the Fourier multiplier on `L²(E, F)` with
-symbol `-i ⟪ξ, v⟫ / ‖ξ‖`. -/
+/-- The *Riesz transform* $`R_v` in the direction {lean}`v`: the Fourier multiplier on $`L^2(E, F)`
+with symbol $`-i \langle \xi, v\rangle / \|\xi\|`. -/
 def rieszTransform (v : E) : Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   Lp.fourierMultiplierCLM F (rieszSymbolLp v)
 
@@ -280,8 +294,8 @@ theorem rieszTransform_smul (c : ℝ) (v : E) :
   rw [rieszTransform, rieszSymbolLp_smul, Lp.fourierMultiplierCLM_smul]
   rfl
 
-/-- The Riesz transform in the direction `v` is the combination `∑ⱼ ⟪v, eⱼ⟫ Rⱼ` of the Riesz
-transforms along an orthonormal basis. -/
+/-- The Riesz transform in the direction {lean}`v` is the combination
+$`\sum_j \langle v, e_j\rangle R_j` of the Riesz transforms along an orthonormal basis. -/
 theorem rieszTransform_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) (v : E) :
     rieszTransform F v = ∑ i, (⟪b i, v⟫ : ℂ) • rieszTransform F (b i) := by
   classical
@@ -292,27 +306,27 @@ theorem rieszTransform_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι
     rw [Finset.sum_insert hi, rieszTransform_add, rieszTransform_smul, ih,
       Finset.sum_insert hi]
 
-/-- **Plancherel bound** for the Riesz transform: `‖R_v‖ ≤ ‖v‖`. -/
+/-- *Plancherel bound* for the Riesz transform: $`\|R_v\| \le \|v\|`. -/
 theorem norm_rieszTransform_le (v : E) : ‖rieszTransform (E := E) F v‖ ≤ ‖v‖ :=
   (Lp.norm_fourierMultiplierCLM_le _).trans (norm_rieszSymbolLp_le v)
 
-/-- The Riesz transform in the direction `v` has operator norm exactly `‖v‖` on `L²(E, F)` for
-nonzero `F`. In particular the classical Riesz transforms `Rⱼ = R_{eⱼ}` along an orthonormal basis
-have norm `1`. -/
+/-- The Riesz transform in the direction {lean}`v` has operator norm exactly $`\|v\|` on
+$`L^2(E, F)` for nonzero {lean}`F`. In particular the classical Riesz transforms $`R_j = R_{e_j}`
+along an orthonormal basis have norm $`1`. -/
 @[simp]
 theorem norm_rieszTransform [Nontrivial F] (v : E) : ‖rieszTransform (E := E) F v‖ = ‖v‖ := by
   rw [rieszTransform_def, Lp.norm_fourierMultiplierCLM, norm_rieszSymbolLp]
 
-/-- The Riesz transform is skew-adjoint: `R_v† = -R_v`. -/
+/-- The Riesz transform is skew-adjoint: $`R_v^\dagger = -R_v`. -/
 theorem adjoint_rieszTransform (v : E) :
     ContinuousLinearMap.adjoint (rieszTransform (E := E) F v) = -rieszTransform F v := by
   rw [rieszTransform, Lp.adjoint_fourierMultiplierCLM, star_rieszSymbolLp, ← neg_one_smul ℂ,
     Lp.fourierMultiplierCLM_smul]
   exact neg_one_smul ℂ _
 
-/-- **The Riesz transform is a real operator**: it commutes with every conjugate-linear isometric
-involution `star` of the values. For `F = ℂ` this is complex conjugation, so the Riesz transform
-maps real functions to real functions. -/
+/-- *The Riesz transform is a real operator*: it commutes with every conjugate-linear isometric
+involution {name}`star` of the values. For $`F = \mathbb{C}` this is complex conjugation, so the
+Riesz transform maps real functions to real functions. -/
 @[simp]
 theorem star_rieszTransform_apply [StarAddMonoid F] [NormedStarGroup F] [StarModule ℂ F] (v : E)
     (f : Lp F 2 (volume : Measure E)) :
@@ -322,8 +336,9 @@ theorem star_rieszTransform_apply [StarAddMonoid F] [NormedStarGroup F] [StarMod
     volume).quasiMeasurePreserving.ae (coeFn_rieszSymbolLp v)] with ξ h₁ h₂
   rw [h₁, h₂, rieszSymbol_neg_right, map_neg, starRingEnd_apply, star_rieszSymbol, neg_neg]
 
-/-- The composition of two Riesz transforms is minus the Hessian multiplier: `R_v R_w` is the
-Fourier multiplier `-∂_v ∂_w Δ⁻¹` with symbol `-⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²`. -/
+/-- The composition of two Riesz transforms is minus the Hessian multiplier: $`R_v R_w` is the
+Fourier multiplier $`-\partial_v \partial_w \Delta^{-1}` with symbol
+$`-\langle \xi, v\rangle \langle \xi, w\rangle / \|\xi\|^2`. -/
 theorem rieszTransform_compL_rieszTransform (v w : E) :
     rieszTransform F v ∘L rieszTransform F w =
       -Lp.fourierMultiplierCLM F (hessianSymbolLp v w) := by
@@ -338,7 +353,7 @@ theorem rieszTransform_rieszTransform_apply (v w : E) (f : Lp F 2 (volume : Meas
   rw [← ContinuousLinearMap.comp_apply, rieszTransform_compL_rieszTransform]
   rfl
 
-/-- For an orthonormal basis `eⱼ`, the squares of the Riesz transforms `Rⱼ` sum to `-1`. -/
+/-- For an orthonormal basis $`e_j`, the squares of the Riesz transforms $`R_j` sum to $`-1`. -/
 theorem sum_rieszTransform_compL_rieszTransform [Nontrivial E] {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) :
     ∑ i, rieszTransform F (b i) ∘L rieszTransform F (b i) =
@@ -360,8 +375,8 @@ theorem sum_rieszTransform_compL_rieszTransform [Nontrivial E] {ι : Type*} [Fin
   simp_rw [h₂]
   exact sum_hessianSymbol_self b hξ
 
-/-- For an orthonormal basis `eⱼ`, the Riesz transforms `Rⱼ` split the `L²` norm:
-`∑ⱼ ‖Rⱼ f‖² = ‖f‖²`. -/
+/-- For an orthonormal basis $`e_j`, the Riesz transforms $`R_j` split the $`L^2` norm:
+$`\sum_j \|R_j f\|^2 = \|f\|^2`. -/
 theorem sum_norm_rieszTransform_apply_sq [Nontrivial E] {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ E) (f : Lp F 2 (volume : Measure E)) :
     ∑ i, ‖rieszTransform F (b i) f‖ ^ 2 = ‖f‖ ^ 2 := by
@@ -375,8 +390,8 @@ theorem sum_norm_rieszTransform_apply_sq [Nontrivial E] {ι : Type*} [Fintype ι
   simp_rw [h, Finset.sum_neg_distrib, ← map_sum, ← inner_sum, hsum, inner_neg_right, map_neg,
     neg_neg, @norm_sq_eq_re_inner ℂ]
 
-/-- The **Mihlin–Hörmander bound** for the Riesz transforms: for `1 < p < ∞` there is a constant
-`C` with `‖R_v f‖_p ≤ C ‖v‖ ‖f‖_p` for every direction `v` and every `f ∈ L²`. -/
+/-- The *Mihlin–Hörmander bound* for the Riesz transforms: for $`1 < p < \infty` there is a constant
+$`C` with $`\|R_v f\|_p \le C \|v\| \|f\|_p` for every direction $`v` and every $`f \in L^2`. -/
 theorem exists_eLpNorm_rieszTransform_le [Nontrivial E] {p : ℝ≥0∞} (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ (v : E) (f : Lp F 2 (volume : Measure E)),
@@ -425,7 +440,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [CompleteSpace F]
 
 /-- On Schwartz functions, the second directional derivatives are given by the Laplacian and two
-Riesz transforms: `∂_v ∂_w u = -R_v R_w Δu` in `L²`. -/
+Riesz transforms: $`\partial_v \partial_w u = -R_v R_w \Delta u` in $`L^2`. -/
 theorem toLp_lineDerivOp_lineDerivOp_eq_neg_rieszTransform (u : 𝓢(E, F)) (v w : E) :
     (∂_{v} (∂_{w} u)).toLp 2 = -rieszTransform F v (rieszTransform F w ((Δ u).toLp 2)) := by
   rw [rieszTransform_rieszTransform_apply, neg_neg,

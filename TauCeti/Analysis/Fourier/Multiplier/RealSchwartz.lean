@@ -13,6 +13,8 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import TauCeti.Analysis.Fourier.Multiplier.Density
 import TauCeti.Analysis.Fourier.Multiplier.Extension
 
+set_option doc.verso true
+
 /-!
 # Real Schwartz tests for scalar Fourier multipliers
 
@@ -25,12 +27,12 @@ The tests use the real isometric inclusion into the Gaussian complexification to
 Fourier formula. They therefore require no Fourier transform on a real Banach space. Gaussian
 averaging preserves the operator norm, and decomposition into real and imaginary Schwartz
 functions passes the formula to complex inputs without a loss in the constant. The construction
-uses `ContinuousLinearMap.gaussianComplexify`, and the passage to the full core uses
-`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_schwartzMap`.
+uses {name}`ContinuousLinearMap.gaussianComplexify`, and the passage to the full core uses
+{name}`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_schwartzMap`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 2.1 and 5.2–5.3.
 -/
 
@@ -186,7 +188,7 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (p ≠ ∞)] {m : V → ℂ} {C : ℝ≥0}
 
 /-- For a conjugate-symmetric scalar symbol, real Schwartz realizations characterize
-exactly the admissible Gaussian multiplier bounds. The endpoint `p = 1` is included. -/
+exactly the admissible Gaussian multiplier bounds. The endpoint $`p = 1` is included. -/
 theorem fourierMultiplierBound_iff_exists_real_schwartz
     (hm : IsFourierSymbol volume
       (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ (GaussianComplexification p X)))

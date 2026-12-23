@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.Pontryagin.Measure
 public import Mathlib.MeasureTheory.Measure.Tight
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 
+set_option doc.verso true
+
 /-!
 # Continuity of the Fourier–Stieltjes transform on a Pontryagin dual
 
@@ -20,7 +22,7 @@ A compact set carries almost all of the measure; character evaluation is uniform
 there near each fixed monoid element, while the complement contributes at most its small mass.
 
 This is the standard compact truncation argument for Fourier–Stieltjes transforms; see
-G. B. Folland, *A Course in Abstract Harmonic Analysis*, Chapter 4.
+G. B. Folland, _A Course in Abstract Harmonic Analysis_, Chapter 4.
 -/
 
 public section
@@ -35,9 +37,10 @@ variable {G : Type*} [AddMonoid G] [TopologicalSpace G] [WeaklyLocallyCompactSpa
   [OpensMeasurableSpace (PontryaginDual (Multiplicative G))]
 
 omit [WeaklyLocallyCompactSpace G] in
-/-- Splitting the integral over a compact set `K` and its complement: the transform values at `x`
-and `g` differ by less than `ε` when the characters are `δ`-close on `K` with
-`δ * μ(K) ≤ ε / 4`, and `K` carries all but `ε / 8` of the mass. -/
+/-- Splitting the integral over a compact set {lean}`K` and its complement: the transform values at
+{lean}`x` and {lean}`g` differ by less than {lean}`ε` when the characters are {lean}`δ`-close on
+{lean}`K` with $`\delta \cdot \mu(K) \le \varepsilon / 4`, and {lean}`K` carries all but
+$`\varepsilon / 8` of the mass. -/
 private theorem norm_transform_sub_lt (μ : FiniteMeasure (PontryaginDual (Multiplicative G)))
     {K : Set (PontryaginDual (Multiplicative G))} (hKmeas : MeasurableSet K) {x g : G} {δ ε : ℝ}
     (hx : ∀ χ ∈ K, ‖(χ (Multiplicative.ofAdd x) : ℂ) - (χ (Multiplicative.ofAdd g) : ℂ)‖ ≤ δ)

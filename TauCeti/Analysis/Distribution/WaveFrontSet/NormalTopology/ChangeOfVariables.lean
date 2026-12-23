@@ -17,75 +17,87 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Fourier.NonstationaryPhase.Basic
 import TauCeti.Analysis.LocallyConvex.DominatedSeries
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of changes of variables in the normal topology
 
-Let `e` be a smooth change of variables of a finite-dimensional real inner product space `E`: a
-smooth open partial homeomorphism with smooth inverse. A complex distribution `T` on an open set
-`Ω` pulls back along `e` to the distribution `e^* T` on an open subset `U` of the source of `e`
-mapped into `Ω` (`Distribution.compCLMOfOpenPartialHomeomorph`), and covectors pull back by the
-transpose of the derivative (`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`). So for a
-fixed set `Γ`, the distributions with wave front set in `Γ` are all sent into the fixed set
+Let $`e` be a smooth change of variables of a finite-dimensional real inner product space $`E`: a
+smooth open partial homeomorphism with smooth inverse. A complex distribution $`T` on an open set
+$`\Omega` pulls back along $`e` to the distribution $`e^* T` on an open subset $`U` of the source of
+$`e` mapped into $`\Omega` ({name}`Distribution.compCLMOfOpenPartialHomeomorph`), and covectors pull
+back by the transpose of the derivative
+({name}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`). So for a fixed set $`\Gamma`,
+the distributions with wave front set in $`\Gamma` are all sent into the fixed set
 
-`e^* Γ = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ Γ}` (`TauCeti.covectorPullback`)
+$`e^* \Gamma = \{(x, De(x)^{\top} \eta) \mid x \in U, (e(x), \eta) \in \Gamma\}`
+({name}`TauCeti.covectorPullback`)
 
-(`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph_subset`). This file proves that for a
-closed cone `Γ` of nonzero covectors over `Ω` the pullback is continuous for the normal topologies
-of Hörmander's spaces (`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`):
+({name}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph_subset`). This file proves that for
+a closed cone $`\Gamma` of nonzero covectors over $`\Omega` the pullback is continuous for the
+normal topologies of Hörmander's spaces
+({forward}`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`):
 
-`e^* : 𝓓'_Γ(Ω) →L[ℂ] 𝓓'_{e^* Γ}(U)`.
+$`e^*`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(\Omega)` to
+$`\mathcal{D}'_{e^* \Gamma}(U)`.
 
 This is the invariance of the normal topology under changes of coordinates, which makes the spaces
-`𝓓'_Γ` and their topology well defined on manifolds, and it is the change-of-variables step of the
-pullback along a smooth map.
+$`\mathcal{D}'_{\Gamma}` and their topology well defined on manifolds, and it is the
+change-of-variables step of the pullback along a smooth map.
 
 ## The estimates
 
-Continuity into `𝓓'(U)` is that of the pullback itself. Let `‖·‖_{φ,V,N}` be a seminorm of the
-target. Since the localized Fourier transform is additive in the cutoff, a partition of unity
-reduces it to cutoffs `ψ` supported near a point `x₀` of `supp φ`. With `P = De(x₀)ᵀ`, the
-closed cone `Γ` contains no covector over a neighbourhood of `e x₀` in a direction of the closed
-cone `A = {η | dist (P η, V) ≤ ε ‖η‖}` for small `ε > 0`, by compactness.
-Take a cutoff `χ` equal to one near `e x₀`, supported there, in a compact set meeting none of its
-nonzero translates by a lattice `L`. The localized Fourier transform of `e^* T` is the lattice
-series
+Continuity into $`\mathcal{D}'(U)` is that of the pullback itself. Let $`\|\cdot\|_{\varphi,V,N}` be
+a seminorm of the target. Since the localized Fourier transform is additive in the cutoff, a
+partition of unity reduces it to cutoffs $`\psi` supported near a point $`x_0` of
+$`\operatorname{supp}(\varphi)`. With $`P = De(x_0)^{\top}`, the closed cone $`\Gamma` contains no
+covector over a neighbourhood of $`e x_0` in a direction of the closed cone
+$`A = \{\eta \mid \operatorname{dist}(P(\eta), V) \le \varepsilon \|\eta\|\}` for small
+$`\varepsilon > 0`, by compactness. Take a cutoff $`\chi` equal to one near $`e x_0`, supported
+there, in a compact set meeting none of its nonzero translates by a lattice $`L`. The localized
+Fourier transform of $`e^* T` is the lattice series
 
-`e^* T (ψ e_ξ) = ∑ m, (covolume L)⁻¹ a(ξ, m) T (χ e_(-m))`,
+$`e^* T(\psi e_\xi) = \sum_m (\operatorname{covolume}(L))^{-1} a(\xi, m) T(\chi e_{-m})`,
 
-`a(ξ, m) = ∫ ψ(x) 𝐞(⟪e x, -m⟫ - ⟪x, ξ⟫) dx`
+$`a(\xi, m) = \int \psi(x) \mathbf{e}(\langle e(x), -m\rangle - \langle x, \xi\rangle) \, dx`
 
-(`Distribution.hasSum_localFourier_compCLMOfOpenPartialHomeomorph`). The phase of `a(ξ, m)` has
-gradient `-(De(x)ᵀ m + ξ)`. When `ψ` is supported where `De(x)ᵀ` is close to `P`, this gradient is
-comparable to `‖m‖ + ‖ξ‖` for `ξ ∈ V` and `-m ∉ A`, and also whenever `‖ξ‖` is large compared with
-`‖m‖`; there `a(ξ, m)` decays faster than every power of `1 + ‖m‖ + ‖ξ‖` by non-stationary
-phase (`TauCeti.exists_one_add_norm_add_norm_pow_mul_norm_integral_mul_fourierChar_le`). Hence:
+({name}`Distribution.hasSum_localFourier_compCLMOfOpenPartialHomeomorph`). The phase of $`a(\xi, m)`
+has gradient $`-(De(x)^{\top} m + \xi)`. When $`\psi` is supported where $`De(x)^{\top}` is close to
+$`P`, this gradient is comparable to $`\|m\| + \|\xi\|` for $`\xi \in V` and $`-m \notin A`, and
+also whenever $`\|\xi\|` is large compared with $`\|m\|`; there $`a(\xi, m)` decays faster than
+every power of $`1 + \|m\| + \|\xi\|` by non-stationary phase
+({name}`TauCeti.exists_one_add_norm_add_norm_pow_mul_norm_integral_mul_fourierChar_le`). Hence:
 
-* the terms with `-m ∈ A` are controlled by the seminorms `‖T‖_{χ,A,M}` of the source, since
-  `(1 + ‖ξ‖) ^ N ‖a(ξ, m)‖ ≤ C (1 + ‖m‖) ^ N` for all `ξ` and `m`;
-* the terms with `-m ∉ A` sum to the pairing of `T` with the single test function
-  `∑ m, (covolume L)⁻¹ a(ξ, m) χ e_(-m)` over these `m`. Weighted by `(1 + ‖ξ‖) ^ N`, these test
-  functions depend continuously on `ξ ∈ V` and tend to zero at infinity, so together with `0` they
-  form a compact set, on which `T` is bounded by a continuous seminorm of `𝓓'_Γ(Ω)`.
+* the terms with $`-m \in A` are controlled by the seminorms $`\|T\|_{\chi,A,M}` of the source,
+  since $`(1 + \|\xi\|)^N \|a(\xi, m)\| \le C (1 + \|m\|)^N` for all $`\xi` and $`m`;
+* the terms with $`-m \notin A` sum to the pairing of $`T` with the single test function
+  $`\sum_m (\operatorname{covolume}(L))^{-1} a(\xi, m) \chi e_{-m}` over these $`m`. Weighted by
+  $`(1 + \|\xi\|)^N`, these test functions depend continuously on $`\xi \in V` and tend to zero at
+  infinity, so together with $`0` they form a compact set, on which $`T` is bounded by a continuous
+  seminorm of $`\mathcal{D}'_{\Gamma}(\Omega)`.
 
 This good/bad splitting of the lattice series and the compactness argument follow the proof of
-`TauCeti.WaveFrontSpace.pullbackInlCLM` (`NormalTopology/Pullback.lean`), with the coefficients
-`a(ξ, m)` in place of `𝓕 ψ (ξ + m.fst)`; the domination and compactness of the weighted lattice
-series are shared with it
-(`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`).
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.Pullback")}`TauCeti.WaveFrontSpace.pullbackInlCLM`
+({module -checked}`TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.Pullback`), with the
+coefficients $`a(\xi, m)` in place of $`\mathcal{F}\psi(\xi + m.\mathrm{fst})`; the domination
+and compactness of the weighted lattice series are shared with it
+({name}`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`).
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`: the pullback
-  `e^* : 𝓓'_Γ(Ω) →L[ℂ] 𝓓'_{e^* Γ}(U)`, continuous in the normal topologies.
-* `TauCeti.WaveFrontSpace.toDistribution_compCLMOfOpenPartialHomeomorph`: it is
-  `Distribution.compCLMOfOpenPartialHomeomorph`.
+* {forward}`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`: the pullback
+  $`e^* : \mathcal{D}'_{\Gamma}(\Omega) \to \mathcal{D}'_{e^* \Gamma}(U)`, a
+  $`\mathbb{C}`-linear map continuous in the normal topologies.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_compCLMOfOpenPartialHomeomorph`: it is
+  {name}`Distribution.compCLMOfOpenPartialHomeomorph`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4 (the wave front set of a pullback and its sequential continuity on
-  `𝓓'_Γ`) and Theorem 7.7.1 (non-stationary phase).
+  $`\mathcal{D}'_{\Gamma}`) and Theorem 7.7.1 (non-stationary phase).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
   (2016), arXiv:1409.7662v2, §§3–5 (the normal topology and the continuity of pullbacks in it).
@@ -103,12 +115,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti
 
-/-! ### The cone `A` of the source seminorms -/
+/-! ### The cone $`A` of the source seminorms -/
 
 section Cone
 
-/-- The closed cone `{η | dist (P η, V) ≤ ε ‖η‖}` of the frequencies whose image under `P` lies
-within relative distance `ε` of `V`. -/
+/-- The closed cone $`\{\eta \mid \operatorname{dist}(P(\eta), V) \le \varepsilon \|\eta\|\}` of the
+frequencies whose image under {lean}`P` lies within relative distance {lean}`ε` of {lean}`V`. -/
 private def nearCone (P : E →L[ℝ] E) (V : Set E) (ε : ℝ) : Set E :=
   {η | infDist (P η) V ≤ ε * ‖η‖}
 
@@ -127,11 +139,14 @@ private theorem smul_mem_nearCone (P : E →L[ℝ] E) {V : Set E}
     _ ≤ t * (ε * ‖η‖) := by gcongr
     _ = ε * (t * ‖η‖) := by ring
 
-/-- Since `Γ` is a closed cone of nonzero covectors over `Ω`, if no covector `η` of `Γ` over `y₀`
-has `P η` in the closed cone `V`, then no covector of `Γ` over a neighbourhood of `y₀` lies in the
-cone `{η | dist (P η, V) ≤ ε ‖η‖}`, for small `ε > 0`. The function
-`max (dist (y, y₀), dist (P η, V))` is positive on the compact set of unit covectors of `Γ` over
-a closed ball around `y₀`, so it is bounded below there by some `κ > 0`. -/
+/-- Since {lean}`Γ` is a closed cone of nonzero covectors over {lean}`Ω`, if no covector $`\eta` of
+{lean}`Γ` over {lean}`y₀` has $`P \eta` in the closed cone {lean}`V`, then no covector of {lean}`Γ`
+over a neighbourhood of {lean}`y₀` lies in the cone
+$`\{\eta \mid \operatorname{dist}(P(\eta), V) \le \varepsilon \|\eta\|\}`, for small
+$`\varepsilon > 0`. The function
+$`\max(\operatorname{dist}(y, y_0), \operatorname{dist}(P(\eta), V))` is positive on the compact set
+of unit covectors of {lean}`Γ` over a closed ball around {lean}`y₀`, so it is bounded below there by
+some $`\kappa > 0`. -/
 private theorem exists_forall_notMem_of_infDist_le {Ω : Opens E} {Γ : Set (E × E)}
     (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -193,8 +208,10 @@ section Coefficient
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- The coefficient `a(ξ, m) = ∫ ψ(x) 𝐞(-(⟪g x, m⟫ + ⟪x, ξ⟫)) dx` of the lattice series of the
-pullback, for a smooth map `g` agreeing with the change of variables on the support of `ψ`. -/
+/-- The coefficient
+$`a(\xi, m) = \int \psi(x) \mathbf{e}(-(\langle g(x), m\rangle + \langle x, \xi\rangle)) \, dx` of
+the lattice series of the pullback, for a smooth map {lean}`g` agreeing with the change of variables
+on the support of {lean}`ψ`. -/
 private def coeff (ψ : E → ℂ) (g : E → E) (ξ m : E) : ℂ :=
   ∫ x, ψ x * 𝐞 (-(⟪g x, m⟫ + ⟪x, ξ⟫))
 
@@ -202,7 +219,7 @@ private theorem norm_coeff_le (ψ : E → ℂ) (g : E → E) (ξ m : E) :
     ‖coeff ψ g ξ m‖ ≤ ∫ x, ‖ψ x‖ :=
   (norm_integral_le_integral_norm _).trans_eq (by simp)
 
-/-- The coefficients depend continuously on the frequency `ξ`. -/
+/-- The coefficients depend continuously on the frequency $`\xi`. -/
 private theorem continuous_coeff {ψ : E → ℂ} (hψ : Continuous ψ) (hψc : HasCompactSupport ψ)
     {g : E → E} (hg : Continuous g) (m : E) : Continuous fun ξ ↦ coeff ψ g ξ m := by
   refine continuous_of_dominated (bound := fun x ↦ ‖ψ x‖) (fun ξ ↦ ?_) (fun ξ ↦ ?_)
@@ -213,11 +230,13 @@ private theorem continuous_coeff {ψ : E → ℂ} (hψ : Continuous ψ) (hψc : 
   · exact continuous_const.mul (Real.continuous_fourierChar.comp
       ((continuous_const.add (continuous_const.inner continuous_id)).neg)).subtypeVal
 
-/-- **The coefficients off the cone, and at large frequencies.** Let `De(x)ᵀ = Dg(x)ᵀ` stay within
-`ε / 2` of `P` and below `M₁ ≥ 1` in norm on the support of `ψ`. If `ξ ∈ V` and `-m` lies outside
-the cone `{η | dist (P η, V) ≤ ε ‖η‖}`, or if `2 M₁ ‖m‖ ≤ ‖ξ‖`, the gradient `Dg(x)ᵀ m + ξ` of the
-phase of `a(ξ, m)` is comparable to `‖m‖ + ‖ξ‖`, so `a(ξ, m)` decays faster than every power of
-`1 + ‖m‖ + ‖ξ‖`. -/
+/-- *The coefficients off the cone, and at large frequencies.* Let $`De(x)^{\top} = Dg(x)^{\top}`
+stay within $`\varepsilon / 2` of {lean}`P` and below $`M_1 \ge 1` in norm on the support of
+{lean}`ψ`. If $`\xi \in V` and $`-m` lies outside the cone
+$`\{\eta \mid \operatorname{dist}(P(\eta), V) \le \varepsilon \|\eta\|\}`, or if
+$`2 M_1 \|m\| \le \|\xi\|`, the gradient $`Dg(x)^{\top} m + \xi` of the phase of $`a(\xi, m)` is
+comparable to $`\|m\| + \|\xi\|`, so $`a(\xi, m)` decays faster than every power of
+$`1 + \|m\| + \|\xi\|`. -/
 private theorem exists_one_add_norm_pow_mul_norm_coeff_le {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) {g : E → E} (hg : ContDiff ℝ ∞ g) {P : E →L[ℝ] E} {V : Set E}
     {ε M₁ : ℝ} (hε : 0 < ε) (hM₁ : 1 ≤ M₁)
@@ -271,9 +290,10 @@ private theorem exists_one_add_norm_pow_mul_norm_coeff_le {ψ : E → ℂ} (hψ 
     calc c * (‖m‖ + ‖ξ‖) ≤ 1 / 3 * (‖m‖ + ‖ξ‖) := by gcongr; exact min_le_left _ _
       _ ≤ s := by nlinarith
 
-/-- **The coefficients at all frequencies.** Under the hypotheses of
-`exists_one_add_norm_pow_mul_norm_coeff_le`, `(1 + ‖ξ‖) ^ N ‖a(ξ, m)‖ ≤ C (1 + ‖m‖) ^ N` for all
-`ξ` and `m`: when `‖ξ‖ < 2 M₁ ‖m‖` the weight `1 + ‖ξ‖` is at most `(1 + 2 M₁) (1 + ‖m‖)`, and
+/-- *The coefficients at all frequencies.* Under the hypotheses of
+{name}`exists_one_add_norm_pow_mul_norm_coeff_le`,
+$`(1 + \|\xi\|)^N \|a(\xi, m)\| \le C (1 + \|m\|)^N` for all $`\xi` and $`m`: when
+$`\|\xi\| < 2 M_1 \|m\|` the weight $`1 + \|\xi\|` is at most $`(1 + 2 M_1) (1 + \|m\|)`, and
 otherwise the phase is non-stationary. -/
 private theorem exists_one_add_norm_pow_mul_norm_coeff_le_mul {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) {g : E → E} (hg : ContDiff ℝ ∞ g) {P : E →L[ℝ] E}
@@ -304,24 +324,27 @@ end Coefficient
 
 /-! ### The terms of the lattice series off the cone
 
-The coefficients off the cone, `badCoeff`, adapt the private helper of the same name in
-`NormalTopology/Pullback.lean` to coefficients `a(ξ, m)` that are not translates of one function.
-The domination and compactness of their weighted lattice series are the shared
-`ContDiffMapSupportedIn.exists_summable_one_add_pow_mul_norm_mul_seminorm_modulate_le` and
-`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`. -/
+The coefficients off the cone, {forward}`TauCeti.badCoeff`, adapt the private helper of the same
+name in {module -checked}`TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.Pullback` to
+coefficients $`a(\xi, m)` that are not translates of one function. The domination and compactness of
+their weighted lattice series are the shared
+{name}`ContDiffMapSupportedIn.exists_summable_one_add_pow_mul_norm_mul_seminorm_modulate_le` and
+{name}`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`. -/
 
 section Series
 
 variable [MeasurableSpace E] [BorelSpace E] {L : Submodule ℤ E}
 
-/-- The coefficients `(covolume L)⁻¹ a(ξ, m)` of the lattice series, for the `m` with `-m ∉ A`. -/
+/-- The coefficients $`(\operatorname{covolume}(L))^{-1} a(\xi, m)` of the lattice series, for the
+{lean}`m` with $`-m \notin A`. -/
 private def badCoeff (L : Submodule ℤ E) (A : Set E) (a : E → E → ℂ) (ξ : E)
     (m : ZLattice.dual L) : ℂ :=
   {m : ZLattice.dual L | -(m : E) ∉ A}.indicator
     (fun m ↦ (ZLattice.covolume L : ℂ)⁻¹ * a ξ m) m
 
-/-- If `a(ξ, m)` decays rapidly in `1 + ‖m‖ + ‖ξ‖` for `ξ ∈ V` and `-m ∉ A`, the coefficients off
-`A` decay rapidly in `1 + ‖ξ‖ + ‖m‖` for `ξ ∈ V` and all `m`. -/
+/-- If $`a(\xi, m)` decays rapidly in $`1 + \|m\| + \|\xi\|` for $`\xi \in V` and $`-m \notin A`,
+the coefficients off {lean}`A` decay rapidly in $`1 + \|\xi\| + \|m\|` for $`\xi \in V` and all
+$`m`. -/
 private theorem exists_one_add_add_pow_mul_norm_badCoeff_le {A V : Set E} {a : E → E → ℂ}
     (ha : ∀ M : ℕ, ∃ C, ∀ m ξ : E, ξ ∈ V → -m ∉ A → (1 + ‖m‖ + ‖ξ‖) ^ M * ‖a ξ m‖ ≤ C) (M : ℕ) :
     ∃ C, ∀ (ξ : V) (m : ZLattice.dual L),
@@ -337,7 +360,7 @@ private theorem exists_one_add_add_pow_mul_norm_badCoeff_le {A V : Set E} {a : E
   gcongr
   exact (hC m ξ ξ.property hm).trans (le_max_left _ _)
 
-/-- The coefficients off `A` depend continuously on `ξ` when `a(ξ, m)` does. -/
+/-- The coefficients off {lean}`A` depend continuously on $`\xi` when $`a(\xi, m)` does. -/
 private theorem continuous_badCoeff {A : Set E} {a : E → E → ℂ}
     (hac : ∀ m, Continuous fun ξ ↦ a ξ m) (m : ZLattice.dual L) :
     Continuous fun ξ ↦ badCoeff L A a ξ m := by
@@ -363,8 +386,8 @@ section Measurable
 variable [MeasurableSpace E] [BorelSpace E]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A term of the lattice series in the cone: if `w ‖a‖ ≤ C₁ (1 + t) ^ N` and
-`(1 + t) ^ (N + q) ‖F‖ ≤ S`, then `c ‖a‖ ‖F‖ ≤ c C₁ S w⁻¹ ((1 + t) ^ q)⁻¹`. -/
+/-- A term of the lattice series in the cone: if $`w \|a\| \le C_1 (1 + t)^N` and
+$`(1 + t)^{N + q} \|F\| \le S`, then $`c \|a\| \|F\| \le c C_1 S w^{-1} ((1 + t)^q)^{-1}`. -/
 private theorem mul_mul_le_of_le {w t α β c C₁ S : ℝ} {N q : ℕ} (hw : 0 < w) (ht : 0 ≤ t)
     (hα : 0 ≤ α) (hβ : 0 ≤ β) (hc : 0 ≤ c) (h1 : w * α ≤ C₁ * (1 + t) ^ N)
     (h2 : (1 + t) ^ (N + q) * β ≤ S) :
@@ -377,9 +400,9 @@ private theorem mul_mul_le_of_le {w t α β c C₁ S : ℝ} {N q : ℕ} (hw : 0 
     _ ≤ c * ((C₁ * (1 + t) ^ N) * S) * (w⁻¹ * ((1 + t) ^ N)⁻¹ * ((1 + t) ^ q)⁻¹) := by gcongr
     _ = c * C₁ * S * w⁻¹ * ((1 + t) ^ q)⁻¹ := by field_simp
 
-/-- **The lattice series of the pullback**, with the coefficients `a(ξ, m)` written with a smooth
-`g` agreeing with `e` on the support of `ψ`
-(`Distribution.hasSum_localFourier_compCLMOfOpenPartialHomeomorph`). -/
+/-- *The lattice series of the pullback*, with the coefficients $`a(\xi, m)` written with a smooth
+{lean}`g` agreeing with {lean}`e` on the support of {lean}`ψ`
+({name}`Distribution.hasSum_localFourier_compCLMOfOpenPartialHomeomorph`). -/
 private theorem hasSum_coeff_mul_localFourier (T : 𝓓'(Ω, ℂ)) {ψ : 𝓓(U, ℂ)} {g : E → E}
     (hge : ∀ x ∈ tsupport ψ, g x = e x) {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω)
     {χ : 𝓓_{K}(E, ℂ)} (hχ : ∀ x ∈ tsupport ψ, χ (e x) = 1) (L : Submodule ℤ E)
@@ -399,8 +422,9 @@ private theorem hasSum_coeff_mul_localFourier (T : 𝓓'(Ω, ℂ)) {ψ : 𝓓(U,
   congr 3
   ring
 
-/-- **The terms off the cone sum to a pairing.** The terms `badCoeff ξ m · T (χ e_(-m))` of the
-lattice series sum to the pairing of `T` with the series of the modulated cutoffs `χ e_(-m)`. -/
+/-- *The terms off the cone sum to a pairing.* The terms
+$`\operatorname{badCoeff}(\xi, m) \cdot T(\chi e_{-m})` of the lattice series sum to the pairing of
+{lean}`T` with the series of the modulated cutoffs $`\chi e_{-m}`. -/
 private theorem hasSum_badCoeff_mul_localFourier (T : 𝓓'(Ω, ℂ)) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) (χ : 𝓓_{K}(E, ℂ)) {L : Submodule ℤ E} {A : Set E} {a : E → E → ℂ}
     {ξ : E} (hbs : Summable fun m ↦ badCoeff L A a ξ m • χ.modulate (m : E)) :
@@ -412,11 +436,13 @@ private theorem hasSum_badCoeff_mul_localFourier (T : 𝓓'(Ω, ℂ)) {K : Compa
   rw [ContinuousLinearMap.comp_apply, map_smul, map_smul, smul_eq_mul, coe_ofSupportedInCLM,
     localFourier_eq_complexPairing_modulate T hKΩ (f := χ) (fun x ↦ rfl), neg_neg]
 
-/-- **The bound at one frequency.** Split the lattice series of `e^* T (ψ e_ξ)` into the terms with
-`-m ∈ A` and the others. If the coefficients satisfy `(1 + ‖ξ‖) ^ N ‖a(ξ, m)‖ ≤ C₁ (1 + ‖m‖) ^ N`,
-`T (χ e_(-m))` decays to order `N + q` with constant `S` for `-m ∈ A`, and the pairing of `T` with
-the weighted series of the other terms is at most `P'`, then
-`(1 + ‖ξ‖) ^ N ‖e^* T (ψ e_ξ)‖ ≤ ‖(covolume L)⁻¹‖ C₁ (∑ m, (1 + ‖m‖)^(-q)) S + P'`. -/
+/-- *The bound at one frequency.* Split the lattice series of $`e^* T(\psi e_\xi)` into the terms
+with $`-m \in A` and the others. If the coefficients satisfy
+$`(1 + \|\xi\|)^N \|a(\xi, m)\| \le C_1 (1 + \|m\|)^N`, $`T (\chi e_{-m})` decays to order $`N + q`
+with constant {lean}`S` for $`-m \in A`, and the pairing of {lean}`T` with the weighted series of
+the other terms is at most {lean}`P'`, then
+$`(1 + \|\xi\|)^N \|e^* T(\psi e_\xi)\| \le \|(\operatorname{covolume}(L))^{-1}\| C_1 \left(\sum_m (1 + \|m\|)^{-q}\right) S + P'`.
+-/
 private theorem one_add_pow_mul_norm_localFourier_le (T : 𝓓'(Ω, ℂ)) {ψ : 𝓓(U, ℂ)} {g : E → E}
     (hge : ∀ x ∈ tsupport ψ, g x = e x) {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω)
     {χ : 𝓓_{K}(E, ℂ)} (hχ : ∀ x ∈ tsupport ψ, χ (e x) = 1) (L : Submodule ℤ E)
@@ -472,13 +498,15 @@ private theorem one_add_pow_mul_norm_localFourier_le (T : 𝓓'(Ω, ℂ)) {ψ : 
         rw [← mul_add]; gcongr; exact norm_add_le _ _
     _ ≤ _ := add_le_add h1 hP'
 
-/-- **The estimate for a cutoff near a point.** Let `ψ` be a cutoff on whose support a smooth `g`
-agrees with `e`, `Dg(x)ᵀ` stays within `ε / 2` of `P` and `‖Dg(x)‖ ≤ M₁`, and let `χ` be a
-cutoff equal to one on `e (supp ψ)`, supported in a compact set `K` meeting none of its nonzero
-translates by a lattice `L`, over which `Γ` has no covector in the cone
-`A = {η | dist (P η, V) ≤ ε ‖η‖}`. Then `(1 + ‖ξ‖) ^ N ‖e^* T (ψ e_ξ)‖ ≤ p T` for `ξ ∈ V`, for a
-continuous seminorm `p` of `𝓓'_Γ(Ω)`: the terms of the lattice series with `-m ∈ A` are bounded
-through the seminorm `‖T‖_{χ,A,N+q}`, and the others sum to the pairing of `T` with a test
+/-- *The estimate for a cutoff near a point.* Let {lean}`ψ` be a cutoff on whose support a smooth
+{lean}`g` agrees with {lean}`e`, $`Dg(x)^{\top}` stays within $`\varepsilon / 2` of {lean}`P` and
+$`\|Dg(x)\| \le M_1`, and let {lean}`χ` be a cutoff equal to one on $`e(\operatorname{supp}(\psi))`,
+supported in a compact set {lean}`K` meeting none of its nonzero translates by a lattice {lean}`L`,
+over which {lean}`Γ` has no covector in the cone
+$`A = \{\eta \mid \operatorname{dist}(P(\eta), V) \le \varepsilon \|\eta\|\}`. Then
+$`(1 + \|\xi\|)^N \|e^* T(\psi e_\xi)\| \le p(T)` for $`\xi \in V`, for a continuous seminorm $`p`
+of $`\mathcal{D}'_{\Gamma}(\Omega)`: the terms of the lattice series with $`-m \in A` are bounded
+through the seminorm $`\|T\|_{\chi,A,N+q}`, and the others sum to the pairing of $`T` with a test
 function lying, after weighting, in a fixed compact set. -/
 private theorem exists_seminorm_localFourier_le_of_cutoff
     {V : Set E} (hV : IsClosed V)
@@ -538,11 +566,12 @@ private theorem exists_seminorm_localFourier_le_of_cutoff
   simp only [add_apply, smul_apply, NNReal.smul_def, Real.coe_toNNReal _ hK₀,
     smul_eq_mul, K₀]
 
-/-- **The estimate near a point.** If no covector of `e^* Γ` over `x₀ ∈ U` lies in the closed cone
-`V`, then for every cutoff `ψ` supported in a suitable neighbourhood of `x₀`,
-`(1 + ‖ξ‖) ^ N ‖e^* T (ψ e_ξ)‖ ≤ p T` for `ξ ∈ V`, for a continuous seminorm `p` of `𝓓'_Γ(Ω)`.
-With `P = De(x₀)ᵀ`, the neighbourhood is where `e` agrees with a smooth `g`, where `e` maps into
-the region on which the cutoff `χ` is one, and where `Dg` stays within `ε / 2` of `De(x₀)`. -/
+/-- *The estimate near a point.* If no covector of $`e^* \Gamma` over $`x_0 \in U` lies in the
+closed cone {lean}`V`, then for every cutoff $`\psi` supported in a suitable neighbourhood of
+{lean}`x₀`, $`(1 + \|\xi\|)^N \|e^* T(\psi e_\xi)\| \le p(T)` for $`\xi \in V`, for a continuous
+seminorm $`p` of $`\mathcal{D}'_{\Gamma}(\Omega)`. With $`P = De(x_0)^{\top}`, the neighbourhood is
+where {lean}`e` agrees with a smooth $`g`, where {lean}`e` maps into the region on which the cutoff
+$`\chi` is one, and where $`Dg` stays within $`\varepsilon / 2` of $`De(x_0)`. -/
 private theorem exists_mem_nhds_forall_exists_seminorm_le
     (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -588,10 +617,11 @@ private theorem exists_mem_nhds_forall_exists_seminorm_le
           linarith
       _ ≤ _ := by linarith
 
-/-- **The seminorms of the pullback.** For the data `(φ, V, N)` of a seminorm of
-`𝓓'_{e^* Γ}(U)`, the decay estimate `(1 + ‖ξ‖) ^ N ‖e^* T (φ e_ξ)‖ ≤ p T` on `V` holds for a
-continuous seminorm `p` of `𝓓'_Γ(Ω)`: a partition of unity splits `φ` into finitely many cutoffs,
-each supported near a point of `supp φ` where the local estimate holds. -/
+/-- *The seminorms of the pullback.* For the data $`(\varphi, V, N)` of a seminorm of
+$`\mathcal{D}'_{e^* \Gamma}(U)`, the decay estimate
+$`(1 + \|\xi\|)^N \|e^* T(\varphi e_\xi)\| \le p(T)` on $`V` holds for a continuous seminorm $`p` of
+$`\mathcal{D}'_{\Gamma}(\Omega)`: a partition of unity splits $`\varphi` into finitely many cutoffs,
+each supported near a point of $`\operatorname{supp}(\varphi)` where the local estimate holds. -/
 private theorem exists_seminorm_localFourier_le
     (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -631,8 +661,8 @@ end Measurable
 
 /-! ### The pullback as a continuous linear map -/
 
-/-- The pullback `e^* : 𝓓'_Γ(Ω) → 𝓓'_{e^* Γ}(U)` as a linear map, before its continuity is
-proved. -/
+/-- The pullback $`e^* : \mathcal{D}'_{\Gamma}(\Omega) \to \mathcal{D}'_{e^* \Gamma}(U)` as a linear
+map, before its continuity is proved. -/
 private def compCLMOfOpenPartialHomeomorphₗ (e : OpenPartialHomeomorph E E)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     (hU : (U : Set E) ⊆ e.source) (hUΩ : MapsTo e U Ω) :
@@ -649,12 +679,13 @@ private theorem toDistribution_compCLMOfOpenPartialHomeomorphₗ (e : OpenPartia
       Distribution.compCLMOfOpenPartialHomeomorph e he he' hU hUΩ u.toDistribution :=
   toDistribution_mk _ _
 
-/-- **Continuity of changes of variables in the normal topology.** Let `Γ` be a cone of nonzero
-covectors over `Ω`, closed in `Ω × (E \ {0})`. Then the pullback `e^* T` along a smooth change of
-variables `e` (`Distribution.compCLMOfOpenPartialHomeomorph`) is a continuous linear map from
-`𝓓'_Γ(Ω)` to `𝓓'_{e^* Γ}(U)`, where `e^* Γ = {(x, De(x)ᵀ η) | x ∈ U, (e x, η) ∈ Γ}`
-(`TauCeti.covectorPullback`). So the normal topology is invariant under changes
-of coordinates. -/
+/-- *Continuity of changes of variables in the normal topology.* Let {lean}`Γ` be a cone of nonzero
+covectors over {lean}`Ω`, closed in $`\Omega \times (E \setminus \{0\})`. Then the pullback $`e^* T`
+along a smooth change of variables {lean}`e` ({name}`Distribution.compCLMOfOpenPartialHomeomorph`)
+is a continuous linear map from $`\mathcal{D}'_{\Gamma}(\Omega)` to $`\mathcal{D}'_{e^* \Gamma}(U)`,
+where $`e^* \Gamma = \{(x, De(x)^{\top} \eta) \mid x \in U, (e(x), \eta) \in \Gamma\}`
+({name}`TauCeti.covectorPullback`). So the normal topology is invariant under changes of
+coordinates. -/
 def compCLMOfOpenPartialHomeomorph (e : OpenPartialHomeomorph E E)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) e e.source) (he' : ContDiffOn ℝ (⊤ : ℕ∞) e.symm e.target)
     (hU : (U : Set E) ⊆ e.source) (hUΩ : MapsTo e U Ω)

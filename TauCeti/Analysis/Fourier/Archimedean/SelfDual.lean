@@ -12,63 +12,81 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.Fourier.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The self-dual measures of the standard characters of `ℝ` and `ℂ`
+# The self-dual measures of the standard characters of $`\mathbb{R}` and $`\mathbb{C}`
 
-The standard additive character of `ℝ` is `ψ_ℝ(x) = exp (2πi x)` (Mathlib's `Real.fourierChar`,
-written `𝐞`), and that of `ℂ` is `ψ_ℂ = ψ_ℝ ∘ Tr_{ℂ/ℝ}`, `ψ_ℂ(z) = exp (2πi (z + conj z))`
-(`TauCeti.complexTraceChar`). For an additive character `ψ` of a field `F` and a measure `μ` on
-`F`, the Fourier transform of `f : F → E` for the pairing `(x, y) ↦ ψ (x y)` is Mathlib's
+The standard additive character of $`\mathbb{R}` is $`\psi_{\mathbb{R}}(x) = \exp(2\pi i x)`
+(Mathlib's {name}`Real.fourierChar`, written $`\mathbf{e}`), and that of $`\mathbb{C}` is
+$`\psi_{\mathbb{C}} = \psi_{\mathbb{R}} \circ \operatorname{Tr}_{\mathbb{C}/\mathbb{R}}`,
+$`\psi_{\mathbb{C}}(z) = \exp(2\pi i (z + \overline{z}))` ({forward}`TauCeti.complexTraceChar`). For
+an additive character $`\psi` of a field $`F` and a measure $`\mu` on $`F`, the Fourier transform of
+$`f : F \to E` for the pairing $`(x, y) \mapsto \psi(x y)` is Mathlib's
+{name}`Fourier.fourierIntegral`,
 
-`Fourier.fourierIntegral ψ μ f (y) = ∫ ψ (-(x y)) • f x dμ(x)`,
+$`\operatorname{fourierIntegral}(\psi, \mu, f)(y) = \int \psi(-(x y)) \cdot f(x) \, d\mu(x)`,
 
-the convention of `AddChar.selfDualMeasure` at the finite places. The transform with the opposite
-sign is `y ↦ Fourier.fourierIntegral ψ μ f (-y)`, so both have the same self-dual measures.
+the convention of
+{name (scope := "TauCeti.NumberTheory.LocalField.AddChar.SelfDualMeasure")}`AddChar.selfDualMeasure`
+at the finite places. The transform with the opposite sign is
+$`y \mapsto \operatorname{fourierIntegral}(\psi, \mu, f)(-y)`, so both have the same self-dual
+measures.
 
 ## Sign convention
 
-`ψ_ℝ` and `ψ_ℂ` are the inverses of the real and complex components of the archimedean part
-`TauCeti.GlobalNumberFields.infiniteAdeleAddChar` of the standard adelic character, which is
-`x ↦ exp (-2πi Tr x)` (Tate's convention, with `λ(x) = -x` at `∞`) so that, together with the
-finite-place characters `TauCeti.GlobalNumberFields.adicCompletionAddChar`, it is trivial on the
-number field. The product of `ψ_ℝ` or `ψ_ℂ` with the finite-place characters is therefore not
-trivial on the number field. A character and its inverse have the same self-dual measure: the
-transform for `ψ⁻¹` is the transform for `ψ` with the opposite sign, `y ↦ 𝓕 f (-y)`, so `dx`
-and `2 dx dy` are also the self-dual measures of the archimedean components of
-`infiniteAdeleAddChar`.
+$`\psi_{\mathbb{R}}` and $`\psi_{\mathbb{C}}` are the inverses of the real and complex components of
+the archimedean part
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar")}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar`
+of the standard adelic character, which is $`x \mapsto \exp(-2\pi i \operatorname{Tr}(x))` (Tate's
+convention, with $`\lambda(x) = -x` at $`\infty`) so that, together with the finite-place characters
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.LocalAddChar")}`TauCeti.GlobalNumberFields.adicCompletionAddChar`,
+it is trivial on the number field. The product of $`\psi_{\mathbb{R}}` or $`\psi_{\mathbb{C}}` with
+the finite-place characters is therefore not trivial on the number field. A character and its
+inverse have the same self-dual measure: the transform for $`\psi^{-1}` is the transform for $`\psi`
+with the opposite sign, $`y \mapsto \mathcal{F} f (-y)`, so $`dx` and $`2 \, dx \, dy` are also the
+self-dual measures of the archimedean components of
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar") (full := TauCeti.GlobalNumberFields.infiniteAdeleAddChar)}`infiniteAdeleAddChar`.
 
-This file proves that Lebesgue measure `dx` on `ℝ` and twice Lebesgue measure `2 dx dy` on `ℂ` are
-self-dual: for an integrable `f` with integrable transform, the double transform at `x` is
-`f (-x)` whenever `f` is continuous at `-x` (`Real.fourierIntegral_fourierIntegral_fourierChar`
-and `TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`). On `ℂ` the transform for `ψ_ℂ`
-and `2 dx dy` is `w ↦ 2 𝓕 f (2 conj w)` in terms of the transform `𝓕` of `ℂ` as a real inner
-product space (`TauCeti.fourierIntegral_complexTraceChar`); the substitution `w ↦ 2 conj w` has
-Jacobian `4`, which the factor `2` of the measure, appearing once in each transform, cancels. As
-checks,
-`exp (-π x²)` and `exp (-2π |z|²)` are their own transforms
-(`Real.fourierIntegral_fourierChar_gaussian`, `TauCeti.fourierIntegral_complexTraceChar_gaussian`).
+This file proves that Lebesgue measure $`dx` on $`\mathbb{R}` and twice Lebesgue measure
+$`2 \, dx \, dy` on $`\mathbb{C}` are self-dual: for an integrable $`f` with integrable transform,
+the double transform at $`x` is $`f(-x)` whenever $`f` is continuous at $`-x`
+({forward}`Real.fourierIntegral_fourierIntegral_fourierChar` and
+{forward}`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`). On $`\mathbb{C}` the transform
+for $`\psi_{\mathbb{C}}` and $`2 \, dx \, dy` is $`w \mapsto 2 \mathcal{F} f(2 \overline{w})` in
+terms of the transform $`\mathcal{F}` of $`\mathbb{C}` as a real inner product space
+({forward}`TauCeti.fourierIntegral_complexTraceChar`); the substitution $`w \mapsto 2 \overline{w}`
+has Jacobian $`4`, which the factor $`2` of the measure, appearing once in each transform, cancels.
+As checks, $`\exp(-\pi(x^2))` and $`\exp(-2\pi |z|^2)` are their own transforms
+({forward}`Real.fourierIntegral_fourierChar_gaussian`,
+{forward}`TauCeti.fourierIntegral_complexTraceChar_gaussian`).
 
 ## Main definitions
 
-* `TauCeti.complexTraceChar`: the standard character `z ↦ exp (2πi Tr_{ℂ/ℝ} z)` of `ℂ`.
+* {forward}`TauCeti.complexTraceChar`: the standard character
+  $`z \mapsto \exp(2\pi i \operatorname{Tr}_{\mathbb{C}/\mathbb{R}} z)` of $`\mathbb{C}`.
 
 ## Main results
 
-* `Real.fourierIntegral_fourierIntegral_fourierChar`: `dx` is self-dual for `ψ_ℝ`.
-* `TauCeti.fourierIntegral_complexTraceChar`: the transform for `ψ_ℂ` and `2 dx dy` in terms of
-  Mathlib's `𝓕`.
-* `TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`: `2 dx dy` is self-dual for `ψ_ℂ`.
+* {forward}`Real.fourierIntegral_fourierIntegral_fourierChar`: $`dx` is self-dual for
+  $`\psi_{\mathbb{R}}`.
+* {forward}`TauCeti.fourierIntegral_complexTraceChar`: the transform for $`\psi_{\mathbb{C}}` and
+  $`2 \, dx \, dy` in terms of Mathlib's $`\mathcal{F}`.
+* {forward}`TauCeti.fourierIntegral_fourierIntegral_complexTraceChar`: $`2 \, dx \, dy` is self-dual
+  for $`\psi_{\mathbb{C}}`.
 
 ## References
 
-The two self-duality statements are adapted from `realTamagawaMeasure_selfDual` and
-`complexTamagawaMeasure_selfDual` in `RiemannMasullo/AppA_AlgebraicNT/Sec3.lean` of the
-Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo), which states them as
-Plancherel identities for the Pontryagin dual.
+The two self-duality statements are adapted from the source's self-duality lemma for the real
+Tamagawa measure and the source's self-duality lemma for the complex Tamagawa measure in
+[Sec3.lean](https://github.com/mccorvie/riemann-masullo/blob/main/RiemannMasullo/AppA_AlgebraicNT/Sec3.lean)
+of the Riemann–Masullo formalization (https://github.com/mccorvie/riemann-masullo), which states
+them as Plancherel identities for the Pontryagin dual.
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §2.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §2.2.
 -/
 
 public section
@@ -84,13 +102,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace Real
 
-/-- For the character `𝐞` and Lebesgue measure, `Fourier.fourierIntegral` is Mathlib's `𝓕`. -/
+/-- For the character $`\mathbf{e}` and Lebesgue measure, {name}`Fourier.fourierIntegral` is
+Mathlib's $`\mathcal{F}`. -/
 theorem fourierIntegral_fourierChar_volume (f : ℝ → E) :
     Fourier.fourierIntegral 𝐞 volume f = 𝓕 f :=
   funext fun w ↦ (fourier_real_eq f w).symm
 
-/-- **Lebesgue measure is self-dual for `ψ_ℝ(x) = exp (2πi x)`**: for an integrable `f` with
-integrable transform, the double transform at `x` is `f (-x)` if `f` is continuous at `-x`. -/
+/-- *Lebesgue measure is self-dual for $`\psi_{\mathbb{R}}(x) = \exp(2\pi i x)`*: for an integrable
+{lean}`f` with integrable transform, the double transform at {lean}`x` is {lean}`f (-x)` if
+{lean}`f` is continuous at $`-x`. -/
 theorem fourierIntegral_fourierIntegral_fourierChar [CompleteSpace E] {f : ℝ → E}
     (hf : Integrable f) (hf' : Integrable (Fourier.fourierIntegral 𝐞 volume f)) {x : ℝ}
     (hx : ContinuousAt f (-x)) :
@@ -99,7 +119,8 @@ theorem fourierIntegral_fourierIntegral_fourierChar [CompleteSpace E] {f : ℝ �
   rw [fourierIntegral_fourierChar_volume, ← neg_neg x, ← fourierInv_eq_fourier_neg, neg_neg]
   exact hf.fourierInv_fourier_eq hf' hx
 
-/-- The Gaussian `exp (-π x²)` is its own transform for `ψ_ℝ` and Lebesgue measure. -/
+/-- The Gaussian $`\exp(-\pi(x^2))` is its own transform for $`\psi_{\mathbb{R}}` and Lebesgue
+measure. -/
 theorem fourierIntegral_fourierChar_gaussian (w : ℝ) :
     Fourier.fourierIntegral 𝐞 volume (fun x : ℝ ↦ cexp (-π * ‖x‖ ^ 2)) w = cexp (-π * ‖w‖ ^ 2) := by
   rw [fourierIntegral_fourierChar_volume,
@@ -115,28 +136,32 @@ end Real
 
 namespace TauCeti
 
-/-- **The standard additive character of `ℂ`**: `ψ_ℂ(z) = exp (2πi Tr_{ℂ/ℝ} z)
-= exp (2πi (z + conj z))`. Twice Lebesgue measure is self-dual for it
-(`fourierIntegral_fourierIntegral_complexTraceChar`). It is the inverse of the complex components
-`exp (-2πi Tr_{ℂ/ℝ} z)` of `TauCeti.GlobalNumberFields.infiniteAdeleAddChar`, which have the same
-self-dual measure. -/
+/-- *The standard additive character of $`\mathbb{C}`*:
+$`\psi_{\mathbb{C}}(z) = \exp(2\pi i \operatorname{Tr}_{\mathbb{C}/\mathbb{R}} z) = \exp(2\pi i (z + \overline{z}))`.
+Twice Lebesgue measure is self-dual for it
+({forward}`fourierIntegral_fourierIntegral_complexTraceChar`). It is the inverse of the complex
+components $`\exp(-2\pi i \operatorname{Tr}_{\mathbb{C}/\mathbb{R}} z)` of
+{name (scope := "TauCeti.NumberTheory.NumberField.Global.Adeles.AddChar")}`TauCeti.GlobalNumberFields.infiniteAdeleAddChar`,
+which have the same self-dual measure. -/
 def complexTraceChar : AddChar ℂ Circle :=
   Real.fourierChar.compAddMonoidHom (Algebra.trace ℝ ℂ).toAddMonoidHom
 
-/-- `ψ_ℂ(z) = exp (2πi · 2 Re z)`. -/
+/-- $`\psi_{\mathbb{C}}(z) = \exp(2\pi i \cdot 2 \operatorname{Re} z)`. -/
 @[simp]
 theorem complexTraceChar_apply (z : ℂ) : complexTraceChar z = 𝐞 (2 * z.re) := by
   rw [complexTraceChar, AddChar.compAddMonoidHom_apply, LinearMap.toAddMonoidHom_coe,
     Algebra.trace_complex_apply]
 
-/-- `2 Re (z w)` is the real inner product of `z` with `2 conj w`. -/
+/-- $`2 \operatorname{Re}(z w)` is the real inner product of {lean}`z` with
+{lean}`(2 : ℝ) • conj w`. -/
 private theorem two_mul_re_mul (z w : ℂ) : 2 * (z * w).re = ⟪z, (2 : ℝ) • conj w⟫ := by
   rw [Complex.inner, Complex.real_smul]
   simp only [mul_re, conj_re, conj_im, ofReal_re, ofReal_im, mul_im]
   ring
 
-/-- **The transform for `ψ_ℂ` and `2 dx dy` in terms of Mathlib's `𝓕`**: it is `2 𝓕 f (2 conj w)`,
-where `𝓕` is the Fourier transform of `ℂ` as a real inner product space. -/
+/-- *The transform for $`\psi_{\mathbb{C}}` and $`2 \, dx \, dy` in terms of Mathlib's
+$`\mathcal{F}`*: it is {lean}`(2 : ℝ) • 𝓕 f ((2 : ℝ) • conj w)`, where $`\mathcal{F}` is the Fourier
+transform of $`\mathbb{C}` as a real inner product space. -/
 theorem fourierIntegral_complexTraceChar (f : ℂ → E) (w : ℂ) :
     Fourier.fourierIntegral complexTraceChar ((2 : ℝ≥0∞) • volume) f w =
       (2 : ℝ) • 𝓕 f ((2 : ℝ) • conj w) := by
@@ -145,17 +170,18 @@ theorem fourierIntegral_complexTraceChar (f : ℂ → E) (w : ℂ) :
   refine integral_congr_ae (Filter.Eventually.of_forall fun z ↦ ?_)
   simp only [complexTraceChar_apply, neg_re, mul_neg, two_mul_re_mul]
 
-/-- The transform of `2 g (2 ·)` at `2 x` is `𝓕 g x`: the dilation law `TauCeti.fourier_comp_smul`
-with `c = 2` in real dimension `2`. -/
+/-- The transform of $`2 g (2 \cdot)` at {lean}`(2 : ℝ) • x` is {lean}`𝓕 g x`: the dilation law
+{name}`TauCeti.fourier_comp_smul` with $`c = 2` in real dimension $`2`. -/
 private theorem fourier_two_smul_comp_two_smul (g : ℂ → E) (x : ℂ) :
     (2 : ℝ) • 𝓕 (fun u ↦ (2 : ℝ) • g ((2 : ℝ) • u)) ((2 : ℝ) • x) = 𝓕 g x := by
   rw [fourier_comp_smul (fun v ↦ (2 : ℝ) • g v), inv_smul_smul₀ two_ne_zero, finrank_real_complex]
   simp only [fourier_eq, smul_comm _ (2 : ℝ), integral_smul, smul_smul]
   norm_num
 
-/-- **Twice Lebesgue measure is self-dual for `ψ_ℂ(z) = exp (2πi (z + conj z))`**: for an integrable
-`f` with integrable transform, the double transform at `x` is `f (-x)` if `f` is continuous at
-`-x`. -/
+/-- *Twice Lebesgue measure is self-dual for
+$`\psi_{\mathbb{C}}(z) = \exp(2\pi i (z + \overline{z}))`*: for an integrable {lean}`f` with
+integrable transform, the double transform at {lean}`x` is {lean}`f (-x)` if {lean}`f` is continuous
+at $`-x`. -/
 theorem fourierIntegral_fourierIntegral_complexTraceChar [CompleteSpace E] {f : ℂ → E}
     (hf : Integrable f)
     (hf' : Integrable (Fourier.fourierIntegral complexTraceChar ((2 : ℝ≥0∞) • volume) f))
@@ -182,7 +208,8 @@ theorem fourierIntegral_fourierIntegral_complexTraceChar [CompleteSpace E] {f : 
     ← neg_neg x, ← fourierInv_eq_fourier_neg, neg_neg]
   exact hf.fourierInv_fourier_eq hg hx
 
-/-- The Gaussian `exp (-2π |z|²)` is its own transform for `ψ_ℂ` and `2 dx dy`. -/
+/-- The Gaussian $`\exp(-2\pi |z|^2)` is its own transform for $`\psi_{\mathbb{C}}` and
+$`2 \, dx \, dy`. -/
 theorem fourierIntegral_complexTraceChar_gaussian (w : ℂ) :
     Fourier.fourierIntegral complexTraceChar ((2 : ℝ≥0∞) • volume)
       (fun z : ℂ ↦ cexp (-(2 * π) * ‖z‖ ^ 2)) w = cexp (-(2 * π) * ‖w‖ ^ 2) := by

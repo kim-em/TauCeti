@@ -7,28 +7,36 @@ module
 
 public import TauCeti.MeasureTheory.Integral.AddChar
 public import TauCeti.RingTheory.Subring.ResidueClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of linear characters over residue classes
 
-For a subring `R` and a unit `g`, the residue class `x₀ + g R^ι` is a coset of the lattice
-`g R^ι`, so by `AddChar.setIntegral_vadd_addSubgroup_eq_zero` the integral over it of a linear
-character `x ↦ ψ(ℓ ⬝ᵥ x)`, against any right-invariant measure on `ι → A`, vanishes as soon as
-`ψ(ℓ_i g r) ≠ 1` for some coordinate `i` and some `r ∈ R`. This vanishing is the orthogonality
-input of Weyl differencing for quadratic Gauss integrals over residue classes.
+For a subring $`R` and a unit $`g`, the residue class $`x_0 + g R^{\iota}` is a coset of the lattice
+$`g R^{\iota}`, so by {name}`AddChar.setIntegral_vadd_addSubgroup_eq_zero` the integral over it of a
+linear character $`x \mapsto \psi(\ell \cdot x)`, against any right-invariant measure on
+$`\iota \to A`, vanishes as soon as $`\psi(\mathcal{l}_i g r) \ne 1` for some coordinate $`i` and
+some $`r \in R`. This vanishing is the orthogonality input of Weyl differencing for quadratic Gauss
+integrals over residue classes.
 
 ## Main results
 
-* `Subring.setIntegral_addChar_dotProduct_residueClass_eq_zero`: integrals over a residue class of
-  linear characters that are nontrivial on its lattice vanish.
+* {forward}`Subring.setIntegral_addChar_dotProduct_residueClass_eq_zero`: integrals over a residue
+  class of linear characters that are nontrivial on its lattice vanish.
 
 ## References
 
 This is a step of the Weyl differencing bound for class Gauss sums, whose plan follows
-`New.Floors.IntegralPlace.enorm_classGaussSum_sq_le` in
-`grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean` of
+the source's lemma bounding the squared norm of a class Gauss sum in
+[grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean][ClassGaussSums] of
 [grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC).
+
+[ClassGaussSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/ClassGaussSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,9 +50,10 @@ variable {A ι : Type*} [Ring A] [Fintype ι] [MeasurableSpace A] [MeasurableAdd
   (R : Subring A) (ν : Measure (ι → A)) [ν.IsAddRightInvariant]
   (ψ : AddChar A Circle) (g : Aˣ) (x₀ : ι → A)
 
-/-- **Integrals of linear characters over a class.** If the character `x ↦ ψ(ℓ ⬝ᵥ x)` is
-nontrivial on the lattice `g R^ι`, as witnessed by `ψ(ℓ_i g r) ≠ 1` for some `r ∈ R`, then its
-integral over every class `x₀ + g R^ι` vanishes, for any right-invariant measure `ν`. -/
+/-- *Integrals of linear characters over a class.* If the character $`x \mapsto \psi(\ell \cdot x)`
+is nontrivial on the lattice $`g R^{\iota}`, as witnessed by $`\psi(\mathcal{l}_i g r) \ne 1` for
+some $`r \in R`, then its integral over every class $`x_0 + g R^{\iota}` vanishes, for any
+right-invariant measure {lean}`ν`. -/
 theorem setIntegral_addChar_dotProduct_residueClass_eq_zero (ℓ : ι → A) {i : ι} {r : A}
     (hr : r ∈ R) (hψ : ψ (ℓ i * (g * r)) ≠ 1) :
     ∫ x in R.residueClass g x₀, (ψ (ℓ ⬝ᵥ x) : ℂ) ∂ν = 0 := by

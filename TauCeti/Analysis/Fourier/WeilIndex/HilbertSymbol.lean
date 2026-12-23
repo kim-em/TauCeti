@@ -9,20 +9,22 @@ public import TauCeti.Analysis.Fourier.WeilIndex.Signature
 public import TauCeti.NumberTheory.HilbertSymbol.Archimedean
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 
+set_option doc.verso true
+
 /-!
 # The real Weil index and the Hilbert symbol
 
-For the character `η(t) = exp (2πi c t)`, with `c ≠ 0`, the normalized one-dimensional
-Weil index is `γ(a, η) = γ(c a x²) / γ(c x²)`. It is `1` for positive `a`, and
-`-i sign(c)` for negative `a`. Its failure to be multiplicative is exactly the real
-norm-equation Hilbert symbol, independently of `c`. Changing `η` to `η(b ·)` gives
-the same Hilbert-symbol factor. In particular the normalized index is a fourth root
-of unity and its square is `(-1, a)`.
+For the character $`\eta(t) = \exp(2\pi i c t)`, with $`c \ne 0`, the normalized one-dimensional
+Weil index is $`\gamma(a, \eta) = \gamma(c a x^2) / \gamma(c x^2)`. It is $`1` for positive $`a`,
+and $`-i \operatorname{sign}(c)` for negative $`a`. Its failure to be multiplicative is exactly the
+real norm-equation Hilbert symbol, independently of $`c`. Changing $`\eta` to $`\eta(b \cdot)` gives
+the same Hilbert-symbol factor. In particular the normalized index is a fourth root of unity and its
+square is $`(-1, a)`.
 
-The parameter `c` denotes the coefficient of the character actually used in the index.
-Thus the convention `η = ψ / 2`, for `ψ(t) = exp (2πi r t)`, is obtained with `c = r / 2`.
-All indices below are the analytically defined `Real.weilIndex`, rather than values
-defined by these identities.
+The parameter $`c` denotes the coefficient of the character actually used in the index. Thus the
+convention $`\eta = \psi / 2`, for $`\psi(t) = \exp(2\pi i r t)`, is obtained with $`c = r / 2`. All
+indices below are the analytically defined {name}`Real.weilIndex`, rather than values defined by
+these identities.
 
 For a diagonal quadratic form, these laws give the determinant–Hasse formula: its index
 is the normalized index of the product of its coefficients, times the dimension-th power
@@ -31,9 +33,9 @@ the scalar factors used to normalize Weil operators on the symplectic Levi subgr
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.4, Lemmas 4.1–4.2,
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.4, Lemmas 4.1–4.2,
   pp. 17–18, for the normalized index and Hilbert-symbol identities.
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964),
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964),
   143–211, I.§14, Théorème 2, for the real Weil index.
 -/
 
@@ -43,8 +45,8 @@ open Complex
 
 namespace Real
 
-/-- The normalized real Weil index for `η(t) = exp (2πi c t)`:
-`γ(a, η) = γ(c a x²) / γ(c x²)`. Both parameters are nonzero. -/
+/-- The normalized real Weil index for $`\eta(t) = \exp(2\pi i c t)`:
+$`\gamma(a, \eta) = \gamma(c a x^2) / \gamma(c x^2)`. Both parameters are nonzero. -/
 def normalizedWeilIndex (c a : ℝˣ) : ℂ :=
   weilIndex (((c * a : ℝˣ) : ℝ) • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) /
     weilIndex ((c : ℝ) • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0)
@@ -64,7 +66,8 @@ theorem normalizedWeilIndex_eq_exp (c a : ℝˣ) :
   congr 1
   ring
 
-/-- The normalized index is `1` on positive numbers and `-i sign(c)` on negative numbers. -/
+/-- The normalized index is $`1` on positive numbers and $`-i \operatorname{sign}(c)` on negative
+numbers. -/
 theorem normalizedWeilIndex_eq_ite (c a : ℝˣ) :
     normalizedWeilIndex c a = if 0 < (a : ℝ) then 1 else -(Real.sign (c : ℝ) : ℂ) * I := by
   rw [normalizedWeilIndex_eq_exp, Units.val_mul]
@@ -76,13 +79,13 @@ theorem normalizedWeilIndex_eq_ite (c a : ℝˣ) :
     convert Complex.exp_neg_pi_div_two_mul_I using 2; ring
   · norm_num [Real.sign, mul_pos_iff, mul_neg_iff, hc, ha, hc.not_gt, ha.not_gt]
 
-/-- Positive arguments have normalized Weil index `1`. -/
+/-- Positive arguments have normalized Weil index $`1`. -/
 @[simp]
 theorem normalizedWeilIndex_of_pos (c : ℝˣ) {a : ℝˣ} (ha : 0 < (a : ℝ)) :
     normalizedWeilIndex c a = 1 := by
   simp [normalizedWeilIndex_eq_ite, ha]
 
-/-- Negative arguments have normalized Weil index `-i sign(c)`. -/
+/-- Negative arguments have normalized Weil index $`-i \operatorname{sign}(c)`. -/
 @[simp]
 theorem normalizedWeilIndex_of_neg (c : ℝˣ) {a : ℝˣ} (ha : (a : ℝ) < 0) :
     normalizedWeilIndex c a = -(Real.sign (c : ℝ) : ℂ) * I := by
@@ -95,7 +98,7 @@ theorem norm_normalizedWeilIndex (c a : ℝˣ) : ‖normalizedWeilIndex c a‖ =
   exact_mod_cast Complex.norm_exp_ofReal_mul_I
     (π * (Real.sign ((c * a : ℝˣ) : ℝ) - Real.sign (c : ℝ)) / 4)
 
-/-- **Hilbert-symbol multiplication law** for the normalized real Weil index. -/
+/-- *Hilbert-symbol multiplication law* for the normalized real Weil index. -/
 theorem normalizedWeilIndex_mul_right (c a b : ℝˣ) :
     normalizedWeilIndex c (a * b) =
       (TauCeti.hilbertSymbol a b : ℤ) * normalizedWeilIndex c a * normalizedWeilIndex c b := by
@@ -104,7 +107,7 @@ theorem normalizedWeilIndex_mul_right (c a b : ℝˣ) :
     norm_num [normalizedWeilIndex_eq_ite, TauCeti.hilbertSymbol_real, Real.sign,
       mul_pos_iff, ha, hb, hc, ha.not_gt, hb.not_gt, hc.not_gt]
 
-/-- **Change of character**: replacing `η(t)` by `η(b t)` multiplies the index by `(a,b)`. -/
+/-- *Change of character*: replacing $`\eta(t)` by $`\eta(b t)` multiplies the index by $`(a,b)`. -/
 theorem normalizedWeilIndex_mul_left (c a b : ℝˣ) :
     normalizedWeilIndex (c * b) a =
       (TauCeti.hilbertSymbol a b : ℤ) * normalizedWeilIndex c a := by
@@ -113,7 +116,7 @@ theorem normalizedWeilIndex_mul_left (c a b : ℝˣ) :
     norm_num [normalizedWeilIndex_eq_ite, TauCeti.hilbertSymbol_real, Real.sign,
       mul_pos_iff, mul_neg_iff, ha, hb, hc, ha.not_gt, hb.not_gt, hc.not_gt]
 
-/-- The square of the normalized index is the real Hilbert symbol `(-1,a)`. -/
+/-- The square of the normalized index is the real Hilbert symbol $`(-1,a)`. -/
 @[simp]
 theorem normalizedWeilIndex_sq (c a : ℝˣ) :
     normalizedWeilIndex c a ^ 2 = (TauCeti.hilbertSymbol (-1) a : ℤ) := by
@@ -138,7 +141,7 @@ theorem normalizedWeilIndex_mul_sq_right (c a b : ℝˣ) :
   simp only [Units.val_mul, Units.val_pow_eq_pow_val,
     mul_pos_iff_of_pos_right (sq_pos_of_ne_zero b.ne_zero)]
 
-/-- **Product formula for normalized real indices.** The correction to multiplicativity
+/-- *Product formula for normalized real indices.* The correction to multiplicativity
 over a finite family is the product of the Hilbert symbols over its increasing pairs. -/
 theorem prod_normalizedWeilIndex {ι : Type*} [LinearOrder ι] (s : Finset ι)
     (c : ℝˣ) (a : ι → ℝˣ) :
@@ -183,9 +186,9 @@ theorem normalizedWeilIndex_mul_weilIndex (c a : ℝˣ) :
   rw [weilIndex_smul_proj_zero_zero c.ne_zero]
   exact Complex.exp_ne_zero _
 
-/-- **The real determinant–Hasse formula.** For the character `exp (2πi c t)`, the index
-of `∑ aᵢ xᵢ²` is the normalized index of `∏ aᵢ`, times the `dimension`-th power of the
-one-dimensional index, times the Hasse product `∏ᵢ<ⱼ (aᵢ,aⱼ)`. The determinant here is
+/-- *The real determinant–Hasse formula.* For the character $`\exp(2\pi i c t)`, the index
+of $`\sum a_i x_i^2` is the normalized index of $`\prod a_i`, times the dimension-th power of the
+one-dimensional index, times the Hasse product $`\prod_{i<j} (a_i, a_j)`. The determinant here is
 the product of the quadratic coefficients, rather than that of the full polar form. -/
 theorem weilIndex_weightedSumSquares_eq_normalizedWeilIndex {ι : Type*}
     [Fintype ι] [LinearOrder ι] (c : ℝˣ) (a : ι → ℝˣ) :

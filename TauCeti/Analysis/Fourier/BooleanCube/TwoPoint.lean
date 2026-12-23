@@ -17,50 +17,60 @@ import TauCeti.Analysis.Convex.Majorization
 import TauCeti.Analysis.Normed.Module.Convex
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bonami's two-point inequality
 
-A real function on the cube of dimension one, the two points `x = 1` and `x = -1` with the
-uniform probability measure, is `a + b x` for real numbers `a` and `b`. Its `L^p` norm is
-`twoPointNorm p a b = ((|a + b| ^ p + |a - b| ^ p) / 2) ^ p⁻¹`, and the noise operator with
-parameter `ρ` sends it to `a + ρ b x`. The two-point inequality says that for `p ≤ q` with
-`1 < q` and `ρ ^ 2 * (q - 1) ≤ p - 1`, so that `1 ≤ p`, this operator does not increase norms
-from `L^p` to `L^q`:
-`twoPointNorm q a (ρ * b) ≤ twoPointNorm p a b`. It is the case of one coordinate of the
-hypercontractive inequality on the cube, and the base of its proof by induction on the dimension.
+A real function on the cube of dimension one, the two points $`x = 1` and $`x = -1` with the uniform
+probability measure, is $`a + b x` for real numbers $`a` and $`b`. Its $`L^p` norm is
+{forward_lean (ns := TauCeti)}`twoPointNorm p a b = ((|a + b| ^ p + |a - b| ^ p) / 2) ^ p⁻¹`, and
+the noise operator with parameter $`\rho` sends it to $`a + \rho b x`. The two-point inequality says
+that for $`p \le q` with $`1 < q` and $`\rho^2 \cdot (q - 1) \le p - 1`, so that $`1 \le p`, this
+operator does not increase norms from $`L^p` to $`L^q`:
+{forward_lean (ns := TauCeti)}`twoPointNorm q a (ρ * b) ≤ twoPointNorm p a b`. It is the case of one
+coordinate of the hypercontractive inequality on the cube, and the base of its proof by induction on
+the dimension.
 
 ## Main definitions
 
-* `TauCeti.twoPointNorm p a b`: the `L^p` norm of `a + b x` for a uniform random sign `x`.
+* {forward_lean}`TauCeti.twoPointNorm p a b`: the $`L^p` norm of $`a + b x` for a uniform random
+  sign $`x`.
 
 ## Main results
 
-* `TauCeti.cubeNorm_add_mul_walsh_singleton`: on a cube of any dimension, the norm of
-  `a + b χ` for the Walsh character `χ` of one coordinate is `twoPointNorm p a b`.
-* `TauCeti.mul_add_mul_le_twoPointNorm_mul_twoPointNorm`: Hölder's inequality for two points.
-* `TauCeti.twoPointNorm_mul_le`: **Bonami's two-point inequality**.
-* `TauCeti.isLittleO_twoPointNorm_one_sub`: the second-order expansion
-  `twoPointNorm p 1 t = 1 + (p - 1) / 2 * t ^ 2 + o(t ^ 2)` for `p ≠ 0`.
-* `TauCeti.twoPointNorm_mul_le_iff`: for `1 ≤ p ≤ q` and `0 ≤ ρ`, the two-point inequality holds
-  for all `a`, `b` exactly when `ρ ≤ 1` and `ρ ^ 2 * (q - 1) ≤ p - 1`.
+* {forward}`TauCeti.cubeNorm_add_mul_walsh_singleton`: on a cube of any dimension, the norm of
+  $`a + b \chi` for the Walsh character $`\chi` of one coordinate is
+  {forward_lean (ns := TauCeti)}`twoPointNorm p a b`.
+* {forward}`TauCeti.mul_add_mul_le_twoPointNorm_mul_twoPointNorm`: Hölder's inequality for two
+  points.
+* {forward}`TauCeti.twoPointNorm_mul_le`: *Bonami's two-point inequality*.
+* {forward}`TauCeti.isLittleO_twoPointNorm_one_sub`: the second-order expansion
+  $`\operatorname{twoPointNorm}(p, 1, t) = 1 + (p - 1) / 2 \cdot t^2 + o(t^2)` for $`p \ne 0`.
+* {forward}`TauCeti.twoPointNorm_mul_le_iff`: for $`1 \le p \le q` and $`0 \le \rho`, the two-point
+  inequality holds for all $`a`, $`b` exactly when $`\rho \le 1` and
+  $`\rho^2 \cdot (q - 1) \le p - 1`.
 
 ## Implementation notes
 
-The proof treats exponents in `[1, 2]` first. There, with `a = 1` and `|b| < 1`, both sides are
+The proof treats exponents in $`[1, 2]` first. There, with $`a = 1` and $`|b| < 1`, both sides are
 sums of binomial series with nonnegative even terms; after Bernoulli's inequality
-`(1 + t) ^ (p / q) ≤ 1 + (p / q) t` the two series compare term by term. Continuity gives
-`|b| = 1`, homogeneity gives `|b| ≤ |a|`, and for `|a| < |b|` the norm of `a + ρ b x` is at most
-that of `b + ρ a x`, by convexity. Exponents `2 ≤ p ≤ q` follow by duality, from Hölder's
-inequality `a c + b d ≤ twoPointNorm p a b * twoPointNorm p' c d` for conjugate `p` and `p'`, and
-the remaining case `p < 2 < q` passes through the exponent `2`, as `ρ` factors as a product.
+$`(1 + t)^{p / q} \le 1 + (p / q) t` the two series compare term by term. Continuity gives
+$`|b| = 1`, homogeneity gives $`|b| \le |a|`, and for $`|a| < |b|` the norm of $`a + \rho b x` is at
+most that of $`b + \rho a x`, by convexity. Exponents $`2 \le p \le q` follow by duality, from
+Hölder's inequality
+$`a(c) + b(d) \le \operatorname{twoPointNorm}(p, a, b) \cdot \operatorname{twoPointNorm}(p', c, d)`
+for conjugate $`p` and $`p'`, and the remaining case $`p < 2 < q` passes through the exponent $`2`,
+as $`\rho` factors as a product.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 10.1, the Two-Point Inequality and its proof, and Theorems 9.17
   and 9.18.
-* A. Bonami, *Étude des coefficients de Fourier des fonctions de `L^p(G)`*, Annales de
+* A. Bonami, _Étude des coefficients de Fourier des fonctions de $`L^p(G)`_, Annales de
   l'Institut Fourier 20 (1970).
 -/
 
@@ -72,8 +82,8 @@ namespace TauCeti
 
 /-! ### The two-point norm -/
 
-/-- The `L^p` norm `((|a + b| ^ p + |a - b| ^ p) / 2) ^ p⁻¹` of the function `a + b x` of a
-uniform random sign `x ∈ {1, -1}`. -/
+/-- The $`L^p` norm {lean}`((|a + b| ^ p + |a - b| ^ p) / 2) ^ p⁻¹` of the function $`a + b x` of a
+uniform random sign $`x \in \{1, -1\}`. -/
 noncomputable def twoPointNorm (p a b : ℝ) : ℝ :=
   ((|a + b| ^ p + |a - b| ^ p) / 2) ^ p⁻¹
 
@@ -116,8 +126,8 @@ lemma twoPointNorm_mul_mul {p : ℝ} (hp : p ≠ 0) (c a b : ℝ) :
 @[simp] lemma twoPointNorm_abs_abs (p a b : ℝ) : twoPointNorm p |a| |b| = twoPointNorm p a b := by
   rcases abs_choice a with ha | ha <;> rcases abs_choice b with hb | hb <;> simp [ha, hb]
 
-/-- On a cube of any dimension, the norm of `a + b χ` for the Walsh character `χ` of a single
-coordinate is the two-point norm: the other coordinates average out. -/
+/-- On a cube of any dimension, the norm of $`a + b \chi` for the Walsh character $`\chi` of a
+single coordinate is the two-point norm: the other coordinates average out. -/
 lemma cubeNorm_add_mul_walsh_singleton {ι : Type*} [Fintype ι] [DecidableEq ι] (p a b : ℝ)
     (i : ι) : cubeNorm p (fun x ↦ a + b * walsh {i} x) = twoPointNorm p a b := by
   -- As `χ = ±1`, the function `|a + b χ| ^ p` is affine in `χ`, and `χ` has mean zero.
@@ -127,8 +137,9 @@ lemma cubeNorm_add_mul_walsh_singleton {ι : Type*} [Fintype ι] [DecidableEq ι
   simp [cubeNorm_def, h, Finset.expect_add_distrib, ← Finset.mul_expect, expect_walsh,
     twoPointNorm_def]
 
-/-- **Hölder's inequality** for two points: for conjugate exponents `p` and `p'`, the mean
-`a * c + b * d` of the product of `a + b x` and `c + d x` is at most the product of their norms. -/
+/-- *Hölder's inequality* for two points: for conjugate exponents {lean}`p` and {lean}`p'`, the mean
+$`a \cdot c + b \cdot d` of the product of $`a + b x` and $`c + d x` is at most the product of their
+norms. -/
 theorem mul_add_mul_le_twoPointNorm_mul_twoPointNorm {p p' : ℝ} (h : p.HolderConjugate p')
     (a b c d : ℝ) : a * c + b * d ≤ twoPointNorm p a b * twoPointNorm p' c d := by
   have hH := inner_le_Lp_mul_Lq Finset.univ ![a + b, a - b] ![c + d, c - d] h
@@ -139,22 +150,22 @@ theorem mul_add_mul_le_twoPointNorm_mul_twoPointNorm {p p' : ℝ} (h : p.HolderC
     div_rpow (by positivity) zero_le_two, div_mul_div_comm, h2, le_div_iff₀ two_pos]
   linarith
 
-/-! ### Exponents at most `2` -/
+/-! ### Exponents at most $`2` -/
 
-/-- The hypotheses of the two-point inequality force `1 ≤ p`. -/
+/-- The hypotheses of the two-point inequality force $`1 \le p`. -/
 private lemma one_le_of_sq_mul_le {p q ρ : ℝ} (hq : 1 ≤ q) (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) :
     1 ≤ p := by
   linarith [mul_nonneg (sq_nonneg ρ) (sub_nonneg.2 hq)]
 
-/-- The noise parameter of the two-point inequality satisfies `|ρ| ≤ 1`. -/
+/-- The noise parameter of the two-point inequality satisfies $`|\rho| \le 1`. -/
 private lemma abs_le_one_of_sq_mul_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) : |ρ| ≤ 1 := by
   rw [← sq_le_one_iff_abs_le_one]
   nlinarith
 
-/-- The coefficients of the two binomial series compare: for exponents `1 ≤ p ≤ q ≤ 2` and
-`0 ≤ r ≤ 1` with `r * (q - 1) ≤ p - 1`, the coefficient `r ^ (k + 1) * (p / q) * (q choose 2k+2)`
-is nonnegative and at most `p choose 2k+2`. -/
+/-- The coefficients of the two binomial series compare: for exponents $`1 \le p \le q \le 2` and
+$`0 \le r \le 1` with $`r \cdot (q - 1) \le p - 1`, the coefficient
+$`r^{k + 1} \cdot (p / q) \cdot \binom{q}{2k+2}` is nonnegative and at most $`\binom{p}{2k+2}`. -/
 private lemma choose_two_mul_add_two_le {p q r : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q) (hq : q ≤ 2)
     (hr : 0 ≤ r) (hr₁ : r ≤ 1) (hrpq : r * (q - 1) ≤ p - 1) (k : ℕ) :
     0 ≤ r ^ (k + 1) * (p / q * Ring.choose q (2 * k + 2)) ∧
@@ -192,9 +203,9 @@ private lemma choose_two_mul_add_two_le {p q r : ℝ} (hp : 1 ≤ p) (hpq : p �
     rw [heq]
     exact ⟨mul_nonneg ih.1 hα, mul_le_mul ih.2 hαβ hα (ih.1.trans ih.2)⟩
 
-/-- The two-point inequality for exponents `1 ≤ p ≤ q ≤ 2`, `a = 1` and `|b| < 1`, with both
-sides raised to the power `p`. Both sides are sums of binomial series with nonnegative even
-terms. -/
+/-- The two-point inequality for exponents $`1 \le p \le q \le 2`, $`a = 1` and $`|b| < 1`, with
+both sides raised to the power {lean}`p`. Both sides are sums of binomial series with nonnegative
+even terms. -/
 private lemma rpow_div_le_of_abs_lt {p q ρ b : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q) (hq : q ≤ 2)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (hρ₁ : |ρ| ≤ 1) (hb : |b| < 1) :
     (((1 + ρ * b) ^ q + (1 - ρ * b) ^ q) / 2) ^ (p / q) ≤ ((1 + b) ^ p + (1 - b) ^ p) / 2 := by
@@ -226,7 +237,7 @@ private lemma rpow_div_le_of_abs_lt {p q ρ b : ℝ} (hp : 1 ≤ p) (hpq : p ≤
     simpa using rpow_one_add_le_one_add_mul_self (s := Mq - 1) (by linarith) hθ0 hθ1
   linarith
 
-/-- The two-point inequality for exponents `1 ≤ p ≤ q ≤ 2`, `a = 1` and `|b| < 1`. -/
+/-- The two-point inequality for exponents $`1 \le p \le q \le 2`, $`a = 1` and $`|b| < 1`. -/
 private lemma twoPointNorm_one_mul_le_of_abs_lt {p q ρ b : ℝ} (hpq : p ≤ q)
     (hq : q ≤ 2) (hq₁ : 1 < q) (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (hb : |b| < 1) :
     twoPointNorm q 1 (ρ * b) ≤ twoPointNorm p 1 b := by
@@ -248,8 +259,8 @@ private lemma twoPointNorm_one_mul_le_of_abs_lt {p q ρ b : ℝ} (hpq : p ≤ q)
         rpow_le_rpow (rpow_nonneg hMq0 _) (rpow_div_le_of_abs_lt hp hpq hq hρ hρ₁ hb)
           (inv_nonneg.2 hp0.le)
 
-/-- The two-point inequality for exponents `1 ≤ p ≤ q ≤ 2` and `a = 1`, `|b| ≤ 1`, by continuity
-from `|b| < 1`. -/
+/-- The two-point inequality for exponents $`1 \le p \le q \le 2` and $`a = 1`, $`|b| \le 1`, by
+continuity from $`|b| < 1`. -/
 private lemma twoPointNorm_one_mul_le {p q ρ b : ℝ} (hpq : p ≤ q) (hq : q ≤ 2)
     (hq₁ : 1 < q) (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (hb : |b| ≤ 1) :
     twoPointNorm q 1 (ρ * b) ≤ twoPointNorm p 1 b := by
@@ -269,9 +280,10 @@ private lemma twoPointNorm_one_mul_le {p q ρ b : ℝ} (hpq : p ≤ q) (hq : q �
     rw [abs_mul, abs_of_pos ht.1]
     exact (mul_le_of_le_one_left ht.1.le hb).trans_lt ht.2
 
-/-- For `|a| ≤ |b|` and `|ρ| ≤ 1`, the norm of `a + ρ b x` is at most that of `b + ρ a x`: the
-values `|a| + |ρ b|` and `||a| - |ρ b||` of the first function in absolute value are weakly
-majorized by the values `|b| + |ρ a|` and `|b| - |ρ a|` of the second. -/
+/-- For $`|a| \le |b|` and $`|\rho| \le 1`, the norm of $`a + \rho b x` is at most that of
+$`b + \rho a x`: the values $`|a| + |\rho b|` and $`||a| - |\rho b||` of the first function in
+absolute value are weakly majorized by the values $`|b| + |\rho a|` and $`|b| - |\rho a|` of the
+second. -/
 private lemma twoPointNorm_mul_le_twoPointNorm_mul_swap {q ρ a b : ℝ} (hq : 1 ≤ q)
     (hρ : |ρ| ≤ 1) (hab : |a| ≤ |b|) : twoPointNorm q a (ρ * b) ≤ twoPointNorm q b (ρ * a) := by
   rw [← twoPointNorm_abs_abs q a, ← twoPointNorm_abs_abs q b, abs_mul, abs_mul]
@@ -307,7 +319,7 @@ private lemma twoPointNorm_mul_le_twoPointNorm_mul_swap {q ρ a b : ℝ} (hq : 1
         x - r * y ≤ 2 * y - x - r * y ∧ r * y - x ≤ 2 * y - x - r * y)
       linarith
 
-/-- The two-point inequality for exponents `1 ≤ p ≤ q ≤ 2`. -/
+/-- The two-point inequality for exponents $`1 \le p \le q \le 2`. -/
 private lemma twoPointNorm_mul_le_of_le_two {p q ρ : ℝ} (hpq : p ≤ q) (hq : q ≤ 2)
     (hq₁ : 1 < q) (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (a b : ℝ) :
     twoPointNorm q a (ρ * b) ≤ twoPointNorm p a b := by
@@ -337,10 +349,10 @@ private lemma twoPointNorm_mul_le_of_le_two {p q ρ : ℝ} (hpq : p ≤ q) (hq :
       _ ≤ twoPointNorm p b a := hle b a h
       _ = twoPointNorm p a b := twoPointNorm_comm p b a
 
-/-! ### Exponents at least `2`, and the general case -/
+/-! ### Exponents at least $`2`, and the general case -/
 
-/-- **Duality.** If the noise parameter `ρ` maps `L^q'` to `L^p'` for the conjugate exponents
-`p'` of `p` and `q'` of `q`, then it maps `L^p` to `L^q`. -/
+/-- *Duality.* If the noise parameter {lean}`ρ` maps $`L^{q'}` to $`L^{p'}` for the conjugate
+exponents {lean}`p'` of {lean}`p` and {lean}`q'` of {lean}`q`, then it maps $`L^p` to $`L^q`. -/
 private lemma twoPointNorm_mul_le_of_holderConjugate {p p' q q' ρ : ℝ}
     (hpp' : p.HolderConjugate p') (hqq' : q.HolderConjugate q')
     (h : ∀ c d, twoPointNorm p' c (ρ * d) ≤ twoPointNorm q' c d) (a b : ℝ) :
@@ -386,8 +398,8 @@ private lemma twoPointNorm_mul_le_of_holderConjugate {p p' q q' ρ : ℝ}
       _ = L ^ (q - 1) * twoPointNorm p a b := by rw [hdual, mul_comm]
   exact le_of_mul_le_mul_left key (rpow_pos_of_pos hL _)
 
-/-- The two-point inequality for exponents `2 ≤ p ≤ q`, by duality from the conjugate exponents
-`q' ≤ p'` in `[1, 2]`. -/
+/-- The two-point inequality for exponents $`2 \le p \le q`, by duality from the conjugate exponents
+$`q' \le p'` in $`[1, 2]`. -/
 private lemma twoPointNorm_mul_le_of_two_le {p q ρ : ℝ} (hp : 2 ≤ p) (hpq : p ≤ q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (a b : ℝ) :
     twoPointNorm q a (ρ * b) ≤ twoPointNorm p a b := by
@@ -406,11 +418,11 @@ private lemma twoPointNorm_mul_le_of_two_le {p q ρ : ℝ} (hp : 2 ≤ p) (hpq :
   · field_simp
     linarith
 
-/-- **Bonami's two-point inequality.** For `p ≤ q` with `1 < q` and `ρ ^ 2 * (q - 1) ≤ p - 1`
-(which forces `1 ≤ p`), the norm in `L^q` of `a + ρ b x`, for a uniform random sign `x`, is at
-most the norm of `a + b x` in `L^p`:
+/-- *Bonami's two-point inequality.* For $`p \le q` with $`1 < q` and
+$`\rho^2 \cdot (q - 1) \le p - 1` (which forces $`1 \le p`), the norm in $`L^q` of $`a + \rho b x`,
+for a uniform random sign $`x`, is at most the norm of $`a + b x` in $`L^p`:
 
-`((|a + ρ b| ^ q + |a - ρ b| ^ q) / 2) ^ (1 / q) ≤ ((|a + b| ^ p + |a - b| ^ p) / 2) ^ (1 / p)`. -/
+$`((|a + \rho b|^q + |a - \rho b|^q) / 2)^{1 / q} \le ((|a + b|^p + |a - b|^p) / 2)^{1 / p}`. -/
 theorem twoPointNorm_mul_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (a b : ℝ) :
     twoPointNorm q a (ρ * b) ≤ twoPointNorm p a b := by
@@ -443,10 +455,10 @@ theorem twoPointNorm_mul_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
 
 /-! ### Sharpness of the two-point inequality -/
 
-/-- **Second-order expansion of the two-point norm.** For `p ≠ 0` the two-point formula
-`twoPointNorm p 1 t` is `1 + (p - 1) / 2 * t ^ 2 + o(t ^ 2)` as `t → 0`. For `1 ≤ p` this is the
-`L^p` norm of `1 + t x` for a uniform random sign `x`; for `0 < p < 1` it is the `L^p`
-quasinorm, and for other exponents it is only the formula. -/
+/-- *Second-order expansion of the two-point norm.* For $`p \ne 0` the two-point formula
+{forward_lean}`twoPointNorm p 1 t` is $`1 + (p - 1) / 2 \cdot t^2 + o(t^2)` as $`t \to 0`. For
+$`1 \le p` this is the $`L^p` norm of $`1 + t x` for a uniform random sign $`x`; for $`0 < p < 1` it
+is the $`L^p` quasinorm, and for other exponents it is only the formula. -/
 theorem isLittleO_twoPointNorm_one_sub {p : ℝ} (hp : p ≠ 0) :
     (fun t ↦ twoPointNorm p 1 t - (1 + (p - 1) / 2 * t ^ 2)) =o[𝓝 0] fun t ↦ t ^ 2 := by
   -- The binomial series of `(1 + u) ^ r` truncated after `K` terms has remainder `O(u ^ K)`.
@@ -493,9 +505,10 @@ theorem isLittleO_twoPointNorm_one_sub {p : ℝ} (hp : p ≠ 0) :
   field_simp
   ring
 
-/-- **Sharpness of Bonami's two-point inequality.** For `1 ≤ p ≤ q` and `0 ≤ ρ`, the noise
-operator `a + b x ↦ a + ρ b x` on functions of one uniform random sign `x` is a contraction from
-`L^p` to `L^q` exactly when `ρ ≤ 1` and `ρ ^ 2 * (q - 1) ≤ p - 1`. -/
+/-- *Sharpness of Bonami's two-point inequality.* For $`1 \le p \le q` and $`0 \le \rho`, the noise
+operator $`a + b x \mapsto a + \rho b x` on functions of one uniform random sign $`x` is a
+contraction from $`L^p` to $`L^q` exactly when $`\rho \le 1` and $`\rho^2 \cdot (q - 1) \le p - 1`.
+-/
 theorem twoPointNorm_mul_le_iff {p q ρ : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q) (hρ : 0 ≤ ρ) :
     (∀ a b : ℝ, twoPointNorm q a (ρ * b) ≤ twoPointNorm p a b) ↔
       ρ ≤ 1 ∧ ρ ^ 2 * (q - 1) ≤ p - 1 := by

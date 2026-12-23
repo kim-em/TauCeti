@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Fourier.Multiplier.ChangeOfVariables
 public import TauCeti.Analysis.Fourier.Multiplier.LowerSemicontinuity
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Basic
 
+set_option doc.verso true
+
 /-!
 # Interval projections and the Hilbert transform
 
 The Fourier projections onto nonempty bounded intervals have a common multiplier norm.
-For `1 ≤ p ≤ ∞`, this norm lies between half the Hilbert multiplier norm and that norm,
+For $`1 \le p \le \infty`, this norm lies between half the Hilbert multiplier norm and that norm,
 for arbitrary complex Banach fibres. Norms take values in the extended nonnegative reals,
 so the comparisons also apply when no bounded extension exists.
 
@@ -22,7 +24,7 @@ bound for even one interval projection to control the Hilbert transform.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -35,7 +37,7 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- The operator-valued symbol of the Fourier projection onto the open interval `(a,b)`.
+/-- The operator-valued symbol of the Fourier projection onto the open interval $`(a,b)`.
 Changing endpoint values does not change the associated multiplier. -/
 def intervalProjectionSymbol (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
     (a b : ℝ) : ℝ → X →L[ℂ] X :=
@@ -116,7 +118,7 @@ theorem isFourierSymbol_intervalProjectionSymbol (a b : ℝ) :
       (stronglyMeasurable_intervalProjectionSymbol a b)).aestronglyMeasurable
 
 /-- An interval projection is half the difference of two modulated Hilbert transforms,
-multiplied by `i`. The identity holds away from the interval endpoints. -/
+multiplied by $`i`. The identity holds away from the interval endpoints. -/
 theorem intervalProjectionSymbol_ae_eq_smul_sub_rieszSymbol {a b : ℝ} (hab : a ≤ b) :
     intervalProjectionSymbol X a b =ᵐ[volume]
       fun ξ ↦ (Complex.I / 2) •
@@ -160,7 +162,7 @@ theorem tendsto_smul_sub_intervalProjectionSymbol (ξ : ℝ) :
     simp
 
 /-- On integrable frequency data, an interval projection is half the difference of the
-two translated Hilbert multipliers, multiplied by `i`. The identity is pointwise in space,
+two translated Hilbert multipliers, multiplied by $`i`. The identity is pointwise in space,
 since the endpoint discrepancies in frequency have measure zero. -/
 theorem fourierInv_intervalProjectionSymbol_eq_smul_sub {a b : ℝ} (hab : a ≤ b)
     {g : ℝ → X} (hg : Integrable g) :

@@ -15,55 +15,61 @@ import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.Sobolev.BesselPotential.PrescribedFourier
 import TauCeti.MeasureTheory.Integral.ConicDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal Sobolev regularity modulo microlocal smoothness
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`. This file shows that `T` is microlocally `H^s` at `(x, ξ)`
-(`Distribution.IsMicrolocallySobolevAt`) exactly when it is the sum of an element of the
-Bessel-potential space `H^s` and of a distribution that is microlocally smooth at `(x, ξ)`:
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`. This file shows that $`T` is microlocally $`H^s` at $`(x, \xi)`
+({name}`Distribution.IsMicrolocallySobolevAt`) exactly when it is the sum of an element of the
+Bessel-potential space $`H^s` and of a distribution that is microlocally smooth at $`(x, \xi)`:
 
-`T` is microlocally `H^s` at `(x, ξ)` ↔ `T - u` is microlocally smooth at `(x, ξ)` for some
-`u ∈ H^s`
+$`T` is microlocally $`H^s` at $`(x, \xi)` ↔ $`T - u` is microlocally smooth at $`(x, \xi)` for some
+$`u \in H^s`
 
-(`Distribution.isMicrolocallySobolevAt_iff_exists_memSobolev`), where `u` is read as a distribution
-on `Ω` by restriction (`TemperedDistribution.toDistribution`). This reduces statements about the
-`H^s` wave front set to statements about `H^s` itself and about the wave front set. For instance,
-local `H^s` regularity is invariant under smooth changes of variables, and so is microlocal
-smoothness; together they give the invariance of microlocal `H^s` regularity
-(`Distribution.IsMicrolocallySobolevAt.compCLMOfOpenPartialHomeomorph`).
+({forward}`Distribution.isMicrolocallySobolevAt_iff_exists_memSobolev`), where $`u` is read as a
+distribution on $`\Omega` by restriction ({name}`TemperedDistribution.toDistribution`). This reduces
+statements about the $`H^s` wave front set to statements about $`H^s` itself and about the wave
+front set. For instance, local $`H^s` regularity is invariant under smooth changes of variables, and
+so is microlocal smoothness; together they give the invariance of microlocal $`H^s` regularity
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.ChangeOfVariables")}`Distribution.IsMicrolocallySobolevAt.compCLMOfOpenPartialHomeomorph`).
 
 ## The construction
 
-Let `T` be microlocally `H^s` at `(x, ξ)`. There are a cutoff `ψ` equal to `1` near `x` and an open
-cone `Γ` around `ξ` such that `⟨η⟩ ^ s F` is square integrable on `Γ`, where
-`F η = T (ψ e_η)` is the localized Fourier transform of `T`, the Fourier transform of `ψ T`
-(`Distribution.fourier_cutoffTempered_apply`). Let `u` be the tempered distribution whose Fourier
-transform is the function `F` on `Γ` and `0` off `Γ`
-(`TemperedDistribution.exists_memSobolev_fourier_apply_eq_integral`); it lies in `H^s`. Near `x`,
-`T - u` agrees with `ψ T - u`, whose Fourier transform is `F` off `Γ` and `0` on `Γ`. For a cutoff
-`φ` supported where `ψ = 1`, its localized Fourier transform is the convolution
+Let $`T` be microlocally $`H^s` at $`(x, \xi)`. There are a cutoff $`\psi` equal to $`1` near $`x`
+and an open cone $`\Gamma` around $`\xi` such that $`\langle\eta\rangle^s F` is square integrable on
+$`\Gamma`, where $`F(\eta) = T(\psi e_{\eta})` is the localized Fourier transform of $`T`, the
+Fourier transform of $`\psi T` ({name}`Distribution.fourier_cutoffTempered_apply`). Let $`u` be the
+tempered distribution whose Fourier transform is the function $`F` on $`\Gamma` and $`0` off
+$`\Gamma` ({name}`TemperedDistribution.exists_memSobolev_fourier_apply_eq_integral`); it lies in
+$`H^s`. Near $`x`, $`T - u` agrees with $`\psi T - u`, whose Fourier transform is $`F` off $`\Gamma`
+and $`0` on $`\Gamma`. For a cutoff $`\varphi` supported where $`\psi = 1`, its localized Fourier
+transform is the convolution
 
-`(T - u) (φ e_η) = ∫ 𝓕 φ (η - ζ) F ζ dζ`, over `ζ ∉ Γ`.
+$`(T - u)(\varphi e_{\eta}) = \int \mathcal{F}\varphi(\eta - \zeta) F(\zeta) \, d\zeta`, over
+$`\zeta \notin \Gamma`.
 
-On a smaller cone `Γ'` around `ξ`, the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in
-`Γ` (`IsOpen.exists_cone_closedBall_subset`), where the integrand vanishes, so the rapid decay of
-`𝓕 φ` beats the polynomial growth of `F` and the convolution decays rapidly on `Γ'`
-(`TauCeti.exists_one_add_norm_pow_mul_norm_integral_le`).
+On a smaller cone $`\Gamma'` around $`\xi`, the closed ball of radius $`c \|\eta\|` about every
+$`\eta \in \Gamma'` lies in $`\Gamma` ({name}`IsOpen.exists_cone_closedBall_subset`), where the
+integrand vanishes, so the rapid decay of $`\mathcal{F} \varphi` beats the polynomial growth of $`F`
+and the convolution decays rapidly on $`\Gamma'`
+({name}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_le`).
 
 ## Main results
 
-* `Distribution.IsMicrolocallySobolevAt.exists_memSobolev_isMicrolocallySmoothAt_sub`: a
-  distribution microlocally `H^s` at `(x, ξ)` is an element of `H^s` plus a distribution
-  microlocally smooth at `(x, ξ)`.
-* `Distribution.isMicrolocallySobolevAt_iff_exists_memSobolev`: the characterization of microlocal
-  `H^s` regularity as `H^s` modulo microlocal smoothness.
+* {forward}`Distribution.IsMicrolocallySobolevAt.exists_memSobolev_isMicrolocallySmoothAt_sub`: a
+  distribution microlocally $`H^s` at $`(x, \xi)` is an element of $`H^s` plus a distribution
+  microlocally smooth at $`(x, \xi)`.
+* {forward}`Distribution.isMicrolocallySobolevAt_iff_exists_memSobolev`: the characterization of
+  microlocal $`H^s` regularity as $`H^s` modulo microlocal smoothness.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997, §11.1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997, §11.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.1.
 -/
 
@@ -81,8 +87,8 @@ namespace Distribution
 
 variable {Ω : Opens E}
 
-/-- A Schwartz function times the localized Fourier transform of `T`, restricted to a measurable
-set, is integrable: the localized Fourier transform grows at most polynomially. -/
+/-- A Schwartz function times the localized Fourier transform of {lean}`T`, restricted to a
+measurable set, is integrable: the localized Fourier transform grows at most polynomially. -/
 private theorem integrable_mul_indicator_localFourier (T : 𝓓'(Ω, ℂ)) (ψ : 𝓓(Ω, ℂ))
     (g : 𝓢(E, ℂ)) {Γ : Set E} (hΓ : MeasurableSet Γ) :
     Integrable fun ζ ↦ g ζ * Γ.indicator (T.localFourier ψ) ζ := by
@@ -104,10 +110,11 @@ private theorem integrable_mul_indicator_localFourier (T : 𝓓'(Ω, ℂ)) (ψ :
     _ ≤ ‖g ζ‖ * (C * (2 ^ k * (1 + ‖ζ‖ ^ 2) ^ (k : ℝ))) := by gcongr
     _ = C * 2 ^ k * ((1 + ‖ζ‖ ^ 2) ^ (k : ℝ) * ‖g ζ‖) := by ring
 
-/-- **The localized Fourier transform of `T - u` as a convolution.** Let `ψ = 1` on a neighbourhood
-of the support of the cutoff `φ`, and let the tempered distribution `u` have Fourier transform
-the localized Fourier transform `F = T (ψ e_·)` of `T` on a measurable set `Γ` and `0` off it.
-Then `(T - u) (φ e_η)` is the convolution `∫ 𝓕 φ (η - ζ) F ζ dζ` over `ζ ∉ Γ`. -/
+/-- *The localized Fourier transform of $`T - u` as a convolution.* Let $`\psi = 1` on a
+neighbourhood of the support of the cutoff {lean}`φ`, and let the tempered distribution {lean}`u`
+have Fourier transform the localized Fourier transform $`F = T(\psi e_{\cdot})` of {lean}`T` on a
+measurable set {lean}`Γ` and $`0` off it. Then $`(T - u) (\varphi e_{\eta})` is the convolution
+$`\int \mathcal{F}\varphi(\eta - \zeta) F(\zeta) \, d\zeta` over $`\zeta \notin \Gamma`. -/
 private theorem localFourier_sub_toDistribution_eq_integral (T : 𝓓'(Ω, ℂ)) {ψ φ : 𝓓(Ω, ℂ)}
     (hψφ : ∀ y ∈ tsupport φ, ψ y = 1) {Γ : Set E} (hΓ : MeasurableSet Γ) {u : 𝓢'(E, ℂ)}
     (hu : ∀ g : 𝓢(E, ℂ), 𝓕 u g = ∫ ζ, g ζ • Γ.indicator (T.localFourier ψ) ζ) (η : E) :
@@ -143,9 +150,9 @@ private theorem localFourier_sub_toDistribution_eq_integral (T : 𝓓'(Ω, ℂ))
       coe_toSchwartzMapCLM]
   by_cases hζ : ζ ∈ Γ <;> simp [hζ, hf]
 
-/-- **Microlocal `H^s` regularity splits off an element of `H^s`.** If `T` is microlocally `H^s` at
-`(x, ξ)`, then `T - u` is microlocally smooth at `(x, ξ)` for some element `u` of the
-Bessel-potential space `H^s`, read as a distribution on `Ω`. -/
+/-- *Microlocal $`H^s` regularity splits off an element of $`H^s`.* If {lean}`T` is microlocally
+$`H^s` at $`(x, \xi)`, then $`T - u` is microlocally smooth at $`(x, \xi)` for some element $`u` of
+the Bessel-potential space $`H^s`, read as a distribution on {lean}`Ω`. -/
 theorem IsMicrolocallySobolevAt.exists_memSobolev_isMicrolocallySmoothAt_sub {s : ℝ}
     {T : 𝓓'(Ω, ℂ)} {x ξ : E} (h : T.IsMicrolocallySobolevAt s x ξ) :
     ∃ u : 𝓢'(E, ℂ), MemSobolev s 2 u ∧ (T - toDistribution Ω u).IsMicrolocallySmoothAt x ξ := by
@@ -184,9 +191,10 @@ theorem IsMicrolocallySobolevAt.exists_memSobolev_isMicrolocallySmoothAt_sub {s 
     rw [localFourier_sub_toDistribution_eq_integral T hψφ hΓo.measurableSet hFu]
     simpa using hC η hη⟩
 
-/-- **Microlocal `H^s` regularity is `H^s` modulo microlocal smoothness.** A distribution `T` on
-`Ω` is microlocally `H^s` at `(x, ξ)` exactly when `T - u` is microlocally smooth at `(x, ξ)` for
-some element `u` of the Bessel-potential space `H^s`, read as a distribution on `Ω`. -/
+/-- *Microlocal $`H^s` regularity is $`H^s` modulo microlocal smoothness.* A distribution {lean}`T`
+on {lean}`Ω` is microlocally $`H^s` at $`(x, \xi)` exactly when $`T - u` is microlocally smooth at
+$`(x, \xi)` for some element $`u` of the Bessel-potential space $`H^s`, read as a distribution on
+{lean}`Ω`. -/
 theorem isMicrolocallySobolevAt_iff_exists_memSobolev {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     T.IsMicrolocallySobolevAt s x ξ ↔
       ∃ u : 𝓢'(E, ℂ), MemSobolev s 2 u ∧ (T - toDistribution Ω u).IsMicrolocallySmoothAt x ξ := by

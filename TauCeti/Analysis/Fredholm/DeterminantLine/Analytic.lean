@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Bundle
 public import TauCeti.Analysis.Fredholm.Manifold
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line bundle of Fredholm operators is analytic
@@ -15,39 +18,41 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 The determinant lines `det (ker T) ⊗ (det (F ⧸ range T))^*` of the Fredholm operators
 `T : E →L[𝕜] F` form a vector bundle `TauCeti.FredholmDetLine 𝕜 E F` over the space of Fredholm
 operators, whose local trivializations are the kernel charts of finite stabilizations
-(`TauCeti.Analysis.Fredholm.DeterminantLine.Bundle`). The space of Fredholm operators is an open
-subset of `E →L[𝕜] F`, hence an analytic manifold (`TauCeti.Analysis.Fredholm.Manifold`). This file
-shows that the determinant line bundle is an analytic (`C^ω`) vector bundle over it, and so a `C^n`
-vector bundle for every `n` (`TauCeti.FredholmDetLine.contMDiffVectorBundle`).
+({module}`TauCeti.Analysis.Fredholm.DeterminantLine.Bundle`). The space of Fredholm operators is an
+open subset of `E →L[𝕜] F`, hence an analytic manifold
+({module}`TauCeti.Analysis.Fredholm.Manifold`). This file shows that the determinant line bundle is
+an analytic ($`C^{\omega}`) vector bundle over it, and so a $`C^n` vector bundle for every $`n`
+({forward}`TauCeti.FredholmDetLine.contMDiffVectorBundle`).
 
 The transition between two kernel charts is multiplication by a nowhere-vanishing scalar, and at
 every operator where both charts are defined this scalar is an analytic function of the operator,
 relative to its value at a base operator
-(`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul`). Reading it through the
-inclusion of the Fredholm operators into all operators, the transition is an analytic function on
-the overlap of the two base sets, in the sense of manifolds
-(`TauCeti.FredholmDetLine.contMDiffOn_pretrivialization_coordChange`). So the vector prebundle of
-kernel charts has analytic coordinate changes
-(`TauCeti.FredholmDetLine.isContMDiff_vectorPrebundle`), and Mathlib's
-`VectorPrebundle.contMDiffVectorBundle` makes the determinant line bundle an analytic vector bundle.
+({name}`ContinuousLinearMap.exists_contDiffAt_detLineChartEquiv_symm_eq_smul`). Reading it through
+the inclusion of the Fredholm operators into all operators, the transition is an analytic function
+on the overlap of the two base sets, in the sense of manifolds
+({forward}`TauCeti.FredholmDetLine.contMDiffOn_pretrivialization_coordChange`). So the vector
+prebundle of kernel charts has analytic coordinate changes
+({forward}`TauCeti.FredholmDetLine.isContMDiff_vectorPrebundle`), and Mathlib's
+{name}`VectorPrebundle.contMDiffVectorBundle` makes the determinant line bundle an analytic vector
+bundle.
 
-Consequently the determinant line bundle of a `C^n` family of Fredholm operators
-`T : M → E →L[𝕜] F` on a manifold `M`, the pullback along `TauCeti.fredholmContMDiffMap`, is a
-`C^n` line bundle over `M` (`ContMDiffVectorBundle.pullback`): the determinant line bundle has the
-regularity of the family.
+Consequently the determinant line bundle of a $`C^n` family of Fredholm operators
+`T : M → E →L[𝕜] F` on a manifold $`M`, the pullback along {name}`TauCeti.fredholmContMDiffMap`, is
+a $`C^n` line bundle over $`M` (`ContMDiffVectorBundle.pullback`): the determinant line bundle has
+the regularity of the family.
 
 ## Main results
 
-* `TauCeti.FredholmDetLine.contMDiffOn_pretrivialization_coordChange`: the transition between two
-  kernel charts is analytic on the overlap of their base sets.
-* `TauCeti.FredholmDetLine.isContMDiff_vectorPrebundle`: the kernel charts have analytic coordinate
-  changes.
-* `TauCeti.FredholmDetLine.contMDiffVectorBundle`: the determinant line bundle is an analytic vector
-  bundle over the manifold of Fredholm operators.
+* {forward}`TauCeti.FredholmDetLine.contMDiffOn_pretrivialization_coordChange`: the transition
+  between two kernel charts is analytic on the overlap of their base sets.
+* {forward}`TauCeti.FredholmDetLine.isContMDiff_vectorPrebundle`: the kernel charts have analytic
+  coordinate changes.
+* {forward}`TauCeti.FredholmDetLine.contMDiffVectorBundle`: the determinant line bundle is an
+  analytic vector bundle over the manifold of Fredholm operators.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section A.2 (determinant line bundles).
 * A. Zinger, *The determinant line bundle for Fredholm operators: construction, properties, and
   classification*, Math. Scand. 118 (2016), 203–268, arXiv:1304.6368.
@@ -74,7 +79,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {D₂ : Λ →L[𝕜] F} {q : E × Λ →L[𝕜] G} {D₃ : Λ₃ →L[𝕜] F} {q₃ : E × Λ₃ →L[𝕜] G₃}
 
 /-- Near an operator in the overlap of two kernel charts, the transition coordinate is an analytic
-function of the operator: it is `g` evaluated at the operator, for a function `g` on all operators
+function of the operator: it is $`g` evaluated at the operator, for a function $`g` on all operators
 that is analytic at the given one. -/
 private theorem exists_contDiffAt_pretrivialization_coordChange
     {T₀ : {T : E →L[𝕜] F // T.IsFredholm}}
@@ -97,10 +102,10 @@ private theorem exists_contDiffAt_pretrivialization_coordChange
   rw [← map_smul]
   exact congrArg _ ((hc _ h₃ h).2.2 _)
 
-/-- **Transitions between kernel charts are analytic.** The coordinate in the chart of `(D₃, q₃)`
-of the point with coordinate `1` in the chart of `(D₂, q)` is an analytic function of the Fredholm
-operator on the overlap of the two base sets. By linearity it determines the whole transition
-(`TauCeti.FredholmDetLine.pretrivialization_coordChange_apply`). -/
+/-- *Transitions between kernel charts are analytic.* The coordinate in the chart of $`(D_3, q_3)`
+of the point with coordinate $`1` in the chart of $`(D_2, q)` is an analytic function of the
+Fredholm operator on the overlap of the two base sets. By linearity it determines the whole
+transition ({name}`TauCeti.FredholmDetLine.pretrivialization_coordChange_apply`). -/
 theorem contMDiffOn_pretrivialization_coordChange :
     ContMDiffOn 𝓘(𝕜, E →L[𝕜] F) 𝓘(𝕜) ω
       (fun T ↦ (pretrivialization D₃ q₃ ⟨T, (pretrivialization D₂ q).symm T 1⟩).2)
@@ -115,9 +120,9 @@ theorem contMDiffOn_pretrivialization_coordChange :
 
 variable (𝕜 E F) [CompleteSpace F]
 
-/-- **The kernel charts have analytic coordinate changes.** The transition between any two kernel
+/-- *The kernel charts have analytic coordinate changes.* The transition between any two kernel
 charts of the atlas of the determinant line bundle is an analytic function of the Fredholm operator
-on the overlap of their base sets, with values in `𝕜 →L[𝕜] 𝕜`. -/
+on the overlap of their base sets, with values in {lean}`𝕜 →L[𝕜] 𝕜`. -/
 instance isContMDiff_vectorPrebundle :
     (vectorPrebundle 𝕜 E F).IsContMDiff 𝓘(𝕜, E →L[𝕜] F) ω where
   exists_contMDiffCoordChange := by
@@ -131,9 +136,9 @@ instance isContMDiff_vectorPrebundle :
     rw [smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul, mul_comm]
     exact (pretrivialization_coordChange_apply hT v).symm
 
-/-- **The determinant line bundle is analytic.** The determinant lines of the Fredholm operators
-from `E` to `F` form an analytic vector bundle of rank one over the manifold of Fredholm operators,
-and hence a `C^n` vector bundle for every `n`. -/
+/-- *The determinant line bundle is analytic.* The determinant lines of the Fredholm operators from
+{lean}`E` to {lean}`F` form an analytic vector bundle of rank one over the manifold of Fredholm
+operators, and hence a $`C^n` vector bundle for every $`n`. -/
 instance contMDiffVectorBundle :
     ContMDiffVectorBundle ω 𝕜 (FredholmDetLine 𝕜 E F) 𝓘(𝕜, E →L[𝕜] F) :=
   (vectorPrebundle 𝕜 E F).contMDiffVectorBundle 𝓘(𝕜, E →L[𝕜] F)

@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.SchwartzSpace.SingularWeight
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz derivatives of Schwartz functions
 
-The order-`s` Riesz derivative `SchwartzMap.rieszDeriv` represents the fractional power
-`(-Δ)^(s/2)` on Schwartz inputs by the Fourier multiplier `(2 * Real.pi * ‖ξ‖) ^ s`.
-For `s > -dim E`, Schwartz singular-weight integrability ensures the inverse Fourier integral
+The order-$`s` Riesz derivative {forward}`SchwartzMap.rieszDeriv` represents the fractional power
+$`(-\Delta)^{s/2}` on Schwartz inputs by the Fourier multiplier $`(2 \pi \|\xi\|)^s`.
+For $`s > -\dim E`, Schwartz singular-weight integrability ensures the inverse Fourier integral
 converges and the operator is additive. It preserves complex scalar multiplication and zero
 at every order, and at order zero it is the identity.
 -/
@@ -29,20 +32,20 @@ namespace SchwartzMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The order-`s` Riesz derivative is the inverse Fourier transform of the Fourier transform
-weighted by `(2 * Real.pi * ‖ξ‖) ^ s`. See `integrable_rieszDeriv_symbol_smul_fourier` for the
-convergence range. The output is a function, not a Schwartz map. -/
+/-- The order-{lean}`s` Riesz derivative is the inverse Fourier transform of the Fourier transform
+weighted by $`(2 \pi \|\xi\|)^s`. See {forward}`integrable_rieszDeriv_symbol_smul_fourier` for
+the convergence range. The output is a function, not a Schwartz map. -/
 noncomputable def rieszDeriv (f : 𝓢(E, ℂ)) (s : ℝ) : E → ℂ :=
   𝓕⁻ (fun ξ ↦ (2 * Real.pi * ‖ξ‖) ^ s • 𝓕 f ξ)
 
-/-- Evaluating the Riesz derivative at `x` evaluates the inverse Fourier transform of the
-weighted transform at `x`. This theorem must stay out of the simp set so simplification preserves
-the operator instead of expanding every application into the Fourier integral. -/
+/-- Evaluating the Riesz derivative at {lean}`x` evaluates the inverse Fourier transform of the
+weighted transform at {lean}`x`. This theorem must stay out of the simp set so simplification
+preserves the operator instead of expanding every application into the Fourier integral. -/
 theorem rieszDeriv_apply (f : 𝓢(E, ℂ)) (s : ℝ) (x : E) :
     f.rieszDeriv s x = 𝓕⁻ (fun ξ ↦ (2 * Real.pi * ‖ξ‖) ^ s • 𝓕 f ξ) x := by
   rw [rieszDeriv]
 
-/-- The weighted Fourier transform defining `rieszDeriv` is integrable when the order is
+/-- The weighted Fourier transform defining {name}`rieszDeriv` is integrable when the order is
 strictly greater than minus the dimension. -/
 theorem integrable_rieszDeriv_symbol_smul_fourier (f : 𝓢(E, ℂ)) {s : ℝ}
     (hs : -(Module.finrank ℝ E : ℝ) < s) :

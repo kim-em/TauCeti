@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.Hardy.Toeplitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hankel operators and Toeplitz products
@@ -14,14 +17,16 @@ The Hankel operator of a bounded circle symbol is multiplication followed by pro
 the actual orthogonal complement of boundary Hardy space. Together with the Toeplitz
 compression, it gives the orthogonal decomposition of multiplication on Hardy functions.
 
-The identity `toeplitz_comp_sub_toeplitz` expresses the defect of multiplicativity of Toeplitz
-compression as a product of Hankel operators. The Fourier characterization `hankel_eq_zero_iff`
-then gives exact multiplication when the right symbol is analytic or the left symbol is
-coanalytic. This is the algebraic input to compactness of continuous-symbol semicommutators.
+The identity {forward (full := TauCeti.toeplitz_comp_sub_toeplitz)}`toeplitz_comp_sub_toeplitz`
+expresses the defect of multiplicativity of Toeplitz compression as a product of Hankel operators.
+The Fourier characterization {forward (full := TauCeti.hankel_eq_zero_iff)}`hankel_eq_zero_iff` then
+gives exact multiplication when the right symbol is analytic or the left symbol is coanalytic. This
+is the algebraic input to compactness of continuous-symbol semicommutators.
 
-The construction uses Mathlib's orthogonal projections and the existing `Lp.multiplicationOperator`.
-The conventions and product identity follow Conway, *A Course in Functional Analysis*, second
-edition, and E. Park, *Toeplitz operators*.
+The construction uses Mathlib's orthogonal projections and the existing
+{name (full := MeasureTheory.Lp.multiplicationOperator)}`Lp.multiplicationOperator`. The conventions
+and product identity follow Conway, _A Course in Functional Analysis_, second edition, and E. Park,
+_Toeplitz operators_.
 -/
 
 public section
@@ -41,7 +46,7 @@ private theorem norm_compress_hankel_le (a : Lp ℂ ∞ (AddCircle.haarAddCircle
   exact (hardySubmoduleᗮ.norm_orthogonalProjectionOnto_apply_le _).trans
     (Lp.norm_multiplicationOperator_apply_le a f.val)
 
-/-- The Hankel symbol map `H_a = (1 - P) M_a |H²`, with the orthogonal complement of Hardy
+/-- The Hankel symbol map $`H_a = (1 - P) M_a |H^2`, with the orthogonal complement of Hardy
 space as codomain. -/
 def hankel : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1)) →L[ℂ]
     HardySpace →L[ℂ] ↥hardySubmoduleᗮ :=
@@ -109,7 +114,7 @@ theorem hankel_const (c : ℂ) :
   exact Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero
     (hardySubmodule.smul_mem c f.property)
 
-/-- The adjoint of `H_a` multiplies negative-mode functions by the conjugate symbol and
+/-- The adjoint of $`H_a` multiplies negative-mode functions by the conjugate symbol and
 projects back to Hardy space. -/
 theorem adjoint_hankel (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
     ContinuousLinearMap.adjoint (hankel a) = hardySubmodule.orthogonalProjectionOnto ∘L
@@ -118,7 +123,7 @@ theorem adjoint_hankel (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :
     Submodule.adjoint_subtypeL, Submodule.adjoint_orthogonalProjectionOnto,
     Lp.adjoint_multiplicationOperator, ContinuousLinearMap.comp_assoc]
 
-/-- **Toeplitz semicommutator identity.** The defect of multiplication is minus the product
+/-- *Toeplitz semicommutator identity.* The defect of multiplication is minus the product
 of the adjoint Hankel operator of the conjugate left symbol with the right Hankel operator. -/
 theorem toeplitz_comp_sub_toeplitz
     (a b : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) :

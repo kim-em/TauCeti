@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Interval
 public import TauCeti.Analysis.Fourier.Multiplier.Randomized
 
+set_option doc.verso true
+
 /-!
 # Randomized interval projections
 
@@ -22,7 +24,7 @@ a factor depending on the number of terms, which is absent here.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 
@@ -40,7 +42,7 @@ variable {ι X : Type*} [Fintype ι]
 
 /-- A Hilbert multiplier bound controls randomized interval projections with the same
 constant. Each term may use a different interval; no disjointness or order among the
-intervals is required, and their endpoints are arbitrary. The estimate includes `p = ∞`. -/
+intervals is required, and their endpoints are arbitrary. The estimate includes $`p = \infty`. -/
 theorem FourierMultiplierBound.randomized_intervalProjection_le
     (h : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)

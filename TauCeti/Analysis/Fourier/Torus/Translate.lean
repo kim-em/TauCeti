@@ -8,21 +8,26 @@ module
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 import TauCeti.Analysis.Fourier.Torus.Decay
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parseval's identity for differences of translates on the torus
 
-Translating a function `g` on the unit torus `UnitAddTorus d = (ℝ / ℤ)^d` by `τ` multiplies its
-`n`-th Fourier coefficient by `e_n(τ)` (`UnitAddTorus.mFourierCoeff_comp_add`). Parseval's identity
-(`TauCeti.UnitAddTorus.hasSum_sq_mFourierCoeff_of_memLp`) applied to `g(· + τ) - g` then gives
-`∑ₙ ‖(e_n(τ) - 1) ĝ(n)‖² = ∫ ‖g(· + τ) - g‖² ≤ sup ‖g(· + τ) - g‖²`, which turns a modulus of
-continuity of `g` into a bound on its Fourier coefficients.
+Translating a function $`g` on the unit torus
+$`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` by $`\tau` multiplies its $`n`-th
+Fourier coefficient by $`e_n(\tau)` ({name}`UnitAddTorus.mFourierCoeff_comp_add`). Parseval's
+identity ({name}`TauCeti.UnitAddTorus.hasSum_sq_mFourierCoeff_of_memLp`) applied to
+$`g(\cdot + \tau) - g` then gives
+$`\sum_n \|(e_n(\tau) - 1) \hat{g}(n)\|^2 = \int \|g(\cdot + \tau) - g\|^2 \le \sup \|g(\cdot + \tau) - g\|^2`,
+which turns a modulus of continuity of $`g` into a bound on its Fourier coefficients.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.sum_sq_norm_mFourier_sub_one_mul_mFourierCoeff_le`: the Fourier
-  coefficients of the difference `g(· + τ) - g` of a continuous function are controlled by its
-  supremum.
+* {forward}`TauCeti.UnitAddTorus.sum_sq_norm_mFourier_sub_one_mul_mFourierCoeff_le`: the Fourier
+  coefficients of the difference $`g(\cdot + \tau) - g` of a continuous function are controlled by
+  its supremum.
 -/
 
 public section
@@ -37,9 +42,9 @@ open _root_.UnitAddTorus
 
 variable {d : Type*} [Fintype d]
 
-/-- **Fourier coefficients of a difference of translates.** If a continuous function `g` on the
-torus moves by at most `M` under the translation by `τ`, then the coefficients
-`(e_n(τ) - 1) ĝ(n)` of `g(· + τ) - g` have square sum at most `M²`. -/
+/-- *Fourier coefficients of a difference of translates.* If a continuous function {lean}`g` on the
+torus moves by at most {lean}`M` under the translation by {lean}`τ`, then the coefficients
+$`(e_n(\tau) - 1) \hat{g}(n)` of $`g(\cdot + \tau) - g` have square sum at most $`M^2`. -/
 theorem sum_sq_norm_mFourier_sub_one_mul_mFourierCoeff_le {g : C(UnitAddTorus d, ℂ)}
     {τ : UnitAddTorus d} {M : ℝ} (hg : ∀ z, ‖g (z + τ) - g z‖ ≤ M) (s : Finset (d → ℤ)) :
     ∑ n ∈ s, ‖(mFourier n τ - 1) * mFourierCoeff g n‖ ^ 2 ≤ M ^ 2 := by

@@ -14,51 +14,59 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodized powers of the sinc function
 
-For a real exponent `r` and `t ∈ ℝ` this file studies the periodic sum
-`H_r(t) = ∑_{m ∈ ℤ} |sinc (π (t + m))| ^ r` (`TauCeti.sincPeriodicSum`) and its infimum
-`C_r = inf_{0 ≤ t ≤ 1} H_r(t)` over a period (`TauCeti.sincLower`). These weights appear when
-functions on the torus `ℝ / ℤ` are compared with functions on `ℝ` that are constant on the cells
-of a lattice: the Fourier transform of the indicator of `[0, 1]` has modulus `|sinc (π ξ)|`, and
-summing its `r`-th power over the translates `ξ = t + m` gives `H_r(t)`.
+For a real exponent $`r` and $`t \in \mathbb{R}` this file studies the periodic sum
+$`H_r(t) = \sum_{m \in \mathbb{Z}} |\operatorname{sinc}(\pi (t + m))|^r`
+({forward}`TauCeti.sincPeriodicSum`) and its infimum $`C_r = \inf_{0 \le t \le 1} H_r(t)` over a
+period ({forward}`TauCeti.sincLower`). These weights appear when functions on the torus
+$`\mathbb{R} / \mathbb{Z}` are compared with functions on $`\mathbb{R}` that are constant on the
+cells of a lattice: the Fourier transform of the indicator of $`[0, 1]` has modulus
+$`|\operatorname{sinc}(\pi \xi)|`, and summing its $`r`-th power over the translates $`\xi = t + m`
+gives $`H_r(t)`.
 
 ## Main results
 
-* `Real.fourierCoeffOn_exp`: the Fourier coefficients on `[0, 1]` of `s ↦ exp (2π i t s)` are
-  `exp (π i (t - m)) sinc (π (t - m))`.
-* `Real.hasSum_sinc_pi_mul_add_intCast_sq`: Parseval's identity for this function gives
-  `∑_{m ∈ ℤ} sinc (π (t + m)) ^ 2 = 1`, that is, `H₂ = 1` (`TauCeti.sincPeriodicSum_two`).
-* `Real.summable_abs_sinc_pi_mul_add_intCast_rpow`: the series defining `H_r(t)` converges for
-  every `r > 1`.
-* `TauCeti.two_div_pi_rpow_le_sincPeriodicSum`, `TauCeti.sincPeriodicSum_le_one`: for `r > 1` the
-  term with `|t + m| ≤ 1 / 2` gives `(2 / π) ^ r ≤ H_r(t)` by Jordan's inequality
-  (`Real.two_div_pi_le_sinc`), and for `r ≥ 2` the bound `|sinc| ≤ 1` gives `H_r(t) ≤ H₂(t) = 1`.
-* `TauCeti.sincPeriodicSum_zero_right`: `H_r(0) = 1` for every `r ≠ 0`, since `sinc` vanishes at the
-  nonzero multiples of `π`.
-* `TauCeti.two_div_pi_rpow_le_sincLower`, `TauCeti.sincLower_le_one`: hence
-  `(2 / π) ^ r ≤ C_r ≤ 1` for every `r > 1`, so `C_r > 0` (`TauCeti.sincLower_pos`), and
-  `C₂ = 1` (`TauCeti.sincLower_two`).
-* `TauCeti.sincPeriodicSum_periodic`, `TauCeti.sincPeriodicSum_neg_right`: `H_r` is `1`-periodic and
-  even, so `C_r` is also the infimum of `H_r` over all of `ℝ` (`TauCeti.sincLower_eq_iInf`).
-* `TauCeti.sincPeriodicSum_one_half_right`: at the half period,
-  `H_r(1 / 2) = 2 (2 / π) ^ r ∑_{n ≥ 0} (2 n + 1) ^ (-r)`.
-* `TauCeti.sincPeriodicSum_one_half_right_le`,
-  `TauCeti.sincLower_eq_sincPeriodicSum_one_half_right`: for every real `r ≥ 2`, `H_r` is smallest
-  at the half period, so `C_r = H_r(1 / 2)`. The proof reduces `t` to `[0, 1]` by periodicity and
-  pairs the index `m` with `-(m + 1)`: for `m ≥ 1` and `t ∈ [0, 1]` the pair sums of `H₂` are
-  largest at `t = 1 / 2`, while all of them add up to `H₂ = 1`, and the tangent lines of
-  `x ↦ x ^ (r / 2)` turn this into the comparison of the `H_r`. This follows Gijswijt and
-  van Neerven.
+* {forward}`Real.fourierCoeffOn_exp`: the Fourier coefficients on $`[0, 1]` of
+  $`s \mapsto \exp(2\pi i t s)` are $`\exp(\pi i (t - m)) \operatorname{sinc}(\pi (t - m))`.
+* {forward}`Real.hasSum_sinc_pi_mul_add_intCast_sq`: Parseval's identity for this function gives
+  $`\sum_{m \in \mathbb{Z}} \operatorname{sinc}(\pi (t + m))^2 = 1`, that is, $`H_2 = 1`
+  ({forward}`TauCeti.sincPeriodicSum_two`).
+* {forward}`Real.summable_abs_sinc_pi_mul_add_intCast_rpow`: the series defining $`H_r(t)` converges
+  for every $`r > 1`.
+* {forward}`TauCeti.two_div_pi_rpow_le_sincPeriodicSum`, {forward}`TauCeti.sincPeriodicSum_le_one`:
+  for $`r > 1` the term with $`|t + m| \le 1 / 2` gives $`(2 / \pi)^r \le H_r(t)` by Jordan's
+  inequality ({name}`Real.two_div_pi_le_sinc`), and for $`r \ge 2` the bound
+  {forward_lean (ns := Real)}`|sinc| ≤ 1` gives $`H_r(t) \le H_2(t) = 1`.
+* {forward}`TauCeti.sincPeriodicSum_zero_right`: $`H_r(0) = 1` for every $`r \ne 0`, since
+  {forward_lean (ns := Real)}`sinc` vanishes at the nonzero multiples of $`\pi`.
+* {forward}`TauCeti.two_div_pi_rpow_le_sincLower`, {forward}`TauCeti.sincLower_le_one`: hence
+  $`(2 / \pi)^r \le C_r \le 1` for every $`r > 1`, so $`C_r > 0` ({forward}`TauCeti.sincLower_pos`),
+  and $`C_2 = 1` ({forward}`TauCeti.sincLower_two`).
+* {forward}`TauCeti.sincPeriodicSum_periodic`, {forward}`TauCeti.sincPeriodicSum_neg_right`: $`H_r`
+  is $`1`-periodic and even, so $`C_r` is also the infimum of $`H_r` over all of $`\mathbb{R}`
+  ({forward}`TauCeti.sincLower_eq_iInf`).
+* {forward}`TauCeti.sincPeriodicSum_one_half_right`: at the half period,
+  $`H_r(1 / 2) = 2 (2 / \pi)^r \sum_{n \ge 0} (2 n + 1)^{-r}`.
+* {forward}`TauCeti.sincPeriodicSum_one_half_right_le`,
+  {forward}`TauCeti.sincLower_eq_sincPeriodicSum_one_half_right`: for every real $`r \ge 2`, $`H_r`
+  is smallest at the half period, so $`C_r = H_r(1 / 2)`. The proof reduces $`t` to $`[0, 1]` by
+  periodicity and pairs the index $`m` with $`-(m + 1)`: for $`m \ge 1` and $`t \in [0, 1]` the pair
+  sums of $`H_2` are largest at $`t = 1 / 2`, while all of them add up to $`H_2 = 1`, and the
+  tangent lines of $`x \mapsto x^{r / 2}` turn this into the comparison of the $`H_r`. This follows
+  Gijswijt and van Neerven.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
-  Chapter 2, on Fourier type and the passage between `ℝᵈ` and the torus.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
+  Chapter 2, on Fourier type and the passage between $`\mathbb{R}^d` and the torus.
 * D. Gijswijt and J. van Neerven, *The paper ‘On the constant in a transference inequality for
-  the vector-valued Fourier transform’ revisited*, arXiv:2601.15454, for the minimum of `H_r` at
+  the vector-valued Fourier transform’ revisited*, arXiv:2601.15454, for the minimum of $`H_r` at
   the half period (Proposition 0.1 and Lemma 1.4).
 -/
 
@@ -69,7 +77,8 @@ open scoped Real
 
 namespace Real
 
-/-- The integral of `x ↦ exp (2 θ i x)` over `[0, 1]` is `exp (θ i) sinc θ`. -/
+/-- The integral of $`x \mapsto \exp(2 \theta i x)` over $`[0, 1]` is
+$`\exp(\theta i) \operatorname{sinc}(\theta)`. -/
 theorem integral_exp_two_mul_mul_I_eq_exp_mul_sinc (θ : ℝ) :
     ∫ x in (0 : ℝ)..1, Complex.exp (2 * θ * I * x) = Complex.exp (θ * I) * sinc θ := by
   rcases eq_or_ne θ 0 with rfl | hθ
@@ -89,8 +98,8 @@ theorem integral_exp_two_mul_mul_I_eq_exp_mul_sinc (θ : ℝ) :
   push_cast
   field_simp
 
-/-- The Fourier coefficients on `[0, 1]` of `s ↦ exp (2π i t s)`: the `m`-th one is
-`exp (π i (t - m)) sinc (π (t - m))`. -/
+/-- The Fourier coefficients on $`[0, 1]` of $`s \mapsto \exp(2\pi i t s)`: the {lean}`m`-th one is
+$`\exp(\pi i (t - m)) \operatorname{sinc}(\pi (t - m))`. -/
 theorem fourierCoeffOn_exp (t : ℝ) (m : ℤ) :
     AddCircle.fourierCoeffOn zero_lt_one (fun s : ℝ ↦ Complex.exp (2 * π * I * t * s)) m =
       Complex.exp (π * (t - m) * I) * sinc (π * (t - m)) := by
@@ -105,8 +114,8 @@ theorem fourierCoeffOn_exp (t : ℝ) (m : ℤ) :
   push_cast
   ring
 
-/-- **Parseval's identity** for `s ↦ exp (2π i t s)` on `[0, 1]`:
-`∑_{m ∈ ℤ} sinc (π (t + m)) ^ 2 = 1`. -/
+/-- *Parseval's identity* for $`s \mapsto \exp(2\pi i t s)` on $`[0, 1]`:
+$`\sum_{m \in \mathbb{Z}} \operatorname{sinc}(\pi (t + m))^2 = 1`. -/
 theorem hasSum_sinc_pi_mul_add_intCast_sq (t : ℝ) :
     HasSum (fun m : ℤ ↦ sinc (π * (t + m)) ^ 2) 1 := by
   have hnorm (s : ℝ) : ‖Complex.exp (2 * π * I * t * s)‖ = 1 := by
@@ -122,8 +131,9 @@ theorem hasSum_sinc_pi_mul_add_intCast_sq (t : ℝ) :
   convert h using 2 with m
   simp [sub_eq_add_neg, Complex.norm_exp]
 
-/-- For `r > 1` the series `∑_{m ∈ ℤ} |sinc (π (t + m))| ^ r` converges, since its terms are
-bounded by `|m + t| ^ (-r)` away from the at most one index with `m + t = 0`. -/
+/-- For $`r > 1` the series $`\sum_{m \in \mathbb{Z}} |\operatorname{sinc}(\pi (t + m))|^r`
+converges, since its terms are bounded by $`|m + t|^{-r}` away from the at most one index with
+$`m + t = 0`. -/
 theorem summable_abs_sinc_pi_mul_add_intCast_rpow {r : ℝ} (hr : 1 < r) (t : ℝ) :
     Summable fun m : ℤ ↦ |sinc (π * (t + m))| ^ r := by
   have key (m : ℤ) (hm : (m : ℝ) + t ≠ 0) :
@@ -150,8 +160,9 @@ end Real
 
 namespace TauCeti
 
-/-- The periodized `r`-th power of `sinc`, `H_r(t) = ∑_{m ∈ ℤ} |sinc (π (t + m))| ^ r`. The series
-converges for every `r > 1` (`Real.summable_abs_sinc_pi_mul_add_intCast_rpow`). -/
+/-- The periodized {lean}`r`-th power of {name}`sinc`,
+$`H_r(t) = \sum_{m \in \mathbb{Z}} |\operatorname{sinc}(\pi (t + m))|^r`. The series converges for
+every $`r > 1` ({name}`Real.summable_abs_sinc_pi_mul_add_intCast_rpow`). -/
 noncomputable def sincPeriodicSum (r t : ℝ) : ℝ :=
   ∑' m : ℤ, |sinc (π * (t + m))| ^ r
 
@@ -159,7 +170,7 @@ theorem sincPeriodicSum_def (r t : ℝ) :
     sincPeriodicSum r t = ∑' m : ℤ, |sinc (π * (t + m))| ^ r :=
   (rfl)
 
-/-- For `r > 1` the series defining `H_r(t)` converges to it. -/
+/-- For $`r > 1` the series defining $`H_r(t)` converges to it. -/
 theorem hasSum_sincPeriodicSum {r : ℝ} (hr : 1 < r) (t : ℝ) :
     HasSum (fun m : ℤ ↦ |sinc (π * (t + m))| ^ r) (sincPeriodicSum r t) :=
   (summable_abs_sinc_pi_mul_add_intCast_rpow hr t).hasSum
@@ -167,16 +178,16 @@ theorem hasSum_sincPeriodicSum {r : ℝ} (hr : 1 < r) (t : ℝ) :
 theorem sincPeriodicSum_nonneg (r t : ℝ) : 0 ≤ sincPeriodicSum r t :=
   tsum_nonneg fun _ ↦ by positivity
 
-/-- `H_r` is bounded below, by `0`. -/
+/-- $`H_r` is bounded below, by $`0`. -/
 theorem bddBelow_range_sincPeriodicSum (r : ℝ) : BddBelow (range (sincPeriodicSum r)) :=
   ⟨0, by rintro _ ⟨t, rfl⟩; exact sincPeriodicSum_nonneg r t⟩
 
-/-- `H₂ = 1`: this is Parseval's identity for `s ↦ exp (2π i t s)` on `[0, 1]`. -/
+/-- $`H_2 = 1`: this is Parseval's identity for $`s \mapsto \exp(2\pi i t s)` on $`[0, 1]`. -/
 @[simp]
 theorem sincPeriodicSum_two (t : ℝ) : sincPeriodicSum 2 t = 1 := by
   simpa [sincPeriodicSum_def, rpow_two, sq_abs] using (hasSum_sinc_pi_mul_add_intCast_sq t).tsum_eq
 
-/-- `H_r` has period `1`. -/
+/-- $`H_r` has period $`1`. -/
 theorem sincPeriodicSum_periodic (r : ℝ) : Periodic (sincPeriodicSum r) 1 := by
   intro t
   rw [sincPeriodicSum_def, sincPeriodicSum_def,
@@ -185,7 +196,7 @@ theorem sincPeriodicSum_periodic (r : ℝ) : Periodic (sincPeriodicSum r) 1 := b
   simp only [Equiv.coe_addRight, Int.cast_add, Int.cast_one]
   ring_nf
 
-/-- `H_r` is even. -/
+/-- $`H_r` is even. -/
 @[simp]
 theorem sincPeriodicSum_neg_right (r t : ℝ) : sincPeriodicSum r (-t) = sincPeriodicSum r t := by
   rw [sincPeriodicSum_def, sincPeriodicSum_def,
@@ -195,7 +206,7 @@ theorem sincPeriodicSum_neg_right (r t : ℝ) : sincPeriodicSum r (-t) = sincPer
   rw [← sinc_neg]
   ring_nf
 
-/-- For `r ≥ 2`, `H_r ≤ H₂ = 1`, since `|sinc| ≤ 1`. -/
+/-- For $`r \ge 2`, $`H_r \le H_2 = 1`, since {lean}`|sinc| ≤ 1`. -/
 theorem sincPeriodicSum_le_one {r : ℝ} (hr : 2 ≤ r) (t : ℝ) : sincPeriodicSum r t ≤ 1 := by
   rw [← sincPeriodicSum_two t, sincPeriodicSum_def, sincPeriodicSum_def]
   exact Summable.tsum_le_tsum
@@ -203,15 +214,15 @@ theorem sincPeriodicSum_le_one {r : ℝ} (hr : 2 ≤ r) (t : ℝ) : sincPeriodic
     (summable_abs_sinc_pi_mul_add_intCast_rpow (by linarith) t)
     (summable_abs_sinc_pi_mul_add_intCast_rpow one_lt_two t)
 
-/-- `H_r(0) = 1` for every `r ≠ 0`: the term `m = 0` is `sinc 0 = 1` and every other term
-vanishes, since `sinc` is zero at the nonzero multiples of `π`. -/
+/-- $`H_r(0) = 1` for every $`r \ne 0`: the term $`m = 0` is {lean}`sinc 0 = 1` and every other term
+vanishes, since {name}`sinc` is zero at the nonzero multiples of $`\pi`. -/
 theorem sincPeriodicSum_zero_right {r : ℝ} (hr : r ≠ 0) : sincPeriodicSum r 0 = 1 := by
   rw [sincPeriodicSum_def, tsum_eq_single 0 fun m hm ↦ ?_]
   · simp
   · simp [sinc_pi_mul_intCast hm, zero_rpow hr]
 
-/-- For `r > 1`, `(2 / π) ^ r ≤ H_r(t)`: the term of the integer nearest to `-t` is at least
-`(2 / π) ^ r` by Jordan's inequality. -/
+/-- For $`r > 1`, $`(2 / \pi)^r \le H_r(t)`: the term of the integer nearest to $`-t` is at least
+$`(2 / \pi)^r` by Jordan's inequality. -/
 theorem two_div_pi_rpow_le_sincPeriodicSum {r : ℝ} (hr : 1 < r) (t : ℝ) :
     (2 / π) ^ r ≤ sincPeriodicSum r t := by
   have hm : |t + ((-round t : ℤ) : ℝ)| ≤ 1 / 2 := by
@@ -225,8 +236,8 @@ theorem two_div_pi_rpow_le_sincPeriodicSum {r : ℝ} (hr : 1 < r) (t : ℝ) :
     _ ≤ sincPeriodicSum r t :=
         (summable_abs_sinc_pi_mul_add_intCast_rpow hr t).le_tsum _ fun _ _ ↦ by positivity
 
-/-- The value at the half period: `H_r(1 / 2) = 2 (2 / π) ^ r ∑_{n ≥ 0} (2 n + 1) ^ (-r)`. Both
-sides vanish when the series diverge, so this holds for every real `r`. -/
+/-- The value at the half period: $`H_r(1 / 2) = 2 (2 / \pi)^r \sum_{n \ge 0} (2 n + 1)^{-r}`. Both
+sides vanish when the series diverge, so this holds for every real {lean}`r`. -/
 theorem sincPeriodicSum_one_half_right (r : ℝ) :
     sincPeriodicSum r (1 / 2) = 2 * (2 / π) ^ r * ∑' n : ℕ, ((2 * n + 1 : ℝ) ^ r)⁻¹ := by
   have hpos : (2 / π) ^ r ≠ 0 := (rpow_pos_of_pos (div_pos two_pos pi_pos) r).ne'
@@ -258,65 +269,67 @@ theorem sincPeriodicSum_one_half_right (r : ℝ) :
       exact hsum h
     rw [tsum_eq_zero_of_not_summable this, tsum_eq_zero_of_not_summable hsum, mul_zero]
 
-/-- The infimum `C_r = inf_{0 ≤ t ≤ 1} H_r(t)` of the periodized `r`-th power of `sinc` over a
-period. -/
+/-- The infimum $`C_r = \inf_{0 \le t \le 1} H_r(t)` of the periodized {lean}`r`-th power of
+{name}`sinc` over a period. -/
 noncomputable def sincLower (r : ℝ) : ℝ :=
   ⨅ t : Icc (0 : ℝ) 1, sincPeriodicSum r t
 
 theorem sincLower_def (r : ℝ) : sincLower r = ⨅ t : Icc (0 : ℝ) 1, sincPeriodicSum r t :=
   (rfl)
 
-/-- `C_r ≤ H_r(t)` for every real `t`, by periodicity. -/
+/-- $`C_r \le H_r(t)` for every real {lean}`t`, by periodicity. -/
 theorem sincLower_le_sincPeriodicSum (r t : ℝ) : sincLower r ≤ sincPeriodicSum r t := by
   obtain ⟨y, hy, hty⟩ := (sincPeriodicSum_periodic r).exists_mem_Ico₀ one_pos t
   rw [hty, sincLower_def]
   exact ciInf_le ((bddBelow_range_sincPeriodicSum r).mono (range_comp_subset_range _ _))
     (⟨y, Ico_subset_Icc_self hy⟩ : Icc (0 : ℝ) 1)
 
-/-- `C_r` is the infimum of `H_r` over all of `ℝ`. -/
+/-- $`C_r` is the infimum of $`H_r` over all of $`\mathbb{R}`. -/
 theorem sincLower_eq_iInf (r : ℝ) : sincLower r = ⨅ t : ℝ, sincPeriodicSum r t := by
   have : Nonempty (Icc (0 : ℝ) 1) := ⟨⟨0, le_rfl, zero_le_one⟩⟩
   refine le_antisymm (le_ciInf (sincLower_le_sincPeriodicSum r)) ?_
   rw [sincLower_def]
   exact le_ciInf fun t ↦ ciInf_le (bddBelow_range_sincPeriodicSum r) (t : ℝ)
 
-/-- `c ≤ C_r` if and only if `c ≤ H_r(t)` for every real `t`. -/
+/-- $`c \le C_r` if and only if $`c \le H_r(t)` for every real $`t`. -/
 theorem le_sincLower_iff {r c : ℝ} : c ≤ sincLower r ↔ ∀ t, c ≤ sincPeriodicSum r t := by
   rw [sincLower_eq_iInf]
   exact le_ciInf_iff (bddBelow_range_sincPeriodicSum r)
 
-/-- For `r > 1`, `(2 / π) ^ r ≤ C_r`. -/
+/-- For $`r > 1`, $`(2 / \pi)^r \le C_r`. -/
 theorem two_div_pi_rpow_le_sincLower {r : ℝ} (hr : 1 < r) : (2 / π) ^ r ≤ sincLower r :=
   le_sincLower_iff.2 (two_div_pi_rpow_le_sincPeriodicSum hr)
 
-/-- For `r > 1`, `C_r` is positive. -/
+/-- For $`r > 1`, $`C_r` is positive. -/
 theorem sincLower_pos {r : ℝ} (hr : 1 < r) : 0 < sincLower r :=
   (rpow_pos_of_pos (div_pos two_pos pi_pos) r).trans_le (two_div_pi_rpow_le_sincLower hr)
 
-/-- For `r ≠ 0`, `C_r ≤ H_r(0) = 1`. -/
+/-- For $`r \ne 0`, $`C_r \le H_r(0) = 1`. -/
 theorem sincLower_le_one {r : ℝ} (hr : r ≠ 0) : sincLower r ≤ 1 :=
   (sincLower_le_sincPeriodicSum r 0).trans (sincPeriodicSum_zero_right hr).le
 
-/-- `C₂ = 1`, since `H₂` is identically one. -/
+/-- $`C_2 = 1`, since $`H_2` is identically one. -/
 @[simp]
 theorem sincLower_two : sincLower 2 = 1 := by
   simp [sincLower_eq_iInf]
 
 /-! ### The minimum at the half period
 
-For `r ≥ 2` the infimum `C_r` is attained at `t = 1 / 2`. Write `h(y) = sinc (π y) ^ 2` and pair
-the index `m ≥ 0` with `-(m + 1)`. The pair sums `s_m(t) = h(t + m) + h(t - (m + 1))` add up to
-`H₂(t) = 1`, and for `m ≥ 1` each `s_m` is largest at `t = 1 / 2` on `[0, 1]`. At `t = 1 / 2` both
-members of a pair equal `c_m = h(1 / 2 + m)`, and `c_m ≤ c_0`. With `ρ = r / 2 ≥ 1`, the tangent
-line of `x ↦ x ^ ρ` at `c_m` gives
-`h(t + m) ^ ρ + h(t - (m + 1)) ^ ρ ≥ 2 c_m ^ ρ + ρ c_m ^ (ρ - 1) (s_m(t) - 2 c_m)`. Replacing the
-slope by `ρ c_0 ^ (ρ - 1)` only lowers the right side, since `s_m(t) ≤ 2 c_m` for `m ≥ 1`, and the
-replaced terms sum to `ρ c_0 ^ (ρ - 1) (H₂(t) - H₂(1 / 2)) = 0`.
+For $`r \ge 2` the infimum $`C_r` is attained at $`t = 1 / 2`. Write
+$`h(y) = \operatorname{sinc}(\pi y)^2` and pair the index $`m \ge 0` with $`-(m + 1)`. The pair sums
+$`s_m(t) = h(t + m) + h(t - (m + 1))` add up to $`H_2(t) = 1`, and for $`m \ge 1` each $`s_m` is
+largest at $`t = 1 / 2` on $`[0, 1]`. At $`t = 1 / 2` both members of a pair equal
+$`c_m = h(1 / 2 + m)`, and $`c_m \le c_0`. With $`\rho = r / 2 \ge 1`, the tangent line of
+$`x \mapsto x^{\rho}` at $`c_m` gives
+$`h(t + m)^{\rho} + h(t - (m + 1))^{\rho} \ge 2 c_m^{\rho} + \rho c_m^{\rho - 1} (s_m(t) - 2 c_m)`.
+Replacing the slope by $`\rho c_0^{\rho - 1}` only lowers the right side, since $`s_m(t) \le 2 c_m`
+for $`m \ge 1`, and the replaced terms sum to $`\rho c_0^{\rho - 1} (H_2(t) - H_2(1 / 2)) = 0`.
 -/
 
-/-- The polynomial inequality behind `sinc_pi_mul_add_sq_add_sinc_pi_mul_sub_sq_le`: for `m ≥ 1`,
-`8 (t + m)² (m + 1 - t)² - 4 t (1 - t) ((t + m)² + (m + 1 - t)²) (2 m + 1)²` is `8 (t - 1 / 2)²`
-times a nonnegative factor. -/
+/-- The polynomial inequality behind
+{forward}`TauCeti.sinc_pi_mul_add_sq_add_sinc_pi_mul_sub_sq_le`: for $`m \ge 1`,
+$`8 (t + m)^2 (m + 1 - t)^2 - 4 t (1 - t) ((t + m)^2 + (m + 1 - t)^2) (2 m + 1)^2` is
+$`8 (t - 1 / 2)^2` times a nonnegative factor. -/
 private theorem four_mul_mul_one_sub_mul_le {m : ℝ} (hm : 1 ≤ m) (t : ℝ) :
     4 * t * (1 - t) * ((t + m) ^ 2 + (m + 1 - t) ^ 2) * (2 * m + 1) ^ 2 ≤
       8 * (t + m) ^ 2 * (m + 1 - t) ^ 2 := by
@@ -329,8 +342,8 @@ private theorem four_mul_mul_one_sub_mul_le {m : ℝ} (hm : 1 ≤ m) (t : ℝ) :
     mul_nonneg (by positivity) (add_nonneg (add_nonneg hE (by positivity)) (by positivity))
   linear_combination key
 
-/-- For `m ≥ 1` and `t ∈ [0, 1]`, the pair sum `h(t + m) + h(t - (m + 1))` is at most its value
-`2 h(1 / 2 + m)` at the half period. -/
+/-- For $`m \ge 1` and $`t \in [0, 1]`, the pair sum $`h(t + m) + h(t - (m + 1))` is at most its
+value $`2 h(1 / 2 + m)` at the half period. -/
 private theorem sinc_pi_mul_add_sq_add_sinc_pi_mul_sub_sq_le {m : ℕ} (hm : m ≠ 0) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
     sinc (π * (t + m)) ^ 2 + sinc (π * (t - (m + 1))) ^ 2 ≤ 2 * sinc (π * (1 / 2 + m)) ^ 2 := by
@@ -360,9 +373,9 @@ private theorem sinc_pi_mul_add_sq_add_sinc_pi_mul_sub_sq_le {m : ℕ} (hm : m �
   rw [div_le_iff₀ (by positivity)]
   linear_combination h
 
-/-- The comparison of the `m`-th pair at `t ∈ [0, 1]` with the pair at the half period, for
-`ρ ≥ 1`: the tangent lines of `x ↦ x ^ ρ` at `c_m = h(1 / 2 + m)`, with the common slope
-`ρ c_0 ^ (ρ - 1)`, stay below `h(t + m) ^ ρ + h(t - (m + 1)) ^ ρ`. -/
+/-- The comparison of the {lean}`m`-th pair at $`t \in [0, 1]` with the pair at the half period, for
+$`\rho \ge 1`: the tangent lines of $`x \mapsto x^{\rho}` at $`c_m = h(1 / 2 + m)`, with the common
+slope $`\rho c_0^{\rho - 1}`, stay below $`h(t + m)^{\rho} + h(t - (m + 1))^{\rho}`. -/
 private theorem pair_rpow_add_mul_sub_le {ρ : ℝ} (hρ : 1 ≤ ρ) (m : ℕ) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) :
     (sinc (π * (1 / 2 + m)) ^ 2) ^ ρ + (sinc (π * (1 / 2 - (m + 1))) ^ 2) ^ ρ +
@@ -405,8 +418,8 @@ private theorem pair_rpow_add_mul_sub_le {ρ : ℝ} (hρ : 1 ≤ ρ) (m : ℕ) {
       (mul_le_mul_of_nonneg_left hcc (by linarith)) hab
   linarith
 
-/-- **The half-period minimum.** For `r ≥ 2` the periodized sum `H_r` is smallest at the half
-period: `H_r(1 / 2) ≤ H_r(t)` for every real `t`. -/
+/-- *The half-period minimum.* For $`r \ge 2` the periodized sum $`H_r` is smallest at the half
+period: $`H_r(1 / 2) \le H_r(t)` for every real {lean}`t`. -/
 theorem sincPeriodicSum_one_half_right_le {r : ℝ} (hr : 2 ≤ r) (t : ℝ) :
     sincPeriodicSum r (1 / 2) ≤ sincPeriodicSum r t := by
   obtain ⟨y, ⟨hy₀, hy₁⟩, hty⟩ := (sincPeriodicSum_periodic r).exists_mem_Ico₀ one_pos t
@@ -429,9 +442,9 @@ theorem sincPeriodicSum_one_half_right_le {r : ℝ} (hr : 2 ≤ r) (t : ℝ) :
   rw [sub_self, mul_zero, add_zero] at h
   exact hasSum_le (fun m ↦ pair_rpow_add_mul_sub_le hρ m ⟨hy₀, hy₁.le⟩) h (hH y)
 
-/-- For `r ≥ 2` the infimum `C_r` of the periodized sum is its value at the half period,
-`C_r = H_r(1 / 2) = 2 (2 / π) ^ r ∑_{n ≥ 0} (2 n + 1) ^ (-r)`
-(see `TauCeti.sincPeriodicSum_one_half_right`). -/
+/-- For $`r \ge 2` the infimum $`C_r` of the periodized sum is its value at the half period,
+$`C_r = H_r(1 / 2) = 2 (2 / \pi)^r \sum_{n \ge 0} (2 n + 1)^{-r}`
+(see {name}`TauCeti.sincPeriodicSum_one_half_right`). -/
 theorem sincLower_eq_sincPeriodicSum_one_half_right {r : ℝ} (hr : 2 ≤ r) :
     sincLower r = sincPeriodicSum r (1 / 2) :=
   le_antisymm (sincLower_le_sincPeriodicSum r _)

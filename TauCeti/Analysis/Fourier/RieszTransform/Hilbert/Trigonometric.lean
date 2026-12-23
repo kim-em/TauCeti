@@ -10,37 +10,41 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.AnnularLimits
 import TauCeti.Basic.Real.Sign
 import TauCeti.MeasureTheory.Integral.OddSymmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert transforms of trigonometric functions
 
-Nonzero constants and, for `a ≠ 0`, the functions `t ↦ cos (a t)`, `t ↦ sin (a t)` and
-`t ↦ exp (i a t)` are not integrable against the Hilbert kernel `1 / (π t)` near infinity, so
-their Hilbert transforms are limits of the doubly truncated integrals
+Nonzero constants and, for $`a \ne 0`, the functions $`t \mapsto \cos(a t)`, $`t \mapsto \sin(a t)`
+and $`t \mapsto \exp(i a t)` are not integrable against the Hilbert kernel $`1 / (\pi t)` near
+infinity, so their Hilbert transforms are limits of the doubly truncated integrals
 
-`∫_{ε < |t| < R} f (x - t) / (π t) dt`
+$`\int_{\varepsilon < |t| < R} f (x - t) / (\pi t) dt`
 
-as `ε → 0⁺` and `R → ∞` independently. For every real frequency `a`, with `sign 0 = 0`,
+as $`\varepsilon \to 0^+` and $`R \to \infty` independently. For every real frequency $`a`, with
+$`\operatorname{sign}(0) = 0`,
 
-* `exp (i a ·) ↦ -i sign a exp (i a ·)`,
-* `cos (a ·) ↦ sign a sin (a ·)`,
-* `sin (a ·) ↦ -sign a cos (a ·)`,
+* $`\exp(i a \cdot) \mapsto -i \operatorname{sign}(a) \exp(i a \cdot)`,
+* $`\cos(a \cdot) \mapsto \operatorname{sign}(a) \sin(a \cdot)`,
+* $`\sin(a \cdot) \mapsto -\operatorname{sign}(a) \cos(a \cdot)`,
 
 and constants have vanishing truncations. The exponential is an eigenfunction already of each
-truncation, with eigenvalue the Fourier transform of the truncated kernel at `a / (2 π)`; the
+truncation, with eigenvalue the Fourier transform of the truncated kernel at $`a / (2 \pi)`; the
 other statements follow from this one.
 
 ## Main results
 
-* `TauCeti.integral_hilbertKernel_smul_const`: the truncations of a constant vanish.
-* `TauCeti.integral_hilbertKernel_smul_exp`: the truncations of `exp (i a ·)`.
-* `TauCeti.tendsto_integral_hilbertKernel_smul_exp`,
-  `TauCeti.tendsto_integral_hilbertKernel_smul_cos` and
-  `TauCeti.tendsto_integral_hilbertKernel_smul_sin`: the three limits.
+* {forward}`TauCeti.integral_hilbertKernel_smul_const`: the truncations of a constant vanish.
+* {forward}`TauCeti.integral_hilbertKernel_smul_exp`: the truncations of $`\exp(i(a) \cdot)`.
+* {forward}`TauCeti.tendsto_integral_hilbertKernel_smul_exp`,
+  {forward}`TauCeti.tendsto_integral_hilbertKernel_smul_cos` and
+  {forward}`TauCeti.tendsto_integral_hilbertKernel_smul_sin`: the three limits.
 
 ## References
 
-* F. W. King, *Hilbert Transforms*, Volume 1, Cambridge University Press, 2009,
+* F. W. King, _Hilbert Transforms_, Volume 1, Cambridge University Press, 2009,
   (3.110)–(3.114), p. 103.
 -/
 
@@ -60,8 +64,8 @@ theorem integral_hilbertKernel_smul_const {E : Type*} [NormedAddCommGroup E] [No
     simp only [Set.mem_neg, mem_ofPred_eq, abs_neg]
   · rw [mul_neg, inv_neg, neg_smul]
 
-/-- **Exponentials are eigenfunctions of the truncated Hilbert transform.** For arbitrary cutoffs
-the eigenvalue is the Fourier transform of the truncated Hilbert kernel at `a / (2 π)`. -/
+/-- *Exponentials are eigenfunctions of the truncated Hilbert transform.* For arbitrary cutoffs
+the eigenvalue is the Fourier transform of the truncated Hilbert kernel at $`a / (2 \pi)`. -/
 theorem integral_hilbertKernel_smul_exp (ε R a x : ℝ) :
     ∫ t in {t : ℝ | ε < |t| ∧ |t| < R}, (Real.pi * t)⁻¹ • cexp (a * (x - t : ℝ) * I) =
       𝓕 (truncatedHilbertKernel ε R) (a / (2 * Real.pi)) * cexp (a * x * I) := by
@@ -77,9 +81,9 @@ theorem integral_hilbertKernel_smul_exp (ε R a x : ℝ) :
   simp only [hexp, Complex.real_smul]
   ring
 
-/-- **The Hilbert transform of `exp (i a ·)` is `-i sign a exp (i a ·)`**, as the limit of the
-doubly truncated integrals when the cutoffs tend independently to zero and infinity. The limit is
-zero for `a = 0`. -/
+/-- *The Hilbert transform of $`\exp(i(a) \cdot)` is $`-i \operatorname{sign}(a) \exp(i a \cdot)`*,
+as the limit of the doubly truncated integrals when the cutoffs tend independently to zero and
+infinity. The limit is zero for $`a = 0`. -/
 theorem tendsto_integral_hilbertKernel_smul_exp (a x : ℝ) :
     Tendsto (fun r : ℝ × ℝ ↦ ∫ t in {t : ℝ | r.1 < |t| ∧ |t| < r.2},
         (Real.pi * t)⁻¹ • cexp (a * (x - t : ℝ) * I))
@@ -104,8 +108,8 @@ private theorem tendsto_integral_hilbertKernel_smul_clm (L : ℂ →L[ℝ] ℝ) 
     exact (hcont.integrableOn_Icc (a := -r.2) (b := r.2)).mono_set fun t ht ↦ abs_le.1 ht.2
   simp only [Function.comp_apply, ← L.integral_comp_comm hint, map_smul]
 
-/-- **The Hilbert transform of `cos (a ·)` is `sign a sin (a ·)`**, as the limit of the doubly
-truncated integrals when the cutoffs tend independently to zero and infinity. -/
+/-- *The Hilbert transform of $`\cos (a \cdot)` is $`\operatorname{sign}(a) \sin(a \cdot)`*, as the
+limit of the doubly truncated integrals when the cutoffs tend independently to zero and infinity. -/
 theorem tendsto_integral_hilbertKernel_smul_cos (a x : ℝ) :
     Tendsto (fun r : ℝ × ℝ ↦ ∫ t in {t : ℝ | r.1 < |t| ∧ |t| < r.2},
         (Real.pi * t)⁻¹ • Real.cos (a * (x - t)))
@@ -113,8 +117,8 @@ theorem tendsto_integral_hilbertKernel_smul_cos (a x : ℝ) :
   simpa [← Complex.ofReal_mul, ← Complex.ofReal_sub, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im] using tendsto_integral_hilbertKernel_smul_clm reCLM a x
 
-/-- **The Hilbert transform of `sin (a ·)` is `-sign a cos (a ·)`**, as the limit of the doubly
-truncated integrals when the cutoffs tend independently to zero and infinity. -/
+/-- *The Hilbert transform of $`\sin (a \cdot)` is $`-\operatorname{sign}(a) \cos(a \cdot)`*, as the
+limit of the doubly truncated integrals when the cutoffs tend independently to zero and infinity. -/
 theorem tendsto_integral_hilbertKernel_smul_sin (a x : ℝ) :
     Tendsto (fun r : ℝ × ℝ ↦ ∫ t in {t : ℝ | r.1 < |t| ∧ |t| < r.2},
         (Real.pi * t)⁻¹ • Real.sin (a * (x - t)))

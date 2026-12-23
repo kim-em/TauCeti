@@ -8,19 +8,25 @@ module
 public import TauCeti.Analysis.Fourier.AddCircle
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The polynomials in `z` of degree `< n` as a copy of `ℂⁿ`
+# The polynomials in $`z` of degree $`< n` as a copy of $`\mathbb{C}^n`
 
-The Fourier monomials `z⁰, …, z^{n-1}` are orthonormal in `L²(AddCircle T)`, so sending the `j`-th
-basis vector of `ℂⁿ` to `zʲ` is an isometric embedding `Vₙ : ℂⁿ → L²(AddCircle T)` onto
-`span {z⁰, …, z^{n-1}}` (`TauCeti.fourierEmbedding`), the synthesis isometry
-`Orthonormal.synthesisMapIsometry` of `z⁰, …, z^{n-1}`. Its adjoint takes the first `n` Fourier
-coefficients (`Orthonormal.adjoint_synthesisMapIsometry_apply`), so it sends `zᵏ` to `eₖ` for
-`0 ≤ k < n` and to `0` otherwise (`TauCeti.adjoint_fourierEmbedding_fourierLp`).
+The Fourier monomials $`z^0, \ldots, z^{n-1}` are orthonormal in
+$`L^2(\operatorname{AddCircle}(T))`, so sending the $`j`-th basis vector of $`\mathbb{C}^n` to
+$`z^j` is an isometric embedding $`V_n : \mathbb{C}^n \to L^2(\operatorname{AddCircle}(T))` onto
+$`\operatorname{span}\{z^0, \ldots, z^{n-1}\}` ({forward}`TauCeti.fourierEmbedding`), the synthesis
+isometry {name}`Orthonormal.synthesisMapIsometry` of $`z^0, \ldots, z^{n-1}`. Its adjoint takes the
+first $`n` Fourier coefficients ({name}`Orthonormal.adjoint_synthesisMapIsometry_apply`), so it
+sends $`z^k` to $`e_k` for $`0 \le k < n` and to $`0` otherwise
+({forward}`TauCeti.adjoint_fourierEmbedding_fourierLp`).
 
-The multiplication representation of `C(AddCircle T, ℂ)` on `L²` sends the Fourier monomial `zᵐ`
-to the shift `zᵏ ↦ z^{m+k}` (`TauCeti.continuousMapMultiplication_fourier_fourierLp`).
+The multiplication representation of $`C(\operatorname{AddCircle}(T), \mathbb{C})` on $`L^2` sends
+the Fourier monomial $`z^m` to the shift $`z^k \mapsto z^{m+k}`
+({forward}`TauCeti.continuousMapMultiplication_fourier_fourierLp`).
 -/
 
 public section
@@ -32,20 +38,22 @@ namespace TauCeti
 
 variable {T : ℝ} [Fact (0 < T)]
 
-/-- The Fourier monomials `z⁰, …, z^{n-1}` are orthonormal in `L²(AddCircle T)`. -/
+/-- The Fourier monomials $`z^0, \ldots, z^{n-1}` are orthonormal in
+$`L^2(\operatorname{AddCircle}(T))`. -/
 theorem orthonormal_fourierLp_fin (n : ℕ) :
     Orthonormal ℂ fun j : Fin n ↦ AddCircle.fourierLp (T := T) 2 (j : ℤ) :=
   AddCircle.orthonormal_fourier.comp _ fun i j h ↦ Fin.ext (by exact_mod_cast h)
 
-/-- The isometric embedding of `ℂⁿ` onto the polynomials in `z` of degree `< n`,
-`span {z⁰, …, z^{n-1}}`, in `L²(AddCircle T)`: the synthesis isometry of the orthonormal family
-`z⁰, …, z^{n-1}`, sending the basis vector `eⱼ` to the Fourier monomial `zʲ`. -/
+/-- The isometric embedding of $`\mathbb{C}^n` onto the polynomials in $`z` of degree $`< n`,
+$`\operatorname{span}\{z^0, \ldots, z^{n-1}\}`, in $`L^2(\operatorname{AddCircle}(T))`: the
+synthesis isometry of the orthonormal family $`z^0, \ldots, z^{n-1}`, sending the basis vector
+$`e_j` to the Fourier monomial $`z^j`. -/
 noncomputable abbrev fourierEmbedding (n : ℕ) :
     EuclideanSpace ℂ (Fin n) →L[ℂ] Lp ℂ 2 (haarAddCircle (T := T)) :=
   (orthonormal_fourierLp_fin n).synthesisMapIsometry.toContinuousLinearMap
 
-/-- The adjoint of `fourierEmbedding n` sends the Fourier monomial `zᵏ` to the basis vector `eₖ`
-when `0 ≤ k < n`, and to `0` otherwise. -/
+/-- The adjoint of {lean}`fourierEmbedding (T := T) n` sends the Fourier monomial $`z^k` to the
+basis vector $`e_k` when $`0 \le k < n`, and to $`0` otherwise. -/
 theorem adjoint_fourierEmbedding_fourierLp (n : ℕ) (k : ℤ) :
     (fourierEmbedding (T := T) n).adjoint (AddCircle.fourierLp (T := T) 2 k) =
       if h : 0 ≤ k ∧ k < n then EuclideanSpace.single ⟨k.toNat, by omega⟩ 1 else 0 := by
@@ -61,7 +69,7 @@ theorem adjoint_fourierEmbedding_fourierLp (n : ℕ) (k : ℤ) :
     simp [hj]
   · simp
 
-/-- Multiplication by the Fourier monomial `zᵐ` sends `zᵏ` to `z^{m+k}`. -/
+/-- Multiplication by the Fourier monomial $`z^m` sends $`z^k` to $`z^{m+k}`. -/
 @[simp]
 theorem continuousMapMultiplication_fourier_fourierLp (m k : ℤ) :
     continuousMapMultiplication haarAddCircle (AddCircle.fourier m) (AddCircle.fourierLp (T := T) 2

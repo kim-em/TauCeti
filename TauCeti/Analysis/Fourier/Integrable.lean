@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of Fourier transforms of smooth compactly supported functions
@@ -17,9 +20,9 @@ in dominated-convergence arguments, such as the Wiener--Ikehara boundary identit
 
 ## Main declarations
 
-* `HasCompactSupport.coe_fourier_toSchwartzMap`: the Fourier transform of a smooth compactly
-  supported function, viewed as a Schwartz map, is the Fourier transform of the function.
-* `ContDiff.integrable_fourier_of_hasCompactSupport`: the Fourier transform of a smooth
+* {forward}`HasCompactSupport.coe_fourier_toSchwartzMap`: the Fourier transform of a smooth
+  compactly supported function, viewed as a Schwartz map, is the Fourier transform of the function.
+* {forward}`ContDiff.integrable_fourier_of_hasCompactSupport`: the Fourier transform of a smooth
   compactly supported function on a finite-dimensional real inner product space is integrable.
 -/
 

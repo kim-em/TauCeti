@@ -9,39 +9,43 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
 public import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Analysis.Fredholm.Parametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed range from a finite-dimensional cokernel
 
 This file proves that the closed-range hypothesis in the definition of a Fredholm operator is
-*automatic* between Banach spaces once the cokernel is finite dimensional.
+_automatic_ between Banach spaces once the cokernel is finite dimensional.
 
-Concretely, a continuous linear map `T : E →L[𝕜] F` between complete normed spaces whose cokernel
-`F ⧸ range T` is finite dimensional already has closed range. The proof is a clean application of
-the Banach open mapping theorem: choosing a finite-dimensional algebraic complement `N` of
-`range T`, the auxiliary map `Φ(x, n) = T x + n` from `E × N` is a continuous linear surjection
-between Banach spaces, hence a quotient map. Its preimage `Φ ⁻¹' range T = E × {0}` is closed, and
-a quotient map carries the closed-set characterization that a set is closed exactly when its
-preimage is, so `range T` is closed.
+Concretely, a continuous linear map $`T` from $`E` to $`F` between complete normed spaces whose
+cokernel $`F / \operatorname{range}(T)` is finite dimensional already has closed range. The proof is
+a clean application of the Banach open mapping theorem: choosing a finite-dimensional algebraic
+complement $`N` of $`\operatorname{range}(T)`, the auxiliary map $`\Phi(x, n) = T x + n` from
+$`E \times N` is a continuous linear surjection between Banach spaces, hence a quotient map. Its
+preimage $`\Phi^{-1}(\operatorname{range}(T)) = E \times \{0\}` is closed, and a quotient map
+carries the closed-set characterization that a set is closed exactly when its preimage is, so
+$`\operatorname{range}(T)` is closed.
 
-This upgrades the Fredholm predicate of `TauCeti.Analysis.Fredholm.Basic`: over Banach spaces over
-an `IsRCLikeNormedField` (in particular, real or complex Banach spaces), a Fredholm operator is
-*exactly* a continuous linear map with finite-dimensional kernel and cokernel, the closed-range
-condition following for free. Downstream this lets Sard–Smale and transversality arguments certify
-Fredholmness of a linearization from the two defect spaces alone, without a separate closed-range
-check.
+This upgrades the Fredholm predicate of {module}`TauCeti.Analysis.Fredholm.Basic`: over Banach
+spaces over an {name}`IsRCLikeNormedField` (in particular, real or complex Banach spaces), a
+Fredholm operator is _exactly_ a continuous linear map with finite-dimensional kernel and cokernel,
+the closed-range condition following for free. Downstream this lets Sard–Smale and transversality
+arguments certify Fredholmness of a linearization from the two defect spaces alone, without a
+separate closed-range check.
 
 ## Main declarations
 
-* `ContinuousLinearMap.isClosed_range_of_finite_coker`: a continuous linear map
+* {forward}`ContinuousLinearMap.isClosed_range_of_finite_coker`: a continuous linear map
   between Banach spaces with finite-dimensional cokernel has closed range.
-* `ContinuousLinearMap.IsFredholm.of_finite_ker_coker`: over Banach spaces over an
-  `IsRCLikeNormedField`, finite-dimensional kernel and cokernel suffice for Fredholmness.
-* `TauCeti.isFredholm_iff_finite_ker_coker`: over Banach spaces over an
-  `IsRCLikeNormedField`, the Fredholm predicate is equivalent to finite dimensionality of the
+* {forward}`ContinuousLinearMap.IsFredholm.of_finite_ker_coker`: over Banach spaces over an
+  {name}`IsRCLikeNormedField`, finite-dimensional kernel and cokernel suffice for Fredholmness.
+* {forward}`TauCeti.isFredholm_iff_finite_ker_coker`: over Banach spaces over an
+  {name}`IsRCLikeNormedField`, the Fredholm predicate is equivalent to finite dimensionality of the
   kernel and cokernel.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix
 A.1, where a Fredholm operator has finite-dimensional kernel and cokernel; the closed-range
 condition is noted there to be automatic between Banach spaces.
 -/
@@ -59,13 +63,13 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
 
 omit [IsRCLikeNormedField 𝕜] in
-/-- A continuous linear map between Banach spaces whose cokernel `F ⧸ range T` is finite
-dimensional has closed range.
+/-- A continuous linear map between Banach spaces whose cokernel $`F / \operatorname{range}(T)` is
+finite dimensional has closed range.
 
 Closedness of the range is therefore not an independent hypothesis in the Banach setting: it is
 forced by finite dimensionality of the cokernel. The proof runs the Banach open mapping theorem on
-the surjection `Φ(x, n) = T x + n` from `E × N`, where `N` is a finite-dimensional algebraic
-complement of `range T`. -/
+the surjection $`\Phi(x, n) = T x + n` from $`E \times N`, where $`N` is a finite-dimensional
+algebraic complement of $`\operatorname{range}(T)`. -/
 theorem _root_.ContinuousLinearMap.isClosed_range_of_finite_coker [CompleteSpace 𝕜]
     (T : E →L[𝕜] F) [FiniteDimensional 𝕜 (F ⧸ LinearMap.range (T : E →ₗ[𝕜] F))] :
     IsClosed (LinearMap.range (T : E →ₗ[𝕜] F) : Set F) := by
@@ -101,11 +105,11 @@ theorem _root_.ContinuousLinearMap.isClosed_range_of_finite_coker [CompleteSpace
   exact (Φ.isQuotientMap hsurj).isClosed_preimage.mp hclosed
 
 
-/-- Over Banach spaces over an `IsRCLikeNormedField`, a continuous linear map with
+/-- Over Banach spaces over an {name}`IsRCLikeNormedField`, a continuous linear map with
 finite-dimensional kernel and cokernel is Fredholm: the closed-range condition is automatic.
 
 This is the Banach-space form of the Fredholm criterion, complementing the direct constructor of
-`ContinuousLinearMap.IsFredholm` by removing the closed-range obligation. -/
+{name}`ContinuousLinearMap.IsFredholm` by removing the closed-range obligation. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.of_finite_ker_coker (T : E →L[𝕜] F)
     (hker : FiniteDimensional 𝕜 (LinearMap.ker (T : E →ₗ[𝕜] F)))
     (hcoker : FiniteDimensional 𝕜 (F ⧸ LinearMap.range (T : E →ₗ[𝕜] F))) :
@@ -128,8 +132,8 @@ theorem _root_.ContinuousLinearMap.IsFredholm.of_finite_ker_coker (T : E →L[�
     have := hker
     exact Submodule.ClosedComplemented.of_finiteDimensional T.ker
 
-/-- Over Banach spaces over an `IsRCLikeNormedField`, the Fredholm predicate is equivalent to finite
-dimensionality of the kernel and cokernel; closedness of the range is not an independent
+/-- Over Banach spaces over an {name}`IsRCLikeNormedField`, the Fredholm predicate is equivalent to
+finite dimensionality of the kernel and cokernel; closedness of the range is not an independent
 condition. -/
 theorem isFredholm_iff_finite_ker_coker (T : E →L[𝕜] F) :
     ContinuousLinearMap.IsFredholm T ↔
@@ -138,9 +142,10 @@ theorem isFredholm_iff_finite_ker_coker (T : E →L[𝕜] F) :
   ⟨fun h => ⟨h.finite_ker, h.finite_coker⟩,
     fun h => .of_finite_ker_coker T h.1 h.2⟩
 
-/-- **Fredholm operators from surjective stabilizations.** If adjoining finitely many domain
-directions `B : S → F` makes `T` surjective with a finite-dimensional kernel, then `T` is Fredholm:
-its kernel embeds into that of `T.coprod B`, and its cokernel is the image of `S`. -/
+/-- *Fredholm operators from surjective stabilizations.* If adjoining finitely many domain
+directions $`B : S \to F` makes {lean}`T` surjective with a finite-dimensional kernel, then
+{lean}`T` is Fredholm: its kernel embeds into that of {lean}`T.coprod B`, and its cokernel is the
+image of {lean}`S`. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.of_surjective_coprod {S : Type*}
     [NormedAddCommGroup S] [NormedSpace 𝕜 S] [FiniteDimensional 𝕜 S] (T : E →L[𝕜] F)
     (B : S →L[𝕜] F) (h : Function.Surjective (T.coprod B))

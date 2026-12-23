@@ -8,30 +8,38 @@ module
 public import Mathlib.Analysis.Fourier.LpSpace
 public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import TauCeti.Analysis.Fourier.LpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier multipliers on `L²` with operator-valued symbols
+# Fourier multipliers on $`L^2` with operator-valued symbols
 
-Let `E` be a finite-dimensional real inner product space and `F`, `G` complex Hilbert spaces. For an
-essentially bounded operator-valued symbol `m ∈ L^∞(E; F →L[ℂ] G)`, the **Fourier multiplier**
-with symbol `m` is the operator
+Let $`E` be a finite-dimensional real inner product space and $`F`, $`G` complex Hilbert spaces. For
+an essentially bounded operator-valued symbol $`m \in L^\infty(E; F \to G)`, with values in
+continuous $`\mathbb{C}`-linear maps from $`F` to $`G`, the *Fourier multiplier* with symbol $`m` is
+the operator
 
-`T_m f = 𝓕⁻ (ξ ↦ m(ξ) (𝓕 f)(ξ))`
+$`T_m f = \mathcal{F}^- (\xi \mapsto m(\xi) (\mathcal{F} f)(\xi))`
 
-from `L²(E, F)` to `L²(E, G)`. By Plancherel's theorem it is conjugate to the pointwise
-multiplication `MeasureTheory.Lp.operatorMultiplication`, so `‖T_m‖ ≤ ‖m‖_∞`. Matrix-valued symbols
-such as that of the Leray projection, `1 - ξ ⊗ ξ / ‖ξ‖²`, are of this kind. For scalar symbols see
-`MeasureTheory.Lp.fourierMultiplierCLM`.
+from $`L^2(E, F)` to $`L^2(E, G)`. By Plancherel's theorem it is conjugate to the pointwise
+multiplication {name}`MeasureTheory.Lp.operatorMultiplication`, so $`\|T_m\| \le \|m\|_{\infty}`.
+Matrix-valued symbols such as that of the Leray projection, $`1 - \xi \otimes \xi / \|\xi\|^2`, are
+of this kind. For scalar symbols see
+{name (scope := "TauCeti.Analysis.Fourier.L2Multiplier.Basic")}`MeasureTheory.Lp.fourierMultiplierCLM`.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.fourierOperatorMultiplierCLM`: the Fourier multiplier on `L²` with symbol in
-  `L^∞(E; F →L[ℂ] G)`, unfolded by `MeasureTheory.Lp.fourierOperatorMultiplierCLM_apply`.
-* `MeasureTheory.Lp.coeFn_fourier_fourierOperatorMultiplierCLM`: `(T_m f)^(ξ) = m(ξ) f̂(ξ)` for
-  almost every `ξ`, and `MeasureTheory.Lp.fourierOperatorMultiplierCLM_eq_iff`, which characterizes
-  `T_m f` by it.
-* `MeasureTheory.Lp.norm_fourierOperatorMultiplierCLM_le`: the bound `‖T_m‖ ≤ ‖m‖_∞`.
-* `MeasureTheory.Lp.isStarProjection_fourierOperatorMultiplierCLM`: a symbol that is almost
+* {forward}`MeasureTheory.Lp.fourierOperatorMultiplierCLM`: the Fourier multiplier on $`L^2` with
+  symbol in $`L^\infty(E; F \to_{L[\mathbb{C}]} G)`, unfolded by
+  {forward}`MeasureTheory.Lp.fourierOperatorMultiplierCLM_apply`.
+* {forward}`MeasureTheory.Lp.coeFn_fourier_fourierOperatorMultiplierCLM`:
+  $`(T_m f)^{\xi} = m(\xi) \hat{f}(\xi)` for almost every $`\xi`, and
+  {forward}`MeasureTheory.Lp.fourierOperatorMultiplierCLM_eq_iff`, which characterizes $`T_m f` by
+  it.
+* {forward}`MeasureTheory.Lp.norm_fourierOperatorMultiplierCLM_le`: the bound
+  $`\|T_m\| \le \|m\|_{\infty}`.
+* {forward}`MeasureTheory.Lp.isStarProjection_fourierOperatorMultiplierCLM`: a symbol that is almost
   everywhere an orthogonal projection gives an orthogonal projection.
 -/
 
@@ -48,9 +56,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
-/-- The **Fourier multiplier** from `L²(E, F)` to `L²(E, G)` with operator-valued symbol
-`m ∈ L^∞(E; F →L[ℂ] G)`: the bounded operator `f ↦ 𝓕⁻ (ξ ↦ m(ξ) (𝓕 f)(ξ))`, where `𝓕` is the
-Fourier transform on `L²`. -/
+/-- The *Fourier multiplier* from $`L^2(E, F)` to $`L^2(E, G)` with operator-valued symbol
+$`m \in L^\infty(E; F \to G)`, with values in continuous $`\mathbb{C}`-linear maps from $`F` to
+$`G`: the bounded operator $`f \mapsto \mathcal{F}^- (\xi \mapsto m(\xi) (\mathcal{F} f)(\xi))`,
+where $`\mathcal{F}` is the Fourier transform on $`L^2`. -/
 def fourierOperatorMultiplierCLM (m : Lp (F →L[ℂ] G) ∞ (volume : Measure E)) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp G 2 (volume : Measure E) :=
   (fourierTransformₗᵢ E G).symm.toContinuousLinearEquiv.toContinuousLinearMap ∘L
@@ -59,28 +68,30 @@ def fourierOperatorMultiplierCLM (m : Lp (F →L[ℂ] G) ∞ (volume : Measure E
 
 variable (m : Lp (F →L[ℂ] G) ∞ (volume : Measure E)) (f : Lp F 2 (volume : Measure E))
 
-/-- The multiplier with symbol `m` is `f ↦ 𝓕⁻ (ξ ↦ m(ξ) (𝓕 f)(ξ))`. -/
+/-- The multiplier with symbol {lean}`m` is
+$`f \mapsto \mathcal{F}^- (\xi \mapsto m(\xi) (\mathcal{F} f)(\xi))`. -/
 theorem fourierOperatorMultiplierCLM_apply :
     fourierOperatorMultiplierCLM m f = 𝓕⁻ (operatorMultiplication 2 m (𝓕 f)) := by
   simp only [fourierOperatorMultiplierCLM, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
     fourierTransformₗᵢ_apply, fourierTransformₗᵢ_symm_apply]
 
-/-- On the Fourier side, the multiplier with symbol `m` is the pointwise multiplication by `m`. -/
+/-- On the Fourier side, the multiplier with symbol {lean}`m` is the pointwise multiplication by
+{lean}`m`. -/
 @[simp]
 theorem fourier_fourierOperatorMultiplierCLM :
     𝓕 (fourierOperatorMultiplierCLM m f) = operatorMultiplication 2 m (𝓕 f) := by
   rw [fourierOperatorMultiplierCLM_apply, fourier_fourierInv_eq]
 
-/-- **The symbol of an operator-valued multiplier**: `(T_m f)^(ξ) = m(ξ) f̂(ξ)` for almost every
-`ξ`. -/
+/-- *The symbol of an operator-valued multiplier*: $`(T_m f)^{\xi} = m(\xi) \hat{f}(\xi)` for almost
+every $`\xi`. -/
 theorem coeFn_fourier_fourierOperatorMultiplierCLM :
     𝓕 (fourierOperatorMultiplierCLM m f) =ᵐ[volume] fun ξ ↦ m ξ (𝓕 f ξ) := by
   rw [fourier_fourierOperatorMultiplierCLM]
   exact operatorMultiplication_ae m (𝓕 f)
 
-/-- For a bounded symbol given by a function `m`, the Fourier transform of `T_m f` is
-`ξ ↦ m ξ (𝓕 f ξ)` almost everywhere. -/
+/-- For a bounded symbol given by a function {lean}`m`, the Fourier transform of $`T_m f` is
+{lean}`fun ξ ↦ m ξ (𝓕 f ξ)` almost everywhere. -/
 theorem coeFn_fourier_fourierOperatorMultiplierCLM_toLp {m : E → F →L[ℂ] G}
     (hm : MemLp m ∞ volume) :
     𝓕 (fourierOperatorMultiplierCLM (hm.toLp m) f) =ᵐ[volume] fun ξ ↦ m ξ (𝓕 f ξ) := by
@@ -89,21 +100,22 @@ theorem coeFn_fourier_fourierOperatorMultiplierCLM_toLp {m : E → F →L[ℂ] G
   rw [h₁, h₂]
 
 variable {m f} in
-/-- The multiplier is characterized by its symbol: `T_m f = g` exactly when `m(ξ) f̂(ξ) = ĝ(ξ)` for
-almost every `ξ`. -/
+/-- The multiplier is characterized by its symbol: $`T_m f = g` exactly when
+$`m(\xi) \hat{f}(\xi) = \hat{g}(\xi)` for almost every $`\xi`. -/
 theorem fourierOperatorMultiplierCLM_eq_iff {g : Lp G 2 (volume : Measure E)} :
     fourierOperatorMultiplierCLM m f = g ↔ ∀ᵐ ξ, m ξ (𝓕 f ξ) = 𝓕 g ξ := by
   refine ⟨fun h ↦ h ▸ (coeFn_fourier_fourierOperatorMultiplierCLM m f).symm, fun h ↦ ?_⟩
   exact (fourierTransformₗᵢ E G).injective
     (Lp.ext ((coeFn_fourier_fourierOperatorMultiplierCLM m f).trans h))
 
-/-- The multiplier with symbol `m` changes the `L²` norm by at most the factor `‖m‖_∞`. -/
+/-- The multiplier with symbol {lean}`m` changes the $`L^2` norm by at most the factor
+$`\|m\|_{\infty}`. -/
 theorem norm_fourierOperatorMultiplierCLM_apply_le :
     ‖fourierOperatorMultiplierCLM m f‖ ≤ ‖m‖ * ‖f‖ := by
   rw [← norm_fourier_eq, fourier_fourierOperatorMultiplierCLM, ← norm_fourier_eq f]
   exact norm_operatorMultiplication_apply_le m (𝓕 f)
 
-/-- **Plancherel bound** for operator-valued multipliers: `‖T_m‖ ≤ ‖m‖_∞`. -/
+/-- *Plancherel bound* for operator-valued multipliers: $`\|T_m\| \le \|m\|_{\infty}`. -/
 theorem norm_fourierOperatorMultiplierCLM_le : ‖fourierOperatorMultiplierCLM m‖ ≤ ‖m‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg m)
     (norm_fourierOperatorMultiplierCLM_apply_le m)
@@ -112,9 +124,9 @@ section StarProjection
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- A Fourier multiplier on `L²(E, F)` whose symbol is almost everywhere an orthogonal projection is
-an orthogonal projection: it is the multiplication by the star projection `m` of `L^∞`, conjugated
-by the Fourier transform. -/
+/-- A Fourier multiplier on $`L^2(E, F)` whose symbol is almost everywhere an orthogonal projection
+is an orthogonal projection: it is the multiplication by the star projection {lean}`m` of
+$`L^{\infty}`, conjugated by the Fourier transform. -/
 theorem isStarProjection_fourierOperatorMultiplierCLM {m : Lp (F →L[ℂ] F) ∞ (volume : Measure E)}
     (hm : ∀ᵐ ξ, IsStarProjection (m ξ)) : IsStarProjection (fourierOperatorMultiplierCLM m) := by
   have hm' : IsStarProjection m := by

@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.Fourier.LargeSieve.Basic
 public import TauCeti.MeasureTheory.Integral.SlidingWindow
 
+set_option doc.verso true
+
 /-!
 # Energy of short sums in the logarithmic coordinate
 
-A window of radius `r` in the frequencies `log n / (2π)` cuts out an integer interval of
-length at most `⌈N (1 - exp (-4πr))⌉` among positive integers `n ≤ N`. Each coefficient
-occurs in windows for a set of centres of measure `2r`. Together these facts let one
-integrate the additive large sieve for these short sums without using the full interval
-length `N` in the sieve constant. This is the short-sum energy estimate used with the
-Fourier smoothing in Gallagher's hybrid large sieve (P. X. Gallagher, *A large sieve
-density estimate near σ = 1*, Invent. Math. 11 (1970), 329–339).
+A window of radius $`r` in the frequencies $`\log n / (2\pi)` cuts out an integer interval of length
+at most $`\lceil N (1 - \exp(-4\pi r)) \rceil` among positive integers $`n \le N`. Each coefficient
+occurs in windows for a set of centres of measure $`2r`. Together these facts let one integrate the
+additive large sieve for these short sums without using the full interval length $`N` in the sieve
+constant. This is the short-sum energy estimate used with the Fourier smoothing in Gallagher's
+hybrid large sieve (P. X. Gallagher, *A large sieve density estimate near σ = 1*, Invent. Math. 11
+(1970), 329–339).
 -/
 
 public section
@@ -67,8 +69,8 @@ private theorem exists_window_subset_Ico (S : Finset ℕ) {N : ℕ}
   · rw [not_nonempty_iff_eq_empty.mp hn, map_empty]
     exact ⟨0, empty_subset _⟩
 
-/-- The additive large sieve on a logarithmic window centred at `y`. The sieve length
-is bounded by `⌈N (1 - exp (-4πr))⌉`, where `r` is the window radius. -/
+/-- The additive large sieve on a logarithmic window centred at {lean}`y`. The sieve length
+is bounded by $`\lceil N (1 - \exp(-4\pi r)) \rceil`, where {lean}`r` is the window radius. -/
 theorem sum_norm_sum_logWindow_fourierChar_sq_le {ι : Type*} (P : Finset ι)
     (S : Finset ℕ) {N : ℕ} (hS : ∀ n ∈ S, 0 < n ∧ n ≤ N) (a : ℕ → ℂ) (x : ι → ℝ)
     (y r : ℝ) {δ : ℝ} (hδ : 0 < δ)
@@ -83,8 +85,8 @@ theorem sum_norm_sum_logWindow_fourierChar_sq_le {ι : Type*} (P : Finset ι)
     P.sum_norm_sum_fourierChar_sq_le_of_subset_Ico hM (fun n ↦ a n.toNat) x hδ hsep
 
 /-- Integrated additive energy of short sums over positive integers in a sliding
-logarithmic window. The sieve length is the ceiling of `N (1 - exp (-4πr))`, not `N`.
-Here `x` is the family of sample phases, and `y` is the moving window centre. -/
+logarithmic window. The sieve length is the ceiling of $`N (1 - \exp(-4\pi r))`, not {lean}`N`.
+Here {lean}`x` is the family of sample phases, and $`y` is the moving window centre. -/
 theorem integral_sum_norm_sum_logWindow_fourierChar_sq_le {ι : Type*} (P : Finset ι)
     (S : Finset ℕ) {N : ℕ} (hS : ∀ n ∈ S, 0 < n ∧ n ≤ N) (a : ℕ → ℂ) (x : ι → ℝ)
     {r δ : ℝ} (hr : 0 ≤ r) (hδ : 0 < δ)

@@ -13,30 +13,33 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sharp first derivative test
 
-The first derivative test bounds an oscillatory interval integral by the largest endpoint
-value of `|h / φ'|`, divided by `π`, provided this absolute value is monotone. The proof uses
-Mathlib's vector-valued second mean value theorem. Continuity ensures that the real ratio
-has constant weak sign, so that the theorem applies to its absolute value.
+The first derivative test bounds an oscillatory interval integral by the largest endpoint value of
+$`|h / \varphi'|`, divided by $`\pi`, provided this absolute value is monotone. The proof uses
+Mathlib's vector-valued second mean value theorem. Continuity ensures that the real ratio has
+constant weak sign, so that the theorem applies to its absolute value.
 
 ## Main results
 
-* `TauCeti.norm_intervalIntegral_deriv_smul_fourierChar_le`: the Fourier primitive bound, with
-  constant `1 / π`, for either orientation and without continuity or integrability of
-  the derivative.
-* `TauCeti.norm_intervalIntegral_smul_fourierChar_le`: the sharp first derivative test for a
-  monotone absolute amplitude-to-derivative ratio.
-* `TauCeti.norm_intervalIntegral_smul_fourierChar_le_of_antitoneOn_abs_div`: the initial-endpoint
-  bound for an antitone absolute ratio.
+* {forward}`TauCeti.norm_intervalIntegral_deriv_smul_fourierChar_le`: the Fourier primitive bound,
+  with constant $`1 / \pi`, for either orientation and without continuity or integrability of the
+  derivative.
+* {forward}`TauCeti.norm_intervalIntegral_smul_fourierChar_le`: the sharp first derivative test for
+  a monotone absolute amplitude-to-derivative ratio.
+* {forward}`TauCeti.norm_intervalIntegral_smul_fourierChar_le_of_antitoneOn_abs_div`: the
+  initial-endpoint bound for an antitone absolute ratio.
 
 ## References
 
-* E. C. Titchmarsh, revised by D. R. Heath-Brown, *The Theory of the Riemann Zeta-Function*,
+* E. C. Titchmarsh, revised by D. R. Heath-Brown, _The Theory of the Riemann Zeta-Function_,
   second edition, Lemma 4.3 (the classical first derivative test).
-* J. Arias de Reyna, *On the approximation of the zeta function by Dirichlet polynomials*,
+* J. Arias de Reyna, _On the approximation of the zeta function by Dirichlet polynomials_,
   Lemma 2, for the sharp constant used here.
 -/
 
@@ -47,7 +50,7 @@ open Set MeasureTheory
 namespace TauCeti
 
 /-- The Fourier primitive bound: the integral of a phase derivative times its Fourier
-character has norm at most `1 / π`. Continuity of the phase on the closed interval and
+character has norm at most $`1 / \pi`. Continuity of the phase on the closed interval and
 its derivative on the open interval suffice; the derivative need not be continuous or integrable. -/
 theorem norm_intervalIntegral_deriv_smul_fourierChar_le {a b : ℝ} {φ φ' : ℝ → ℝ}
     (hφ : ContinuousOn φ (uIcc a b))
@@ -81,7 +84,7 @@ theorem norm_intervalIntegral_deriv_smul_fourierChar_le {a b : ℝ} {φ φ' : �
     exact one_div_nonneg.mpr Real.pi_pos.le
 
 /-- The sharp first derivative test: a continuous amplitude-to-phase-derivative ratio whose
-absolute value is monotone gives an endpoint bound with constant `1 / π`. -/
+absolute value is monotone gives an endpoint bound with constant $`1 / \pi`. -/
 theorem norm_intervalIntegral_smul_fourierChar_le
     {a b : ℝ} {φ φ' h : ℝ → ℝ} (hab : a ≤ b)
     (hφ : ∀ x ∈ Icc a b, HasDerivWithinAt φ (φ' x) (Icc a b) x)

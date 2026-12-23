@@ -10,38 +10,41 @@ public import TauCeti.Analysis.Normed.Operator.CompletelyContinuous
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 import Mathlib.Analysis.Normed.Operator.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm alternative for completely continuous operators
 
-On a Banach space over a complete nontrivially normed field, `1 - u` is Fredholm of index zero
-whenever `u` is a norm limit of operators of finite rank. In particular, injectivity, surjectivity
-and invertibility of `1 - u` are equivalent, and every nonzero spectral value of `u` is an
+On a Banach space over a complete nontrivially normed field, $`1 - u` is Fredholm of index zero
+whenever $`u` is a norm limit of operators of finite rank. In particular, injectivity, surjectivity
+and invertibility of $`1 - u` are equivalent, and every nonzero spectral value of $`u` is an
 eigenvalue. These statements apply over nonarchimedean fields without local compactness or
 spherical completeness. Only the Fredholm and index statements need the scalar field to be
 complete; the equivalences of injectivity, surjectivity and invertibility, and the eigenvalue
-statement, follow from the algebraic fact that `1 + F` is injective if and only if it is
-surjective for `F` of finite rank, and hold over any nontrivially normed field.
+statement, follow from the algebraic fact that $`1 + F` is injective if and only if it is
+surjective for $`F` of finite rank, and hold over any nontrivially normed field.
 
-The native `ContinuousLinearMap.IsFredholm` conclusion includes strictness, closed range,
+The native {name}`ContinuousLinearMap.IsFredholm` conclusion includes strictness, closed range,
 finite-dimensional kernel and cokernel, and a continuous complement to the kernel.
 
 ## Main results
 
-* `ContinuousLinearMap.IsCompletelyContinuous.isFredholm_one_sub`: `1 - u` is Fredholm.
-* `ContinuousLinearMap.IsCompletelyContinuous.index_one_sub_eq_zero`: its index is zero.
-* `ContinuousLinearMap.IsCompletelyContinuous.injective_one_sub_iff_surjective`: `1 - u` is
-  injective if and only if it is surjective.
-* `ContinuousLinearMap.IsCompletelyContinuous.isUnit_one_sub_iff_injective`,
-  `ContinuousLinearMap.IsCompletelyContinuous.isUnit_one_sub_iff_surjective`: `1 - u` is
+* {forward}`ContinuousLinearMap.IsCompletelyContinuous.isFredholm_one_sub`: $`1 - u` is Fredholm.
+* {forward}`ContinuousLinearMap.IsCompletelyContinuous.index_one_sub_eq_zero`: its index is zero.
+* {forward}`ContinuousLinearMap.IsCompletelyContinuous.injective_one_sub_iff_surjective`: $`1 - u`
+  is injective if and only if it is surjective.
+* {forward}`ContinuousLinearMap.IsCompletelyContinuous.isUnit_one_sub_iff_injective`,
+  {forward}`ContinuousLinearMap.IsCompletelyContinuous.isUnit_one_sub_iff_surjective`: $`1 - u` is
   invertible if and only if it is injective, respectively surjective.
-* `ContinuousLinearMap.IsCompletelyContinuous.hasEigenvalue_iff_mem_spectrum`: a nonzero spectral
-  value is an eigenvalue.
+* {forward}`ContinuousLinearMap.IsCompletelyContinuous.hasEigenvalue_iff_mem_spectrum`: a nonzero
+  spectral value is an eigenvalue.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§2–3, 7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§2–3, 7.
 -/
 
 public section
@@ -94,7 +97,7 @@ theorem IsCompletelyContinuous.index_one_sub_eq_zero (hu : u.IsCompletelyContinu
   rw [← he, index_add_of_hasFiniteRange e.isFredholm hw, e.index_eq_zero]
 
 omit [CompleteSpace K] in
-/-- For a completely continuous `u`, `1 - u` is injective if and only if it is surjective. -/
+/-- For a completely continuous {lean}`u`, $`1 - u` is injective if and only if it is surjective. -/
 theorem IsCompletelyContinuous.injective_one_sub_iff_surjective (hu : u.IsCompletelyContinuous) :
     Function.Injective (1 - u : E →L[K] E) ↔ Function.Surjective (1 - u : E →L[K] E) := by
   obtain ⟨e, w, hw, he⟩ := TauCeti.exists_equiv_add_hasFiniteRange hu
@@ -106,13 +109,15 @@ theorem IsCompletelyContinuous.injective_one_sub_iff_surjective (hu : u.IsComple
   exact hw.injective_equiv_add_iff_surjective
 
 omit [CompleteSpace K] in
-/-- For a completely continuous `u`, injectivity of `1 - u` is equivalent to invertibility. -/
+/-- For a completely continuous {lean}`u`, injectivity of $`1 - u` is equivalent to invertibility.
+-/
 theorem IsCompletelyContinuous.isUnit_one_sub_iff_injective (hu : u.IsCompletelyContinuous) :
     IsUnit (1 - u) ↔ Function.Injective (1 - u : E →L[K] E) :=
   isUnit_iff_bijective.trans ⟨And.left, fun h ↦ ⟨h, hu.injective_one_sub_iff_surjective.mp h⟩⟩
 
 omit [CompleteSpace K] in
-/-- For a completely continuous `u`, surjectivity of `1 - u` is equivalent to invertibility. -/
+/-- For a completely continuous {lean}`u`, surjectivity of $`1 - u` is equivalent to invertibility.
+-/
 theorem IsCompletelyContinuous.isUnit_one_sub_iff_surjective (hu : u.IsCompletelyContinuous) :
     IsUnit (1 - u) ↔ Function.Surjective (1 - u : E →L[K] E) :=
   isUnit_iff_bijective.trans ⟨And.right, fun h ↦ ⟨hu.injective_one_sub_iff_surjective.mpr h, h⟩⟩

@@ -16,57 +16,61 @@ import TauCeti.Analysis.MellinTransform.IntervalSupport
 import TauCeti.Analysis.MellinTransform.StripBounds
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mellin transforms under Fourier bounds, and strip functions of mean representations
 
-The Mellin transform `mellin f s = ∫ t ^ s f(t) dt / t` on the vertical line `re s = σ` is a
-Fourier transform in the logarithmic variable. So a Fourier bound `A` for a complex normed space `X`
-at the exponents `(p, q)` on the line (`TauCeti.FourierBound`) bounds Mellin transforms of
-`X`-valued functions on vertical lines:
+The Mellin transform $`\operatorname{mellin}(f, s) = \int t^s f(t) \, dt / t` on the vertical line
+$`re s = \sigma` is a Fourier transform in the logarithmic variable. So a Fourier bound $`A` for a
+complex normed space $`X` at the exponents $`(p, q)` on the line ({name}`TauCeti.FourierBound`)
+bounds Mellin transforms of $`X`-valued functions on vertical lines:
 
-`‖s ↦ mellin f (σ + s i)‖_{L^q(ℝ)} ≤ (2π) ^ (1 / q) A ‖t ↦ t ^ σ f(t)‖_{Lᵖ(dt / t)}`
+$`\|s \mapsto \operatorname{mellin}(f, \sigma + s i)\|_{L^q(\mathbb{R})} \le (2\pi)^{1 / q} A \|t \mapsto t^{\sigma} f(t)\|_{L^p(dt / t)}`
 
-(`TauCeti.FourierBound.eLpNorm_mellin_le`). The factor `(2π) ^ (1 / q)` comes from the
-normalization `exp(-2πi x ξ)` of the Fourier integral.
+({forward}`TauCeti.FourierBound.eLpNorm_mellin_le`). The factor $`(2\pi)^{1 / q}` comes from the
+normalization $`\exp(-2\pi i x \xi)` of the Fourier integral.
 
 This feeds Peetre's embedding of the real interpolation space into the complex one. Let
-`(X₀, X₁)` be a compatible couple of complex Banach spaces and let `u : ℝ → X₀ ∩ X₁` be a mean
-representation of `x ∈ X₀ + X₁`, `x = ∫ u(t) dt / t`
-(`TauCeti.CompatibleCouple.IsMeanRepresentation`), which vanishes outside an interval `[a, b]`
-with `0 < a`, as a truncated representation does, and is integrable for `dt / t` in `X₀ ∩ X₁`.
-Then `x` is the value at `θ` of a bounded-boundary strip function `F` of the couple whose boundary
-traces are the Mellin transforms of `u` on the lines `re s = -θ` and `re s = 1 - θ`
-(`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_mellin`). The proof
-takes for `F` the Mellin transform of `u` shifted by `θ`,
+$`(X_0, X_1)` be a compatible couple of complex Banach spaces and let
+$`u : \mathbb{R} \to X_0 \cap X_1` be a mean representation of $`x \in X_0 + X_1`,
+$`x = \int u(t) \, dt / t` ({name}`TauCeti.CompatibleCouple.IsMeanRepresentation`), which vanishes
+outside an interval $`[a, b]` with $`0 < a`, as a truncated representation does, and is integrable
+for $`dt / t` in $`X_0 \cap X_1`. Then $`x` is the value at $`\theta` of a bounded-boundary strip
+function $`F` of the couple whose boundary traces are the Mellin transforms of $`u` on the lines
+$`re s = -\theta` and $`re s = 1 - \theta`
+({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_mellin`). The
+proof takes for $`F` the Mellin transform of $`u` shifted by $`\theta`,
 
-`F z = ∫ t ^ (z - θ) u(t) dt / t`,
+$`F(z) = \int t^{z - \theta} u(t) \, dt / t`,
 
-which is entire and bounded on the strip `0 ≤ re z ≤ 1`; the statement records only `F θ = x` and
-the two traces. So if `Xⱼ` has the Fourier bound `Aⱼ` at `(pⱼ, qⱼ)`, the trace on `re z = j` lies
-in `L^{qⱼ}(ℝ; Xⱼ)` with norm at most `(2π) ^ (1 / qⱼ) Aⱼ` times the `j`-th weighted norm of `u`,
-`‖t ^ (j - θ) u‖_{L^{pⱼ}(dt / t; Xⱼ)}`
-(`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_eLpNorm_le`, which
-needs no separate integrability hypothesis: the finite weighted norms supply it). An
-estimate of the complex interpolation norm of `F θ` by the `L^{qⱼ}` norms of the traces of `F`
-then bounds `‖x‖_θ` by the second mean of `x`.
+which is entire and bounded on the strip $`0 \le re z \le 1`; the statement records only
+$`F \theta = x` and the two traces. So if $`X_j` has the Fourier bound $`A_j` at $`(p_j, q_j)`, the
+trace on $`re z = j` lies in $`L^{q_j}(\mathbb{R}; X_j)` with norm at most $`(2\pi)^{1 / q_j} A_j`
+times the $`j`-th weighted norm of $`u`, $`\|t^{j - \theta} u\|_{L^{p_j}(dt / t; X_j)}`
+({forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_eLpNorm_le`,
+which needs no separate integrability hypothesis: the finite weighted norms supply it). An estimate
+of the complex interpolation norm of $`F \theta` by the $`L^{q_j}` norms of the traces of $`F` then
+bounds $`\|x\|_{\theta}` by the second mean of $`x`.
 
 ## Main declarations
 
-* `TauCeti.FourierBound.eLpNorm_mellin_le`: Fourier bounds bound Mellin transforms on vertical
-  lines.
-* `TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_mellin`: the Mellin
-  strip function of a mean representation vanishing outside `[a, b]`, `0 < a`, and integrable
-  for `dt / t`.
-* `TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_eLpNorm_le`: under
-  Fourier bounds for `X₀` and `X₁`, its traces are in `L^{q₀}` and `L^{q₁}` with norms controlled
-  by the two weighted norms of the representation.
+* {forward}`TauCeti.FourierBound.eLpNorm_mellin_le`: Fourier bounds bound Mellin transforms on
+  vertical lines.
+* {forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_mellin`: the
+  Mellin strip function of a mean representation vanishing outside $`[a, b]`, $`0 < a`, and
+  integrable for $`dt / t`.
+* {forward}`TauCeti.CompatibleCouple.IsMeanRepresentation.exists_isBoundedStripFunction_eLpNorm_le`:
+  under Fourier bounds for $`X_0` and $`X_1`, its traces are in $`L^{q_0}` and $`L^{q_1}` with norms
+  controlled by the two weighted norms of the representation.
 
 ## References
 
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend. Sem.
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_, Rend. Sem.
   Mat. Univ. Padova 42 (1969), 15–26, Théorème 3.1.
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I (the second mean).
 -/
 
@@ -84,10 +88,11 @@ section FourierBound
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {A : ℝ≥0}
 
-/-- **Mellin transforms under a Fourier bound.** If `X` has the Fourier bound `A` at the exponents
-`(p, q)` on the line, then for `t ↦ t ^ σ f(t)` integrable and in `Lᵖ` for `dt / t`, the Mellin
-transform of `f` on the vertical line `re s = σ` satisfies
-`‖s ↦ mellin f (σ + s i)‖_{L^q} ≤ (2π) ^ (1 / q) A ‖t ↦ t ^ σ f(t)‖_{Lᵖ(dt / t)}`. -/
+/-- *Mellin transforms under a Fourier bound.* If {lean}`X` has the Fourier bound {lean}`A` at the
+exponents $`(p, q)` on the line, then for $`t \mapsto t^{\sigma} f(t)` integrable and in $`L^p` for
+$`dt / t`, the Mellin transform of {lean}`f` on the vertical line $`re s = \sigma` satisfies
+$`\|s \mapsto \operatorname{mellin}(f, \sigma + s i)\|_{L^q} \le (2\pi)^{1 / q} A \|t \mapsto t^{\sigma} f(t)\|_{L^p(dt / t)}`.
+-/
 theorem FourierBound.eLpNorm_mellin_le (h : FourierBound X ℝ p q A) {f : ℝ → X} {σ : ℝ}
     (hf : Integrable (fun t ↦ t ^ σ • f t) multHaar)
     (hfp : MemLp (fun t ↦ t ^ σ • f t) p multHaar) :
@@ -116,10 +121,11 @@ section CompactSupport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {v : ℝ → E} {a b : ℝ}
 
-/-- If `v` vanishes outside `[a, b]`, `0 < a`, and `t ↦ t ^ c ‖v t‖` is in `Lᵖ(dt / t)` for some
-`1 ≤ p`, then `v` and `t ↦ t ^ c • v t` are integrable for `dt / t`, and the latter is in `Lᵖ`
-with the same norm. This packages the inputs of `TauCeti.FourierBound.eLpNorm_mellin_le` for the
-two endpoint readings of a mean representation. -/
+/-- If {lean}`v` vanishes outside $`[a, b]`, $`0 < a`, and $`t \mapsto t^c \|v t\|` is in
+$`L^p(dt / t)` for some $`1 \le p`, then {lean}`v` and $`t \mapsto t^c \cdot v t` are integrable for
+$`dt / t`, and the latter is in $`L^p` with the same norm. This packages the inputs of
+{name}`TauCeti.FourierBound.eLpNorm_mellin_le` for the two endpoint readings of a mean
+representation. -/
 private theorem integrable_and_memLp_rpow_smul {p : ℝ≥0∞} (hp : 1 ≤ p) {c : ℝ} (ha : 0 < a)
     (hv : Function.support v ⊆ Icc a b) (hm : AEStronglyMeasurable v multHaar)
     (hfin : eLpNorm (fun t ↦ t ^ c * ‖v t‖) p multHaar ≠ ⊤) :
@@ -151,12 +157,14 @@ variable {X₀ X₁ V : Type*}
 
 namespace IsMeanRepresentation
 
-/-- **The Mellin strip function of a mean representation.** Let `u : ℝ → X₀ ∩ X₁` represent
-`x ∈ X₀ + X₁` as `x = ∫ u(t) dt / t`, vanish outside `[a, b]` with `0 < a`, and be integrable for
-`dt / t`. For every real `θ`, there is a bounded-boundary strip function `F` of the couple with
-`F θ = x` whose boundary trace on `re z = 0` is the Mellin transform `s ↦ mellin u₀ (-θ + s i)` of
-`u₀ = u` read in `X₀`, and whose trace on `re z = 1` is `s ↦ mellin u₁ (1 - θ + s i)` of `u₁ = u`
-read in `X₁`. The proof takes `F z = ∫ t ^ (z - θ) u(t) dt / t`. -/
+/-- *The Mellin strip function of a mean representation.* Let $`u : \mathbb{R} \to X_0 \cap X_1`
+represent $`x \in X_0 + X_1` as $`x = \int u(t) \, dt / t`, vanish outside $`[a, b]` with $`0 < a`,
+and be integrable for $`dt / t`. For every real {lean}`θ`, there is a bounded-boundary strip
+function $`F` of the couple with $`F \theta = x` whose boundary trace on {forward_lean}`re z = 0` is
+the Mellin transform $`s \mapsto \operatorname{mellin}(u_0, -\theta + s i)` of $`u_0 = u` read in
+{lean}`X₀`, and whose trace on {forward_lean}`re z = 1` is
+$`s \mapsto \operatorname{mellin}(u_1, 1 - \theta + s i)` of $`u_1 = u` read in {lean}`X₁`. The
+proof takes $`F(z) = \int t^{z - \theta} u(t) \, dt / t`. -/
 theorem exists_isBoundedStripFunction_mellin (hu : C.IsMeanRepresentation u x) (ha : 0 < a)
     (hsupp : Function.support u ⊆ Icc a b) (hi : Integrable u multHaar) (θ : ℝ) :
     ∃ (F : ℂ → C.SumSpace) (g : (ℝ →ᵇ X₀) × (ℝ →ᵇ X₁)), C.IsBoundedStripFunction F g ∧
@@ -211,12 +219,13 @@ theorem exists_isBoundedStripFunction_mellin (hu : C.IsMeanRepresentation u x) (
 variable {p₀ p₁ q₀ q₁ : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
   {A₀ A₁ : ℝ≥0} {θ : ℝ}
 
-/-- **Fourier bounds for the Mellin strip function.** Let `u : ℝ → X₀ ∩ X₁` represent
-`x ∈ X₀ + X₁` as `x = ∫ u(t) dt / t` and vanish outside `[a, b]` with `0 < a`, and let its two
-weighted norms `‖t ^ (-θ) u‖_{L^{p₀}(dt / t; X₀)}` and `‖t ^ (1 - θ) u‖_{L^{p₁}(dt / t; X₁)}` be
-finite. If `Xⱼ` has the Fourier bound `Aⱼ` at the exponents `(pⱼ, qⱼ)` on the line, then `x` is the
-value at `θ` of a bounded-boundary strip function of the couple whose trace on `re z = j` has
-`L^{qⱼ}` norm at most `(2π) ^ (1 / qⱼ) Aⱼ` times the `j`-th weighted norm of `u`. -/
+/-- *Fourier bounds for the Mellin strip function.* Let $`u : \mathbb{R} \to X_0 \cap X_1` represent
+$`x \in X_0 + X_1` as $`x = \int u(t) \, dt / t` and vanish outside $`[a, b]` with $`0 < a`, and let
+its two weighted norms $`\|t^{-\theta} u\|_{L^{p_0}(dt / t; X_0)}` and
+$`\|t^{1 - \theta} u\|_{L^{p_1}(dt / t; X_1)}` be finite. If $`X_j` has the Fourier bound $`A_j` at
+the exponents $`(p_j, q_j)` on the line, then {lean}`x` is the value at {lean}`θ` of a
+bounded-boundary strip function of the couple whose trace on {forward_lean}`re z = j` has $`L^{q_j}`
+norm at most $`(2\pi)^{1 / q_j} A_j` times the $`j`-th weighted norm of {lean}`u`. -/
 theorem exists_isBoundedStripFunction_eLpNorm_le (hu : C.IsMeanRepresentation u x) (ha : 0 < a)
     (hsupp : Function.support u ⊆ Icc a b) (h₀ : C.meanENormFst θ p₀ u ≠ ⊤)
     (h₁ : C.meanENormSnd θ p₁ u ≠ ⊤) (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)

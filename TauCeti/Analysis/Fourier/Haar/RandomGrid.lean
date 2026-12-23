@@ -9,16 +9,18 @@ public import TauCeti.Dynamics.Circle.BinaryExpansion.Haar
 import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Algebra.Order.Interval.Set.Group
 
+set_option doc.verso true
+
 /-!
 # Random dyadic grids on the line
 
 A sequence of binary digits indexed by the integers determines a nested grid at every
-scale `2 ^ k`. The offset at scale `k` reads the digits strictly below `k`; increasing
-`k` adds exactly one new digit times `2 ^ k`. Every parent cell is the disjoint union
+scale $`2^k`. The offset at scale $`k` reads the digits strictly below $`k`; increasing
+$`k` adds exactly one new digit times $`2^k`. Every parent cell is the disjoint union
 of its two children, and each generation partitions the whole real line.
 
 Under the product law of independent fair digits, the normalized offset is uniform
-on `[0, 1)`. Thus averaging a function of one generation's offset is integration over
+on $`[0, 1)`. Thus averaging a function of one generation's offset is integration over
 one cell with normalized Lebesgue measure. The same exceptional null set suffices
 for the offsets at every integer scale to lie in their half-open cells.
 
@@ -26,7 +28,7 @@ These grids provide the translation parameters for averaging dyadic Haar shifts.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1.
 -/
 
@@ -43,7 +45,7 @@ namespace TauCeti
 abbrev randomDyadicGridLaw : Measure (ℤ → Fin 2) :=
   Measure.infinitePi fun _ : ℤ ↦ (uniformOn univ : Measure (Fin 2))
 
-/-- The offset of a dyadic grid at scale `2 ^ k`, using only digits strictly below `k`. -/
+/-- The offset of a dyadic grid at scale $`2^k`, using only digits strictly below {lean}`k`. -/
 def randomDyadicOffset (ω : ℤ → Fin 2) (k : ℤ) : ℝ :=
   (2 : ℝ) ^ k * Real.ofDigits (fun n : ℕ ↦ ω (k - 1 - n))
 
@@ -95,7 +97,7 @@ theorem exists_randomDyadicOffset_add_natCast (ω : ℤ → Fin 2) (k : ℤ) (�
     push_cast
     ring
 
-/-- The cell with index `j` in the generation of length `2 ^ k`. -/
+/-- The cell with index {lean}`j` in the generation of length $`2^k`. -/
 def randomDyadicCell (ω : ℤ → Fin 2) (k j : ℤ) : Set ℝ :=
   Ico (randomDyadicOffset ω k + (2 : ℝ) ^ k * j)
     (randomDyadicOffset ω k + (2 : ℝ) ^ k * (j + 1))
@@ -126,7 +128,7 @@ theorem pairwise_disjoint_randomDyadicCell (ω : ℤ → Fin 2) (k : ℤ) :
     pairwise_disjoint_Ico_add_zsmul (randomDyadicOffset ω k) ((2 : ℝ) ^ k)
 
 /-- A parent is exactly the union of the two consecutive cells selected by the new digit.
-Disjointness of these children follows from `pairwise_disjoint_randomDyadicCell`. -/
+Disjointness of these children follows from {name}`pairwise_disjoint_randomDyadicCell`. -/
 theorem randomDyadicCell_add_one (ω : ℤ → Fin 2) (k j : ℤ) :
     randomDyadicCell ω (k + 1) j =
       randomDyadicCell ω k (2 * j + (ω k : ℕ)) ∪
@@ -155,7 +157,7 @@ theorem measurePreserving_normalized_randomDyadicOffset (k : ℤ) :
   ext ω
   simp [randomDyadicOffset_def, zpow_ne_zero k (by norm_num : (2 : ℝ) ≠ 0)]
 
-/-- The offset has normalized Lebesgue law on a cell of length `2 ^ k`. -/
+/-- The offset has normalized Lebesgue law on a cell of length $`2^k`. -/
 @[simp]
 theorem map_randomDyadicOffset (k : ℤ) :
     randomDyadicGridLaw.map (fun ω ↦ randomDyadicOffset ω k) =

@@ -12,6 +12,8 @@ import TauCeti.Analysis.Normed.Module.Dual.Functoriality
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 
+set_option doc.verso true
+
 /-!
 # Duality of Fourier multiplier norms
 
@@ -20,14 +22,15 @@ Banach adjoint coincide at conjugate finite exponents. This includes infinite mu
 and requires neither reflexivity nor the Radon–Nikodým property. In particular it identifies
 the scalar multiplier norms on a Banach space and its dual.
 
-The full-core adjoint estimate is `eLpNorm_fourierInv_precomp_le`. For the reverse inequality,
-the multiplier associated with the second adjoint restricts to the original multiplier on the
-canonical bidual images. The bidual inclusions are isometries, so this restriction preserves
-the bound. This restriction also works independently of duality, at every exponent.
+The full-core adjoint estimate is
+{name (full := TauCeti.eLpNorm_fourierInv_precomp_le)}`eLpNorm_fourierInv_precomp_le`. For the
+reverse inequality, the multiplier associated with the second adjoint restricts to the original
+multiplier on the canonical bidual images. The bidual inclusions are isometries, so this restriction
+preserves the bound. This restriction also works independently of duality, at every exponent.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -148,8 +151,8 @@ theorem fourierMultiplierNorm_precomp [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.Holde
   · exact le_fourierMultiplierNorm_iff.mpr fun C h ↦
       ((fourierMultiplierBound_precomp_iff hm hp hq).mp h).norm_le
 
-/-- A scalar symbol has the same optimal multiplier norm on a complex Banach space at `p`
-and on its strong dual at the conjugate finite exponent `q`. -/
+/-- A scalar symbol has the same optimal multiplier norm on a complex Banach space at {lean}`p`
+and on its strong dual at the conjugate finite exponent {lean}`q`. -/
 theorem fourierMultiplierNorm_scalar_dual [Fact (1 ≤ p)] [Fact (1 ≤ q)] [q.HolderConjugate p]
     {s : V → ℂ} (hs : AEStronglyMeasurable s) (hp : p ≠ ∞) (hq : q ≠ ∞) :
     fourierMultiplierNorm q (fun ξ ↦ s ξ • ContinuousLinearMap.id ℂ (StrongDual ℂ X)) =

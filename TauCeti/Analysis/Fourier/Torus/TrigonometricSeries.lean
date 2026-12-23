@@ -12,26 +12,29 @@ import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.MeasureTheory.Function.LpSeminorm.Const
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely convergent trigonometric series on the torus
 
-Let `c : ℤᵈ → Z` be absolutely summable, with values in a complex Banach space. The trigonometric
-series `t ↦ ∑ₙ eₙ(t) cₙ` on the torus `𝕋ᵈ` is then continuous
-(`TauCeti.UnitAddTorus.continuous_tsum_mFourier_smul`), its finite partial sums converge to it in
-`Lᵖ(𝕋ᵈ; Z)` for `1 ≤ p < ∞`, so their `Lᵖ` norms converge
-(`TauCeti.UnitAddTorus.tendsto_eLpNorm_sum_mFourier_smul`), and removing its zero mode subtracts
-the constant term `c₀` (`UnitAddTorus.tsum_mFourier_smul_ite_eq_sub`). A single mode
-`eₙ z` has `Lᵖ` norm `‖z‖` (`TauCeti.UnitAddTorus.eLpNorm_mFourier_smul`), so a trigonometric
-polynomial has `Lᵖ` norm at most the sum of the norms of its coefficients
-(`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_le_sum_eNorm`), and changing its coefficients
-changes its `Lᵖ` seminorm by at most the sum of the norms of the changes
-(`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_le_add_sum_eNorm_sub`). Dilating the
+Let $`c : \mathbb{Z}^d \to Z` be absolutely summable, with values in a complex Banach space. The
+trigonometric series $`t \mapsto \sum_n e_n(t)\, c_n` on the torus $`\mathbb{T}^d` is then
+continuous ({forward}`TauCeti.UnitAddTorus.continuous_tsum_mFourier_smul`), its finite partial sums
+converge to it in $`L^p(\mathbb{T}^d; Z)` for $`1 \le p < \infty`, so their $`L^p` norms converge
+({forward}`TauCeti.UnitAddTorus.tendsto_eLpNorm_sum_mFourier_smul`), and removing its zero mode
+subtracts the constant term $`c_0` ({forward}`UnitAddTorus.tsum_mFourier_smul_ite_eq_sub`). A single
+mode $`e_n z` has $`L^p` norm $`\|z\|` ({forward}`TauCeti.UnitAddTorus.eLpNorm_mFourier_smul`), so a
+trigonometric polynomial has $`L^p` norm at most the sum of the norms of its coefficients
+({forward}`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_le_sum_eNorm`), and changing its
+coefficients changes its $`L^p` seminorm by at most the sum of the norms of the changes
+({forward}`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_le_add_sum_eNorm_sub`). Dilating the
 frequencies of a trigonometric polynomial by a nonzero integer and translating them does not change
-its `Lᵖ` norm (`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_zsmul_add_smul`).
+its $`L^p` norm ({forward}`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_zsmul_add_smul`).
 
 In one coordinate, finite Fourier sums have exactly the seminorm of the corresponding circle
-polynomial (`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_unique`).
+polynomial ({forward}`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_unique`).
 
 These facts pass estimates for Fourier multipliers on trigonometric polynomials to absolutely
 convergent trigonometric series, such as the Fourier series of a smooth function, and between
@@ -75,7 +78,7 @@ theorem continuous_tsum_mFourier_smul [CompleteSpace Z] {b : (d → ℤ) → Z}
     Continuous fun t : UnitAddTorus d ↦ ∑' n, mFourier n t • b n :=
   continuous_tsum (fun n ↦ by fun_prop) hb fun n t ↦ by simp [norm_smul, norm_mFourier_apply]
 
-/-- A single Fourier mode with amplitude `z` has `Lᵖ` norm `‖z‖` on the torus. -/
+/-- A single Fourier mode with amplitude {lean}`z` has $`L^p` norm $`\|z\|` on the torus. -/
 @[simp]
 theorem eLpNorm_mFourier_smul (hp : p ≠ 0) (n : d → ℤ) (z : Z) :
     eLpNorm (fun t ↦ mFourier n t • z) p volume = ‖z‖ₑ := by
@@ -84,7 +87,7 @@ theorem eLpNorm_mFourier_smul (hp : p ≠ 0) (n : d → ℤ) (z : Z) :
     eLpNorm_const_of_isProbabilityMeasure z hp]
 
 /-- The finite partial sums of an absolutely convergent trigonometric series converge to the
-series in `Lᵖ(𝕋ᵈ)`, so their `Lᵖ` norms converge. -/
+series in $`L^p(\mathbb{T}^d)`, so their $`L^p` norms converge. -/
 theorem tendsto_eLpNorm_sum_mFourier_smul [CompleteSpace Z] [Fact (1 ≤ p)]
     {c : (d → ℤ) → Z} (hc : Summable fun n ↦ ‖c n‖) :
     Tendsto (fun s : Finset (d → ℤ) ↦ eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • c n) p volume)
@@ -109,7 +112,7 @@ theorem tendsto_eLpNorm_sum_mFourier_smul [CompleteSpace Z] [Fact (1 ≤ p)]
     simp only [f, ContinuousMap.coe_mk]
   simpa only [Function.comp_def, hnorm, h₁, h₂, SummationFilter.unconditional_filter] using hlim
 
-/-- A trigonometric polynomial has `Lᵖ` norm at most the sum of the norms of its coefficients. -/
+/-- A trigonometric polynomial has $`L^p` norm at most the sum of the norms of its coefficients. -/
 theorem eLpNorm_sum_mFourier_smul_le_sum_eNorm (s : Finset (d → ℤ)) (b : (d → ℤ) → Z) :
     eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • b n) p volume ≤ ∑ n ∈ s, ‖b n‖ₑ := by
   have hcont : Continuous fun t : UnitAddTorus d ↦ ∑ n ∈ s, mFourier n t • b n := by fun_prop
@@ -120,8 +123,8 @@ theorem eLpNorm_sum_mFourier_smul_le_sum_eNorm (s : Finset (d → ℤ)) (b : (d 
       ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ norm_nonneg _]
     simp only [ofReal_norm]
 
-/-- Changing the coefficients of a trigonometric polynomial changes its `Lᵖ` seminorm, `1 ≤ p`, by
-at most the sum of the norms of the changes. -/
+/-- Changing the coefficients of a trigonometric polynomial changes its $`L^p` seminorm, $`1 \le p`,
+by at most the sum of the norms of the changes. -/
 theorem eLpNorm_sum_mFourier_smul_le_add_sum_eNorm_sub (hp : 1 ≤ p) (s : Finset (d → ℤ))
     (b b' : (d → ℤ) → Z) :
     eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • b n) p volume ≤
@@ -133,8 +136,8 @@ theorem eLpNorm_sum_mFourier_smul_le_add_sum_eNorm_sub (hp : 1 ≤ p) (s : Finse
   rw [hsplit]
   exact (eLpNorm_add_le hp).trans (add_le_add le_rfl (eLpNorm_sum_mFourier_smul_le_sum_eNorm s _))
 
-/-- Dilating the frequencies of a trigonometric polynomial by a nonzero integer `N` and
-translating them by a fixed frequency `v` does not change its `Lᵖ` norm on the torus. -/
+/-- Dilating the frequencies of a trigonometric polynomial by a nonzero integer {lean}`N` and
+translating them by a fixed frequency {lean}`v` does not change its $`L^p` norm on the torus. -/
 theorem eLpNorm_sum_mFourier_zsmul_add_smul {N : ℤ} (hN : N ≠ 0) (v : d → ℤ)
     (s : Finset (d → ℤ)) (b : (d → ℤ) → Z) :
     eLpNorm (fun t ↦ ∑ n ∈ s, mFourier (N • n + v) t • b n) p volume =

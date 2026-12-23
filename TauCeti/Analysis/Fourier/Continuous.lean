@@ -11,59 +11,75 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier integral of an integrable function
 
-On a finite-dimensional real inner-product space, the Fourier transform `𝓕 f` of an integrable
-`f` with values in a complex normed space is continuous, and so is the inverse transform `𝓕⁻ f`.
-These are Mathlib's `VectorFourier.fourierIntegral_continuous` specialized to the inner-product
-pairing and its negation, packaged so that consumers do not repeat the pairing-continuity bridge
-at every call site.
+On a finite-dimensional real inner-product space, the Fourier transform $`\mathcal{F} f` of an
+integrable $`f` with values in a complex normed space is continuous, and so is the inverse transform
+$`\mathcal{F}^- f`. These are Mathlib's {name}`VectorFourier.fourierIntegral_continuous` specialized
+to the inner-product pairing and its negation, packaged so that consumers do not repeat the
+pairing-continuity bridge at every call site.
 
-This file also records the elementary algebraic and `L¹` properties of the Fourier integral of a
+This file also records the elementary algebraic and $`L^1` properties of the Fourier integral of a
 function: it is homogeneous for every function, additive on integrable functions and zero on
 non-integrable ones, it and its inverse commute with continuous linear maps applied to the values
 of an integrable function, it is self-dual for a bounded bilinear pairing of two integrable
-functions, it is bounded from `L¹` to `L^∞` with norm at most one, and `L¹` convergence
+functions, it is bounded from $`L^1` to $`L^{\infty}` with norm at most one, and $`L^1` convergence
 of integrable functions makes their Fourier integrals converge uniformly. For a family of functions
 depending on a real parameter, the inverse Fourier integral can be differentiated in the parameter
 under the integral sign under the usual domination hypothesis.
 
 ## Main declarations
 
-* `MeasureTheory.Integrable.continuous_fourier`: `𝓕 f` is continuous for integrable `f`.
-* `MeasureTheory.Integrable.continuous_fourierInv`: `𝓕⁻ f` is continuous for integrable `f`.
-* `Real.fourier_const_smul`, `Real.fourier_neg`: `𝓕 (c • f) = c • 𝓕 f` and `𝓕 (-f) = -𝓕 f`;
-  `Real.fourierInv_const_smul`, `Real.fourierInv_neg`: the same for `𝓕⁻`.
-* `Real.fourier_apply_zero`, `Real.fourierInv_apply_zero`: `𝓕 f 0 = ∫ f` and `𝓕⁻ f 0 = ∫ f`.
-* `Real.fourier_eq_zero_of_not_integrable`, `Real.fourierInv_eq_zero_of_not_integrable`: the
-  Fourier integral and the inverse Fourier integral of a non-integrable function are `0`.
-* `Real.enorm_fourierInv_le_lintegral_enorm`: `‖𝓕⁻ f w‖ₑ ≤ ∫⁻ ‖f‖ₑ`, for every `f`.
-* `MeasureTheory.Integrable.fourier_add`, `MeasureTheory.Integrable.fourier_sub`: the Fourier
-  integral is additive on integrable functions; `MeasureTheory.Integrable.fourierInv_add`,
-  `MeasureTheory.Integrable.fourierInv_sub`: so is the inverse Fourier integral.
-* `ContinuousLinearMap.fourier_comp`, `ContinuousLinearMap.fourierInv_comp`: `𝓕 (φ ∘ f) = φ ∘ 𝓕 f`
-  and `𝓕⁻ (φ ∘ f) = φ ∘ 𝓕⁻ f` for a continuous linear map `φ` and integrable `f`.
-* `MeasureTheory.Integrable.fourierChar_smul`: an integrable function times a measurable phase
-  `𝐞 (φ ξ)` is integrable.
-* `TauCeti.enorm_fourier_apply_le_eLpNorm_one`, `TauCeti.eLpNorm_fourier_top_le`:
-  `‖𝓕 f w‖ₑ ≤ ‖f‖₁` and `‖𝓕 f‖_∞ ≤ ‖f‖₁`.
-* `ContinuousAt.enorm_sub_fourierInv_apply_le_eLpNorm_sub`: if `u` is continuous at `x` and
-  almost everywhere `𝓕⁻ v`, then `‖u x - 𝓕⁻ g x‖ₑ ≤ ‖v - g‖₁`.
-* `TauCeti.fourierInv_apply_eq_zero_of_tendsto_eLpNorm_sub`: vanishing at a point of functions
-  continuous there passes to the inverse transform of any `L¹` limit of their Fourier data.
-* `MeasureTheory.Integrable.integral_bilin_fourier_eq`,
-  `MeasureTheory.Integrable.integral_bilin_fourierInv_eq`: the Fourier transform and its inverse
-  are self-dual for a bounded bilinear pairing of two integrable functions.
-* `MeasureTheory.Integrable.tendstoUniformly_fourier`: if integrable `gᵢ` tend to an integrable
-  `f` in `L¹`, then `𝓕 gᵢ` tends to `𝓕 f` uniformly.
-* `MeasureTheory.Integrable.tendstoUniformly_fourier_indicator`: if measurable sets `sᵢ`
-  eventually contain almost every point, then `𝓕 (sᵢ.indicator f)` tends to `𝓕 f` uniformly.
-* `Real.continuous_fourierChar_inner_right`: the phase `ξ ↦ 𝐞 ⟪ξ, x⟫` is continuous.
-* `Real.hasDerivAt_fourierInv_of_dominated_loc_of_deriv_le`: differentiation in a real parameter
-  under the inverse Fourier integral, for integrands whose parameter derivatives are dominated by
-  an integrable function near the base point.
+* {forward}`MeasureTheory.Integrable.continuous_fourier`: $`\mathcal{F} f` is continuous for
+  integrable $`f`.
+* {forward}`MeasureTheory.Integrable.continuous_fourierInv`: $`\mathcal{F}^- f` is continuous for
+  integrable $`f`.
+* {forward}`Real.fourier_const_smul`, {forward}`Real.fourier_neg`:
+  $`\mathcal{F} (c \cdot f) = c \cdot \mathcal{F} f` and $`\mathcal{F} (-f) = -\mathcal{F} f`;
+  {forward}`Real.fourierInv_const_smul`, {forward}`Real.fourierInv_neg`: the same for
+  $`\mathcal{F}^-`.
+* {forward}`Real.fourier_apply_zero`, {forward}`Real.fourierInv_apply_zero`:
+  $`\mathcal{F} f(0) = \int f` and $`\mathcal{F}^- f(0) = \int f`.
+* {forward}`Real.fourier_eq_zero_of_not_integrable`,
+  {forward}`Real.fourierInv_eq_zero_of_not_integrable`: the Fourier integral and the inverse Fourier
+  integral of a non-integrable function are $`0`.
+* {forward}`Real.enorm_fourierInv_le_lintegral_enorm`:
+  $`\|\mathcal{F}^- f(w)\|_e \le \int^- \|f\|_e`, for every $`f`.
+* {forward}`MeasureTheory.Integrable.fourier_add`, {forward}`MeasureTheory.Integrable.fourier_sub`:
+  the Fourier integral is additive on integrable functions;
+  {forward}`MeasureTheory.Integrable.fourierInv_add`,
+  {forward}`MeasureTheory.Integrable.fourierInv_sub`: so is the inverse Fourier integral.
+* {forward}`ContinuousLinearMap.fourier_comp`, {forward}`ContinuousLinearMap.fourierInv_comp`:
+  $`\mathcal{F} (\varphi \circ f) = \varphi \circ \mathcal{F} f` and
+  $`\mathcal{F}^- (\varphi \circ f) = \varphi \circ \mathcal{F}^- f` for a continuous linear map
+  $`\varphi` and integrable $`f`.
+* {forward}`MeasureTheory.Integrable.fourierChar_smul`: an integrable function times a measurable
+  phase $`\mathbf{e}(\varphi(\xi))` is integrable.
+* {forward}`TauCeti.enorm_fourier_apply_le_eLpNorm_one`, {forward}`TauCeti.eLpNorm_fourier_top_le`:
+  $`\|\mathcal{F} f(w)\|_e \le \|f\|_1` and $`\|\mathcal{F} f\|_\infty \le \|f\|_1`.
+* {forward}`ContinuousAt.enorm_sub_fourierInv_apply_le_eLpNorm_sub`: if $`u` is continuous at $`x`
+  and almost everywhere $`\mathcal{F}^- v`, then $`\|u(x) - \mathcal{F}^- g(x)\|_e \le \|v - g\|_1`.
+* {forward}`TauCeti.fourierInv_apply_eq_zero_of_tendsto_eLpNorm_sub`: vanishing at a point of
+  functions continuous there passes to the inverse transform of any $`L^1` limit of their Fourier
+  data.
+* {forward}`MeasureTheory.Integrable.integral_bilin_fourier_eq`,
+  {forward}`MeasureTheory.Integrable.integral_bilin_fourierInv_eq`: the Fourier transform and its
+  inverse are self-dual for a bounded bilinear pairing of two integrable functions.
+* {forward}`MeasureTheory.Integrable.tendstoUniformly_fourier`: if integrable $`g_i` tend to an
+  integrable $`f` in $`L^1`, then $`\mathcal{F} g_i` tends to $`\mathcal{F} f` uniformly.
+* {forward}`MeasureTheory.Integrable.tendstoUniformly_fourier_indicator`: if measurable sets $`s_i`
+  eventually contain almost every point, then $`\mathcal{F}(\operatorname{indicator}(s_i, f))` tends
+  to $`\mathcal{F} f` uniformly.
+* {forward}`Real.continuous_fourierChar_inner_right`: the phase
+  $`\xi \mapsto \mathbf{e}(\langle \xi, x \rangle)` is continuous.
+* {forward}`Real.hasDerivAt_fourierInv_of_dominated_loc_of_deriv_le`: differentiation in a real
+  parameter under the inverse Fourier integral, for integrands whose parameter derivatives are
+  dominated by an integrable function near the base point.
 -/
 
 public section
@@ -77,12 +93,13 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E] {f : V → E}
 
 /-- The Fourier transform of an integrable function is continuous. This is Mathlib's
-`VectorFourier.fourierIntegral_continuous` specialized to the inner-product pairing. -/
+{name}`VectorFourier.fourierIntegral_continuous` specialized to the inner-product pairing. -/
 theorem continuous_fourier (hf : Integrable f) : Continuous (𝓕 f) :=
   VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar (innerSL ℝ).continuous₂ hf
 
 /-- The inverse Fourier transform of an integrable function is continuous. This is Mathlib's
-`VectorFourier.fourierIntegral_continuous` specialized to the negated inner-product pairing. -/
+{name}`VectorFourier.fourierIntegral_continuous` specialized to the negated inner-product pairing.
+-/
 theorem continuous_fourierInv (hf : Integrable f) : Continuous (𝓕⁻ f) :=
   VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar (-innerSL ℝ).continuous₂ hf
 
@@ -93,58 +110,60 @@ namespace Real
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The Fourier integral of a function is homogeneous: `𝓕 (c • f) = c • 𝓕 f`. On functions, `𝓕`
-is by definition `VectorFourier.fourierIntegral` for the pairing `innerₗ V`
-(`Real.instFourierTransform`), so this is Mathlib's `VectorFourier.fourierIntegral_const_smul`. -/
+/-- The Fourier integral of a function is homogeneous: {lean}`𝓕 (c • f) = c • 𝓕 f`. On functions,
+$`\mathcal{F}` is by definition {name}`VectorFourier.fourierIntegral` for the pairing
+{lean}`innerₗ V` ({name}`Real.instFourierTransform`), so this is Mathlib's
+{name}`VectorFourier.fourierIntegral_const_smul`. -/
 @[simp]
 theorem fourier_const_smul (c : ℂ) (f : V → E) : 𝓕 (c • f) = c • 𝓕 f :=
   VectorFourier.fourierIntegral_const_smul _ _ _ _ _
 
-/-- The inverse Fourier integral of a function is homogeneous: `𝓕⁻ (c • f) = c • 𝓕⁻ f`. On
-functions, `𝓕⁻` is by definition `VectorFourier.fourierIntegral` for the pairing `-innerₗ V`
-(`Real.instFourierTransformInv`), so this is again Mathlib's
-`VectorFourier.fourierIntegral_const_smul`. -/
+/-- The inverse Fourier integral of a function is homogeneous:
+$`\mathcal{F}^- (c \cdot f) = c \cdot \mathcal{F}^- f`. On functions, $`\mathcal{F}^-` is by
+definition {name}`VectorFourier.fourierIntegral` for the pairing {lean}`-innerₗ V`
+({name}`Real.instFourierTransformInv`), so this is again Mathlib's
+{name}`VectorFourier.fourierIntegral_const_smul`. -/
 @[simp]
 theorem fourierInv_const_smul (c : ℂ) (f : V → E) : 𝓕⁻ (c • f) = c • 𝓕⁻ f :=
   VectorFourier.fourierIntegral_const_smul _ _ _ _ _
 
-/-- The Fourier integral of `-f` is `-𝓕 f`. -/
+/-- The Fourier integral of $`-f` is $`-\mathcal{F} f`. -/
 @[simp]
 theorem fourier_neg (f : V → E) : 𝓕 (-f) = -𝓕 f := by
   simpa only [neg_one_smul] using fourier_const_smul (-1) f
 
-/-- The inverse Fourier integral of `-f` is `-𝓕⁻ f`. -/
+/-- The inverse Fourier integral of $`-f` is $`-\mathcal{F}^- f`. -/
 @[simp]
 theorem fourierInv_neg (f : V → E) : 𝓕⁻ (-f) = -𝓕⁻ f := by
   simpa only [neg_one_smul] using fourierInv_const_smul (-1) f
 
-/-- The Fourier integral of a function at the frequency `0` is its integral. -/
+/-- The Fourier integral of a function at the frequency $`0` is its integral. -/
 @[simp]
 theorem fourier_apply_zero (f : V → E) : 𝓕 f 0 = ∫ v, f v := by
   simp only [fourier_eq, inner_zero_right, neg_zero, AddChar.map_zero_eq_one, one_smul]
 
-/-- The inverse Fourier integral of a function at the point `0` is its integral. -/
+/-- The inverse Fourier integral of a function at the point $`0` is its integral. -/
 @[simp]
 theorem fourierInv_apply_zero (f : V → E) : 𝓕⁻ f 0 = ∫ v, f v := by
   simp only [fourierInv_eq, inner_zero_right, AddChar.map_zero_eq_one, one_smul]
 
 /-- The Fourier integral of a function that is not integrable vanishes: its integrand
-`v ↦ 𝐞 (-⟪v, w⟫) • f v` is not integrable either, and the Bochner integral of a non-integrable
-function is `0` by convention. -/
+$`v \mapsto \mathbf{e}(-\langle v, w \rangle) \cdot f(v)` is not integrable either, and the Bochner
+integral of a non-integrable function is $`0` by convention. -/
 theorem fourier_eq_zero_of_not_integrable {f : V → E} (hf : ¬Integrable f) : 𝓕 f = 0 := by
   ext w
   rw [fourier_eq, Pi.zero_apply]
   exact integral_undef ((fourierIntegral_convergent_iff w).not.mpr hf)
 
 /-- The inverse Fourier integral of a function that is not integrable vanishes, since
-`𝓕⁻ f w = 𝓕 f (-w)`. -/
+$`\mathcal{F}^- f w = \mathcal{F} f (-w)`. -/
 theorem fourierInv_eq_zero_of_not_integrable {f : V → E} (hf : ¬Integrable f) : 𝓕⁻ f = 0 := by
   ext w
   rw [fourierInv_eq_fourier_neg, fourier_eq_zero_of_not_integrable hf, Pi.zero_apply,
     Pi.zero_apply]
 
 /-- Every value of the inverse Fourier integral is bounded by the lower integral of the norm:
-`‖𝓕⁻ f w‖ₑ ≤ ∫⁻ v, ‖f v‖ₑ`. No measurability or integrability of `f` is assumed. -/
+{lean}`‖𝓕⁻ f w‖ₑ ≤ ∫⁻ v, ‖f v‖ₑ`. No measurability or integrability of {lean}`f` is assumed. -/
 theorem enorm_fourierInv_le_lintegral_enorm (f : V → E) (w : V) :
     ‖𝓕⁻ f w‖ₑ ≤ ∫⁻ v, ‖f v‖ₑ := by
   rw [fourierInv_eq]
@@ -168,8 +187,8 @@ theorem fourierInv_add (hf : Integrable f) (hg : Integrable g) : 𝓕⁻ (f + g)
   VectorFourier.fourierIntegral_add (L := -innerₗ V) Real.continuous_fourierChar
     continuous_inner.neg hf hg
 
-/-- An integrable function times a measurable phase `𝐞 (φ x)` is integrable, since the phase has
-norm one. -/
+/-- An integrable function times a measurable phase $`\mathbf{e}(\varphi(x))` is integrable, since
+the phase has norm one. -/
 theorem fourierChar_smul {α : Type*} [MeasurableSpace α] {μ : Measure α} {a : α → E}
     {φ : α → ℝ} (ha : Integrable a μ) (hφ : AEMeasurable φ μ) :
     Integrable (fun x ↦ 𝐞 (φ x) • a x) μ :=
@@ -187,7 +206,8 @@ theorem fourierInv_sub (hf : Integrable f) (hg : Integrable g) : 𝓕⁻ (f - g)
   rw [sub_eq_add_neg, hf.fourierInv_add hg.neg, Real.fourierInv_neg, ← sub_eq_add_neg]
 
 /-- The Fourier integral commutes with a continuous linear map applied to the values of an
-integrable function: the Fourier transform of `x ↦ φ (f x)` is `ξ ↦ φ (𝓕 f ξ)`. -/
+integrable function: the Fourier transform of {lean}`fun x ↦ φ (f x)` is {lean}`fun ξ ↦ φ (𝓕 f ξ)`.
+-/
 theorem _root_.ContinuousLinearMap.fourier_comp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace E] [CompleteSpace F] (φ : E →L[ℂ] F) (hf : Integrable f)
     (ξ : V) : 𝓕 (fun x ↦ φ (f x)) ξ = φ (𝓕 f ξ) := by
@@ -195,15 +215,17 @@ theorem _root_.ContinuousLinearMap.fourier_comp {F : Type*} [NormedAddCommGroup 
     ← φ.integral_comp_comm (hf.fourierChar_smul (by fun_prop))]
   simp only [Circle.smul_def, map_smul]
 
-/-- The inverse Fourier integral commutes with a continuous linear map applied to the values of
-an integrable function: the inverse Fourier transform of `x ↦ φ (f x)` is `ξ ↦ φ (𝓕⁻ f ξ)`. -/
+/-- The inverse Fourier integral commutes with a continuous linear map applied to the values of an
+integrable function: the inverse Fourier transform of {lean}`fun x ↦ φ (f x)` is
+{lean}`fun ξ ↦ φ (𝓕⁻ f ξ)`. -/
 theorem _root_.ContinuousLinearMap.fourierInv_comp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace E] [CompleteSpace F] (φ : E →L[ℂ] F) (hf : Integrable f)
     (ξ : V) : 𝓕⁻ (fun x ↦ φ (f x)) ξ = φ (𝓕⁻ f ξ) := by
   rw [Real.fourierInv_eq_fourier_neg, Real.fourierInv_eq_fourier_neg, φ.fourier_comp hf]
 
-/-- If integrable functions `gᵢ` tend to an integrable function `f` in `L¹`, then their Fourier
-integrals tend to `𝓕 f` uniformly, since `‖𝓕 gᵢ - 𝓕 f‖_∞ ≤ ‖gᵢ - f‖₁`. -/
+/-- If integrable functions $`g_i` tend to an integrable function {lean}`f` in $`L^1`, then their
+Fourier integrals tend to {lean}`𝓕 f` uniformly, since
+$`\|\mathcal{F} g_i - \mathcal{F} f\|_\infty \le \|g_i - f\|_1`. -/
 theorem tendstoUniformly_fourier {ι : Type*} {l : Filter ι} {g : ι → V → E} (hf : Integrable f)
     (hg : ∀ i, Integrable (g i)) (h : Tendsto (fun i => eLpNorm (g i - f) 1 volume) l (𝓝 0)) :
     TendstoUniformly (fun i => 𝓕 (g i)) (𝓕 f) l := by
@@ -216,8 +238,9 @@ theorem tendstoUniformly_fourier {ι : Type*} {l : Filter ι} {g : ι → V → 
   rwa [integral_norm_eq_lintegral_eNorm ((hg i).1.sub hf.1),
     ← eLpNorm_one_eq_lintegral_eNorm ((hg i).1.sub hf.1)]
 
-/-- If measurable sets `sᵢ` eventually contain almost every point, the Fourier integrals of the
-cut-off functions `sᵢ.indicator f` of an integrable `f` tend to `𝓕 f` uniformly. -/
+/-- If measurable sets $`s_i` eventually contain almost every point, the Fourier integrals of the
+cut-off functions $`\operatorname{indicator}(s_i, f)` of an integrable {lean}`f` tend to {lean}`𝓕 f`
+uniformly. -/
 theorem tendstoUniformly_fourier_indicator {ι : Type*} {l : Filter ι} [l.IsCountablyGenerated]
     {s : ι → Set V} (hf : Integrable f) (hs : ∀ i, MeasurableSet (s i))
     (h : ∀ᵐ x, ∀ᶠ i in l, x ∈ s i) :
@@ -235,17 +258,18 @@ section Duality
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [NormedAddCommGroup G]
   [NormedSpace ℂ G] [CompleteSpace E] [CompleteSpace F] {g : V → F}
 
-/-- **Self-duality of the Fourier transform** for integrable functions and a bounded bilinear
-pairing: `∫ M (𝓕 f ξ) (g ξ) dξ = ∫ M (f x) (𝓕 g x) dx`. This is Mathlib's
-`VectorFourier.integral_bilin_fourierIntegral_eq_flip` for the inner-product pairing. -/
+/-- *Self-duality of the Fourier transform* for integrable functions and a bounded bilinear pairing:
+$`\int M(\mathcal{F} f(\xi), g(\xi))\, d\xi = \int M(f(x), \mathcal{F} g(x))\, dx`. This is
+Mathlib's {name}`VectorFourier.integral_bilin_fourierIntegral_eq_flip` for the inner-product
+pairing. -/
 theorem integral_bilin_fourier_eq (hf : Integrable f) (hg : Integrable g)
     (M : E →L[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕 f ξ) (g ξ) = ∫ x, M (f x) (𝓕 g x) := by
   simpa using! VectorFourier.integral_bilin_fourierIntegral_eq_flip M (L := innerₗ V)
     Real.continuous_fourierChar continuous_inner hf hg
 
-/-- **Self-duality of the inverse Fourier transform** for integrable functions and a bounded
-bilinear pairing: `∫ M (𝓕⁻ f ξ) (g ξ) dξ = ∫ M (f x) (𝓕⁻ g x) dx`. -/
+/-- *Self-duality of the inverse Fourier transform* for integrable functions and a bounded bilinear
+pairing: $`\int M(\mathcal{F}^- f(\xi), g(\xi))\, d\xi = \int M(f(x), \mathcal{F}^- g(x))\, dx`. -/
 theorem integral_bilin_fourierInv_eq (hf : Integrable f) (hg : Integrable g)
     (M : E →L[ℂ] F →L[ℂ] G) :
     ∫ ξ, M (𝓕⁻ f ξ) (g ξ) = ∫ x, M (f x) (𝓕⁻ g x) := by
@@ -262,8 +286,9 @@ namespace TauCeti
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Every value of the Fourier integral is bounded by the `L¹` norm: `‖𝓕 f w‖ₑ ≤ ‖f‖₁`. No
-integrability is assumed; for a function outside `L¹` the Fourier integral vanishes. -/
+/-- Every value of the Fourier integral is bounded by the $`L^1` norm:
+$`\|\mathcal{F} f(w)\|_e \le \|f\|_1`. No integrability is assumed; for a function outside $`L^1`
+the Fourier integral vanishes. -/
 theorem enorm_fourier_apply_le_eLpNorm_one (f : V → E) (w : V) :
     ‖𝓕 f w‖ₑ ≤ eLpNorm f 1 volume := by
   by_cases hf : Integrable f
@@ -272,8 +297,10 @@ theorem enorm_fourier_apply_le_eLpNorm_one (f : V → E) (w : V) :
     simp only [Circle.eNorm_smul]
   · simp [Real.fourier_eq_zero_of_not_integrable hf]
 
-/-- The Fourier integral is bounded from `L¹` to `L^∞` with norm at most one:
-`‖𝓕 f‖_∞ ≤ ‖f‖₁`. No integrability is assumed; for a function outside `L¹` the bound is trivial. -/
+/-- The Fourier integral is bounded from $`L^1` to $`L^{\infty}` with norm at most one:
+$`\|\mathcal{F} f\|_\infty \le \|f\|_1`. No integrability is assumed; for a function outside $`L^1`
+the bound is trivial.
+-/
 theorem eLpNorm_fourier_top_le (f : V → E) : eLpNorm (𝓕 f) ∞ volume ≤ eLpNorm f 1 volume := by
   by_cases hf : Integrable f
   · rw [eLpNorm_exponent_top hf.continuous_fourier.aestronglyMeasurable]
@@ -285,9 +312,9 @@ theorem eLpNorm_fourier_top_le (f : V → E) : eLpNorm (𝓕 f) ∞ volume ≤ e
     rw [h]
     exact le_top
 
-/-- **The value at a point is controlled by the Fourier data.** If `u` is continuous at `x` and
-almost everywhere the inverse Fourier transform of `v`, then for every `g`,
-`‖u x - 𝓕⁻ g x‖ₑ ≤ ‖v - g‖₁`. -/
+/-- *The value at a point is controlled by the Fourier data.* If {lean}`u` is continuous at
+{lean}`x` and almost everywhere the inverse Fourier transform of {lean}`v`, then for every
+{lean}`g`, $`\|u(x) - \mathcal{F}^- g(x)\|_e \le \|v - g\|_1`. -/
 theorem _root_.ContinuousAt.enorm_sub_fourierInv_apply_le_eLpNorm_sub {u v : V → E} {x : V}
     (hu : ContinuousAt u x) (huv : u =ᵐ[volume] 𝓕⁻ v) (g : V → E) :
     ‖u x - 𝓕⁻ g x‖ₑ ≤ eLpNorm (v - g) 1 volume := by
@@ -318,11 +345,12 @@ theorem _root_.ContinuousAt.enorm_sub_fourierInv_apply_le_eLpNorm_sub {u v : V �
     simp [Real.fourierInv_eq_zero_of_not_integrable hv,
       Real.fourierInv_eq_zero_of_not_integrable hg]
 
-/-- **Vanishing at a point is preserved under convergence of the Fourier data.** Let `u i` be
-functions continuous at `x` and vanishing there, each almost everywhere the inverse Fourier
-transform of `v i`. If `v i → g` in `L¹`, then `𝓕⁻ g x = 0`. No convergence of `u i` is needed, so
-for a nonzero complex Banach target this obstructs joint approximation in `Lᵖ ∩ 𝓕⁻¹(L¹)` for every
-exponent `p`. At the origin the conclusion reads `∫ g = 0`. -/
+/-- *Vanishing at a point is preserved under convergence of the Fourier data.* Let $`u(i)` be
+functions continuous at {lean}`x` and vanishing there, each almost everywhere the inverse Fourier
+transform of $`v(i)`. If $`v i \to g` in $`L^1`, then {lean}`𝓕⁻ g x = 0`. No convergence of $`u(i)`
+is needed, so for a nonzero complex Banach target this obstructs joint approximation in
+$`L^p \cap \mathcal{F}^{-1}(L^1)` for every exponent $`p`. At the origin the conclusion reads
+$`\int g = 0`. -/
 theorem fourierInv_apply_eq_zero_of_tendsto_eLpNorm_sub {ι : Type*} {l : Filter ι} [l.NeBot]
     {u v : ι → V → E} {g : V → E} {x : V} (hu : ∀ i, ContinuousAt (u i) x)
     (hux : ∀ i, u i x = 0) (huv : ∀ i, u i =ᵐ[volume] 𝓕⁻ (v i))
@@ -339,15 +367,17 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The phase `ξ ↦ 𝐞 ⟪ξ, x⟫` of the inverse Fourier integral at `x` is continuous. -/
+/-- The phase $`\xi \mapsto \mathbf{e}(\langle \xi, x \rangle)` of the inverse Fourier integral at
+{lean}`x` is continuous. -/
 theorem continuous_fourierChar_inner_right (x : V) : Continuous fun ξ : V ↦ 𝐞 (inner ℝ ξ x) :=
   continuous_fourierChar.comp (continuous_id.inner continuous_const)
 
-/-- **Differentiation under the inverse Fourier integral.** If `G s` is integrable at `s = t`,
-a.e. strongly measurable for `s` near `t`, and differentiable in `s` with derivatives `G' s`
-dominated near `t` by an integrable function, then `s ↦ 𝓕⁻ (G s) x` has derivative
-`𝓕⁻ (G' t) x` at `t`. This is `hasDerivAt_integral_of_dominated_loc_of_deriv_le` for the
-integrands `𝐞 ⟪ξ, x⟫ • G s ξ`, which have the same norms. -/
+/-- *Differentiation under the inverse Fourier integral.* If $`G(s)` is integrable at $`s = t`, a.e.
+strongly measurable for $`s` near {lean}`t`, and differentiable in $`s` with derivatives $`G'(s)`
+dominated near {lean}`t` by an integrable function, then $`s \mapsto \mathcal{F}^- (G s) x` has
+derivative {lean}`𝓕⁻ (G' t) x` at {lean}`t`. This is
+{name}`hasDerivAt_integral_of_dominated_loc_of_deriv_le` for the integrands
+$`\mathbf{e}(\langle \xi, x \rangle) \cdot G(s, \xi)`, which have the same norms. -/
 theorem hasDerivAt_fourierInv_of_dominated_loc_of_deriv_le {G G' : ℝ → V → E} {b : V → ℝ}
     {t : ℝ} {S : Set ℝ} (hS : S ∈ 𝓝 t) (hG : ∀ᶠ s in 𝓝 t, AEStronglyMeasurable (G s))
     (hGt : Integrable (G t)) (hG' : AEStronglyMeasurable (G' t))

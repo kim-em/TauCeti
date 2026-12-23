@@ -12,25 +12,27 @@ import TauCeti.Algebra.Polynomial.OfFn
 import TauCeti.Algebra.Polynomial.Coeff.Basic
 import Mathlib.Algebra.Polynomial.Roots
 
+set_option doc.verso true
+
 /-!
 # Hilbert transforms of separated frequencies
 
-An adapted mean-zero trigonometric polynomial at stage `j` has frequencies supported in
-coordinates at most `j`, with nonzero `j`-th coordinate. Substituting
-`tᵢ = rᵢ Nⁱ t`, where each `rᵢ` is a sign, makes the sign of each resulting frequency equal
-to the sign of `rⱼ kⱼ` for all sufficiently large integers `N`. A single circle Hilbert
+An adapted mean-zero trigonometric polynomial at stage $`j` has frequencies supported in
+coordinates at most $`j`, with nonzero $`j`-th coordinate. Substituting
+$`t_i = r_i N^i t`, where each $`r_i` is a sign, makes the sign of each resulting frequency equal
+to the sign of $`r_j k_j` for all sufficiently large integers $`N`. A single circle Hilbert
 transform therefore acts on these restricted polynomials as the signed sum of the
 coordinate Hilbert transforms.
 
-The identities here use finite Fourier synthesis in Bochner `Lp`. They require only the
-Fourier-coefficient law of the Hilbert transform. The resulting norm estimate retains
-any bound on its mean-zero subspace; no loss from the constant projection is incurred.
-These are the algebraic identities used to transfer Hilbert estimates to adapted
-polynomials on products of circles.
+The identities here use finite Fourier synthesis in Bochner {name (full := MeasureTheory.Lp)}`Lp`.
+They require only the Fourier-coefficient law of the Hilbert transform. The resulting norm estimate
+retains any bound on its mean-zero subspace; no loss from the constant projection is incurred. These
+are the algebraic identities used to transfer Hilbert estimates to adapted polynomials on products
+of circles.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.4 (necessity of the UMD property).
 -/
 
@@ -44,7 +46,7 @@ open scoped Topology ENNReal
 namespace TauCeti
 
 /-- The Hilbert symbol of an integer polynomial frequency eventually equals the symbol of
-its highest nonzero coefficient. Coefficients above `j` must vanish. -/
+its highest nonzero coefficient. Coefficients above {lean}`j` must vanish. -/
 theorem eventually_periodicHilbertSymbol_sum_mul_pow_eq {d : ℕ} (a : Fin d → ℤ) (j : Fin d)
     (ha : a j ≠ 0) (hupper : ∀ i, j < i → a i = 0) :
     ∀ᶠ N : ℕ in atTop,
@@ -74,7 +76,7 @@ theorem eventually_periodicHilbertSymbol_sum_mul_pow_eq {d : ℕ} (a : Fin d →
   simp only [one_mul, Int.sign_eq_sign] at hsym
   rw [hsym (∑ i, a i * (N : ℤ) ^ (i : ℕ)), hsym (a j), hsign]
 
-/-- For frequencies supported up to `j` with nonzero last coordinate, the Hilbert symbol
+/-- For frequencies supported up to {lean}`j` with nonzero last coordinate, the Hilbert symbol
 of the separated integer frequency eventually equals its signed coordinate symbol. -/
 theorem eventually_periodicHilbertSymbol_sum_mul_pow_eq_mul {d : ℕ}
     (r : Fin d → ℤ) (k : Fin d → ℤ) (j : Fin d)

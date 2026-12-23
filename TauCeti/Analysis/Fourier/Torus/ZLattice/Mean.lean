@@ -11,28 +11,32 @@ public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 import TauCeti.Algebra.Module.ZLattice.BilinFormDual
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Means over the torus `V ⧸ L` of a full lattice
+# Means over the torus $`V / L` of a full lattice
 
-Let `L` be a full lattice in a finite-dimensional real normed space `V`
-(`[DiscreteTopology L] [IsZLattice ℝ L]`). An `L`-periodic function `G : V → ℂ` is a function on
-the torus `V ⧸ L`. This file defines its mean `TauCeti.ZLattice.torusMean L G` as the integral of
-`G` over the unit cube in the coordinates of the real basis `TauCeti.ZLattice.realBasis L` given by
-a `ℤ`-basis of `L`, and proves:
+Let $`L` be a full lattice in a finite-dimensional real normed space $`V` ($`L` discrete and a full
+$`\mathbb{Z}`-lattice in $`V`). An $`L`-periodic function $`G : V \to \mathbb{C}` is a function on
+the torus $`V / L`. This file defines its mean {forward}`TauCeti.ZLattice.torusMean` $`L` $`G` as
+the integral of $`G` over the unit cube in the coordinates of the real basis
+{forward}`TauCeti.ZLattice.realBasis` $`L` given by a $`\mathbb{Z}`-basis of $`L`, and proves:
 
 * the mean of a periodic function is translation invariant
-  (`TauCeti.ZLattice.torusMean_comp_add_right`);
+  ({forward}`TauCeti.ZLattice.torusMean_comp_add_right`);
 * the mean is additive on continuous functions and homogeneous
-  (`TauCeti.ZLattice.torusMean_add`, `TauCeti.ZLattice.torusMean_sum`,
-  `TauCeti.ZLattice.torusMean_const_mul`);
-* **Fourier uniqueness**: for a nondegenerate real bilinear form `B` on `V`, a continuous
-  `L`-periodic function whose Fourier coefficients `torusMean L (x ↦ exp (2πi B (a, x)) G (x))`,
-  `a ∈ L^⊥ = B.dualSubmodule L`, all vanish is zero
-  (`TauCeti.ZLattice.eq_zero_of_forall_torusMean_exp_mul_eq_zero`).
+  ({forward}`TauCeti.ZLattice.torusMean_add`, {forward}`TauCeti.ZLattice.torusMean_sum`,
+  {forward}`TauCeti.ZLattice.torusMean_const_mul`);
+* *Fourier uniqueness*: for a nondegenerate real bilinear form $`B` on $`V`, a continuous
+  $`L`-periodic function whose Fourier coefficients
+  $`\operatorname{torusMean}(L, x \mapsto \exp(2\pi i B(a, x)) G(x))`, $`a \in L^\perp`, where
+  $`L^\perp` is {name}`LinearMap.BilinForm.dualSubmodule` of $`B` and $`L`, all vanish is zero
+  ({forward}`TauCeti.ZLattice.eq_zero_of_forall_torusMean_exp_mul_eq_zero`).
 
-These are the coordinate-free forms of the facts about periodic functions on `ℝᵈ` in
-`TauCeti.Analysis.Fourier.Torus.Periodic`.
+These are the coordinate-free forms of the facts about periodic functions on $`\mathbb{R}^d` in
+{module}`TauCeti.Analysis.Fourier.Torus.Periodic`.
 -/
 
 public section
@@ -45,7 +49,7 @@ namespace TauCeti.ZLattice
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (L : Submodule ℤ V) [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The real basis of `V` given by a `ℤ`-basis of the full lattice `L`. -/
+/-- The real basis of {lean}`V` given by a $`\mathbb{Z}`-basis of the full lattice {lean}`L`. -/
 noncomputable def realBasis : Basis (Free.ChooseBasisIndex ℤ L) ℝ V :=
   (Free.chooseBasis ℤ L).ofZLatticeBasis ℝ L
 
@@ -54,8 +58,8 @@ theorem realBasis_apply (i : Free.ChooseBasisIndex ℤ L) :
     realBasis L i = (Free.chooseBasis ℤ L i : V) := by
   rw [realBasis, Basis.ofZLatticeBasis_apply]
 
-/-- The mean of a function `G` on `V` over the torus `V ⧸ L`, as the integral over the unit cube in
-the coordinates of `realBasis L`. -/
+/-- The mean of a function {lean}`G` on {lean}`V` over the torus $`V / L`, as the integral over the
+unit cube in the coordinates of {lean}`realBasis L`. -/
 noncomputable def torusMean (G : V → ℂ) : ℂ :=
   ∫ φ in univ.pi fun _ : Free.ChooseBasisIndex ℤ L ↦ Icc (0 : ℝ) 1,
     G ((realBasis L).equivFun.symm φ)
@@ -78,7 +82,8 @@ theorem integrable_comp_realBasis_equivFun_symm {G : V → ℂ} (hG : Continuous
   (hG.comp continuous_realBasis_equivFun_symm).continuousOn.integrableOn_compact
     (isCompact_univ_pi fun _ ↦ isCompact_Icc)
 
-/-- An `L`-periodic function, read in lattice coordinates, is periodic under `ℤ^ι`. -/
+/-- An {lean}`L`-periodic function, read in lattice coordinates, is periodic under
+$`\mathbb{Z}^{\iota}`. -/
 theorem comp_realBasis_equivFun_symm_add_intCast {G : V → ℂ}
     (hG : ∀ (x : V) (l : L), G (x + l) = G x)
     (φ : Free.ChooseBasisIndex ℤ L → ℝ) (n : Free.ChooseBasisIndex ℤ L → ℤ) :
@@ -89,7 +94,7 @@ theorem comp_realBasis_equivFun_symm_add_intCast {G : V → ℂ}
     simp [Basis.equivFun_symm_apply, Int.cast_smul_eq_zsmul]
   rw [map_add, h, hG]
 
-/-- **Translation invariance** of the mean of an `L`-periodic function. -/
+/-- *Translation invariance* of the mean of an {lean}`L`-periodic function. -/
 theorem torusMean_comp_add_right {G : V → ℂ} (hG : ∀ (x : V) (l : L), G (x + l) = G x)
     (v : V) : torusMean L (fun x ↦ G (x + v)) = torusMean L G := by
   have h (φ : Free.ChooseBasisIndex ℤ L → ℝ) : (realBasis L).equivFun.symm φ + v =
@@ -117,9 +122,10 @@ theorem torusMean_const_mul (c : ℂ) (G : V → ℂ) :
     torusMean L (fun x ↦ c * G x) = c * torusMean L G :=
   integral_const_mul c _
 
-/-- **Fourier uniqueness on the torus `V ⧸ L`.** For a nondegenerate real bilinear form `B`, a
-continuous `L`-periodic function all of whose Fourier coefficients
-`torusMean L (x ↦ exp (2πi B (a, x)) G (x))`, `a ∈ L^⊥ = B.dualSubmodule L`, vanish is zero. -/
+/-- *Fourier uniqueness on the torus $`V / L`.* For a nondegenerate real bilinear form {lean}`B`, a
+continuous {lean}`L`-periodic function all of whose Fourier coefficients
+$`\operatorname{torusMean}(L, x \mapsto \exp(2\pi i B(a, x)) G(x))`, $`a \in L^\perp`, where
+$`L^\perp` is {name}`LinearMap.BilinForm.dualSubmodule` of $`B` and $`L`, vanish is zero. -/
 theorem eq_zero_of_forall_torusMean_exp_mul_eq_zero {B : LinearMap.BilinForm ℝ V}
     (hB : B.Nondegenerate) {G : V → ℂ} (hc : Continuous G)
     (hG : ∀ (x : V) (l : L), G (x + l) = G x)

@@ -13,53 +13,60 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.MeasureTheory.Function.Lp.Integral.BoundedSmul
 import TauCeti.MeasureTheory.Integral.Kernel.Pairing
 import TauCeti.MeasureTheory.Integral.RpowLaplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Riesz transforms
 
-Let `E` be a real inner product space of finite dimension `n` and `F` a complex Hilbert space. The
-Riesz transform `R_v` on `L²(E, F)` (`TauCeti.rieszTransform`) is the Fourier multiplier with
-symbol `-i ⟪ξ, v⟫ / ‖ξ‖`. This file shows that it is a Calderón–Zygmund operator: off the support
-of its argument it is the singular integral operator with kernel
+Let $`E` be a real inner product space of finite dimension $`n` and $`F` a complex Hilbert space.
+The Riesz transform $`R_v` on $`L^2(E, F)` ({name}`TauCeti.rieszTransform`) is the Fourier
+multiplier with symbol $`-i \langle \xi, v \rangle / \|\xi\|`. This file shows that it is a
+Calderón–Zygmund operator: off the support of its argument it is the singular integral operator with
+kernel
 
-`K_v(z) = c_n ⟪z, v⟫ / ‖z‖ ^ (n + 1)`, `c_n = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)`
+$`K_v(z) = c_n \langle z, v \rangle / \|z\|^{n + 1}`,
+$`c_n = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}`
 
-(`TauCeti.rieszKernel`, `TauCeti.rieszConst`). If `f ∈ L²` vanishes off a compact set `s`, then
-`R_v f (x) = ∫ K_v(x - y) f(y) dy` for almost every `x ∉ s`
-(`TauCeti.ae_rieszTransform_eq_integral`); for `x ∉ s` this kernel integral converges
-absolutely (`TauCeti.integrable_rieszKernel_sub_smul_of_notMem`). The kernel satisfies the
-standard size and smoothness estimates `|K_v(z)| ≤ c_n ‖v‖ ‖z‖⁻ⁿ` and
-`|K_v(a) - K_v(b)| ≤ C ‖v‖ ‖a - b‖ ‖b‖⁻ⁿ⁻¹` for `2 ‖a - b‖ < ‖b‖`, so `R_v` is a
-Calderón–Zygmund operator (`TauCeti.hasStandardKernel_rieszTransform`), in particular of weak
-type `(1, 1)` (`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le`) and bounded from `L^∞`
-into the functions of bounded mean oscillation (`TauCeti.HasStandardKernel.bmoSeminorm_le`). In
-dimension one, `K_1(z) = 1 / (π z)` is the kernel of the Hilbert transform.
+({forward}`TauCeti.rieszKernel`, {forward}`TauCeti.rieszConst`). If $`f \in L^2` vanishes off a
+compact set $`s`, then $`R_v f(x) = \int K_v(x - y) f(y) \, dy` for almost every $`x \notin s`
+({forward}`TauCeti.ae_rieszTransform_eq_integral`); for $`x \notin s` this kernel integral converges
+absolutely ({forward}`TauCeti.integrable_rieszKernel_sub_smul_of_notMem`). The kernel satisfies the
+standard size and smoothness estimates $`|K_v(z)| \le c_n \|v\| \|z\|^{-n}` and
+$`|K_v(a) - K_v(b)| \le C \|v\| \|a - b\| \|b\|^{-n-1}` for $`2 \|a - b\| < \|b\|`, so $`R_v` is a
+Calderón–Zygmund operator ({forward}`TauCeti.hasStandardKernel_rieszTransform`), in particular of
+weak type $`(1, 1)` ({name}`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le`) and bounded
+from $`L^{\infty}` into the functions of bounded mean oscillation
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.EssentiallyBounded")}`TauCeti.HasStandardKernel.bmoSeminorm_le`).
+In dimension one, $`K_1(z) = 1 / (\pi z)` is the kernel of the Hilbert transform.
 
 ## The argument
 
-The symbol and the kernel are both averages of Gaussians. For `t > 0`, the Schwartz function
-`h_t(x) = t^(-n/2) ∂_v exp(-π ‖x‖² / t)` has Fourier transform `2πi ⟪ξ, v⟫ exp(-π t ‖ξ‖²)`, and
-the Gamma integrals
+The symbol and the kernel are both averages of Gaussians. For $`t > 0`, the Schwartz function
+$`h_t(x) = t^{-n/2} \partial_v \exp(-\pi \|x\|^2 / t)` has Fourier transform
+$`2\pi i \langle \xi, v \rangle \exp(-\pi t \|\xi\|^2)`, and the Gamma integrals
 
-`∫₀^∞ t^(-1/2) exp(-π t ‖ξ‖²) dt = ‖ξ‖⁻¹` and
-`∫₀^∞ t^(-1/2) t^(-(n+2)/2) exp(-π ‖z‖² / t) dt = c_n ‖z‖⁻ⁿ⁻¹`
+$`\int_0^\infty t^{-1/2} \exp(-\pi t \|\xi\|^2) \, dt = \|\xi\|^{-1}` and
+$`\int_0^\infty t^{-1/2} t^{-(n+2)/2} \exp(-\pi \|z\|^2 / t) \, dt = c_n \|z\|^{-n-1}`
 
-show that averaging `𝓕 h_t` against `t^(-1/2) dt` gives `-2π` times the Riesz symbol, while
-averaging `h_t` gives `-2π K_v`. The multiplier with the Schwartz symbol `𝓕 h_t` is convolution
-with `h_t` (`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`). So for `g ∈ L²` vanishing off a set
-at positive distance from `s`, Fubini's theorem on the Fourier side and in space gives
+show that averaging $`\mathcal{F} h_t` against $`t^{-1/2} dt` gives $`-2\pi` times the Riesz symbol,
+while averaging $`h_t` gives $`-2\pi K_v`. The multiplier with the Schwartz symbol
+$`\mathcal{F} h_t` is convolution with $`h_t` ({name}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`).
+So for $`g \in L^2` vanishing off a set at positive distance from $`s`, Fubini's theorem on the
+Fourier side and in space gives
 
-`⟪g, R_v f⟫ = ∫∫ K_v(x - y) ⟪g(x), f(y)⟫ dy dx`;
+$`\langle g, R_v f \rangle = \iint K_v(x - y) \langle g(x), f(y) \rangle \, dy \, dx`;
 
-the separation of the supports keeps `K_v(x - y)` bounded, which makes the space-side integral
-absolutely convergent. Taking `g` to be the restriction of `R_v f - K_v ⋆ f` to a compact set at
-positive distance from `s` shows that the two agree there.
+the separation of the supports keeps $`K_v(x - y)` bounded, which makes the space-side integral
+absolutely convergent. Taking $`g` to be the restriction of $`R_v f - K_v \star f` to a compact set
+at positive distance from $`s` shows that the two agree there.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.2.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 5.1.4 and Proposition 5.1.14.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 5.1.4 and Proposition 5.1.14.
 -/
 
 public section
@@ -74,8 +81,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable (E) in
-/-- The constant `c_n = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)` of the Riesz kernel, where `n` is the
-dimension of `E`. -/
+/-- The constant $`c_n = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}` of the Riesz kernel, where $`n` is
+the dimension of {lean}`E`. -/
 def rieszConst : ℝ :=
   Real.Gamma ((finrank ℝ E + 1) / 2) / π ^ (((finrank ℝ E : ℝ) + 1) / 2)
 
@@ -91,9 +98,10 @@ variable (E) in
 theorem rieszConst_nonneg : 0 ≤ rieszConst E :=
   (rieszConst_pos E).le
 
-/-- The kernel `c_n ⟪z, v⟫ / ‖z‖ ^ (n + 1)` of the Riesz transform in the direction `v`, where
-`n` is the dimension of `E` and `c_n = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)` is `rieszConst E`. At
-the origin it takes the value `0`. -/
+/-- The kernel $`c_n \langle z, v \rangle / \|z\|^{n + 1}` of the Riesz transform in the direction
+{lean}`v`, where $`n` is the dimension of {lean}`E` and
+$`c_n = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}` is {lean}`rieszConst E`. At the origin it takes the
+value $`0`. -/
 def rieszKernel (v z : E) : ℝ :=
   rieszConst E * ⟪z, v⟫ / ‖z‖ ^ (finrank ℝ E + 1)
 
@@ -124,7 +132,7 @@ theorem measurable_rieszKernel [MeasurableSpace E] [BorelSpace E] (v : E) :
   unfold rieszKernel
   fun_prop
 
-/-- **Size estimate** for the Riesz kernel: `|K_v(z)| ≤ c_n ‖v‖ / ‖z‖ ^ n`. -/
+/-- *Size estimate* for the Riesz kernel: $`|K_v(z)| \le c_n \|v\| / \|z\|^n`. -/
 theorem abs_rieszKernel_le (v z : E) :
     |rieszKernel v z| ≤ rieszConst E * ‖v‖ / ‖z‖ ^ finrank ℝ E := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -138,9 +146,9 @@ theorem abs_rieszKernel_le (v z : E) :
         exact abs_real_inner_le_norm _ _
     _ = _ := by ring
 
-/-- **The kernel integral converges off a compact support.** If `f ∈ Lᵖ`, `1 ≤ p`, vanishes
-almost everywhere off a compact set `s`, then for every `x ∉ s` the function
-`y ↦ K_v(x - y) f(y)` is integrable. -/
+/-- *The kernel integral converges off a compact support.* If $`f \in L^p`, $`1 \le p`, vanishes
+almost everywhere off a compact set {lean}`s`, then for every $`x \notin s` the function
+$`y \mapsto K_v(x - y) f(y)` is integrable. -/
 theorem integrable_rieszKernel_sub_smul_of_notMem [MeasurableSpace E] [BorelSpace E]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {μ : Measure E}
     [IsFiniteMeasureOnCompacts μ] (v : E) {p : ℝ≥0∞} (hp : 1 ≤ p) {f : E → G}
@@ -161,7 +169,8 @@ theorem integrable_rieszKernel_sub_smul_of_notMem [MeasurableSpace E] [BorelSpac
   rw [← dist_eq_norm]
   exact not_lt.1 fun h ↦ hball (mem_ball'.2 h) hy
 
-/-- The two first-order terms of the increment `⟪a, v⟫ / ‖a‖ ^ m - ⟪b, v⟫ / ‖b‖ ^ m`. -/
+/-- The two first-order terms of the increment
+$`\langle a, v \rangle / \|a\|^m - \langle b, v \rangle / \|b\|^m`. -/
 private theorem rieszKernel_sub_eq (v : E) {a b : E} (ha : a ≠ 0) (hb : b ≠ 0) :
     rieszKernel v a - rieszKernel v b =
       rieszConst E * (⟪a - b, v⟫ / ‖a‖ ^ (finrank ℝ E + 1) + ⟪b, v⟫ * (‖b‖ ^ (finrank ℝ E + 1) -
@@ -172,7 +181,8 @@ private theorem rieszKernel_sub_eq (v : E) {a b : E} (ha : a ≠ 0) (hb : b ≠ 
   field_simp
   ring
 
-/-- The second term of `rieszKernel_sub_eq`, for `‖b‖ ≤ 2 ‖a‖` and `‖a‖ ≤ 2 ‖b‖`. -/
+/-- The second term of {name}`rieszKernel_sub_eq`, for $`\|b\| \le 2 \|a\|` and
+$`\|a\| \le 2 \|b\|`. -/
 private theorem abs_inner_mul_pow_sub_pow_div_le (v : E) (n : ℕ)
     {a b : E} (hα : 0 < ‖a‖) (hβ : 0 < ‖b‖) (hαβ : ‖b‖ ≤ 2 * ‖a‖)
     (hβα : |‖b‖ - ‖a‖| ≤ ‖a - b‖) (hmax : max |‖b‖| |‖a‖| ≤ 2 * ‖b‖) :
@@ -200,8 +210,8 @@ private theorem abs_inner_mul_pow_sub_pow_div_le (v : E) (n : ℕ)
           (by positivity : 0 ≤ ((n : ℝ) + 1) * 2 ^ (n + 1) * (‖v‖ * ‖a - b‖ * ‖a‖ ^ (n + 1) *
             ‖b‖ ^ (n + 1)))]
 
-/-- **Smoothness estimate** for the Riesz kernel: if `2 ‖a - b‖ < ‖b‖`, then
-`|K_v(a) - K_v(b)| ≤ c_n (n + 2) 4 ^ (n + 1) ‖v‖ ‖a - b‖ / ‖b‖ ^ (n + 1)`. -/
+/-- *Smoothness estimate* for the Riesz kernel: if $`2 \|a - b\| < \|b\|`, then
+$`|K_v(a) - K_v(b)| \le c_n (n + 2) 4^{n + 1} \|v\| \|a - b\| / \|b\|^{n + 1}`. -/
 theorem abs_rieszKernel_sub_le (v : E) {a b : E} (h : 2 * ‖a - b‖ < ‖b‖) :
     |rieszKernel v a - rieszKernel v b| ≤ rieszConst E *
       ((finrank ℝ E + 2) * 4 ^ (finrank ℝ E + 1)) * ‖v‖ * ‖a - b‖ / ‖b‖ ^ (finrank ℝ E + 1) := by
@@ -248,9 +258,9 @@ private theorem re_pi_div_pos {t : ℝ} (ht : 0 < t) : 0 < (((π / t : ℝ)) : �
   rw [Complex.ofReal_re]
   positivity
 
-/-- The Schwartz function `t^(-n/2) ∂_v exp(-π ‖x‖² / t)`, whose Fourier transform is
-`2πi ⟪ξ, v⟫ exp(-π t ‖ξ‖²)`. Averaging it against `t^(-1/2) dt` produces the Riesz kernel and the
-Riesz symbol. -/
+/-- The Schwartz function $`t^{-n/2} \partial_v \exp(-\pi \|x\|^2 / t)`, whose Fourier transform is
+$`2\pi i \langle \xi, v \rangle \exp(-\pi t \|\xi\|^2)`. Averaging it against $`t^{-1/2} dt`
+produces the Riesz kernel and the Riesz symbol. -/
 private def rieszGaussian (v : E) {t : ℝ} (ht : 0 < t) : 𝓢(E, ℂ) :=
   ((t ^ (-(finrank ℝ E : ℝ) / 2) : ℝ) : ℂ) •
     ∂_{v} (SchwartzMap.gaussian (V := E) (re_pi_div_pos ht))
@@ -311,7 +321,8 @@ private theorem fourier_rieszGaussian_apply (v : E) {t : ℝ} (ht : 0 < t) (ξ :
 /-! ### Subordination -/
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Fourier-side profile `t ↦ t^(-1/2) exp(-π ‖ξ‖² t)` averages to `1 / ‖ξ‖`. -/
+/-- The Fourier-side profile $`t \mapsto t^{-1/2} \exp(-\pi \|\xi\|^2 t)` averages to
+$`1 / \|\xi\|`. -/
 private theorem integral_symbolProfile {ξ : E} (hξ : ξ ≠ 0) :
     ∫ t in Ioi (0 : ℝ), t ^ (-(1 / 2) : ℝ) * Real.exp (-(π * ‖ξ‖ ^ 2 * t)) = ‖ξ‖⁻¹ := by
   have hr : 0 < π * ‖ξ‖ ^ 2 := by positivity
@@ -321,15 +332,15 @@ private theorem integral_symbolProfile {ξ : E} (hξ : ξ ≠ 0) :
     (by positivity), ← Real.sqrt_eq_rpow, ← Real.sqrt_eq_rpow, Real.sqrt_sq (norm_nonneg _),
     mul_inv, mul_comm, ← mul_assoc, mul_inv_cancel₀ (Real.sqrt_pos.2 Real.pi_pos).ne', one_mul]
 
-/-- The powers of `t` in the kernel-side profile combine to `t ^ (-((n + 1) / 2 + 1))`. -/
+/-- The powers of {lean}`t` in the kernel-side profile combine to $`t^{-((n + 1) / 2 + 1)}`. -/
 private theorem rpow_neg_half_mul_rpow_mul {t : ℝ} (ht : 0 < t) (n e : ℝ) :
     t ^ (-(1 / 2) : ℝ) * (t ^ (-(n + 2) / 2) * e) = t ^ (-((n + 1) / 2 + 1)) * e := by
   rw [← mul_assoc, ← Real.rpow_add ht]
   ring_nf
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The kernel-side profile `t ↦ t^(-1/2) t^(-(n+2)/2) exp(-π ‖z‖² / t)` averages to
-`c_n / ‖z‖ ^ (n + 1)`. -/
+/-- The kernel-side profile $`t \mapsto t^{-1/2} t^{-(n+2)/2} \exp(-\pi \|z\|^2 / t)` averages to
+$`c_n / \|z\|^{n + 1}`. -/
 private theorem integral_kernelProfile {z : E} (hz : z ≠ 0) :
     ∫ t in Ioi (0 : ℝ), t ^ (-(1 / 2) : ℝ) *
         (t ^ (-((finrank ℝ E : ℝ) + 2) / 2) * Real.exp (-(π * ‖z‖ ^ 2 / t))) =
@@ -360,9 +371,9 @@ private theorem integrableOn_kernelProfile {z : E} (hz : z ≠ 0) :
 
 /-! ### The pairing on the Fourier side -/
 
-/-- Averaging the symbols `2πi ⟪ξ, v⟫ exp(-π t ‖ξ‖²)` of the Gaussian family against
-`t^(-1/2) dt` gives `-2π` times the Riesz symbol, also after pairing with an integrable
-function. -/
+/-- Averaging the symbols $`2\pi i \langle \xi, v \rangle \exp(-\pi t \|\xi\|^2)` of the Gaussian
+family against $`t^{-1/2} dt` gives $`-2\pi` times the Riesz symbol, also after pairing with an
+integrable function. -/
 private theorem integral_neg_two_pi_mul_rieszSymbol_mul [Nontrivial E] (v : E) {Φ : E → ℂ}
     (hΦ : Integrable Φ) :
     ∫ ξ, (-(2 * π) * rieszSymbol v ξ) * Φ ξ =
@@ -418,8 +429,8 @@ private theorem integral_neg_two_pi_mul_rieszSymbol_mul [Nontrivial E] (v : E) {
 /-! ### The pairing in space -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Averaging the Gaussian kernels `-2π ⟪z, v⟫ t^(-(n+2)/2) exp(-π ‖z‖² / t)` against
-`t^(-1/2) dt` gives `-2π` times the Riesz kernel. -/
+/-- Averaging the Gaussian kernels $`-2\pi \langle z, v \rangle t^{-(n+2)/2} \exp(-\pi \|z\|^2 / t)`
+against $`t^{-1/2} dt` gives $`-2\pi` times the Riesz kernel. -/
 private theorem integral_kernelSubordination (v z : E) :
     ∫ t in Ioi (0 : ℝ), -(2 * π) * ⟪z, v⟫ * (t ^ (-(1 / 2) : ℝ) *
       (t ^ (-((finrank ℝ E : ℝ) + 2) / 2) * Real.exp (-(π * ‖z‖ ^ 2 / t)))) =
@@ -454,8 +465,9 @@ private theorem integrableOn_kernelSubordination (v z : E) :
   · simp
   exact (integrableOn_kernelProfile hz).const_mul _
 
-/-- Averaging the Gaussian kernels against `t^(-1/2) dt` gives `-2π` times the Riesz kernel,
-also after pairing against `⟪g x, f y⟫` for `f` and `g` with separated supports. -/
+/-- Averaging the Gaussian kernels against $`t^{-1/2} dt` gives $`-2\pi` times the Riesz kernel,
+also after pairing against $`\langle g(x), f(y) \rangle` for {lean}`f` and {lean}`g` with separated
+supports. -/
 private theorem integral_neg_two_pi_mul_rieszKernel_mul {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] (v : E) {f g : E → F} (hf : Integrable f)
     (hg : Integrable g) {δ : ℝ} (hδ : 0 < δ) (hsep : ∀ x y, g x ≠ 0 → f y ≠ 0 → δ ≤ ‖x - y‖) :
@@ -512,9 +524,9 @@ private theorem integral_neg_two_pi_mul_rieszKernel_mul {F : Type*} [NormedAddCo
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- For one member of the Gaussian family, the pairing of `g` with the multiplier `T_σ f` whose
-symbol `σ` is the Fourier transform of the Gaussian derivative is the integral of that
-derivative against `⟪g x, f y⟫`. -/
+/-- For one member of the Gaussian family, the pairing of {lean}`g` with the multiplier
+$`T_{\sigma} f` whose symbol $`\sigma` is the Fourier transform of the Gaussian derivative is the
+integral of that derivative against $`\langle g(x), f(y) \rangle`. -/
 private theorem integral_fourier_rieszGaussian_mul_eq (v : E) {t : ℝ} (ht : 0 < t)
     (f g : Lp F 2 (volume : Measure E)) {f' g' : E → F}
     (hff' : (f : E → F) =ᵐ[volume] f') (hgg' : (g : E → F) =ᵐ[volume] g')
@@ -542,8 +554,9 @@ private theorem integral_fourier_rieszGaussian_mul_eq (v : E) {t : ℝ} (ht : 0 
   exact integral_inner_integral_smul (rieszGaussian v ht).continuous.measurable hf' hg'
     fun x y _ _ ↦ SchwartzMap.norm_le_seminorm ℝ _ _
 
-/-- **The pairing identity.** For `f` and `g` in `L²` with integrable representatives whose
-supports are at distance at least `δ > 0`, `⟪g, R_v f⟫ = ∫ ⟪g x, ∫ K_v(x - y) f y dy⟫ dx`. -/
+/-- *The pairing identity.* For {lean}`f` and {lean}`g` in $`L^2` with integrable representatives
+whose supports are at distance at least $`\delta > 0`,
+$`\langle g, R_v f \rangle = \int \langle g(x), \int K_v(x - y) f(y) \, dy \rangle \, dx`. -/
 private theorem inner_rieszTransform_eq_integral [Nontrivial E] (v : E)
     (f g : Lp F 2 (volume : Measure E)) {f' g' : E → F}
     (hff' : (f : E → F) =ᵐ[volume] f') (hgg' : (g : E → F) =ᵐ[volume] g')
@@ -601,9 +614,9 @@ private theorem inner_rieszTransform_eq_integral [Nontrivial E] (v : E)
         push_cast
         ring
 
-/-- The kernel representation on a compact set `U` at distance at least `δ > 0` from the set `s`
-off which `f` vanishes. Pairing `R_v f - K f` with its own restriction to `U` gives, by
-`inner_rieszTransform_eq_integral`, `∫_U ‖R_v f - K f‖² = 0`. -/
+/-- The kernel representation on a compact set {lean}`U` at distance at least $`\delta > 0` from the
+set {lean}`s` off which {lean}`f` vanishes. Pairing $`R_v f - K f` with its own restriction to
+{lean}`U` gives, by {name}`inner_rieszTransform_eq_integral`, $`\int_U \|R_v f - K f\|^2 = 0`. -/
 private theorem ae_rieszTransform_eq_integral_of_isCompact [Nontrivial E] (v : E)
     (f : Lp F 2 (volume : Measure E)) {f' : E → F} (hff' : (f : E → F) =ᵐ[volume] f')
     (hf' : Integrable f') {s U : Set E} (hs : IsCompact s) (hf'0 : ∀ y, f' y ≠ 0 → y ∈ s)
@@ -688,13 +701,14 @@ private theorem rieszTransform_eq_zero_of_subsingleton [Subsingleton E] (v : E) 
     rieszTransform F v = 0 := by
   rw [Subsingleton.elim v 0, rieszTransform_zero]
 
-/-- **The kernel of the Riesz transform.** Let `f ∈ L²(E, F)` vanish almost everywhere off a
-compact set `s`. Then for almost every `x ∉ s`
+/-- *The kernel of the Riesz transform.* Let $`f \in L^2(E, F)` vanish almost everywhere off a
+compact set {lean}`s`. Then for almost every $`x \notin s`
 
-`R_v f (x) = ∫ K_v(x - y) f(y) dy`, where `K_v(z) = c_n ⟪z, v⟫ / ‖z‖ ^ (n + 1)`
+$`R_v f(x) = \int K_v(x - y) f(y) \, dy`, where $`K_v(z) = c_n \langle z, v \rangle / \|z\|^{n + 1}`
 
-(`TauCeti.rieszKernel`) and `c_n = Γ((n + 1) / 2) / π ^ ((n + 1) / 2)` (`TauCeti.rieszConst`).
-The integral converges absolutely, since the kernel is bounded for `y ∈ s` and `x` away from `s`. -/
+({name}`TauCeti.rieszKernel`) and $`c_n = \Gamma((n + 1) / 2) / \pi^{(n + 1) / 2}`
+({name}`TauCeti.rieszConst`). The integral converges absolutely, since the kernel is bounded for
+$`y \in s` and $`x` away from {lean}`s`. -/
 theorem ae_rieszTransform_eq_integral (v : E) (f : Lp F 2 (volume : Measure E)) {s : Set E}
     (hs : IsCompact s) (hf : ∀ᵐ x, x ∉ s → f x = 0) :
     ∀ᵐ x, x ∉ s → rieszTransform F v f x = ∫ y, rieszKernel v (x - y) • f y := by
@@ -742,9 +756,9 @@ theorem ae_rieszTransform_eq_integral (v : E) (f : Lp F 2 (volume : Measure E)) 
     integral_congr_ae (hff'.mono fun y hy ↦ by simp only [hy])]
   exact hx k ⟨mem_closedBall_zero_iff.2 hk₁, fun h ↦ hxδ (thickening_mono hk₂ s h)⟩
 
-/-- **The Riesz transforms are Calderón–Zygmund operators**, with the kernel `K_v(x - y)` and the
-smoothness exponent `1`. The size estimate is `abs_rieszKernel_le` and the smoothness estimate,
-in each variable, is `abs_rieszKernel_sub_le`. -/
+/-- *The Riesz transforms are Calderón–Zygmund operators*, with the kernel $`K_v(x - y)` and the
+smoothness exponent $`1`. The size estimate is {name}`abs_rieszKernel_le` and the smoothness
+estimate, in each variable, is {name}`abs_rieszKernel_sub_le`. -/
 theorem hasStandardKernel_rieszTransform (v : E) :
     HasStandardKernel (rieszTransform F v) (fun x y ↦ (rieszKernel v (x - y) : ℂ))
       (2 * ((finrank ℝ E + 2) * 4 ^ (finrank ℝ E + 1)) * rieszConst E * ‖v‖).toNNReal 1 where

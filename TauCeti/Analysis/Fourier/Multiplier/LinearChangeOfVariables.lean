@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Fourier.Multiplier.Norm
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 
+set_option doc.verso true
+
 /-!
 # Linear coordinate invariance of Banach-valued Fourier multiplier bounds
 
@@ -20,8 +22,8 @@ discontinuous symbols. In particular the change of coordinates can mix direction
 when transporting Euclidean multipliers to the dual of an arbitrary full-rank lattice.
 
 The estimates use the full inverse Fourier core: all integrable frequency data whose inverse
-transform belongs to `Lᵖ`. They therefore apply before constructing a bounded extension and
-impose no spatial `L¹` assumption. The covariance itself requires no regularity of the symbol;
+transform belongs to $`L^p`. They therefore apply before constructing a bounded extension and
+impose no spatial $`L^1` assumption. The covariance itself requires no regularity of the symbol;
 uniform essential boundedness and strong measurability on each vector ensure that the
 multiplied frequency data are integrable when the estimates are used for bounded multipliers.
 
@@ -31,7 +33,7 @@ frequency space without choosing a basis for its orthogonal complement.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Sections 5.2–5.3.
 -/
 
@@ -73,7 +75,7 @@ theorem eLpNorm_fourierInv_symbol_comp_continuousLinearEquiv_le
     ENNReal.ofReal_ne_top).1 h
 
 /-- Invertible real linear changes of frequency coordinates preserve exactly the admissible
-constants in the full-core `Lᵖ` multiplier estimate, including both extended endpoints. -/
+constants in the full-core $`L^p` multiplier estimate, including both extended endpoints. -/
 theorem eLpNorm_fourierInv_symbol_comp_continuousLinearEquiv_le_iff
     (m : V → X →L[ℂ] Y) (A : V ≃L[ℝ] V) :
     (∀ g : V → X, Integrable g → MemLp (𝓕⁻ g) p volume →

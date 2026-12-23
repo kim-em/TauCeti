@@ -10,55 +10,68 @@ public import TauCeti.Analysis.Fourier.Torus.ConjWirtinger
 public import TauCeti.Analysis.Fourier.Torus.ContMDiff
 public import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Trivial.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy-Riemann operator on the trivial line bundle over the square torus
 
-The square torus `ℂ / (ℤ + iℤ)` is the product `ℝ / ℤ × ℝ / ℤ` of two circles, with its standard
-almost complex structure `TauCeti.SmoothAlmostComplexStructure.addCircleProd 1 1`, which sends the
-direction `∂_s` of the first circle to the direction `∂_t` of the second. Complex valued functions
-on it are the sections of the trivial line bundle, and their `∂bar`, the `(0,1)`-part
-`(dσ)^{0,1}` of the canonical connection of the trivial bundle
-(`TauCeti.SmoothAlmostComplexStructure.dbarFunction`), is a complex linear real Cauchy-Riemann
-operator.
+The square torus $`\mathbb{C} / (\mathbb{Z} + i\mathbb{Z})` is the product
+$`\mathbb{R} / \mathbb{Z} \times \mathbb{R} / \mathbb{Z}` of two circles, with its standard almost
+complex structure {lean}`TauCeti.SmoothAlmostComplexStructure.addCircleProd 1 1`, which sends the
+direction $`\partial_s` of the first circle to the direction $`\partial_t` of the second. Complex
+valued functions on it are the sections of the trivial line bundle, and their
+$`\partial\operatorname{bar}`, the $`(0,1)`-part $`(d\sigma)^{0,1}` of the canonical connection of
+the trivial bundle ({name}`TauCeti.SmoothAlmostComplexStructure.dbarFunction`), is a complex linear
+real Cauchy-Riemann operator.
 
-At each point a `(0,1)`-form `η` with values in `ℂ` is determined by its value on `∂_s`: it is
-`η (∂_s) dzbar`, where `dzbar (a ∂_s + b ∂_t) = a - i b`. Under this identification, `∂bar` is the
-Cauchy-Riemann operator `UnitAddTorus.conjWirtingerDeriv = (∂_s + i ∂_t) / 2` on functions on
-`UnitAddTorus (Fin 2)`, whose kernel and cokernel are computed by Fourier series. Smooth sections
-are identified with the smooth functions on `UnitAddTorus (Fin 2)` by
-`TauCeti.UnitAddTorus.contMDiffMapEquiv`. Hence, on smooth sections of the trivial line bundle:
+At each point a $`(0,1)`-form $`\eta` with values in $`\mathbb{C}` is determined by its value on
+$`\partial_s`: it is $`\eta(\partial_s) \operatorname{dzbar}`, where
+$`\operatorname{dzbar}(a \partial_s + b \partial_t) = a - i b`. Under this identification,
+$`\partial\operatorname{bar}` is the Cauchy-Riemann operator
+{name}`UnitAddTorus.conjWirtingerDeriv` $`= (\partial_s + i \partial_t) / 2` on functions on
+{lean}`UnitAddTorus (Fin 2)`, whose kernel and cokernel are computed by Fourier series. Smooth
+sections are identified with the smooth functions on {lean}`UnitAddTorus (Fin 2)` by
+{name}`TauCeti.UnitAddTorus.contMDiffMapEquiv`.
+Hence, on smooth sections of the trivial line bundle:
 
-* the kernel of `∂bar` consists of the constant sections, of real dimension `2`;
-* a smooth `(0,1)`-form `g dzbar` is `∂bar` of a smooth section exactly when `g` has mean zero, so
-  the cokernel is spanned by the classes of the antiholomorphic forms `c dzbar`, of real
-  dimension `2`;
-* the index of `∂bar` is `0 = 1 · χ(T²) + 2 · 0`.
+* the kernel of $`\partial\operatorname{bar}` consists of the constant sections, of real dimension
+  $`2`;
+* a smooth $`(0,1)`-form $`g \operatorname{dzbar}` is $`\partial\operatorname{bar}` of a smooth
+  section exactly when $`g` has mean zero, so the cokernel is spanned by the classes of the
+  antiholomorphic forms $`c \operatorname{dzbar}`, of real dimension $`2`;
+* the index of $`\partial\operatorname{bar}` is $`0 = 1 \cdot \chi(T^2) + 2 \cdot 0`.
 
 ## Main definitions
 
-* `TauCeti.UnitAddTorus.dzbar`: the `(0,1)`-form `dzbar` of the square torus.
-* `TauCeti.UnitAddTorus.cauchyRiemannOperatorₗ`: `∂bar` on smooth sections, with its values read
-  through `η ↦ η (∂_s)`, as a real linear map.
+* {forward}`TauCeti.UnitAddTorus.dzbar`: the $`(0,1)`-form
+  {forward (full := TauCeti.UnitAddTorus.dzbar)}`dzbar` of the square torus.
+* {forward}`TauCeti.UnitAddTorus.cauchyRiemannOperatorₗ`: $`\partial\operatorname{bar}` on smooth
+  sections, with its values read through $`\eta \mapsto \eta(\partial_s)`, as a real linear map.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.dzbar_ne_zero`: the antiholomorphic covector is nonzero at every point.
-* `TauCeti.UnitAddTorus.isZeroOneForm_iff_eq_smul_dzbar`: a `(0,1)`-form is `η (∂_s) dzbar`.
-* `TauCeti.UnitAddTorus.dbarFunction_eq_smul_dzbar`: `∂bar σ` is the conjugate Wirtinger
-  derivative of `σ` on `UnitAddTorus (Fin 2)` times `dzbar`.
-* `TauCeti.UnitAddTorus.dbarFunction_eq_zero_iff`: a smooth section is in the kernel of
-  `∂bar` if and only if it is constant.
-* `TauCeti.UnitAddTorus.exists_dbarFunction_eq_smul_dzbar_iff`: a smooth form `g dzbar` is
-  `∂bar` of a smooth section if and only if `g` has mean zero.
-* `TauCeti.UnitAddTorus.finrank_ker_cauchyRiemannOperatorₗ`,
-  `TauCeti.UnitAddTorus.finrank_cokernel_cauchyRiemannOperatorₗ` and
-  `TauCeti.UnitAddTorus.finrank_ker_sub_finrank_cokernel_cauchyRiemannOperatorₗ`: kernel and
-  cokernel have real dimension `2`, and the index is `0`.
+* {forward}`TauCeti.UnitAddTorus.dzbar_ne_zero`: the antiholomorphic covector is nonzero at every
+  point.
+* {forward}`TauCeti.UnitAddTorus.isZeroOneForm_iff_eq_smul_dzbar`: a $`(0,1)`-form is
+  $`\eta(\partial_s) \operatorname{dzbar}`.
+* {forward}`TauCeti.UnitAddTorus.dbarFunction_eq_smul_dzbar`: $`\partial\operatorname{bar}(\sigma)`
+  is the conjugate Wirtinger derivative of $`\sigma` on {lean}`UnitAddTorus (Fin 2)` times
+  {forward (full := TauCeti.UnitAddTorus.dzbar)}`dzbar`.
+* {forward}`TauCeti.UnitAddTorus.dbarFunction_eq_zero_iff`: a smooth section is in the kernel of
+  $`\partial\operatorname{bar}` if and only if it is constant.
+* {forward}`TauCeti.UnitAddTorus.exists_dbarFunction_eq_smul_dzbar_iff`: a smooth form
+  $`g \operatorname{dzbar}` is $`\partial\operatorname{bar}` of a smooth section if and only if $`g`
+  has mean zero.
+* {forward}`TauCeti.UnitAddTorus.finrank_ker_cauchyRiemannOperatorₗ`,
+  {forward}`TauCeti.UnitAddTorus.finrank_cokernel_cauchyRiemannOperatorₗ` and
+  {forward}`TauCeti.UnitAddTorus.finrank_ker_sub_finrank_cokernel_cauchyRiemannOperatorₗ`: kernel
+  and cokernel have real dimension $`2`, and the index is $`0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   American Mathematical Society Colloquium Publications 52, 2012, Appendix C.1 (real
   Cauchy-Riemann operators and the Riemann-Roch theorem on a closed Riemann surface).
 -/
@@ -74,10 +87,11 @@ namespace TauCeti.UnitAddTorus
 
 open SmoothAlmostComplexStructure
 
-/-! ### `(0,1)`-forms on the square torus -/
+/-! ### $`(0,1)`-forms on the square torus -/
 
-/-- The `(0,1)`-form `dzbar` of the square torus at `x`: `a ∂_s + b ∂_t ↦ a - i b`, the conjugate
-of the complex coordinate `z = s + i t`. -/
+/-- The $`(0,1)`-form {name}`dzbar` of the square torus at {lean}`x`:
+$`a \partial_s + b \partial_t \mapsto a - i b`, the conjugate of the complex coordinate
+$`z = s + i t`. -/
 def dzbar (x : UnitAddCircle × UnitAddCircle) : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) x →L[ℝ] ℂ :=
   conjCLE.toContinuousLinearMap ∘L equivRealProdCLM.symm.toContinuousLinearMap
 
@@ -86,10 +100,12 @@ theorem dzbar_apply (x : UnitAddCircle × UnitAddCircle) (v : ℝ × ℝ) :
     dzbar x v = v.1 - v.2 * I :=
   conjCLE_comp_equivRealProdCLM_symm_apply v
 
-/-- **The `(0,1)`-forms of the square torus.** A `ℂ`-valued real linear form `η` at `x` is a
-`(0,1)`-form exactly when it is `η (∂_s) dzbar`. So `η ↦ η (∂_s)` identifies the `(0,1)`-forms at
-`x` with `ℂ`, with inverse `c ↦ c dzbar` (`TauCeti.UnitAddTorus.isZeroOneForm_smul_dzbar`,
-`TauCeti.UnitAddTorus.smul_dzbar_apply_fst`). -/
+/-- *The $`(0,1)`-forms of the square torus.* A $`\mathbb{C}`-valued real linear form {lean}`η` at
+{lean}`x` is a $`(0,1)`-form exactly when it is $`\eta(\partial_s) \operatorname{dzbar}`. So
+$`\eta \mapsto \eta(\partial_s)` identifies the $`(0,1)`-forms at {lean}`x` with $`\mathbb{C}`, with
+inverse $`c \mapsto c \operatorname{dzbar}`
+({forward}`TauCeti.UnitAddTorus.isZeroOneForm_smul_dzbar`,
+{forward}`TauCeti.UnitAddTorus.smul_dzbar_apply_fst`). -/
 theorem isZeroOneForm_iff_eq_smul_dzbar {x : UnitAddCircle × UnitAddCircle}
     (η : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) x →L[ℝ] ℂ) :
     (addCircleProd 1 1).IsZeroOneForm (V := Bundle.Trivial _ ℂ) η ↔
@@ -98,7 +114,7 @@ theorem isZeroOneForm_iff_eq_smul_dzbar {x : UnitAddCircle × UnitAddCircle}
   simp only [addCircleProd_apply]
   exact forall_apply_neg_snd_fst_eq_iff η
 
-/-- The value of `c dzbar` on `∂_s` is `c`. -/
+/-- The value of $`c \operatorname{dzbar}` on $`\partial_s` is {lean}`c`. -/
 @[simp]
 theorem smul_dzbar_apply_fst (x : UnitAddCircle × UnitAddCircle) (c : ℂ) :
     (c • dzbar x) ((1, 0) : ℝ × ℝ) = c := by
@@ -107,22 +123,24 @@ theorem smul_dzbar_apply_fst (x : UnitAddCircle × UnitAddCircle) (c : ℂ) :
   calc (c • dzbar x) ((1, 0) : ℝ × ℝ) = c • dzbar x ((1, 0) : ℝ × ℝ) := smul_apply (dzbar x) c _
     _ = c := by simp [dzbar_apply]
 
-/-- Every multiple `c dzbar` is a `(0,1)`-form. -/
+/-- Every multiple $`c \operatorname{dzbar}` is a $`(0,1)`-form. -/
 @[simp]
 theorem isZeroOneForm_smul_dzbar (x : UnitAddCircle × UnitAddCircle) (c : ℂ) :
     (addCircleProd 1 1).IsZeroOneForm (V := Bundle.Trivial _ ℂ) (c • dzbar x) := by
   rw [isZeroOneForm_iff_eq_smul_dzbar, smul_dzbar_apply_fst]
 
-/-! ### The operator in the coordinates of `UnitAddTorus (Fin 2)` -/
+/-! ### The operator in the coordinates of {lean}`UnitAddTorus (Fin 2)` -/
 
-/-- The quotient map `ℝ × ℝ → AddCircle 1 × AddCircle 1`. -/
+/-- The quotient map {lean}`ℝ × ℝ → AddCircle (1 : ℝ) × AddCircle (1 : ℝ)`. -/
 private abbrev quotientMap : ℝ × ℝ → UnitAddCircle × UnitAddCircle :=
   Prod.map ((↑) : ℝ → UnitAddCircle) ((↑) : ℝ → UnitAddCircle)
 
-/-- **`∂bar` on the torus is the conjugate Wirtinger derivative.** For a smooth `σ`, `∂bar σ` at `x`
-is `UnitAddTorus.conjWirtingerDeriv (σ ∘ prodEquiv)` at `x` times `dzbar`: under the identification
-`η ↦ η (∂_s)` of `(0,1)`-forms with `ℂ`, the bundle operator is the operator `(∂_s + i ∂_t) / 2` on
-functions on `UnitAddTorus (Fin 2)`. -/
+/-- *$`\partial\operatorname{bar}` on the torus is the conjugate Wirtinger derivative.* For a smooth
+{lean}`σ`, $`\partial\operatorname{bar}(\sigma)` at {lean}`x` is
+{lean}`UnitAddTorus.conjWirtingerDeriv (σ ∘ prodEquiv)` at {lean}`x` times {name}`dzbar`: under the
+identification $`\eta \mapsto \eta(\partial_s)` of $`(0,1)`-forms with $`\mathbb{C}`, the bundle
+operator is the operator $`(\partial_s + i \partial_t) / 2` on functions on
+{lean}`UnitAddTorus (Fin 2)`. -/
 theorem dbarFunction_eq_smul_dzbar {σ : UnitAddCircle × UnitAddCircle → ℂ}
     (hσ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, ℂ) ∞ σ) (x : UnitAddCircle × UnitAddCircle) :
     (addCircleProd 1 1).dbarFunction σ x =
@@ -155,13 +173,13 @@ theorem dbarFunction_eq_smul_dzbar {σ : UnitAddCircle × UnitAddCircle → ℂ}
 
 /-! ### Kernel and range on smooth sections -/
 
-/-- A form `c dzbar` determines `c`. -/
+/-- A form $`c \operatorname{dzbar}` determines $`c`. -/
 theorem smul_dzbar_injective (x : UnitAddCircle × UnitAddCircle) :
     Function.Injective fun c : ℂ ↦ c • dzbar x := fun c c' h ↦ by
   rw [← smul_dzbar_apply_fst x c, ← smul_dzbar_apply_fst x c']
   exact congrArg (fun η : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) x →L[ℝ] ℂ ↦ η ((1, 0) : ℝ × ℝ)) h
 
-/-- The `(0,1)`-form `dzbar` of the square torus is nonzero at every point. -/
+/-- The $`(0,1)`-form {name}`dzbar` of the square torus is nonzero at every point. -/
 theorem dzbar_ne_zero (x : UnitAddCircle × UnitAddCircle) :
     dzbar x ≠ 0 := by
   intro h
@@ -171,8 +189,8 @@ theorem dzbar_ne_zero (x : UnitAddCircle × UnitAddCircle) :
     zero_apply _
   exact one_ne_zero (hv.symm.trans hz)
 
-/-- **The kernel of `∂bar`.** A smooth section of the trivial line bundle of the square torus is in
-the kernel of `∂bar` if and only if it is constant. -/
+/-- *The kernel of $`\partial\operatorname{bar}`.* A smooth section of the trivial line bundle of
+the square torus is in the kernel of $`\partial\operatorname{bar}` if and only if it is constant. -/
 theorem dbarFunction_eq_zero_iff {σ : UnitAddCircle × UnitAddCircle → ℂ}
     (hσ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, ℂ) ∞ σ) :
     (addCircleProd 1 1).dbarFunction σ = 0 ↔ ∃ c : ℂ, σ = fun _ ↦ c := by
@@ -198,9 +216,11 @@ theorem dbarFunction_eq_zero_iff {σ : UnitAddCircle × UnitAddCircle → ℂ}
   · rintro ⟨c, rfl⟩
     exact ⟨c, rfl⟩
 
-/-- **The range of `∂bar`.** A smooth `(0,1)`-form `g dzbar` on the square torus is `∂bar σ` for a
-smooth section `σ` if and only if `g` has mean zero. So the cokernel of `∂bar` is spanned by the
-classes of the antiholomorphic forms `c dzbar`, of which only `0` is in the range. -/
+/-- *The range of $`\partial\operatorname{bar}`.* A smooth $`(0,1)`-form $`g \operatorname{dzbar}`
+on the square torus is $`\partial\operatorname{bar}(\sigma)` for a smooth section $`\sigma` if and
+only if {lean}`g` has mean zero. So the cokernel of $`\partial\operatorname{bar}` is spanned by the
+classes of the antiholomorphic forms $`c \operatorname{dzbar}`, of which only $`0` is in the range.
+-/
 theorem exists_dbarFunction_eq_smul_dzbar_iff {g : UnitAddCircle × UnitAddCircle → ℂ}
     (hg : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, ℂ) ∞ g) :
     (∃ σ, ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, ℂ) ∞ σ ∧
@@ -224,9 +244,10 @@ theorem exists_dbarFunction_eq_smul_dzbar_iff {g : UnitAddCircle × UnitAddCircl
 
 /-! ### Dimensions and the index -/
 
-/-- `∂bar` on smooth sections of the trivial line bundle of the square torus, with its values
-read through the identification `η ↦ η (∂_s)` of `(0,1)`-forms with `ℂ`
-(`TauCeti.UnitAddTorus.dbarFunction_eq_cauchyRiemannOperatorₗ_smul_dzbar`), as a real
+/-- $`\partial\operatorname{bar}` on smooth sections of the trivial line bundle of the square torus,
+with its values read through the identification $`\eta \mapsto \eta(\partial_s)` of $`(0,1)`-forms
+with $`\mathbb{C}`
+({forward}`TauCeti.UnitAddTorus.dbarFunction_eq_cauchyRiemannOperatorₗ_smul_dzbar`), as a real
 linear map. -/
 def cauchyRiemannOperatorₗ :
     C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), UnitAddCircle × UnitAddCircle; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℝ]
@@ -234,7 +255,8 @@ def cauchyRiemannOperatorₗ :
   contMDiffMapEquiv.symm.toLinearMap ∘ₗ conjWirtingerDerivₗ.restrictScalars ℝ ∘ₗ
     contMDiffMapEquiv.toLinearMap
 
-/-- `cauchyRiemannOperatorₗ σ` is the conjugate Wirtinger derivative of `σ ∘ prodEquiv`. -/
+/-- {lean}`cauchyRiemannOperatorₗ σ` is the conjugate Wirtinger derivative of {lean}`σ ∘ prodEquiv`.
+-/
 theorem cauchyRiemannOperatorₗ_apply
     (σ : C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), UnitAddCircle × UnitAddCircle; 𝓘(ℝ, ℂ), ℂ⟯)
     (x : UnitAddCircle × UnitAddCircle) :
@@ -242,7 +264,8 @@ theorem cauchyRiemannOperatorₗ_apply
       _root_.UnitAddTorus.conjWirtingerDeriv (σ ∘ prodEquiv) (prodEquiv.symm x) := by
   simp [cauchyRiemannOperatorₗ]
 
-/-- `∂bar σ` is `cauchyRiemannOperatorₗ σ` times `dzbar`. -/
+/-- $`\partial\operatorname{bar}(\sigma)` is {lean}`cauchyRiemannOperatorₗ σ` times {name}`dzbar`.
+-/
 theorem dbarFunction_eq_cauchyRiemannOperatorₗ_smul_dzbar
     (σ : C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), UnitAddCircle × UnitAddCircle; 𝓘(ℝ, ℂ), ℂ⟯)
     (x : UnitAddCircle × UnitAddCircle) :
@@ -268,15 +291,15 @@ private theorem map_range_cauchyRiemannOperatorₗ :
   · rintro ⟨g, rfl⟩
     exact ⟨contMDiffMapEquiv.symm g, by simp⟩
 
-/-- The kernel of `∂bar` on smooth sections of the trivial line bundle of the square torus, the
-constants, has real dimension `2`. -/
+/-- The kernel of $`\partial\operatorname{bar}` on smooth sections of the trivial line bundle of the
+square torus, the constants, has real dimension $`2`. -/
 theorem finrank_ker_cauchyRiemannOperatorₗ :
     Module.finrank ℝ (LinearMap.ker cauchyRiemannOperatorₗ) = 2 := by
   rw [(contMDiffMapEquiv.ofSubmodules _ _ map_ker_cauchyRiemannOperatorₗ).finrank_eq]
   exact finrank_real_ker_conjWirtingerDerivₗ
 
-/-- The cokernel of `∂bar` on smooth sections of the trivial line bundle of the square torus has
-real dimension `2`. -/
+/-- The cokernel of $`\partial\operatorname{bar}` on smooth sections of the trivial line bundle of
+the square torus has real dimension $`2`. -/
 theorem finrank_cokernel_cauchyRiemannOperatorₗ :
     Module.finrank ℝ (C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), UnitAddCircle × UnitAddCircle; 𝓘(ℝ, ℂ), ℂ⟯ ⧸
       LinearMap.range cauchyRiemannOperatorₗ) = 2 := by
@@ -284,9 +307,10 @@ theorem finrank_cokernel_cauchyRiemannOperatorₗ :
     (Submodule.Quotient.restrictScalarsEquiv ℝ _).finrank_eq]
   exact finrank_real_cokernel_conjWirtingerDerivₗ
 
-/-- **The index of `∂bar` on the torus.** On smooth sections of the trivial line bundle of the
-square torus, `∂bar` has index `dim ker ∂bar - dim coker ∂bar = 0`, which is
-`n χ(T²) + 2 c₁ = 1 · 0 + 2 · 0`. -/
+/-- *The index of $`\partial\operatorname{bar}` on the torus.* On smooth sections of the trivial
+line bundle of the square torus, $`\partial\operatorname{bar}` has index
+$`\dim \ker \partial\operatorname{bar} - \dim \operatorname{coker} \partial\operatorname{bar} = 0`,
+which is $`n \chi(T^2) + 2 c_1 = 1 \cdot 0 + 2 \cdot 0`. -/
 theorem finrank_ker_sub_finrank_cokernel_cauchyRiemannOperatorₗ :
     (Module.finrank ℝ (LinearMap.ker cauchyRiemannOperatorₗ) : ℤ) -
       Module.finrank ℝ (C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), UnitAddCircle × UnitAddCircle; 𝓘(ℝ, ℂ), ℂ⟯ ⧸

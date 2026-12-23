@@ -16,6 +16,8 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 import Mathlib.Analysis.Normed.Group.Bounded
 
+set_option doc.verso true
+
 /-!
 # Averaging rapidly oscillating periodic functions
 
@@ -29,7 +31,7 @@ normed-space-valued inputs used in transferring Fourier multiplier estimates to 
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2 and 5.7.
 -/
 
@@ -148,8 +150,8 @@ theorem tendsto_integral_periodic_mul {k : EuclideanSpace ℝ d → ℝ} (hk : I
   simpa only [Function.comp_def, ← Complex.ofReal_mul, Complex.ofReal_re] using
     Complex.continuous_re.continuousAt.tendsto.comp h
 
-/-- The `Lᵖ` norm of a window times a rapidly oscillating continuous periodic input tends to
-the product of their `Lᵖ` norms. This holds for every finite positive exponent. -/
+/-- The $`L^p` norm of a window times a rapidly oscillating continuous periodic input tends to
+the product of their $`L^p` norms. This holds for every finite positive exponent. -/
 theorem tendsto_lpNorm_window_smul_periodic {𝕜 X : Type*} [NormedField 𝕜] [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     {w : EuclideanSpace ℝ d → 𝕜} (hw : MemLp w p volume) (f : C(UnitAddTorus d, X)) :
@@ -194,8 +196,9 @@ theorem tendsto_rpow_mul_lpNorm_window_smul_of_tendsto
   exact hs
 
 
-/-- The normalized periodic averaging limit for a continuous normed-space-valued torus input.
-For `ε ↓ 0`, multiplying by `ε^(d/p)` compensates for the expanding window `w(ε ·)`. -/
+/-- The normalized periodic averaging limit for a continuous normed-space-valued torus input. For
+$`\varepsilon \downarrow 0`, multiplying by $`\varepsilon^{d/p}` compensates for the expanding
+window $`w(\varepsilon \cdot)`. -/
 theorem tendsto_rpow_mul_lpNorm_window_smul_periodic
     {𝕜 X : Type*} [NormedField 𝕜] [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)

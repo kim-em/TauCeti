@@ -16,46 +16,55 @@ import TauCeti.Analysis.Normed.Lp.MeasurableSpace
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Const
 import TauCeti.MeasureTheory.Integral.LatticeRiemannSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic multiplier bounds give Euclidean multiplier bounds
 
-Let `m : ℝᵈ → 𝓛(X, Y)` be strongly continuous off the origin, and let `εₖ → 0` be positive mesh
-sizes. Suppose that for every `k` the lattice values `n ↦ m (εₖ n)` define a Fourier multiplier
-on the mean-zero trigonometric polynomials of `Lᵖ(𝕋ᵈ; X)` with constant `C`:
-`‖∑ₙ eₙ ⊗ m (εₖ n) cₙ‖ₚ ≤ C ‖∑ₙ eₙ ⊗ cₙ‖ₚ` for finitely many nonzero `n`. Then, for `1 < p < ∞`,
-`m` is a Fourier multiplier on `Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` with the same constant
-(`TauCeti.fourierMultiplierBound_of_eLpNorm_sum_mFourier_smul_le`). With constants `Cₖ`
-depending on `k`, the Euclidean multiplier norm is at most `liminf Cₖ`
-(`TauCeti.fourierMultiplierNorm_le_liminf_of_eLpNorm_sum_mFourier_smul_le`). This is the
+Let $`m : \mathbb{R}^d \to \mathcal{L}(X, Y)` be strongly continuous off the origin, and let
+$`\varepsilon_k \to 0` be positive mesh sizes. Suppose that for every $`k` the lattice values
+$`n \mapsto m(\varepsilon_k n)` define a Fourier multiplier on the mean-zero trigonometric
+polynomials of $`L^p(\mathbb{T}^d; X)` with constant $`C`:
+$`\|\sum_n e_n \otimes m(\varepsilon_k n) c_n\|_p \le C \|\sum_n e_n \otimes c_n\|_p` for finitely
+many nonzero $`n`. Then, for $`1 < p < \infty`, $`m` is a Fourier multiplier on
+$`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` with the same constant
+({forward}`TauCeti.fourierMultiplierBound_of_eLpNorm_sum_mFourier_smul_le`). With constants $`C_k`
+depending on $`k`, the Euclidean multiplier norm is at most $`\liminf C_k`
+({forward}`TauCeti.fourierMultiplierNorm_le_liminf_of_eLpNorm_sum_mFourier_smul_le`). This is the
 converse of the restriction of Euclidean multipliers to the torus.
 
-The tests are smooth compactly supported functions `φ`, which are jointly dense in the inverse
-Fourier core (`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_contDiff_hasCompactSupport`).
-Read the torus through representatives in the cube `[-1/(2ε), 1/(2ε)]ᵈ`, scaled by `ε⁻¹`. For small
-`ε` the function `φ` lives inside this cube, so it defines a function on the torus with Fourier
-coefficients `εᵈ 𝐞(-⟪c, n⟫) 𝓕 φ (ε n)`, where `c = (1/2, …, 1/2)`; these are absolutely summable,
-and the Fourier series is that function. Applying the lattice symbol to the coefficients gives
-the series which, read in the same coordinates, is the Riemann sum
-`εᵈ ∑ₙ 𝐞 ⟪ε n, y⟫ m (ε n) (𝓕 φ (ε n))` of the inverse Fourier integral of `m 𝓕 φ`. As `ε → 0`
-these Riemann sums converge pointwise (`TauCeti.tendsto_pow_smul_tsum_comp_smul_latticePoint`),
-so Fatou's lemma compares `‖𝓕⁻ (m 𝓕 φ)‖ₚ` with the rescaled torus norms. The torus norms scale
-by `ε^(d/p)`, while the zero Fourier modes removed for the mean-zero tests have size of order
-`εᵈ`, which is negligible exactly because `p > 1`.
+The tests are smooth compactly supported functions $`\varphi`, which are jointly dense in the
+inverse Fourier core
+({name}`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_contDiff_hasCompactSupport`). Read the
+torus through representatives in the cube $`[-1/(2\varepsilon), 1/(2\varepsilon)]^d`, scaled by
+$`\varepsilon^{-1}`. For small $`\varepsilon` the function $`\varphi` lives inside this cube, so it
+defines a function on the torus with Fourier coefficients
+$`\varepsilon^d \mathbf{e}(-\langle c, n\rangle) \mathcal{F} \varphi(\varepsilon n)`, where
+$`c = (1/2, \ldots, 1/2)`; these are absolutely summable, and the Fourier series is that function.
+Applying the lattice symbol to the coefficients gives the series which, read in the same
+coordinates, is the Riemann sum
+$`\varepsilon^d \sum_n \mathbf{e}\langle \varepsilon n, y\rangle m(\varepsilon n)(\mathcal{F} \varphi(\varepsilon n))`
+of the inverse Fourier integral of $`m \mathcal{F} \varphi`. As $`\varepsilon \to 0` these Riemann
+sums converge pointwise ({name}`TauCeti.tendsto_pow_smul_tsum_comp_smul_latticePoint`), so Fatou's
+lemma compares $`\|\mathcal{F}^- (m \mathcal{F} \varphi)\|_p` with the rescaled torus norms. The
+torus norms scale by $`\varepsilon^{d/p}`, while the zero Fourier modes removed for the mean-zero
+tests have size of order $`\varepsilon^d`, which is negligible exactly because $`p > 1`.
 
 ## Main results
 
-* `TauCeti.fourierMultiplierBound_of_eLpNorm_sum_mFourier_smul_le`: a uniform bound on the
-  mean-zero torus multipliers at mesh sizes `εₖ → 0` is a Euclidean multiplier bound.
-* `TauCeti.fourierMultiplierNorm_le_liminf_of_eLpNorm_sum_mFourier_smul_le`: the Euclidean
-  multiplier norm is at most the `liminf` of the torus constants.
+* {forward}`TauCeti.fourierMultiplierBound_of_eLpNorm_sum_mFourier_smul_le`: a uniform bound on the
+  mean-zero torus multipliers at mesh sizes $`\varepsilon_k \to 0` is a Euclidean multiplier bound.
+* {forward}`TauCeti.fourierMultiplierNorm_le_liminf_of_eLpNorm_sum_mFourier_smul_le`: the Euclidean
+  multiplier norm is at most the $`\liminf` of the torus constants.
 
 ## References
 
-* K. de Leeuw, *On Lᵖ multipliers*, Ann. of Math. (2) 81 (1965), 364–379.
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Princeton
+* K. de Leeuw, _On Lᵖ multipliers_, Ann. of Math. (2) 81 (1965), 364–379.
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Princeton
   University Press, 1971, Chapter VII, Theorem 3.8.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.7.
 -/
 
@@ -76,7 +85,8 @@ variable {d : Type*} [Fintype d]
 /-! ### Consequences of the torus hypothesis for the symbol -/
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- A mean-zero torus multiplier bound at mesh `ε` bounds each lattice value at a nonzero point. -/
+/-- A mean-zero torus multiplier bound at mesh {lean}`ε` bounds each lattice value at a nonzero
+point. -/
 private theorem norm_apply_le_of_eLpNorm_sum_le (hp : p ≠ 0) {ε : ℝ} {C : ℝ≥0}
     (hC : ∀ s : Finset (d → ℤ), 0 ∉ s → ∀ c : (d → ℤ) → X,
       eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • m (ε • latticePoint n) (c n)) p volume ≤
@@ -88,9 +98,9 @@ private theorem norm_apply_le_of_eLpNorm_sum_le (hp : p ≠ 0) {ε : ℝ} {C : �
   exact_mod_cast h
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- Uniform mean-zero torus multiplier bounds at mesh sizes `εₖ → 0` bound a symbol, strongly
-continuous off the origin, at every nonzero point: the dilated lattices `εₖ ℤᵈ` accumulate at
-every point. -/
+/-- Uniform mean-zero torus multiplier bounds at mesh sizes $`\varepsilon_k \to 0` bound a symbol,
+strongly continuous off the origin, at every nonzero point: the dilated lattices
+$`\varepsilon_k \mathbb{Z}^d` accumulate at every point. -/
 private theorem norm_le_of_eLpNorm_sum_le (hp : p ≠ 0) {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k)
     (hε0 : Tendsto ε atTop (𝓝 0)) (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) {C : ℝ≥0}
     (hC : ∀ k (s : Finset (d → ℤ)), 0 ∉ s → ∀ c : (d → ℤ) → X,
@@ -139,9 +149,11 @@ section Cube
 variable {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℂ Z]
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- Read through the representatives of the torus in the cube `[-1/(2ε), 1/(2ε)]ᵈ`, scaled by
-`ε⁻¹`, the trigonometric series with coefficients `εᵈ 𝐞(-⟪c, n⟫) b (ε n)`, `c = (1/2, …, 1/2)`,
-is the Riemann sum `εᵈ ∑ₙ 𝐞 ⟪ε n, y⟫ b (ε n)`. -/
+/-- Read through the representatives of the torus in the cube
+$`[-1/(2\varepsilon), 1/(2\varepsilon)]^d`, scaled by $`\varepsilon^{-1}`, the trigonometric series
+with coefficients $`\varepsilon^d \mathbf{e}(-\langle c, n\rangle) b(\varepsilon n)`,
+$`c = (1/2, \ldots, 1/2)`, is the Riemann sum
+$`\varepsilon^d \sum_n \mathbf{e}\langle \varepsilon n, y\rangle b(\varepsilon n)`. -/
 private theorem tsum_mFourier_smul_eq {ε : ℝ} (hε : 0 < ε) (b : EuclideanSpace ℝ d → Z)
     (t : UnitAddTorus d) :
     ∑' n, mFourier n t • ((ε ^ Fintype.card d : ℝ) •
@@ -163,8 +175,9 @@ private theorem tsum_mFourier_smul_eq {ε : ℝ} (hε : 0 < ε) (b : EuclideanSp
     ← AddChar.map_add_eq_mul, harg]
 
 omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℂ Z] in
-/-- A continuous function on `ℝᵈ` vanishing outside the ball of radius `ρ ≤ 1/(2ε)` is unchanged by
-the cut-off to the cube `[-1/(2ε), 1/(2ε)]ᵈ`. -/
+/-- A continuous function on $`\mathbb{R}^d` vanishing outside the ball of radius
+$`\rho \le 1/(2\varepsilon)` is unchanged by the cut-off to the cube
+$`[-1/(2\varepsilon), 1/(2\varepsilon)]^d`. -/
 private theorem indicator_cube_eq_self {φ : EuclideanSpace ℝ d → Z} {ρ ε : ℝ}
     (hρ : ρ ≤ ε⁻¹ / 2) (hsupp : ∀ v, ρ < ‖v‖ → φ v = 0) :
     {y : EuclideanSpace ℝ d | ∀ i, y i ∈ Icc (-(ε⁻¹ / 2)) (ε⁻¹ / 2)}.indicator φ = φ := by
@@ -175,8 +188,9 @@ private theorem indicator_cube_eq_self {φ : EuclideanSpace ℝ d → Z} {ρ ε 
   exact abs_le.1 hi
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- The Fourier coefficients of a compactly supported function `φ` read on the torus as the cube
-`[-1/(2ε), 1/(2ε)]ᵈ` are `εᵈ 𝐞(-⟪c, n⟫) 𝓕 φ (ε n)`. -/
+/-- The Fourier coefficients of a compactly supported function {lean}`φ` read on the torus as the
+cube $`[-1/(2\varepsilon), 1/(2\varepsilon)]^d` are
+$`\varepsilon^d \mathbf{e}(-\langle c, n\rangle) \mathcal{F} \varphi(\varepsilon n)`. -/
 private theorem mFourierCoeff_comp_inv_smul_sub {φ : EuclideanSpace ℝ d → Z}
     (hφ : AEStronglyMeasurable φ volume) {ρ ε : ℝ} (hε : 0 < ε) (hρ : ρ ≤ ε⁻¹ / 2)
     (hsupp : ∀ v, ρ < ‖v‖ → φ v = 0) (n : d → ℤ) :
@@ -188,8 +202,9 @@ private theorem mFourierCoeff_comp_inv_smul_sub {φ : EuclideanSpace ℝ d → Z
     indicator_cube_eq_self hρ hsupp, inv_pow, inv_inv, inv_inv]
 
 omit [CompleteSpace X] [CompleteSpace Y] [NormedSpace ℂ Z] in
-/-- The `Lᵖ` norm on the torus of a function read through the cube `[-1/(2ε), 1/(2ε)]ᵈ` is
-`ε^(d/p)` times its `Lᵖ` norm on the cube. -/
+/-- The $`L^p` norm on the torus of a function read through the cube
+$`[-1/(2\varepsilon), 1/(2\varepsilon)]^d` is $`\varepsilon^{d/p}` times its $`L^p` norm on the
+cube. -/
 private theorem eLpNorm_comp_inv_smul_sub {f : EuclideanSpace ℝ d → Z}
     (hf : AEStronglyMeasurable f volume) {ε : ℝ} (hε : 0 < ε) :
     eLpNorm (fun t ↦ f (ε⁻¹ • (toEuclideanSpaceIoc t - WithLp.toLp 2 fun _ ↦ (1 / 2 : ℝ)))) p
@@ -203,7 +218,9 @@ end Cube
 
 /-! ### The estimate at one mesh size -/
 
-/-- The Riemann sum `εᵈ ∑ₙ 𝐞 ⟪ε n, y⟫ b (ε n)` of the inverse Fourier integral of `b` at `y`. -/
+/-- The Riemann sum
+$`\varepsilon^d \sum_n \mathbf{e}\langle \varepsilon n, y\rangle b(\varepsilon n)` of the inverse
+Fourier integral of {lean}`b` at {lean}`y`. -/
 private noncomputable def riemannFourierInv {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℂ Z]
     (ε : ℝ) (b : EuclideanSpace ℝ d → Z) (y : EuclideanSpace ℝ d) : Z :=
   (ε ^ Fintype.card d : ℝ) • ∑' n : d → ℤ, (𝐞 ⟪ε • latticePoint n, y⟫ : ℂ) • b (ε • latticePoint n)
@@ -217,8 +234,9 @@ private theorem continuous_riemannFourierInv {Z : Type*} [NormedAddCommGroup Z]
     Continuous (riemannFourierInv ε b) :=
   continuous_const.smul (continuous_tsum (fun n ↦ by fun_prop) hb fun n y ↦ by simp [norm_smul])
 
-/-- The Fourier coefficients `εᵈ 𝐞(-⟪c, n⟫) b (ε n)`, `c = (1/2, …, 1/2)`, of a function `b` on
-`ℝᵈ` read on the torus as the cube `[-1/(2ε), 1/(2ε)]ᵈ`. -/
+/-- The Fourier coefficients $`\varepsilon^d \mathbf{e}(-\langle c, n\rangle) b(\varepsilon n)`,
+$`c = (1/2, \ldots, 1/2)`, of a function {lean}`b` on $`\mathbb{R}^d` read on the torus as the cube
+$`[-1/(2\varepsilon), 1/(2\varepsilon)]^d`. -/
 private noncomputable def cubeCoeff {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℂ Z] (ε : ℝ)
     (b : EuclideanSpace ℝ d → Z) (n : d → ℤ) : Z :=
   (ε ^ Fintype.card d : ℝ) •
@@ -244,16 +262,17 @@ private theorem cubeCoeff_zero {Z : Type*} [NormedAddCommGroup Z] [NormedSpace �
     AddChar.map_zero_eq_one, Circle.coe_one, one_smul]
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- The lattice symbol applied to the cube coefficients of `b` gives the cube coefficients of
-`ξ ↦ m ξ (b ξ)`. -/
+/-- The lattice symbol applied to the cube coefficients of {lean}`b` gives the cube coefficients of
+{lean}`fun ξ ↦ m ξ (b ξ)`. -/
 private theorem apply_cubeCoeff (ε : ℝ) (b : EuclideanSpace ℝ d → X) (n : d → ℤ) :
     m (ε • latticePoint n) (cubeCoeff ε b n) = cubeCoeff ε (fun ξ ↦ m ξ (b ξ)) n := by
   rw [cubeCoeff, ContinuousLinearMap.map_smul_of_tower, ContinuousLinearMap.map_smul, cubeCoeff]
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- The trigonometric series with the cube coefficients of `b`, read through the cube
-`[-1/(2ε), 1/(2ε)]ᵈ`, is the Riemann sum of the inverse Fourier integral of `b`; its `Lᵖ` norm on
-the torus is `ε^(d/p)` times the `Lᵖ` norm of the Riemann sum on the cube. -/
+/-- The trigonometric series with the cube coefficients of {lean}`b`, read through the cube
+$`[-1/(2\varepsilon), 1/(2\varepsilon)]^d`, is the Riemann sum of the inverse Fourier integral of
+{lean}`b`; its $`L^p` norm on the torus is $`\varepsilon^{d/p}` times the $`L^p` norm of the Riemann
+sum on the cube. -/
 private theorem eLpNorm_tsum_mFourier_smul_cubeCoeff {Z : Type*} [NormedAddCommGroup Z]
     [NormedSpace ℂ Z] [CompleteSpace Z] {ε : ℝ} (hε : 0 < ε) {b : EuclideanSpace ℝ d → Z}
     (hb : Summable fun n : d → ℤ ↦ ‖b (ε • latticePoint n)‖) :
@@ -269,9 +288,11 @@ private theorem eLpNorm_tsum_mFourier_smul_cubeCoeff {Z : Type*} [NormedAddCommG
   exact eLpNorm_comp_inv_smul_sub (continuous_riemannFourierInv hb).aestronglyMeasurable hε
 
 omit [CompleteSpace Y] in
-/-- For `φ` continuous with compact support in the ball of radius `ρ ≤ 1/(2ε)`, with absolutely
-summable samples `𝓕 φ (ε n)`, the trigonometric series with the cube coefficients of `𝓕 φ` is `φ`
-read on the torus, so its `Lᵖ` norm is `ε^(d/p) ‖φ‖ₚ`. -/
+/-- For {lean}`φ` continuous with compact support in the ball of radius
+$`\rho \le 1/(2\varepsilon)`, with absolutely summable samples
+$`\mathcal{F} \varphi(\varepsilon n)`, the trigonometric series with the cube coefficients of
+{lean}`𝓕 φ` is {lean}`φ` read on the torus, so its $`L^p` norm is
+$`\varepsilon^{d/p} \|\varphi\|_p`. -/
 private theorem eLpNorm_tsum_mFourier_smul_cubeCoeff_fourier {ε : ℝ} (hε : 0 < ε)
     {φ : EuclideanSpace ℝ d → X} (hφ : Continuous φ) (hφc : HasCompactSupport φ) {ρ : ℝ}
     (hρ : ρ ≤ ε⁻¹ / 2) (hsupp : ∀ v, ρ < ‖v‖ → φ v = 0)
@@ -295,9 +316,10 @@ private theorem eLpNorm_tsum_mFourier_smul_cubeCoeff_fourier {ε : ℝ} (hε : 0
       (PiLp.measurableSet_setOf_forall_mem fun _ ↦ measurableSet_Icc).nullMeasurableSet,
     indicator_cube_eq_self hρ hsupp]
 
-/-- **Removing the zero mode.** If the lattice values of `m` satisfy a mean-zero torus multiplier
-bound with constant `C` at mesh `ε`, then for absolutely summable coefficients `a` the series
-`∑ₙ eₙ ⊗ m (ε n) aₙ` has `Lᵖ` norm at most `C (‖∑ₙ eₙ ⊗ aₙ‖ₚ + ‖a₀‖) + ‖m 0 a₀‖`. -/
+/-- *Removing the zero mode.* If the lattice values of {lean}`m` satisfy a mean-zero torus
+multiplier bound with constant {lean}`C` at mesh {lean}`ε`, then for absolutely summable
+coefficients {lean}`a` the series $`\sum_n e_n \otimes m(\varepsilon n) a_n` has $`L^p` norm at most
+$`C (\|\sum_n e_n \otimes a_n\|_p + \|a_0\|) + \|m(0) a_0\|`. -/
 private theorem eLpNorm_tsum_le_add_of_eLpNorm_sum_le (hp : 1 ≤ p) {ε : ℝ} {C : ℝ≥0}
     (hC : ∀ s : Finset (d → ℤ), 0 ∉ s → ∀ c : (d → ℤ) → X,
       eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • m (ε • latticePoint n) (c n)) p volume ≤
@@ -354,11 +376,13 @@ private theorem eNorm_pow_smul {Z : Type*} [NormedAddCommGroup Z] [NormedSpace �
     ‖(ε ^ Fintype.card d : ℝ) • z‖ₑ = ENNReal.ofReal (ε ^ Fintype.card d) * ‖z‖ₑ := by
   rw [eNorm_smul, ← ofReal_norm, Real.norm_of_nonneg (pow_nonneg hε.le _)]
 
-/-- **The estimate at one mesh size.** Let `φ` be continuous with compact support in the ball of
-radius `ρ ≤ 1/(2ε)`, with absolutely summable samples `𝓕 φ (ε n)`, and let the lattice values of
-`m` satisfy a mean-zero torus multiplier bound with constant `C` at mesh `ε`. Then, on the cube
-`[-1/(2ε), 1/(2ε)]ᵈ`, the Riemann sum of `𝓕⁻ (m 𝓕 φ)` has `Lᵖ` norm at most `C ‖φ‖ₚ` plus
-`ε^(d (1 - 1/p))` times a constant, the contribution of the zero Fourier mode. -/
+/-- *The estimate at one mesh size.* Let {lean}`φ` be continuous with compact support in the ball of
+radius $`\rho \le 1/(2\varepsilon)`, with absolutely summable samples
+$`\mathcal{F} \varphi(\varepsilon n)`, and let the lattice values of {lean}`m` satisfy a mean-zero
+torus multiplier bound with constant {lean}`C` at mesh {lean}`ε`. Then, on the cube
+$`[-1/(2\varepsilon), 1/(2\varepsilon)]^d`, the Riemann sum of
+$`\mathcal{F}^- (m \mathcal{F} \varphi)` has $`L^p` norm at most $`C \|\varphi\|_p` plus
+$`\varepsilon^{d (1 - 1/p)}` times a constant, the contribution of the zero Fourier mode. -/
 private theorem eLpNorm_riemannFourierInv_le (hp : 1 ≤ p) {ε : ℝ} (hε : 0 < ε) {C : ℝ≥0}
     (hC : ∀ s : Finset (d → ℤ), 0 ∉ s → ∀ c : (d → ℤ) → X,
       eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • m (ε • latticePoint n) (c n)) p volume ≤
@@ -400,9 +424,9 @@ private theorem eLpNorm_riemannFourierInv_le (hp : 1 ≤ p) {ε : ℝ} (hε : 0 
 /-! ### The estimate for one test function -/
 
 omit [CompleteSpace X] in
-/-- The Riemann sums of the inverse Fourier integral of `m a` converge pointwise as the mesh tends
-to `0`, for `m` strongly continuous off the origin and bounded, and `a` continuous with decay
-`(1 + ‖ξ‖) ^ (-r)`, `r > d`. -/
+/-- The Riemann sums of the inverse Fourier integral of $`m a` converge pointwise as the mesh tends
+to $`0`, for {lean}`m` strongly continuous off the origin and bounded, and {lean}`a` continuous with
+decay $`(1 + \|\xi\|)^{-r}`, $`r > d`. -/
 private theorem tendsto_riemannFourierInv_fourierInv [Nonempty d]
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) {B : ℝ≥0} (hB : ∀ ξ, ‖m ξ‖ ≤ B)
     {a : EuclideanSpace ℝ d → X} (ha : Continuous a) {A r : ℝ} (hr : (Fintype.card d : ℝ) < r)
@@ -424,7 +448,8 @@ private theorem tendsto_riemannFourierInv_fourierInv [Nonempty d]
     exact ((m ξ).le_of_opNorm_le (hB ξ) _).trans (mul_le_mul_of_nonneg_left (hA ξ) B.coe_nonneg)
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- For `p > 1` and mesh sizes `εₖ → 0`, the factor `(εₖᵈ)^(1 - 1/p)` tends to `0`. -/
+/-- For $`p > 1` and mesh sizes $`\varepsilon_k \to 0`, the factor $`(\varepsilon_k^d)^{1 - 1/p}`
+tends to $`0`. -/
 private theorem tendsto_ofReal_pow_rpow [Nonempty d] (hp1 : 1 < p) (hp : p ≠ ∞) {ε : ℕ → ℝ}
     (hε0 : Tendsto ε atTop (𝓝 0)) :
     Tendsto (fun k ↦ ENNReal.ofReal (ε k ^ Fintype.card d) ^ (1 - 1 / p.toReal)) atTop (𝓝 0) := by
@@ -440,9 +465,11 @@ private theorem tendsto_ofReal_pow_rpow [Nonempty d] (hp1 : 1 < p) (hp : p ≠ �
   exact h
 
 omit [CompleteSpace X] in
-/-- **Fatou's lemma along the exhausting cubes.** If the Riemann sums `riemannFourierInv εₖ b`
-converge pointwise to `T` as `εₖ → 0⁺`, and their `Lᵖ` norms on the cubes
-`[-1/(2εₖ), 1/(2εₖ)]ᵈ` are eventually bounded by `uₖ → L`, then `‖T‖ₚ ≤ L`. -/
+/-- *Fatou's lemma along the exhausting cubes.* If the Riemann sums
+$`\operatorname{riemannFourierInv}(\varepsilon_k, b)` converge pointwise to {lean}`T` as
+$`\varepsilon_k \to 0^+`, and their $`L^p` norms on the cubes
+$`[-1/(2\varepsilon_k), 1/(2\varepsilon_k)]^d` are eventually bounded by $`u_k \to L`, then
+$`\|T\|_p \le L`. -/
 private theorem eLpNorm_le_of_tendsto_riemannFourierInv {ε : ℕ → ℝ}
     (hε : Tendsto ε atTop (𝓝[>] 0)) {b : EuclideanSpace ℝ d → Y}
     (hb : ∀ k, Summable fun n : d → ℤ ↦ ‖b (ε k • latticePoint n)‖)
@@ -473,9 +500,10 @@ private theorem eLpNorm_le_of_tendsto_riemannFourierInv {ε : ℕ → ℝ}
   simp only [eLpNorm_indicator_eq_eLpNorm_restrict (hcube _).nullMeasurableSet] at hfatou
   exact hfatou.trans ((liminf_le_liminf hbound).trans_eq hu.liminf_eq)
 
-/-- **The estimate for one test function.** Uniform mean-zero torus multiplier bounds with
-constant `C` at mesh sizes `εₖ → 0` give `‖𝓕⁻ (m 𝓕 φ)‖ₚ ≤ C ‖φ‖ₚ` for every smooth compactly
-supported `φ`, when `1 < p < ∞`. -/
+/-- *The estimate for one test function.* Uniform mean-zero torus multiplier bounds with constant
+{lean}`C` at mesh sizes $`\varepsilon_k \to 0` give
+$`\|\mathcal{F}^- (m \mathcal{F} \varphi)\|_p \le C \|\varphi\|_p` for every smooth compactly
+supported {lean}`φ`, when $`1 < p < \infty`. -/
 private theorem eLpNorm_fourierInv_apply_fourier_le [Nonempty d] (hp1 : 1 < p) (hp : p ≠ ∞)
     {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k) (hε0 : Tendsto ε atTop (𝓝 0))
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) {C : ℝ≥0}
@@ -536,11 +564,12 @@ private theorem eLpNorm_fourierInv_apply_fourier_le [Nonempty d] (hp1 : 1 < p) (
 
 /-! ### Euclidean multiplier bounds from torus multiplier bounds -/
 
-/-- **Euclidean multipliers from torus multipliers.** Let `1 < p < ∞`, let `m` be strongly
-continuous off the origin, and let `εₖ → 0` be positive mesh sizes. If for every `k` the lattice
-values `n ↦ m (εₖ n)` satisfy the multiplier bound with constant `C` on the mean-zero
-trigonometric polynomials `∑ₙ eₙ ⊗ cₙ` of `Lᵖ(𝕋ᵈ; X)`, then `m` is a Fourier multiplier on
-`Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` with constant `C`. -/
+/-- *Euclidean multipliers from torus multipliers.* Let $`1 < p < \infty`, let {lean}`m` be strongly
+continuous off the origin, and let $`\varepsilon_k \to 0` be positive mesh sizes. If for every $`k`
+the lattice values $`n \mapsto m(\varepsilon_k n)` satisfy the multiplier bound with constant
+{lean}`C` on the mean-zero trigonometric polynomials $`\sum_n e_n \otimes c_n` of
+$`L^p(\mathbb{T}^d; X)`, then {lean}`m` is a Fourier multiplier on
+$`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` with constant {lean}`C`. -/
 theorem fourierMultiplierBound_of_eLpNorm_sum_mFourier_smul_le [Nonempty d] (hp1 : 1 < p)
     (hp : p ≠ ∞) {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k) (hε0 : Tendsto ε atTop (𝓝 0))
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) {C : ℝ≥0}
@@ -556,11 +585,12 @@ theorem fourierMultiplierBound_of_eLpNorm_sum_mFourier_smul_le [Nonempty d] (hp1
     eLpNorm_fourierInv_clm_apply_le_of_forall_contDiff_hasCompactSupport hp hsym
       (fun φ hφd hφc ↦ eLpNorm_fourierInv_apply_fourier_le hp1 hp hε hε0 hm hC hφd hφc) ha hap
 
-/-- **The Euclidean multiplier norm is at most the `liminf` of the torus multiplier norms.** Let
-`1 < p < ∞`, let `m` be strongly continuous off the origin, and let `εₖ → 0` be positive mesh
-sizes. If for every `k` the lattice values `n ↦ m (εₖ n)` satisfy the multiplier bound with
-constant `Cₖ` on the mean-zero trigonometric polynomials of `Lᵖ(𝕋ᵈ; X)`, then the Fourier
-multiplier norm of `m` on `Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` is at most `liminf Cₖ`. -/
+/-- *The Euclidean multiplier norm is at most the {name}`liminf` of the torus multiplier norms.* Let
+$`1 < p < \infty`, let {lean}`m` be strongly continuous off the origin, and let
+$`\varepsilon_k \to 0` be positive mesh sizes. If for every $`k` the lattice values
+$`n \mapsto m(\varepsilon_k n)` satisfy the multiplier bound with constant $`C_k` on the mean-zero
+trigonometric polynomials of $`L^p(\mathbb{T}^d; X)`, then the Fourier multiplier norm of {lean}`m`
+on $`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` is at most $`\liminf C_k`. -/
 theorem fourierMultiplierNorm_le_liminf_of_eLpNorm_sum_mFourier_smul_le [Nonempty d]
     (hp1 : 1 < p) (hp : p ≠ ∞) {ε : ℕ → ℝ} (hε : ∀ k, 0 < ε k) (hε0 : Tendsto ε atTop (𝓝 0))
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) {C : ℕ → ℝ≥0}

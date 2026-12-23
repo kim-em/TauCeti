@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Algebra.Order.AbsoluteValue.Int
 import TauCeti.LinearAlgebra.Matrix.Shear
 
+set_option doc.verso true
+
 /-!
 # Nonarchimedean changes of coordinates for Plücker vectors
 
@@ -25,7 +27,7 @@ the valued field.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), §2.8.
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), §2.8.
 * J.-H. Evertse and R. G. Ferretti, *A further improvement of the quantitative
   Subspace Theorem*, Ann. of Math. 177 (2013), §6.1, (6.12).
 -/
@@ -151,7 +153,7 @@ theorem exists_pivot_inv_mul_le_one [Finite ι] (v : AbsoluteValue K ℝ)
 
 /-- An independent family can be supported on pivot coordinates by a change
 of coordinates integral in both directions. Its pivot determinant attains the
-original exterior maximum norm. Together with `iSup_plucker_mul_eq`, this
+original exterior maximum norm. Together with {name}`iSup_plucker_mul_eq`, this
 reduces local exterior-norm comparisons to a coordinate subspace. -/
 theorem exists_integral_plucker_reduction (v : AbsoluteValue K ℝ) (hv : IsNonarchimedean v)
     {x : Matrix (Fin p) ι K} (hx : LinearIndependent K x.row) :

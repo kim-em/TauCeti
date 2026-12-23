@@ -8,19 +8,24 @@ module
 public import Mathlib.Analysis.Fourier.Inversion
 import TauCeti.Analysis.Fourier.Slice
 import TauCeti.MeasureTheory.Integral.CompactlySupported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary phase for the split quadratic form
 
-`TauCeti.exists_norm_integral_splitQuadratic_sub_le` is the leading-term stationary-phase
-estimate for the split pairing `⟪y, x⟫` on `E × E`: for a Banach-valued amplitude `a` supported in
-`closedBall 0 R`, with derivatives of order at most `dim E + 3` bounded by `S`,
-`‖∫ 𝐞(-⟪y, x / s⟫) • a (x, y) - |s| ^ dim E • a (0, 0)‖ ≤ C * S * |s| ^ (dim E + 1)` for every
-`s ≠ 0`, with `C` depending only on `R` (and `E`). The proof is partial Fourier inversion in the
-second variable.
+{forward}`TauCeti.exists_norm_integral_splitQuadratic_sub_le` is the leading-term stationary-phase
+estimate for the split pairing $`\langle y, x \rangle` on $`E \times E`: for a Banach-valued
+amplitude $`a` supported in $`\operatorname{closedBall}(0, R)`, with derivatives of order at most
+$`\dim E + 3` bounded by $`S`,
+$`\left\| \int \mathbf{e}(-\langle y, x / s \rangle) \cdot a(x, y) - |s|^{\dim E} \cdot a(0, 0) \right\| \le C \cdot S \cdot |s|^{\dim E + 1}`
+for every $`s \ne 0`, with $`C` depending only on $`R` (and $`E`). The proof is partial Fourier
+inversion in the second variable.
 
-It feeds the complex quadratic model `TauCeti.exists_norm_integral_sum_sq_sub_le`, which reduces
-the phase `∑ zᵢ²` on `ℂⁿ` to this split pairing.
+It feeds the complex quadratic model
+{name (scope := "TauCeti.Analysis.Fourier.StationaryPhase.QuadraticIntegral")}`TauCeti.exists_norm_integral_sum_sq_sub_le`,
+which reduces the phase $`\sum_i z_i^2` on $`\mathbb{C}^n` to this split pairing.
 -/
 
 public section
@@ -37,10 +42,11 @@ variable {E : Type*} {V : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Leading-term stationary phase for the split pairing: for an amplitude `a` supported in
-`closedBall 0 R` whose derivatives of order at most `dim E + 3` are bounded by `S`,
-`∫ 𝐞(-⟪y, x / s⟫) • a (x, y)` differs from `|s| ^ dim E • a (0, 0)` by at most
-`C * S * |s| ^ (dim E + 1)`, with `C` depending only on `R`. -/
+/-- Leading-term stationary phase for the split pairing: for an amplitude $`a` supported in
+$`\operatorname{closedBall}(0, R)` whose derivatives of order at most $`\dim E + 3` are bounded by
+$`S`, $`\int \mathbf{e}(-\langle y, x / s \rangle) \cdot a(x, y)` differs from
+$`|s|^{\dim E} \cdot a(0, 0)` by at most $`C \cdot S \cdot |s|^{\dim E + 1}`, with $`C` depending
+only on {lean}`R`. -/
 theorem exists_norm_integral_splitQuadratic_sub_le (R : ℝ) :
     ∃ C : ℝ, ∀ (V : Type u) [NormedAddCommGroup V] [NormedSpace ℂ V]
       [CompleteSpace V] (a : E × E → V) (S : ℝ),

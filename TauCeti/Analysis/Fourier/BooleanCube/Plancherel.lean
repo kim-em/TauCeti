@@ -7,41 +7,44 @@ module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Walsh
 public import Mathlib.Data.Finset.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plancherel's identity and the variance on the Boolean cube
 
-For real functions on a finite cube `ι → ZMod 2` with the uniform probability measure, the
-average of a product is the sum of the products of the Walsh coefficients (Plancherel's
-identity). Consequently the mean square of a function is the sum of its squared coefficients,
-and its variance is the part of that sum carried by the nonempty sets of coordinates. These
-identities translate averages of functions on the cube into statements about their Walsh
-coefficients, which is how influences, noise stability and the inequalities built on them are
-analysed.
+For real functions on a finite cube {forward_lean}`ι → ZMod 2` with the uniform probability measure,
+the average of a product is the sum of the products of the Walsh coefficients (Plancherel's
+identity). Consequently the mean square of a function is the sum of its squared coefficients, and
+its variance is the part of that sum carried by the nonempty sets of coordinates. These identities
+translate averages of functions on the cube into statements about their Walsh coefficients, which is
+how influences, noise stability and the inequalities built on them are analysed.
 
 ## Main definitions
 
-* `TauCeti.variance f`: the variance `𝔼 x, (f x - 𝔼 y, f y) ^ 2` of a real function on the cube.
+* {forward}`TauCeti.variance` $`f`: the variance $`\mathbb{E} x, (f x - \mathbb{E} y, f y)^2` of a
+  real function on the cube.
 
 ## Main results
 
-* `TauCeti.expect_mul_eq_sum_walshCoeff`: Plancherel's identity
-  `𝔼 x, f x * g x = ∑ S, walshCoeff f S * walshCoeff g S`.
-* `TauCeti.expect_sq_eq_sum_sq_walshCoeff`, `TauCeti.sum_sq_walshCoeff_eq_one`: Parseval's
-  identity, and the total squared weight `1` of a sign-valued function.
-* `TauCeti.variance_eq_sum_sq_walshCoeff`: the variance is the sum of the squared coefficients at
-  the nonempty sets.
-* `TauCeti.variance_eq_one_sub_sq_expect`: a sign-valued function has variance
-  `1 - (𝔼 x, f x) ^ 2`, hence at most one by `TauCeti.variance_le_one`.
-* `TauCeti.variance_eq_four_mul_dens_mul_one_sub`: a sign-valued function taking the value `-1`
-  on a fraction `α` of the cube has variance `4 α (1 - α)`.
+* {forward}`TauCeti.expect_mul_eq_sum_walshCoeff`: Plancherel's identity
+  $`\mathbb{E} x, f(x) g(x) = \sum_{S} \operatorname{walshCoeff}(f, S) \cdot \operatorname{walshCoeff}(g, S)`.
+* {forward}`TauCeti.expect_sq_eq_sum_sq_walshCoeff`, {forward}`TauCeti.sum_sq_walshCoeff_eq_one`:
+  Parseval's identity, and the total squared weight $`1` of a sign-valued function.
+* {forward}`TauCeti.variance_eq_sum_sq_walshCoeff`: the variance is the sum of the squared
+  coefficients at the nonempty sets.
+* {forward}`TauCeti.variance_eq_one_sub_sq_expect`: a sign-valued function has variance
+  $`1 - (\mathbb{E} x, f x)^2`, hence at most one by {forward}`TauCeti.variance_le_one`.
+* {forward}`TauCeti.variance_eq_four_mul_dens_mul_one_sub`: a sign-valued function taking the value
+  $`-1` on a fraction $`\alpha` of the cube has variance $`4 \alpha (1 - \alpha)`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 1.4: Plancherel's Theorem, Parseval's Theorem, Proposition 1.13
   and Fact 1.14.
-* R. de Wolf, *A Brief Introduction to Fourier Analysis on the Boolean Cube*, Theory of
+* R. de Wolf, _A Brief Introduction to Fourier Analysis on the Boolean Cube_, Theory of
   Computing Library, Graduate Surveys 1 (2008), Section 2.2.
 -/
 
@@ -54,7 +57,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Plancherel's identity** on the cube: the average of a product of two functions is the sum
+/-- *Plancherel's identity* on the cube: the average of a product of two functions is the sum
 of the products of their Walsh coefficients. -/
 theorem expect_mul_eq_sum_walshCoeff (f g : (ι → ZMod 2) → ℝ) :
     𝔼 x, f x * g x = ∑ S, walshCoeff f S * walshCoeff g S := by
@@ -67,21 +70,21 @@ theorem expect_mul_eq_sum_walshCoeff (f g : (ι → ZMod 2) → ℝ) :
         rw [expect_sum_comm]
         simp_rw [← mul_expect, ← walshCoeff_eq_expect_mul_walsh, mul_comm]
 
-/-- **Parseval's identity** on the cube: the mean square of a function is the sum of its squared
+/-- *Parseval's identity* on the cube: the mean square of a function is the sum of its squared
 Walsh coefficients. -/
 theorem expect_sq_eq_sum_sq_walshCoeff (f : (ι → ZMod 2) → ℝ) :
     𝔼 x, f x ^ 2 = ∑ S, walshCoeff f S ^ 2 := by
   simpa only [sq] using expect_mul_eq_sum_walshCoeff f f
 
-/-- The squared Walsh coefficients of a sign-valued function sum to `1`. -/
+/-- The squared Walsh coefficients of a sign-valued function sum to $`1`. -/
 theorem sum_sq_walshCoeff_eq_one {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     ∑ S, walshCoeff f S ^ 2 = 1 := by
   rw [← expect_sq_eq_sum_sq_walshCoeff]
   have h (x : ι → ZMod 2) : f x ^ 2 = 1 := by rcases hf x with h | h <;> simp [h]
   simp [h]
 
-/-- The **variance** of a real function on the cube for the uniform probability measure: the
-mean square deviation `𝔼 x, (f x - 𝔼 y, f y) ^ 2` of `f` from its mean. -/
+/-- The *variance* of a real function on the cube for the uniform probability measure: the
+mean square deviation {lean}`𝔼 x, (f x - 𝔼 y, f y) ^ 2` of {lean}`f` from its mean. -/
 noncomputable def variance (f : (ι → ZMod 2) → ℝ) : ℝ :=
   𝔼 x, (f x - 𝔼 y, f y) ^ 2
 
@@ -107,7 +110,7 @@ theorem variance_eq_sum_sq_walshCoeff (f : (ι → ZMod 2) → ℝ) :
   rw [variance_eq_expect_sq_sub_sq, expect_sq_eq_sum_sq_walshCoeff, ← walshCoeff_empty, h,
     ← add_sum_erase univ _ (mem_univ ∅), add_sub_cancel_left]
 
-/-- A sign-valued function has variance `1 - (𝔼 x, f x) ^ 2`. -/
+/-- A sign-valued function has variance {lean}`1 - (𝔼 x, f x) ^ 2`. -/
 theorem variance_eq_one_sub_sq_expect {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     variance f = 1 - (𝔼 x, f x) ^ 2 := by
   rw [variance_eq_expect_sq_sub_sq, expect_sq_eq_sum_sq_walshCoeff, sum_sq_walshCoeff_eq_one hf]
@@ -118,8 +121,8 @@ theorem variance_le_one {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f
   rw [variance_eq_one_sub_sq_expect hf]
   exact sub_le_self _ (sq_nonneg _)
 
-/-- A sign-valued function that takes the value `-1` on a fraction `α` of the cube has
-variance `4 α (1 - α)`. -/
+/-- A sign-valued function that takes the value $`-1` on a fraction $`\alpha` of the cube has
+variance $`4 \alpha (1 - \alpha)`. -/
 theorem variance_eq_four_mul_dens_mul_one_sub {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) :
     variance f = 4 * ({x | f x = -1} : Finset (ι → ZMod 2)).dens *

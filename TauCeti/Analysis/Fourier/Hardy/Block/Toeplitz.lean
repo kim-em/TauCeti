@@ -10,29 +10,40 @@ public import TauCeti.Analysis.Fourier.Hardy.BrownHalmos
 public import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import TauCeti.Analysis.InnerProductSpace.Compression
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block Toeplitz operators and the block Brown–Halmos theorem
 
-For `A : BlockSymbol r`, `TauCeti.blockToeplitz r A : BlockHardySpace r →L[ℂ] BlockHardySpace r`
-compresses `MeasureTheory.Lp.operatorMultiplication 2 A` onto `blockHardySubmodule r` via
-`blockHardyEquiv r`. Its `(i, j)` block entry is `toeplitz (blockSymbolEntry r i j A)`
-(`TauCeti.piLpEntry_blockToeplitz`), its matrix in `blockHardyBasis r` has entries
-`⟪e_i, Â(m - n) e_j⟫` (`TauCeti.inner_blockHardyBasis_blockToeplitz_blockHardyBasis`),
-`(blockToeplitz r A)† = blockToeplitz r (star A)` (`TauCeti.adjoint_blockToeplitz`), scalar symbols
-act diagonally (`TauCeti.blockToeplitz_smul_one`, `TauCeti.blockToeplitz_one`,
-`TauCeti.blockToeplitz_algebraMap`), and `‖blockToeplitz r A‖ = ‖A‖` (`TauCeti.norm_blockToeplitz`,
-`TauCeti.isometry_blockToeplitz`).
+For {forward_lean (ns := TauCeti)}`(A : BlockSymbol r)`,
+{forward_lean (ns := TauCeti)}`(TauCeti.blockToeplitz r (A : BlockSymbol r) : BlockHardySpace r →L[ℂ] BlockHardySpace r)`
+compresses
+{forward_lean (ns := TauCeti)}`MeasureTheory.Lp.operatorMultiplication 2 (A : BlockSymbol r)` onto
+{forward_lean (ns := TauCeti)}`blockHardySubmodule r` via
+{forward_lean (ns := TauCeti)}`blockHardyEquiv r`. Its $`(i, j)` block entry is
+{forward_lean (ns := TauCeti)}`toeplitz (blockSymbolEntry r i j A)`
+({forward}`TauCeti.piLpEntry_blockToeplitz`), its matrix in
+{forward_lean (ns := TauCeti)}`blockHardyBasis r` has entries
+$`\langle e_i, \hat{A}(m - n) e_j \rangle`
+({forward}`TauCeti.inner_blockHardyBasis_blockToeplitz_blockHardyBasis`),
+{forward_lean (ns := TauCeti)}`ContinuousLinearMap.adjoint (blockToeplitz r (A : BlockSymbol r)) = blockToeplitz r (star A)`
+({forward}`TauCeti.adjoint_blockToeplitz`), scalar symbols act diagonally
+({forward}`TauCeti.blockToeplitz_smul_one`, {forward}`TauCeti.blockToeplitz_one`,
+{forward}`TauCeti.blockToeplitz_algebraMap`), and
+{forward_lean (ns := TauCeti)}`‖blockToeplitz r A‖ = ‖A‖` ({forward}`TauCeti.norm_blockToeplitz`,
+{forward}`TauCeti.isometry_blockToeplitz`).
 
-Finally, `TauCeti.exists_blockToeplitz_eq_iff_inner_blockHardyBasis_succ` and
-`TauCeti.existsUnique_blockToeplitz_eq_iff_adjoint_comp_comp_eq` prove the **block Brown–Halmos
-theorem**, characterizing block Toeplitz operators by mode-shift invariance
-`(m, n) ↦ (m + 1, n + 1)` on every `(i, j)` block and compression invariance
-`S_r† ∘L T ∘L S_r = T` under the block forward shift.
+Finally, {forward}`TauCeti.exists_blockToeplitz_eq_iff_inner_blockHardyBasis_succ` and
+{forward}`TauCeti.existsUnique_blockToeplitz_eq_iff_adjoint_comp_comp_eq` prove the *block
+Brown–Halmos theorem*, characterizing block Toeplitz operators by mode-shift invariance
+$`(m, n) \mapsto (m + 1, n + 1)` on every $`(i, j)` block and compression invariance
+$`S_r^\dagger \circ T \circ S_r = T` under the block forward shift.
 
-References: A. Brown and P. R. Halmos, *Algebraic properties of Toeplitz operators*, J. Reine Angew.
-Math. 213 (1964), 89–102; A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators* (2nd ed.,
-§2.9); J. B. Conway, *A Course in Functional Analysis* (2nd ed.); E. Park, *Toeplitz operators*.
+References: A. Brown and P. R. Halmos, _Algebraic properties of Toeplitz operators_, J. Reine Angew.
+Math. 213 (1964), 89–102; A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_ (2nd ed.,
+§2.9); J. B. Conway, _A Course in Functional Analysis_ (2nd ed.); E. Park, _Toeplitz operators_.
 -/
 
 public noncomputable section
@@ -42,7 +53,8 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- Block Toeplitz map compressing `Lp.operatorMultiplication 2` onto `BlockHardySpace r`. -/
+/-- Block Toeplitz map compressing {name}`Lp.operatorMultiplication` at exponent $`2` onto
+{lean}`BlockHardySpace r`. -/
 def blockToeplitz (r : ℕ) : BlockSymbol r →L[ℂ] BlockHardySpace r →L[ℂ] BlockHardySpace r :=
   compL ℂ _ _ _ ((blockHardyEquiv r).toLinearIsometry.toContinuousLinearMap ∘L
       (blockHardySubmodule r).orthogonalProjectionOnto) ∘L
@@ -50,7 +62,8 @@ def blockToeplitz (r : ℕ) : BlockSymbol r →L[ℂ] BlockHardySpace r →L[ℂ
       (blockHardyEquiv r).symm.toLinearIsometry.toContinuousLinearMap) ∘L
     Lp.operatorMultiplication 2
 
-/-- Definition of `blockToeplitz r A` as compression of `Lp.operatorMultiplication 2 A`. -/
+/-- Definition of {lean}`blockToeplitz r A` as compression of {lean}`Lp.operatorMultiplication 2 A`.
+-/
 theorem blockToeplitz_apply (r : ℕ) (A : BlockSymbol r) :
     blockToeplitz r A =
       (blockHardyEquiv r).toLinearIsometry.toContinuousLinearMap ∘L
@@ -59,7 +72,8 @@ theorem blockToeplitz_apply (r : ℕ) (A : BlockSymbol r) :
         (blockHardyEquiv r).symm.toLinearIsometry.toContinuousLinearMap := by
   simp only [blockToeplitz, comp_apply, compL_apply, flip_apply, comp_assoc]
 
-/-- Ambient `L²` value of `blockToeplitz r A f` as `starProjection` onto `blockHardySubmodule r`. -/
+/-- Ambient $`L^2` value of {lean}`blockToeplitz r A f` as {name}`starProjection` onto
+{lean}`blockHardySubmodule r`. -/
 theorem coe_blockHardyEquiv_symm_blockToeplitz_apply {r : ℕ} (A : BlockSymbol r)
     (f : BlockHardySpace r) :
     ((blockHardyEquiv r).symm (blockToeplitz r A f) :
@@ -68,20 +82,22 @@ theorem coe_blockHardyEquiv_symm_blockToeplitz_apply {r : ℕ} (A : BlockSymbol 
         (Lp.operatorMultiplication 2 A ((blockHardyEquiv r).symm f)) := by
   simp [blockToeplitz_apply, coe_orthogonalProjectionOnto_apply]
 
-/-- `blockToeplitz r A f = 0` iff `M_A f` lies in `(blockHardySubmodule r)ᗮ`. -/
+/-- {lean}`blockToeplitz r A f = 0` iff $`M_A f` lies in {lean}`(blockHardySubmodule r)ᗮ`. -/
 theorem blockToeplitz_apply_eq_zero_iff {r : ℕ} (A : BlockSymbol r) (f : BlockHardySpace r) :
     blockToeplitz r A f = 0 ↔
       Lp.operatorMultiplication 2 A ((blockHardyEquiv r).symm f) ∈ (blockHardySubmodule r)ᗮ := by
   simp [blockToeplitz_apply, orthogonalProjectionOnto_eq_zero_iff]
 
-/-- Compressing to `BlockHardySpace r` preserves inner products against block Hardy vectors. -/
+/-- Compressing to {lean}`BlockHardySpace r` preserves inner products against block Hardy vectors.
+-/
 theorem inner_blockToeplitz_apply {r : ℕ} (A : BlockSymbol r) (f g : BlockHardySpace r) :
     ⟪f, blockToeplitz r A g⟫_ℂ =
       ⟪((blockHardyEquiv r).symm f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))),
         Lp.operatorMultiplication 2 A ((blockHardyEquiv r).symm g)⟫_ℂ := by
   rw [← (blockHardyEquiv r).symm.inner_map_map, blockToeplitz_apply]; simp
 
-/-- On `single 2 j h`, `Lp.operatorMultiplication 2 A` acts in slot `i` by `blockSymbolEntry`. -/
+/-- On {lean}`(PiLp.single 2 j h : PiLp 2 (fun _ : Fin r ↦ Lp ℂ 2 (haarAddCircle (T := 1))))`,
+{lean}`Lp.operatorMultiplication 2 A` acts in slot {lean}`i` by {name}`blockSymbolEntry`. -/
 theorem piLpEquiv_operatorMultiplication_symm_single {r : ℕ} (A : BlockSymbol r) (i j : Fin r)
     (h : Lp ℂ 2 (haarAddCircle (T := 1))) :
     Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))
@@ -100,13 +116,14 @@ theorem piLpEquiv_operatorMultiplication_symm_single {r : ℕ} (A : BlockSymbol 
       h x • EuclideanSpace.single j (1 : ℂ) := by ext k; simp [EuclideanSpace.single]
   rw [h₁, h₂, h₃, hsingle, h₄]; simp [h₅, mul_comm]
 
-/-- The `(i, j)` block entry of `blockToeplitz r A` is `toeplitz (blockSymbolEntry r i j A)`. -/
+/-- The $`(i, j)` block entry of {lean}`blockToeplitz r A` is
+{lean}`toeplitz (blockSymbolEntry r i j A)`. -/
 @[simp] theorem piLpEntry_blockToeplitz {r : ℕ} (A : BlockSymbol r) (i j : Fin r) :
     (blockToeplitz r A).piLpEntry i j = toeplitz (blockSymbolEntry r i j A) := by
   ext h : 1; simp [piLpEntry_apply, blockToeplitz_apply, coe_blockHardyEquiv_symm_single,
     piLpEquiv_operatorMultiplication_symm_single, toeplitz_apply, Lp.multiplicationOperator_apply]
 
-/-- Coordinatewise action of `blockToeplitz r A` through scalar Toeplitz entry operators. -/
+/-- Coordinatewise action of {lean}`blockToeplitz r A` through scalar Toeplitz entry operators. -/
 theorem blockToeplitz_apply_apply {r : ℕ} (A : BlockSymbol r) (f : BlockHardySpace r) (i : Fin r) :
     blockToeplitz r A f i = ∑ j : Fin r, toeplitz (blockSymbolEntry r i j A) (f j) := by
   simp [apply_eq_sum_piLpEntry (blockToeplitz r A) f i]
@@ -121,7 +138,7 @@ theorem blockToeplitz_apply_of_row_offDiagonal_eq_zero {r : ℕ} (A : BlockSymbo
     simp [h j hji]
   · simp
 
-/-- **Block matrix Fourier-entry formula (operator form).** -/
+/-- *Block matrix Fourier-entry formula (operator form).* -/
 theorem inner_blockHardyBasis_blockToeplitz_blockHardyBasis {r : ℕ} (A : BlockSymbol r)
     (m n : ℕ) (i j : Fin r) :
     ⟪blockHardyBasis r (m, i), blockToeplitz r A (blockHardyBasis r (n, j))⟫_ℂ =
@@ -131,21 +148,22 @@ theorem inner_blockHardyBasis_blockToeplitz_blockHardyBasis {r : ℕ} (A : Block
     piLpEntry_blockToeplitz, inner_hardyBasis_toeplitz_hardyBasis,
     inner_single_fourierCoeff_blockSymbol]
 
-/-- Scalar-entry form of `inner_blockHardyBasis_blockToeplitz_blockHardyBasis`. -/
+/-- Scalar-entry form of {name}`inner_blockHardyBasis_blockToeplitz_blockHardyBasis`. -/
 theorem inner_blockHardyBasis_blockToeplitz_blockHardyBasis_eq_fourierCoeff_blockSymbolEntry {r : ℕ}
     (A : BlockSymbol r) (m n : ℕ) (i j : Fin r) :
     ⟪blockHardyBasis r (m, i), blockToeplitz r A (blockHardyBasis r (n, j))⟫_ℂ =
       AddCircle.fourierCoeff (blockSymbolEntry r i j A) ((m : ℤ) - n) := by
   rw [inner_blockHardyBasis_blockToeplitz_blockHardyBasis, inner_single_fourierCoeff_blockSymbol]
 
-/-- The adjoint of `blockToeplitz r A` is `blockToeplitz r (star A)`. -/
+/-- The adjoint of {lean}`blockToeplitz r A` is {lean}`blockToeplitz r (star A)`. -/
 @[simp] theorem adjoint_blockToeplitz {r : ℕ} (A : BlockSymbol r) :
     adjoint (blockToeplitz r A) = blockToeplitz r (star A) :=
   ((eq_adjoint_iff _ _).2 fun f g ↦ by
     rw [inner_blockToeplitz_apply, ← inner_conj_symm, inner_blockToeplitz_apply, inner_conj_symm,
       ← adjoint_inner_left, Lp.adjoint_operatorMultiplication]).symm
 
-/-- `a • (1 : BlockSymbol r)` acts diagonally via `PiLp.diagStarAlgHom ℂ HardySpace (Fin r)`. -/
+/-- {lean}`a • (1 : BlockSymbol r)` acts diagonally via
+{lean}`PiLp.diagStarAlgHom ℂ HardySpace (Fin r)`. -/
 theorem blockToeplitz_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1))) :
     blockToeplitz r (a • (1 : BlockSymbol r) : BlockSymbol r) =
       PiLp.diagStarAlgHom ℂ HardySpace (Fin r) (toeplitz a) := by
@@ -153,18 +171,18 @@ theorem blockToeplitz_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1)
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [blockSymbolEntry_smul_one, piLpEntry_diagStarAlgHom]; split_ifs <;> simp
 
-/-- `1 : BlockSymbol r` induces the identity operator on `BlockHardySpace r`. -/
+/-- {lean}`1 : BlockSymbol r` induces the identity operator on {lean}`BlockHardySpace r`. -/
 @[simp] theorem blockToeplitz_one (r : ℕ) :
     blockToeplitz r (1 : BlockSymbol r) = ContinuousLinearMap.id ℂ (BlockHardySpace r) := by
   ext f : 1; simp [blockToeplitz_apply]
 
-/-- `algebraMap ℂ (BlockSymbol r) c` acts on `BlockHardySpace r` by scalar multiplication. -/
+/-- $`\operatorname{algebraMap}(c)` acts on {lean}`BlockHardySpace r` by scalar multiplication. -/
 @[simp] theorem blockToeplitz_algebraMap {r : ℕ} (c : ℂ) :
     blockToeplitz r ((algebraMap ℂ (BlockSymbol r) : ℂ →+* BlockSymbol r) c) =
       c • ContinuousLinearMap.id ℂ (BlockHardySpace r) := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, blockToeplitz_one]
 
-/-- The constant identity symbol acts as the identity operator on `BlockHardySpace r`. -/
+/-- The constant identity symbol acts as the identity operator on {lean}`BlockHardySpace r`. -/
 @[simp] theorem blockToeplitz_const_one (r : ℕ) :
     blockToeplitz r (Lp.const ∞ (haarAddCircle (T := 1))
       (1 : EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r))) =
@@ -173,14 +191,14 @@ theorem blockToeplitz_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1)
     (μ := haarAddCircle (T := 1)) (1 : ℂ)
   rw [map_one, map_one] at h; rw [← h, blockToeplitz_one]
 
-/-- The block forward shift `T_{z I}` sends `blockHardyBasis r (n, i)` to `(n + 1, i)`. -/
+/-- The block forward shift $`T_{z I}` sends {lean}`blockHardyBasis r (n, i)` to $`(n + 1, i)`. -/
 theorem blockToeplitz_fourierLp_one_smul_one_blockHardyBasis {r : ℕ} (n : ℕ) (i : Fin r) :
     blockToeplitz r (AddCircle.fourierLp (T := 1) ∞ 1 • (1 : BlockSymbol r) : BlockSymbol r)
       (blockHardyBasis r (n, i)) = blockHardyBasis r (n + 1, i) := by
   rw [blockToeplitz_smul_one, blockHardyBasis_apply, PiLp.diagStarAlgHom_apply_single,
     toeplitz_fourierLp_one_hardyBasis, blockHardyBasis_apply]
 
-/-- The operator norm of `blockToeplitz r A` is at most `‖A‖`. -/
+/-- The operator norm of {lean}`blockToeplitz r A` is at most $`\|A\|`. -/
 theorem norm_blockToeplitz_le {r : ℕ} (A : BlockSymbol r) : ‖blockToeplitz r A‖ ≤ ‖A‖ := by
   rw [blockToeplitz_apply]
   grw [opNorm_comp_le, opNorm_comp_le, opNorm_comp_le, opNorm_comp_le,
@@ -208,12 +226,12 @@ private theorem norm_operatorMultiplication_le_norm_blockToeplitz {r : ℕ} (A :
   rw [hT]; grw [opNorm_comp_le, opNorm_comp_le, LinearIsometry.norm_toContinuousLinearMap_le,
     LinearIsometry.norm_toContinuousLinearMap_le]; simp
 
-/-- **Block symbol norm.** The operator norm of `blockToeplitz r A` equals `‖A‖`. -/
+/-- *Block symbol norm.* The operator norm of {lean}`blockToeplitz r A` equals $`\|A\|`. -/
 @[simp] theorem norm_blockToeplitz {r : ℕ} (A : BlockSymbol r) : ‖blockToeplitz r A‖ = ‖A‖ :=
   le_antisymm (norm_blockToeplitz_le A) <|
     Lp.norm_operatorMultiplication (p := 2) A ▸ norm_operatorMultiplication_le_norm_blockToeplitz A
 
-/-- The block Toeplitz symbol map `blockToeplitz r` is an isometry. -/
+/-- The block Toeplitz symbol map {lean}`blockToeplitz r` is an isometry. -/
 theorem isometry_blockToeplitz (r : ℕ) : Isometry (blockToeplitz r) :=
   AddMonoidHomClass.isometry_of_norm (blockToeplitz r) norm_blockToeplitz
 
@@ -221,8 +239,8 @@ theorem isometry_blockToeplitz (r : ℕ) : Isometry (blockToeplitz r) :=
 theorem blockToeplitz_injective (r : ℕ) : Function.Injective (blockToeplitz r) :=
   (isometry_blockToeplitz r).injective
 
-/-- `T` is a block Toeplitz operator iff its matrix in `blockHardyBasis r` is invariant under
-`(m, n) ↦ (m + 1, n + 1)` on every `(i, j)` block. -/
+/-- {lean}`T` is a block Toeplitz operator iff its matrix in {lean}`blockHardyBasis r` is invariant
+under $`(m, n) \mapsto (m + 1, n + 1)` on every $`(i, j)` block. -/
 theorem exists_blockToeplitz_eq_iff_inner_blockHardyBasis_succ {r : ℕ}
     (T : BlockHardySpace r →L[ℂ] BlockHardySpace r) :
     (∃ A : BlockSymbol r, blockToeplitz r A = T) ↔
@@ -240,8 +258,9 @@ theorem exists_blockToeplitz_eq_iff_inner_blockHardyBasis_succ {r : ℕ}
     ext f i : 2; rw [blockToeplitz_apply_apply, apply_eq_sum_piLpEntry]
     exact Finset.sum_congr rfl fun j _ ↦ by rw [blockSymbolEntry_sum_blockSymbolSingle, ha i j]
 
-/-- **Block Brown–Halmos theorem.** `T = blockToeplitz r A` for a unique `A : BlockSymbol r` iff
-`S_r† ∘L T ∘L S_r = T`, where `S_r` is the block forward shift. -/
+/-- *Block Brown–Halmos theorem.* $`T = \operatorname{blockToeplitz}(r, A)` for a unique
+{forward_lean (ns := TauCeti)}`(A : BlockSymbol r)` iff $`S_r^\dagger \circ T \circ S_r = T`, where
+$`S_r` is the block forward shift. -/
 theorem existsUnique_blockToeplitz_eq_iff_adjoint_comp_comp_eq {r : ℕ}
     (T : BlockHardySpace r →L[ℂ] BlockHardySpace r) :
     (∃! A : BlockSymbol r, blockToeplitz r A = T) ↔

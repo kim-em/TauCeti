@@ -9,13 +9,15 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
+set_option doc.verso true
+
 /-!
 # Mean squares of finite exponential sums
 
 Separate the diagonal of the integrated square from the boundary terms. For distinct
 frequencies the latter are two evaluations of the same off-diagonal Hilbert form, with
 unit-modulus phases applied to the coefficients. This is the identity used in the proof of
-Corollary 2 of Montgomery and Vaughan, *Hilbert's inequality* (1974).
+Corollary 2 of Montgomery and Vaughan, _Hilbert's inequality_ (1974).
 -/
 
 public section
@@ -26,8 +28,9 @@ open scoped ComplexConjugate
 namespace TauCeti
 
 /-- The diagonal of the integrated squared modulus of a finite exponential sum is
-`(b - a) ∑ ‖cᵢ‖²`. The off-diagonal is the difference of the Hilbert forms at `b` and `a`,
-with the coefficients given the phases `exp(i t λᵢ)`, divided by `i`. The integral is oriented. -/
+$`(b - a) \sum_i \|c_i\|^2`. The off-diagonal is the difference of the Hilbert forms at {lean}`b`
+and {lean}`a`, with the coefficients given the phases $`\exp(i t \lambda_i)`, divided by $`i`. The
+integral is oriented. -/
 theorem ofReal_intervalIntegral_norm_sum_mul_exp_sq {ι : Type*} [DecidableEq ι]
     (s : Finset ι) (c : ι → ℂ) (ν : ι → ℝ) (hν : Set.InjOn ν s) (a b : ℝ) :
     let H (t : ℝ) := ∑ i ∈ s, ∑ j ∈ s.erase i,

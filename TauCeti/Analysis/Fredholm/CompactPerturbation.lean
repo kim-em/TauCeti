@@ -14,86 +14,92 @@ import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact perturbations of Fredholm operators and Atkinson's theorem
 
 A continuous linear map between Banach spaces is Fredholm exactly when it is invertible modulo
 compact operators (Atkinson's theorem). Consequently a compact perturbation of a Fredholm operator
-is Fredholm, with the same index. This is the last of the three classical stability statements
-for the Fredholm index, after finite-rank perturbations (`TauCeti.Analysis.Fredholm.FiniteRank`)
-and small perturbations (`TauCeti.Analysis.Fredholm.SmallPerturbation`). The parametrix form is
-the one used for elliptic operators, whose parametrices invert them modulo compact remainders.
+is Fredholm, with the same index. This is the last of the three classical stability statements for
+the Fredholm index, after finite-rank perturbations
+({module -checked}`TauCeti.Analysis.Fredholm.FiniteRank`) and small perturbations
+({module}`TauCeti.Analysis.Fredholm.SmallPerturbation`). The parametrix form is the one used for
+elliptic operators, whose parametrices invert them modulo compact remainders.
 
 The starting point is the Riesz--Schauder theory of
-`TauCeti.Analysis.Normed.Operator.Compact.RieszTheory`: for a compact operator `K` the kernel of
-`1 - K` is finite dimensional and its cokernel is finite dimensional, so `1 - K` is Fredholm.
+{module}`TauCeti.Analysis.Normed.Operator.Compact.RieszTheory`: for a compact operator $`K` the
+kernel of $`1 - K` is finite dimensional and its cokernel is finite dimensional, so $`1 - K` is
+Fredholm.
 
-The two sides of a parametrix `S` of `T` are used separately. If `S ∘ T - 1` is compact, the
-identity `x = S (T x) - (S ∘ T - 1) x` is an estimate `‖x‖ ≤ ‖S‖ ‖T x‖ + ‖K x‖` with compact
-error, so `T` has finite-dimensional kernel. The same identity makes a bounded sequence with
-convergent `T`-images converge along a subsequence, so `T` has closed range, with no completeness
-assumption. If `T ∘ S - 1` is compact, the range of `T` contains the range of the Fredholm operator
-`T ∘ S`, so it has finite codimension. Conversely, a continuous quasi-inverse of a Fredholm
-operator inverts it modulo finite-rank, hence compact, operators. A parametrix of `T` is also a
-parametrix of `T + C` for `C` compact, which gives the perturbation statement.
+The two sides of a parametrix $`S` of $`T` are used separately. If $`S \circ T - 1` is compact, the
+identity $`x = S(T(x)) - (S \circ T - 1)(x)` is an estimate $`\|x\| \le \|S\| \|T x\| + \|K x\|`
+with compact error, so $`T` has finite-dimensional kernel. The same identity makes a bounded
+sequence with convergent $`T`-images converge along a subsequence, so $`T` has closed range, with no
+completeness assumption. If $`T \circ S - 1` is compact, the range of $`T` contains the range of the
+Fredholm operator $`T \circ S`, so it has finite codimension. Conversely, a continuous quasi-inverse
+of a Fredholm operator inverts it modulo finite-rank, hence compact, operators. A parametrix of $`T`
+is also a parametrix of $`T + C` for $`C` compact, which gives the perturbation statement.
 
 The index statement is then a connectedness argument rather than a new computation: the family
-`c ↦ T + c • C` is a continuous family of Fredholm operators over the preconnected parameter space
-`𝕜`, so the local constancy of the index proved in `TauCeti.Analysis.Fredholm.ContinuousFamily`
-forces the values at `c = 0` and `c = 1` to agree. Additivity of the index under composition
-then shows that a parametrix of `T` has index `-index T`.
+$`c \mapsto T + c \cdot C` is a continuous family of Fredholm operators over the preconnected
+parameter space $`\mathbb{k}`, so the local constancy of the index proved in
+{module}`TauCeti.Analysis.Fredholm.ContinuousFamily` forces the values at $`c = 0` and $`c = 1` to
+agree. Additivity of the index under composition then shows that a parametrix of $`T` has index
+$`-\operatorname{index}(T)`.
 
 ## Main declarations
 
-* `TauCeti.isFredholm_one_sub` and `TauCeti.isFredholm_one_add`: `1 - K` and `1 + K` are Fredholm
-  for `K` compact.
-* `ContinuousLinearMap.finiteDimensional_ker_of_isCompactOperator_comp_sub_one` and
-  `ContinuousLinearMap.isClosed_range_of_isCompactOperator_comp_sub_one`: an operator with a
-  left parametrix modulo compact operators has finite-dimensional kernel and closed range.
-* `ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`: an operator with a right
-  parametrix modulo compact operators has finite-codimensional range.
-* `ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add` and
-  `ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add`: an operator that a right parametrix
-  inverts only up to a compact operator plus an operator of norm less than one has a right
-  parametrix modulo compact operators, hence finite-codimensional range, as for parametrices
+* {forward}`TauCeti.isFredholm_one_sub` and {forward}`TauCeti.isFredholm_one_add`: $`1 - K` and
+  $`1 + K` are Fredholm for $`K` compact.
+* {forward}`ContinuousLinearMap.finiteDimensional_ker_of_isCompactOperator_comp_sub_one` and
+  {forward}`ContinuousLinearMap.isClosed_range_of_isCompactOperator_comp_sub_one`: an operator with
+  a left parametrix modulo compact operators has finite-dimensional kernel and closed range.
+* {forward}`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`: an operator with a
+  right parametrix modulo compact operators has finite-codimensional range.
+* {forward}`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add` and
+  {forward}`ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add`: an operator that a right
+  parametrix inverts only up to a compact operator plus an operator of norm less than one has a
+  right parametrix modulo compact operators, hence finite-codimensional range, as for parametrices
   spliced from inverses of approximate models; likewise on the left
-  (`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add_left`,
-  `ContinuousLinearMap.finiteDimensional_ker_of_comp_eq_one_add_add`), and an operator with both
-  is Fredholm (`ContinuousLinearMap.IsFredholm.of_comp_eq_one_add_add`).
-* `ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`,
-  `ContinuousLinearMap.IsFredholm.exists_isCompactOperator_comp_sub_one` and
-  `TauCeti.isFredholm_iff_exists_isCompactOperator_comp_sub_one`: Atkinson's theorem.
-* `ContinuousLinearMap.IsFredholm.add_of_isCompactOperator`,
-  `ContinuousLinearMap.IsFredholm.of_isCompactOperator_sub`: a compact perturbation of a Fredholm
-  operator is Fredholm.
-* `ContinuousLinearMap.IsInvertible.isInvertible_add_of_isCompactOperator_of_injective`: an
+  ({forward}`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add_left`,
+  {forward}`ContinuousLinearMap.finiteDimensional_ker_of_comp_eq_one_add_add`), and an operator with
+  both is Fredholm ({forward}`ContinuousLinearMap.IsFredholm.of_comp_eq_one_add_add`).
+* {forward}`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`,
+  {forward}`ContinuousLinearMap.IsFredholm.exists_isCompactOperator_comp_sub_one` and
+  {forward}`TauCeti.isFredholm_iff_exists_isCompactOperator_comp_sub_one`: Atkinson's theorem.
+* {forward}`ContinuousLinearMap.IsFredholm.add_of_isCompactOperator`,
+  {forward}`ContinuousLinearMap.IsFredholm.of_isCompactOperator_sub`: a compact perturbation of a
+  Fredholm operator is Fredholm.
+* {forward}`ContinuousLinearMap.IsInvertible.isInvertible_add_of_isCompactOperator_of_injective`: an
   injective compact perturbation of an invertible operator between Banach spaces is invertible.
-* `ContinuousLinearMap.index_add_of_isCompactOperator`: a compact perturbation leaves the
+* {forward}`ContinuousLinearMap.index_add_of_isCompactOperator`: a compact perturbation leaves the
   index unchanged.
-* `ContinuousLinearMap.index_one_sub_eq_zero` and
-  `ContinuousLinearMap.index_one_add_eq_zero`: `1 - K` and `1 + K` have index `0` for `K`
-  compact.
-* `ContinuousLinearMap.index_eq_neg_of_isCompactOperator_comp_sub_one`: a parametrix modulo
+* {forward}`ContinuousLinearMap.index_one_sub_eq_zero` and
+  {forward}`ContinuousLinearMap.index_one_add_eq_zero`: $`1 - K` and $`1 + K` have index $`0` for
+  $`K` compact.
+* {forward}`ContinuousLinearMap.index_eq_neg_of_isCompactOperator_comp_sub_one`: a parametrix modulo
   compact operators has the opposite index.
-* `ContinuousLinearMap.IsFredholm.exists_isInvertible_sub_isCompactOperator_of_index_eq_zero`: an
-  index-zero Fredholm operator has an invertible compact perturbation.
-* `ContinuousLinearMap.IsFredholm.joinedIn_of_isCompactOperator_sub`: an affine compact
+* {forward}`ContinuousLinearMap.IsFredholm.exists_isInvertible_sub_isCompactOperator_of_index_eq_zero`:
+  an index-zero Fredholm operator has an invertible compact perturbation.
+* {forward}`ContinuousLinearMap.IsFredholm.joinedIn_of_isCompactOperator_sub`: an affine compact
   perturbation stays in the Fredholm locus.
 
 The finite-defect completion and affine path are adapted from
 [AtiyahSinger/Analysis/FredholmPaths.lean][fredholm-paths] in Lean-Atiyah-Singer.
 They are supplementary analytic steps for the Fredholm path argument of Lawson--Michelsohn,
-*Spin Geometry*, III §7, Lemmas 7.6--7.7, p. 203.
+_Spin Geometry_, III §7, Lemmas 7.6--7.7, p. 203.
 
 ## References
 
-* F. V. Atkinson, *The normal solubility of linear equations in normed spaces*, Mat. Sbornik
+* F. V. Atkinson, _The normal solubility of linear equations in normed spaces_, Mat. Sbornik
   N.S. 28 (70) (1951), 3--14.
-* J. B. Conway, *A Course in Functional Analysis*, Chapter XI.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix A.1, whose
+* J. B. Conway, _A Course in Functional Analysis_, Chapter XI.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix A.1, whose
   conventions for Fredholm operators are followed here.
-* H. B. Lawson, Jr., and M.-L. Michelsohn, *Spin Geometry*, Princeton Mathematical Series 38,
+* H. B. Lawson, Jr., and M.-L. Michelsohn, _Spin Geometry_, Princeton Mathematical Series 38,
   Princeton University Press, 1989, Chapter III, §7, Lemmas 7.6--7.7, p. 203,
   [DOI](https://doi.org/10.1515/9781400883912).
 
@@ -110,14 +116,14 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Riesz--Schauder**: a compact perturbation of the identity is a Fredholm operator. -/
+/-- *Riesz--Schauder*: a compact perturbation of the identity is a Fredholm operator. -/
 theorem isFredholm_one_sub {K : E →L[𝕜] E} (hK : IsCompactOperator K) :
     ContinuousLinearMap.IsFredholm (1 - K : E →L[𝕜] E) :=
   ContinuousLinearMap.IsFredholm.of_finite_ker_coker _
     hK.finiteDimensional_ker_one_sub
     (IsCompactOperator.finiteDimensional_quotient_range_one_sub hK)
 
-/-- **Riesz--Schauder**, in the form in which compact perturbations of the identity arise below. -/
+/-- *Riesz--Schauder*, in the form in which compact perturbations of the identity arise below. -/
 theorem isFredholm_one_add {K : E →L[𝕜] E} (hK : IsCompactOperator K) :
     ContinuousLinearMap.IsFredholm (1 + K : E →L[𝕜] E) := by
   have hneg : IsCompactOperator (-K : E →L[𝕜] E) := by
@@ -129,9 +135,9 @@ theorem isFredholm_one_add {K : E →L[𝕜] E} (hK : IsCompactOperator K) :
 variable {T C : E →L[𝕜] F} {S : F →L[𝕜] E}
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace E] [CompleteSpace F] in
-/-- An operator with a left parametrix modulo compact operators has finite-dimensional kernel:
-if `S ∘ T - 1` is compact then `ker T` is finite dimensional. No completeness of `E` or `F` is
-needed. -/
+/-- An operator with a left parametrix modulo compact operators has finite-dimensional kernel: if
+$`S \circ T - 1` is compact then $`\ker T` is finite dimensional. No completeness of {lean}`E` or
+{lean}`F` is needed. -/
 theorem _root_.ContinuousLinearMap.finiteDimensional_ker_of_isCompactOperator_comp_sub_one
     (T : E →L[𝕜] F) {S : F →L[𝕜] E} (hST : IsCompactOperator (S.comp T - 1 : E →L[𝕜] E)) :
     FiniteDimensional 𝕜 T.ker :=
@@ -139,8 +145,9 @@ theorem _root_.ContinuousLinearMap.finiteDimensional_ker_of_isCompactOperator_co
     (T.norm_le_opNorm_mul_norm_add_norm_comp_sub_one S)
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace 𝕜] [CompleteSpace E] [CompleteSpace F] in
-/-- An operator with a left parametrix modulo compact operators has closed range: if `S ∘ T - 1`
-is compact then `range T` is closed. No completeness of `E`, `F` or the scalar field is needed. -/
+/-- An operator with a left parametrix modulo compact operators has closed range: if
+$`S \circ T - 1` is compact then {lean}`T.range` is closed. No completeness of {lean}`E`, {lean}`F`
+or the scalar field is needed. -/
 theorem _root_.ContinuousLinearMap.isClosed_range_of_isCompactOperator_comp_sub_one
     (T : E →L[𝕜] F) {S : F →L[𝕜] E} (hST : IsCompactOperator (S.comp T - 1 : E →L[𝕜] E)) :
     IsClosed (T.range : Set F) :=
@@ -151,9 +158,9 @@ theorem _root_.ContinuousLinearMap.isClosed_range_of_isCompactOperator_comp_sub_
     simpa using ((S.continuous.tendsto y).comp (hTv.comp hψ.tendsto_atTop)).sub hz
 
 omit [CompleteSpace E] in
-/-- An operator with a right parametrix modulo compact operators has finite-codimensional range:
-if `T ∘ S - 1` is compact then `F ⧸ range T` is finite dimensional. Between Banach spaces the
-range is then closed by `ContinuousLinearMap.isClosed_range_of_finite_coker`. -/
+/-- An operator with a right parametrix modulo compact operators has finite-codimensional range: if
+$`T \circ S - 1` is compact then {lean}`F ⧸ T.range` is finite dimensional. Between Banach spaces
+the range is then closed by {name}`ContinuousLinearMap.isClosed_range_of_finite_coker`. -/
 theorem _root_.ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one
     (T : E →L[𝕜] F) {S : F →L[𝕜] E} (hTS : IsCompactOperator (T.comp S - 1 : F →L[𝕜] F)) :
     T.range.CoFG := by
@@ -168,8 +175,9 @@ theorem _root_.ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace 𝕜] [CompleteSpace E] in
 /-- A right parametrix modulo a compact operator and an operator of norm less than one yields a
-right parametrix modulo compact operators: if `T ∘ S = 1 + K + R` with `K` compact and `‖R‖ < 1`,
-then `S (1 + R)⁻¹` is a right parametrix of `T` modulo the compact operator `K (1 + R)⁻¹`. -/
+right parametrix modulo compact operators: if $`T \circ S = 1 + K + R` with {lean}`K` compact and
+$`\|R\| < 1`, then $`S (1 + R)^{-1}` is a right parametrix of {lean}`T` modulo the compact operator
+$`K (1 + R)^{-1}`. -/
 theorem _root_.ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add
     (T : E →L[𝕜] F) {S : F →L[𝕜] E} {K R : F →L[𝕜] F} (hTS : T.comp S = 1 + K + R)
     (hK : IsCompactOperator K) (hR : ‖R‖ < 1) :
@@ -186,9 +194,9 @@ theorem _root_.ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp
 
 omit [CompleteSpace E] in
 /-- An operator with a right parametrix modulo a compact operator and an operator of norm less than
-one has finite-codimensional range: if `T ∘ S = 1 + K + R` with `K` compact and `‖R‖ < 1`, then
-`T` has a right parametrix modulo compact operators
-(`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add`). -/
+one has finite-codimensional range: if $`T \circ S = 1 + K + R` with {lean}`K` compact and
+$`\|R\| < 1`, then {lean}`T` has a right parametrix modulo compact operators
+({name}`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add`). -/
 theorem _root_.ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add (T : E →L[𝕜] F)
     {S : F →L[𝕜] E} {K R : F →L[𝕜] F} (hTS : T.comp S = 1 + K + R) (hK : IsCompactOperator K)
     (hR : ‖R‖ < 1) : T.range.CoFG :=
@@ -196,9 +204,10 @@ theorem _root_.ContinuousLinearMap.cofg_range_of_comp_eq_one_add_add (T : E →L
   T.cofg_range_of_isCompactOperator_comp_sub_one hS'
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace 𝕜] [CompleteSpace F] in
-/-- A left parametrix modulo a compact operator and an operator of norm less than one yields a
-left parametrix modulo compact operators: if `S ∘ T = 1 + K + R` with `K` compact and `‖R‖ < 1`,
-then `(1 + R)⁻¹ S` is a left parametrix of `T` modulo the compact operator `(1 + R)⁻¹ K`. -/
+/-- A left parametrix modulo a compact operator and an operator of norm less than one yields a left
+parametrix modulo compact operators: if $`S \circ T = 1 + K + R` with {lean}`K` compact and
+$`\|R\| < 1`, then $`(1 + R)^{-1} S` is a left parametrix of {lean}`T` modulo the compact operator
+$`(1 + R)^{-1} K`. -/
 theorem _root_.ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add_left
     (T : E →L[𝕜] F) {S : F →L[𝕜] E} {K R : E →L[𝕜] E} (hST : S.comp T = 1 + K + R)
     (hK : IsCompactOperator K) (hR : ‖R‖ < 1) :
@@ -215,16 +224,16 @@ theorem _root_.ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace F] in
 /-- An operator with a left parametrix modulo a compact operator and an operator of norm less than
-one has finite-dimensional kernel: if `S ∘ T = 1 + K + R` with `K` compact and `‖R‖ < 1`, then `T`
-has a left parametrix modulo compact operators
-(`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add_left`). -/
+one has finite-dimensional kernel: if $`S \circ T = 1 + K + R` with {lean}`K` compact and
+$`\|R\| < 1`, then {lean}`T` has a left parametrix modulo compact operators
+({name}`ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add_left`). -/
 theorem _root_.ContinuousLinearMap.finiteDimensional_ker_of_comp_eq_one_add_add (T : E →L[𝕜] F)
     {S : F →L[𝕜] E} {K R : E →L[𝕜] E} (hST : S.comp T = 1 + K + R) (hK : IsCompactOperator K)
     (hR : ‖R‖ < 1) : FiniteDimensional 𝕜 T.ker :=
   have ⟨_, hS'⟩ := T.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add_left hST hK hR
   T.finiteDimensional_ker_of_isCompactOperator_comp_sub_one hS'
 
-/-- **Atkinson's theorem**, parametrix direction: an operator between Banach spaces with a
+/-- *Atkinson's theorem*, parametrix direction: an operator between Banach spaces with a
 two-sided parametrix modulo compact operators is Fredholm. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one
     (hST : IsCompactOperator (S.comp T - 1 : E →L[𝕜] E))
@@ -234,11 +243,11 @@ theorem _root_.ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one
     (T.finiteDimensional_ker_of_isCompactOperator_comp_sub_one hST)
     (T.cofg_range_of_isCompactOperator_comp_sub_one hTS)
 
-/-- **Atkinson's theorem up to small errors**: an operator between Banach spaces that an operator
-`S` inverts on both sides up to a compact operator plus an operator of norm less than one is
-Fredholm: if `S ∘ T = 1 + K + R` and `T ∘ S = 1 + K' + R'` with `K`, `K'` compact and
-`‖R‖, ‖R'‖ < 1`. This is the form taken by parametrices spliced from inverses of models that
-approximate `T` only up to a small error. -/
+/-- *Atkinson's theorem up to small errors*: an operator between Banach spaces that an operator
+{lean}`S` inverts on both sides up to a compact operator plus an operator of norm less than one is
+Fredholm: if $`S \circ T = 1 + K + R` and $`T \circ S = 1 + K' + R'` with {lean}`K`, {lean}`K'`
+compact and $`\|R\|, \|R'\| < 1`. This is the form taken by parametrices spliced from inverses of
+models that approximate {lean}`T` only up to a small error. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.of_comp_eq_one_add_add {K R : E →L[𝕜] E}
     {K' R' : F →L[𝕜] F} (hST : S.comp T = 1 + K + R) (hK : IsCompactOperator K) (hR : ‖R‖ < 1)
     (hTS : T.comp S = 1 + K' + R') (hK' : IsCompactOperator K') (hR' : ‖R'‖ < 1) :
@@ -266,7 +275,7 @@ theorem _root_.ContinuousLinearMap.IsFredholm.exists_isCompactOperator_comp_sub_
       ContinuousLinearMap.toLinearMap_one, Module.End.one_eq_id] using
       LinearMap.FiniteRangeSetoid.equiv_iff_hasFiniteRange.mp hS.2
 
-/-- **Atkinson's theorem**: an operator between Banach spaces is Fredholm if and only if it is
+/-- *Atkinson's theorem*: an operator between Banach spaces is Fredholm if and only if it is
 invertible modulo compact operators. -/
 theorem isFredholm_iff_exists_isCompactOperator_comp_sub_one :
     ContinuousLinearMap.IsFredholm T ↔ ∃ S : F →L[𝕜] E,
@@ -276,7 +285,7 @@ theorem isFredholm_iff_exists_isCompactOperator_comp_sub_one :
     fun ⟨_, hST, hTS⟩ ↦ .of_isCompactOperator_comp_sub_one hST hTS⟩
 
 /-- A compact perturbation of a Fredholm operator between Banach spaces is Fredholm: a
-parametrix of `T` modulo compact operators is also one of `T + C`. -/
+parametrix of {lean}`T` modulo compact operators is also one of $`T + C`. -/
 theorem _root_.ContinuousLinearMap.IsFredholm.add_of_isCompactOperator
     (hT : ContinuousLinearMap.IsFredholm T) (hC : IsCompactOperator C) :
     ContinuousLinearMap.IsFredholm (T + C) := by
@@ -294,7 +303,7 @@ theorem _root_.ContinuousLinearMap.IsFredholm.add_of_isCompactOperator
     exact hTS.add (hC.comp_clm S)
 
 /-- An operator differing by a compact operator from a Fredholm operator between Banach spaces is
-Fredholm: `C = T + (C - T)` (`ContinuousLinearMap.IsFredholm.add_of_isCompactOperator`). -/
+Fredholm: $`C = T + (C - T)` ({name}`ContinuousLinearMap.IsFredholm.add_of_isCompactOperator`). -/
 theorem _root_.ContinuousLinearMap.IsFredholm.of_isCompactOperator_sub
     (hT : ContinuousLinearMap.IsFredholm T) (hC : IsCompactOperator ⇑(C - T)) :
     ContinuousLinearMap.IsFredholm C := by
@@ -302,9 +311,9 @@ theorem _root_.ContinuousLinearMap.IsFredholm.of_isCompactOperator_sub
 
 /-- A compact perturbation leaves the Fredholm index unchanged.
 
-The scalar family `c ↦ T + c • C` is a continuous family of Fredholm operators over the
-preconnected parameter space `𝕜`, so its index is constant; comparing `c = 0` with `c = 1` gives
-the claim. -/
+The scalar family $`c \mapsto T + c \cdot C` is a continuous family of Fredholm operators over the
+preconnected parameter space {lean}`𝕜`, so its index is constant; comparing $`c = 0` with $`c = 1`
+gives the claim. -/
 theorem _root_.ContinuousLinearMap.index_add_of_isCompactOperator
     (hT : ContinuousLinearMap.IsFredholm T)
     (hC : IsCompactOperator C) : ContinuousLinearMap.index (T + C) = ContinuousLinearMap.index T :=
@@ -317,7 +326,7 @@ theorem _root_.ContinuousLinearMap.index_add_of_isCompactOperator
     hT.add_of_isCompactOperator (by simpa using hC.smul c)
   simpa using Continuous.index_eq_of_preconnectedSpace hcont hfred 1 0
 
-/-- A compact perturbation of the identity has index `0`. -/
+/-- A compact perturbation of the identity has index $`0`. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.index_one_sub_eq_zero {K : E →L[𝕜] E} (hK : IsCompactOperator K)
     :
@@ -330,7 +339,7 @@ theorem _root_.ContinuousLinearMap.index_one_sub_eq_zero {K : E →L[𝕜] E} (h
   rw [hrw, ContinuousLinearMap.index_add_of_isCompactOperator .id hneg,
     ContinuousLinearMap.index_id]
 
-/-- A compact perturbation of the identity has index `0`, in additive form. -/
+/-- A compact perturbation of the identity has index $`0`, in additive form. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.index_one_add_eq_zero {K : E →L[𝕜] E} (hK : IsCompactOperator K)
     :
@@ -338,8 +347,9 @@ theorem _root_.ContinuousLinearMap.index_one_add_eq_zero {K : E →L[𝕜] E} (h
   have hrw : (1 + K : E →L[𝕜] E) = ContinuousLinearMap.id 𝕜 E + K := rfl
   rw [hrw, ContinuousLinearMap.index_add_of_isCompactOperator .id hK, ContinuousLinearMap.index_id]
 
-/-- A parametrix modulo compact operators of a Fredholm operator has the opposite index:
-if `S ∘ T - 1` and `T ∘ S - 1` are compact then `index S = -index T`. -/
+/-- A parametrix modulo compact operators of a Fredholm operator has the opposite index: if
+$`S \circ T - 1` and $`T \circ S - 1` are compact then
+$`\operatorname{index}(S) = -\operatorname{index}(T)`. -/
 theorem _root_.ContinuousLinearMap.index_eq_neg_of_isCompactOperator_comp_sub_one
     (hST : IsCompactOperator (S.comp T - 1 : E →L[𝕜] E))
     (hTS : IsCompactOperator (T.comp S - 1 : F →L[𝕜] F)) :

@@ -9,53 +9,60 @@ public import TauCeti.Analysis.Fredholm.Adjoint
 public import Mathlib.Topology.Algebra.Module.Complement
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility conditions for Fredholm operators
 
-For a continuous linear map `T : E → F` between Hilbert spaces with closed range, the equation
-`T x = y` is solvable exactly when `y` is orthogonal to the kernel of the adjoint `T†`. If
-`z₁, …, z_m` is a basis of `ker T†`, the solvability conditions are the `m` equations
-`⟪zᵢ, y⟫ = 0`: these compatibility functionals are continuous and linearly independent (by
-`LinearIndependent.innerSL` of the module `TauCeti.Analysis.InnerProductSpace.Dual`, applied to
-the basis), and their number `m` is the dimension of `ker T†`, which is isomorphic to the
-cokernel of `T`. That no family of fewer than `dim coker T` linear functionals, continuous or not,
-has the range of `T` as its common kernel is the general codimension count of the module
-`TauCeti.LinearAlgebra.Dual.Codimension`.
+For a continuous linear map $`T : E \to F` between Hilbert spaces with closed range, the equation
+$`T(x) = y` is solvable exactly when $`y` is orthogonal to the kernel of the adjoint $`T^\dagger`.
+If $`z_1, \ldots, z_m` is a basis of $`\ker T^\dagger`, the solvability conditions are the $`m`
+equations $`\langle z_i, y \rangle = 0`: these compatibility functionals are continuous and linearly
+independent (by
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Dual")}`LinearIndependent.innerSL` of the module
+{module -checked}`TauCeti.Analysis.InnerProductSpace.Dual`, applied to the basis), and their number
+$`m` is the dimension of $`\ker T^\dagger`, which is isomorphic to the cokernel of $`T`. That no
+family of fewer than $`\dim \operatorname{coker} T` linear functionals, continuous or not, has the
+range of $`T` as its common kernel is the general codimension count of the module
+{module -checked}`TauCeti.LinearAlgebra.Dual.Codimension`.
 
-For a Fredholm operator of index zero this gives the **Fredholm alternative** in its quantitative
-form: either `T` is bijective, or `T` has a nonzero kernel and `T x = y` is solvable exactly when
-`y` satisfies `dim ker T` independent compatibility conditions `⟪zᵢ, y⟫ = 0`, with `zᵢ` running
-over a basis of `ker T†`.
+For a Fredholm operator of index zero this gives the *Fredholm alternative* in its quantitative
+form: either $`T` is bijective, or $`T` has a nonzero kernel and $`T(x) = y` is solvable exactly
+when $`y` satisfies $`\dim \ker T` independent compatibility conditions
+$`\langle z_i, y \rangle = 0`, with $`z_i` running over a basis of $`\ker T^\dagger`.
 
-Outside Hilbert spaces the compatibility conditions come from a pairing: for a closed subspace `R`
-of a topological vector space `Y`, a semilinear pairing `B : Z → (Y →L 𝕜)`, a linear map
-`D : Z →ₗ Y` with dense range and a finite-dimensional `K ⊆ Z` on which `B v (D v) = 0` only for
-`v = 0`, if the elements `D z` satisfying the conditions `B v (D z) = 0`, `v ∈ K`, lie in `R`, then
-so does every `y ∈ Y` satisfying them. The proof projects `Y` onto the common kernel of the
-conditions along `D K`, and uses density. When `R` is exactly the common kernel it has codimension
-`dim K`. This is how the cokernel of an elliptic operator on a compact manifold is identified with
-the kernel of its formal adjoint, with `D` the inclusion of smooth sections.
+Outside Hilbert spaces the compatibility conditions come from a pairing: for a closed subspace $`R`
+of a topological vector space $`Y`, a semilinear pairing $`B : Z \to (Y \to L \mathbb{k})`, a linear
+map $`D : Z \to Y` with dense range and a finite-dimensional $`K \subseteq Z` on which
+$`B(v, D(v)) = 0` only for $`v = 0`, if the elements $`D(z)` satisfying the conditions
+$`B(v, D(z)) = 0`, $`v \in K`, lie in $`R`, then so does every $`y \in Y` satisfying them. The proof
+projects $`Y` onto the common kernel of the conditions along $`D(K)`, and uses density. When $`R` is
+exactly the common kernel it has codimension $`\dim K`. This is how the cokernel of an elliptic
+operator on a compact manifold is identified with the kernel of its formal adjoint, with $`D` the
+inclusion of smooth sections.
 
 ## Main results
 
-* `ContinuousLinearMap.mem_range_iff_forall_mem_ker_adjoint_inner_eq_zero`: for closed range,
-  `y ∈ range T` exactly when `⟪z, y⟫ = 0` for every `z ∈ ker T†`.
-* `ContinuousLinearMap.mem_range_iff_forall_inner_basis_eq_zero` and
-  `ContinuousLinearMap.iInf_ker_innerSL_basis_eq_range`: it suffices to test `z` against a basis
-  of `ker T†`.
-* `ContinuousLinearMap.IsFredholm.bijective_or_exists_basis_of_index_eq_zero`: the Fredholm
-  alternative for operators of index zero, with `dim ker T` compatibility conditions.
-* `TauCeti.mem_of_forall_apply_eq_zero_of_denseRange`: compatibility conditions given by a
+* {forward}`ContinuousLinearMap.mem_range_iff_forall_mem_ker_adjoint_inner_eq_zero`: for closed
+  range, $`y \in \operatorname{range} T` exactly when $`\langle z, y \rangle = 0` for every
+  $`z \in \ker T^\dagger`.
+* {forward}`ContinuousLinearMap.mem_range_iff_forall_inner_basis_eq_zero` and
+  {forward}`ContinuousLinearMap.iInf_ker_innerSL_basis_eq_range`: it suffices to test $`z` against a
+  basis of $`\ker T^\dagger`.
+* {forward}`ContinuousLinearMap.IsFredholm.bijective_or_exists_basis_of_index_eq_zero`: the Fredholm
+  alternative for operators of index zero, with $`\dim \ker T` compatibility conditions.
+* {forward}`TauCeti.mem_of_forall_apply_eq_zero_of_denseRange`: compatibility conditions given by a
   pairing, checked on a dense subspace.
-* `TauCeti.finrank_quotient_eq_finrank_of_forall_mem_iff`: a subspace cut out by the pairings with
-  `K` has codimension `dim K`.
-* `TauCeti.isTopCompl_map_iInf_ker`: the image `D K` and the common kernel of the pairings with `K`
-  are topological complements.
+* {forward}`TauCeti.finrank_quotient_eq_finrank_of_forall_mem_iff`: a subspace cut out by the
+  pairings with $`K` has codimension $`\dim K`.
+* {forward}`TauCeti.isTopCompl_map_iInf_ker`: the image $`D(K)` and the common kernel of the
+  pairings with $`K` are topological complements.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 2.19 (closed ranges are orthogonal to adjoint kernels) and Theorem 6.6 (the Fredholm
   alternative).
 -/
@@ -71,15 +78,15 @@ variable {𝕜 E F ι : Type*} [RCLike 𝕜]
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 variable [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Compatibility conditions.** For a continuous linear map with closed range, `T x = y` is
-solvable exactly when `y` is orthogonal to the kernel of the adjoint. -/
+/-- *Compatibility conditions.* For a continuous linear map with closed range, $`T(x) = y` is
+solvable exactly when {lean}`y` is orthogonal to the kernel of the adjoint. -/
 theorem mem_range_iff_forall_mem_ker_adjoint_inner_eq_zero (T : E →L[𝕜] F)
     (hT : IsClosed (LinearMap.range (T : E →ₗ[𝕜] F) : Set F)) {y : F} :
     y ∈ LinearMap.range (T : E →ₗ[𝕜] F) ↔
       ∀ z ∈ LinearMap.ker (T† : F →ₗ[𝕜] E), ⟪z, y⟫_𝕜 = 0 := by
   rw [T.range_eq_orthogonal_ker_adjoint_of_isClosed_range hT, Submodule.mem_orthogonal]
 
-/-- For a continuous linear map with closed range, `T x = y` is solvable exactly when `y` is
+/-- For a continuous linear map with closed range, $`T(x) = y` is solvable exactly when {lean}`y` is
 orthogonal to every vector of a basis of the kernel of the adjoint. -/
 theorem mem_range_iff_forall_inner_basis_eq_zero (T : E →L[𝕜] F)
     (hT : IsClosed (LinearMap.range (T : E →ₗ[𝕜] F) : Set F))
@@ -92,9 +99,9 @@ theorem mem_range_iff_forall_inner_basis_eq_zero (T : E →L[𝕜] F)
     b.ext fun i ↦ by simpa [inner_eq_zero_symm] using h i
   simpa [inner_eq_zero_symm] using LinearMap.congr_fun hf ⟨z, hz⟩
 
-/-- For a continuous linear map with closed range, the range is the common kernel of the
-continuous compatibility functionals `⟪zᵢ, ·⟫`, for `zᵢ` running over a basis of the kernel of
-the adjoint. -/
+/-- For a continuous linear map with closed range, the range is the common kernel of the continuous
+compatibility functionals $`\langle z_i, \cdot \rangle`, for $`z_i` running over a basis of the
+kernel of the adjoint. -/
 theorem iInf_ker_innerSL_basis_eq_range (T : E →L[𝕜] F)
     (hT : IsClosed (LinearMap.range (T : E →ₗ[𝕜] F) : Set F))
     (b : Basis ι 𝕜 (LinearMap.ker (T† : F →ₗ[𝕜] E))) :
@@ -102,11 +109,13 @@ theorem iInf_ker_innerSL_basis_eq_range (T : E →L[𝕜] F)
   ext y
   simp [T.mem_range_iff_forall_inner_basis_eq_zero hT b]
 
-/-- **The Fredholm alternative** for a Fredholm operator `T` of index zero between Hilbert
-spaces: either `T` is bijective, or `T` has a nonzero kernel and the kernel of the adjoint has a
-basis `zᵢ` indexed by `Fin (dim ker T)` such that `T x = y` is solvable exactly when
-`⟪zᵢ, y⟫ = 0` for every `i`. The compatibility functionals `⟪zᵢ, ·⟫` are linearly independent
-by `LinearIndependent.innerSL` of the module `TauCeti.Analysis.InnerProductSpace.Dual`. -/
+/-- *The Fredholm alternative* for a Fredholm operator {lean}`T` of index zero between Hilbert
+spaces: either {lean}`T` is bijective, or {lean}`T` has a nonzero kernel and the kernel of the
+adjoint has a basis $`z_i` indexed by $`\operatorname{Fin}(\dim \ker T)` such that $`T(x) = y` is
+solvable exactly when $`\langle z_i, y \rangle = 0` for every $`i`. The compatibility functionals
+$`\langle z_i, \cdot \rangle` are linearly independent by
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Dual")}`LinearIndependent.innerSL` of the module
+{Lean.Doc.module -checked}`TauCeti.Analysis.InnerProductSpace.Dual`. -/
 theorem IsFredholm.bijective_or_exists_basis_of_index_eq_zero {T : E →L[𝕜] F}
     (hT : T.IsFredholm) (h0 : T.index = 0) :
     Function.Bijective T ∨
@@ -141,8 +150,8 @@ variable {𝕜 Y Z d : Type*} [NontriviallyNormedField 𝕜] {σ₁ : 𝕜 →+*
   [AddCommGroup Y] [Module 𝕜 Y] [TopologicalSpace Y] [AddCommGroup Z] [Module 𝕜 Z]
   {D : Z →ₗ[𝕜] Y} {B : Z →ₛₗ[σ₁] Y →L[𝕜] 𝕜} {K : Submodule 𝕜 Z}
 
-/-- The compatibility functionals `y ↦ (B (b i) y)ᵢ` of a basis `b` of `K` vanish at `y` exactly
-when `B v y = 0` for every `v ∈ K`. -/
+/-- The compatibility functionals $`y \mapsto (B(b(i), y))_i` of a basis {lean}`b` of {lean}`K`
+vanish at {lean}`y` exactly when $`B(v, y) = 0` for every $`v \in K`. -/
 private theorem pi_basis_apply_eq_zero_iff (b : Basis d 𝕜 K) {y : Y} :
     ContinuousLinearMap.pi (fun i ↦ B (b i)) y = 0 ↔ ∀ v ∈ K, B v y = 0 := by
   refine ⟨fun h v hv ↦ ?_, fun h ↦ funext fun i ↦ h _ (b i).property⟩
@@ -154,8 +163,8 @@ private theorem pi_basis_apply_eq_zero_iff (b : Basis d 𝕜 K) {y : Y} :
   have hf : f = 0 := b.ext fun i ↦ congr_fun h i
   exact LinearMap.congr_fun hf ⟨v, hv⟩
 
-/-- If `B v (D v) = 0` only for `v = 0` in `K`, the compatibility functionals of a finite basis of
-`K` restrict to an isomorphism from `K` onto `𝕜ᵈ`. -/
+/-- If $`B(v, D(v)) = 0` only for $`v = 0` in {lean}`K`, the compatibility functionals of a finite
+basis of {lean}`K` restrict to an isomorphism from {lean}`K` onto $`\mathbb{k}^d`. -/
 private theorem bijective_pi_basis_comp [Finite d] (b : Basis d 𝕜 K)
     (hB : ∀ v ∈ K, B v (D v) = 0 → v = 0) :
     Function.Bijective
@@ -169,11 +178,12 @@ private theorem bijective_pi_basis_comp [Finite d] (b : Basis d 𝕜 K)
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (by simp [Module.finrank_eq_card_basis b])).1 hinj⟩
 
-/-- **Compatibility conditions given by a pairing.** Let `R` be a closed subspace of a topological
-vector space `Y`, `D : Z →ₗ Y` a linear map with dense range, and `B : Z → (Y →L 𝕜)` a semilinear
-pairing. Let `K` be a finite-dimensional subspace of `Z` on which `B v (D v) = 0` only for `v = 0`.
-If every `D z` with `B v (D z) = 0` for all `v ∈ K` lies in `R`, then so does every `y ∈ Y` with
-`B v y = 0` for all `v ∈ K`. -/
+/-- *Compatibility conditions given by a pairing.* Let {lean}`R` be a closed subspace of a
+topological vector space {lean}`Y`, $`D : Z \to Y` a linear map with dense range, and
+$`B : Z \to (Y \to L \mathbb{k})` a semilinear pairing. Let {lean}`K` be a finite-dimensional
+subspace of {lean}`Z` on which $`B(v, D(v)) = 0` only for $`v = 0`. If every $`D(z)` with
+$`B(v, D(z)) = 0` for all $`v \in K` lies in {lean}`R`, then so does every $`y \in Y` with
+$`B(v, y) = 0` for all $`v \in K`. -/
 theorem mem_of_forall_apply_eq_zero_of_denseRange [CompleteSpace 𝕜] [IsTopologicalAddGroup Y]
     [ContinuousSMul 𝕜 Y] [FiniteDimensional 𝕜 K] (hD : DenseRange D)
     (hB : ∀ v ∈ K, B v (D v) = 0 → v = 0) {R : Submodule 𝕜 Y} (hR : IsClosed (R : Set Y))
@@ -198,10 +208,10 @@ theorem mem_of_forall_apply_eq_zero_of_denseRange [CompleteSpace 𝕜] [IsTopolo
   have hΨy : Ψ y = 0 := (pi_basis_apply_eq_zero_iff b).2 hy
   simpa [hΨy] using hproj y
 
-/-- **The codimension of a subspace cut out by a pairing.** Let `B : Z → (Y →L 𝕜)` be a semilinear
-pairing, `D : Z →ₗ Y` a linear map and `K` a finite-dimensional subspace of `Z` on which
-`B v (D v) = 0` only for `v = 0`. A subspace `R` of `Y` consisting of the `y` with `B v y = 0` for
-every `v ∈ K` has codimension `dim K`. -/
+/-- *The codimension of a subspace cut out by a pairing.* Let $`B : Z \to (Y \to L \mathbb{k})` be a
+semilinear pairing, $`D : Z \to Y` a linear map and {lean}`K` a finite-dimensional subspace of
+{lean}`Z` on which $`B(v, D(v)) = 0` only for $`v = 0`. A subspace {lean}`R` of {lean}`Y` consisting
+of the $`y` with $`B(v, y) = 0` for every $`v \in K` has codimension $`\dim K`. -/
 theorem finrank_quotient_eq_finrank_of_forall_mem_iff [FiniteDimensional 𝕜 K]
     (hB : ∀ v ∈ K, B v (D v) = 0 → v = 0) {R : Submodule 𝕜 Y}
     (hR : ∀ y, y ∈ R ↔ ∀ v ∈ K, B v y = 0) :
@@ -218,10 +228,10 @@ theorem finrank_quotient_eq_finrank_of_forall_mem_iff [FiniteDimensional 𝕜 K]
   rw [hrange, (Ψ.toLinearMap.quotKerEquivOfSurjective hsurj).finrank_eq]
   simp
 
-/-- **A complement cut out by a pairing.** Let `B : Z → (Y →L 𝕜)` be a semilinear pairing,
-`D : Z →ₗ Y` a linear map and `K` a finite-dimensional subspace of `Z` on which `B v (D v) = 0` only
-for `v = 0`. The image `D K` and the common kernel of the functionals `B v`, `v ∈ K`, are
-topological complements in `Y`. -/
+/-- *A complement cut out by a pairing.* Let $`B : Z \to (Y \to L \mathbb{k})` be a semilinear
+pairing, $`D : Z \to Y` a linear map and {lean}`K` a finite-dimensional subspace of {lean}`Z` on
+which $`B(v, D(v)) = 0` only for $`v = 0`. The image $`D(K)` and the common kernel of the
+functionals $`B(v)`, $`v \in K`, are topological complements in {lean}`Y`. -/
 theorem isTopCompl_map_iInf_ker [CompleteSpace 𝕜] [IsTopologicalAddGroup Y] [ContinuousSMul 𝕜 Y]
     [FiniteDimensional 𝕜 K] (hB : ∀ v ∈ K, B v (D v) = 0 → v = 0) :
     (K.map D).IsTopCompl (⨅ v : K, (B v).ker) := by

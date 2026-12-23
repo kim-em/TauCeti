@@ -10,12 +10,14 @@ import TauCeti.Analysis.Complex.HasPrimitives.Basic
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Horizontal averaging of entire functions
 
 A normalized average of real translations preserves entire functions and their exponential type.
 For a square-integrable real trace, it yields a bounded real trace and converges strongly in
-`L²` as the interval shrinks.
+$`L^2` as the interval shrinks.
 -/
 
 public section
@@ -27,7 +29,7 @@ open scoped Interval Topology Convolution
 
 namespace TauCeti
 
-/-- The normalized horizontal average over a real interval of length `r`. -/
+/-- The normalized horizontal average over a real interval of length {lean}`r`. -/
 def entireHorizontalAverage (r : ℝ) (F : ℂ → ℂ) (z : ℂ) : ℂ :=
   r⁻¹ • ∫ s in (0 : ℝ)..r, F (z + s)
 
@@ -117,7 +119,7 @@ private theorem integral_horizontalKernel : (∫ x, horizontalKernel x) = 1 := b
     measureReal_restrict_apply_univ, Real.volume_real_Ico_of_le (by norm_num)]
   norm_num
 
-/-- Convolution by dilations of the normalized interval kernel, as an operator on `L²`. -/
+/-- Convolution by dilations of the normalized interval kernel, as an operator on $`L^2`. -/
 def entireHorizontalAverageLp (r : ℝ) :
     Lp ℂ 2 (volume : Measure ℝ) →L[ℝ] Lp ℂ 2 (volume : Measure ℝ) :=
   convolutionLp (by simp) (fun s ↦ (r ^ finrank ℝ ℝ)⁻¹ • horizontalKernel (r⁻¹ • s)) volume
@@ -131,7 +133,7 @@ private theorem horizontalKernel_dilate {r : ℝ} (hr : 0 < r) :
   simp only [horizontalKernel, finrank_self, pow_one, indicator_apply, smul_eq_mul, h]
   split_ifs <;> simp
 
-/-- The averaging operator on `L²` is represented by the real trace of the horizontal average. -/
+/-- The averaging operator on $`L^2` is represented by the real trace of the horizontal average. -/
 theorem entireHorizontalAverageLp_ae_eq {F : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
     (hF : MemLp (fun x : ℝ ↦ F x) 2) :
     entireHorizontalAverageLp r (hF.toLp _) =ᵐ[volume]
@@ -149,7 +151,7 @@ theorem entireHorizontalAverageLp_ae_eq {F : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
   refine ae_of_all _ fun s ↦ ?_
   simp [lsmul_apply, indicator_apply, mem_Ico, mem_Ioc, and_comm, sub_neg_eq_add]
 
-/-- The horizontal averages converge strongly in `L²` as the positive window shrinks. -/
+/-- The horizontal averages converge strongly in $`L^2` as the positive window shrinks. -/
 theorem tendsto_entireHorizontalAverageLp (f : Lp ℂ 2 (volume : Measure ℝ)) :
     Tendsto (fun r ↦ entireHorizontalAverageLp r f) (𝓝[>] 0) (𝓝 f) := by
   have h := tendsto_convolutionLp_comp_inv_smul (p := 2) (by simp)

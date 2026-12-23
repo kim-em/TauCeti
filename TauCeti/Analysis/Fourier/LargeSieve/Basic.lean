@@ -17,46 +17,56 @@ import TauCeti.Analysis.Normed.Group.AddCircle.Basic
 import TauCeti.Analysis.Normed.Group.AddCircle.Cosecant.Basic
 import TauCeti.Analysis.Normed.Group.AddCircle.Trigonometric
 import TauCeti.Analysis.SpecialFunctions.Complex.Circle.FourierChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bombieri's additive large sieve inequality
 
 This file proves Bombieri's additive large sieve inequality for trigonometric polynomials evaluated
-at points well-spaced in the circle `UnitAddCircle = ℝ / ℤ`, following Bombieri's 1971 Hilbert-space
-proof via Selberg's weighted Gram inequality
-(`TauCeti.sum_norm_inner_sq_le_of_norm_sq_le_of_sum_erase_le`) and tapered Fourier vectors.
+at points well-spaced in the circle $`\operatorname{UnitAddCircle} = \mathbb{R} / \mathbb{Z}`,
+following Bombieri's 1971 Hilbert-space proof via Selberg's weighted Gram inequality
+({name}`TauCeti.sum_norm_inner_sq_le_of_norm_sq_le_of_sum_erase_le`) and tapered Fourier vectors.
 
 ## Main definitions
 
-* `TauCeti.taperWeight`: the trapezoidal weight `w(n) = (max 0 (N + L - |n|) - max 0 (N - |n|)) / L`
-  on `ℤ`, equal to `1` on the flat core `|n| ≤ N` for `0 < L` (identically `0` when `L = 0`),
-  decaying linearly over `N ≤ |n| ≤ N + L`, and vanishing outside `|n| < N + L`.
-* `TauCeti.taperedFourierVec`: the vector in `EuclideanSpace ℂ (Fin (2 * (N + L) + 1))` with
-  frequency `n = k - (N + L)` carrying entry `√(taperWeight N L n) * Real.fourierChar (-n * x)`.
-* `TauCeti.intervalVector`: zero-padding of an integer-interval sequence on `[M, M + H)` into
-  `EuclideanSpace ℂ (Fin (2 * (N + L) + 1))`.
+* {forward}`TauCeti.taperWeight`: the trapezoidal weight
+  $`w(n) = (\max(0, N + L - |n|) - \max(0, N - |n|)) / L` on $`\mathbb{Z}`, equal to $`1` on the
+  flat core $`|n| \le N` for $`0 < L` (identically $`0` when $`L = 0`), decaying linearly over
+  $`N \le |n| \le N + L`, and vanishing outside $`|n| < N + L`.
+* {forward}`TauCeti.taperedFourierVec`: the vector in
+  {forward_lean}`EuclideanSpace ℂ (Fin (2 * (N + L) + 1))` with frequency $`n = k - (N + L)`
+  carrying entry
+  $`\sqrt{\operatorname{taperWeight}(N, L, n)} \cdot \operatorname{fourierChar}(-n \cdot x)`.
+* {forward}`TauCeti.intervalVector`: zero-padding of an integer-interval sequence on $`[M, M + H)`
+  into {forward_lean}`EuclideanSpace ℂ (Fin (2 * (N + L) + 1))`.
 
 ## Main results
 
-* `TauCeti.inner_taperedFourierVec_eq_sum_taperWeight`, `TauCeti.inner_taperedFourierVec`,
-  `TauCeti.norm_taperedFourierVec_sq`, and `TauCeti.norm_inner_taperedFourierVec_le`: Gram entries
-  of `taperedFourierVec`.
-* `TauCeti.intervalVector_apply`, `TauCeti.intervalVector_eq_zero_of_lt_abs`,
-  `TauCeti.norm_intervalVector_sq`, `TauCeti.fourierChar_mul_sum_intervalVector`, and
-  `TauCeti.norm_sum_intervalVector_fourierChar`: coordinate, core-support, norm-preservation, and
-  phase-translation laws for `intervalVector`.
-* `TauCeti.natFloor_inv_add_pi_sq_div_le`: explicit taper-width estimate
-  `⌊1 / δ⌋₊ + (π ^ 2 / (12 * δ ^ 2)) / ⌊1 / δ⌋₊ ≤ 2 / δ` for `0 < δ ≤ 1 / 2`.
-* `Finset.sum_norm_sum_fourierChar_sq_le_of_sum_inv_sin_sq_le` and
-  `Finset.sum_norm_sum_fourierChar_sq_le_of_core_support`: the cosecant-row and centered-core
-  large sieves for core-supported vectors.
-* `Finset.sum_norm_sum_Ico_fourierChar_sq_le` and `Finset.sum_norm_sum_fourierChar_sq_le`:
-  **Bombieri's additive large sieve inequality** with constant `H + 2 / δ` for arbitrary `H : ℕ`,
-  `M : ℤ`, `0 < δ`, and `δ`-separated points in `UnitAddCircle`.
+* {forward}`TauCeti.inner_taperedFourierVec_eq_sum_taperWeight`,
+  {forward}`TauCeti.inner_taperedFourierVec`, {forward}`TauCeti.norm_taperedFourierVec_sq`, and
+  {forward}`TauCeti.norm_inner_taperedFourierVec_le`: Gram entries of
+  {forward (full := TauCeti.taperedFourierVec)}`taperedFourierVec`.
+* {forward}`TauCeti.intervalVector_apply`, {forward}`TauCeti.intervalVector_eq_zero_of_lt_abs`,
+  {forward}`TauCeti.norm_intervalVector_sq`, {forward}`TauCeti.fourierChar_mul_sum_intervalVector`,
+  and {forward}`TauCeti.norm_sum_intervalVector_fourierChar`: coordinate, core-support,
+  norm-preservation, and phase-translation laws for
+  {forward (full := TauCeti.intervalVector)}`intervalVector`.
+* {forward}`TauCeti.natFloor_inv_add_pi_sq_div_le`: explicit taper-width estimate
+  $`\lfloor1 / \delta\rfloor_+ + (\pi^2 / (12 \cdot \delta^2)) / \lfloor1 / \delta\rfloor_+ \le 2 / \delta`
+  for $`0 < \delta \le 1 / 2`.
+* {forward}`Finset.sum_norm_sum_fourierChar_sq_le_of_sum_inv_sin_sq_le` and
+  {forward}`Finset.sum_norm_sum_fourierChar_sq_le_of_core_support`: the cosecant-row and
+  centered-core large sieves for core-supported vectors.
+* {forward}`Finset.sum_norm_sum_Ico_fourierChar_sq_le` and
+  {forward}`Finset.sum_norm_sum_fourierChar_sq_le`: *Bombieri's additive large sieve inequality*
+  with constant $`H + 2 / \delta` for arbitrary $`H : \mathbb{N}`, $`M : \mathbb{Z}`, $`0 < \delta`,
+  and $`\delta`-separated points in {name}`UnitAddCircle`.
 
 ## References
 
-* E. Bombieri, *A note on the large sieve*, Acta Arithmetica **18** (1971), 401–404,
+* E. Bombieri, _A note on the large sieve_, Acta Arithmetica *18* (1971), 401–404,
   Proposition 1 and Theorem 2.
 -/
 
@@ -68,36 +78,36 @@ namespace TauCeti
 
 /-! ### Bombieri's tapered Fourier vectors -/
 
-/-- Bombieri's trapezoidal Fourier taper weight on `ℤ`: equal to `1` on `|n| ≤ N`, decaying
-linearly across `N ≤ |n| ≤ N + L`, and vanishing for `|n| ≥ N + L` (and identically `0` when
-`L = 0`). -/
+/-- Bombieri's trapezoidal Fourier taper weight on $`\mathbb{Z}`: equal to $`1` on $`|n| \le N`,
+decaying linearly across $`N \le |n| \le N + L`, and vanishing for $`|n| \ge N + L` (and identically
+$`0` when $`L = 0`). -/
 noncomputable def taperWeight (N L : ℕ) (n : ℤ) : ℝ :=
   (max (0 : ℝ) (((N + L : ℕ) : ℝ) - |(n : ℝ)|) - max (0 : ℝ) ((N : ℝ) - |(n : ℝ)|)) / (L : ℝ)
 
-/-- Definitional formula for `taperWeight`. -/
+/-- Definitional formula for {name}`taperWeight`. -/
 theorem taperWeight_def (N L : ℕ) (n : ℤ) :
     taperWeight N L n =
       (max (0 : ℝ) (((N + L : ℕ) : ℝ) - |(n : ℝ)|) - max (0 : ℝ) ((N : ℝ) - |(n : ℝ)|)) /
         (L : ℝ) :=
   (rfl)
 
-/-- For taper width `L = 0`, `taperWeight` vanishes identically. -/
+/-- For taper width $`L = 0`, {name}`taperWeight` vanishes identically. -/
 @[simp]
 theorem taperWeight_zero (N : ℕ) (n : ℤ) : taperWeight N 0 n = 0 := by
   simp [taperWeight_def]
 
-/-- `taperWeight` is an even function of the frequency `n : ℤ`. -/
+/-- {name}`taperWeight` is an even function of the frequency $`n : \mathbb{Z}`. -/
 @[simp]
 theorem taperWeight_neg (N L : ℕ) (n : ℤ) : taperWeight N L (-n) = taperWeight N L n := by
   simp [taperWeight_def]
 
-/-- `taperWeight` is nonnegative. -/
+/-- {name}`taperWeight` is nonnegative. -/
 theorem taperWeight_nonneg (N L : ℕ) (n : ℤ) : 0 ≤ taperWeight N L n := by
   rw [taperWeight_def]
   refine div_nonneg (sub_nonneg.mpr ?_) (Nat.cast_nonneg L)
   exact max_le_max_left 0 (sub_le_sub_right (Nat.cast_le.mpr (Nat.le_add_right N L)) _)
 
-/-- `taperWeight` is at most `1`. -/
+/-- {name}`taperWeight` is at most $`1`. -/
 theorem taperWeight_le_one (N L : ℕ) (n : ℤ) : taperWeight N L n ≤ 1 := by
   rcases Nat.eq_zero_or_pos L with rfl | hL
   · simp
@@ -107,7 +117,8 @@ theorem taperWeight_le_one (N L : ℕ) (n : ℤ) : taperWeight N L n ≤ 1 := by
   · push_cast
     linarith [le_max_right (0 : ℝ) ((N : ℝ) - |(n : ℝ)|)]
 
-/-- On the flat core `|n| ≤ N` with positive taper width `0 < L`, `taperWeight N L n = 1`. -/
+/-- On the flat core $`|n| \le N` with positive taper width $`0 < L`, {lean}`taperWeight N L n = 1`.
+-/
 @[simp]
 theorem taperWeight_eq_one {N L : ℕ} {n : ℤ} (hL : 0 < L) (hn : |n| ≤ (N : ℤ)) :
     taperWeight N L n = 1 := by
@@ -122,7 +133,8 @@ theorem taperWeight_eq_one {N L : ℕ} {n : ℤ} (hL : 0 < L) (hn : |n| ≤ (N :
   field_simp [hLne]
   ring
 
-/-- In the transition region `N ≤ |n| ≤ N + L`, `taperWeight N L n = (N + L - |n|) / L`. -/
+/-- In the transition region $`N \le |n| \le N + L`, {lean}`taperWeight N L n = (N + L - |n|) / L`.
+-/
 theorem taperWeight_eq_div {N L : ℕ} {n : ℤ} (h1 : (N : ℤ) ≤ |n|)
     (h2 : |n| ≤ ((N + L : ℕ) : ℤ)) :
     taperWeight N L n = (((N + L : ℕ) : ℝ) - |(n : ℝ)|) / (L : ℝ) := by
@@ -131,7 +143,7 @@ theorem taperWeight_eq_div {N L : ℕ} {n : ℤ} (h1 : (N : ℤ) ≤ |n|)
   rw [taperWeight_def, max_eq_right (sub_nonneg.mpr h2'), max_eq_left (sub_nonpos.mpr h1'),
     sub_zero]
 
-/-- Outside the open interval `|n| < N + L`, `taperWeight N L n = 0`. -/
+/-- Outside the open interval $`|n| < N + L`, {lean}`taperWeight N L n = 0`. -/
 @[simp]
 theorem taperWeight_eq_zero {N L : ℕ} {n : ℤ} (hn : (N : ℤ) + (L : ℤ) ≤ |n|) :
     taperWeight N L n = 0 := by
@@ -141,16 +153,17 @@ theorem taperWeight_eq_zero {N L : ℕ} {n : ℤ} (hn : (N : ℤ) + (L : ℤ) �
   rw [taperWeight_def, max_eq_left (sub_nonpos.mpr hn'), max_eq_left (sub_nonpos.mpr hN'),
     sub_self, zero_div]
 
-/-- Bombieri's tapered Fourier vector in `EuclideanSpace ℂ (Fin (2 * (N + L) + 1))`, with coordinate
-`k` indexing the centered integer frequency `n = k - (N + L)` and carrying weight
-`√(taperWeight N L n)` times the conjugated character `Real.fourierChar (-n * x)`. -/
+/-- Bombieri's tapered Fourier vector in {lean}`EuclideanSpace ℂ (Fin (2 * (N + L) + 1))`, with
+coordinate $`k` indexing the centered integer frequency $`n = k - (N + L)` and carrying weight
+{forward_lean}`√(taperWeight N L n)` times the conjugated character
+{forward_lean}`Real.fourierChar (-n * x)`. -/
 noncomputable def taperedFourierVec (N L : ℕ) (x : ℝ) :
     EuclideanSpace ℂ (Fin (2 * (N + L) + 1)) :=
   WithLp.toLp 2 fun k : Fin (2 * (N + L) + 1) ↦
     (Real.sqrt (taperWeight N L ((k : ℤ) - ((N + L : ℕ) : ℤ))) : ℂ) *
       (Real.fourierChar (-((((k : ℤ) - ((N + L : ℕ) : ℤ) : ℤ) : ℝ) * x)) : ℂ)
 
-/-- Coordinate formula for `taperedFourierVec`. -/
+/-- Coordinate formula for {name}`taperedFourierVec`. -/
 @[simp]
 theorem taperedFourierVec_apply (N L : ℕ) (x : ℝ) (k : Fin (2 * (N + L) + 1)) :
     taperedFourierVec N L x k =
@@ -158,14 +171,14 @@ theorem taperedFourierVec_apply (N L : ℕ) (x : ℝ) (k : Fin (2 * (N + L) + 1)
         (Real.fourierChar (-((((k : ℤ) - ((N + L : ℕ) : ℤ) : ℤ) : ℝ) * x)) : ℂ) := by
   rw [taperedFourierVec, PiLp.toLp_apply]
 
-/-- For taper width `L = 0`, `taperedFourierVec` is the zero vector. -/
+/-- For taper width $`L = 0`, {name}`taperedFourierVec` is the zero vector. -/
 @[simp]
 theorem taperedFourierVec_zero (N : ℕ) (x : ℝ) : taperedFourierVec N 0 x = 0 := by
   ext k
   simp [taperedFourierVec_apply]
 
-/-- On the flat core `|k - (N + L)| ≤ N` with `0 < L`, `taperedFourierVec N L x k` has unit
-weight. -/
+/-- On the flat core $`|k - (N + L)| \le N` with $`0 < L`, {lean}`taperedFourierVec N L x k` has
+unit weight. -/
 theorem taperedFourierVec_apply_of_abs_le {N L : ℕ} (hL : 0 < L) (x : ℝ)
     {k : Fin (2 * (N + L) + 1)} (hk : |(k : ℤ) - ((N + L : ℕ) : ℤ)| ≤ (N : ℤ)) :
     taperedFourierVec N L x k =
@@ -173,7 +186,7 @@ theorem taperedFourierVec_apply_of_abs_le {N L : ℕ} (hL : 0 < L) (x : ℝ)
   rw [taperedFourierVec_apply, taperWeight_eq_one hL hk, Real.sqrt_one, Complex.ofReal_one, one_mul]
 
 /-- Coordinatewise weighted character-sum formula for
-`⟪taperedFourierVec N L x, taperedFourierVec N L y⟫_ℂ`. -/
+{lean}`⟪taperedFourierVec N L x, taperedFourierVec N L y⟫_ℂ`. -/
 theorem inner_taperedFourierVec_eq_sum_taperWeight (N L : ℕ) (x y : ℝ) :
     ⟪taperedFourierVec N L x, taperedFourierVec N L y⟫_ℂ =
       ∑ k : Fin (2 * (N + L) + 1),
@@ -197,7 +210,7 @@ theorem inner_taperedFourierVec_eq_sum_taperWeight (N L : ℕ) (x y : ℝ) :
           ring
 
 /-- Exact Gram inner product of two tapered Fourier vectors as a difference of two normalized
-Fejér kernels on `UnitAddCircle`. -/
+Fejér kernels on {name}`UnitAddCircle`. -/
 theorem inner_taperedFourierVec (N L : ℕ) (x y : ℝ) :
     ⟪taperedFourierVec N L x, taperedFourierVec N L y⟫_ℂ =
       (((((N + L : ℕ) : ℝ) * fejerKernel (N + L) ((x - y : ℝ) : UnitAddCircle) -
@@ -235,7 +248,7 @@ theorem inner_taperedFourierVec (N L : ℕ) (x y : ℝ) :
           simp only [Complex.ofReal_div, Complex.ofReal_sub, Complex.ofReal_mul,
             Complex.ofReal_natCast]
 
-/-- For positive taper width `0 < L`, `‖taperedFourierVec N L x‖ ^ 2 = 2 * N + L`. -/
+/-- For positive taper width $`0 < L`, {lean}`‖taperedFourierVec N L x‖ ^ 2 = 2 * N + L`. -/
 theorem norm_taperedFourierVec_sq {N L : ℕ} (hL : 0 < L) (x : ℝ) :
     ‖taperedFourierVec N L x‖ ^ 2 = 2 * (N : ℝ) + (L : ℝ) := by
   rw [norm_sq_eq_re_inner (𝕜 := ℂ), inner_taperedFourierVec]
@@ -246,8 +259,9 @@ theorem norm_taperedFourierVec_sq {N L : ℕ} (hL : 0 < L) (x : ℝ) :
   field_simp [hLne]
   ring
 
-/-- Off-diagonal Gram bound for tapered Fourier vectors: whenever `sin (π * (x - y)) ≠ 0`,
-`‖⟪taperedFourierVec N L x, taperedFourierVec N L y⟫_ℂ‖ ≤ (L * sin (π * (x - y)) ^ 2)⁻¹`. -/
+/-- Off-diagonal Gram bound for tapered Fourier vectors: whenever $`\sin (\pi \cdot (x - y)) \ne 0`,
+$`\|\langle \operatorname{taperedFourierVec}(N, L, x), \operatorname{taperedFourierVec}(N, L, y)\rangle_{\mathbb{C}}\| \le (L \cdot \sin(\pi \cdot (x - y))^2)^{-1}`.
+-/
 theorem norm_inner_taperedFourierVec_le (N L : ℕ) {x y : ℝ}
     (hxy : Real.sin (Real.pi * (x - y)) ≠ 0) :
     ‖⟪taperedFourierVec N L x, taperedFourierVec N L y⟫_ℂ‖ ≤
@@ -274,8 +288,8 @@ theorem norm_inner_taperedFourierVec_le (N L : ℕ) {x y : ℝ}
   exact abs_le.mpr ⟨by nlinarith [sq_nonneg (Real.sin (Real.pi * ((N + L : ℕ) : ℝ) * (x - y)))],
     by nlinarith [sq_nonneg (Real.sin (Real.pi * (N : ℝ) * (x - y)))]⟩
 
-/-- Pairing `taperedFourierVec N L x` with a vector supported on the flat core `|k - (N + L)| ≤ N`
-recovers its exact untapered Fourier sum. -/
+/-- Pairing {lean}`taperedFourierVec N L x` with a vector supported on the flat core
+$`|k - (N + L)| \le N` recovers its exact untapered Fourier sum. -/
 theorem inner_taperedFourierVec_eq_sum {N L : ℕ} (hL : 0 < L) (x : ℝ)
     (f : EuclideanSpace ℂ (Fin (2 * (N + L) + 1)))
     (hf : ∀ k : Fin (2 * (N + L) + 1), (N : ℤ) < |(k : ℤ) - ((N + L : ℕ) : ℤ)| → f k = 0) :
@@ -291,15 +305,16 @@ theorem inner_taperedFourierVec_eq_sum {N L : ℕ} (hL : 0 < L) (x : ℝ)
 
 /-! ### Interval-to-core zero-padding construction -/
 
-/-- Zero-padding an integer-interval sequence `a` on `[M, M + H)` into coordinates `L ≤ k < L + H`
-of `EuclideanSpace ℂ (Fin (2 * (N + L) + 1))` (which lies in the flat core `|k - (N + L)| ≤ N` when
-`H ≤ 2 * N + 1`, and truncates entries when `L + H > 2 * (N + L) + 1`). -/
+/-- Zero-padding an integer-interval sequence {lean}`a` on $`[M, M + H)` into coordinates
+$`L \le k < L + H` of {lean}`EuclideanSpace ℂ (Fin (2 * (N + L) + 1))` (which lies in the flat core
+$`|k - (N + L)| \le N` when $`H \le 2 \cdot N + 1`, and truncates entries when
+$`L + H > 2 \cdot (N + L) + 1`). -/
 noncomputable def intervalVector (M : ℤ) (H N L : ℕ) (a : ℤ → ℂ) :
     EuclideanSpace ℂ (Fin (2 * (N + L) + 1)) :=
   WithLp.toLp 2 fun k ↦
     if L ≤ k.val ∧ k.val - L < H then a (M + ((k.val - L : ℕ) : ℤ)) else 0
 
-/-- Coordinate formula for `intervalVector`. -/
+/-- Coordinate formula for {name}`intervalVector`. -/
 @[simp]
 theorem intervalVector_apply (M : ℤ) (H N L : ℕ) (a : ℤ → ℂ)
     (k : Fin (2 * (N + L) + 1)) :
@@ -307,8 +322,8 @@ theorem intervalVector_apply (M : ℤ) (H N L : ℕ) (a : ℤ → ℂ)
       if L ≤ k.val ∧ k.val - L < H then a (M + ((k.val - L : ℕ) : ℤ)) else 0 :=
   PiLp.toLp_apply 2 _ _ k
 
-/-- When `H ≤ 2 * N + 1`, `intervalVector M H N L a` vanishes outside the flat core
-`|k - (N + L)| ≤ N` for every taper width `L`. -/
+/-- When $`H \le 2 \cdot N + 1`, {lean}`intervalVector M H N L a` vanishes outside the flat core
+$`|k - (N + L)| \le N` for every taper width {lean}`L`. -/
 theorem intervalVector_eq_zero_of_lt_abs {M : ℤ} {H N : ℕ} (hHN : H ≤ 2 * N + 1) (L : ℕ)
     (a : ℤ → ℂ) {k : Fin (2 * (N + L) + 1)}
     (hk : (N : ℤ) < |(k : ℤ) - ((N + L : ℕ) : ℤ)|) :
@@ -317,8 +332,8 @@ theorem intervalVector_eq_zero_of_lt_abs {M : ℤ} {H N : ℕ} (hHN : H ≤ 2 * 
     rcases abs_cases ((k : ℤ) - ((N + L : ℕ) : ℤ)) with ⟨_, _⟩ | ⟨_, _⟩ <;> omega
   rw [intervalVector_apply, ite_eq_right hnot]
 
-/-- When `L + H ≤ 2 * (N + L) + 1`, the squared norm of `intervalVector M H N L a` equals the
-squared `ℓ²` norm of `a` on `Finset.Ico M (M + H)`. -/
+/-- When $`L + H \le 2 \cdot (N + L) + 1`, the squared norm of {lean}`intervalVector M H N L a`
+equals the squared $`\mathcal{l}^2` norm of {lean}`a` on {lean}`Finset.Ico M (M + H)`. -/
 theorem norm_intervalVector_sq {M : ℤ} {H N L : ℕ} (hLH : L + H ≤ 2 * (N + L) + 1)
     (a : ℤ → ℂ) :
     ‖intervalVector M H N L a‖ ^ 2 = ∑ n ∈ Finset.Ico M (M + H), ‖a n‖ ^ 2 := by
@@ -329,9 +344,9 @@ theorem norm_intervalVector_sq {M : ℤ} {H N L : ℕ} (hLH : L + H ≤ 2 * (N +
   rw [intervalVector_apply]
   by_cases hk : L ≤ k.val ∧ k.val - L < H <;> simp [hk]
 
-/-- When `L + H ≤ 2 * (N + L) + 1`, shifting the centered Fourier sum of `intervalVector M H N L a`
-by the unimodular phase `Real.fourierChar ((M + N) * t)` recovers the Fourier sum of `a` on
-`Finset.Ico M (M + H)`. -/
+/-- When $`L + H \le 2 \cdot (N + L) + 1`, shifting the centered Fourier sum of
+{lean}`intervalVector M H N L a` by the unimodular phase {lean}`Real.fourierChar ((M + N) * t)`
+recovers the Fourier sum of {lean}`a` on {lean}`Finset.Ico M (M + H)`. -/
 theorem fourierChar_mul_sum_intervalVector {M : ℤ} {H N L : ℕ}
     (hLH : L + H ≤ 2 * (N + L) + 1) (a : ℤ → ℂ) (t : ℝ) :
     (Real.fourierChar (((M + (N : ℤ) : ℤ) : ℝ) * t) : ℂ) *
@@ -364,8 +379,9 @@ theorem fourierChar_mul_sum_intervalVector {M : ℤ} {H N L : ℕ}
           rw [heq]; push_cast; ring
   · simp [hk]
 
-/-- When `L + H ≤ 2 * (N + L) + 1`, the centered Fourier sum of `intervalVector M H N L a` has the
-same norm as the Fourier sum of `a` on `Finset.Ico M (M + H)`. -/
+/-- When $`L + H \le 2 \cdot (N + L) + 1`, the centered Fourier sum of
+{lean}`intervalVector M H N L a` has the same norm as the Fourier sum of {lean}`a` on
+{lean}`Finset.Ico M (M + H)`. -/
 theorem norm_sum_intervalVector_fourierChar {M : ℤ} {H N L : ℕ}
     (hLH : L + H ≤ 2 * (N + L) + 1) (a : ℤ → ℂ) (t : ℝ) :
     ‖∑ k : Fin (2 * (N + L) + 1),
@@ -374,8 +390,9 @@ theorem norm_sum_intervalVector_fourierChar {M : ℤ} {H N L : ℕ}
       ‖∑ n ∈ Finset.Ico M (M + H), a n * (Real.fourierChar ((n : ℝ) * t) : ℂ)‖ := by
   rw [← fourierChar_mul_sum_intervalVector hLH a t, norm_mul, Circle.norm_coe, one_mul]
 
-/-- Taper-width estimate for `L = ⌊1 / δ⌋₊` when `0 < δ ≤ 1 / 2` (with `0 < L` by
-`TauCeti.natFloor_one_div_pos`): `L + (π ^ 2 / (12 * δ ^ 2)) / L ≤ 2 / δ`. -/
+/-- Taper-width estimate for $`L = \lfloor1 / \delta\rfloor_+` when $`0 < \delta \le 1 / 2` (with
+$`0 < L` by {name}`TauCeti.natFloor_one_div_pos`):
+$`L + (\pi^2 / (12 \cdot \delta^2)) / L \le 2 / \delta`. -/
 theorem natFloor_inv_add_pi_sq_div_le {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2) :
     (⌊1 / δ⌋₊ : ℝ) + (Real.pi ^ 2 / (12 * δ ^ 2)) / (⌊1 / δ⌋₊ : ℝ) ≤ 2 / δ := by
   have hpi : Real.pi ^ 2 / 12 ≤ 8 / 9 := by nlinarith [Real.pi_lt_d2, Real.pi_pos]
@@ -389,9 +406,9 @@ namespace Finset
 
 open TauCeti
 
-/-- Cosecant-row large sieve for vectors supported on the flat core `|k - (N + L)| ≤ N`: if the
-off-diagonal cosecant row sums are bounded by `S ≥ 0`, then the sum of squared Fourier polynomial
-norms is at most `(2 * N + L + S / L) * ‖f‖ ^ 2`. -/
+/-- Cosecant-row large sieve for vectors supported on the flat core $`|k - (N + L)| \le N`: if the
+off-diagonal cosecant row sums are bounded by $`S \ge 0`, then the sum of squared Fourier polynomial
+norms is at most $`(2 \cdot N + L + S / L) \cdot \|f\|^2`. -/
 theorem sum_norm_sum_fourierChar_sq_le_of_sum_inv_sin_sq_le {ι : Type*} [DecidableEq ι]
     (s : Finset ι) (x : ι → ℝ) {N L : ℕ} (hL : 0 < L)
     (f : EuclideanSpace ℂ (Fin (2 * (N + L) + 1)))
@@ -436,8 +453,8 @@ theorem sum_norm_sum_fourierChar_sq_le_of_sum_inv_sin_sq_le {ι : Type*} [Decida
     _ ≤ (L : ℝ)⁻¹ * S := mul_le_mul_of_nonneg_left (hrow i.val i.property) (by positivity)
     _ = S / (L : ℝ) := by ring
 
-/-- Centered core additive large sieve for `0 < δ ≤ 1 / 2`: taking taper width `L = ⌊1 / δ⌋₊`
-yields the explicit constant `2 * N + 2 / δ`. -/
+/-- Centered core additive large sieve for $`0 < \delta \le 1 / 2`: taking taper width
+$`L = \lfloor1 / \delta\rfloor_+` yields the explicit constant $`2 \cdot N + 2 / \delta`. -/
 theorem sum_norm_sum_fourierChar_sq_le_of_core_support {ι : Type*}
     (s : Finset ι) (x : ι → ℝ) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ ‖((x i - x j : ℝ) : UnitAddCircle)‖)
@@ -462,8 +479,9 @@ theorem sum_norm_sum_fourierChar_sq_le_of_core_support {ι : Type*}
     (by positivity) hsin (fun i hi ↦ sum_erase_inv_sin_sq_le hδ hsep hi)
   exact le_trans hmain (mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _))
 
-/-- Small-spacing branch (`δ ≤ 1 / 2`) of Bombieri's additive large sieve on `Finset.Ico M (M + H)`,
-obtained by applying the centered core sieve to `intervalVector M H (H / 2) ⌊1 / δ⌋₊ a`. -/
+/-- Small-spacing branch ($`\delta \le 1 / 2`) of Bombieri's additive large sieve on
+{lean}`Finset.Ico M (M + H)`, obtained by applying the centered core sieve to
+{lean}`intervalVector M H (H / 2) ⌊1 / δ⌋₊ a`. -/
 private theorem sum_norm_sum_Ico_fourierChar_sq_le_of_le_half {ι : Type*}
     (s : Finset ι) (M : ℤ) (H : ℕ) (a : ℤ → ℂ) (x : ι → ℝ) {δ : ℝ}
     (hδ : 0 < δ) (hδ' : δ ≤ 1 / 2)
@@ -489,11 +507,12 @@ private theorem sum_norm_sum_Ico_fourierChar_sq_le_of_le_half {ι : Type*}
     _ ≤ ((H : ℝ) + 2 / δ) * ∑ n ∈ Finset.Ico M (M + H), ‖a n‖ ^ 2 :=
       mul_le_mul_of_nonneg_right (by linarith) (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
 
-/-- **Bombieri's additive large sieve inequality** (Bombieri 1971, Theorem 2) on an integer interval
-`Finset.Ico M (M + H)`: for any finite family of `δ`-separated real frequencies (`0 < δ`) in
-`UnitAddCircle`, `∑ i ∈ s, ‖∑ n ∈ Ico M (M + H), a n * e(n * x i)‖ ^ 2 ≤`
-`(H + 2 / δ) * ∑ n ∈ Ico M (M + H), ‖a n‖ ^ 2`.
-Handles all `H : ℕ` (including `H = 0`) and all `δ > 0` (including `δ > 1 / 2`). -/
+/-- *Bombieri's additive large sieve inequality* (Bombieri 1971, Theorem 2) on an integer interval
+{lean}`Finset.Ico M (M + H)`: for any finite family of {lean}`δ`-separated real frequencies
+($`0 < \delta`) in {name}`UnitAddCircle`,
+$`\sum_{i \in s} \left\| \sum_{n \in \operatorname{Ico}(M, M + H)} a(n) \cdot e(n \cdot x(i)) \right\|^2 \le`
+{lean}`(H + 2 / δ) * ∑ n ∈ Ico M (M + H), ‖a n‖ ^ 2`. Handles all $`H : \mathbb{N}` (including
+$`H = 0`) and all $`\delta > 0` (including $`\delta > 1 / 2`). -/
 theorem sum_norm_sum_Ico_fourierChar_sq_le {ι : Type*} (s : Finset ι) (M : ℤ) (H : ℕ)
     (a : ℤ → ℂ) (x : ι → ℝ) {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ ‖((x i - x j : ℝ) : UnitAddCircle)‖) :
@@ -518,10 +537,11 @@ theorem sum_norm_sum_Ico_fourierChar_sq_le {ι : Type*} (s : Finset ι) (M : ℤ
     (mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _))
     (by exact_mod_cast hcard)
 
-/-- **Bombieri's additive large sieve inequality** (Bombieri 1971, Theorem 2) indexed by `Fin H`:
-for any finite family of `δ`-separated real frequencies (`0 < δ`) in `UnitAddCircle` and any
-starting frequency `M : ℤ`,
-`∑ i ∈ s, ‖∑ j : Fin H, a j * e((M + j) * x i)‖ ^ 2 ≤ (H + 2 / δ) * ∑ j : Fin H, ‖a j‖ ^ 2`. -/
+/-- *Bombieri's additive large sieve inequality* (Bombieri 1971, Theorem 2) indexed by
+{lean}`Fin H`: for any finite family of {lean}`δ`-separated real frequencies ($`0 < \delta`) in
+{name}`UnitAddCircle` and any starting frequency $`M : \mathbb{Z}`,
+$`\sum_{i \in s} \left\| \sum_{j : \operatorname{Fin}(H)} a(j) \cdot e((M + j) \cdot x(i)) \right\|^2 \le (H + 2 / \delta) \cdot \sum_{j : \operatorname{Fin}(H)} \|a(j)\|^2`.
+-/
 theorem sum_norm_sum_fourierChar_sq_le {ι : Type*} (s : Finset ι) (M : ℤ) (H : ℕ)
     (a : Fin H → ℂ) (x : ι → ℝ) {δ : ℝ} (hδ : 0 < δ)
     (hsep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → δ ≤ ‖((x i - x j : ℝ) : UnitAddCircle)‖) :
@@ -551,7 +571,7 @@ theorem sum_norm_sum_fourierChar_sq_le {ι : Type*} (s : Finset ι) (M : ℤ) (H
   simpa only [hsum_fourier, hsum_norm_sq] using
     s.sum_norm_sum_Ico_fourierChar_sq_le M H b x hδ hsep
 
-/-- The additive large sieve for a coefficient set contained in an interval of `H`
+/-- The additive large sieve for a coefficient set contained in an interval of {lean}`H`
 consecutive integers. Only coefficients on that set contribute to the energy. -/
 theorem sum_norm_sum_fourierChar_sq_le_of_subset_Ico {ι : Type*} (P : Finset ι)
     {S : Finset ℤ} {M : ℤ} {H : ℕ} (hS : S ⊆ Ico M (M + H))

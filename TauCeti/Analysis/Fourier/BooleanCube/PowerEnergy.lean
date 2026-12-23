@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Influence
 
+set_option doc.verso true
+
 /-!
 # Square energy on the Boolean cube
 
-For a real function `f` on the uniform Boolean cube, the Dirichlet energy of `f²` is
-at most `4 / 3` times the average of `f³ Lf`, where `L` is the sum of the half-differences
-across coordinate edges. The estimate does not require `f` to be nonnegative.
+For a real function $`f` on the uniform Boolean cube, the Dirichlet energy of $`f^2` is
+at most $`4 / 3` times the average of $`f^3 \, Lf`, where $`L` is the sum of the half-differences
+across coordinate edges. The estimate does not require $`f` to be nonnegative.
 
-Together with a spectral gap of two for `f²` and the pointwise inequality `Lf ≤ f`,
-this bounds the fourth moment of a nonnegative `f` by three times its squared second
+Together with a spectral gap of two for $`f^2` and the pointwise inequality $`Lf \le f`,
+this bounds the fourth moment of a nonnegative $`f` by three times its squared second
 moment. These are the energy and spectral conditions used for sharp fourth-moment
 comparisons of norms of Rademacher sums.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Notes to §6.2, pp. 48–49.
 -/
 
@@ -57,8 +59,8 @@ theorem three_mul_influence_sq_le (i : ι) (f : (ι → ZMod 2) → ℝ) :
   intro x _
   nlinarith only [sq_nonneg ((f x - f (x + Pi.single i 1)) ^ 2)]
 
-/-- The Dirichlet energy of `f²` is at most `4 / 3` times the pairing of `f³` with the
-cube Laplacian of `f`, written as a sum of directional half-differences. -/
+/-- The Dirichlet energy of $`f^2` is at most $`4 / 3` times the pairing of $`f^3` with the
+cube Laplacian of {lean}`f`, written as a sum of directional half-differences. -/
 theorem three_mul_totalInfluence_sq_le (f : (ι → ZMod 2) → ℝ) :
     3 * totalInfluence (fun x ↦ f x ^ 2) ≤
       4 * 𝔼 x, f x ^ 3 * ∑ i, (f x - f (x + Pi.single i 1)) / 2 := by

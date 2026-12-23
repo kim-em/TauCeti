@@ -8,28 +8,33 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
 public import TauCeti.Analysis.Fourier.Torus.Smooth
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions on the torus as a product of two circles
 
-The square torus is both the manifold `AddCircle 1 × AddCircle 1` and the torus
-`UnitAddTorus (Fin 2)` of the Fourier series files, identified by `y ↦ (y 0, y 1)`. This file
-shows that the smooth complex valued functions in the manifold sense on the first are exactly the
-smooth functions `TauCeti.UnitAddTorus.smoothFunctions (Fin 2)` on the second, whose lifts to
-`Fin 2 → ℝ` are `C^∞`.
+The square torus is both the manifold {lean}`AddCircle (1 : ℝ) × AddCircle (1 : ℝ)` and the torus
+{lean}`UnitAddTorus (Fin 2)` of the Fourier series files, identified by $`y \mapsto (y 0, y 1)`.
+This file shows that the smooth complex valued functions in the manifold sense on the first are
+exactly the smooth functions {lean}`TauCeti.UnitAddTorus.smoothFunctions (Fin 2)` on the second,
+whose lifts to {lean}`Fin 2 → ℝ` are $`C^{\infty}`.
 
 ## Main definitions
 
-* `TauCeti.UnitAddTorus.prodEquiv`: the identification
-  `UnitAddTorus (Fin 2) ≃ AddCircle 1 × AddCircle 1`.
-* `TauCeti.UnitAddTorus.contMDiffMapEquiv`: smooth functions on `AddCircle 1 × AddCircle 1` are the
-  smooth functions on `UnitAddTorus (Fin 2)`, as a real linear equivalence.
+* {forward}`TauCeti.UnitAddTorus.prodEquiv`: the identification
+  {lean}`UnitAddTorus (Fin 2) ≃ AddCircle (1 : ℝ) × AddCircle (1 : ℝ)`.
+* {forward}`TauCeti.UnitAddTorus.contMDiffMapEquiv`: smooth functions on
+  {lean}`AddCircle (1 : ℝ) × AddCircle (1 : ℝ)` are the smooth functions on
+  {lean}`UnitAddTorus (Fin 2)`, as a real linear equivalence.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.contMDiff_iff_comp_prodEquiv_mem_smoothFunctions`: a function on
-  `AddCircle 1 × AddCircle 1` is smooth exactly when its composition with `prodEquiv` is a smooth
-  function on `UnitAddTorus (Fin 2)`.
+* {forward}`TauCeti.UnitAddTorus.contMDiff_iff_comp_prodEquiv_mem_smoothFunctions`: a function on
+  {lean}`AddCircle (1 : ℝ) × AddCircle (1 : ℝ)` is smooth exactly when its composition with
+  {forward (full := TauCeti.UnitAddTorus.prodEquiv)}`prodEquiv` is a smooth function on
+  {lean}`UnitAddTorus (Fin 2)`.
 -/
 
 public section
@@ -40,12 +45,14 @@ open scoped ContDiff Manifold
 
 namespace TauCeti.UnitAddTorus
 
-/-- The identification `UnitAddTorus (Fin 2) ≃ AddCircle 1 × AddCircle 1`, `y ↦ (y 0, y 1)`. -/
+/-- The identification {lean}`UnitAddTorus (Fin 2) ≃ AddCircle (1 : ℝ) × AddCircle (1 : ℝ)`,
+$`y \mapsto (y 0, y 1)`.
+-/
 abbrev prodEquiv : UnitAddTorus (Fin 2) ≃ UnitAddCircle × UnitAddCircle :=
   piFinTwoEquiv fun _ ↦ UnitAddCircle
 
-/-- Smooth functions on `AddCircle 1 × AddCircle 1` are the smooth functions on
-`UnitAddTorus (Fin 2)`. -/
+/-- Smooth functions on {lean}`AddCircle (1 : ℝ) × AddCircle (1 : ℝ)` are the smooth functions on
+{lean}`UnitAddTorus (Fin 2)`. -/
 theorem contMDiff_iff_comp_prodEquiv_mem_smoothFunctions {σ : UnitAddCircle × UnitAddCircle → ℂ} :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, ℂ) ∞ σ ↔ σ ∘ prodEquiv ∈ smoothFunctions (Fin 2) := by
   -- The lift to `Fin 2 → ℝ` of `σ ∘ prodEquiv` is the lift of `σ` to `ℝ × ℝ`, read through the
@@ -59,8 +66,8 @@ theorem contMDiff_iff_comp_prodEquiv_mem_smoothFunctions {σ : UnitAddCircle × 
     (AddCircle.isLocalDiffeomorph_prodMap_coe 1 1 ∞).contMDiff_comp_iff
       (AddCircle.prodMap_coe_surjective 1 1) le_rfl]
 
-/-- Smooth functions on `AddCircle 1 × AddCircle 1` are the smooth functions on
-`UnitAddTorus (Fin 2)`, through `prodEquiv`. -/
+/-- Smooth functions on {lean}`AddCircle (1 : ℝ) × AddCircle (1 : ℝ)` are the smooth functions on
+{lean}`UnitAddTorus (Fin 2)`, through {name}`prodEquiv`. -/
 def contMDiffMapEquiv :
     C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), UnitAddCircle × UnitAddCircle; 𝓘(ℝ, ℂ), ℂ⟯ ≃ₗ[ℝ]
       smoothFunctions (Fin 2) where

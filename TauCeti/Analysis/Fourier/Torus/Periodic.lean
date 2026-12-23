@@ -10,27 +10,30 @@ import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.Analysis.Fourier.Torus.UnitCube
 import TauCeti.Analysis.Fourier.Torus.Uniqueness
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Periodic functions on `ℝᵈ` integrated over the unit cube
+# Periodic functions on $`\mathbb{R}^d` integrated over the unit cube
 
-A function `g : ℝᵈ → E` is *periodic* if `g (x + n) = g x` for all integer vectors `n`. Such a
-function is a function on the torus `ℝᵈ / ℤᵈ`, and its integral over the unit cube `[0, 1]ᵈ` is its
-mean over the torus. This file records the two facts about these means that are used when a
-function is given in the coordinates of a lattice basis rather than on the torus itself.
-In such coordinates, a character `exp (2πi f)` of a real linear form `f` with integer values `n` on
-the basis is the Fourier monomial `mFourier n`
-(`TauCeti.UnitAddTorus.exp_two_pi_I_mul_equivFun_symm_eq_mFourier`, in
-`TauCeti.Analysis.Fourier.Monomial`). For the means:
+A function $`g : \mathbb{R}^d \to E` is _periodic_ if $`g(x + n) = g(x)` for all integer vectors
+$`n`. Such a function is a function on the torus $`\mathbb{R}^d / \mathbb{Z}^d`, and its integral
+over the unit cube $`[0, 1]^d` is its mean over the torus. This file records the two facts about
+these means that are used when a function is given in the coordinates of a lattice basis rather than
+on the torus itself. In such coordinates, a character $`\exp(2\pi i f)` of a real linear form $`f`
+with integer values $`n` on the basis is the Fourier monomial $`\operatorname{mFourier}(n)`
+({name (scope := "TauCeti.Analysis.Fourier.Monomial")}`TauCeti.UnitAddTorus.exp_two_pi_I_mul_equivFun_symm_eq_mFourier`,
+in {module}`TauCeti.Analysis.Fourier.Monomial`). For the means:
 
 * the mean is invariant under translation
-  (`TauCeti.UnitAddTorus.setIntegral_unitCube_comp_add_right`), as the Haar measure of the torus
-  is;
+  ({forward}`TauCeti.UnitAddTorus.setIntegral_unitCube_comp_add_right`), as the Haar measure of the
+  torus is;
 * a continuous periodic function whose Fourier coefficients
-  `∫ exp (-2πi ⟨n, x⟩) g(x) dx` over the cube all vanish is zero
-  (`TauCeti.UnitAddTorus.eq_zero_of_forall_setIntegral_mFourier_mul_eq_zero`). This is
-  `Continuous.eq_of_mFourierCoeff_eq` for the function that `g` induces on the torus
-  (`TauCeti.UnitAddTorus.exists_continuous_comp_coe_eq`), whose Fourier coefficients are these
+  $`\int \exp(-2\pi i \langle n, x\rangle) g(x) \, dx` over the cube all vanish is zero
+  ({forward}`TauCeti.UnitAddTorus.eq_zero_of_forall_setIntegral_mFourier_mul_eq_zero`). This is
+  {name}`Continuous.eq_of_mFourierCoeff_eq` for the function that $`g` induces on the torus
+  ({name}`TauCeti.UnitAddTorus.exists_continuous_comp_coe_eq`), whose Fourier coefficients are these
   integrals.
 -/
 
@@ -53,8 +56,9 @@ variable [Fintype d]
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Translation invariance of means over the torus.** For a periodic function `g` on `ℝᵈ` and any
-`c`, the integral of `x ↦ g (x + c)` over the unit cube is that of `g`. -/
+/-- *Translation invariance of means over the torus.* For a periodic function {lean}`g` on
+$`\mathbb{R}^d` and any {lean}`c`, the integral of $`x \mapsto g (x + c)` over the unit cube is that
+of {lean}`g`. -/
 theorem setIntegral_unitCube_comp_add_right {g : (d → ℝ) → E}
     (hg : ∀ (x : d → ℝ) (n : d → ℤ), g (x + fun i ↦ (n i : ℝ)) = g x) (c : d → ℝ) :
     ∫ x in univ.pi (fun _ ↦ Icc (0 : ℝ) 1), g (x + c) =
@@ -82,9 +86,10 @@ theorem setIntegral_unitCube_comp_add_right {g : (d → ℝ) → E}
   simp only [h_shift]
   exact integral_add_left_eq_self (fun x ↦ g (T x)) _
 
-/-- **A continuous periodic function is determined by its Fourier coefficients.** If `g` is
-continuous and periodic on `ℝᵈ` and `∫ exp (-2πi ⟨n, x⟩) g(x) dx = 0` over the unit cube for every
-`n ∈ ℤᵈ`, then `g = 0`. -/
+/-- *A continuous periodic function is determined by its Fourier coefficients.* If {lean}`g` is
+continuous and periodic on $`\mathbb{R}^d` and
+$`\int \exp(-2\pi i \langle n, x\rangle) g(x) \, dx = 0` over the unit cube for every
+$`n \in \mathbb{Z}^d`, then $`g = 0`. -/
 theorem eq_zero_of_forall_setIntegral_mFourier_mul_eq_zero {g : (d → ℝ) → ℂ} (hc : Continuous g)
     (hg : ∀ (x : d → ℝ) (n : d → ℤ), g (x + fun i ↦ (n i : ℝ)) = g x)
     (h : ∀ n : d → ℤ, ∫ x in univ.pi fun _ ↦ Icc (0 : ℝ) 1,

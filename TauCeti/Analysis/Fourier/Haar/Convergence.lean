@@ -9,12 +9,14 @@ public import TauCeti.Analysis.Fourier.Haar.BlockShift
 public import TauCeti.MeasureTheory.Function.Lp.HaarBasis.Convergence
 import TauCeti.Analysis.Normed.Module.UMD.Randomized.Comparison
 
+set_option doc.verso true
+
 /-!
 # Unconditional convergence of Haar block shifts
 
 Replace every cancellative Haar function by a bounded real combination of its descendants at
 one fixed depth. On a Banach space with finite upper and lower real-sign randomized
-martingale bounds, this series converges unconditionally in Bochner `Lᵖ` for finite `p ≥ 1`.
+martingale bounds, this series converges unconditionally in Bochner $`L^p` for finite $`p \ge 1`.
 Its sum has norm at most the product of those bounds times the input
 norm, independently of the depth. The coefficients can vary between parent cells.
 
@@ -23,7 +25,7 @@ generator. No reflexivity assumption or almost-everywhere convergence is used.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1.
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti.unitInterval
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞}
 
-/-- The `Lᵖ` term obtained by replacing the Haar function at index `n + 1` by its
+/-- The $`L^p` term obtained by replacing the Haar function at index $`n + 1` by its
 real descendant block generator and retaining its vector coefficient. -/
 def haarBlockShiftTermLp (p : ℝ≥0∞) (r : ℕ) (a : ℕ → ℝ) (n : ℕ) (z : E) :
     Lp E p (volume : Measure I) :=
@@ -156,7 +158,7 @@ private theorem norm_sum_haarBlockShiftTermLp_le (ha : ∀ j, 0 < j → |a j| �
     ENNReal.toReal_mono (by finiteness) hb
 
 /-- For bounded real generators on any fixed descendant generation, the Haar shift of
-every Bochner `Lᵖ` input converges unconditionally for finite `p ≥ 1`. Only finite upper
+every Bochner $`L^p` input converges unconditionally for finite $`p \ge 1`. Only finite upper
 and lower real-sign randomized martingale bounds are required. The mean is ignored. -/
 theorem summable_haarBlockShiftTermLp_haarCoeff (ha : ∀ j, 0 < j → |a j| ≤ 1)
     (hA : UMD.RandomBound E false p A) (hB : UMD.RandomBound E true p B)

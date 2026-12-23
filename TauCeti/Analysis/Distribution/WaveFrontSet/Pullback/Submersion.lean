@@ -11,64 +11,73 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.Submersion
 public import TauCeti.Topology.Sets.Opens.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of distributions under pullback along submersions
 
-Let `k` be a submersion from an open set `Ω₀` of a finite-dimensional real inner product space
-`E₀` into an open set `Ω` of `E`: smooth, with surjective derivative at every point of `Ω₀`. Every
-distribution `T` on `Ω` has a pullback `k^* T` to `Ω₀`, by integration over the fibres of `k`
-(`Distribution.compCLMOfSubmersion`), which depends on a choice of Haar measures on `E₀` and `E`.
-Rescaling one of them scales `k^*` by a constant. With Lebesgue measure (`volume`) on both sides,
-`k^*` sends the distribution of a function `g`, taken with respect to Lebesgue measure, to that of
-`g ∘ k` (`Distribution.compCLMOfSubmersion_ofFun`), so it should be multiplicative. This file
-proves that it is, for the product of distributions under Hörmander's wave front condition
-(`Distribution.product`):
+Let $`k` be a submersion from an open set $`\Omega_0` of a finite-dimensional real inner product
+space $`E_0` into an open set $`\Omega` of $`E`: smooth, with surjective derivative at every point
+of $`\Omega_0`. Every distribution $`T` on $`\Omega` has a pullback $`k^* T` to $`\Omega_0`, by
+integration over the fibres of $`k` ({name}`Distribution.compCLMOfSubmersion`), which depends on a
+choice of Haar measures on $`E_0` and $`E`. Rescaling one of them scales $`k^*` by a constant. With
+Lebesgue measure ({name (full := MeasureTheory.MeasureSpace.volume)}`volume`) on both sides, $`k^*`
+sends the distribution of a function $`g`, taken with respect to Lebesgue measure, to that of
+$`g \circ k` ({name}`Distribution.compCLMOfSubmersion_ofFun`), so it should be multiplicative. This
+file proves that it is, for the product of distributions under Hörmander's wave front condition
+({name}`Distribution.product`):
 
-`k^* (S T) = (k^* S) (k^* T)`, the pullbacks being taken with Lebesgue measure on both sides
+$`k^* (S T) = (k^* S) (k^* T)`, the pullbacks being taken with Lebesgue measure on both sides
 
-(`Distribution.compCLMOfSubmersion_product`). For other Haar measures the two sides differ by the
-scaling constant of `k^*`, and the identity fails unless that constant is `1`. The wave front
-condition passes to the pullbacks (`Distribution.NoOppositeCovectorsOn.compCLMOfSubmersion`):
-covectors of `WF(k^* S)` over `x` are the images `Dk(x)ᵀ η` of covectors `η` of `WF(S)` over
-`k x` (`Distribution.waveFrontSet_compCLMOfSubmersion`), and `Dk(x)ᵀ` is injective, so opposite
-covectors of `WF(k^* S)` and `WF(k^* T)` come from opposite covectors of `WF(S)` and `WF(T)`.
+({forward}`Distribution.compCLMOfSubmersion_product`). For other Haar measures the two sides differ
+by the scaling constant of $`k^*`, and the identity fails unless that constant is $`1`. The wave
+front condition passes to the pullbacks
+({forward}`Distribution.NoOppositeCovectorsOn.compCLMOfSubmersion`): covectors of
+$`\operatorname{WF}(k^* S)` over $`x` are the images $`Dk(x)^{T} \eta` of covectors $`\eta` of
+$`\operatorname{WF}(S)` over $`k(x)` ({name}`Distribution.waveFrontSet_compCLMOfSubmersion`), and
+$`Dk(x)^{T}` is injective, so opposite covectors of $`\operatorname{WF}(k^* S)` and
+$`\operatorname{WF}(k^* T)` come from opposite covectors of $`\operatorname{WF}(S)` and
+$`\operatorname{WF}(T)`.
 
-A smooth change of variables is a submersion, so the product of distributions does not depend on
-the coordinates (`Distribution.compCLMOfOpenPartialHomeomorph_product`). This is what lets the
+A smooth change of variables is a submersion, so the product of distributions does not depend on the
+coordinates ({forward}`Distribution.compCLMOfOpenPartialHomeomorph_product`). This is what lets the
 product of distributions be read in the charts of a manifold.
 
 ## The argument
 
 The product is the pullback of the tensor product along the diagonal
-(`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`), and pullbacks compose
-with submersions on either side (`Distribution.pullback_comp_of_surjective`,
-`Distribution.pullback_eq_pullback_compCLMOfSubmersion`). Since `Δ ∘ k = (k × k) ∘ Δ₀` for the
-diagonals `Δ` and `Δ₀`,
+({name}`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`), and pullbacks
+compose with submersions on either side ({name}`Distribution.pullback_comp_of_surjective`,
+{name}`Distribution.pullback_eq_pullback_compCLMOfSubmersion`). Since
+$`\Delta \circ k = (k \times k) \circ \Delta_0` for the diagonals $`\Delta` and $`\Delta_0`,
 
-`k^* (S T) = k^* Δ^* (S ⊗ T) = Δ₀^* (k × k)^* (S ⊗ T)`.
+$`k^* (S T) = k^* \Delta^* (S \otimes T) = \Delta_0^* (k \times k)^* (S \otimes T)`.
 
 It remains to use that the tensor product commutes with pullback along products of submersions,
-`(k × k)^* (S ⊗ T) = k^* S ⊗ k^* T` (`Distribution.compCLMOfSubmersion_prodMap_tensorProduct`),
-after moving it from `E × E` to the Euclidean product `WithLp 2 (E × E)` on which the diagonal
-pullback lives (`Distribution.compCLMOfSubmersion_transportCLM_tensorProduct`). Lebesgue measure
-on `WithLp 2 (E × E)` corresponds to the product of the Lebesgue measures on `E × E`, which is why
-the product identity is stated for `volume`.
+$`(k \times k)^* (S \otimes T) = k^* S \otimes k^* T`
+({name}`Distribution.compCLMOfSubmersion_prodMap_tensorProduct`), after moving it from $`E \times E`
+to the Euclidean product {forward_lean}`WithLp 2 (E × E)` on which the diagonal pullback lives
+({name}`Distribution.compCLMOfSubmersion_transportCLM_tensorProduct`). Lebesgue measure on
+{forward_lean}`WithLp 2 (E × E)` corresponds to the product of the Lebesgue measures on
+$`E \times E`, which is why the product identity is stated for
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`.
 
 ## Main results
 
-* `Distribution.NoOppositeCovectorsOn.compCLMOfSubmersion`: the wave front condition for the
-  product passes to pullbacks along submersions.
-* `Distribution.compCLMOfSubmersion_product`: `k^* (S T) = (k^* S) (k^* T)`, the pullbacks being
-  taken with Lebesgue measure on both sides.
-* `Distribution.compCLMOfOpenPartialHomeomorph_product`: the same for a smooth change of
-  variables `e`, `e^* (S T) = (e^* S) (e^* T)`.
-* `Distribution.restrictCLM_product`: the restriction of `S T` to an open subset is the product of
-  the restrictions.
+* {forward}`Distribution.NoOppositeCovectorsOn.compCLMOfSubmersion`: the wave front condition for
+  the product passes to pullbacks along submersions.
+* {forward}`Distribution.compCLMOfSubmersion_product`: $`k^* (S T) = (k^* S) (k^* T)`, the pullbacks
+  being taken with Lebesgue measure on both sides.
+* {forward}`Distribution.compCLMOfOpenPartialHomeomorph_product`: the same for a smooth change of
+  variables $`e`, $`e^* (S T) = (e^* S) (e^* T)`.
+* {forward}`Distribution.restrictCLM_product`: the restriction of $`S T` to an open subset is the
+  product of the restrictions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorems 8.2.4 and 8.2.10.
 -/
 
@@ -91,10 +100,10 @@ variable {E₀ E : Type*} [NormedAddCommGroup E₀] [InnerProductSpace ℝ E₀]
   {S T : 𝓓'(Ω, ℂ)}
 
 include hk hks in
-/-- **The wave front condition under pullback along a submersion.** If `S` and `T` have no
-opposite covectors over `k x`, then their pullbacks along the submersion `k` have none over `x`: a
-covector of `WF(k^* S)` over `x` is `Dk(x)ᵀ η` for a covector `η` of `WF(S)` over `k x`, and
-`Dk(x)ᵀ` is injective. -/
+/-- *The wave front condition under pullback along a submersion.* If {lean}`S` and {lean}`T` have no
+opposite covectors over {lean}`k x`, then their pullbacks along the submersion {lean}`k` have none
+over {lean}`x`: a covector of $`\operatorname{WF}(k^* S)` over {lean}`x` is $`Dk(x)^{T} \eta` for a
+covector $`\eta` of $`\operatorname{WF}(S)` over {lean}`k x`, and $`Dk(x)^{T}` is injective. -/
 theorem NoOppositeCovectorsOn.compCLMOfSubmersion {μ : Measure E₀} [μ.IsAddHaarMeasure]
     {ν : Measure E} [ν.IsAddHaarMeasure] {x : E₀} (h : NoOppositeCovectorsOn S T {k x}) :
     NoOppositeCovectorsOn (compCLMOfSubmersion μ ν k hk hkΩ hks S)
@@ -110,8 +119,8 @@ theorem NoOppositeCovectorsOn.compCLMOfSubmersion {μ : Measure E₀} [μ.IsAddH
   have : η₂ = -η₁ := hinj (by rw [hξ₂, map_neg, hξ₁])
   exact h η₁ hη₁ (this ▸ hη₂)
 
-/-- The product `k × k` of a submersion with itself, on the Euclidean products `WithLp 2 (E₀ × E₀)`
-and `WithLp 2 (E × E)`. -/
+/-- The product $`k \times k` of a submersion with itself, on the Euclidean products
+{lean}`WithLp 2 (E₀ × E₀)` and {lean}`WithLp 2 (E × E)`. -/
 private abbrev prodMapL2 (k : E₀ → E) : WithLp 2 (E₀ × E₀) → WithLp 2 (E × E) :=
   (prodContinuousLinearEquiv 2 ℝ E E).symm ∘ Prod.map k k ∘ prodContinuousLinearEquiv 2 ℝ E₀ E₀
 
@@ -146,12 +155,12 @@ private theorem mapsTo_prodMapL2
     MapsTo (prodMapL2 k) W₀ W := fun q hq ↦
   hW _ (by simpa using (hkΩ.prodMap hkΩ) (hW₀ q hq))
 
-/-- **The product of distributions commutes with pullback along submersions**: if at every point
-no covector of the wave front set of `S` is opposite to a covector of the wave front set of `T`,
-then the same holds for their pullbacks along a submersion `k`
-(`Distribution.NoOppositeCovectorsOn.compCLMOfSubmersion`), and
+/-- *The product of distributions commutes with pullback along submersions*: if at every point no
+covector of the wave front set of {lean}`S` is opposite to a covector of the wave front set of
+{lean}`T`, then the same holds for their pullbacks along a submersion {lean}`k`
+({name}`Distribution.NoOppositeCovectorsOn.compCLMOfSubmersion`), and
 
-`k^* (S T) = (k^* S) (k^* T)`,
+$`k^* (S T) = (k^* S) (k^* T)`,
 
 the pullbacks being taken with Lebesgue measure on both sides. -/
 theorem compCLMOfSubmersion_product (h : ∀ y, NoOppositeCovectorsOn S T {y}) :
@@ -187,8 +196,8 @@ variable {e : OpenPartialHomeomorph E E} (he : ContDiffOn ℝ ∞ e e.source)
   (hUΩ : MapsTo e U Ω)
 
 omit [FiniteDimensional ℝ E₀] [MeasurableSpace E₀] [BorelSpace E₀] in
-/-- **The wave front condition under a change of variables.** If `S` and `T` have no opposite
-covectors over `e x`, then `e^* S` and `e^* T` have none over `x`. -/
+/-- *The wave front condition under a change of variables.* If {lean}`S` and {lean}`T` have no
+opposite covectors over {lean}`e x`, then $`e^* S` and $`e^* T` have none over {lean}`x`. -/
 theorem NoOppositeCovectorsOn.compCLMOfOpenPartialHomeomorph {x : E}
     (h : NoOppositeCovectorsOn S T {e x}) :
     NoOppositeCovectorsOn (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ S)
@@ -198,9 +207,9 @@ theorem NoOppositeCovectorsOn.compCLMOfOpenPartialHomeomorph {x : E}
   exact h.compCLMOfSubmersion (he.mono hU) hUΩ _
 
 omit [FiniteDimensional ℝ E₀] [MeasurableSpace E₀] [BorelSpace E₀] in
-/-- **The product of distributions does not depend on the coordinates**: for a smooth change of
-variables `e`, if `S` and `T` satisfy Hörmander's condition at every point, then
-`e^* (S T) = (e^* S) (e^* T)`. -/
+/-- *The product of distributions does not depend on the coordinates*: for a smooth change of
+variables {lean}`e`, if {lean}`S` and {lean}`T` satisfy Hörmander's condition at every point, then
+$`e^* (S T) = (e^* S) (e^* T)`. -/
 theorem compCLMOfOpenPartialHomeomorph_product (h : ∀ y, NoOppositeCovectorsOn S T {y}) :
     compCLMOfOpenPartialHomeomorph e he he' hU hUΩ (S.product T h) =
       (compCLMOfOpenPartialHomeomorph e he he' hU hUΩ S).product
@@ -215,8 +224,9 @@ theorem compCLMOfOpenPartialHomeomorph_product (h : ∀ y, NoOppositeCovectorsOn
 end ChangeOfVariables
 
 omit [FiniteDimensional ℝ E₀] [MeasurableSpace E₀] [BorelSpace E₀] in
-/-- **The product is local**: on an open subset `U ≤ Ω`, the restriction of `S T` is the product of
-the restrictions of `S` and `T`. This is the change of variables by the identity. -/
+/-- *The product is local*: on an open subset $`U \le \Omega`, the restriction of $`S T` is the
+product of the restrictions of {lean}`S` and {lean}`T`. This is the change of variables by the
+identity. -/
 theorem restrictCLM_product {U : Opens E} (hU : U ≤ Ω) (h : ∀ y, NoOppositeCovectorsOn S T {y}) :
     (restrictCLM (S.product T h) : 𝓓'(U, ℂ)) =
       (restrictCLM S : 𝓓'(U, ℂ)).product (restrictCLM T) (fun x ↦ (h x).restrictCLM hU) := by

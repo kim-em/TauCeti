@@ -17,68 +17,75 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.Prod
 import TauCeti.Analysis.Fourier.Mollifier
 import TauCeti.Analysis.InnerProductSpace.ProdL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product of distributions as a pullback along the diagonal
 
-Let `S` and `T` be complex distributions on an open set `Ω` of a finite-dimensional real inner
-product space `E`. Their tensor product `S ⊗ T` (`Distribution.tensorProduct`), moved to the
-Euclidean product `WithLp 2 (E × E)` by `Distribution.transportCLM`, is a distribution of two
-variables. Restricting it to the diagonal `x ↦ (x, x)` is the product `S T` in the same variable
-(Hörmander I, Theorem 8.2.10 and the remark after it).
+Let $`S` and $`T` be complex distributions on an open set $`\Omega` of a finite-dimensional real
+inner product space $`E`. Their tensor product $`S \otimes T` ({name}`Distribution.tensorProduct`),
+moved to the Euclidean product {forward_lean}`WithLp 2 (E × E)` by
+{name}`Distribution.transportCLM`, is a distribution of two variables. Restricting it to the
+diagonal $`x \mapsto (x, x)` is the product $`S T` in the same variable (Hörmander I, Theorem 8.2.10
+and the remark after it).
 
-The diagonal map is the continuous linear map `WithLp.diagL2`, whose transpose sends `(ξ, η)` to
-`ξ + η` (`WithLp.adjoint_diagL2_apply`), so its normal set consists of the covectors
-`((x, x), (ξ, -ξ))` with `ξ ≠ 0`. By the wave front bound for tensor products, such a covector lies
-in `WF(S ⊗ T)` only if `(x, ξ) ∈ WF(S)` and `(x, -ξ) ∈ WF(T)`. So Hörmander's condition for the
-product, that no covector of `WF(S)` is opposite to a covector of `WF(T)` at the same point, makes
-the wave front set of `S ⊗ T` miss the normal set of the diagonal
-(`Distribution.adjoint_fderiv_diagonal_apply_ne_zero`), and `S ⊗ T` has a pullback along the
-diagonal (`Distribution.pullback`). This pullback is the product
-(`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`):
+The diagonal map is the continuous linear map {name}`WithLp.diagL2`, whose transpose sends
+$`(\xi, \eta)` to $`\xi + \eta` ({name}`WithLp.adjoint_diagL2_apply`), so its normal set consists of
+the covectors $`((x, x), (\xi, -\xi))` with $`\xi \ne 0`. By the wave front bound for tensor
+products, such a covector lies in $`\operatorname{WF}(S \otimes T)` only if
+$`(x, \xi) \in \operatorname{WF}(S)` and $`(x, -\xi) \in \operatorname{WF}(T)`. So Hörmander's
+condition for the product, that no covector of $`\operatorname{WF}(S)` is opposite to a covector of
+$`\operatorname{WF}(T)` at the same point, makes the wave front set of $`S \otimes T` miss the
+normal set of the diagonal ({forward}`Distribution.adjoint_fderiv_diagonal_apply_ne_zero`), and
+$`S \otimes T` has a pullback along the diagonal ({name}`Distribution.pullback`). This pullback is
+the product ({forward}`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`):
 
-`Δ^* (S ⊗ T) = S T`.
+$`\Delta^* (S \otimes T) = S T`.
 
 ## The argument
 
-Both sides are local, so it suffices to compare them on test functions `ψ` supported where a cutoff
-`χ` is one, with `S` and `T` without opposite covectors over the support of `χ`. There the product
-is `∫ S (χ e_η) T (ψ e_(-η)) dη` (`Distribution.cutoffProduct_apply_eq_integral`), with
-`e_η x = 𝐞 (-⟪x, η⟫)`.
+Both sides are local, so it suffices to compare them on test functions $`\psi` supported where a
+cutoff $`\chi` is one, with $`S` and $`T` without opposite covectors over the support of $`\chi`.
+There the product is $`\int S(\chi e_\eta)\, T(\psi e_{-\eta})\, d\eta`
+({name}`Distribution.cutoffProduct_apply_eq_integral`), with
+$`e_\eta(x) = \mathbf{e}(-\langle x, \eta \rangle)`.
 
-The pullback is the limit of `(S ⊗ T) (g_♯ (ψ ⊗ ρ))` as the normalized bumps `ρ` concentrate at
-`0`, where `g (x, y) = (x, x) + y` and `g_♯` integrates over the fibres of `g`
-(`Distribution.tendsto_pullbackInl`). The inverse Fourier transform of `g_♯ (ψ ⊗ ρ)` at `ζ` is
-`𝓕⁻ ψ (ζ.1 + ζ.2) 𝓕⁻ ρ (ζ)`. Testing `S ⊗ T` against it through Fourier inversion
-(`Distribution.apply_eq_integral_fourierInv_mul_localFourier`), with the product cutoff
-`χ (x) χ (y)` whose localized Fourier transform splits
-(`Distribution.localFourier_transportCLM_tensorProduct`), gives
+The pullback is the limit of $`(S \otimes T)(g_\sharp(\psi \otimes \rho))` as the normalized bumps
+$`\rho` concentrate at $`0`, where $`g(x, y) = (x, x) + y` and $`g_\sharp` integrates over the
+fibres of $`g` ({name}`Distribution.tendsto_pullbackInl`). The inverse Fourier transform of
+$`g_\sharp(\psi \otimes \rho)` at $`\zeta` is
+$`\mathcal{F}^- \psi(\zeta_1 + \zeta_2)\, \mathcal{F}^- \rho(\zeta)`. Testing $`S \otimes T` against
+it through Fourier inversion ({name}`Distribution.apply_eq_integral_fourierInv_mul_localFourier`),
+with the product cutoff $`\chi (x) \chi (y)` whose localized Fourier transform splits
+({name}`Distribution.localFourier_transportCLM_tensorProduct`), gives
 
-`(S ⊗ T) (g_♯ (ψ ⊗ ρ)) = ∫ 𝓕⁻ ψ (ζ.1 + ζ.2) 𝓕⁻ ρ (ζ) S (χ e_ζ.1) T (χ e_ζ.2) dζ`.
+$`(S \otimes T)(g_\sharp(\psi \otimes \rho)) = \int \mathcal{F}^- \psi(\zeta_1 + \zeta_2)\, \mathcal{F}^- \rho(\zeta)\, S(\chi e_{\zeta_1})\, T(\chi e_{\zeta_2})\, d\zeta`.
 
-As `ρ` concentrates, `𝓕⁻ ρ` tends to one and stays bounded by one
-(`ContDiffBump.tendsto_fourier_normed`, `ContDiffBump.norm_fourier_normed_le`); the condition on
-opposite covectors makes the integrand without this factor integrable
-(`Distribution.NoOppositeCovectorsOn.integrable_mul_localFourier_mul_localFourier`), so dominated
-convergence applies. Integrating the limit first in `ζ.2` gives `T (ψ e_(-ζ.1))` by Fourier
-inversion again, hence the product integral above.
+As $`\rho` concentrates, $`\mathcal{F}^- \rho` tends to one and stays bounded by one
+({name}`ContDiffBump.tendsto_fourier_normed`, {name}`ContDiffBump.norm_fourier_normed_le`); the
+condition on opposite covectors makes the integrand without this factor integrable
+({name}`Distribution.NoOppositeCovectorsOn.integrable_mul_localFourier_mul_localFourier`), so
+dominated convergence applies. Integrating the limit first in $`\zeta_2` gives
+$`T(\psi e_{-\zeta_1})` by Fourier inversion again, hence the product integral above.
 
 ## Main declarations
 
-* `TauCeti.prodL2Opens`: the open set `Ω ×ˢ Ω` in `WithLp 2 (E × E)`, with
-  `TauCeti.mapsTo_prodL2Opens` (to `Ω ×ˢ Ω` in `E × E`) and
-  `TauCeti.mapsTo_diagonal_prodL2Opens`.
-* `TauCeti.adjoint_fderiv_diagonal_apply_ne_zero_of_mem_tensorCone`: if no covector of `Γ₁` is
-  opposite to a covector of `Γ₂` at `x`, then no covector of `Γ₁ ⊠ Γ₂` over `(x, x)` lies in the
-  normal set of the diagonal.
-* `Distribution.adjoint_fderiv_diagonal_apply_ne_zero`: under Hörmander's condition the wave front
-  set of `S ⊗ T` misses the normal set of the diagonal.
-* `Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`: the pullback of
-  `S ⊗ T` along the diagonal is the product `S T`.
+* {forward}`TauCeti.prodL2Opens`: the open set {forward_lean}`Ω ×ˢ Ω` in
+  {forward_lean}`WithLp 2 (E × E)`, with {forward}`TauCeti.mapsTo_prodL2Opens` (to
+  {forward_lean}`Ω ×ˢ Ω` in $`E \times E`) and {forward}`TauCeti.mapsTo_diagonal_prodL2Opens`.
+* {forward}`TauCeti.adjoint_fderiv_diagonal_apply_ne_zero_of_mem_tensorCone`: if no covector of
+  $`\Gamma_1` is opposite to a covector of $`\Gamma_2` at $`x`, then no covector of
+  $`\Gamma_1 \boxtimes \Gamma_2` over $`(x, x)` lies in the normal set of the diagonal.
+* {forward}`Distribution.adjoint_fderiv_diagonal_apply_ne_zero`: under Hörmander's condition the
+  wave front set of $`S \otimes T` misses the normal set of the diagonal.
+* {forward}`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`: the pullback of
+  $`S \otimes T` along the diagonal is the product $`S T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10 and the remark following it (the product as the restriction of
   the tensor product to the diagonal).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -93,7 +100,7 @@ noncomputable section
 open Complex Filter Function MeasureTheory Metric Set TopologicalSpace TestFunction WithLp TauCeti
 open scoped Distributions Topology FourierTransform RealInnerProductSpace ContDiff SchwartzMap
 
-/-! ### The open set `Ω ×ˢ Ω` and the diagonal -/
+/-! ### The open set {forward_lean}`Ω ×ˢ Ω` and the diagonal -/
 
 namespace TauCeti
 
@@ -103,7 +110,7 @@ section L2
 
 variable [NormedSpace ℝ E]
 
-/-- The open set `Ω ×ˢ Ω`, read in the Euclidean product `WithLp 2 (E × E)`. -/
+/-- The open set {lean}`Ω ×ˢ Ω`, read in the Euclidean product {lean}`WithLp 2 (E × E)`. -/
 abbrev prodL2Opens (Ω : Opens E) : Opens (WithLp 2 (E × E)) :=
   ⟨prodContinuousLinearEquiv 2 ℝ E E ⁻¹' ((Ω : Set E) ×ˢ (Ω : Set E)),
     (Ω.isOpen.prod Ω.isOpen).preimage (prodContinuousLinearEquiv 2 ℝ E E).continuous⟩
@@ -113,12 +120,12 @@ theorem coe_prodL2Opens (Ω : Opens E) :
       prodContinuousLinearEquiv 2 ℝ E E ⁻¹' ((Ω : Set E) ×ˢ (Ω : Set E)) :=
   rfl
 
-/-- `WithLp 2 (E × E) ≃ E × E` maps `prodL2Opens Ω` to `Ω ×ˢ Ω`. -/
+/-- {lean}`WithLp 2 (E × E) ≃ E × E` maps {lean}`prodL2Opens Ω` to {lean}`Ω ×ˢ Ω`. -/
 theorem mapsTo_prodL2Opens (Ω : Opens E) :
     MapsTo (prodContinuousLinearEquiv 2 ℝ E E) (prodL2Opens Ω) (Ω ×ˢ Ω) :=
   fun _ hq ↦ hq
 
-/-- The diagonal `x ↦ (x, x)` maps `Ω` to `prodL2Opens Ω`. -/
+/-- The diagonal $`x \mapsto (x, x)` maps {lean}`Ω` to {lean}`prodL2Opens Ω`. -/
 theorem mapsTo_diagonal_prodL2Opens (Ω : Opens E) :
     MapsTo (fun x : E ↦ toLp 2 (x, x)) Ω (prodL2Opens Ω) :=
   fun x hx ↦ by simp [hx]
@@ -127,9 +134,10 @@ end L2
 
 variable [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- **The diagonal is admissible for `Γ₁ ⊠ Γ₂`.** If no covector of `Γ₁` is opposite to a
-covector of `Γ₂` at `x`, then no covector of `Γ₁ ⊠ Γ₂` over `(x, x)` lies in the normal set of the
-diagonal map `x ↦ (x, x)`: the transpose of its derivative is `(ξ, η) ↦ ξ + η`. -/
+/-- *The diagonal is admissible for $`\Gamma_1 \boxtimes \Gamma_2`.* If no covector of {lean}`Γ₁` is
+opposite to a covector of {lean}`Γ₂` at {lean}`x`, then no covector of
+$`\Gamma_1 \boxtimes \Gamma_2` over $`(x, x)` lies in the normal set of the diagonal map
+$`x \mapsto (x, x)`: the transpose of its derivative is $`(\xi, \eta) \mapsto \xi + \eta`. -/
 theorem adjoint_fderiv_diagonal_apply_ne_zero_of_mem_tensorCone {Γ₁ Γ₂ : Set (E × E)} {x : E}
     (hopp : ∀ ξ, (x, ξ) ∈ Γ₁ → (x, -ξ) ∉ Γ₂) {η : WithLp 2 (E × E)}
     (hη : (toLp 2 (x, x), η) ∈ tensorCone Γ₁ Γ₂) :
@@ -153,11 +161,12 @@ variable {V : Opens (E × E)} {W : Opens (WithLp 2 (E × E))} {S T : 𝓓'(Ω, �
   (hV : (V : Set (E × E)) = (Ω : Set E) ×ˢ (Ω : Set E))
   (hW : MapsTo (prodContinuousLinearEquiv 2 ℝ E E) W V)
 
-/-- **The diagonal is admissible for `S ⊗ T`.** If at every point no covector of the wave front set
-of `S` is opposite to a covector of the wave front set of `T`, then no covector of the wave front
-set of `S ⊗ T` over the diagonal lies in the normal set of the diagonal map `x ↦ (x, x)`: these are
-the covectors `((x, x), (ξ, -ξ))`, and `((x, x), (ξ, η)) ∈ WF(S ⊗ T)` with `ξ ≠ 0` and `η ≠ 0`
-forces `(x, ξ) ∈ WF(S)` and `(x, η) ∈ WF(T)`. -/
+/-- *The diagonal is admissible for $`S \otimes T`.* If at every point no covector of the wave front
+set of {lean}`S` is opposite to a covector of the wave front set of {lean}`T`, then no covector of
+the wave front set of $`S \otimes T` over the diagonal lies in the normal set of the diagonal map
+$`x \mapsto (x, x)`: these are the covectors $`((x, x), (\xi, -\xi))`, and
+$`((x, x), (\xi, \eta)) \in \operatorname{WF}(S \otimes T)` with $`\xi \ne 0` and $`\eta \ne 0`
+forces $`(x, \xi) \in \operatorname{WF}(S)` and $`(x, \eta) \in \operatorname{WF}(T)`. -/
 theorem adjoint_fderiv_diagonal_apply_ne_zero (h : ∀ x, NoOppositeCovectorsOn S T {x}) :
     ∀ x ∈ Ω, ∀ η, (toLp 2 (x, x), η) ∈ (transportCLM (prodContinuousLinearEquiv 2 ℝ E E) hW
         (S.tensorProduct T hV.subset)).waveFrontSet →
@@ -166,13 +175,13 @@ theorem adjoint_fderiv_diagonal_apply_ne_zero (h : ∀ x, NoOppositeCovectorsOn 
     (noOppositeCovectorsOn_singleton_iff.1 (h x))
     (waveFrontSet_transportCLM_tensorProduct_subset_tensorCone S T hV hW subset_rfl subset_rfl hη)
 
-/-! ### The fibre integral of `ψ ⊗ ρ` along `(x, y) ↦ (x, x) + y` -/
+/-! ### The fibre integral of $`\psi \otimes \rho` along $`(x, y) \mapsto (x, x) + y` -/
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **The Fourier transform of `g_♯ (ψ ⊗ ρ)`.** For `g (x, y) = (x, x) + y`, the inverse Fourier
-transform of the fibre integral of `(x, y) ↦ ψ x ρ y` along `g` is
-`ζ ↦ 𝓕⁻ ψ (ζ.1 + ζ.2) 𝓕⁻ ρ (ζ)`. -/
+/-- *The Fourier transform of $`g_\sharp(\psi \otimes \rho)`.* For $`g(x, y) = (x, x) + y`, the
+inverse Fourier transform of the fibre integral of $`(x, y) \mapsto \psi x \rho y` along $`g` is
+$`\zeta \mapsto \mathcal{F}^- \psi(\zeta_1 + \zeta_2)\, \mathcal{F}^- \rho(\zeta)`. -/
 private theorem fourierInv_fiberIntegralCLM_addSnd_diagonal
     (hf : ContDiffOn ℝ ∞ (fun x : E ↦ toLp 2 (x, x)) Ω) (ψ : 𝓓(Ω, ℝ))
     {ρ : WithLp 2 (E × E) → ℝ} {F : 𝓓(addSndDomain hf.continuousOn W, ℝ)}
@@ -210,10 +219,12 @@ private theorem fourierInv_fiberIntegralCLM_addSnd_diagonal
 
 /-! ### The limit integral -/
 
-/-- **The limit integral is the product integral.** Let `χ` be a real cutoff, one on the support
-of a real test function `ψ`, over whose support `S` and `T` have no opposite covectors. Then
-`ζ ↦ 𝓕⁻ ψ (ζ.1 + ζ.2) S (χ e_ζ.1) T (χ e_ζ.2)` is integrable on `WithLp 2 (E × E)`, and its integral
-is `∫ S (χ e_η) T (ψ e_(-η)) dη`. -/
+/-- *The limit integral is the product integral.* Let {lean}`χ` be a real cutoff, one on the support
+of a real test function {lean}`ψ`, over whose support {lean}`S` and {lean}`T` have no opposite
+covectors. Then
+$`\zeta \mapsto \mathcal{F}^- \psi(\zeta_1 + \zeta_2)\, S(\chi e_{\zeta_1})\, T(\chi e_{\zeta_2})`
+is integrable on {lean}`WithLp 2 (E × E)`, and its integral is
+$`\int S(\chi e_\eta)\, T(\psi e_{-\eta})\, d\eta`. -/
 private theorem integrable_and_integral_fourierInv_mul_localFourier_mul_localFourier
     {ψ χ : 𝓓(Ω, ℝ)}
     (h : NoOppositeCovectorsOn S T (tsupport (postcompCLM (𝕜 := ℝ) ofRealCLM χ)))
@@ -267,9 +278,9 @@ private theorem integrable_and_integral_fourierInv_mul_localFourier_mul_localFou
 
 /-! ### The pullback along the diagonal near a point -/
 
-/-- For normalized bumps `ρ_n` shrinking to `0`, the fibre integrals of `ψ ⊗ ρ_n` along
-`(x, y) ↦ (x, x) + y` are eventually supported in the set of points both of whose coordinates lie
-where a cutoff `χ`, equal to one near the support of `ψ`, is one. -/
+/-- For normalized bumps $`\rho_n` shrinking to $`0`, the fibre integrals of $`\psi \otimes \rho_n`
+along $`(x, y) \mapsto (x, x) + y` are eventually supported in the set of points both of whose
+coordinates lie where a cutoff {lean}`χ`, equal to one near the support of {lean}`ψ`, is one. -/
 private theorem eventually_forall_mem_tsupport_fiberIntegralCLM
     (hf : ContDiffOn ℝ ∞ (fun x : E ↦ toLp 2 (x, x)) Ω) {ψ χ : 𝓓(Ω, ℝ)}
     (hχ : ∀ᶠ x in 𝓝ˢ (tsupport ψ), χ x = 1) {σ : ℕ → ContDiffBump (0 : WithLp 2 (E × E))}
@@ -300,10 +311,11 @@ private theorem eventually_forall_mem_tsupport_fiberIntegralCLM
   simp only [addSnd_apply, WithLp.add_fst, WithLp.add_snd, toLp_fst, toLp_snd]
   exact ⟨hmem _ (WithLp.norm_fst_le _ p.snd), hmem _ (WithLp.norm_snd_le _ p.snd)⟩
 
-/-- **The pullback along the diagonal, tested near a point.** Let `χ` be a real cutoff equal to one
-near the support of a real test function `ψ`, over whose support `S` and `T` have no opposite
-covectors, and such that `(x, y) ↦ χ x χ y` is a test function on `W`. Then the pullback of `S ⊗ T`
-along the diagonal, at `ψ`, is `∫ S (χ e_η) T (ψ e_(-η)) dη`. -/
+/-- *The pullback along the diagonal, tested near a point.* Let {lean}`χ` be a real cutoff equal to
+one near the support of a real test function {lean}`ψ`, over whose support {lean}`S` and {lean}`T`
+have no opposite covectors, and such that $`(x, y) \mapsto \chi x \chi y` is a test function on
+{lean}`W`. Then the pullback of $`S \otimes T` along the diagonal, at {lean}`ψ`, is
+$`\int S(\chi e_\eta)\, T(\psi e_{-\eta})\, d\eta`. -/
 private theorem pullback_diagonal_apply_eq_integral (hST : ∀ x, NoOppositeCovectorsOn S T {x})
     (hΔ : MapsTo (fun x : E ↦ toLp 2 (x, x)) Ω W)
     {ψ χ : 𝓓(Ω, ℝ)}
@@ -367,11 +379,12 @@ private theorem pullback_diagonal_apply_eq_integral (hST : ∀ x, NoOppositeCove
 
 /-! ### The product as a pullback -/
 
-/-- **The product of distributions is the pullback of their tensor product along the diagonal**
-(Hörmander I, Theorem 8.2.10). If at every point no covector of the wave front set of `S` is
-opposite to a covector of the wave front set of `T`, then the tensor product `S ⊗ T`, moved to the
-Euclidean product `WithLp 2 (E × E)`, has a pullback along the diagonal `x ↦ (x, x)`
-(`Distribution.adjoint_fderiv_diagonal_apply_ne_zero`), and this pullback is the product `S T`. -/
+/-- *The product of distributions is the pullback of their tensor product along the diagonal*
+(Hörmander I, Theorem 8.2.10). If at every point no covector of the wave front set of {lean}`S` is
+opposite to a covector of the wave front set of {lean}`T`, then the tensor product $`S \otimes T`,
+moved to the Euclidean product {lean}`WithLp 2 (E × E)`, has a pullback along the diagonal
+$`x \mapsto (x, x)` ({name}`Distribution.adjoint_fderiv_diagonal_apply_ne_zero`), and this pullback
+is the product $`S T`. -/
 theorem pullback_diagonal_transportCLM_tensorProduct_eq_product
     (h : ∀ x, NoOppositeCovectorsOn S T {x})
     (hΔ : MapsTo (fun x : E ↦ toLp 2 (x, x)) Ω W) :

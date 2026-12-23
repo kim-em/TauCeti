@@ -13,29 +13,34 @@ import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Normed.Group.AddCircle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.SineRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized Fejér kernel on the circle
 
-The Fejér kernel of order `N` on `AddCircle T` is the squared norm of the sum of the first
-`N` Fourier monomials, divided by `N`. It is nonnegative and has integral one for normalized
-Haar measure when `N > 0`. Its Fourier coefficients are the triangular weights
-`(N - |k|) / N`, truncated to zero outside `|k| < N`.
+The Fejér kernel of order $`N` on {name}`AddCircle` $`T` is the squared norm of the sum of the first
+$`N` Fourier monomials, divided by $`N`. It is nonnegative and has integral one for normalized
+Haar measure when $`N > 0`. Its Fourier coefficients are the triangular weights
+$`(N - |k|) / N`, truncated to zero outside $`|k| < N`.
 
-For finite samples, `half_natCast_le_fejerKernel_of_mul_norm_le` bounds the kernel below near
-zero using a minimal representative and `Real.sqrt_two_div_two_mul_abs_mul_abs_sin_le`.
-The lemma `Finset.sum_fejerKernel_le_card_add` bounds its sum by the zero mode and the norms
-of the positive modes of Mathlib's Fourier monomials.
-Together these estimates give `Finset.card_filter_norm_lt_le_sum_norm_fourier`, which bounds
-the number of sample points near zero on the unit circle.
+For finite samples,
+{forward (full := TauCeti.half_natCast_le_fejerKernel_of_mul_norm_le)}`half_natCast_le_fejerKernel_of_mul_norm_le`
+bounds the kernel below near zero using a minimal representative and
+{name}`Real.sqrt_two_div_two_mul_abs_mul_abs_sin_le`. The lemma
+{forward}`Finset.sum_fejerKernel_le_card_add` bounds its sum by the zero mode and the norms of the
+positive modes of Mathlib's Fourier monomials. Together these estimates give
+{forward}`Finset.card_filter_norm_lt_le_sum_norm_fourier`, which bounds the number of sample points
+near zero on the unit circle.
 
-The normalization uses `AddCircle.haarAddCircle`, of total mass one, and the Fourier
+The normalization uses {name}`AddCircle.haarAddCircle`, of total mass one, and the Fourier
 monomials of Mathlib. This is the positive kernel underlying Cesàro means of Fourier sums.
 
 The development is motivated by the real periodic Fejér kernel and convergence formalization
 in the [PrimeNumberTheoremAnd formalization][PNTFejer], by Aristotle (Harmonic) and
 Dr. Gotthelf. That source uses half the usual real kernel with weight
-`1 / π`;
+$`1 / \pi`;
 here the kernel is normalized against probability Haar measure for every positive period.
 
 [PNTFejer]:
@@ -51,11 +56,11 @@ namespace TauCeti
 
 variable {T : ℝ}
 
-/-- The Fejér kernel of order `N` on the circle. Order zero is the zero kernel. -/
+/-- The Fejér kernel of order {lean}`N` on the circle. Order zero is the zero kernel. -/
 noncomputable def fejerKernel (N : ℕ) (x : AddCircle T) : ℝ :=
   (N : ℝ)⁻¹ * ‖∑ j ∈ Finset.range N, AddCircle.fourier (j : ℤ) x‖ ^ 2
 
-/-- The Fejér kernel is the normalized squared norm of the first `N` Fourier monomials. -/
+/-- The Fejér kernel is the normalized squared norm of the first {lean}`N` Fourier monomials. -/
 theorem fejerKernel_def (N : ℕ) (x : AddCircle T) :
     fejerKernel N x = (N : ℝ)⁻¹ * ‖∑ j ∈ Finset.range N, AddCircle.fourier (j : ℤ) x‖ ^ 2 := by
   rfl
@@ -82,15 +87,15 @@ theorem fejerKernel_one : fejerKernel (T := T) 1 = 1 := by
   ext x
   simp [fejerKernel]
 
-/-- At the identity of the circle the Fejér kernel has value `N`. -/
+/-- At the identity of the circle the Fejér kernel has value {lean}`N`. -/
 @[simp]
 theorem fejerKernel_apply_zero (N : ℕ) : fejerKernel N (0 : AddCircle T) = N := by
   by_cases hN : N = 0
   · simp [hN]
   · simp [fejerKernel, pow_two, hN]
 
-/-- Multiplying the Fejér kernel by `‖fourier 1 x - 1‖²` gives
-`N⁻¹ * ‖fourier N x - 1‖²`, by the geometric-sum identity. -/
+/-- Multiplying the Fejér kernel by $`\|\operatorname{fourier}(1, x) - 1\|^2` gives
+$`N^{-1} \|\operatorname{fourier}(N, x) - 1\|^2`, by the geometric-sum identity. -/
 theorem fejerKernel_mul_norm_sq (N : ℕ) (x : AddCircle T) :
     fejerKernel N x * ‖AddCircle.fourier 1 x - 1‖ ^ 2 =
       (N : ℝ)⁻¹ * ‖AddCircle.fourier (N : ℤ) x - 1‖ ^ 2 := by
@@ -99,8 +104,8 @@ theorem fejerKernel_mul_norm_sq (N : ℕ) (x : AddCircle T) :
   simp only [fejerKernel_def, ← fourier_one_pow_apply]
   rw [mul_assoc, hg]
 
-/-- Away from zeros of `sin (π * t / T)`, `(M : ℝ) * fejerKernel M (t : AddCircle T)` equals
-`(sin (π * M * t / T) / sin (π * t / T)) ^ 2`. -/
+/-- Away from zeros of $`\sin (\pi \cdot t / T)`, {lean}`(M : ℝ) * fejerKernel M (t : AddCircle T)`
+equals $`(\sin (\pi \cdot M \cdot t / T) / \sin (\pi \cdot t / T))^2`. -/
 theorem natCast_mul_fejerKernel_coe (M : ℕ) {t : ℝ} (ht : Real.sin (Real.pi * t / T) ≠ 0) :
     (M : ℝ) * fejerKernel M (t : AddCircle T) =
       (Real.sin (Real.pi * (M : ℝ) * t / T) / Real.sin (Real.pi * t / T)) ^ 2 := by
@@ -135,7 +140,7 @@ theorem natCast_mul_fejerKernel_coe (M : ℕ) {t : ℝ} (ht : Real.sin (Real.pi 
   rw [div_pow, eq_div_iff (sq_pos_of_ne_zero ht).ne']
   linarith
 
-/-- Away from the identity, the Fejér kernels satisfy a bound of order `1 / N`. -/
+/-- Away from the identity, the Fejér kernels satisfy a bound of order $`1 / N`. -/
 theorem fejerKernel_le (N : ℕ) (x : AddCircle T) (hx : AddCircle.fourier 1 x ≠ 1) :
     fejerKernel N x ≤ (4 / N : ℝ) / ‖AddCircle.fourier 1 x - 1‖ ^ 2 := by
   have hd : 0 < ‖AddCircle.fourier 1 x - 1‖ ^ 2 := sq_pos_of_ne_zero (norm_ne_zero_iff.mpr
@@ -162,8 +167,8 @@ theorem ofReal_fejerKernel (N : ℕ) (x : AddCircle T) :
     ← AddCircle.fourier_add]
   rw [Finset.sum_comm]
 
-/-- For `M ≤ K`, the triangular Fourier polynomial over `[-K, K]` equals `M` times the
-Fejér kernel `fejerKernel M x`. -/
+/-- For $`M \le K`, the triangular Fourier polynomial over $`[-K, K]` equals {lean}`M` times the
+Fejér kernel {lean}`fejerKernel M x`. -/
 theorem sum_Icc_max_sub_abs_mul_fourier {M K : ℕ} (hMK : M ≤ K) (x : AddCircle T) :
     ∑ n ∈ Finset.Icc (-(K : ℤ)) K,
         ((max (0 : ℝ) ((M : ℝ) - |(n : ℝ)|) : ℝ) : ℂ) * AddCircle.fourier n x =
@@ -201,8 +206,8 @@ theorem sum_Icc_max_sub_abs_mul_fourier {M K : ℕ} (hMK : M ≤ K) (x : AddCirc
         max_eq_left (sub_nonpos.mpr (Nat.cast_le.mpr (le_of_not_ge hn)))]
   exact_mod_cast hcast.symm
 
-/-- For positive order `N`, the Fejér kernel is at least half its peak within distance
-`|T| / (4 * N)` of zero on `AddCircle T`. At order zero both sides vanish. -/
+/-- For positive order {lean}`N`, the Fejér kernel is at least half its peak within distance
+$`|T| / (4 \cdot N)` of zero on {lean}`AddCircle T`. At order zero both sides vanish. -/
 theorem half_natCast_le_fejerKernel_of_mul_norm_le {N : ℕ} {x : AddCircle T}
     (hx : (N : ℝ) * ‖x‖ ≤ |T| / 4) : (N : ℝ) / 2 ≤ fejerKernel N x := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
@@ -288,9 +293,10 @@ theorem _root_.Finset.sum_fejerKernel_le_card_add {ι : Type*} (s : Finset ι)
   rw [← hsplit]
   exact (mul_le_mul_iff_of_pos_left hN').mp htriangle
 
-/-- For a finite sample on the unit circle, the number of points at distance less than `δ`
-from zero is bounded by `2 / H` times the sample size plus `4 / H` times the sum of the
-norms of the Fourier modes from `1` to `H`, provided `H > 0` and `(H - 1) * δ ≤ 1 / 8`. -/
+/-- For a finite sample on the unit circle, the number of points at distance less than {lean}`δ`
+from zero is bounded by $`2 / H` times the sample size plus $`4 / H` times the sum of the norms of
+the Fourier modes from $`1` to {lean}`H`, provided $`H > 0` and $`(H - 1) \cdot \delta \le 1 / 8`.
+-/
 theorem _root_.Finset.card_filter_norm_lt_le_sum_norm_fourier {ι : Type*} (s : Finset ι)
     (x : ι → UnitAddCircle) (δ : ℝ) {H : ℕ} (hH : 0 < H)
     (hδ : ((H : ℝ) - 1) * δ ≤ 1 / 8) :
@@ -328,7 +334,7 @@ theorem _root_.Finset.card_filter_norm_lt_le_sum_norm_fourier {ι : Type*} (s : 
 variable [Fact (0 < T)]
 
 /-- The Fourier coefficients of the Fejér kernel are the triangular weights. Natural
-subtraction makes the coefficient zero when the frequency has magnitude at least `N`. -/
+subtraction makes the coefficient zero when the frequency has magnitude at least {lean}`N`. -/
 theorem fourierCoeff_fejerKernel (N : ℕ) (k : ℤ) :
     AddCircle.fourierCoeff (fun x : AddCircle T ↦ (fejerKernel N x : ℂ)) k =
       ((N - k.natAbs : ℕ) : ℂ) / N := by

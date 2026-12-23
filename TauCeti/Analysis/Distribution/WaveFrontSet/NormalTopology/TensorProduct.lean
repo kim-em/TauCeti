@@ -28,95 +28,113 @@ import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.Normed.Module.Seminorm.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the tensor product in the normal topology
 
-Let `Ω ⊆ E` and `O ⊆ D` be open sets of finite-dimensional real inner product spaces, and `Γ₁`,
-`Γ₂` cones of nonzero covectors over `Ω` and `O`, closed in `Ω × (E \ {0})` and
-`O × (D \ {0})`. The tensor product `S ⊗ T` of distributions (`Distribution.tensorProduct`),
-moved to an open set `W` of the Euclidean product `WithLp 2 (E × D)` by
-`Distribution.transportCLM`, has its wave front set in the fixed cone `Γ₁ ⊠ Γ₂`
-(`TauCeti.tensorCone`) of the nonzero covectors `((x, y), (ξ, η))` with `ξ = 0` or
-`(x, ξ) ∈ Γ₁`, and `η = 0` or `(y, η) ∈ Γ₂`, whenever `WF(S) ⊆ Γ₁` and `WF(T) ⊆ Γ₂`
-(`Distribution.waveFrontSet_transportCLM_tensorProduct_subset_tensorCone`).
+Let $`\Omega \subseteq E` and $`O \subseteq D` be open sets of finite-dimensional real inner product
+spaces, and $`\Gamma_1`, $`\Gamma_2` cones of nonzero covectors over $`\Omega` and $`O`, closed in
+$`\Omega \times (E \setminus \{0\})` and $`O \times (D \setminus \{0\})`. The tensor product
+$`S \otimes T` of distributions ({name}`Distribution.tensorProduct`), moved to an open set $`W` of
+the Euclidean product {forward_lean}`WithLp 2 (E × D)` by {name}`Distribution.transportCLM`, has its
+wave front set in the fixed cone $`\Gamma_1 \boxtimes \Gamma_2` ({name}`TauCeti.tensorCone`) of the
+nonzero covectors $`((x, y), (\xi, \eta))` with $`\xi = 0` or $`(x, \xi) \in \Gamma_1`, and
+$`\eta = 0` or $`(y, \eta) \in \Gamma_2`, whenever $`\operatorname{WF}(S) \subseteq \Gamma_1` and
+$`\operatorname{WF}(T) \subseteq \Gamma_2`
+({name}`Distribution.waveFrontSet_transportCLM_tensorProduct_subset_tensorCone`).
 
-This file proves that for a fixed `v ∈ 𝓓'_{Γ₂}(O)` the map `u ↦ u ⊗ v` is continuous for the
-normal topologies of Hörmander's spaces (`TauCeti.WaveFrontSpace.tensorProductRightCLM`):
+This file proves that for a fixed $`v \in \mathcal{D}'_{\Gamma_2}(O)` the map
+$`u \mapsto u \otimes v` is continuous for the normal topologies of Hörmander's spaces
+({forward}`TauCeti.WaveFrontSpace.tensorProductRightCLM`):
 
-`· ⊗ v : 𝓓'_{Γ₁}(Ω) →L[ℂ] 𝓓'_{Γ₁ ⊠ Γ₂}(W)`.
+$`\cdot \otimes v`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma_1}(\Omega)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)`.
 
 This is the continuity of the tensor product in its first variable. Continuity in the second
-variable follows by swapping the factors (`TauCeti.WaveFrontSpace.tensorProductLeftCLM`): the
-swap `WithLp 2 (E × D) ≃ₗᵢ[ℝ] WithLp 2 (D × E)` carries `v ⊗ u` to `u ⊗ v`
-(`Distribution.transportCLM_withLpProdComm_transportCLM_tensorProduct`) and `Γ₂ ⊠ Γ₁` to
-`Γ₁ ⊠ Γ₂`, and transport along it is continuous for the normal topologies
-(`TauCeti.WaveFrontSpace.transportCLM`). So the tensor product is separately continuous.
+variable follows by swapping the factors ({forward}`TauCeti.WaveFrontSpace.tensorProductLeftCLM`):
+the swap the real linear isometric equivalence from {forward_lean}`WithLp 2 (E × D)` to
+{forward_lean}`WithLp 2 (D × E)` carries $`v \otimes u` to $`u \otimes v`
+({name}`Distribution.transportCLM_withLpProdComm_transportCLM_tensorProduct`) and
+$`\Gamma_2 \boxtimes \Gamma_1` to $`\Gamma_1 \boxtimes \Gamma_2`, and transport along it is
+continuous for the normal topologies ({name}`TauCeti.WaveFrontSpace.transportCLM`). So the tensor
+product is separately continuous.
 
-The tensor product is moreover **hypocontinuous**: the estimates are uniform when the fixed
-factor ranges over a bounded set. In the language of Mathlib, the maps `u ↦ (v ↦ u ⊗ v)`
-(`TauCeti.WaveFrontSpace.continuous_tensorProductLeftCLM`) and `v ↦ (u ↦ u ⊗ v)`
-(`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`) are continuous into the spaces of
-continuous linear maps with the topology of uniform convergence on bounded sets: as one factor
-tends to `0`, `u ⊗ v` tends to `0` uniformly for the other factor in a bounded set. The tensor
-product is not jointly continuous in general, so this is the form of continuity in both
+The tensor product is moreover *hypocontinuous*: the estimates are uniform when the fixed factor
+ranges over a bounded set. In the language of Mathlib, the maps $`u \mapsto (v \mapsto u \otimes v)`
+({forward}`TauCeti.WaveFrontSpace.continuous_tensorProductLeftCLM`) and
+$`v \mapsto (u \mapsto u \otimes v)`
+({forward}`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`) are continuous into the spaces
+of continuous linear maps with the topology of uniform convergence on bounded sets: as one factor
+tends to $`0`, $`u \otimes v` tends to $`0` uniformly for the other factor in a bounded set. The
+tensor product is not jointly continuous in general, so this is the form of continuity in both
 variables that holds.
 
 ## The estimates
 
-Continuity into `𝓓'(W)` holds because `(u ⊗ v) ψ` is the value of `u` at the partial pairing
-of `v` with `ψ`, which depends continuously on `ψ`. For a seminorm `‖·‖_{φ,Λ,N}` of the target, a
-partition of unity cuts `φ` into pieces supported near single points `p₀ = (x₀, y₀)` of its
-support. Near `p₀` there are closed cones `A₁` and `A₂` of directions avoiding `Γ₁` and `Γ₂`, and
-a product cutoff `χ (x, y) = χ₁ x χ₂ y` equal to one near `p₀`, such that every covector `n` lies
-in one of three regions (`exists_cone_data`):
+Continuity into $`\mathcal{D}'(W)` holds because $`(u \otimes v) \psi` is the value of $`u` at the
+partial pairing of $`v` with $`\psi`, which depends continuously on $`\psi`. For a seminorm
+$`\|\cdot\|_{\varphi,\Lambda,N}` of the target, a partition of unity cuts $`\varphi` into pieces
+supported near single points $`p_0 = (x_0, y_0)` of its support. Near $`p_0` there are closed cones
+$`A_1` and $`A_2` of directions avoiding $`\Gamma_1` and $`\Gamma_2`, and a product cutoff
+$`\chi (x, y) = \chi_1 x \chi_2 y` equal to one near $`p_0`, such that every covector $`n` lies in
+one of three regions ({forward}`TauCeti.exists_cone_data`):
 
-* `n.fst ∈ A₁` and `c ‖n.snd‖ ≤ ‖n.fst‖`, where `u` decays in the direction `n.fst` over the
-  support of `χ₁`;
-* `n.snd ∈ A₂` and `c ‖n.fst‖ ≤ ‖n.snd‖`, where `v` decays in the direction `n.snd` over the
-  support of `χ₂`;
-* or `n` is close to a direction of `Γ₁ ⊠ Γ₂` at `p₀`, hence far from `Λ`:
-  `κ (‖ζ‖ + ‖n‖) ≤ ‖ζ - n‖` for `ζ ∈ Λ`.
+* $`\operatorname{fst}(n) \in A_1` and $`c \|\operatorname{snd}(n)\| \le \|\operatorname{fst}(n)\|`,
+  where $`u` decays in the direction $`\operatorname{fst}(n)` over the support of $`\chi_1`;
+* $`\operatorname{snd}(n) \in A_2` and $`c \|\operatorname{fst}(n)\| \le \|\operatorname{snd}(n)\|`,
+  where $`v` decays in the direction $`\operatorname{snd}(n)` over the support of $`\chi_2`;
+* or $`n` is close to a direction of $`\Gamma_1 \boxtimes \Gamma_2` at $`p_0`, hence far from
+  $`\Lambda`: $`\kappa (\|\zeta\| + \|n\|) \le \|\zeta - n\|` for $`\zeta \in \Lambda`.
 
-The localized Fourier transform of `u ⊗ v` with a cutoff `φ` supported near `p₀` is the lattice
-series (`Distribution.hasSum_fourier_add_mul_localFourier`)
+The localized Fourier transform of $`u \otimes v` with a cutoff $`\varphi` supported near $`p_0` is
+the lattice series ({name}`Distribution.hasSum_fourier_add_mul_localFourier`)
 
-`(u ⊗ v) (φ e_ζ) = ∑ m, (covolume L)⁻¹ 𝓕 φ (ζ + m) u (χ₁ e_(-m.fst)) v (χ₂ e_(-m.snd))`.
+$`(u \otimes v)(\varphi e_{\zeta}) = \sum_m \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(\zeta + m)\, u(\chi_1 e_{-\operatorname{fst}(m)})\, v(\chi_2 e_{-\operatorname{snd}(m)})`.
 
-In each region one factor decays rapidly, so the terms decay jointly in `ζ ∈ Λ` and `m`
-(`exists_bound_of_offRegions`), except for the factor `u (χ₁ e_(-m.fst))`, which only the
-continuous seminorm `‖u‖_{χ₁,A₁,K}` of `𝓓'_{Γ₁}(Ω)` controls, for `-m.fst ∈ A₁`. The terms with
-`-m.fst ∉ A₁` are the pairing of `u` with a single test function, the Fourier series of the
-modulated cutoffs `χ₁ e_(m.fst)` with the remaining coefficients. Weighted by `(1 + ‖ζ‖) ^ N`,
-these test functions form a bounded set of smooth functions supported in `tsupport χ₁`, on which
-`u` is bounded by a continuous seminorm of `𝓓'(Ω)`, since bounded sets of such functions are
-relatively compact. The argument follows that of `TauCeti.WaveFrontSpace.pullbackInlCLM`.
+In each region one factor decays rapidly, so the terms decay jointly in $`\zeta \in \Lambda` and
+$`m` ({forward}`TauCeti.exists_bound_of_offRegions`), except for the factor
+$`u(\chi_1 e_{-\operatorname{fst}(m)})`, which only the continuous seminorm $`\|u\|_{\chi_1,A_1,K}`
+of $`\mathcal{D}'_{\Gamma_1}(\Omega)` controls, for $`-\operatorname{fst}(m) \in A_1`. The terms
+with $`-\operatorname{fst}(m) \notin A_1` are the pairing of $`u` with a single test function, the
+Fourier series of the modulated cutoffs $`\chi_1 e_{\operatorname{fst}(m)}` with the remaining
+coefficients. Weighted by $`(1 + \|\zeta\|)^N`, these test functions form a bounded set of smooth
+functions supported in $`\operatorname{tsupport}(\chi_1)`, on which $`u` is bounded by a continuous
+seminorm of $`\mathcal{D}'(\Omega)`, since bounded sets of such functions are relatively compact.
+The argument follows that of
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.Pullback")}`TauCeti.WaveFrontSpace.pullbackInlCLM`.
 
-The constants depend on `v` only through a polynomial bound for `v (χ₂ e_η)`, the decay of
-`v (χ₂ e_η)` on `A₂`, and, for the values `(u ⊗ v) ψ` on a compact set of test functions, a
-finite-order bound for `v` on a compact set. On a bounded set of `𝓓'_{Γ₂}(O)` the decay is
-bounded by the seminorm `‖v‖_{χ₂,A₂,M}`, and the other two bounds are uniform by the
-Banach–Steinhaus theorem (`Distribution.exists_forall_norm_localFourier_le_of_bddAbove`,
-`Distribution.exists_forall_norm_apply_le_of_bddAbove`), which gives the hypocontinuity through
-`TauCeti.WaveFrontSpace.continuous_of_forall_isVonNBounded_le`.
+The constants depend on $`v` only through a polynomial bound for $`v(\chi_2 e_{\eta})`, the decay of
+$`v(\chi_2 e_{\eta})` on $`A_2`, and, for the values $`(u \otimes v) \psi` on a compact set of test
+functions, a finite-order bound for $`v` on a compact set. On a bounded set of
+$`\mathcal{D}'_{\Gamma_2}(O)` the decay is bounded by the seminorm $`\|v\|_{\chi_2,A_2,M}`, and the
+other two bounds are uniform by the Banach–Steinhaus theorem
+({name}`Distribution.exists_forall_norm_localFourier_le_of_bddAbove`,
+{name}`Distribution.exists_forall_norm_apply_le_of_bddAbove`), which gives the hypocontinuity
+through {name}`TauCeti.WaveFrontSpace.continuous_of_forall_isVonNBounded_le`.
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.tensorProductRightCLM`: the tensor product
-  `· ⊗ v : 𝓓'_{Γ₁}(Ω) →L[ℂ] 𝓓'_{Γ₁ ⊠ Γ₂}(W)` with a fixed `v ∈ 𝓓'_{Γ₂}(O)`.
-* `TauCeti.WaveFrontSpace.toDistribution_tensorProductRightCLM`: it is
-  `Distribution.tensorProduct`, transported to `W`.
-* `TauCeti.WaveFrontSpace.tensorProductLeftCLM`: the tensor product
-  `u ⊗ · : 𝓓'_{Γ₂}(O) →L[ℂ] 𝓓'_{Γ₁ ⊠ Γ₂}(W)` with a fixed `u ∈ 𝓓'_{Γ₁}(Ω)`, with
-  `TauCeti.WaveFrontSpace.toDistribution_tensorProductLeftCLM` and
-  `TauCeti.WaveFrontSpace.tensorProductLeftCLM_apply`.
-* `TauCeti.WaveFrontSpace.continuous_tensorProductLeftCLM`,
-  `TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`: hypocontinuity of the tensor
+* {forward}`TauCeti.WaveFrontSpace.tensorProductRightCLM`: the tensor product $`\cdot \otimes v`, a
+  continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma_1}(\Omega)` to
+  $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)` with a fixed $`v \in \mathcal{D}'_{\Gamma_2}(O)`.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_tensorProductRightCLM`: it is
+  {name}`Distribution.tensorProduct`, transported to $`W`.
+* {forward}`TauCeti.WaveFrontSpace.tensorProductLeftCLM`: the tensor product $`u \otimes \cdot`, a
+  continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma_2}(O)` to
+  $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)` with a fixed
+  $`u \in \mathcal{D}'_{\Gamma_1}(\Omega)`, with
+  {forward}`TauCeti.WaveFrontSpace.toDistribution_tensorProductLeftCLM` and
+  {forward}`TauCeti.WaveFrontSpace.tensorProductLeftCLM_apply`.
+* {forward}`TauCeti.WaveFrontSpace.continuous_tensorProductLeftCLM`,
+  {forward}`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`: hypocontinuity of the tensor
   product.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.9 (the wave front set of a tensor product).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
@@ -141,7 +159,7 @@ variable {E D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ D]
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ D] in
-/-- The sum of the distances of the two components of `ζ` to `Z₁` and `Z₂`. -/
+/-- The sum of the distances of the two components of {lean}`ζ` to {lean}`Z₁` and {lean}`Z₂`. -/
 private def dirDist (Z₁ : Set E) (Z₂ : Set D) (ζ : WithLp 2 (E × D)) : ℝ :=
   infDist ζ.fst Z₁ + infDist ζ.snd Z₂
 
@@ -158,7 +176,7 @@ private theorem dirDist_smul {Z₁ : Set E} {Z₂ : Set D}
   ring
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ D] in
-/-- `dirDist` is `2`-Lipschitz. -/
+/-- {name}`dirDist` is $`2`-Lipschitz. -/
 private theorem dirDist_le_add (Z₁ : Set E) (Z₂ : Set D) (ζ n : WithLp 2 (E × D)) :
     dirDist Z₁ Z₂ ζ ≤ dirDist Z₁ Z₂ n + 2 * ‖ζ - n‖ := by
   have h₁ := infDist_le_infDist_add_dist (x := ζ.fst) (y := n.fst) (s := Z₁)
@@ -170,8 +188,9 @@ private theorem dirDist_le_add (Z₁ : Set E) (Z₂ : Set D) (ζ n : WithLp 2 (E
   simp only [dirDist]
   linarith
 
-/-- On a closed cone `V` none of whose nonzero directions has both components in the closed cones
-`Z₁` and `Z₂`, `dirDist Z₁ Z₂` is bounded below by a positive multiple of the norm. -/
+/-- On a closed cone {lean}`V` none of whose nonzero directions has both components in the closed
+cones {lean}`Z₁` and {lean}`Z₂`, {lean}`dirDist Z₁ Z₂` is bounded below by a positive multiple of
+the norm. -/
 private theorem exists_mul_norm_le_dirDist [FiniteDimensional ℝ E] [FiniteDimensional ℝ D]
     {Z₁ : Set E} {Z₂ : Set D} (hZ₁ : IsClosed Z₁) (hZ₂ : IsClosed Z₂) (hZ₁0 : (0 : E) ∈ Z₁)
     (hZ₂0 : (0 : D) ∈ Z₂) (hZ₁c : ∀ t : ℝ, 0 < t → ∀ z ∈ Z₁, t • z ∈ Z₁)
@@ -209,15 +228,19 @@ private theorem exists_mul_norm_le_dirDist [FiniteDimensional ℝ E] [FiniteDime
   exact ⟨min (dirDist Z₁ Z₂ u₀) 1, lt_min hpos one_pos, min_le_right _ _,
     hscale fun u hu ↦ (min_le_left _ _).trans (hmin hu)⟩
 
-/-- The covectors `n` lying in neither of the two regions
-`R₁ = {n.fst ∈ A₁, c ‖n.snd‖ ≤ ‖n.fst‖}` and `R₂ = {n.snd ∈ A₂, c ‖n.fst‖ ≤ ‖n.snd‖}`. -/
+/-- The covectors {lean}`n` lying in neither of the two regions
+$`R_1 = \{\operatorname{fst}(n) \in A_1,\ c \|\operatorname{snd}(n)\| \le \|\operatorname{fst}(n)\|\}`
+and
+$`R_2 = \{\operatorname{snd}(n) \in A_2,\ c \|\operatorname{fst}(n)\| \le \|\operatorname{snd}(n)\|\}`.
+-/
 private def offRegions (A₁ : Set E) (A₂ : Set D) (c : ℝ) (n : WithLp 2 (E × D)) : Prop :=
   ¬(n.fst ∈ A₁ ∧ c * ‖n.snd‖ ≤ ‖n.fst‖) ∧ ¬(n.snd ∈ A₂ ∧ c * ‖n.fst‖ ≤ ‖n.snd‖)
 
 omit [NormedSpace ℝ E] in
-/-- Off the region `{a ∈ A, c s ≤ ‖a‖}`, a vector `a` with `‖a‖ ≤ r` and `s ≤ r` is within `c r`
-of `Z`, when the complement of `A` is within `c ‖·‖` of `Z` and `0 ∈ Z`. It is applied to either
-component `a` of a covector `n`, with `s` the norm of the other component and `r = ‖n‖`. -/
+/-- Off the region $`\{a \in A,\ c s \le \|a\|\}`, a vector {lean}`a` with $`\|a\| \le r` and
+$`s \le r` is within {lean}`c * r` of {lean}`Z`, when the complement of {lean}`A` is within
+$`c \|\cdot\|` of {lean}`Z` and $`0 \in Z`. It is applied to either component {lean}`a` of a
+covector $`n`, with {lean}`s` the norm of the other component and $`r = \|n\|`. -/
 private theorem infDist_le_mul_of_not_and {Z A : Set E} (hZ0 : (0 : E) ∈ Z) {c : ℝ}
     (hA : ∀ a ∉ A, infDist a Z < c * ‖a‖) (hc : 0 ≤ c) {a : E} {r s : ℝ} (har : ‖a‖ ≤ r)
     (hsr : s ≤ r) (ha : ¬(a ∈ A ∧ c * s ≤ ‖a‖)) : infDist a Z ≤ c * r := by
@@ -228,10 +251,10 @@ private theorem infDist_le_mul_of_not_and {Z A : Set E} (hZ0 : (0 : E) ∈ Z) {c
     nlinarith
 
 omit [NormedSpace ℝ E] [NormedSpace ℝ D] in
-/-- **Separation from the cone `V`.** If `β ‖ζ‖ ≤ dirDist Z₁ Z₂ ζ` on `V`, with `β ≤ 1`, and the
-complements of `A₁` and `A₂` are within `(β / 4) ‖·‖` of `Z₁` and `Z₂`, then every covector `n`
-off the two regions `R₁` and `R₂` is far from `V`:
-`β / (12 + β) (‖ζ‖ + ‖n‖) ≤ ‖ζ - n‖` for `ζ ∈ V`. -/
+/-- *Separation from the cone $`V`.* If {lean}`β * ‖ζ‖ ≤ dirDist Z₁ Z₂ ζ` on $`V`, with
+$`\beta \le 1`, and the complements of {lean}`A₁` and {lean}`A₂` are within $`(\beta / 4) \|\cdot\|`
+of {lean}`Z₁` and {lean}`Z₂`, then every covector {lean}`n` off the two regions $`R_1` and $`R_2` is
+far from $`V`: $`\beta / (12 + \beta) (\|\zeta\| + \|n\|) \le \|\zeta - n\|` for $`\zeta \in V`. -/
 private theorem mul_add_le_norm_sub_of_offRegions {Z₁ A₁ : Set E} {Z₂ A₂ : Set D}
     (hZ₁0 : (0 : E) ∈ Z₁) (hZ₂0 : (0 : D) ∈ Z₂) {β : ℝ} (hβ : 0 < β) (hβ1 : β ≤ 1)
     (hA₁ : ∀ a ∉ A₁, infDist a Z₁ < β / 4 * ‖a‖) (hA₂ : ∀ a ∉ A₂, infDist a Z₂ < β / 4 * ‖a‖)
@@ -256,12 +279,14 @@ section ConeData
 variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
 
-/-- **Cones adapted to a seminorm of the tensor product.** Let `V` be a closed cone of covectors of
-`E × D` none of whose directions at `p₀` lies in `Γ₁ ⊠ Γ₂`. Then there are neighbourhoods `U₁` of
-`p₀.fst` and `U₂` of `p₀.snd`, closed cones `A₁` and `A₂` of directions avoiding `Γ₁` over `U₁`
-and `Γ₂` over `U₂`, and constants `c, κ > 0` such that every covector `n` lying in neither of the
-regions `{n.fst ∈ A₁, c ‖n.snd‖ ≤ ‖n.fst‖}` and `{n.snd ∈ A₂, c ‖n.fst‖ ≤ ‖n.snd‖}` is far from
-`V`: `κ (‖ζ‖ + ‖n‖) ≤ ‖ζ - n‖` for `ζ ∈ V`. -/
+/-- *Cones adapted to a seminorm of the tensor product.* Let {lean}`V` be a closed cone of covectors
+of $`E \times D` none of whose directions at {lean}`p₀` lies in $`\Gamma_1 \boxtimes \Gamma_2`. Then
+there are neighbourhoods $`U_1` of {lean}`p₀.fst` and $`U_2` of {lean}`p₀.snd`, closed cones $`A_1`
+and $`A_2` of directions avoiding {lean}`Γ₁` over $`U_1` and {lean}`Γ₂` over $`U_2`, and constants
+$`c, \kappa > 0` such that every covector $`n` lying in neither of the regions
+$`\{\operatorname{fst}(n) \in A_1,\ c \|\operatorname{snd}(n)\| \le \|\operatorname{fst}(n)\|\}` and
+$`\{\operatorname{snd}(n) \in A_2,\ c \|\operatorname{fst}(n)\| \le \|\operatorname{snd}(n)\|\}` is
+far from {lean}`V`: $`\kappa (\|\zeta\| + \|n\|) \le \|\zeta - n\|` for $`\zeta \in V`. -/
 private theorem exists_cone_data {Ω : Set E} {O : Set D} {Γ₁ : Set (E × E)} {Γ₂ : Set (D × D)}
     (hΓ₁ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ₁)) (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁)
     (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0) (hΓ₂ : IsOpen ((O ×ˢ {0}ᶜ) \ Γ₂))
@@ -303,14 +328,14 @@ section Decay
 
 variable {E D : Type*} [NormedAddCommGroup E] [NormedAddCommGroup D]
 
-/-- `1 + ‖ζ‖ ≤ (1 + ‖ζ - n‖) (1 + ‖n‖)`. -/
+/-- $`1 + \|\zeta\| \le (1 + \|\zeta - n\|) (1 + \|n\|)`. -/
 private theorem one_add_norm_le_mul_sub (ζ n : WithLp 2 (E × D)) :
     1 + ‖ζ‖ ≤ (1 + ‖ζ - n‖) * (1 + ‖n‖) := by
   simpa using one_add_norm_add_le (ζ - n) n
 
-/-- If `r ≤ a + b` and `c b ≤ a`, then `1 + r ≤ (1 + c⁻¹) (1 + a)`. It is applied with `r = ‖n‖`
-and `a`, `b` the norms of the two components of a covector `n`, on the region where the component
-of norm `a` dominates. -/
+/-- If $`r \le a + b` and $`c b \le a`, then $`1 + r \le (1 + c^{-1}) (1 + a)`. It is applied with
+$`r = \|n\|` and {lean}`a`, {lean}`b` the norms of the two components of a covector $`n`, on the
+region where the component of norm {lean}`a` dominates. -/
 private theorem one_add_le_of_le_add_of_mul_le {c : ℝ} (hc : 0 < c) {r a b : ℝ} (hr : r ≤ a + b)
     (hb : c * b ≤ a) : 1 + r ≤ (1 + c⁻¹) * (1 + a) := by
   have h' : b ≤ c⁻¹ * a := by rwa [le_inv_mul_iff₀ hc]
@@ -320,8 +345,9 @@ private theorem one_add_le_of_le_add_of_mul_le {c : ℝ} (hc : 0 < c) {r a b : �
 
 variable {f : WithLp 2 (E × D) → ℂ} {g : D → ℂ} {ζ n : WithLp 2 (E × D)} {N P k : ℕ}
 
-/-- **The region `c ‖n.snd‖ ≤ ‖n.fst‖`.** There `1 + ‖n‖` is comparable to `1 + ‖n.fst‖`, so the
-polynomial growth of `g` and the shift of the weight of `ζ` cost a power of `1 + ‖n.fst‖`. -/
+/-- *The region $`c \|\operatorname{snd}(n)\| \le \|\operatorname{fst}(n)\|`.* There $`1 + \|n\|` is
+comparable to {lean}`1 + ‖n.fst‖`, so the polynomial growth of {lean}`g` and the shift of the weight
+of {lean}`ζ` cost a power of {lean}`1 + ‖n.fst‖`. -/
 private theorem bound_of_mul_norm_snd_le {c : ℝ} (hc : 0 < c) (hn : c * ‖n.snd‖ ≤ ‖n.fst‖)
     {B Cg : ℝ} (hB : (1 + ‖ζ - n‖) ^ N * ‖f (ζ - n)‖ ≤ B) (hCg : 0 ≤ Cg)
     (hg : ‖g n.snd‖ ≤ Cg * (1 + ‖n.snd‖) ^ k) :
@@ -342,8 +368,8 @@ private theorem bound_of_mul_norm_snd_le {c : ℝ} (hc : 0 < c) (hn : c * ‖n.s
     _ ≤ B * Cg * ((1 + c⁻¹) * (1 + ‖n.fst‖)) ^ (N + P + k) := by gcongr
     _ = _ := by rw [mul_pow]; ring
 
-/-- **The region `c ‖n.fst‖ ≤ ‖n.snd‖`.** There `1 + ‖n‖` is comparable to `1 + ‖n.snd‖`, and
-the decay of `g` absorbs the weights. -/
+/-- *The region $`c \|\operatorname{fst}(n)\| \le \|\operatorname{snd}(n)\|`.* There $`1 + \|n\|` is
+comparable to {lean}`1 + ‖n.snd‖`, and the decay of {lean}`g` absorbs the weights. -/
 private theorem bound_of_mul_norm_fst_le {c : ℝ} (hc : 0 < c) (hn : c * ‖n.fst‖ ≤ ‖n.snd‖)
     {B Dg : ℝ} (hB : (1 + ‖ζ - n‖) ^ N * ‖f (ζ - n)‖ ≤ B)
     (hD : (1 + ‖n.snd‖) ^ (N + P) * ‖g n.snd‖ ≤ Dg) :
@@ -363,8 +389,8 @@ private theorem bound_of_mul_norm_fst_le {c : ℝ} (hc : 0 < c) (hn : c * ‖n.f
         rw [mul_pow]; ring
     _ ≤ _ := by gcongr
 
-/-- **Off the two regions.** There `‖ζ - n‖` is comparable to `‖ζ‖ + ‖n‖`, and the decay of `f`
-absorbs the weights and the polynomial growth of `g`. -/
+/-- *Off the two regions.* There $`\|\zeta - n\|` is comparable to $`\|\zeta\| + \|n\|`, and the
+decay of {lean}`f` absorbs the weights and the polynomial growth of {lean}`g`. -/
 private theorem bound_of_mul_add_le {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ ≤ 1)
     (hsep : κ * (‖ζ‖ + ‖n‖) ≤ ‖ζ - n‖) {B Cg : ℝ}
     (hB : (1 + ‖ζ - n‖) ^ (N + P + k) * ‖f (ζ - n)‖ ≤ B) (hCg : 0 ≤ Cg)
@@ -399,12 +425,15 @@ private theorem bound_of_mul_add_le {κ : ℝ} (hκ : 0 < κ) (hκ1 : κ ≤ 1)
         rw [mul_pow]; ring
     _ ≤ _ := by gcongr
 
-/-- **Decay of the terms of the lattice series.** Let `f` decay rapidly, and let the functions
-`G i` grow at most polynomially and decay rapidly on `A₂`, with bounds independent of `i`. If every
-covector `n` off the two regions `{n.fst ∈ A₁, c ‖n.snd‖ ≤ ‖n.fst‖}` and
-`{n.snd ∈ A₂, c ‖n.fst‖ ≤ ‖n.snd‖}` is far from the cone `V`, then the weighted products
-`(1 + ‖ζ‖) ^ N (1 + ‖n‖) ^ P ‖f (ζ - n) G i (n.snd)‖`, for `ζ ∈ V`, are bounded by
-`C (1 + ‖n.fst‖) ^ K`, and by `C` when `n.fst ∉ A₁`, with `C` and `K` independent of `i`. -/
+/-- *Decay of the terms of the lattice series.* Let {lean}`f` decay rapidly, and let the functions
+$`G(i)` grow at most polynomially and decay rapidly on {lean}`A₂`, with bounds independent of $`i`.
+If every covector $`n` off the two regions
+$`\{\operatorname{fst}(n) \in A_1,\ c \|\operatorname{snd}(n)\| \le \|\operatorname{fst}(n)\|\}` and
+$`\{\operatorname{snd}(n) \in A_2,\ c \|\operatorname{fst}(n)\| \le \|\operatorname{snd}(n)\|\}` is
+far from the cone {lean}`V`, then the weighted products
+$`(1 + \|\zeta\|)^N (1 + \|n\|)^P \|f(\zeta - n)\, G(i, \operatorname{snd}(n))\|`, for
+$`\zeta \in V`, are bounded by $`C (1 + \|\operatorname{fst}(n)\|)^K`, and by $`C` when
+$`\operatorname{fst}(n) \notin A_1`, with $`C` and $`K` independent of $`i`. -/
 private theorem exists_bound_of_offRegions {A₁ : Set E} {A₂ : Set D} {c κ : ℝ} (hc : 0 < c)
     (hκ : 0 < κ) (hκ1 : κ ≤ 1) {V : Set (WithLp 2 (E × D))}
     (hsep : ∀ ζ ∈ V, ∀ n, offRegions A₁ A₂ c n → κ * (‖ζ‖ + ‖n‖) ≤ ‖ζ - n‖)
@@ -455,16 +484,19 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D]
   (L : Submodule ℤ (WithLp 2 (E × D))) (A₁ : Set E)
 
-/-- The terms `(covolume L)⁻¹ f (ζ + m) g (-m.snd) h (-m.fst)` of the lattice series of the
-tensor product, for the `m` with `-m.fst ∈ A₁`. -/
+/-- The terms
+$`\operatorname{covolume}(L)^{-1} f(\zeta + m)\, g(-\operatorname{snd}(m))\, h(-\operatorname{fst}(m))`
+of the lattice series of the tensor product, for the {lean}`m` with
+$`-\operatorname{fst}(m) \in A_1`. -/
 private def goodTerm (f : WithLp 2 (E × D) → ℂ) (h : E → ℂ) (g : D → ℂ) (ζ : WithLp 2 (E × D))
     (m : ZLattice.dual L) : ℂ :=
   {m : ZLattice.dual L | -(m : WithLp 2 (E × D)).fst ∈ A₁}.indicator
     (fun m ↦ (ZLattice.covolume L : ℂ)⁻¹ * (f (ζ + m) * g (-(m : WithLp 2 (E × D)).snd) *
       h (-(m : WithLp 2 (E × D)).fst))) m
 
-/-- The coefficients `(covolume L)⁻¹ f (ζ + m) g (-m.snd)` of the lattice series of the tensor
-product, for the `m` with `-m.fst ∉ A₁`. -/
+/-- The coefficients $`\operatorname{covolume}(L)^{-1} f(\zeta + m)\, g(-\operatorname{snd}(m))` of
+the lattice series of the tensor product, for the {lean}`m` with
+$`-\operatorname{fst}(m) \notin A_1`. -/
 private def badCoeff (f : WithLp 2 (E × D) → ℂ) (g : D → ℂ) (ζ : WithLp 2 (E × D))
     (m : ZLattice.dual L) : ℂ :=
   {m : ZLattice.dual L | -(m : WithLp 2 (E × D)).fst ∉ A₁}.indicator
@@ -472,7 +504,8 @@ private def badCoeff (f : WithLp 2 (E × D) → ℂ) (g : D → ℂ) (ζ : WithL
 
 variable {L A₁}
 
-/-! The values of `goodTerm` and `badCoeff` on either side of the split `-m.fst ∈ A₁`. -/
+/-! The values of {name}`goodTerm` and {name}`badCoeff` on either side of the split
+$`-\operatorname{fst}(m) \in A_1`. -/
 
 section Split
 
@@ -504,11 +537,11 @@ variable {Ω : Opens E} {O : Opens D} {V : Opens (E × D)} {W : Opens (WithLp 2 
   (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
   (hW : MapsTo (prodContinuousLinearEquiv 2 ℝ E D) W V)
 
-/-- **The splitting of the lattice series of the tensor product.** For a product cutoff
-`χ (x, y) = χ₁ x χ₂ y` equal to one on the support of `φ`, the localized Fourier transform of
-`S ⊗ T` with cutoff `φ` at `ζ` is the sum of the terms of its lattice series with `-m.fst ∈ A₁`,
-and of the pairing of `S` with the series of the remaining terms, a smooth function supported in
-`tsupport χ₁`. -/
+/-- *The splitting of the lattice series of the tensor product.* For a product cutoff
+$`\chi (x, y) = \chi_1 x \chi_2 y` equal to one on the support of {lean}`φ`, the localized Fourier
+transform of $`S \otimes T` with cutoff {lean}`φ` at {lean}`ζ` is the sum of the terms of its
+lattice series with $`-\operatorname{fst}(m) \in A_1`, and of the pairing of {lean}`S` with the
+series of the remaining terms, a smooth function supported in {lean}`tsupport χ₁`. -/
 private theorem localFourier_tensorProduct_eq_add (S : 𝓓'(Ω, ℂ)) (T : 𝓓'(O, ℂ)) {χ₁ : 𝓓(Ω, ℂ)}
     {χ₂ : 𝓓(O, ℂ)} {χ : 𝓓(W, ℂ)} (hχ : ∀ p, χ p = χ₁ p.fst * χ₂ p.snd) [DiscreteTopology L]
     [IsZLattice ℝ L] (hL : ∀ p ∈ tsupport χ, ∀ ℓ ∈ L, p + ℓ ∈ tsupport χ → ℓ = 0)
@@ -541,16 +574,17 @@ private theorem localFourier_tensorProduct_eq_add (S : 𝓓'(Ω, ℂ)) (T : 𝓓
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ D]
   [FiniteDimensional ℝ D] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D] in
-/-- The bounds of `exists_bound_of_offRegions` at `n = -m`. -/
+/-- The bounds of {name}`exists_bound_of_offRegions` at $`n = -m`. -/
 private theorem bound_neg {f : WithLp 2 (E × D) → ℂ} {g : D → ℂ} {ζ : WithLp 2 (E × D)} {N P : ℕ}
     {B : ℝ} (m : WithLp 2 (E × D))
     (h : (1 + ‖ζ‖) ^ N * ((1 + ‖-m‖) ^ P * ‖f (ζ - -m) * g (-m).snd‖) ≤ B) :
     (1 + ‖ζ‖) ^ N * ((1 + ‖m‖) ^ P * ‖f (ζ + m) * g (-m.snd)‖) ≤ B := by
   simpa only [norm_neg, sub_neg_eq_add, WithLp.neg_snd] using h
 
-/-- **A term with `-m.fst ∈ A₁`.** If the weighted products of `f` and `g` are bounded by
-`C (1 + ‖n.fst‖) ^ K` and `h` decays to order `K` on `A₁` with constant `σ`, then the term of index
-`m` is at most `‖(covolume L)⁻¹‖ C σ (1 + ‖ζ‖)⁻ᴺ (1 + ‖m‖)⁻ᵠ`. -/
+/-- *A term with $`-\operatorname{fst}(m) \in A_1`.* If the weighted products of {lean}`f` and
+{lean}`g` are bounded by $`C (1 + \|\operatorname{fst}(n)\|)^K` and {lean}`h` decays to order
+{lean}`K` on {lean}`A₁` with constant {lean}`σ`, then the term of index {lean}`m` is at most
+$`\|\operatorname{covolume}(L)^{-1}\| C \sigma (1 + \|\zeta\|)^{-N} (1 + \|m\|)^{-q}`. -/
 private theorem norm_goodTerm_le {f : WithLp 2 (E × D) → ℂ} {h : E → ℂ} {g : D → ℂ}
     {ζ : WithLp 2 (E × D)} {N q K : ℕ} {C σ : ℝ} (hC : 0 ≤ C) (hσ : 0 ≤ σ)
     (hfg : ∀ n : WithLp 2 (E × D),
@@ -587,8 +621,8 @@ private theorem norm_goodTerm_le {f : WithLp 2 (E × D) → ℂ} {h : E → ℂ}
   · rw [goodTerm_of_notMem hm, norm_zero]
     positivity
 
-/-- **The terms with `-m.fst ∈ A₁`.** Under the hypotheses of `norm_goodTerm_le`, the sum of
-these terms decays to order `N` in `ζ`. -/
+/-- *The terms with $`-\operatorname{fst}(m) \in A_1`.* Under the hypotheses of
+{name}`norm_goodTerm_le`, the sum of these terms decays to order {lean}`N` in {lean}`ζ`. -/
 private theorem one_add_norm_pow_mul_norm_tsum_goodTerm_le {f : WithLp 2 (E × D) → ℂ}
     {h : E → ℂ} {g : D → ℂ} {ζ : WithLp 2 (E × D)} {N q K : ℕ} {C σ : ℝ} (hC : 0 ≤ C)
     (hσ : 0 ≤ σ)
@@ -608,8 +642,10 @@ private theorem one_add_norm_pow_mul_norm_tsum_goodTerm_le {f : WithLp 2 (E × D
         exact tsum_of_norm_bounded (hq.hasSum.mul_left _) hle
     _ = _ := by field_simp
 
-/-- **A coefficient with `-m.fst ∉ A₁`.** If the weighted products of `f` and `g` are bounded by
-`C` for `n.fst ∉ A₁`, then `(1 + ‖ζ‖) ^ N ‖badCoeff m‖ (1 + ‖m‖) ^ P ≤ ‖(covolume L)⁻¹‖ C`. -/
+/-- *A coefficient with $`-\operatorname{fst}(m) \notin A_1`.* If the weighted products of {lean}`f`
+and {lean}`g` are bounded by {lean}`C` for $`\operatorname{fst}(n) \notin A_1`, then
+$`(1 + \|\zeta\|)^N \|\operatorname{badCoeff}(m)\| (1 + \|m\|)^P \le \|\operatorname{covolume}(L)^{-1}\| C`.
+-/
 private theorem one_add_pow_mul_norm_badCoeff_le {f : WithLp 2 (E × D) → ℂ} {g : D → ℂ}
     {ζ : WithLp 2 (E × D)} {N P : ℕ} {C : ℝ} (hC : 0 ≤ C)
     (hfg : ∀ n : WithLp 2 (E × D), n.fst ∉ A₁ →
@@ -625,10 +661,11 @@ private theorem one_add_pow_mul_norm_badCoeff_le {f : WithLp 2 (E × D) → ℂ}
     refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left H (norm_nonneg _))
     ring
 
-/-- **The terms of the series off `A₁`, weighted.** If the weighted products of `f` and `g` are
-bounded by `C` to order `q + k` in `n` for `n.fst ∉ A₁`, then the products of the weighted
-coefficients with the `k`-th seminorms of the modulated cutoffs are bounded by a constant times
-`(1 + ‖m‖)⁻ᵠ`. -/
+/-- *The terms of the series off {lean}`A₁`, weighted.* If the weighted products of {lean}`f` and
+{lean}`g` are bounded by {lean}`C` to order $`q + k` in $`n` for
+$`\operatorname{fst}(n) \notin A_1`, then the products of the weighted coefficients with the
+{lean}`k`-th seminorms of the modulated cutoffs are bounded by a constant times $`(1 + \|m\|)^{-q}`.
+-/
 private theorem one_add_pow_mul_norm_badCoeff_mul_seminorm_le {Ω : Opens E} (χ₁ : 𝓓(Ω, ℂ))
     {f : WithLp 2 (E × D) → ℂ} {g : D → ℂ} {ζ : WithLp 2 (E × D)} {N q k : ℕ} {C : ℝ}
     (hC : 0 ≤ C) (hfg : ∀ n : WithLp 2 (E × D), n.fst ∉ A₁ →
@@ -659,7 +696,8 @@ private theorem one_add_pow_mul_norm_badCoeff_mul_seminorm_le {Ω : Opens E} (χ
             (Sk * (1 + 2 * π) ^ k) := by ring
     _ ≤ _ := by gcongr
 
-/-- The series of the modulated cutoffs with the coefficients off `A₁` converges in `𝓓_K`. -/
+/-- The series of the modulated cutoffs with the coefficients off {lean}`A₁` converges in
+$`\mathcal{D}_K`. -/
 private theorem summable_badCoeff_smul_modulate [DiscreteTopology L] [IsZLattice ℝ L]
     {Ω : Opens E} (χ₁ : 𝓓(Ω, ℂ)) {f : WithLp 2 (E × D) → ℂ} {g : D → ℂ}
     {ζ : WithLp 2 (E × D)} {N : ℕ}
@@ -682,11 +720,12 @@ private theorem summable_badCoeff_smul_modulate [DiscreteTopology L] [IsZLattice
   rw [le_div_iff₀ hζ]
   linarith
 
-/-- **The weighted Fourier series of the terms with `-m.fst ∉ A₁` form a bounded set.** If the
-weighted products of `f` and of the functions `G i` are bounded for `n.fst ∉ A₁`, to every order
-in `n`, uniformly in `i` and in `ζ ∈ Λ`, then the series of the modulated cutoffs with the
-coefficients of these terms weighted by `(1 + ‖ζ‖) ^ N` form a von Neumann bounded set of smooth
-functions supported in `tsupport χ₁`. -/
+/-- *The weighted Fourier series of the terms with $`-\operatorname{fst}(m) \notin A_1` form a
+bounded set.* If the weighted products of {lean}`f` and of the functions $`G(i)` are bounded for
+$`\operatorname{fst}(n) \notin A_1`, to every order in $`n`, uniformly in $`i` and in
+$`\zeta \in \Lambda`, then the series of the modulated cutoffs with the coefficients of these terms
+weighted by $`(1 + \|\zeta\|)^N` form a von Neumann bounded set of smooth functions supported in
+{lean}`tsupport χ₁`. -/
 private theorem isVonNBounded_range_tsum [DiscreteTopology L] [IsZLattice ℝ L]
     {Λ : Set (WithLp 2 (E × D))} {Ω : Opens E} (χ₁ : 𝓓(Ω, ℂ)) {f : WithLp 2 (E × D) → ℂ}
     {ι : Type*} {G : ι → D → ℂ} (N : ℕ)
@@ -720,13 +759,14 @@ private theorem isVonNBounded_range_tsum [DiscreteTopology L] [IsZLattice ℝ L]
 
 variable {Γ₁ : Set (E × E)}
 
-/-- **The seminorm estimate for a product cutoff.** Let `χ (x, y) = χ₁ x χ₂ y` be equal to one on
-the support of `φ`, let `A₁` be a closed cone avoiding `Γ₁` over `tsupport χ₁`, and let every
-covector off the two regions of `offRegions A₁ A₂ c` be far from the cone `Λ`. Let `B` be a set of
-distributions `T` whose localized Fourier transforms `T (χ₂ e_η)` grow at most polynomially and
-decay rapidly on `A₂`, with bounds independent of `T ∈ B`. Then
-`(1 + ‖ζ‖) ^ N ‖(S ⊗ T) (φ e_ζ)‖ ≤ p S` for `T ∈ B`, `ζ ∈ Λ` and one continuous seminorm `p` of
-`𝓓'_{Γ₁}(Ω)`. -/
+/-- *The seminorm estimate for a product cutoff.* Let $`\chi (x, y) = \chi_1 x \chi_2 y` be equal to
+one on the support of {lean}`φ`, let {lean}`A₁` be a closed cone avoiding {lean}`Γ₁` over
+{lean}`tsupport χ₁`, and let every covector off the two regions of {lean}`offRegions A₁ A₂ c` be far
+from the cone {lean}`Λ`. Let {lean}`B` be a set of distributions $`T` whose localized Fourier
+transforms $`T(\chi_2 e_{\eta})` grow at most polynomially and decay rapidly on {lean}`A₂`, with
+bounds independent of $`T \in B`. Then
+$`(1 + \|\zeta\|)^N \|(S \otimes T) (\varphi e_{\zeta})\| \le p S` for $`T \in B`,
+$`\zeta \in \Lambda` and one continuous seminorm $`p` of $`\mathcal{D}'_{\Gamma_1}(\Omega)`. -/
 private theorem exists_seminorm_localFourier_tensorProduct_le_of_cutoff {B : Set 𝓓'(O, ℂ)}
     {χ₁ : 𝓓(Ω, ℂ)} {χ₂ : 𝓓(O, ℂ)} {χ : 𝓓(W, ℂ)} (hχ : ∀ p, χ p = χ₁ p.fst * χ₂ p.snd)
     {A₁ : Set E} {A₂ : Set D} (hA₁ : IsClosed A₁) (hA₁c : ∀ t : ℝ, 0 < t → ∀ a ∈ A₁, t • a ∈ A₁)
@@ -785,10 +825,10 @@ private theorem exists_seminorm_localFourier_tensorProduct_le_of_cutoff {B : Set
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D] in
 include hV hW in
-/-- **The cutoffs at a point.** Around a point `p₀` of `W` over which no direction of the closed
-cone `Λ` lies in `Γ₁ ⊠ Γ₂`, there are a neighbourhood `G` of `p₀` and a product cutoff
-`χ (x, y) = χ₁ x χ₂ y` equal to one on `G`, with the cone data of `exists_cone_data` holding over
-the supports of `χ₁` and `χ₂`. -/
+/-- *The cutoffs at a point.* Around a point {lean}`p₀` of {lean}`W` over which no direction of the
+closed cone {lean}`Λ` lies in $`\Gamma_1 \boxtimes \Gamma_2`, there are a neighbourhood $`G` of
+{lean}`p₀` and a product cutoff $`\chi (x, y) = \chi_1 x \chi_2 y` equal to one on $`G`, with the
+cone data of {name}`exists_cone_data` holding over the supports of $`\chi_1` and $`\chi_2`. -/
 private theorem exists_nhds_cutoff {Γ₂ : Set (D × D)}
     (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
@@ -821,10 +861,12 @@ private theorem exists_nhds_cutoff {Γ₂ : Set (D × D)}
   · rw [hχ, hχ₁1 hp.1, hχ₂1 hp.2]
     simp
 
-/-- **The seminorms of the tensor product near a point.** Around a point `p₀` of `W` over which
-no direction of the closed cone `Λ` lies in `Γ₁ ⊠ Γ₂`, every cutoff `φ` supported close enough to
-`p₀` gives the estimate `(1 + ‖ζ‖) ^ N ‖(S ⊗ v) (φ e_ζ)‖ ≤ p S` for `ζ ∈ Λ`, `v` in a bounded set
-`B` of `𝓓'_{Γ₂}(O)`, and one continuous seminorm `p` of `𝓓'_{Γ₁}(Ω)`. -/
+/-- *The seminorms of the tensor product near a point.* Around a point {lean}`p₀` of {lean}`W` over
+which no direction of the closed cone {lean}`Λ` lies in $`\Gamma_1 \boxtimes \Gamma_2`, every cutoff
+$`\varphi` supported close enough to {lean}`p₀` gives the estimate
+$`(1 + \|\zeta\|)^N \|(S \otimes v) (\varphi e_{\zeta})\| \le p S` for $`\zeta \in \Lambda`, $`v` in
+a bounded set {lean}`B` of $`\mathcal{D}'_{\Gamma_2}(O)`, and one continuous seminorm $`p` of
+$`\mathcal{D}'_{\Gamma_1}(\Omega)`. -/
 private theorem exists_nhds_forall_seminorm_localFourier_tensorProduct_le {Γ₂ : Set (D × D)}
     (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
@@ -851,11 +893,13 @@ private theorem exists_nhds_forall_seminorm_localFourier_tensorProduct_le {Γ₂
     hc hκ hκ1 hsep (fun p hp ↦ hχG (hφ (subset_tsupport _ hp))) N
   exact ⟨p, hp, fun u v hv ↦ hpB u _ ⟨v, hv, rfl⟩⟩
 
-/-- **The seminorms of the tensor product.** For the data `(φ, Λ, N)` of a seminorm of
-`𝓓'_{Γ₁ ⊠ Γ₂}(W)` and a bounded set `B` of `𝓓'_{Γ₂}(O)`, the estimate
-`(1 + ‖ζ‖) ^ N ‖(S ⊗ v) (φ e_ζ)‖ ≤ p S` holds on `Λ` for all `v ∈ B` and one continuous seminorm
-`p` of `𝓓'_{Γ₁}(Ω)`: cut `φ` into pieces supported near single points with a partition of unity,
-and apply `exists_nhds_forall_seminorm_localFourier_tensorProduct_le`. -/
+/-- *The seminorms of the tensor product.* For the data $`(\varphi, \Lambda, N)` of a seminorm of
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)` and a bounded set {lean}`B` of
+$`\mathcal{D}'_{\Gamma_2}(O)`, the estimate
+$`(1 + \|\zeta\|)^N \|(S \otimes v) (\varphi e_{\zeta})\| \le p S` holds on $`\Lambda` for all
+$`v \in B` and one continuous seminorm $`p` of $`\mathcal{D}'_{\Gamma_1}(\Omega)`: cut $`\varphi`
+into pieces supported near single points with a partition of unity, and apply
+{name}`exists_nhds_forall_seminorm_localFourier_tensorProduct_le`. -/
 private theorem exists_seminorm_localFourier_tensorProduct_le {Γ₂ : Set (D × D)}
     (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
@@ -902,11 +946,12 @@ private theorem exists_seminorm_localFourier_tensorProduct_le {Γ₂ : Set (D ×
       _ ≤ ∑ i, P i u := Finset.sum_le_sum fun i _ ↦ hPle i u v hv ζ hζ
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D] in
-/-- **The tensor product on a compact set of test functions.** For a compact set `Q` of real test
-functions on `W` and a bounded set `B` of `𝓓'_{Γ₂}(O)`, the values `(S ⊗ v) ψ`, for `ψ ∈ Q` and
-`v ∈ B`, are bounded by one continuous seminorm of `S ∈ 𝓓'_{Γ₁}(Ω)`. They are the values of `S`
-on the partial pairings of `v` with the members of `Q`, which are supported in one compact set
-and, since `B` has a uniform finite order (Banach–Steinhaus), form a bounded set there. -/
+/-- *The tensor product on a compact set of test functions.* For a compact set {lean}`Q` of real
+test functions on {lean}`W` and a bounded set {lean}`B` of $`\mathcal{D}'_{\Gamma_2}(O)`, the values
+$`(S \otimes v) \psi`, for $`\psi \in Q` and $`v \in B`, are bounded by one continuous seminorm of
+$`S \in \mathcal{D}'_{\Gamma_1}(\Omega)`. They are the values of $`S` on the partial pairings of
+$`v` with the members of {lean}`Q`, which are supported in one compact set and, since {lean}`B` has
+a uniform finite order (Banach–Steinhaus), form a bounded set there. -/
 private theorem exists_seminorm_tensorProduct_apply_le {Γ₂ : Set (D × D)}
     {B : Set (WaveFrontSpace O Γ₂)}
     (hB : ∀ φ : 𝓓(O, ℝ),
@@ -1010,8 +1055,9 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   (hV : (V : Set (E × D)) = (Ω : Set E) ×ˢ (O : Set D))
   (hW : MapsTo (prodContinuousLinearEquiv 2 ℝ E D) W V) {Γ₁ : Set (E × E)} {Γ₂ : Set (D × D)}
 
-/-- The tensor product `u ↦ u ⊗ v` with a fixed `v ∈ 𝓓'_{Γ₂}(O)`, as a linear map
-`𝓓'_{Γ₁}(Ω) → 𝓓'_{Γ₁ ⊠ Γ₂}(W)`, before its continuity is proved. -/
+/-- The tensor product $`u \mapsto u \otimes v` with a fixed $`v \in \mathcal{D}'_{\Gamma_2}(O)`, as
+a linear map $`\mathcal{D}'_{\Gamma_1}(\Omega) \to \mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)`,
+before its continuity is proved. -/
 private def tensorProductRightₗ (v : WaveFrontSpace O Γ₂) :
     WaveFrontSpace Ω Γ₁ →ₗ[ℂ] WaveFrontSpace W (tensorCone Γ₁ Γ₂) where
   toFun u := mk (Distribution.transportCLM (prodContinuousLinearEquiv 2 ℝ E D) hW
@@ -1030,13 +1076,16 @@ private theorem toDistribution_tensorProductRightₗ (v : WaveFrontSpace O Γ₂
         hV.subset) :=
   toDistribution_mk _ _
 
-/-- **Continuity of the tensor product in the normal topology.** Let `Γ₁` and `Γ₂` be cones of
-nonzero covectors over `Ω` and `O`, closed in `Ω × (E \ {0})` and `O × (D \ {0})`. For a fixed
-`v ∈ 𝓓'_{Γ₂}(O)`, the tensor product `u ↦ u ⊗ v`, transported to the Euclidean product
-`W ⊆ WithLp 2 (E × D)`, is a continuous linear map from `𝓓'_{Γ₁}(Ω)` to `𝓓'_{Γ₁ ⊠ Γ₂}(W)`, where
-`Γ₁ ⊠ Γ₂` (`TauCeti.tensorCone`) consists of the nonzero covectors `((x, y), (ξ, η))` with
-`ξ = 0` or `(x, ξ) ∈ Γ₁`, and `η = 0` or `(y, η) ∈ Γ₂` (Brouder, Dang and Hélein, Theorem 4.6,
-continuity in the first variable). -/
+/-- *Continuity of the tensor product in the normal topology.* Let {lean}`Γ₁` and {lean}`Γ₂` be
+cones of nonzero covectors over {lean}`Ω` and {lean}`O`, closed in
+$`\Omega \times (E \setminus \{0\})` and $`O \times (D \setminus \{0\})`. For a fixed
+$`v \in \mathcal{D}'_{\Gamma_2}(O)`, the tensor product $`u \mapsto u \otimes v`, transported to the
+Euclidean product $`W \subseteq` {lean}`WithLp 2 (E × D)`, is a continuous linear map from
+$`\mathcal{D}'_{\Gamma_1}(\Omega)` to $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)`, where
+$`\Gamma_1 \boxtimes \Gamma_2` ({name}`TauCeti.tensorCone`) consists of the nonzero covectors
+$`((x, y), (\xi, \eta))` with $`\xi = 0` or $`(x, \xi) \in \Gamma_1`, and $`\eta = 0` or
+$`(y, \eta) \in \Gamma_2` (Brouder, Dang and Hélein, Theorem 4.6, continuity in the first variable).
+-/
 def tensorProductRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((O : Set D) ×ˢ {0}ᶜ) \ Γ₂))
@@ -1074,13 +1123,15 @@ theorem toDistribution_tensorProductRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×�
 
 /-! ### Continuity in the second variable -/
 
-/-- **Continuity of the tensor product in the normal topology, second variable.** Let `Γ₁` and
-`Γ₂` be cones of nonzero covectors over `Ω` and `O`, closed in `Ω × (E \ {0})` and
-`O × (D \ {0})`. For a fixed `u ∈ 𝓓'_{Γ₁}(Ω)`, the tensor product `v ↦ u ⊗ v`, transported to the
-Euclidean product `W ⊆ WithLp 2 (E × D)`, is a continuous linear map from `𝓓'_{Γ₂}(O)` to
-`𝓓'_{Γ₁ ⊠ Γ₂}(W)` (Brouder, Dang and Hélein, Theorem 4.6, continuity in the second variable).
-Together with `TauCeti.WaveFrontSpace.tensorProductRightCLM`, the tensor product is separately
-continuous (`TauCeti.WaveFrontSpace.tensorProductLeftCLM_apply`). -/
+/-- *Continuity of the tensor product in the normal topology, second variable.* Let {lean}`Γ₁` and
+{lean}`Γ₂` be cones of nonzero covectors over {lean}`Ω` and {lean}`O`, closed in
+$`\Omega \times (E \setminus \{0\})` and $`O \times (D \setminus \{0\})`. For a fixed
+$`u \in \mathcal{D}'_{\Gamma_1}(\Omega)`, the tensor product $`v \mapsto u \otimes v`, transported
+to the Euclidean product $`W \subseteq` {lean}`WithLp 2 (E × D)`, is a continuous linear map from
+$`\mathcal{D}'_{\Gamma_2}(O)` to $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)` (Brouder, Dang and
+Hélein, Theorem 4.6, continuity in the second variable). Together with
+{name}`TauCeti.WaveFrontSpace.tensorProductRightCLM`, the tensor product is separately continuous
+({forward}`TauCeti.WaveFrontSpace.tensorProductLeftCLM_apply`). -/
 def tensorProductLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((O : Set D) ×ˢ {0}ᶜ) \ Γ₂))
@@ -1108,9 +1159,9 @@ theorem toDistribution_tensorProductLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ
   exact Distribution.transportCLM_withLpProdComm_transportCLM_tensorProduct _ _ hV hW
     (Opens.coe_comap_prodSwap hV) (mapsTo_comap_withLpProdComm hW) (mapsTo_withLpProdComm_comap W)
 
-/-- The factorisation of `TauCeti.WaveFrontSpace.tensorProductLeftCLM`: `v ↦ u ⊗ v` is
-`TauCeti.WaveFrontSpace.tensorProductRightCLM` for the exchanged factors, followed by the transport
-along the swap of the factors. -/
+/-- The factorisation of {name}`TauCeti.WaveFrontSpace.tensorProductLeftCLM`:
+$`v \mapsto u \otimes v` is {name}`TauCeti.WaveFrontSpace.tensorProductRightCLM` for the exchanged
+factors, followed by the transport along the swap of the factors. -/
 private theorem tensorProductLeftCLM_eq_comp (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((O : Set D) ×ˢ {0}ᶜ) \ Γ₂))
@@ -1124,9 +1175,9 @@ private theorem tensorProductLeftCLM_eq_comp (hΓ₁ : IsOpen (((Ω : Set E) ×�
             hcone₂ hΓ₂0 hΓ₁ hcone₁ hΓ₁0 u)) := by
   rw [tensorProductLeftCLM]
 
-/-- The tensor product `u ⊗ v` is the same whether it is regarded as continuous in `u`
-(`TauCeti.WaveFrontSpace.tensorProductRightCLM`) or in `v`
-(`TauCeti.WaveFrontSpace.tensorProductLeftCLM`). -/
+/-- The tensor product $`u \otimes v` is the same whether it is regarded as continuous in {lean}`u`
+({name}`TauCeti.WaveFrontSpace.tensorProductRightCLM`) or in {lean}`v`
+({name}`TauCeti.WaveFrontSpace.tensorProductLeftCLM`). -/
 theorem tensorProductLeftCLM_apply (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((O : Set D) ×ˢ {0}ᶜ) \ Γ₂))
@@ -1138,8 +1189,8 @@ theorem tensorProductLeftCLM_apply (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) 
 
 /-! ### Hypocontinuity -/
 
-/-- The tensor product `u ↦ (v ↦ u ⊗ v)` as a linear map into the continuous linear maps, before
-its continuity is proved. -/
+/-- The tensor product $`u \mapsto (v \mapsto u \otimes v)` as a linear map into the continuous
+linear maps, before its continuity is proved. -/
 private def tensorProductLeftₗ (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((O : Set D) ×ˢ {0}ᶜ) \ Γ₂))
@@ -1154,12 +1205,14 @@ private def tensorProductLeftₗ (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ 
     simp only [smul_apply, tensorProductLeftCLM_apply, map_smul,
       RingHom.id_apply]
 
-/-- **Hypocontinuity of the tensor product in the normal topology, first variable.** Under the
-hypotheses of `TauCeti.WaveFrontSpace.tensorProductRightCLM`, the map
-`u ↦ (v ↦ u ⊗ v)` (`TauCeti.WaveFrontSpace.tensorProductLeftCLM`) is continuous from
-`𝓓'_{Γ₁}(Ω)` to the continuous linear maps `𝓓'_{Γ₂}(O) →L[ℂ] 𝓓'_{Γ₁ ⊠ Γ₂}(W)` with the topology
-of uniform convergence on bounded sets: as `u` tends to `0`, `u ⊗ v` tends to `0` uniformly for
-`v` in a bounded set of `𝓓'_{Γ₂}(O)` (Brouder, Dang and Hélein, Theorem 4.6). -/
+/-- *Hypocontinuity of the tensor product in the normal topology, first variable.* Under the
+hypotheses of {name}`TauCeti.WaveFrontSpace.tensorProductRightCLM`, the map
+$`u \mapsto (v \mapsto u \otimes v)` ({name}`TauCeti.WaveFrontSpace.tensorProductLeftCLM`) is
+continuous from $`\mathcal{D}'_{\Gamma_1}(\Omega)` to the continuous linear maps
+($`\mathbb{C}`-linear) from $`\mathcal{D}'_{\Gamma_2}(O)` to
+$`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)` with the topology of uniform convergence on bounded
+sets: as $`u` tends to $`0`, $`u \otimes v` tends to $`0` uniformly for $`v` in a bounded set of
+$`\mathcal{D}'_{\Gamma_2}(O)` (Brouder, Dang and Hélein, Theorem 4.6). -/
 theorem continuous_tensorProductLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((O : Set D) ×ˢ {0}ᶜ) \ Γ₂))
@@ -1181,13 +1234,14 @@ theorem continuous_tensorProductLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}
     refine ⟨p, hp, fun u v hv ↦ seminorm_le_bound j _ (apply_nonneg _ _) fun ζ hζ ↦ ?_⟩
     simpa [tensorProductLeftₗ] using hpj u v hv ζ hζ
 
-/-- **Hypocontinuity of the tensor product in the normal topology, second variable.** Under the
-hypotheses of `TauCeti.WaveFrontSpace.tensorProductRightCLM`, the map
-`v ↦ (u ↦ u ⊗ v)` (`TauCeti.WaveFrontSpace.tensorProductRightCLM`) is continuous from
-`𝓓'_{Γ₂}(O)` to the continuous linear maps `𝓓'_{Γ₁}(Ω) →L[ℂ] 𝓓'_{Γ₁ ⊠ Γ₂}(W)` with the topology
-of uniform convergence on bounded sets: as `v` tends to `0`, `u ⊗ v` tends to `0` uniformly for
-`u` in a bounded set of `𝓓'_{Γ₁}(Ω)`. Together with
-`TauCeti.WaveFrontSpace.continuous_tensorProductLeftCLM`, the tensor product is hypocontinuous
+/-- *Hypocontinuity of the tensor product in the normal topology, second variable.* Under the
+hypotheses of {name}`TauCeti.WaveFrontSpace.tensorProductRightCLM`, the map
+$`v \mapsto (u \mapsto u \otimes v)` ({name}`TauCeti.WaveFrontSpace.tensorProductRightCLM`) is
+continuous from $`\mathcal{D}'_{\Gamma_2}(O)` to the continuous linear maps ($`\mathbb{C}`-linear)
+from $`\mathcal{D}'_{\Gamma_1}(\Omega)` to $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(W)` with the
+topology of uniform convergence on bounded sets: as $`v` tends to $`0`, $`u \otimes v` tends to $`0`
+uniformly for $`u` in a bounded set of $`\mathcal{D}'_{\Gamma_1}(\Omega)`. Together with
+{name}`TauCeti.WaveFrontSpace.continuous_tensorProductLeftCLM`, the tensor product is hypocontinuous
 (Brouder, Dang and Hélein, Theorem 4.6). -/
 theorem continuous_tensorProductRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)

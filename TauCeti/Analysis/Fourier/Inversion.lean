@@ -13,13 +13,16 @@ import TauCeti.Analysis.Fourier.Continuous
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier inversion and uniqueness
 
 On a finite-dimensional real inner product space, a continuous integrable function whose Fourier
 transform vanishes is zero. The vanishing transform is trivially integrable, so Mathlib's Fourier
-inversion formula `Continuous.fourierInv_fourier_eq` applies and recovers the function as the
+inversion formula {name}`Continuous.fourierInv_fourier_eq` applies and recovers the function as the
 inverse transform of zero.
 
 For a real source variable, the Dini criterion instead assumes integrability of a local
@@ -30,27 +33,27 @@ height, by a constant times the L1 norm of its derivative.
 
 ## Main results
 
-* `Continuous.eq_zero_of_fourier_eq_zero`: a continuous integrable function with vanishing Fourier
-  transform is zero.
-* `MeasureTheory.Integrable.integral_fourierInv_eq`: if `f` and `𝓕⁻ f` are integrable and `f` is
-  continuous at the origin, then `∫ 𝓕⁻ f = f 0`.
-* `ContinuousAt.integral_fourierInv_eq_zero`: if `f` is continuous at the origin and vanishes
-  there, then `∫ 𝓕⁻ f = 0`.
-* `TauCeti.integral_eq_zero_of_tendsto_eLpNorm_fourierInv_sub`: so does every `L¹` limit of such
-  inverse transforms.
-* `MeasureTheory.Integrable.intervalIntegral_fourierInv_fourier_eq_integral_sinc`: the finite-height
-  Dirichlet-kernel formula, for arbitrary real truncation height.
-* `MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier`: pointwise norm
+* {forward}`Continuous.eq_zero_of_fourier_eq_zero`: a continuous integrable function with vanishing
+  Fourier transform is zero.
+* {forward}`MeasureTheory.Integrable.integral_fourierInv_eq`: if $`f` and $`\mathcal{F}^- f` are
+  integrable and $`f` is continuous at the origin, then $`\int \mathcal{F}^- f = f(0)`.
+* {forward}`ContinuousAt.integral_fourierInv_eq_zero`: if $`f` is continuous at the origin and
+  vanishes there, then $`\int \mathcal{F}^- f = 0`.
+* {forward}`TauCeti.integral_eq_zero_of_tendsto_eLpNorm_fourierInv_sub`: so does every $`L^1` limit
+  of such inverse transforms.
+* {forward}`MeasureTheory.Integrable.intervalIntegral_fourierInv_fourier_eq_integral_sinc`: the
+  finite-height Dirichlet-kernel formula, for arbitrary real truncation height.
+* {forward}`MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier`: pointwise norm
   convergence of symmetric truncations under the local Dini condition.
-* `Real.exists_bound_intervalIntegral_fourierInv_fourier`: uniform control by the L1
+* {forward}`Real.exists_bound_intervalIntegral_fourierInv_fourier`: uniform control by the L1
   derivative norm.
 
 ## References
 
-The finite-kernel and principal-value arguments adapt the work of Robby Sneiderman in
-[PNT Laplace inversion](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/5754873e8dae73f3b50f8f2b7a4f0b15d4df58aa/PrimeNumberTheoremAnd/LaplaceInversion.lean).
-The proof uses Mathlib's interval Fubini and Riemann--Lebesgue theorems and the symmetric
-Dirichlet integral.
+The finite-kernel and principal-value arguments adapt the work of Robby Sneiderman in [PNT Laplace
+inversion](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/5754873e8dae73f3b50f8f2b7a4f0b15d4df58aa/PrimeNumberTheoremAnd/LaplaceInversion.lean).
+The proof uses Mathlib's interval Fubini and Riemann--Lebesgue theorems and the symmetric Dirichlet
+integral.
 -/
 
 public section
@@ -72,8 +75,9 @@ theorem Continuous.eq_zero_of_fourier_eq_zero (h : Continuous f) (hf : Integrabl
   ext v
   simp [Real.fourierInv_eq]
 
-/-- **The integral of an inverse Fourier transform is the value at the origin.** If `f` and
-`𝓕⁻ f` are integrable and `f` is continuous at the origin, then `∫ 𝓕⁻ f = f 0`. -/
+/-- *The integral of an inverse Fourier transform is the value at the origin.* If {lean}`f` and
+$`\mathcal{F}^- f` are integrable and {lean}`f` is continuous at the origin, then
+$`\int \mathcal{F}^- f = f(0)`. -/
 theorem MeasureTheory.Integrable.integral_fourierInv_eq (hf : Integrable f)
     (h'f : Integrable (𝓕⁻ f)) (h0 : ContinuousAt f 0) : ∫ x, 𝓕⁻ f x = f 0 := by
   have h𝓕 : Integrable (𝓕 f) := by
@@ -91,10 +95,11 @@ section Origin
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Inverse Fourier transforms of data vanishing at the origin have integral zero.** If `f` is
-continuous at the origin and vanishes there, then `∫ 𝓕⁻ f = 0`. No integrability or completeness
-is assumed: if `f` is not integrable then `𝓕⁻ f = 0`, and if `𝓕⁻ f` is not integrable or `E` is
-not complete, the integral is zero by convention. -/
+/-- *Inverse Fourier transforms of data vanishing at the origin have integral zero.* If {lean}`f` is
+continuous at the origin and vanishes there, then $`\int \mathcal{F}^- f = 0`. No integrability or
+completeness is assumed: if {lean}`f` is not integrable then $`\mathcal{F}^- f = 0`, and if
+$`\mathcal{F}^- f` is not integrable or {lean}`E` is not complete, the integral is zero by
+convention. -/
 theorem ContinuousAt.integral_fourierInv_eq_zero {f : V → E} (hc : ContinuousAt f 0)
     (h0 : f 0 = 0) : ∫ x, 𝓕⁻ f x = 0 := by
   by_cases hE : CompleteSpace E
@@ -107,10 +112,10 @@ theorem ContinuousAt.integral_fourierInv_eq_zero {f : V → E} (hc : ContinuousA
   · simp [Real.fourierInv_eq_zero_of_not_integrable hf]
 
 open Filter Topology in
-/-- **`L¹` limits of inverse transforms of data vanishing at the origin have integral zero.** If
-`ψ i` is continuous at the origin and vanishes there for every `i`, and `𝓕⁻ (ψ i) → f` in `L¹`,
-then `∫ f = 0`. In particular such inverse transforms do not approximate, in `L¹`, any function
-whose integral is nonzero. -/
+/-- *$`L^1` limits of inverse transforms of data vanishing at the origin have integral zero.* If
+$`\psi i` is continuous at the origin and vanishes there for every $`i`, and
+$`\mathcal{F}^- (\psi i) \to f` in $`L^1`, then {lean}`∫ x, f x = 0`. In particular such inverse
+transforms do not approximate, in $`L^1`, any function whose integral is nonzero. -/
 theorem TauCeti.integral_eq_zero_of_tendsto_eLpNorm_fourierInv_sub {ι : Type*}
     {l : Filter ι} [l.NeBot] {ψ : ι → V → E} {f : V → E} (hc : ∀ i, ContinuousAt (ψ i) 0)
     (h0 : ∀ i, ψ i 0 = 0) (h : Tendsto (fun i => eLpNorm (𝓕⁻ (ψ i) - f) 1 volume) l (𝓝 0)) :
@@ -378,7 +383,7 @@ private theorem kernel_split [CompleteSpace E] {f : ℝ → E} (hf : Integrable 
   · exact hi.smul ((π : ℂ)⁻¹)
   · exact (integrable_window_kernel R T).smul_const (f x)
 
-/-- **Dini Fourier inversion** from an integrable local difference quotient.
+/-- *Dini Fourier inversion* from an integrable local difference quotient.
 Neither continuity at the evaluation point nor integrability of the Fourier transform is assumed.
 The value of the quotient at zero is immaterial. -/
 theorem MeasureTheory.Integrable.tendsto_intervalIntegral_fourierInv_fourier

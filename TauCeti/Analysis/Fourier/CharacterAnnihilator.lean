@@ -9,55 +9,65 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Algebra.Ring.Periodic
 public import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier identities for subgroups and character annihilators
 
-Let `ψ : AddChar R Circle`, `L : V →ₗ[R] W →ₗ[R] R` and `μ` a measure on `V`, and write
-`𝓕 f = VectorFourier.fourierIntegral ψ μ L f`, so that `𝓕 f w = ∫ ψ (-L v w) • f v ∂μ`. This file
-relates periods of `f` and the support of `𝓕 f` through the character annihilator
-`U.characterAnnihilator ψ L` of an additive subgroup `U` of `V`, and computes the transform of the
-indicator of `U` and of its cosets. These are the identities behind Fourier analysis on a
-nonarchimedean local field, where a Schwartz–Bruhat function is a finite combination of indicators
-of cosets of a compact open lattice, and the self-dual measure is normalized by the volumes of a
-lattice and of its annihilator. Here `R` is any commutative ring and `V`, `W` any modules: no
-topology, nondegeneracy or Haar normalization is assumed beyond what each statement uses.
+Let $`\psi` an {name}`AddChar` from $`R` to {name}`Circle`, $`L` an $`R`-linear map
+from $`V` to $`R`-linear maps $`W \to R` and $`\mu` a measure on $`V`, and write
+$`\mathcal{F} f` for {name}`VectorFourier.fourierIntegral` applied to
+$`\psi`, $`\mu`, $`L` and $`f`, so that
+$`\mathcal{F} f(w) = \int \psi(-L(v, w)) \cdot f(v) \, d\mu(v)`. This file relates periods of $`f`
+and the support of $`\mathcal{F} f` through the character annihilator
+$`\operatorname{characterAnnihilator}(U, \psi, L)` of an additive subgroup $`U` of $`V`, and
+computes the transform of the indicator of $`U` and of its cosets. These are the identities behind
+Fourier analysis on a nonarchimedean local field, where a Schwartz–Bruhat function is a finite
+combination of indicators of cosets of a compact open lattice, and the self-dual measure is
+normalized by the volumes of a lattice and of its annihilator. Here $`R` is any commutative ring and
+$`V`, $`W` any modules: no topology, nondegeneracy or Haar normalization is assumed beyond what each
+statement uses.
 
 All transforms are Mathlib's totalized Bochner integrals, so none of the identities carries an
-integrability hypothesis. Translation invariance of `μ` is needed only where a period of `f` is
+integrability hypothesis. Translation invariance of $`\mu` is needed only where a period of $`f` is
 used.
 
 ## Main results
 
-* `VectorFourier.fourierIntegral_eq_zero_of_periodic`: a period `u` of `f` kills `𝓕 f` at every
-  frequency `w` with `ψ (L u w) ≠ 1`.
-* `VectorFourier.support_fourierIntegral_subset`: if every element of `U` is a period of `f`, then
-  `𝓕 f` is supported in the annihilator of `U`.
-* `VectorFourier.fourierIntegral_indicator_addSubgroup`: `𝓕 (1_U · c) = 1_(U⊥) · μ.real U • c`.
-* `VectorFourier.fourierIntegral_indicator_addSubgroup_comp_sub_right`: the transform of the
-  indicator of the coset `a + U`.
-* `VectorFourier.fourierIntegral_char_smul`: modulation by `ψ (L · w₀)` translates the transform
-  by `w₀`.
-* `VectorFourier.periodic_fourierIntegral`: if `f` is supported in `U`, every element of the
-  annihilator of `U` is a period of `𝓕 f`.
-* `VectorFourier.isLocallyConstant_fourierIntegral`: the transform of a function supported in a
-  compact subgroup is locally constant.
-* `VectorFourier.hasCompactSupport_fourierIntegral`: if `f` is `U`-periodic and the annihilator of
-  `U` is compact, `𝓕 f` has compact support.
-* `VectorFourier.fourierIntegral_fourierIntegral_indicator_addSubgroup`: Fourier inversion for the
-  indicator of `U`, when `U` is the annihilator of its annihilator and the two volumes are
+* {forward}`VectorFourier.fourierIntegral_eq_zero_of_periodic`: a period $`u` of $`f` kills
+  $`\mathcal{F} f` at every frequency $`w` with $`\psi(L(u, w)) \ne 1`.
+* {forward}`VectorFourier.support_fourierIntegral_subset`: if every element of $`U` is a period of
+  $`f`, then $`\mathcal{F} f` is supported in the annihilator of $`U`.
+* {forward}`VectorFourier.fourierIntegral_indicator_addSubgroup`:
+  $`\mathcal{F}(1_U \cdot c) = 1_{U^{\perp}} \cdot \mu(U) \cdot c`.
+* {forward}`VectorFourier.fourierIntegral_indicator_addSubgroup_comp_sub_right`: the transform of
+  the indicator of the coset $`a + U`.
+* {forward}`VectorFourier.fourierIntegral_char_smul`: modulation by $`\psi (L \cdot w_0)` translates
+  the transform by $`w_0`.
+* {forward}`VectorFourier.periodic_fourierIntegral`: if $`f` is supported in $`U`, every element of
+  the annihilator of $`U` is a period of $`\mathcal{F} f`.
+* {forward}`VectorFourier.isLocallyConstant_fourierIntegral`: the transform of a function supported
+  in a compact subgroup is locally constant.
+* {forward}`VectorFourier.hasCompactSupport_fourierIntegral`: if $`f` is $`U`-periodic and the
+  annihilator of $`U` is compact, $`\mathcal{F} f` has compact support.
+* {forward}`VectorFourier.fourierIntegral_fourierIntegral_indicator_addSubgroup`: Fourier inversion
+  for the indicator of $`U`, when $`U` is the annihilator of its annihilator and the two volumes are
   reciprocal.
-* `VectorFourier.fourierIntegral_fourierIntegral_of_periodic`: under the same duality and volume
-  hypotheses, Fourier inversion `𝓕 (𝓕 f) v = f (-v)` for every integrable `U`-periodic `f`.
-* `VectorFourier.fourierIntegral_inv_dotProductBilin`: on `R^ι` with the dot product, the
-  transform for `ψ⁻¹` has the positive kernel `ψ (x · y)`.
-* `Fourier.fourierIntegral_eq_vectorFourierIntegral`: the transform `Fourier.fourierIntegral` on
-  the ring `R` itself is the case `L = LinearMap.mul R R`, so the results above apply to it.
+* {forward}`VectorFourier.fourierIntegral_fourierIntegral_of_periodic`: under the same duality and
+  volume hypotheses, Fourier inversion $`\mathcal{F}(\mathcal{F} f)(v) = f(-v)` for every integrable
+  $`U`-periodic $`f`.
+* {forward}`VectorFourier.fourierIntegral_inv_dotProductBilin`: on $`R^{\iota}` with the dot
+  product, the transform for $`\psi^{-1}` has the positive kernel $`\psi (x \cdot y)`.
+* {forward}`Fourier.fourierIntegral_eq_vectorFourierIntegral`: the transform
+  {name}`Fourier.fourierIntegral` on the ring $`R` itself is the case $`L` equal to the
+  multiplication pairing {name}`LinearMap.mul` of $`R` over $`R`, so the results above apply to it.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, Thesis (1950), in
-  Cassels–Fröhlich, *Algebraic Number Theory*, §2.2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, Thesis (1950), in
+  Cassels–Fröhlich, _Algebraic Number Theory_, §2.2.
 -/
 
 public section
@@ -75,8 +85,8 @@ section Period
 
 variable [MeasurableAdd V] [μ.IsAddRightInvariant]
 
-/-- **Fourier vanishing from a period.** If `u` is a period of `f` and the phase `ψ (L u w)` is
-nontrivial, the Fourier transform of `f` vanishes at `w`. -/
+/-- *Fourier vanishing from a period.* If {lean}`u` is a period of {lean}`f` and the phase
+{lean}`ψ (L u w)` is nontrivial, the Fourier transform of {lean}`f` vanishes at {lean}`w`. -/
 theorem fourierIntegral_eq_zero_of_periodic {f : V → E} {u : V} (hf : Periodic f u) {w : W}
     (hw : ψ (L u w) ≠ 1) : fourierIntegral ψ μ L f w = 0 := by
   have hfu : (f ∘ fun v ↦ v + u) = f := funext hf
@@ -88,8 +98,8 @@ theorem fourierIntegral_eq_zero_of_periodic {f : V → E} {u : V} (hf : Periodic
   refine (smul_eq_zero.mp hsub).resolve_left (sub_ne_zero.mpr fun h1 ↦ hw ?_)
   exact Circle.ext (by simpa using h1)
 
-/-- **Fourier support lies in the period annihilator.** If every element of `U` is a period of
-`f`, the Fourier transform of `f` is supported in `U.characterAnnihilator ψ L`. -/
+/-- *Fourier support lies in the period annihilator.* If every element of {lean}`U` is a period of
+{lean}`f`, the Fourier transform of {lean}`f` is supported in {lean}`U.characterAnnihilator ψ L`. -/
 theorem support_fourierIntegral_subset {f : V → E} {U : AddSubgroup V}
     (hf : ∀ u ∈ U, Periodic f u) :
     support (fourierIntegral ψ μ L f) ⊆ U.characterAnnihilator ψ L := by
@@ -101,9 +111,9 @@ theorem support_fourierIntegral_subset {f : V → E} {U : AddSubgroup V}
 
 variable [CompleteSpace E]
 
-/-- **Fourier transform of a subgroup indicator.** For a measurable additive subgroup `U` and a
-right-invariant measure `μ`, the transform of `1_U · c` is `μ.real U • c` times the indicator of
-the annihilator of `U`. No normalization of `μ` is assumed. -/
+/-- *Fourier transform of a subgroup indicator.* For a measurable additive subgroup {lean}`U` and a
+right-invariant measure {lean}`μ`, the transform of $`1_U \cdot c` is {lean}`μ.real U • c` times the
+indicator of the annihilator of {lean}`U`. No normalization of {lean}`μ` is assumed. -/
 theorem fourierIntegral_indicator_addSubgroup {U : AddSubgroup V}
     (hU : MeasurableSet (U : Set V)) (c : E) :
     fourierIntegral ψ μ L ((U : Set V).indicator fun _ ↦ c) =
@@ -121,8 +131,9 @@ theorem fourierIntegral_indicator_addSubgroup {U : AddSubgroup V}
     exact notMem_support.mp fun h ↦ hw <| support_fourierIntegral_subset ψ μ L
       (fun _ ↦ Periodic.indicator_addSubgroup fun _ ↦ rfl) h
 
-/-- **Fourier transform of a coset indicator.** The transform of `v ↦ 1_U (v - a) · c`, the
-indicator of the coset `a + U`, is the subgroup formula multiplied by the phase `ψ (-L a w)`. -/
+/-- *Fourier transform of a coset indicator.* The transform of $`v \mapsto 1_U (v - a) \cdot c`, the
+indicator of the coset $`a + U`, is the subgroup formula multiplied by the phase $`\psi(-L(a, w))`.
+-/
 theorem fourierIntegral_indicator_addSubgroup_comp_sub_right {U : AddSubgroup V}
     (hU : MeasurableSet (U : Set V)) (c : E) (a : V) :
     fourierIntegral ψ μ L (fun v ↦ (U : Set V).indicator (fun _ ↦ c) (v - a)) =
@@ -134,8 +145,9 @@ theorem fourierIntegral_indicator_addSubgroup_comp_sub_right {U : AddSubgroup V}
 
 end Period
 
-/-- **Fourier transform of a character modulation.** Multiplying `f` by the character
-`ψ (L · w₀)` translates its Fourier transform by `w₀`. No invariance of `μ` is needed. -/
+/-- *Fourier transform of a character modulation.* Multiplying {lean}`f` by the character
+$`\psi (L \cdot w_0)` translates its Fourier transform by {lean}`w₀`. No invariance of {lean}`μ` is
+needed. -/
 theorem fourierIntegral_char_smul (f : V → E) (w₀ : W) :
     fourierIntegral ψ μ L (fun v ↦ ψ (L v w₀) • f v) =
       fun w ↦ fourierIntegral ψ μ L f (w - w₀) := by
@@ -143,9 +155,9 @@ theorem fourierIntegral_char_smul (f : V → E) (w₀ : W) :
   simp only [fourierIntegral, smul_smul, ← AddChar.map_add_eq_mul, map_sub, neg_sub,
     neg_add_eq_sub]
 
-/-- **Frequency periods from support containment.** If `f` is supported in `U`, every element of
-the annihilator of `U` is a period of the Fourier transform of `f`. No invariance of `μ` is
-needed. -/
+/-- *Frequency periods from support containment.* If {lean}`f` is supported in {lean}`U`, every
+element of the annihilator of {lean}`U` is a period of the Fourier transform of {lean}`f`. No
+invariance of {lean}`μ` is needed. -/
 theorem periodic_fourierIntegral {f : V → E} {U : AddSubgroup V} (hf : support f ⊆ U) {a : W}
     (ha : a ∈ U.characterAnnihilator ψ L) : Periodic (fourierIntegral ψ μ L f) a := fun w ↦ by
   -- Modulation by `ψ (L · a)` fixes `f`: the phase is trivial on `U` and `f` vanishes off `U`.
@@ -155,9 +167,9 @@ theorem periodic_fourierIntegral {f : V → E} {U : AddSubgroup V} (hf : support
     · rw [notMem_support.mp fun h ↦ hv (hf h), smul_zero]
   simpa [hmod] using congrFun (fourierIntegral_char_smul ψ μ L f a) (w + a)
 
-/-- **Local constancy of the Fourier transform.** For a jointly continuous pairing, the Fourier
+/-- *Local constancy of the Fourier transform.* For a jointly continuous pairing, the Fourier
 transform of a function supported in a compact additive subgroup is locally constant. No
-compatibility between the topology and the addition of `W` is needed. -/
+compatibility between the topology and the addition of {lean}`W` is needed. -/
 theorem isLocallyConstant_fourierIntegral [TopologicalSpace V] [TopologicalSpace W]
     {f : V → E} {U : AddSubgroup V}
     (hU : IsCompact (U : Set V)) (hψL : Continuous fun p : V × W ↦ ψ (L p.1 p.2))
@@ -166,21 +178,21 @@ theorem isLocallyConstant_fourierIntegral [TopologicalSpace V] [TopologicalSpace
     ⟨_, U.isOpen_setOf_sub_mem_characterAnnihilator hU hψL w, by simp, fun w' hw' ↦ ?_⟩
   simpa using periodic_fourierIntegral ψ μ L hf hw' w
 
-/-- **Compact support from a compact period annihilator.** If every element of `U` is a period of
-`f` and the annihilator of `U` is compact in the `R₁` space `W`, the Fourier transform of `f` has
-compact support. -/
+/-- *Compact support from a compact period annihilator.* If every element of {lean}`U` is a period
+of {lean}`f` and the annihilator of {lean}`U` is compact in the $`R_1` space {lean}`W`, the Fourier
+transform of {lean}`f` has compact support. -/
 theorem hasCompactSupport_fourierIntegral [MeasurableAdd V] [μ.IsAddRightInvariant]
     [TopologicalSpace W] [R1Space W] {f : V → E} {U : AddSubgroup V}
     (hf : ∀ u ∈ U, Periodic f u) (hU : IsCompact (U.characterAnnihilator ψ L : Set W)) :
     HasCompactSupport (fourierIntegral ψ μ L f) :=
   HasCompactSupport.of_support_subset_isCompact hU (support_fourierIntegral_subset ψ μ L hf)
 
-/-- **Fourier inversion for a subgroup indicator.** Let `μ` on `V` and `ν` on `W` be
-right-invariant, and let `A = U.characterAnnihilator ψ L`. If the annihilator of `A` for the
-transposed pairing `L.flip` is contained in `U` (it always contains `U`), and the volumes satisfy
-`μ.real U * ν.real A = 1`, then transforming `1_U · c` first for `(μ, L)` and then for
-`(ν, L.flip)` returns `1_U · c`. Since `U = -U`, this is the inversion formula `𝓕 (𝓕 f) v = f (-v)`
-for `f = 1_U · c`. -/
+/-- *Fourier inversion for a subgroup indicator.* Let {lean}`μ` on {lean}`V` and {lean}`ν` on
+{lean}`W` be right-invariant, and let $`A` be {lean}`U.characterAnnihilator ψ L`. If the annihilator
+of $`A` for the transposed pairing {lean}`L.flip` is contained in {lean}`U` (it always contains
+{lean}`U`), and the volumes satisfy $`\mu(U) \cdot \nu(A) = 1`, then transforming $`1_U \cdot c`
+first for $`(\mu, L)` and then for {lean}`(ν, L.flip)` returns $`1_U \cdot c`. Since $`U = -U`, this
+is the inversion formula $`\mathcal{F}(\mathcal{F} f)(v) = f(-v)` for $`f = 1_U \cdot c`. -/
 theorem fourierIntegral_fourierIntegral_indicator_addSubgroup [MeasurableAdd V]
     [μ.IsAddRightInvariant] [CompleteSpace E] [MeasurableSpace W] [MeasurableAdd W]
     (ν : Measure W) [ν.IsAddRightInvariant] {U : AddSubgroup V} (hU : MeasurableSet (U : Set V))
@@ -200,11 +212,12 @@ variable [TopologicalSpace R] [IsTopologicalRing R] [TopologicalSpace V] [BorelS
   [MeasurableSpace W] [BorelSpace W] [MeasurableAdd W] [SecondCountableTopologyEither W V]
   (ν : Measure W) [ν.IsAddRightInvariant] [SigmaFinite ν] [CompleteSpace E]
 
-/-- **Fourier inversion for a periodic function.** Let `μ` on `V` and `ν` on `W` be
-right-invariant, let `U` be an additive subgroup of `V` and `A = U.characterAnnihilator ψ L`. If
-the annihilator of `A` for the transposed pairing `L.flip` is contained in `U` and the volumes
-satisfy `μ.real U * ν.real A = 1`, then every integrable `U`-periodic `f` satisfies
-`𝓕 (𝓕 f) v = f (-v)`, the first transform taken for `(μ, L)` and the second for `(ν, L.flip)`.
+/-- *Fourier inversion for a periodic function.* Let {lean}`μ` on {lean}`V` and {lean}`ν` on
+{lean}`W` be right-invariant, let {lean}`U` be an additive subgroup of {lean}`V` and $`A` be
+{lean}`U.characterAnnihilator ψ L`. If the annihilator of $`A` for the transposed pairing
+{lean}`L.flip` is contained in {lean}`U` and the volumes satisfy $`\mu(U) \cdot \nu(A) = 1`, then
+every integrable {lean}`U`-periodic {lean}`f` satisfies $`\mathcal{F}(\mathcal{F} f)(v) = f(-v)`,
+the first transform taken for $`(\mu, L)` and the second for {lean}`(ν, L.flip)`.
 
 On a nonarchimedean local field every locally constant compactly supported function is periodic
 under a compact open subgroup, so this is Fourier inversion on its Schwartz–Bruhat space for the
@@ -263,8 +276,9 @@ section DotProduct
 
 variable {ι : Type*} [Fintype ι] [MeasurableSpace R]
 
-/-- **The positive Fourier kernel on `R^ι`.** For the character `ψ⁻¹` and the dot product, the
-Fourier transform has kernel `ψ (x · y)`: `f^ (x) = ∫ ψ (x · y) f y dy`. -/
+/-- *The positive Fourier kernel on $`R^{\iota}`.* For the character $`\psi^{-1}` and the dot
+product, the Fourier transform has kernel $`\psi (x \cdot y)`:
+$`\hat{f}(x) = \int \psi(x \cdot y) f(y) \, dy`. -/
 theorem fourierIntegral_inv_dotProductBilin (μ : Measure (ι → R)) (f : (ι → R) → E) (x : ι → R) :
     fourierIntegral ψ⁻¹ μ (dotProductBilin R R) f x = ∫ y, ψ (x ⬝ᵥ y) • f y ∂μ := by
   simp only [fourierIntegral, dotProductBilin_apply_apply, AddChar.inv_apply, neg_neg,
@@ -278,8 +292,8 @@ namespace Fourier
 
 variable {R E : Type*} [CommRing R] [MeasurableSpace R] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The Fourier transform of a function on the ring `R` is the transform for the multiplication
-pairing `LinearMap.mul R R`. This holds by definition. -/
+/-- The Fourier transform of a function on the ring {lean}`R` is the transform for the
+multiplication pairing {lean}`LinearMap.mul R R`. This holds by definition. -/
 theorem fourierIntegral_eq_vectorFourierIntegral (ψ : AddChar R Circle) (μ : Measure R)
     (f : R → E) :
     fourierIntegral ψ μ f = VectorFourier.fourierIntegral ψ μ (LinearMap.mul R R) f :=

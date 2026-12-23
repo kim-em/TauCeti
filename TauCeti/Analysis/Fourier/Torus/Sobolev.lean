@@ -9,18 +9,23 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.Analysis.Fourier.Torus.Multiplier
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropic Sobolev multiplier on the torus
 
-The isotropic Sobolev space `Hˢ(𝕋ᵈ)` with the squared norm `∑ₖ (1 + |k|²)ˢ |f̂(k)|²` is isometric
-to `L²(𝕋ᵈ)` by the inverse multiplier. Its embedding into `L²(𝕋ᵈ)` is realised on `L²` as the
-Fourier multiplier with the symbol `(1 + |k|²) ^ (-s/2)`.
+The isotropic Sobolev space $`H^s(\mathbb{T}^d)` with the squared norm
+$`\sum_k (1 + |k|^2)^s |\hat{f}(k)|^2` is isometric to $`L^2(\mathbb{T}^d)` by the inverse
+multiplier. Its embedding into $`L^2(\mathbb{T}^d)` is realised on $`L^2` as the Fourier multiplier
+with the symbol $`(1 + |k|^2)^{-s/2}`.
 
 ## Main definitions
 
-* `TauCeti.UnitAddTorus.sobolevWeight`: the symbol `(1 + ∑ⱼ kⱼ²) ^ (-s/2)`.
-* `TauCeti.UnitAddTorus.sobolevMultiplier`: the Fourier multiplier with symbol `sobolevWeight d s`.
+* {forward}`TauCeti.UnitAddTorus.sobolevWeight`: the symbol $`(1 + \sum_j k_j^2)^{-s/2}`.
+* {forward}`TauCeti.UnitAddTorus.sobolevMultiplier`: the Fourier multiplier with symbol
+  {forward_lean (ns := TauCeti.UnitAddTorus)}`sobolevWeight d s`.
 -/
 
 public section
@@ -31,11 +36,11 @@ open scoped NNReal
 
 namespace TauCeti.UnitAddTorus
 
-/-- The isotropic Sobolev symbol `(1 + |k|²) ^ (-s/2)`. -/
+/-- The isotropic Sobolev symbol $`(1 + |k|^2)^{-s/2}`. -/
 def sobolevWeight (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) : ℝ :=
   (1 + ∑ j, ((k j : ℤ) : ℝ) ^ 2) ^ (-((s : ℝ) / 2))
 
-/-- The value of the isotropic Sobolev symbol at `k` is `(1 + ∑ⱼ kⱼ²) ^ (-s/2)`. -/
+/-- The value of the isotropic Sobolev symbol at {lean}`k` is $`(1 + \sum_j k_j^2)^{-s/2}`. -/
 theorem sobolevWeight_def (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) :
     sobolevWeight d s k = (1 + ∑ j, ((k j : ℤ) : ℝ) ^ 2) ^ (-((s : ℝ) / 2)) := by
   rw [sobolevWeight]
@@ -44,7 +49,7 @@ theorem sobolevWeight_def (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) :
 theorem sobolevWeight_nonneg (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) : 0 ≤ sobolevWeight d s k :=
   Real.rpow_nonneg (by positivity) _
 
-/-- The isotropic Sobolev symbol is bounded by `1`, so that it defines a bounded multiplier. -/
+/-- The isotropic Sobolev symbol is bounded by $`1`, so that it defines a bounded multiplier. -/
 theorem abs_sobolevWeight_le_one (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) :
     |sobolevWeight d s k| ≤ 1 := by
   unfold sobolevWeight
@@ -55,19 +60,20 @@ theorem abs_sobolevWeight_le_one (d : ℕ) (s : ℝ≥0) (k : Fin d → ℤ) :
     have : (0 : ℝ) ≤ (s : ℝ) := s.val_nonneg
     linarith)
 
-/-- The isotropic Sobolev symbol decreases in `∑ⱼ kⱼ²`. -/
+/-- The isotropic Sobolev symbol decreases in $`\sum_j k_j^2`. -/
 theorem sobolevWeight_le_sobolevWeight {d : ℕ} (s : ℝ≥0) {k l : Fin d → ℤ}
     (h : ∑ j, ((k j : ℤ) : ℝ) ^ 2 ≤ ∑ j, ((l j : ℤ) : ℝ) ^ 2) :
     sobolevWeight d s l ≤ sobolevWeight d s k :=
   Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith)
     (neg_nonpos.mpr (by positivity))
 
-/-- The embedding of the isotropic Sobolev space `Hˢ(𝕋ᵈ)` into `L²(𝕋ᵈ)`, realised on `L²` as the
-multiplier with symbol `sobolevWeight d s`. -/
+/-- The embedding of the isotropic Sobolev space $`H^s(\mathbb{T}^d)` into $`L^2(\mathbb{T}^d)`,
+realised on $`L^2` as the multiplier with symbol {lean}`sobolevWeight d s`. -/
 def sobolevMultiplier (d : ℕ) (s : ℝ≥0) :=
   fourierMultiplier (boundedSymbol (sobolevWeight d s) (abs_sobolevWeight_le_one d s))
 
-/-- `sobolevMultiplier d s` is the Fourier multiplier with symbol `sobolevWeight d s`. -/
+/-- {lean}`sobolevMultiplier d s` is the Fourier multiplier with symbol {lean}`sobolevWeight d s`.
+-/
 theorem sobolevMultiplier_def (d : ℕ) (s : ℝ≥0) :
     sobolevMultiplier d s =
       fourierMultiplier (boundedSymbol (sobolevWeight d s) (abs_sobolevWeight_le_one d s)) := by

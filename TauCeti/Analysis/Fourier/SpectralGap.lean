@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Fourier.AddCircle
 
+set_option doc.verso true
+
 /-!
 # The sharp spectral gap on the circle
 
-For a mean-zero complex `L²` function on the circle, its squared norm is at most the
-sum of `n²` times its squared Fourier coefficients, provided this spectral energy is
+For a mean-zero complex $`L^2` function on the circle, its squared norm is at most the
+sum of $`n^2` times its squared Fourier coefficients, provided this spectral energy is
 summable. Equality holds exactly on the span of the two first harmonics. The Haar
 measure in these statements has total mass one.
 
@@ -28,7 +30,7 @@ bridge between the abstract circle equality case and cosine--sine formulas on a 
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Theorem 258.
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Theorem 258.
 -/
 
 public section
@@ -44,7 +46,7 @@ section Interval
 
 variable {a b : ℝ}
 
-/-- A first harmonic on `[a, b]` has no Fourier coefficients outside the frequencies `±1`. -/
+/-- A first harmonic on $`[a, b]` has no Fourier coefficients outside the frequencies $`\pm1`. -/
 theorem fourierCoeffOn_cos_smul_add_sin_smul (hab : a < b) (u v : ℂ) {n : ℤ}
     (hn₁ : n ≠ 1) (hn₂ : n ≠ -1) :
     AddCircle.fourierCoeffOn hab (fun t => Real.cos (2 * π * t / (b - a)) • u +
@@ -72,8 +74,8 @@ theorem fourierCoeffOn_cos_smul_add_sin_smul (hab : a < b) (u v : ℂ) {n : ℤ}
     AddCircle.fourierCoeff_add ((hint 1).smul _) ((hint (-1)).smul _)]
   simp [AddCircle.fourierCoeff_const_smul, AddCircle.fourierCoeff_fourier, hn₁, hn₂]
 
-/-- A continuous closed curve on `[a, b]` whose Fourier coefficients vanish outside the
-frequencies `±1` is a first harmonic at every point of `[a, b]`. -/
+/-- A continuous closed curve on $`[a, b]` whose Fourier coefficients vanish outside the
+frequencies $`\pm1` is a first harmonic at every point of $`[a, b]`. -/
 theorem exists_cos_smul_add_sin_smul (hab : a < b) {g : ℝ → ℂ}
     (hg : ContinuousOn g (Icc a b)) (hgab : g a = g b)
     (h : ∀ n : ℤ, n ≠ 1 → n ≠ -1 → AddCircle.fourierCoeffOn hab g n = 0) :
@@ -121,8 +123,8 @@ private theorem sq_fourierCoeff_le_frequency_sq (f : Lp ℂ 2 (@haarAddCircle T 
   have : (1 : ℝ) ≤ (n : ℝ) ^ 2 := by nlinarith [sq_abs (n : ℝ)]
   nlinarith [sq_nonneg ‖AddCircle.fourierCoeff f n‖]
 
-/-- The sharp spectral-gap inequality for a mean-zero `L²` function on the circle.
-Summability is essential: an unsummable real `tsum` would otherwise be zero. -/
+/-- The sharp spectral-gap inequality for a mean-zero $`L^2` function on the circle.
+Summability is essential: an unsummable real {name}`tsum` would otherwise be zero. -/
 theorem integral_norm_sq_le_tsum_frequency_sq_fourierCoeff
     (f : Lp ℂ 2 (@haarAddCircle T _)) (hzero : AddCircle.fourierCoeff f 0 = 0)
     (henergy : Summable (fun n : ℤ => (n : ℝ) ^ 2 * ‖AddCircle.fourierCoeff f n‖ ^ 2)) :
@@ -155,7 +157,7 @@ private theorem fourierCoeff_first_harmonics (a b : ℂ) (n : ℤ) :
     orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := T)), mul_ite]
 
 /-- Equality in the circle spectral gap holds exactly for linear combinations of
-its positive and negative first harmonics. Equality is in `L²`, hence is independent
+its positive and negative first harmonics. Equality is in $`L^2`, hence is independent
 of the choice of almost-everywhere representative. -/
 theorem integral_norm_sq_eq_tsum_frequency_sq_fourierCoeff_iff
     (f : Lp ℂ 2 (@haarAddCircle T _)) (hzero : AddCircle.fourierCoeff f 0 = 0)
@@ -205,9 +207,9 @@ open TauCeti
 
 variable {T : ℝ} [Fact (0 < T)]
 
-/-- If an `L²` class on the circle has vanishing zeroth Fourier coefficient, summable
-`n² ‖ĝ n‖²`, and squared norm equal to `∑ n² ‖ĝ n‖²`, then every Fourier coefficient of frequency
-other than `±1` vanishes. -/
+/-- If an $`L^2` class on the circle has vanishing zeroth Fourier coefficient, summable
+$`n^2 \|\hat{g}(n)\|^2`, and squared norm equal to $`\sum n^2 \|\hat{g}(n)\|^2`, then every Fourier
+coefficient of frequency other than $`\pm1` vanishes. -/
 theorem fourierCoeff_eq_zero_of_integral_norm_sq_eq_tsum_frequency_sq
     (f : Lp ℂ 2 (@haarAddCircle T _)) (hzero : AddCircle.fourierCoeff f 0 = 0)
     (henergy : Summable (fun n : ℤ => (n : ℝ) ^ 2 * ‖AddCircle.fourierCoeff f n‖ ^ 2))

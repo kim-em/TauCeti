@@ -9,18 +9,20 @@ public import TauCeti.Analysis.Fourier.Multiplier.Extension
 public import TauCeti.Analysis.Normed.Operator.Dense
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 
+set_option doc.verso true
+
 /-!
 # Strong convergence from agreement on compact frequency sets
 
 Inverse Fourier transforms of compactly supported Schwartz frequency data are dense in
-Bochner `Lᵖ` for finite `p ≥ 1`. Consequently a uniformly bounded family of Fourier
+Bochner $`L^p` for finite $`p \ge 1`. Consequently a uniformly bounded family of Fourier
 multiplier realizations converges strongly if its symbols eventually agree with the limit
 symbol on each compact frequency set. This applies to expanding sharp frequency cutoffs,
 where the agreement is exact once the cutoff contains the frequency support.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

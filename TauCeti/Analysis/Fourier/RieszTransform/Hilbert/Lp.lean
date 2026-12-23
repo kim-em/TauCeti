@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Fourier.Multiplier.Basic
 public import TauCeti.Analysis.Fourier.Multiplier.Extension
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Basic
 
+set_option doc.verso true
+
 /-!
 # Squaring the Hilbert transform on Bochner Lp
 
-Every bounded realization of the line Hilbert symbol on Bochner `Lᵖ`, for `1 ≤ p < ∞`,
+Every bounded realization of the line Hilbert symbol on Bochner $`L^p`, for $`1 \le p < \infty`,
 squares to minus the identity. The fibre may be any complex Banach space. Agreement with
 the symbol is required on inverse Fourier transforms of integrable frequency data, rather
-than a Fourier transform on all of `Lᵖ`.
+than a Fourier transform on all of $`L^p`.
 
 A full-core multiplier bound therefore gives an automorphism whose inverse is its negative,
 with the same bound for the operator and its inverse. This is the algebraic identity used in
@@ -24,7 +26,7 @@ of the Hilbert transform is an explicit hypothesis; no UMD characterization is a
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.4.
 -/
 
@@ -41,7 +43,7 @@ namespace ContinuousLinearMap
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A bounded realization of the Hilbert symbol on Bochner `Lᵖ` squares to minus the identity.
+/-- A bounded realization of the Hilbert symbol on Bochner $`L^p` squares to minus the identity.
 Only its action on the full inverse Fourier core is required, with no spatial integrability
 assumption on that core. -/
 theorem comp_self_eq_neg_id_of_hilbert
@@ -87,7 +89,7 @@ namespace TauCeti
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ≥0}
 
-/-- A full-core bound for the Hilbert symbol yields a bounded automorphism of Bochner `Lᵖ`.
+/-- A full-core bound for the Hilbert symbol yields a bounded automorphism of Bochner $`L^p`.
 Its inverse is its negative, so both directions satisfy the original bound. -/
 theorem exists_hilbertTransform_equiv (hp : p ≠ ∞)
     (h : FourierMultiplierBound p

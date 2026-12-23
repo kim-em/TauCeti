@@ -10,6 +10,9 @@ public import TauCeti.Probability.Distributions.Gaussian.Complexification.Conjug
 public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Multiplier.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Fourier multipliers and Gaussian complexification
@@ -19,16 +22,16 @@ Banach space restricts to a unique real operator, with exactly the same operator
 The realization is specified on the full inverse Fourier image of integrable frequency data;
 no smoothness, reflexivity or separability assumption is needed.
 
-`FourierMultiplierBound.exists_extension_and_real_restriction` constructs the complex
-realization and its real restriction from a core estimate. The real restriction is characterized
-on every real `Lᵖ` input by the isometric inclusion into the Gaussian complexification. Thus
-quantitative multiplier estimates pass to real targets without changing constants.
-`ContinuousLinearMap.apply_real_schwartz_smul_of_fourier` identifies their action on
-real Schwartz functions tensored with a vector by the scalar Fourier formula.
+{forward (full := TauCeti.FourierMultiplierBound.exists_extension_and_real_restriction)}`FourierMultiplierBound.exists_extension_and_real_restriction`
+constructs the complex realization and its real restriction from a core estimate. The real
+restriction is characterized on every real $`L^p` input by the isometric inclusion into the Gaussian
+complexification. Thus quantitative multiplier estimates pass to real targets without changing
+constants. {forward}`ContinuousLinearMap.apply_real_schwartz_smul_of_fourier` identifies their
+action on real Schwartz functions tensored with a vector by the scalar Fourier formula.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -103,7 +106,7 @@ theorem apply_real_schwartz_smul_of_fourier
     simp [s, SchwartzMap.postcompCLM_apply]
   simpa [hout, hs] using hx
 
-/-- A conjugate-symmetric scalar Fourier multiplier on Gaussian-valued `Lᵖ` has a unique
+/-- A conjugate-symmetric scalar Fourier multiplier on Gaussian-valued $`L^p` has a unique
 real restriction, with the same operator norm. -/
 theorem existsUnique_real_restriction_of_fourier
     (T : Lp (GaussianComplexification p X) p (volume : Measure V) →L[ℂ]

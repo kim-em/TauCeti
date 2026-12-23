@@ -10,22 +10,24 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 
+set_option doc.verso true
+
 /-!
 # Translation invariance of bounded Fourier multipliers
 
 A bounded operator between complex Bochner spaces that acts on Schwartz functions by
-`f ↦ 𝓕⁻ (m · (𝓕 f ·))` commutes with spatial translations. The input exponent is finite;
-the output exponent may be infinite. Neither fibre needs to be a Hilbert space, and the
-operator-valued symbol need not be smooth. For Banach fibres, agreement on the full inverse
-Fourier core implies the Schwartz agreement used here by Fourier inversion.
+$`f \mapsto \mathcal{F}^- (m \cdot (\mathcal{F} f \cdot))` commutes with spatial translations. The
+input exponent is finite; the output exponent may be infinite. Neither fibre needs to be a Hilbert
+space, and the operator-valued symbol need not be smooth. For Banach fibres, agreement on the full
+inverse Fourier core implies the Schwartz agreement used here by Fourier inversion.
 
 The theorem applies directly to any bounded extension of a Fourier multiplier, without
 depending on how that extension is constructed. In particular it provides the translation
-invariance used to represent scalar multipliers on `L¹` by measures.
+invariance used to represent scalar multipliers on $`L^1` by measures.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -42,7 +44,7 @@ variable {E X Y : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 /-- A bounded operator with the operator-valued Fourier multiplier formula on Schwartz
-functions commutes with translations on all of `Lᵖ`, for `p < ∞`. The target exponent may
+functions commutes with translations on all of $`L^p`, for $`p < \infty`. The target exponent may
 be infinite. No measurability or boundedness assumptions on the symbol are needed beyond
 the asserted agreement with the bounded operator. -/
 theorem apply_translateLp_of_fourier

@@ -10,34 +10,38 @@ public import TauCeti.Analysis.Complex.Radial.Uniqueness
 public import TauCeti.Analysis.Fourier.Hardy.DiskFunction
 public import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary uniqueness for the Hardy space
 
-A nonzero boundary Hardy function `x ∈ H²` is nonzero almost everywhere on the circle. This is
+A nonzero boundary Hardy function $`x \in H^2` is nonzero almost everywhere on the circle. This is
 the boundary uniqueness behind Coburn's alternative for Toeplitz operators: the product of two
-nonzero Hardy functions is nonzero almost everywhere, so a symbol `a` with `a * f * conj g = 0`
-almost everywhere for nonzero Hardy functions `f` and `g` vanishes almost everywhere.
+nonzero Hardy functions is nonzero almost everywhere, so a symbol $`a` with
+$`a \cdot f \cdot \operatorname{conj}(g) = 0` almost everywhere for nonzero Hardy functions $`f` and
+$`g` vanishes almost everywhere.
 
 ## Implementation notes
 
-The circle restrictions `t ↦ F_x (r * e (t))` of the disk function converge to `x` in `L²` as
-`r → 1⁻`, so along a sequence of radii they converge to `x` almost everywhere. On these circles
-the averages of `log⁺ ‖F_x‖` are bounded by the averages of `‖F_x‖ ^ 2`, which converge to
-`‖x‖ ^ 2`. If `x` vanished on a set of positive measure, the sequential form of the F. and
-M. Riesz uniqueness theorem, which combines Jensen's inequality with Fatou's lemma, would make
-`F_x` vanish on the disk, and hence `x = 0`.
+The circle restrictions $`t \mapsto F_x(r \cdot e(t))` of the disk function converge to $`x` in
+$`L^2` as $`r \to 1^-`, so along a sequence of radii they converge to $`x` almost everywhere. On
+these circles the averages of $`\log^+ \|F_x\|` are bounded by the averages of $`\|F_x\|^2`, which
+converge to $`\|x\|^2`. If $`x` vanished on a set of positive measure, the sequential form of the F.
+and M. Riesz uniqueness theorem, which combines Jensen's inequality with Fatou's lemma, would make
+$`F_x` vanish on the disk, and hence $`x = 0`.
 
 ## Main results
 
-* `TauCeti.HardySpace.ae_ne_zero`: a nonzero Hardy function is nonzero almost everywhere.
-* `TauCeti.HardySpace.ae_ne_zero_iff`: a Hardy function is nonzero almost everywhere exactly when
-  it is nonzero.
+* {forward}`TauCeti.HardySpace.ae_ne_zero`: a nonzero Hardy function is nonzero almost everywhere.
+* {forward}`TauCeti.HardySpace.ae_ne_zero_iff`: a Hardy function is nonzero almost everywhere
+  exactly when it is nonzero.
 
 ## References
 
-* P. L. Duren, *Theory of Hᵖ Spaces*, Chapter 2.
-* E. Park, *Toeplitz operators*, for the use of boundary uniqueness in Coburn's alternative.
+* P. L. Duren, _Theory of Hᵖ Spaces_, Chapter 2.
+* E. Park, _Toeplitz operators_, for the use of boundary uniqueness in Coburn's alternative.
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace TauCeti.HardySpace
 
 variable {x : HardySpace}
 
-/-- Radii `ρ n ∈ (1 / 2, 1)` on whose circles the averages of `log⁺ ‖F_x‖` are at most
-`‖x‖ ^ 2 + 1`, and along which the circle restrictions of `F_x` converge to `x` almost
+/-- Radii $`\rho n \in (1 / 2, 1)` on whose circles the averages of $`\log^+ \|F_x\|` are at most
+$`\|x\|^2 + 1`, and along which the circle restrictions of $`F_x` converge to {lean}`x` almost
 everywhere. -/
 private lemma exists_seq_tendsto_ae (x : HardySpace) :
     ∃ ρ : ℕ → ℝ, (∀ n, ρ n ∈ Ioo (1 / 2) 1) ∧
@@ -88,7 +92,7 @@ private lemma exists_seq_tendsto_ae (x : HardySpace) :
   obtain ⟨ns, -, hae⟩ := hmeas.exists_seq_tendsto_ae
   exact ⟨ρ ∘ ns, fun n ↦ (hρ (ns n)).2, fun n ↦ (hρ (ns n)).1, hae⟩
 
-/-- **Boundary uniqueness for the Hardy space.** A nonzero Hardy function is nonzero almost
+/-- *Boundary uniqueness for the Hardy space.* A nonzero Hardy function is nonzero almost
 everywhere on the circle. -/
 theorem ae_ne_zero (hx : x ≠ 0) :
     ∀ᵐ t ∂AddCircle.haarAddCircle, (x : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1))) t ≠ 0 := by

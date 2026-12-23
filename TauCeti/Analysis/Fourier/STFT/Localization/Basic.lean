@@ -10,14 +10,16 @@ public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCeti.Analysis.Normed.Operator.Basic
 
+set_option doc.verso true
+
 /-!
 # Mixed-window localization operators
 
-A bounded mask acts on the STFT with analysis window `g`. Synthesis uses the
-adjoint of analysis with window `h`. The weak formula also characterizes
+A bounded mask acts on the STFT with analysis window $`g`. Synthesis uses the
+adjoint of analysis with window $`h`. The weak formula also characterizes
 localization for integrable masks, for which the multiplier need not be bounded.
 
-See Luef–Skrettingland, *Convolutions for localization operators*, §2.7, p. 8,
+See Luef–Skrettingland, _Convolutions for localization operators_, §2.7, p. 8,
 and Abreu–Gröchenig–Romero, *Harmonic analysis in phase space and finite
 Weyl-Heisenberg ensembles*, (2.14)–(2.15). The inner product here is linear
 in the second argument.
@@ -38,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 local notation "H" => Lp ℂ 2 (volume : Measure E)
 local notation "M" => Lp ℂ ∞ (volume : Measure (E × E))
 
-/-- Weak localization with analysis window `g` and synthesis window `h`.
+/-- Weak localization with analysis window {lean}`g` and synthesis window {lean}`h`.
 Absolute convergence is a separate conclusion for each class of masks. -/
 def IsLocalization (g h : H) (m : E × E → ℂ) (T : H →L[ℂ] H) : Prop :=
   ∀ k f, ⟪k, T f⟫_ℂ = ∫ z, m z * stft g f z * conj (stft h k z)

@@ -12,6 +12,9 @@ import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Analysis.Normed.Module.UMD.Randomized.Symmetrization
 import TauCeti.Analysis.Normed.Module.RademacherSum.Contraction
 import TauCeti.Probability.Distributions.Rademacher.Moment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar shifts with bounded real generators on one generation
@@ -21,24 +24,26 @@ fixed depth, with real coefficients of absolute value at most one. These shifts 
 randomized upper bound given by the upper real-sign randomized martingale bound, and
 finite shift bound at most the product of the lower and upper bounds. The estimates are
 independent of the depth and of the choice of coefficients at different parent cells.
-These estimates allow unconditional convergence of the associated series in Bochner `Lᵖ`
-for finite `p ≥ 1`.
+These estimates allow unconditional convergence of the associated series in Bochner $`L^p`
+for finite $`p \ge 1`.
 
 The grouped estimates insert one independent sign per parent block, with each randomized
 block contained in one dyadic partition; powers-of-two boundaries give signs per spatial
 generation. Deterministic blocks may span several generations. Arbitrary Bochner inputs
 are bounded by their full norm, including nonzero means.
 
-The cellwise estimates `rademacherELpNorm_haarBlockGenerator_smul_le` and
-`eLpNorm_sum_haarBlockGenerator_smul_haarCoeff_le` are the special cases of singleton parent blocks
-`τ n = n + 1`.
+The cellwise estimates
+{forward (full := TauCeti.unitInterval.rademacherELpNorm_haarBlockGenerator_smul_le)}`rademacherELpNorm_haarBlockGenerator_smul_le`
+and
+{forward (full := TauCeti.unitInterval.eLpNorm_sum_haarBlockGenerator_smul_haarCoeff_le)}`eLpNorm_sum_haarBlockGenerator_smul_haarCoeff_le`
+are the special cases of singleton parent blocks $`\tau n = n + 1`.
 
 Depth zero includes the even Haar generator; depth one includes Petermichl's odd generator.
 Real signs are used also for complex fibres regarded as real spaces.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1.
 -/
 
@@ -49,8 +54,8 @@ open scoped ENNReal NNReal Topology unitInterval
 
 namespace TauCeti.unitInterval
 
-/-- The replacement for the Haar function at index `n + 1`, using its descendants at depth
-`r`. The coefficients may vary freely between parent cells. -/
+/-- The replacement for the Haar function at index $`n + 1`, using its descendants at depth
+{lean}`r`. The coefficients may vary freely between parent cells. -/
 def haarBlockGenerator (r : ℕ) (a : ℕ → ℝ) (n : ℕ) (x : I) : ℝ :=
   ∑ j ∈ Finset.Ico (2 ^ r * (n + 1)) (2 ^ r * (n + 2)), a j * haarFun j x
 
@@ -86,7 +91,7 @@ theorem haarBlockGenerator_zero_depth (a : ℕ → ℝ) (n : ℕ) (x : I) :
   simp [haarBlockGenerator_def, Nat.Ico_succ_singleton]
 
 /-- A depth-one block is a linear combination of the two child Haar functions.
-Coefficients `1` and `-1` give Petermichl's generator. -/
+Coefficients $`1` and $`-1` give Petermichl's generator. -/
 theorem haarBlockGenerator_one_depth (a : ℕ → ℝ) (n : ℕ) (x : I) :
     haarBlockGenerator 1 a n x = a (2 * (n + 1)) * haarFun (2 * (n + 1)) x +
       a (2 * (n + 1) + 1) * haarFun (2 * (n + 1) + 1) x := by
@@ -118,7 +123,7 @@ theorem measurable_haarBlockGenerator (r : ℕ) (a : ℕ → ℝ) (n : ℕ) :
   unfold haarBlockGenerator
   fun_prop
 
-/-- Haar block generators belong to every `Lᵖ` on the unit interval. -/
+/-- Haar block generators belong to every $`L^p` on the unit interval. -/
 theorem memLp_haarBlockGenerator (r : ℕ) (a : ℕ → ℝ) (n : ℕ) (p : ℝ≥0∞) :
     MemLp (haarBlockGenerator r a n) p :=
   memLp_finsetSum _ fun j _ ↦ (memLp_haarFun p j).const_mul (a j)

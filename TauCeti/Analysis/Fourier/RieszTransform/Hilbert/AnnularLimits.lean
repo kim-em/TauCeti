@@ -17,22 +17,25 @@ import TauCeti.MeasureTheory.Integral.OddSymmetric
 import TauCeti.MeasureTheory.Covering.DensityTheorem
 import TauCeti.MeasureTheory.Function.Lp.BallAverage
 
+set_option doc.verso true
+
 /-!
 # Hilbert integrals on annuli with bounded radius ratio
 
-For a locally integrable Banach-valued function, the integral of `f(x - t) / (π t)` over
-`a ≤ |t| ≤ b` tends to zero at almost every `x`, uniformly for `a ≤ b ≤ C a`, as `a → 0⁺`.
-Cancellation reduces the integral to the mean oscillation at a Lebesgue point. For functions
-in `Lᵖ` for `1 ≤ p < ∞`, the same integrals tend uniformly to zero at every `x` as `a → ∞`.
-These estimates allow annular cutoffs to vary between consecutive geometric scales.
+For a locally integrable Banach-valued function, the integral of $`f(x - t) / (\pi t)` over
+$`a \le |t| \le b` tends to zero at almost every $`x`, uniformly for $`a \le b \le C a`, as
+$`a \to 0^+`. Cancellation reduces the integral to the mean oscillation at a Lebesgue point. For
+functions in $`L^p` for $`1 \le p < \infty`, the same integrals tend uniformly to zero at every $`x`
+as $`a \to \infty`. These estimates allow annular cutoffs to vary between consecutive geometric
+scales.
 
 The estimates use real scalar multiplication, so they apply to both real Banach spaces and
 the underlying real spaces of complex Banach spaces. The kernel has the usual normalization
-`1 / (π t)`.
+$`1 / (\pi t)`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1.
 -/
 
@@ -188,8 +191,8 @@ theorem ae_tendstoUniformlyOn_integral_hilbertKernel_nhdsGT_zero
     with x hx C
   exact tendstoUniformlyOn_integral_hilbertKernel_nhdsGT_zero x (hf x) hx C
 
-/-- For a function in `Lᵖ` with `1 ≤ p < ∞`, the large annular Hilbert integrals vanish at every
-point, uniformly when the ratio of their radii is bounded. This includes `p = 1`. -/
+/-- For a function in $`L^p` with $`1 \le p < \infty`, the large annular Hilbert integrals vanish at
+every point, uniformly when the ratio of their radii is bounded. This includes $`p = 1`. -/
 theorem tendstoUniformlyOn_integral_hilbertKernel_atTop
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ ∞) (hf : MemLp f p volume)
     (x : ℝ) (C : ℝ≥0) :

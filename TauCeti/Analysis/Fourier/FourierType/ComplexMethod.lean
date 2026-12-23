@@ -16,53 +16,61 @@ import TauCeti.Analysis.MellinTransform.LineShift
 import TauCeti.Analysis.Normed.Interpolation.RealMethod.SecondMean.Comparison
 import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier type and the complex method: Peetre's embedding into the real method
 
-Let `(X₀, X₁)` be a compatible couple of complex Banach spaces and `0 < θ < 1`. Suppose that `Xⱼ`
-has the Fourier bound `Aⱼ` at the exponents `(pⱼ, qⱼ)` on the line (`TauCeti.FourierBound`); for
-`qⱼ = pⱼ'` and `pⱼ ≤ 2` this says that `Xⱼ` has Fourier type `pⱼ` with constant at most `Aⱼ`.
-Then every element `u` of the complex interpolation space `[X₀, X₁]_θ` has a Lions–Peetre mean
-representation with exponents `q₀, q₁`, and its second mean is controlled by its complex norm:
+Let $`(X_0, X_1)` be a compatible couple of complex Banach spaces and $`0 < \theta < 1`. Suppose
+that $`X_j` has the Fourier bound $`A_j` at the exponents $`(p_j, q_j)` on the line
+({name}`TauCeti.FourierBound`); for $`q_j = p_j'` and $`p_j \le 2` this says that $`X_j` has Fourier
+type $`p_j` with constant at most $`A_j`. Then every element $`u` of the complex interpolation space
+$`[X_0, X_1]_{\theta}` has a Lions–Peetre mean representation with exponents $`q_0, q_1`, and its
+second mean is controlled by its complex norm:
 
-`secondMean θ q₀ q₁ u ≤ e max(A₀, A₁) ‖u‖_θ`
+$`\operatorname{secondMean}(\theta, q_0, q_1, u) \le e \max(A_0, A_1) \|u\|_{\theta}`
 
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.secondMean_toSum_le`). The identity of the sum
-space is therefore a continuous linear map from `[X₀, X₁]_θ` into the second mean space
-`S(θ; q₀, q₁)` (`TauCeti.CompatibleCouple.ComplexMethodSpace.toMeanSpace`). By Lions and Peetre
-the second mean with exponents `q₀`, `q₁` is an equivalent norm on the real interpolation space
-`(X₀, X₁)_{θ,q}` of the `K`-method, `1 / q = (1 - θ) / q₀ + θ / q₁`
-(`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`), so the identity of the sum space is
-also a continuous linear map `[X₀, X₁]_θ → (X₀, X₁)_{θ,q}` of norm at most
-`4 max(1 / θ, 1 / (1 - θ)) e max(A₀, A₁)`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.toKMethodSpace`). With the conjugate exponents
-`qⱼ = pⱼ'` the exponent `q` is the conjugate `p'` of the exponent `p` with
-`1 / p = (1 - θ) / p₀ + θ / p₁`, and this is Peetre's embedding `[X₀, X₁]_θ ⊆ (X₀, X₁)_{θ,p'}`
-(`TauCeti.CompatibleCouple.ComplexMethodSpace.toSum_mem_kMethod_of_holderConjugate`).
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.secondMean_toSum_le`). The identity of the
+sum space is therefore a continuous linear map from $`[X_0, X_1]_{\theta}` into the second mean
+space $`S(\theta; q_0, q_1)` ({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.toMeanSpace`).
+By Lions and Peetre the second mean with exponents $`q_0`, $`q_1` is an equivalent norm on the real
+interpolation space $`(X_0, X_1)_{\theta,q}` of the $`K`-method,
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`
+({name}`TauCeti.CompatibleCouple.MeanSpace.equivKMethodSpace`), so the identity of the sum space is
+also a continuous linear map $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,q}` of norm at most
+$`4 \max(1 / \theta, 1 / (1 - \theta)) e \max(A_0, A_1)`
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.toKMethodSpace`). With the conjugate
+exponents $`q_j = p_j'` the exponent $`q` is the conjugate $`p'` of the exponent $`p` with
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, and this is Peetre's embedding
+$`[X_0, X_1]_{\theta} \subseteq (X_0, X_1)_{\theta,p'}`
+({forward}`TauCeti.CompatibleCouple.ComplexMethodSpace.toSum_mem_kMethod_of_holderConjugate`).
 
 ## The argument
 
-Let `F` be a bounded-boundary strip function with `F θ = u` and boundary traces `g₀`, `g₁`, and
-put `G z = exp ((z - θ)²) F z`. The Gaussian factor makes `G` decay along vertical lines without
-changing `G θ = u`. Mellin inversion on the line `re z = θ` defines
+Let $`F` be a bounded-boundary strip function with $`F \theta = u` and boundary traces $`g_0`,
+$`g_1`, and put $`G z = \exp ((z - \theta)^2) F z`. The Gaussian factor makes $`G` decay along
+vertical lines without changing $`G \theta = u`. Mellin inversion on the line $`re z = \theta`
+defines
 
-`w(t) = t ^ θ (2π)⁻¹ ∫ t ^ (-(θ + i y)) G (θ + i y) dy`,
+$`w(t) = t^{\theta} (2\pi)^{-1} \int t^{-(\theta + i y)} G(\theta + i y) \, dy`,
 
-and `∫₀^∞ w(t) dt / t = G θ = u` (`TauCeti.mellin_mellinInv_eq`). Since `G` is holomorphic on the
-strip, the line of integration can be moved to `re z = 0` and to `re z = 1`
-(`TauCeti.mellinInv_eq_mellinInv_of_differentiableOn`). On these lines `G` takes values in `X₀`
-and in `X₁`, so `w(t)` lies in `X₀ ∩ X₁`. In the variable `log t`, the functions `t ^ (-θ) w(t)`
-and `t ^ (1 - θ) w(t)` are the Fourier transforms of `y ↦ G (j + 2π i y)` for `j = 0, 1`. The
-Fourier bounds of `X₀` and `X₁` bound the two weighted norms of `w` by `A₀ e ^ {θ²} ‖g₀‖` and
-`A₁ e ^ {(1 - θ)²} ‖g₁‖`
-(`TauCeti.CompatibleCouple.IsBoundedStripFunction.exists_isMeanRepresentation_meanENorm_le`).
+and $`\int_0^\infty w(t) \, dt / t = G(\theta) = u` ({name}`TauCeti.mellin_mellinInv_eq`). Since
+$`G` is holomorphic on the strip, the line of integration can be moved to $`\operatorname{re} z = 0`
+and to $`\operatorname{re} z = 1` ({name}`TauCeti.mellinInv_eq_mellinInv_of_differentiableOn`). On
+these lines $`G` takes values in $`X_0` and in $`X_1`, so $`w(t)` lies in $`X_0 \cap X_1`. In the
+variable $`\log t`, the functions $`t^{-\theta} w(t)` and $`t^{1 - \theta} w(t)` are the Fourier
+transforms of $`y \mapsto G(j + 2\pi i y)` for $`j = 0, 1`. The Fourier bounds of $`X_0` and $`X_1`
+bound the two weighted norms of $`w` by $`A_0 e^{\theta^2} \|g_0\|` and
+$`A_1 e^{(1 - \theta)^2} \|g_1\|`
+({forward}`TauCeti.CompatibleCouple.IsBoundedStripFunction.exists_isMeanRepresentation_meanENorm_le`).
 
 ## References
 
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend. Sem.
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_, Rend. Sem.
   Mat. Univ. Padova 42 (1969), Théorème 3.1.
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
 -/
 
@@ -76,9 +84,9 @@ namespace TauCeti
 
 /-! ### Fourier bounds of Gaussian-dominated functions -/
 
-/-- A Fourier bound controls the Fourier transform of a continuous function dominated by a
-multiple of the Gaussian `y ↦ exp (-4π² y²) = exp (-(2π y)²)`, whose `Lᵖ` norms are at most one
-(`SchwartzMap.eLpNorm_gaussian`, `SchwartzMap.eLpNorm_gaussian_top`). -/
+/-- A Fourier bound controls the Fourier transform of a continuous function dominated by a multiple
+of the Gaussian $`y \mapsto \exp(-4\pi^2 y^2) = \exp(-(2\pi y)^2)`, whose $`L^p` norms are at most
+one ({name}`SchwartzMap.eLpNorm_gaussian`, {name}`SchwartzMap.eLpNorm_gaussian_top`). -/
 private theorem FourierBound.eLpNorm_fourier_le_of_norm_le {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℂ X] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {A : ℝ≥0}
     (hA : FourierBound X ℝ p q A) {k : ℝ → X} (hk : Continuous k) {c : ℝ}
@@ -120,8 +128,8 @@ section Line
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- On the vertical line `re z = σ`, the modulus of the Gaussian factor is
-`exp ((σ - θ)² - y²)` at height `y`. -/
+/-- On the vertical line $`re z = \sigma`, the modulus of the Gaussian factor is
+$`\exp ((\sigma - \theta)^2 - y^2)` at height {lean}`y`. -/
 private theorem norm_stripGaussian_line (θ σ y : ℝ) :
     ‖stripGaussian 1 θ (σ + y * I)‖ = Real.exp ((σ - θ) ^ 2) * Real.exp (-y ^ 2) := by
   rw [norm_stripGaussian, ← Real.exp_add]
@@ -129,7 +137,7 @@ private theorem norm_stripGaussian_line (θ σ y : ℝ) :
     add_zero, add_im, mul_im, zero_add, one_mul]
   ring_nf
 
-/-- A bounded function on the line `re z = σ`, damped by the Gaussian factor, is integrable on
+/-- A bounded function on the line $`re z = \sigma`, damped by the Gaussian factor, is integrable on
 that line. -/
 private theorem verticalIntegrable_stripGaussian_smul (θ σ : ℝ) (h : ℝ →ᵇ X) :
     VerticalIntegrable (fun z => stripGaussian 1 θ z • h z.im) σ := by
@@ -143,9 +151,9 @@ private theorem verticalIntegrable_stripGaussian_smul (θ σ : ℝ) (h : ℝ →
         gcongr; exact h.norm_coe_le_norm y
     _ = _ := by ring
 
-/-- The Mellin inverse along `re z = σ` of the Gaussian-damped boundary values `h`, multiplied by
-`t ^ θ`. For the two boundary lines of the strip these are the two components of the mean
-representation built in this file. -/
+/-- The Mellin inverse along $`re z = \sigma` of the Gaussian-damped boundary values {lean}`h`,
+multiplied by $`t^{\theta}`. For the two boundary lines of the strip these are the two components of
+the mean representation built in this file. -/
 private def lineRep (θ σ : ℝ) (h : ℝ →ᵇ X) (t : ℝ) : X :=
   (t : ℂ) ^ (θ : ℂ) • mellinInv σ (fun z => stripGaussian 1 θ z • h z.im) t
 
@@ -156,8 +164,8 @@ private theorem continuousOn_lineRep (θ σ : ℝ) (h : ℝ →ᵇ X) :
   exact (continuous_ofReal.continuousAt.cpow continuousAt_const
     (ofReal_mem_slitPlane.2 ht)).continuousWithinAt
 
-/-- In the variable `log t`, the weighted norm `t ^ (σ - θ) ‖lineRep θ σ h t‖` is the norm of a
-Fourier transform. -/
+/-- In the variable {lean}`log t`, the weighted norm {lean}`t ^ (σ - θ) * ‖lineRep θ σ h t‖` is the
+norm of a Fourier transform. -/
 private theorem rpow_mul_norm_lineRep (θ σ : ℝ) (h : ℝ →ᵇ X) {t : ℝ} (ht : 0 < t) :
     t ^ (σ - θ) * ‖lineRep θ σ h t‖ =
       ‖𝓕 (fun y : ℝ => stripGaussian 1 θ (σ + 2 * π * y * I) • h (2 * π * y)) (Real.log t)‖ := by
@@ -172,9 +180,11 @@ private theorem rpow_mul_norm_lineRep (θ σ : ℝ) (h : ℝ →ᵇ X) {t : ℝ}
   rw [← mul_assoc, ← mul_assoc, ← Real.rpow_add ht, ← Real.rpow_add ht, hexp, Real.rpow_zero,
     one_mul]
 
-/-- **The weighted norm of `lineRep` is bounded by a Fourier bound.** If `X` has the Fourier bound
-`A` at `(p, q)` on the line, then `‖t ↦ t ^ (σ - θ) lineRep θ σ h t‖_{L^q(dt / t)}` is at most
-`A exp ((σ - θ)²) ‖h‖`. -/
+/-- *The weighted norm of {name}`lineRep` is bounded by a Fourier bound.* If {lean}`X` has the
+Fourier bound {lean}`A` at $`(p, q)` on the line, then
+$`\|t \mapsto t^{\sigma - \theta} \operatorname{lineRep}(\theta, \sigma, h, t)\|_{L^q(dt / t)}` is
+at most $`A \exp ((\sigma - \theta)^2) \|h\|`.
+-/
 private theorem eLpNorm_rpow_mul_norm_lineRep_le {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     {A : ℝ≥0} (hA : FourierBound X ℝ p q A) (θ σ : ℝ) (h : ℝ →ᵇ X) :
     eLpNorm (fun t => t ^ (σ - θ) * ‖lineRep θ σ h t‖) q multHaar ≤
@@ -214,8 +224,8 @@ variable {X₀ X₁ V : Type*}
 
 namespace IsBoundedStripFunction
 
-/-- The damped strip function `exp ((z - θ)²) F z` decays like `exp (-(im z)²)` on the closed
-strip. -/
+/-- The damped strip function $`\exp ((z - \theta)^2) F z` decays like $`\exp (-(im z)^2)` on the
+closed strip. -/
 private theorem norm_stripGaussian_smul_le (hF : C.IsBoundedStripFunction F g)
     (hθ : θ ∈ Icc 0 1) {z : ℂ} (hz : z.re ∈ Icc 0 1) :
     ‖stripGaussian 1 θ z • F z‖ ≤ ‖g‖ * Real.exp 1 * Real.exp (-1 * z.im ^ 2) := by
@@ -247,7 +257,7 @@ private theorem verticalIntegrable_stripGaussian_smul (hF : C.IsBoundedStripFunc
     (ae_of_all _ fun y => by
       simpa [neg_mul] using hF.norm_stripGaussian_smul_le hθ (z := σ + y * I) (by simpa using hσ))
 
-/-- The damped function tends to zero as `|im z| → ∞`, uniformly on the closed strip. -/
+/-- The damped function tends to zero as $`|im z| \to \infty`, uniformly on the closed strip. -/
 private theorem tendsto_stripGaussian_smul (hF : C.IsBoundedStripFunction F g) (hθ : θ ∈ Icc 0 1)
     {c d : ℝ} (hd : 0 ≤ d) (hc : c ≤ 1) :
     Tendsto (fun q : ℝ × ℝ => stripGaussian 1 θ (q.2 + q.1 * I) • F (q.2 + q.1 * I))
@@ -264,8 +274,9 @@ private theorem tendsto_stripGaussian_smul (hF : C.IsBoundedStripFunction F g) (
   simpa using hF.norm_stripGaussian_smul_le hθ (z := σ + T * I)
     (by simpa using ⟨hd.trans hσ.1, hσ.2.trans hc⟩)
 
-/-- **Shifting the line of Mellin inversion inside the strip.** For `0 ≤ d ≤ c ≤ 1` the Mellin
-inverses of the damped function along `re z = c` and `re z = d` agree. -/
+/-- *Shifting the line of Mellin inversion inside the strip.* For $`0 \le d \le c \le 1` the Mellin
+inverses of the damped function along {forward_lean}`re z = c` and {forward_lean}`re z = d` agree.
+-/
 private theorem mellinInv_stripGaussian_smul_eq (hF : C.IsBoundedStripFunction F g)
     (hθ : θ ∈ Icc 0 1) {c d x : ℝ} (hd : 0 ≤ d) (hdc : d ≤ c) (hc : c ≤ 1) (hx : 0 ≤ x) :
     mellinInv c (fun z => stripGaussian 1 θ z • F z) x =
@@ -282,9 +293,9 @@ private theorem mellinInv_stripGaussian_smul_eq (hF : C.IsBoundedStripFunction F
 
 variable [CompleteSpace X₀] [CompleteSpace X₁]
 
-/-- On `re z = 0` the damped function takes the damped values of `g₀` in `X₀`: the image of the
-`X₀`-valued component `lineRep θ 0 g₀` in the sum space is `t ^ θ` times the Mellin inverse of the
-damped function along `re z = θ`. -/
+/-- On {forward_lean}`re z = 0` the damped function takes the damped values of $`g_0` in {lean}`X₀`:
+the image of the {lean}`X₀`-valued component $`\operatorname{lineRep}(\theta, 0, g_0)` in the sum
+space is $`t^{\theta}` times the Mellin inverse of the damped function along $`re z = \theta`. -/
 private theorem fstToSum_lineRep (hF : C.IsBoundedStripFunction F g) (hθ : θ ∈ Icc 0 1)
     {t : ℝ} (ht : 0 < t) :
     C.fstToSum (lineRep θ 0 g.1 t) =
@@ -295,7 +306,8 @@ private theorem fstToSum_lineRep (hF : C.IsBoundedStripFunction F g) (hθ : θ �
   congr 1
   exact mellinInv_congr_ae (ae_of_all _ fun y => by simp [hF.apply_mul_I])
 
-/-- On `re z = 1` the damped function takes the damped values of `g₁` in `X₁`. -/
+/-- On {forward_lean}`re z = 1` the damped function takes the damped values of $`g_1` in {lean}`X₁`.
+-/
 private theorem sndToSum_lineRep (hF : C.IsBoundedStripFunction F g) (hθ : θ ∈ Icc 0 1)
     {t : ℝ} (ht : 0 < t) :
     C.sndToSum (lineRep θ 1 g.2 t) =
@@ -306,9 +318,10 @@ private theorem sndToSum_lineRep (hF : C.IsBoundedStripFunction F g) (hθ : θ �
   congr 1
   exact mellinInv_congr_ae (ae_of_all _ fun y => by simp [hF.apply_one_add_mul_I])
 
-/-- The intersection-valued mean representation of `F θ`: for `t > 0` its two components are
-`lineRep θ 0 g₀ t ∈ X₀` and `lineRep θ 1 g₁ t ∈ X₁`, which agree in the sum space by
-`fstToSum_lineRep` and `sndToSum_lineRep`. -/
+/-- The intersection-valued mean representation of {lean}`F θ`: for $`t > 0` its two components are
+$`\operatorname{lineRep}(\theta, 0, g_0, t) \in X_0` and
+$`\operatorname{lineRep}(\theta, 1, g_1, t) \in X_1`, which agree in the sum space by
+{name}`fstToSum_lineRep` and {name}`sndToSum_lineRep`. -/
 private def meanRep (hF : C.IsBoundedStripFunction F g) (hθ : θ ∈ Icc 0 1) (t : ℝ) : C.inter :=
   ⟨((Ioi 0).indicator (lineRep θ 0 g.1) t, (Ioi 0).indicator (lineRep θ 1 g.2) t), by
     rw [C.mem_inter_iff, ← C.fstToSum_eq_sndToSum_iff]
@@ -354,12 +367,12 @@ private theorem meanENormSnd_meanRep_le {p₁ q₁ : ℝ≥0∞} [Fact (1 ≤ p�
 variable {p₀ p₁ q₀ q₁ : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
   {A₀ A₁ : ℝ≥0}
 
-/-- **Peetre's mean representation of a strip function.** Let `0 < θ < 1` and suppose that `X₀`
-and `X₁` have the Fourier bounds `A₀` at `(p₀, q₀)` and `A₁` at `(p₁, q₁)` on the line. If `F` is a
-bounded-boundary strip function with boundary traces `g = (g₀, g₁)`, then `F θ` has a mean
-representation `w` whose weighted norms satisfy
-`‖t ^ (-θ) w‖_{L^{q₀}(dt / t; X₀)} ≤ A₀ exp (θ²) ‖g₀‖` and
-`‖t ^ (1 - θ) w‖_{L^{q₁}(dt / t; X₁)} ≤ A₁ exp ((1 - θ)²) ‖g₁‖`. -/
+/-- *Peetre's mean representation of a strip function.* Let $`0 < \theta < 1` and suppose that
+{lean}`X₀` and {lean}`X₁` have the Fourier bounds {lean}`A₀` at $`(p_0, q_0)` and {lean}`A₁` at
+$`(p_1, q_1)` on the line. If {name}`F` is a bounded-boundary strip function with boundary traces
+$`g = (g_0, g_1)`, then {lean}`F θ` has a mean representation $`w` whose weighted norms satisfy
+$`\|t^{-\theta} w\|_{L^{q_0}(dt / t; X_0)} \le A_0 \exp(\theta^2) \|g_0\|` and
+$`\|t^{1 - \theta} w\|_{L^{q_1}(dt / t; X_1)} \le A_1 \exp((1 - \theta)^2) \|g_1\|`. -/
 theorem exists_isMeanRepresentation_meanENorm_le (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)
     (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁) (hF : C.IsBoundedStripFunction F g) (hθ : θ ∈ Ioo 0 1) :
     ∃ w : ℝ → C.inter, C.IsMeanRepresentation w (F θ) ∧
@@ -398,9 +411,10 @@ variable [CompleteSpace X₀] [CompleteSpace X₁]
   {p₀ p₁ q₀ q₁ : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)]
   {A₀ A₁ : ℝ≥0}
 
-/-- **Peetre's embedding, the norm estimate.** Let `0 < θ < 1` and suppose that `X₀` and `X₁`
-have the Fourier bounds `A₀` at `(p₀, q₀)` and `A₁` at `(p₁, q₁)` on the line. Then every
-`u ∈ [X₀, X₁]_θ` has second mean `secondMean θ q₀ q₁ u ≤ e max(A₀, A₁) ‖u‖_θ`. -/
+/-- *Peetre's embedding, the norm estimate.* Let $`0 < \theta < 1` and suppose that {lean}`X₀` and
+{lean}`X₁` have the Fourier bounds {lean}`A₀` at $`(p_0, q_0)` and {lean}`A₁` at $`(p_1, q_1)` on
+the line. Then every $`u \in [X_0, X_1]_{\theta}` has second mean
+$`\operatorname{secondMean}(\theta, q_0, q_1, u) \le e \max(A_0, A_1) \|u\|_{\theta}`. -/
 theorem secondMean_toSum_le (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)
     (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁) (hθ : θ ∈ Ioo 0 1) (u : C.ComplexMethodSpace θ) :
     C.secondMean θ q₀ q₁ (toSum u) ≤ ENNReal.ofReal (Real.exp 1 * max A₀ A₁ * ‖u‖) := by
@@ -437,26 +451,28 @@ theorem secondMean_toSum_le (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)
       nhdsWithin_le_nhds
   exact ge_of_tendsto hlim (eventually_nhdsWithin_of_forall key)
 
-/-- Elements of `[X₀, X₁]_θ` have finite second mean with the exponents of the Fourier bounds. -/
+/-- Elements of $`[X_0, X_1]_{\theta}` have finite second mean with the exponents of the Fourier
+bounds. -/
 theorem toSum_mem_secondMeanDomain (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)
     (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁) (hθ : θ ∈ Ioo 0 1) (u : C.ComplexMethodSpace θ) :
     toSum u ∈ C.secondMeanDomain θ q₀ q₁ :=
   C.mem_secondMeanDomain_iff.2
     ((secondMean_toSum_le hA₀ hA₁ hθ u).trans_lt ENNReal.ofReal_lt_top)
 
-/-- If `X₀` and `X₁` have the Fourier bounds `A₀` at `(p₀, q₀)` and `A₁` at `(p₁, q₁)` on the
-line, then every element of `[X₀, X₁]_θ` lies in the real interpolation space `(X₀, X₁)_{θ,q}`,
-`1 / q = (1 - θ) / q₀ + θ / q₁`. -/
+/-- If {lean}`X₀` and {lean}`X₁` have the Fourier bounds {lean}`A₀` at $`(p_0, q_0)` and {lean}`A₁`
+at $`(p_1, q_1)` on the line, then every element of $`[X_0, X_1]_{\theta}` lies in the real
+interpolation space $`(X_0, X_1)_{\theta,q}`, $`1 / q = (1 - \theta) / q_0 + \theta / q_1`. -/
 theorem toSum_mem_kMethod {q : ℝ≥0∞} (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)
     (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁) (hθ : θ ∈ Ioo 0 1)
     (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * q₀⁻¹ + ENNReal.ofReal θ * q₁⁻¹)
     (u : C.ComplexMethodSpace θ) : toSum u ∈ C.kMethod θ q :=
   secondMeanDomain_eq_kMethod C hθ Fact.out Fact.out hq ▸ toSum_mem_secondMeanDomain hA₀ hA₁ hθ u
 
-/-- **Peetre's embedding `[X₀, X₁]_θ ⊆ (X₀, X₁)_{θ,p'}`.** If `X₀` and `X₁` have the Fourier
-bounds `A₀` at `(p₀, p₀')` and `A₁` at `(p₁, p₁')` on the line, that is, Fourier type `p₀` and
-`p₁`, and `1 / p = (1 - θ) / p₀ + θ / p₁`, then `[X₀, X₁]_θ` is contained in the real
-interpolation space `(X₀, X₁)_{θ,p'}` of the conjugate exponent `p'`. -/
+/-- *Peetre's embedding $`[X_0, X_1]_{\theta} \subseteq (X_0, X_1)_{\theta,p'}`.* If {lean}`X₀` and
+{lean}`X₁` have the Fourier bounds {lean}`A₀` at $`(p_0, p_0')` and {lean}`A₁` at $`(p_1, p_1')` on
+the line, that is, Fourier type {lean}`p₀` and {lean}`p₁`, and
+$`1 / p = (1 - \theta) / p_0 + \theta / p_1`, then $`[X_0, X_1]_{\theta}` is contained in the real
+interpolation space $`(X_0, X_1)_{\theta,p'}` of the conjugate exponent $`p'`. -/
 theorem toSum_mem_kMethod_of_holderConjugate {p q : ℝ≥0∞} [p₀.HolderConjugate q₀]
     [p₁.HolderConjugate q₁] [p.HolderConjugate q] (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀)
     (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁) (hθ : θ ∈ Ioo 0 1)
@@ -471,9 +487,10 @@ theorem toSum_mem_kMethod_of_holderConjugate {p q : ℝ≥0∞} [p₀.HolderConj
 
 variable [hθ : Fact (θ ∈ Ioo 0 1)]
 
-/-- **Peetre's embedding into the second mean space.** If `X₀` and `X₁` have the Fourier bounds
-`A₀` at `(p₀, q₀)` and `A₁` at `(p₁, q₁)` on the line, the identity of the sum space is a continuous
-linear map `[X₀, X₁]_θ → S(θ; q₀, q₁)` of norm at most `e max(A₀, A₁)`. -/
+/-- *Peetre's embedding into the second mean space.* If {lean}`X₀` and {lean}`X₁` have the Fourier
+bounds {lean}`A₀` at $`(p_0, q_0)` and {lean}`A₁` at $`(p_1, q_1)` on the line, the identity of the
+sum space is a continuous linear map $`[X_0, X_1]_{\theta} \to S(\theta; q_0, q_1)` of norm at most
+$`e \max(A_0, A_1)`. -/
 def toMeanSpace (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀) (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁) :
     C.ComplexMethodSpace θ →L[ℂ] C.MeanSpace θ q₀ q₁ :=
   LinearMap.mkContinuous
@@ -486,7 +503,7 @@ def toMeanSpace (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀) (hA₁ : FourierB
 
 variable (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀) (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁)
 
-/-- `toMeanSpace` lies over the identity of the sum space. -/
+/-- {name}`toMeanSpace` lies over the identity of the sum space. -/
 @[simp]
 theorem toSumₗ_toMeanSpace (u : C.ComplexMethodSpace θ) :
     MeanSpace.toSumₗ (toMeanSpace hA₀ hA₁ u) = toSum u := by
@@ -503,7 +520,7 @@ theorem opNorm_toMeanSpace_le : ‖toMeanSpace (C := C) (θ := θ) hA₀ hA₁�
 theorem toMeanSpace_injective : Function.Injective (toMeanSpace (C := C) (θ := θ) hA₀ hA₁) :=
   fun u v huv => toSum_injective (by simpa using congrArg MeanSpace.toSumₗ huv)
 
-/-- `toMeanSpace` is compatible with the inclusions of the intersection. -/
+/-- {name}`toMeanSpace` is compatible with the inclusions of the intersection. -/
 @[simp]
 theorem toMeanSpace_ofInter (x : C.inter) :
     toMeanSpace hA₀ hA₁ (ofInter θ x) = MeanSpace.ofInter θ q₀ q₁ x := by
@@ -514,14 +531,16 @@ section KMethod
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- **Peetre's embedding into the real interpolation space.** If `X₀` and `X₁` have the Fourier
-bounds `A₀` at `(p₀, q₀)` and `A₁` at `(p₁, q₁)` on the line and
-`1 / q = (1 - θ) / q₀ + θ / q₁`, the identity of the sum space is a continuous linear map
-`[X₀, X₁]_θ → (X₀, X₁)_{θ,q}` of norm at most `4 max(1 / θ, 1 / (1 - θ)) e max(A₀, A₁)`
-(`ComplexMethodSpace.norm_toKMethodSpace_le`). It is `toMeanSpace` followed by the identification
-`MeanSpace.equivKMethodSpace` of the second mean space with `(X₀, X₁)_{θ,q}`. For conjugate
-exponents `qⱼ = pⱼ'` the exponent `q` is the conjugate `p'` of the exponent `p` with
-`1 / p = (1 - θ) / p₀ + θ / p₁` (`TauCeti.inv_conjExponent_eq_of_inv_eq`). -/
+/-- *Peetre's embedding into the real interpolation space.* If {lean}`X₀` and {lean}`X₁` have the
+Fourier bounds {lean}`A₀` at $`(p_0, q_0)` and {lean}`A₁` at $`(p_1, q_1)` on the line and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`, the identity of the sum space is a continuous linear
+map $`[X_0, X_1]_{\theta} \to (X_0, X_1)_{\theta,q}` of norm at most
+$`4 \max(1 / \theta, 1 / (1 - \theta)) e \max(A_0, A_1)`
+({forward}`ComplexMethodSpace.norm_toKMethodSpace_le`). It is {name}`toMeanSpace` followed by the
+identification {name}`MeanSpace.equivKMethodSpace` of the second mean space with
+$`(X_0, X_1)_{\theta,q}`. For conjugate exponents $`q_j = p_j'` the exponent {lean}`q` is the
+conjugate $`p'` of the exponent $`p` with $`1 / p = (1 - \theta) / p_0 + \theta / p_1`
+({name}`TauCeti.inv_conjExponent_eq_of_inv_eq`). -/
 def toKMethodSpace (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀) (hA₁ : FourierBound X₁ ℝ p₁ q₁ A₁)
     (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * q₀⁻¹ + ENNReal.ofReal θ * q₁⁻¹) :
     C.ComplexMethodSpace θ →L[ℂ] C.KMethodSpace θ q :=
@@ -530,14 +549,14 @@ def toKMethodSpace (hA₀ : FourierBound X₀ ℝ p₀ q₀ A₀) (hA₁ : Fouri
 
 variable (hq : q⁻¹ = ENNReal.ofReal (1 - θ) * q₀⁻¹ + ENNReal.ofReal θ * q₁⁻¹)
 
-/-- `toKMethodSpace` lies over the identity of the sum space. -/
+/-- {name}`toKMethodSpace` lies over the identity of the sum space. -/
 @[simp]
 theorem toSumₗ_toKMethodSpace (u : C.ComplexMethodSpace θ) :
     KMethodSpace.toSumₗ (toKMethodSpace hA₀ hA₁ hq u) = toSum u := by
   simp [toKMethodSpace]
 
-/-- The norm of `(X₀, X₁)_{θ,q}` is at most `4 max(1 / θ, 1 / (1 - θ)) e max(A₀, A₁)` times the
-complex interpolation norm. -/
+/-- The norm of $`(X_0, X_1)_{\theta,q}` is at most
+$`4 \max(1 / \theta, 1 / (1 - \theta)) e \max(A_0, A_1)` times the complex interpolation norm. -/
 theorem norm_toKMethodSpace_le (u : C.ComplexMethodSpace θ) :
     ‖toKMethodSpace hA₀ hA₁ hq u‖ ≤
       4 * max θ⁻¹ (1 - θ)⁻¹ * (Real.exp 1 * max A₀ A₁) * ‖u‖ := by
@@ -548,18 +567,19 @@ theorem norm_toKMethodSpace_le (u : C.ComplexMethodSpace θ) :
   exact (MeanSpace.norm_equivKMethodSpace_le hq _).trans
     (mul_le_mul_of_nonneg_left (norm_toMeanSpace_le hA₀ hA₁ u) hc)
 
-/-- `toKMethodSpace` has norm at most `4 max(1 / θ, 1 / (1 - θ)) e max(A₀, A₁)`. -/
+/-- {name}`toKMethodSpace` has norm at most
+$`4 \max(1 / \theta, 1 / (1 - \theta)) e \max(A_0, A_1)`. -/
 theorem opNorm_toKMethodSpace_le : ‖toKMethodSpace (C := C) (θ := θ) hA₀ hA₁ hq‖ ≤
     4 * max θ⁻¹ (1 - θ)⁻¹ * (Real.exp 1 * max A₀ A₁) :=
   ContinuousLinearMap.opNorm_le_bound _ (by have := hθ.out.1; positivity)
     (norm_toKMethodSpace_le hA₀ hA₁ hq)
 
-/-- `toKMethodSpace` is injective, since it lies over the identity of the sum space. -/
+/-- {name}`toKMethodSpace` is injective, since it lies over the identity of the sum space. -/
 theorem toKMethodSpace_injective :
     Function.Injective (toKMethodSpace (C := C) (θ := θ) hA₀ hA₁ hq) :=
   fun u v huv => toSum_injective (by simpa using congrArg KMethodSpace.toSumₗ huv)
 
-/-- `toKMethodSpace` is compatible with the inclusions of the intersection. -/
+/-- {name}`toKMethodSpace` is compatible with the inclusions of the intersection. -/
 @[simp]
 theorem toKMethodSpace_ofInter (x : C.inter) :
     toKMethodSpace hA₀ hA₁ hq (ofInter θ x) = KMethodSpace.ofInter θ q hθ.out x :=

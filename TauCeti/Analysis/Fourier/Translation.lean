@@ -10,11 +10,13 @@ public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Analysis.Fourier.Uniqueness
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Extracting a Fourier mode by averaging translates
 
-For `1 ≤ p < ∞`, the Fourier coefficients of the translation orbit of a Banach-valued
-`Lᵖ` function on the circle are its individual Fourier modes. In the scalar case, a closed
+For $`1 \le p < \infty`, the Fourier coefficients of the translation orbit of a Banach-valued
+$`L^p` function on the circle are its individual Fourier modes. In the scalar case, a closed
 translation-invariant subspace contains every character that occurs with nonzero coefficient
 in one of its elements.
 This isolates the rotation weights in circle models of group representations.
@@ -29,8 +31,8 @@ variable {T : ℝ} [Fact (0 < T)] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 namespace TauCeti
 
-/-- The `n`-th coefficient of the `Lᵖ`-valued orbit `θ ↦ f(· + θ)` is the `n`-th Fourier
-mode of `f`, including its amplitude. -/
+/-- The {lean}`n`-th coefficient of the $`L^p`-valued orbit $`\theta \mapsto f(\cdot + \theta)` is
+the {lean}`n`-th Fourier mode of {lean}`f`, including its amplitude. -/
 theorem fourierCoeff_translateLp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] (hp : p ≠ ∞) (f : Lp E p (haarAddCircle (T := T))) (n : ℤ) :
     AddCircle.fourierCoeff (fun θ ↦ Measure.translateLp haarAddCircle p θ f) n =

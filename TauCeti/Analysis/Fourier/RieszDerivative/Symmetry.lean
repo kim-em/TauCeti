@@ -10,36 +10,40 @@ public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 public import TauCeti.Analysis.Fourier.RieszDerivative.L2
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries and scaling of the Riesz derivative
 
-The Riesz derivative `D^s`, the Fourier multiplier with symbol `(2π‖ξ‖)^s`, has a radial
-symbol that is homogeneous of degree `s`. It therefore commutes with the Euclidean motions and
-scales like a derivative of order `s`. On Schwartz functions:
+The Riesz derivative $`D^s`, the Fourier multiplier with symbol $`(2\pi\|\xi\|)^s`, has a radial
+symbol that is homogeneous of degree $`s`. It therefore commutes with the Euclidean motions and
+scales like a derivative of order $`s`. On Schwartz functions:
 
-* translations: `D^s (f (· - a)) = (D^s f) (· - a)`
-  (`SchwartzMap.rieszDeriv_compSubConstCLM`);
-* linear isometries: `D^s (f ∘ A) = (D^s f) ∘ A`
-  (`SchwartzMap.rieszDeriv_compCLMOfContinuousLinearEquiv`);
-* dilations: `D^s (f (c • ·)) = |c| ^ s • (D^s f) (c • ·)` for `c ≠ 0`
-  (`SchwartzMap.rieszDeriv_dilate`), and so, in dimension `d`,
-  `‖D^s (f (c • ·))‖_p = |c| ^ (s - d / p) * ‖D^s f‖_p` (`SchwartzMap.eLpNorm_rieszDeriv_dilate`).
+* translations: $`D^s (f (\cdot - a)) = (D^s f) (\cdot - a)`
+  ({forward}`SchwartzMap.rieszDeriv_compSubConstCLM`);
+* linear isometries: $`D^s (f \circ A) = (D^s f) \circ A`
+  ({forward}`SchwartzMap.rieszDeriv_compCLMOfContinuousLinearEquiv`);
+* dilations: $`D^s (f (c \cdot \cdot)) = |c|^s \cdot (D^s f) (c \cdot \cdot)` for $`c \ne 0`
+  ({forward}`SchwartzMap.rieszDeriv_dilate`), and so, in dimension $`d`,
+  $`\|D^s (f (c \cdot \cdot))\|_p = |c|^{s - d / p} \cdot \|D^s f\|_p`
+  ({forward}`SchwartzMap.eLpNorm_rieszDeriv_dilate`).
 
-These identities hold at every real order `s`, with no integrability hypothesis.
+These identities hold at every real order $`s`, with no integrability hypothesis.
 
-The scaling law shows that `‖D^s f‖_p` is a homogeneous quantity of degree `s - d / p`, which is
+The scaling law shows that $`\|D^s f\|_p` is a homogeneous quantity of degree $`s - d / p`, which is
 what makes the Riesz derivative, rather than the Bessel derivative, the natural derivative in
 scale-invariant estimates such as the fractional Leibniz rules and Sobolev embeddings.
 
-On `L²`, where `D^s` is the relation `MeasureTheory.Lp.IsRieszDerivOf`, the Riesz derivative
-commutes with every bounded Fourier multiplier
-(`MeasureTheory.Lp.IsRieszDerivOf.fourierMultiplierCLM`): if `g = D^s f`, then
-`T_m g = D^s (T_m f)`.
+On $`L^2`, where $`D^s` is the relation {name}`MeasureTheory.Lp.IsRieszDerivOf`, the Riesz
+derivative commutes with every bounded Fourier multiplier
+({forward}`MeasureTheory.Lp.IsRieszDerivOf.fourierMultiplierCLM`): if $`g = D^s f`, then
+$`T_m g = D^s (T_m f)`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §1
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §1
   (the Riesz potentials and their invariance under translations, rotations and dilations).
 -/
 
@@ -53,8 +57,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace SchwartzMap
 
-/-- **Riesz differentiation commutes with translations**:
-`D^s (f (· - a)) = (D^s f) (· - a)`, at every real order `s`. -/
+/-- *Riesz differentiation commutes with translations*:
+$`D^s (f (\cdot - a)) = (D^s f) (\cdot - a)`, at every real order {lean}`s`. -/
 @[simp]
 theorem rieszDeriv_compSubConstCLM (f : 𝓢(E, ℂ)) (s : ℝ) (a x : E) :
     (f.compSubConstCLM ℂ a).rieszDeriv s x = f.rieszDeriv s (x - a) := by
@@ -66,8 +70,8 @@ theorem rieszDeriv_compSubConstCLM (f : 𝓢(E, ℂ)) (s : ℝ) (a x : E) :
   rw [smul_comm _ (𝐞 _), smul_smul, ← AddChar.map_add_eq_mul, inner_sub_right, real_inner_comm a,
     sub_eq_add_neg]
 
-/-- **Riesz differentiation commutes with linear isometries**: for a linear isometric equivalence
-`A`, `D^s (f ∘ A) = (D^s f) ∘ A`, at every real order `s`. -/
+/-- *Riesz differentiation commutes with linear isometries*: for a linear isometric equivalence
+{lean}`A`, $`D^s (f \circ A) = (D^s f) \circ A`, at every real order {lean}`s`. -/
 @[simp]
 theorem rieszDeriv_compCLMOfContinuousLinearEquiv {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W]
@@ -83,9 +87,9 @@ theorem rieszDeriv_compCLMOfContinuousLinearEquiv {W : Type*} [NormedAddCommGrou
     simp only [Function.comp_apply, LinearIsometryEquiv.norm_map]
   simp only [rieszDeriv_apply, fourier_coe, hf, hw, Real.fourierInv_comp_linearIsometry]
 
-/-- **Scaling of the Riesz derivative**: for `c ≠ 0`,
-`D^s (f (c • ·)) = |c| ^ s • (D^s f) (c • ·)`, at every real order `s`. The symbol is
-homogeneous of degree `s`. -/
+/-- *Scaling of the Riesz derivative*: for $`c \ne 0`,
+$`D^s (f (c \cdot \cdot)) = |c|^s \cdot (D^s f) (c \cdot \cdot)`, at every real order {lean}`s`. The
+symbol is homogeneous of degree {lean}`s`. -/
 @[simp]
 theorem rieszDeriv_dilate (f : 𝓢(E, ℂ)) (s : ℝ) {c : ℝ} (hc : c ≠ 0) (x : E) :
     (f.dilate hc).rieszDeriv s x = |c| ^ s • f.rieszDeriv s (c • x) := by
@@ -113,9 +117,9 @@ theorem rieszDeriv_dilate (f : 𝓢(E, ℂ)) (s : ℝ) {c : ℝ} (hc : c ≠ 0) 
   -- Combine the scalars into `|c| ^ s` and fold `D^s f`.
   rw [Complex.coe_smul, smul_smul, hk, rieszDeriv_apply, fourier_coe]
 
-/-- **The `Lᵖ` norm of the Riesz derivative scales with degree `s - d / p`**: for `c ≠ 0`, in
-dimension `d`, `‖D^s (f (c • ·))‖_p = |c| ^ (s - d / p) * ‖D^s f‖_p`. The exponent `d / p` is
-`d / p.toReal`, which is `0` at `p = ∞`. -/
+/-- *The $`L^p` norm of the Riesz derivative scales with degree $`s - d / p`*: for $`c \ne 0`, in
+dimension $`d`, $`\|D^s (f (c \cdot \cdot))\|_p = |c|^{s - d / p} \cdot \|D^s f\|_p`. The exponent
+$`d / p` is $`d` divided by {lean}`p.toReal`, which is $`0` at $`p = \infty`. -/
 theorem eLpNorm_rieszDeriv_dilate (f : 𝓢(E, ℂ)) (s : ℝ) {c : ℝ} (hc : c ≠ 0) (p : ℝ≥0∞) :
     eLpNorm ((f.dilate hc).rieszDeriv s) p volume =
       ENNReal.ofReal (|c| ^ (s - finrank ℝ E / p.toReal)) * eLpNorm (f.rieszDeriv s) p volume := by
@@ -137,9 +141,9 @@ namespace MeasureTheory.Lp
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Riesz differentiation commutes with bounded Fourier multipliers on `L²`**: if `g` is the
-order-`s` Riesz derivative of `f`, then `T_m g` is the order-`s` Riesz derivative of `T_m f`, for
-every symbol `m ∈ L^∞`. -/
+/-- *Riesz differentiation commutes with bounded Fourier multipliers on $`L^2`*: if {lean}`g` is the
+order-{lean}`s` Riesz derivative of {lean}`f`, then $`T_m g` is the order-{lean}`s` Riesz derivative
+of $`T_m f`, for every symbol $`m \in L^{\infty}`. -/
 theorem IsRieszDerivOf.fourierMultiplierCLM {f g : Lp F 2 (volume : Measure E)} {s : ℝ}
     (h : IsRieszDerivOf f s g) (m : Lp ℂ ∞ (volume : Measure E)) :
     IsRieszDerivOf (fourierMultiplierCLM F m f) s (fourierMultiplierCLM F m g) := by

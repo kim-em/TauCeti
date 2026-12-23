@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Fourier.RieszTransform.Basic
 
+set_option doc.verso true
+
 /-!
 # Regularized Riesz symbols
 
-The symbol `-i ⟪ξ, v⟫ / sqrt(a + ‖ξ‖²)`, with `a ≥ 0`, is bounded by `‖v‖` and
-recovers the homogeneous Riesz symbol at `a = 0`. Its high-frequency dilation limit is the
-homogeneous symbol. This limit is useful for comparing regularized and homogeneous Riesz
-multiplier norms, without any assumptions on the Banach space on which the multipliers act.
-Freezing an extra frequency of a homogeneous Riesz symbol at `sqrt(a)` also gives the
-regularized symbol, as a pointwise limit of invertible affine frequency changes.
+The symbol $`-i \langle \xi, v\rangle / \operatorname{sqrt}(a + \|\xi\|^2)`, with $`a \ge 0`, is
+bounded by $`\|v\|` and recovers the homogeneous Riesz symbol at $`a = 0`. Its high-frequency
+dilation limit is the homogeneous symbol. This limit is useful for comparing regularized and
+homogeneous Riesz multiplier norms, without any assumptions on the Banach space on which the
+multipliers act. Freezing an extra frequency of a homogeneous Riesz symbol at
+$`\operatorname{sqrt}(a)` also gives the regularized symbol, as a pointwise limit of invertible
+affine frequency changes.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5.
 -/
 
@@ -32,7 +35,7 @@ namespace NNReal
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The Riesz symbol with nonnegative regularization parameter `a`. -/
+/-- The Riesz symbol with nonnegative regularization parameter {lean}`a`. -/
 def regularizedRieszSymbol (a : ℝ≥0) (v ξ : V) : ℂ :=
   -Complex.I * ((⟪ξ, v⟫ / Real.sqrt (a + ‖ξ‖ ^ 2) : ℝ) : ℂ)
 
@@ -71,8 +74,8 @@ theorem star_regularizedRieszSymbol (a : ℝ≥0) (v ξ : V) :
     star (regularizedRieszSymbol a v ξ) = -regularizedRieszSymbol a v ξ := by
   simp [regularizedRieszSymbol_apply]
 
-/-- Multiplied by `i`, the regularized Riesz symbol is the real symbol
-`⟪ξ, v⟫ (a + ‖ξ‖ ^ 2) ^ (-1 / 2)`. -/
+/-- Multiplied by $`i`, the regularized Riesz symbol is the real symbol
+{lean}`⟪ξ, v⟫ * ((a : ℝ) + ‖ξ‖ ^ 2) ^ (-1 / 2 : ℝ)`. -/
 theorem I_mul_regularizedRieszSymbol (a : ℝ≥0) (v ξ : V) :
     Complex.I * regularizedRieszSymbol a v ξ =
       ((⟪ξ, v⟫ * (a + ‖ξ‖ ^ 2) ^ (-1 / 2 : ℝ) : ℝ) : ℂ) := by
@@ -144,7 +147,7 @@ theorem tendsto_regularizedRieszSymbol_natCast_smul (a : ℝ≥0) (v ξ : V) :
       Function.comp_apply] using he
   · rw [rieszSymbol_apply]
 
-/-- Restricting the extra frequency of a homogeneous Riesz symbol to `sqrt(a)` gives
+/-- Restricting the extra frequency of a homogeneous Riesz symbol to $`\operatorname{sqrt}(a)` gives
 the regularized Riesz symbol. The product carries its Euclidean norm. -/
 theorem regularizedRieszSymbol_eq_rieszSymbol_prod (a : ℝ≥0) (v ξ : V) :
     regularizedRieszSymbol a v ξ =

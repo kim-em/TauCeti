@@ -6,29 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fredholm.ClosedRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective and surjective criteria for Fredholm operators
 
-This file gives streamlined Fredholm criteria when an operator is already known to be injective
-or surjective. Between Banach spaces over an `IsRCLikeNormedField`, a surjective continuous linear
-map is Fredholm exactly when its kernel is finite dimensional. Between Banach spaces over any
+This file gives streamlined Fredholm criteria when an operator is already known to be injective or
+surjective. Between Banach spaces over an {name}`IsRCLikeNormedField`, a surjective continuous
+linear map is Fredholm exactly when its kernel is finite dimensional. Between Banach spaces over any
 nontrivially normed field, an injective continuous linear map with closed range is Fredholm exactly
-when its cokernel is finite dimensional. Specialising both sides gives the bijective corollary:
-a bijective continuous linear map between Banach spaces is Fredholm.
+when its cokernel is finite dimensional. Specialising both sides gives the bijective corollary: a
+bijective continuous linear map between Banach spaces is Fredholm.
 
 These criteria are the elementary endpoints of the finite-dimensional reductions used throughout
 Fredholm theory.
 
 ## Main declarations
 
-* `TauCeti.isFredholm_iff_finite_ker_of_surjective`: the surjective criterion.
-* `TauCeti.isFredholm_iff_finite_coker_of_injective`: the injective closed-range
+* {forward}`TauCeti.isFredholm_iff_finite_ker_of_surjective`: the surjective criterion.
+* {forward}`TauCeti.isFredholm_iff_finite_coker_of_injective`: the injective closed-range
   criterion.
-* `ContinuousLinearMap.IsFredholm.of_bijective`: a bijective continuous linear map between Banach
-  spaces is Fredholm.
+* {forward}`ContinuousLinearMap.IsFredholm.of_bijective`: a bijective continuous linear map between
+  Banach spaces is Fredholm.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix
 A.1.
 -/
 
@@ -45,8 +48,8 @@ variable [NormedAddCommGroup F] [NormedSpace K F] [CompleteSpace F]
 
 variable {T : E →L[K] F}
 
-/-- A surjective continuous linear map between Banach spaces over an `IsRCLikeNormedField` with
-finite-dimensional kernel is Fredholm. -/
+/-- A surjective continuous linear map between Banach spaces over an {name}`IsRCLikeNormedField`
+with finite-dimensional kernel is Fredholm. -/
 lemma _root_.ContinuousLinearMap.IsFredholm.of_surjective (hT : Function.Surjective T)
     [FiniteDimensional K (LinearMap.ker (T : E →ₗ[K] F))] :
     ContinuousLinearMap.IsFredholm T := by
@@ -55,8 +58,8 @@ lemma _root_.ContinuousLinearMap.IsFredholm.of_surjective (hT : Function.Surject
   rw [LinearMap.range_eq_top.mpr hT]
   infer_instance
 
-/-- For a surjective continuous linear map between Banach spaces over an `IsRCLikeNormedField`,
-Fredholmness is equivalent to finite-dimensionality of the kernel. -/
+/-- For a surjective continuous linear map between Banach spaces over an
+{name}`IsRCLikeNormedField`, Fredholmness is equivalent to finite-dimensionality of the kernel. -/
 lemma isFredholm_iff_finite_ker_of_surjective (hT : Function.Surjective T) :
     ContinuousLinearMap.IsFredholm T ↔ FiniteDimensional K (LinearMap.ker (T : E →ₗ[K] F)) := by
   constructor
@@ -101,7 +104,7 @@ lemma isFredholm_iff_finite_coker_of_injective (hT : Function.Injective T)
 omit [IsRCLikeNormedField K] in
 /-- A bijective continuous linear map between Banach spaces is Fredholm. This formulation does not
 require bundling its inverse as a continuous linear equivalence. Codomain completeness is used by
-Mathlib's bounded-inverse construction `ContinuousLinearEquiv.ofBijective`. -/
+Mathlib's bounded-inverse construction {name}`ContinuousLinearEquiv.ofBijective`. -/
 lemma _root_.ContinuousLinearMap.IsFredholm.of_bijective (hT : Function.Bijective T) :
     ContinuousLinearMap.IsFredholm T := by
   have := ContinuousLinearEquiv.isFredholm

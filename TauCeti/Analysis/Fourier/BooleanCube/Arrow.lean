@@ -6,54 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Noise.Stability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kalai's formula and Arrow's theorem on the Boolean cube
 
-Let `n` voters each rank three candidates `a`, `b`, `c`. A voter's ranking gives three bits,
-saying whether `a` is above `b`, whether `b` is above `c` and whether `c` is above `a`; these three
-bits are never all equal, and every triple of bits that are not all equal comes from exactly one
-ranking. So a profile of `n` rankings is a triple `(x, y, z)` of points of the cube
-`ι → ZMod 2` such that at no coordinate the three entries are all equal; these triples form the
-finite set `naeProfiles ι` of the *not-all-equal profiles*, which has `6 ^ n` elements.
+Let $`n` voters each rank three candidates $`a`, $`b`, $`c`. A voter's ranking gives three bits,
+saying whether $`a` is above $`b`, whether $`b` is above $`c` and whether $`c` is above $`a`; these
+three bits are never all equal, and every triple of bits that are not all equal comes from exactly
+one ranking. So a profile of $`n` rankings is a triple $`(x, y, z)` of points of the cube
+{forward_lean}`ι → ZMod 2` such that at no coordinate the three entries are all equal; these triples
+form the finite set {forward_lean (ns := TauCeti)}`naeProfiles ι` of the _not-all-equal profiles_,
+which has $`6^n` elements.
 
-A rule `f` with values `±1` decides each of the three pairwise contests, and the outcome of the
-election is *rational* (it comes from a ranking of the candidates) exactly when `f x`, `f y` and
-`f z` are not all equal. *Kalai's formula* says that the fraction of the profiles giving a
-rational outcome is `3/4 - 3/4 * noiseStability (-1/3) f`. The reason is that the profiles,
-projected to two of their three points, are distributed like a pair of points correlated with
-parameter `-1/3`. From the spectral formula for the noise stability one obtains *Arrow's
-theorem* for three candidates: if every profile gives a rational outcome, then `f` is a
-dictatorship, a coordinate function `walsh {i}`, or the negative of one.
+A rule $`f` with values $`\pm1` decides each of the three pairwise contests, and the outcome of the
+election is _rational_ (it comes from a ranking of the candidates) exactly when $`f(x)`, $`f(y)` and
+$`f(z)` are not all equal. _Kalai's formula_ says that the fraction of the profiles giving a
+rational outcome is $`3/4 - 3/4 \cdot \operatorname{noiseStability}(-1/3, f)`. The reason is that
+the profiles, projected to two of their three points, are distributed like a pair of points
+correlated with parameter $`-1/3`. From the spectral formula for the noise stability one obtains
+*Arrow's theorem* for three candidates: if every profile gives a rational outcome, then $`f` is a
+dictatorship, a coordinate function {forward_lean (ns := TauCeti)}`walsh {i}`, or the negative of
+one.
 
 ## Main definitions
 
-* `TauCeti.naeProfiles ι`: the triples of points of the cube that at no coordinate have three
-  equal entries.
+* {forward_lean}`TauCeti.naeProfiles ι`: the triples of points of the cube that at no coordinate
+  have three equal entries.
 
 ## Main results
 
-* `TauCeti.card_filter_mem_naeProfiles`: for fixed `x` and `y` there are `2 ^ k` points `z`
-  completing a profile `(x, y, z)`, where `k` is the number of coordinates where `x` and `y`
-  differ.
-* `TauCeti.card_naeProfiles`: there are `6 ^ n` not-all-equal profiles.
-* `TauCeti.expect_naeProfiles_mul`: the mean of `f x * g y` over the profiles `(x, y, z)` is
-  `𝔼 x, f x * noise (-1 / 3) g x`.
-* `TauCeti.card_filter_naeProfiles_div`: **Kalai's formula**.
-* `TauCeti.card_filter_naeProfiles_div_le`: the fraction of rational outcomes is at most
-  `7/9 + 2/9 * ∑ i, walshCoeff f {i} ^ 2`.
-* `TauCeti.exists_eq_walsh_singleton_of_forall_naeProfiles`,
-  `TauCeti.forall_naeProfiles_iff_exists_eq_walsh_singleton`: **Arrow's theorem** for three
-  candidates and one rule deciding the three pairwise contests: the rule gives a rational outcome
-  on every profile exactly when it is `walsh {i}` or `-walsh {i}` for some `i`.
-* `TauCeti.exists_eq_walsh_singleton_of_forall_naeProfiles_of_apply_zero`: if moreover `f 0 = 1`,
-  then `f` is a coordinate function `walsh {i}`.
+* {forward}`TauCeti.card_filter_mem_naeProfiles`: for fixed $`x` and $`y` there are $`2^k` points
+  $`z` completing a profile $`(x, y, z)`, where $`k` is the number of coordinates where $`x` and
+  $`y` differ.
+* {forward}`TauCeti.card_naeProfiles`: there are $`6^n` not-all-equal profiles.
+* {forward}`TauCeti.expect_naeProfiles_mul`: the mean of $`f(x) \cdot g(y)` over the profiles
+  $`(x, y, z)` is $`\mathbb{E}(x), f(x) \cdot \operatorname{noise}(-1 / 3, g, x)`.
+* {forward}`TauCeti.card_filter_naeProfiles_div`: *Kalai's formula*.
+* {forward}`TauCeti.card_filter_naeProfiles_div_le`: the fraction of rational outcomes is at most
+  $`7/9 + 2/9 \cdot \sum_i \operatorname{walshCoeff}(f, \{i\})^2`.
+* {forward}`TauCeti.exists_eq_walsh_singleton_of_forall_naeProfiles`,
+  {forward}`TauCeti.forall_naeProfiles_iff_exists_eq_walsh_singleton`: *Arrow's theorem* for three
+  candidates and one rule deciding the three pairwise contests: the rule gives a rational outcome on
+  every profile exactly when it is {forward_lean (ns := TauCeti)}`walsh {i}` or
+  {forward_lean (ns := TauCeti)}`-walsh {i}` for some $`i`.
+* {forward}`TauCeti.exists_eq_walsh_singleton_of_forall_naeProfiles_of_apply_zero`: if moreover
+  $`f(0) = 1`, then $`f` is a coordinate function {forward_lean (ns := TauCeti)}`walsh {i}`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 2.5: Theorem 2.56, Corollary 2.59 and Arrow's Theorem.
-* G. Kalai, *A Fourier-theoretic perspective on the Condorcet paradox and Arrow's theorem*,
+* G. Kalai, _A Fourier-theoretic perspective on the Condorcet paradox and Arrow's theorem_,
   Adv. in Appl. Math. 29 (2002).
 -/
 
@@ -69,10 +75,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-! ### Not-all-equal profiles -/
 
 variable (ι) in
-/-- The **not-all-equal profiles**: the triples `(x, y, z)` of points of the cube `ι → ZMod 2`
-such that for no coordinate `i` the entries `x i`, `y i` and `z i` are all equal. They are the
-profiles of rankings of three candidates by voters indexed by `ι`, each ranking recorded by its
-three pairwise comparisons. -/
+/-- The *not-all-equal profiles*: the triples $`(x, y, z)` of points of the cube {lean}`ι → ZMod 2`
+such that for no coordinate $`i` the entries $`x(i)`, $`y(i)` and $`z(i)` are all equal. They are
+the profiles of rankings of three candidates by voters indexed by {lean}`ι`, each ranking recorded
+by its three pairwise comparisons. -/
 def naeProfiles : Finset ((ι → ZMod 2) × (ι → ZMod 2) × (ι → ZMod 2)) :=
   {p | ∀ i, ¬(p.1 i = p.2.1 i ∧ p.2.1 i = p.2.2 i)}
 
@@ -81,16 +87,17 @@ def naeProfiles : Finset ((ι → ZMod 2) × (ι → ZMod 2) × (ι → ZMod 2))
     p ∈ naeProfiles ι ↔ ∀ i, ¬(p.1 i = p.2.1 i ∧ p.2.1 i = p.2.2 i) := by
   simp [naeProfiles]
 
-/-- The not-all-equal profiles are invariant under the cyclic shift `(x, y, z) ↦ (y, z, x)`. -/
+/-- The not-all-equal profiles are invariant under the cyclic shift $`(x, y, z) \mapsto (y, z, x)`.
+-/
 lemma mk_mem_naeProfiles_rotate {x y z : ι → ZMod 2} :
     (y, z, x) ∈ naeProfiles ι ↔ (x, y, z) ∈ naeProfiles ι := by
   simp only [mem_naeProfiles]
   refine forall_congr' fun i ↦ not_congr ?_
   grind
 
-/-- For fixed `x` and `y`, the number of points `z` that complete a not-all-equal profile
-`(x, y, z)` is `2` to the number of coordinates where `x` and `y` differ: at such a coordinate
-`z i` is free, and where they agree `z i` must differ from both. -/
+/-- For fixed {lean}`x` and {lean}`y`, the number of points $`z` that complete a not-all-equal
+profile $`(x, y, z)` is $`2` to the number of coordinates where {lean}`x` and {lean}`y` differ: at
+such a coordinate $`z(i)` is free, and where they agree $`z(i)` must differ from both. -/
 theorem card_filter_mem_naeProfiles (x y : ι → ZMod 2) :
     #{z | (x, y, z) ∈ naeProfiles ι} = 2 ^ #{i | x i ≠ y i} := by
   have hpi : ({z | (x, y, z) ∈ naeProfiles ι} : Finset (ι → ZMod 2)) =
@@ -104,8 +111,8 @@ theorem card_filter_mem_naeProfiles (x y : ι → ZMod 2) :
   exact prod_congr rfl fun i _ ↦ hcoord (x i) (y i)
 
 omit [DecidableEq ι] in
-/-- Two to the number of coordinates where `x` and `y` differ is `3 ^ n` times the noise
-kernel at `-1/3`. -/
+/-- Two to the number of coordinates where {lean}`x` and {lean}`y` differ is $`3^n` times the noise
+kernel at $`-1/3`. -/
 private lemma two_pow_card_ne_eq_three_pow_mul_noiseKernel (x y : ι → ZMod 2) :
     (2 : ℝ) ^ #{i | x i ≠ y i} = 3 ^ Fintype.card ι * noiseKernel (-1 / 3) x y := by
   -- Both sides are products over the coordinates.
@@ -115,8 +122,8 @@ private lemma two_pow_card_ne_eq_three_pow_mul_noiseKernel (x y : ι → ZMod 2)
   refine prod_congr rfl fun i _ ↦ ?_
   split_ifs <;> norm_num
 
-/-- The sum of `f x * g y` over the not-all-equal profiles `(x, y, z)` is `6 ^ n` times the
-correlation of `f` with the image of `g` under the noise operator at `-1/3`. -/
+/-- The sum of $`f(x) \cdot g(y)` over the not-all-equal profiles $`(x, y, z)` is $`6^n` times the
+correlation of {lean}`f` with the image of {lean}`g` under the noise operator at $`-1/3`. -/
 private lemma sum_naeProfiles_mul (f g : (ι → ZMod 2) → ℝ) :
     ∑ p ∈ naeProfiles ι, f p.1 * g p.2.1 =
       6 ^ Fintype.card ι * 𝔼 x, f x * noise (-1 / 3) g x := by
@@ -136,16 +143,16 @@ private lemma sum_naeProfiles_mul (f g : (ι → ZMod 2) → ℝ) :
     rw [← mul_pow]; norm_num]
   field_simp
 
-/-- There are `6 ^ n` not-all-equal profiles: each voter has six rankings of three candidates. -/
+/-- There are $`6^n` not-all-equal profiles: each voter has six rankings of three candidates. -/
 @[simp] theorem card_naeProfiles : #(naeProfiles ι) = 6 ^ Fintype.card ι := by
   have h := sum_naeProfiles_mul (ι := ι) (fun _ ↦ 1) (fun _ ↦ 1)
   simp only [mul_one, sum_const, nsmul_eq_mul, noise_const, Fintype.expect_one] at h
   exact_mod_cast h
 
-/-- The mean of `f x * g y` over the not-all-equal profiles `(x, y, z)` is the correlation of `f`
-with the image of `g` under the noise operator at `-1/3`: the first two points of a uniformly
-random profile are a uniformly random pair of points whose coordinates agree independently with
-probability `1/3`. -/
+/-- The mean of $`f(x) \cdot g(y)` over the not-all-equal profiles $`(x, y, z)` is the correlation
+of {lean}`f` with the image of {lean}`g` under the noise operator at $`-1/3`: the first two points
+of a uniformly random profile are a uniformly random pair of points whose coordinates agree
+independently with probability $`1/3`. -/
 theorem expect_naeProfiles_mul (f g : (ι → ZMod 2) → ℝ) :
     𝔼 p ∈ naeProfiles ι, f p.1 * g p.2.1 = 𝔼 x, f x * noise (-1 / 3) g x := by
   rw [expect_eq_sum_div_card, sum_naeProfiles_mul, card_naeProfiles]
@@ -155,23 +162,23 @@ theorem expect_naeProfiles_mul (f g : (ι → ZMod 2) → ℝ) :
 /-! ### Kalai's formula -/
 
 /-- For three signs, the indicator that they are not all equal is
-`3/4 - (u * v + v * w + w * u) / 4`. -/
+$`3/4 - (u \cdot v + v \cdot w + w \cdot u) / 4`. -/
 private lemma ite_not_and_eq {u v w : ℝ} (hu : u = 1 ∨ u = -1) (hv : v = 1 ∨ v = -1)
     (hw : w = 1 ∨ w = -1) :
     (if ¬(u = v ∧ v = w) then 1 else 0 : ℝ) = 3 / 4 - (u * v + v * w + w * u) / 4 := by
   rcases hu with rfl | rfl <;> rcases hv with rfl | rfl <;> rcases hw with rfl | rfl <;> norm_num
 
 /-- A sum over the not-all-equal profiles is unchanged by the cyclic shift
-`(x, y, z) ↦ (y, z, x)`. -/
+$`(x, y, z) \mapsto (y, z, x)`. -/
 private lemma sum_naeProfiles_rotate (φ : (ι → ZMod 2) × (ι → ZMod 2) × (ι → ZMod 2) → ℝ) :
     ∑ p ∈ naeProfiles ι, φ (p.2.1, p.2.2, p.1) = ∑ p ∈ naeProfiles ι, φ p :=
   sum_nbij' (fun p ↦ (p.2.1, p.2.2, p.1)) (fun p ↦ (p.2.2, p.1, p.2.1))
     (fun _ hp ↦ mk_mem_naeProfiles_rotate.2 hp) (fun _ hp ↦ mk_mem_naeProfiles_rotate.1 hp)
     (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
 
-/-- **Kalai's formula.** For a sign-valued `f`, the fraction of the not-all-equal profiles
-`(x, y, z)` at which `f x`, `f y` and `f z` are not all equal is
-`3/4 - 3/4 * noiseStability (-1/3) f`. -/
+/-- *Kalai's formula.* For a sign-valued {lean}`f`, the fraction of the not-all-equal profiles
+$`(x, y, z)` at which $`f(x)`, $`f(y)` and $`f(z)` are not all equal is
+{lean}`3/4 - 3/4 * noiseStability (-1/3) f`. -/
 theorem card_filter_naeProfiles_div {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     (#{p ∈ naeProfiles ι | ¬(f p.1 = f p.2.1 ∧ f p.2.1 = f p.2.2)} : ℝ) / #(naeProfiles ι) =
       3 / 4 - 3 / 4 * noiseStability (-1 / 3) f := by
@@ -194,7 +201,7 @@ theorem card_filter_naeProfiles_div {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f
   field_simp
   ring
 
-/-- For `k ≠ 1`, `(-1/3) ^ k` is at least `-1/27`. -/
+/-- For $`k \ne 1`, $`(-1/3)^k` is at least $`-1/27`. -/
 private lemma neg_one_div_twenty_seven_le_pow {k : ℕ} (hk : k ≠ 1) :
     -1 / 27 ≤ (-1 / 3 : ℝ) ^ k := by
   rcases Nat.lt_or_gt_of_ne hk with hk | hk
@@ -209,8 +216,8 @@ private lemma neg_one_div_twenty_seven_le_pow {k : ℕ} (hk : k ≠ 1) :
         exact pow_le_pow_of_le_one (by norm_num) (by norm_num) hk'
     _ ≤ (-1 / 3 : ℝ) ^ k := neg_abs_le _
 
-/-- For a sign-valued `f`, the fraction of the not-all-equal profiles at which `f` gives a
-rational outcome is at most `7/9 + 2/9 * ∑ i, walshCoeff f {i} ^ 2`. -/
+/-- For a sign-valued {lean}`f`, the fraction of the not-all-equal profiles at which {lean}`f` gives
+a rational outcome is at most {lean}`7/9 + 2/9 * ∑ i, walshCoeff f {i} ^ 2`. -/
 theorem card_filter_naeProfiles_div_le {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     (#{p ∈ naeProfiles ι | ¬(f p.1 = f p.2.1 ∧ f p.2.1 = f p.2.2)} : ℝ) / #(naeProfiles ι) ≤
       7 / 9 + 2 / 9 * ∑ i, walshCoeff f {i} ^ 2 := by
@@ -232,10 +239,10 @@ theorem card_filter_naeProfiles_div_le {f : (ι → ZMod 2) → ℝ} (hf : ∀ x
 
 /-! ### Arrow's theorem -/
 
-/-- **Arrow's theorem** for three candidates and one rule deciding the three pairwise contests.
-If a sign-valued `f` gives a rational outcome on every not-all-equal profile, that is, `f x`,
-`f y` and `f z` are not all equal whenever `(x, y, z)` is such a profile, then `f` is a
-coordinate function `walsh {i}` or the negative of one. -/
+/-- *Arrow's theorem* for three candidates and one rule deciding the three pairwise contests. If a
+sign-valued {lean}`f` gives a rational outcome on every not-all-equal profile, that is, $`f(x)`,
+$`f(y)` and $`f(z)` are not all equal whenever $`(x, y, z)` is such a profile, then {lean}`f` is a
+coordinate function {forward_lean}`walsh {i}` or the negative of one. -/
 theorem exists_eq_walsh_singleton_of_forall_naeProfiles {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1)
     (h : ∀ p ∈ naeProfiles ι, ¬(f p.1 = f p.2.1 ∧ f p.2.1 = f p.2.2)) :
@@ -272,16 +279,17 @@ theorem exists_eq_walsh_singleton_of_forall_naeProfiles {f : (ι → ZMod 2) →
   obtain ⟨i, rfl⟩ := card_eq_one.1 (show #T = 1 by omega)
   exact ⟨i, hfT⟩
 
-/-- A coordinate function `walsh {i}` gives a rational outcome on every not-all-equal profile. -/
+/-- A coordinate function {lean}`walsh {i}` gives a rational outcome on every not-all-equal profile.
+-/
 private lemma walsh_singleton_not_all_eq {i : ι} {p : (ι → ZMod 2) × (ι → ZMod 2) × (ι → ZMod 2)}
     (hp : p ∈ naeProfiles ι) :
     ¬(walsh {i} p.1 = walsh {i} p.2.1 ∧ walsh {i} p.2.1 = walsh {i} p.2.2) := by
   simp only [walsh_singleton_eq_walsh_singleton_iff]
   exact mem_naeProfiles.1 hp i
 
-/-- **Arrow's theorem**, with its converse. A sign-valued `f` gives a rational outcome on every
-not-all-equal profile if and only if it is a coordinate function `walsh {i}` or the negative of
-one. -/
+/-- *Arrow's theorem*, with its converse. A sign-valued {lean}`f` gives a rational outcome on every
+not-all-equal profile if and only if it is a coordinate function {forward_lean}`walsh {i}` or the
+negative of one. -/
 theorem forall_naeProfiles_iff_exists_eq_walsh_singleton {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) :
     (∀ p ∈ naeProfiles ι, ¬(f p.1 = f p.2.1 ∧ f p.2.1 = f p.2.2)) ↔
@@ -291,8 +299,9 @@ theorem forall_naeProfiles_iff_exists_eq_walsh_singleton {f : (ι → ZMod 2) �
   · exact walsh_singleton_not_all_eq hp
   · simpa only [Pi.neg_apply, neg_inj] using walsh_singleton_not_all_eq hp
 
-/-- **Arrow's theorem**, normalized. If a sign-valued `f` with `f 0 = 1` gives a rational outcome
-on every not-all-equal profile, then `f` is a coordinate function `walsh {i}`. -/
+/-- *Arrow's theorem*, normalized. If a sign-valued {lean}`f` with {lean}`f 0 = 1` gives a rational
+outcome on every not-all-equal profile, then {lean}`f` is a coordinate function
+{forward_lean}`walsh {i}`. -/
 theorem exists_eq_walsh_singleton_of_forall_naeProfiles_of_apply_zero
     {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) (h0 : f 0 = 1)
     (h : ∀ p ∈ naeProfiles ι, ¬(f p.1 = f p.2.1 ∧ f p.2.1 = f p.2.2)) :

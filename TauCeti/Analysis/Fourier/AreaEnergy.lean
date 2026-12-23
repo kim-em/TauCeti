@@ -11,81 +11,87 @@ import TauCeti.Analysis.ODE.ScalarLinear
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area–energy inequality for closed plane curves
 
-For an absolutely continuous plane curve `γ = x + i y : ℝ → ℂ` on `[a, b]`, its **signed area** is
-the boundary integral `½ ∫ₐᵇ (x y' - y x')` (`TauCeti.signedArea`, defined in
-`TauCeti.Analysis.Green.Examples.CurveArea.SignedArea`).
+For an absolutely continuous plane curve $`\gamma = x + i y : \mathbb{R} \to \mathbb{C}` on
+$`[a, b]`, its *signed area* is the boundary integral $`\frac{1}{2} \int_a^b (x y' - y x')`
+({name}`TauCeti.signedArea`, defined in
+{module}`TauCeti.Analysis.Green.Examples.CurveArea.SignedArea`).
 
-The main result is the sharp **area–energy inequality** for absolutely continuous closed curves
+The main result is the sharp *area–energy inequality* for absolutely continuous closed curves
 with square-integrable derivative,
 
-`4π |signedArea γ a b| ≤ (b - a) ∫ₐᵇ ‖γ'‖²`
-(`TauCeti.four_pi_mul_abs_signedArea_le`),
+$`4\pi |\operatorname{signedArea}(\gamma, a, b)| \le (b - a) \int_a^b \|\gamma'\|^2`
+({forward}`TauCeti.four_pi_mul_abs_signedArea_le`),
 
-with its complete equality analysis: equality holds exactly when `γ` is constant or traces a
+with its complete equality analysis: equality holds exactly when $`\gamma` is constant or traces a
 circle once at constant angular speed, in one of the two orientations
-(`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff`). The Wirtinger inequality
-for the mean-zero part of `γ` admits every ellipse as an equality case; the area–energy
-inequality does not.
+({forward}`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff`). The Wirtinger
+inequality for the mean-zero part of $`\gamma` admits every ellipse as an equality case; the
+area–energy inequality does not.
 
-Equality also holds exactly when, for some center `c` and sign `s = ±1`, the a.e. velocity is
-`(2πis / (b - a)) * (γ - c)`
-(`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff_ae_hasDerivAt`).
-The AC integrating-factor theorem in `TauCeti.Analysis.ODE.ScalarLinear` recovers the pointwise
+Equality also holds exactly when, for some center $`c` and sign $`s = \pm1`, the a.e. velocity is
+$`\frac{2\pi i s}{b - a} (\gamma - c)`
+({forward}`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff_ae_hasDerivAt`). The AC
+integrating-factor theorem in {module}`TauCeti.Analysis.ODE.ScalarLinear` recovers the pointwise
 exponential parametrization from this a.e. equation.
 
-For a closed curve of constant speed on `[a, b]`, in particular an arclength parametrization,
-`(b - a) ∫ₐᵇ ‖γ'‖²` is the square of its length `L`, so the inequality becomes the isoperimetric
-inequality `4π |signedArea γ a b| ≤ L²`
-(`HasConstantSpeedOnWith.four_pi_mul_abs_signedArea_le_eVariationOn_toReal_sq`), with equality
-exactly for constant curves and circles traversed once
-(`HasConstantSpeedOnWith.eVariationOn_toReal_sq_eq_four_pi_mul_abs_signedArea_iff`).
+For a closed curve of constant speed on $`[a, b]`, in particular an arclength parametrization,
+$`(b - a) \int_a^b \|\gamma'\|^2` is the square of its length $`L`, so the inequality becomes the
+isoperimetric inequality $`4\pi |\operatorname{signedArea}(\gamma, a, b)| \le L^2`
+({forward}`HasConstantSpeedOnWith.four_pi_mul_abs_signedArea_le_eVariationOn_toReal_sq`), with
+equality exactly for constant curves and circles traversed once
+({forward}`HasConstantSpeedOnWith.eVariationOn_toReal_sq_eq_four_pi_mul_abs_signedArea_iff`).
 
 Passing to the natural parameterization gives the isoperimetric inequality
-`4π |rectifiableSignedArea γ a b| ≤ L²` for every continuous closed plane curve, where
-`L = (eVariationOn γ (Icc a b)).toReal` is its total variation and
-`TauCeti.rectifiableSignedArea` is the geometric signed area
-(`TauCeti.four_pi_mul_abs_rectifiableSignedArea_le`). No absolute continuity of the parameter is
-assumed. For a curve of infinite variation both sides are zero by convention, so the inequality
-has content only for curves of bounded variation. For a continuous closed curve of bounded
-variation, equality holds exactly when the curve traverses a circle once, uniformly in arclength,
-or is constant (`TauCeti.eVariationOn_toReal_sq_eq_four_pi_mul_abs_rectifiableSignedArea_iff`).
+$`4\pi |\operatorname{rectifiableSignedArea}(\gamma, a, b)| \le L^2` for every continuous closed
+plane curve, where $`L` = {forward_lean}`(eVariationOn γ (Set.Icc a b)).toReal` is its total
+variation and {name}`TauCeti.rectifiableSignedArea` is the geometric signed area
+({forward}`TauCeti.four_pi_mul_abs_rectifiableSignedArea_le`). No absolute continuity of the
+parameter is assumed. For a curve of infinite variation both sides are zero by convention, so the
+inequality has content only for curves of bounded variation. For a continuous closed curve of
+bounded variation, equality holds exactly when the curve traverses a circle once, uniformly in
+arclength, or is constant
+({forward}`TauCeti.eVariationOn_toReal_sq_eq_four_pi_mul_abs_rectifiableSignedArea_iff`).
 
 The proof is Fourier-analytic and works directly at absolutely continuous regularity. Writing
-`c n` for the Fourier coefficients of `γ` on `[a, b]`, Parseval's identity applied to `γ`, to
-`γ'` and to `γ' - (2πi / (b - a)) γ` gives the classical formula
-`signedArea γ a b = π ∑ n ‖c n‖²` (`TauCeti.hasSum_mul_sq_fourierCoeffOn_signedArea`), while
-`(b - a) ∫ ‖γ'‖² = 4π² ∑ n² ‖c n‖²`. Since `n² ≥ ± n` for integers, with equality only at `0`
-and `± 1`, both the inequality and its equality cases follow, since a continuous function on
-`[a, b]` is determined by its Fourier coefficients.
+$`c(n)` for the Fourier coefficients of $`\gamma` on $`[a, b]`, Parseval's identity applied to
+$`\gamma`, to $`\gamma'` and to $`\gamma' - \frac{2\pi i}{b - a} \gamma` gives the classical formula
+$`\operatorname{signedArea}(\gamma, a, b) = \pi \sum_n n \|c(n)\|^2`
+({forward}`TauCeti.hasSum_mul_sq_fourierCoeffOn_signedArea`), while
+$`(b - a) \int \|\gamma'\|^2 = 4\pi^2 \sum_n n^2 \|c(n)\|^2`. Since $`n^2 \ge \pm n` for integers,
+with equality only at $`0` and $`\pm 1`, both the inequality and its equality cases follow, since a
+continuous function on $`[a, b]` is determined by its Fourier coefficients.
 
 ## Main results
 
-* `TauCeti.hasSum_mul_sq_fourierCoeffOn_signedArea`: the Fourier series of the signed area.
-* `TauCeti.four_pi_mul_abs_signedArea_le`: the area–energy inequality.
-* `TauCeti.mul_integral_norm_sq_eq_four_pi_mul_signedArea_iff`,
-  `TauCeti.mul_integral_norm_sq_eq_neg_four_pi_mul_signedArea_iff`,
-  `TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff`: its equality cases.
-* `TauCeti.mul_integral_norm_sq_eq_intCast_mul_four_pi_mul_signedArea_iff_ae_hasDerivAt`,
-  `TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff_ae_hasDerivAt`: equality
+* {forward}`TauCeti.hasSum_mul_sq_fourierCoeffOn_signedArea`: the Fourier series of the signed area.
+* {forward}`TauCeti.four_pi_mul_abs_signedArea_le`: the area–energy inequality.
+* {forward}`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_signedArea_iff`,
+  {forward}`TauCeti.mul_integral_norm_sq_eq_neg_four_pi_mul_signedArea_iff`,
+  {forward}`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff`: its equality cases.
+* {forward}`TauCeti.mul_integral_norm_sq_eq_intCast_mul_four_pi_mul_signedArea_iff_ae_hasDerivAt`,
+  {forward}`TauCeti.mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff_ae_hasDerivAt`: equality
   characterized by the a.e. velocity equation.
-* `HasConstantSpeedOnWith.four_pi_mul_abs_signedArea_le_eVariationOn_toReal_sq`,
-  `HasConstantSpeedOnWith.eVariationOn_toReal_sq_eq_four_pi_mul_abs_signedArea_iff`: the
+* {forward}`HasConstantSpeedOnWith.four_pi_mul_abs_signedArea_le_eVariationOn_toReal_sq`,
+  {forward}`HasConstantSpeedOnWith.eVariationOn_toReal_sq_eq_four_pi_mul_abs_signedArea_iff`: the
   isoperimetric inequality in terms of length for constant-speed closed curves, and its equality
   case.
-* `TauCeti.four_pi_mul_abs_rectifiableSignedArea_le`,
-  `TauCeti.eVariationOn_toReal_sq_eq_four_pi_mul_abs_rectifiableSignedArea_iff`: the isoperimetric
-  inequality for continuous closed curves of bounded variation, and its equality case.
+* {forward}`TauCeti.four_pi_mul_abs_rectifiableSignedArea_le`,
+  {forward}`TauCeti.eVariationOn_toReal_sq_eq_four_pi_mul_abs_rectifiableSignedArea_iff`: the
+  isoperimetric inequality for continuous closed curves of bounded variation, and its equality case.
 
 ## References
 
-* A. Hurwitz, *Sur le problème des isopérimètres*, C. R. Acad. Sci. Paris **132** (1901),
+* A. Hurwitz, _Sur le problème des isopérimètres_, C. R. Acad. Sci. Paris *132* (1901),
   401–403 (the Fourier-series proof of the isoperimetric inequality).
-* A. Hurwitz, *Sur quelques applications géométriques des séries de Fourier*, Ann. Sci. École
-  Norm. Sup. (3) **19** (1902), 357–408.
+* A. Hurwitz, _Sur quelques applications géométriques des séries de Fourier_, Ann. Sci. École
+  Norm. Sup. (3) *19* (1902), 357–408.
 -/
 
 public section
@@ -101,9 +107,9 @@ section AreaEnergy
 
 variable {γ γ' : ℝ → ℂ}
 
-/-- **The Fourier series of the signed area.** For an absolutely continuous closed curve with
-square-integrable derivative, the signed area is `π ∑ n ‖c n‖²`, where `c n` are the Fourier
-coefficients of the curve on `[a, b]`. -/
+/-- *The Fourier series of the signed area.* For an absolutely continuous closed curve with
+square-integrable derivative, the signed area is $`\pi \sum_n n \|c(n)\|^2`, where $`c(n)` are the
+Fourier coefficients of the curve on $`[a, b]`. -/
 theorem hasSum_mul_sq_fourierCoeffOn_signedArea (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -130,8 +136,8 @@ theorem hasSum_mul_sq_fourierCoeffOn_signedArea (hab : a < b)
     field_simp
     ring
 
-/-- For every real `s`, the energy deficit `(b - a) ∫ ‖γ'‖² - 4π s A` is
-`4π² ∑ (n² - s n) ‖c n‖²`. -/
+/-- For every real {lean}`s`, the energy deficit $`(b - a) \int \|\gamma'\|^2 - 4\pi s A` is
+$`4\pi^2 \sum_n (n^2 - s n) \|c(n)\|^2`. -/
 private theorem hasSum_energy_sub_signedArea (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -147,8 +153,8 @@ private theorem hasSum_energy_sub_signedArea (hab : a < b)
     ring
   · field_simp
 
-/-- For `s = ± 1`, the terms `4π² (n² - s n) ‖z‖²` of the series in
-`hasSum_energy_sub_signedArea` are nonnegative, since `n² ≥ ± n` for integers. -/
+/-- For $`s = \pm 1`, the terms $`4\pi^2 (n^2 - s n) \|z\|^2` of the series in
+{name}`hasSum_energy_sub_signedArea` are nonnegative, since $`n^2 \ge \pm n` for integers. -/
 private theorem energy_sub_signedArea_term_nonneg {s : ℤ} (hs : s = 1 ∨ s = -1) (n : ℤ)
     (z : ℂ) : 0 ≤ 4 * π ^ 2 * ((n : ℝ) ^ 2 - s * n) * ‖z‖ ^ 2 := by
   have : s * n ≤ n ^ 2 := by
@@ -158,7 +164,7 @@ private theorem energy_sub_signedArea_term_nonneg {s : ℤ} (hs : s = 1 ∨ s = 
   have : 0 ≤ (n : ℝ) ^ 2 - s * n := sub_nonneg.2 (by exact_mod_cast this)
   positivity
 
-/-- The equality case of the area–energy inequality in orientation `s = ± 1`. -/
+/-- The equality case of the area–energy inequality in orientation $`s = \pm 1`. -/
 private theorem mul_integral_norm_sq_eq_iff (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -179,8 +185,9 @@ private theorem mul_integral_norm_sq_eq_iff (hab : a < b)
         simp [Real.pi_ne_zero, sub_eq_zero, or_iff_not_imp_left]
     _ ↔ _ := (exists_eqOn_const_add_mul_fourier_iff hab hγ.continuousOn).symm
 
-/-- **The area–energy inequality.** For an absolutely continuous closed plane curve on `[a, b]`
-with square-integrable derivative, `4π |signedArea γ a b| ≤ (b - a) ∫ₐᵇ ‖γ'‖²`. For a curve
+/-- *The area–energy inequality.* For an absolutely continuous closed plane curve on $`[a, b]` with
+square-integrable derivative,
+$`4\pi |\operatorname{signedArea}(\gamma, a, b)| \le (b - a) \int_a^b \|\gamma'\|^2`. For a curve
 parametrized proportionally to arclength the right side is the square of its length. -/
 theorem four_pi_mul_abs_signedArea_le (hab : a < b) (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -196,10 +203,10 @@ theorem four_pi_mul_abs_signedArea_le (hab : a < b) (hγ : AbsolutelyContinuousO
   rw [← abs_of_pos (by positivity : (0 : ℝ) < 4 * π), ← abs_mul]
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
-/-- **Equality in the area–energy inequality, positive orientation.** For an absolutely
-continuous closed plane curve with square-integrable derivative, `(b - a) ∫ₐᵇ ‖γ'‖²` equals
-`4π signedArea γ a b` exactly when `γ` is constant or traverses a circle once counterclockwise
-at constant angular speed. -/
+/-- *Equality in the area–energy inequality, positive orientation.* For an absolutely continuous
+closed plane curve with square-integrable derivative, $`(b - a) \int_a^b \|\gamma'\|^2` equals
+{lean}`4 * π * signedArea γ a b` exactly when {lean}`γ` is constant or traverses a circle once
+counterclockwise at constant angular speed. -/
 theorem mul_integral_norm_sq_eq_four_pi_mul_signedArea_iff (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -210,10 +217,10 @@ theorem mul_integral_norm_sq_eq_four_pi_mul_signedArea_iff (hab : a < b)
   simp only [AddCircle.fourier_coe_apply, Int.cast_one, mul_one, one_mul, ofReal_sub] at h
   exact_mod_cast h
 
-/-- **Equality in the area–energy inequality, negative orientation.** For an absolutely
-continuous closed plane curve with square-integrable derivative, `(b - a) ∫ₐᵇ ‖γ'‖²` equals
-`-4π signedArea γ a b` exactly when `γ` is constant or traverses a circle once clockwise at
-constant angular speed. -/
+/-- *Equality in the area–energy inequality, negative orientation.* For an absolutely continuous
+closed plane curve with square-integrable derivative, $`(b - a) \int_a^b \|\gamma'\|^2` equals
+{lean}`-(4 * π * signedArea γ a b)` exactly when {lean}`γ` is constant or traverses a circle once
+clockwise at constant angular speed. -/
 theorem mul_integral_norm_sq_eq_neg_four_pi_mul_signedArea_iff (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -226,9 +233,11 @@ theorem mul_integral_norm_sq_eq_neg_four_pi_mul_signedArea_iff (hab : a < b)
     one_mul, ofReal_sub] at h
   exact_mod_cast h
 
-/-- **Equality in the area–energy inequality.** For an absolutely continuous closed plane curve
-with square-integrable derivative, `(b - a) ∫ₐᵇ ‖γ'‖² = 4π |signedArea γ a b|` exactly when `γ`
-is constant or traverses a circle once at constant angular speed, in either orientation. -/
+/-- *Equality in the area–energy inequality.* For an absolutely continuous closed plane curve with
+square-integrable derivative,
+$`(b - a) \int_a^b \|\gamma'\|^2 = 4\pi |\operatorname{signedArea}(\gamma, a, b)|` exactly when
+{lean}`γ` is constant or traverses a circle once at constant angular speed, in either orientation.
+-/
 theorem mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
     (hγ' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt γ (γ' t) t) (hγab : γ a = γ b)
@@ -244,7 +253,7 @@ theorem mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff (hab : a < b)
     abs_of_nonneg hE, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 4 * π)]
 
 /-- Equality in the oriented area–energy inequality is equivalent to a uniform angular
-velocity about a center, almost everywhere. The sign `s = ±1` specifies the orientation;
+velocity about a center, almost everywhere. The sign $`s = \pm1` specifies the orientation;
 constant curves are included. -/
 theorem mul_integral_norm_sq_eq_intCast_mul_four_pi_mul_signedArea_iff_ae_hasDerivAt (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
@@ -269,7 +278,7 @@ theorem mul_integral_norm_sq_eq_intCast_mul_four_pi_mul_signedArea_iff_ae_hasDer
 
 /-- Equality in the area–energy inequality is equivalent to the a.e. equation for one
 counterclockwise or clockwise traversal at constant angular speed about some center.
-Constant curves are included. See `AbsolutelyContinuousOnInterval.ae_hasDerivAt_smul_sub_iff`
+Constant curves are included. See {name}`AbsolutelyContinuousOnInterval.ae_hasDerivAt_smul_sub_iff`
 for the corresponding pointwise exponential parametrization. -/
 theorem mul_integral_norm_sq_eq_four_pi_mul_abs_signedArea_iff_ae_hasDerivAt (hab : a < b)
     (hγ : AbsolutelyContinuousOnInterval γ a b)
@@ -294,8 +303,8 @@ open scoped NNReal
 
 variable {γ : ℝ → ℂ} {l : ℝ≥0}
 
-/-- A plane curve of constant speed on `[a, b]` satisfies the hypotheses of the area–energy
-inequality for its canonical derivative, and its energy times `b - a` is the square of its
+/-- A plane curve of constant speed on $`[a, b]` satisfies the hypotheses of the area–energy
+inequality for its canonical derivative, and its energy times $`b - a` is the square of its
 length. -/
 private theorem areaEnergy_hypotheses_of_hasConstantSpeedOnWith
     (hγ : HasConstantSpeedOnWith γ (Icc a b) l) (hab : a ≤ b) :
@@ -310,9 +319,9 @@ private theorem areaEnergy_hypotheses_of_hasConstantSpeedOnWith
     exact (ht (uIoc_subset_uIcc hmem)).1.hasDerivAt
   · simpa only [uIoc_of_le hab] using hγ.memLp_deriv 2
 
-/-- **The isoperimetric inequality for constant-speed closed curves.** A closed plane curve
-traversed at constant speed on `[a, b]` has signed area at most `L² / (4π)` in absolute value,
-where `L` is its length. This applies in particular to arclength parametrizations. -/
+/-- *The isoperimetric inequality for constant-speed closed curves.* A closed plane curve
+traversed at constant speed on $`[a, b]` has signed area at most $`L^2 / (4\pi)` in absolute value,
+where $`L` is its length. This applies in particular to arclength parametrizations. -/
 theorem _root_.HasConstantSpeedOnWith.four_pi_mul_abs_signedArea_le_eVariationOn_toReal_sq
     (hγ : HasConstantSpeedOnWith γ (Icc a b) l) (hab : a ≤ b) (hγab : γ a = γ b) :
     4 * π * |signedArea γ a b| ≤ (eVariationOn γ (Icc a b)).toReal ^ 2 := by
@@ -322,10 +331,10 @@ theorem _root_.HasConstantSpeedOnWith.four_pi_mul_abs_signedArea_le_eVariationOn
     areaEnergy_hypotheses_of_hasConstantSpeedOnWith hγ hab.le
   exact henergy ▸ four_pi_mul_abs_signedArea_le hab hAC hderiv hγab hL2
 
-/-- **Equality in the isoperimetric inequality for constant-speed closed curves.** For a closed
-plane curve traversed at constant speed on `[a, b]`, the square of its length equals
-`4π |signedArea γ a b|` exactly when the curve is constant or traverses a circle once, in either
-orientation. -/
+/-- *Equality in the isoperimetric inequality for constant-speed closed curves.* For a closed plane
+curve traversed at constant speed on $`[a, b]`, the square of its length equals
+{lean}`4 * π * |signedArea γ a b|` exactly when the curve is constant or traverses a circle once, in
+either orientation. -/
 theorem _root_.HasConstantSpeedOnWith.eVariationOn_toReal_sq_eq_four_pi_mul_abs_signedArea_iff
     (hγ : HasConstantSpeedOnWith γ (Icc a b) l) (hab : a ≤ b) (hγab : γ a = γ b) :
     (eVariationOn γ (Icc a b)).toReal ^ 2 = 4 * π * |signedArea γ a b| ↔
@@ -345,9 +354,9 @@ section Rectifiable
 
 variable {γ : ℝ → ℂ}
 
-/-- **The isoperimetric inequality for rectifiable closed curves.** A continuous closed plane
-curve on `[a, b]` has geometric signed area at most `L² / (4π)` in absolute value, where `L` is
-its length, the total variation of the curve on `[a, b]`. The parameter need not be absolutely
+/-- *The isoperimetric inequality for rectifiable closed curves.* A continuous closed plane curve on
+$`[a, b]` has geometric signed area at most $`L^2 / (4\pi)` in absolute value, where $`L` is its
+length, the total variation of the curve on $`[a, b]`. The parameter need not be absolutely
 continuous; for a curve of infinite length both sides are zero by convention. -/
 theorem four_pi_mul_abs_rectifiableSignedArea_le (hcont : ContinuousOn γ (Icc a b))
     (hγab : γ a = γ b) :
@@ -364,12 +373,13 @@ theorem four_pi_mul_abs_rectifiableSignedArea_le (hcont : ContinuousOn γ (Icc a
   rwa [hγ.eVariationOn_naturalParameterization hcont hab,
     ← rectifiableSignedArea_eq_signedArea_naturalParameterization] at h
 
-/-- **Equality in the isoperimetric inequality for rectifiable closed curves.** For a continuous
-closed plane curve of bounded variation on `[a, b]` with length `L`, the equality
-`L² = 4π |rectifiableSignedArea γ a b|` holds exactly when, for some center `c` and some `w`, the
-curve is `c + w exp(± 2π i s(t) / L)`, where `s(t)` is the length of the curve on `[a, t]`. That
-is, the curve traverses a circle once, uniformly in arclength and in either orientation, or is
-constant. The parameter itself need not be absolutely continuous or of constant speed. -/
+/-- *Equality in the isoperimetric inequality for rectifiable closed curves.* For a continuous
+closed plane curve of bounded variation on $`[a, b]` with length $`L`, the equality
+$`L^2 = 4\pi |\operatorname{rectifiableSignedArea}(\gamma, a, b)|` holds exactly when, for some
+center $`c` and some $`w`, the curve is $`c + w \exp(\pm 2\pi i s(t) / L)`, where $`s(t)` is the
+length of the curve on $`[a, t]`. That is, the curve traverses a circle once, uniformly in arclength
+and in either orientation, or is constant. The parameter itself need not be absolutely continuous or
+of constant speed. -/
 theorem eVariationOn_toReal_sq_eq_four_pi_mul_abs_rectifiableSignedArea_iff
     (hγ : BoundedVariationOn γ (Icc a b)) (hcont : ContinuousOn γ (Icc a b)) (hγab : γ a = γ b) :
     (eVariationOn γ (Icc a b)).toReal ^ 2 = 4 * π * |rectifiableSignedArea γ a b| ↔

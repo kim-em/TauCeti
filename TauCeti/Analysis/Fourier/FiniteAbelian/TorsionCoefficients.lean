@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Fourier.FiniteAbelian.ModuleDual
 
+set_option doc.verso true
+
 /-!
 # Root-of-unity coefficients of finite Fourier transforms
 
@@ -20,9 +22,10 @@ public section
 
 namespace AddChar
 
-/-- If each input value is a sum of at most `N` roots of unity and the phases at `z` have
-finite order, then the Fourier transform at `z` is a sum of at most `N * Fintype.card W`
-roots of unity. No primitivity or uniform order of the input roots is required. -/
+/-- If each input value is a sum of at most {lean}`N` roots of unity and the phases at {lean}`z`
+have finite order, then the Fourier transform at {lean}`z` is a sum of at most
+{lean}`N * Fintype.card W` roots of unity. No primitivity or uniform order of the input roots is
+required. -/
 theorem exists_sum_isOfFinOrder_fourierTransform_of_isOfFinOrder {R S W : Type*}
     [CommSemiring R] [CommSemiring S] [AddCommMonoid W] [Module R W] [Fintype W]
     (ψ : AddChar R S) {f : W → S} (z : Module.Dual R W) {N : ℕ}
@@ -46,8 +49,8 @@ theorem exists_sum_isOfFinOrder_fourierTransform_of_isOfFinOrder {R S W : Type*}
     rw [e.symm.sum_comp, Fintype.sum_sigma, fourierTransform_apply]
     simp only [η, ← Finset.sum_mul, hsum]
 
-/-- On a finite module with additive inverses, a pointwise sum of at most `N` roots of unity
-has Fourier coefficients that are sums of at most `N * Fintype.card W` roots of unity. -/
+/-- On a finite module with additive inverses, a pointwise sum of at most {lean}`N` roots of unity
+has Fourier coefficients that are sums of at most {lean}`N * Fintype.card W` roots of unity. -/
 theorem exists_sum_isOfFinOrder_fourierTransform {R S W : Type*}
     [CommSemiring R] [CommSemiring S] [AddCommGroup W] [Module R W] [Fintype W]
     (ψ : AddChar R S) {f : W → S} (z : Module.Dual R W) {N : ℕ}

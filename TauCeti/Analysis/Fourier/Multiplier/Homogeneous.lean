@@ -13,49 +13,53 @@ import Mathlib.Analysis.Convex.Integral
 import TauCeti.Analysis.Fourier.Torus.TrigonometricSeries
 import TauCeti.MeasureTheory.Integral.Average.Tendsto
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus transference for homogeneous symbols
 
-Let `m : ℝᵈ → 𝓛(X, Y)` be homogeneous of degree zero and strongly continuous off the origin.
-Its lattice values `k ↦ m k` act on trigonometric polynomials `∑ₖ eₖ ⊗ cₖ` of `Lᵖ(𝕋ᵈ; X)`.
-Restriction of Euclidean multipliers to the torus needs a Lebesgue point at each lattice point,
-and the origin is in general not one: a homogeneous symbol is continuous there only if it is
-constant. Here the zero mode is the value `m 0`, required only to lie, on every vector, in the
-closed convex hull of the values of `m` off the origin; the spherical average is the canonical
-choice.
+Let $`m : \mathbb{R}^d \to \mathcal{L}(X, Y)` be homogeneous of degree zero and strongly continuous
+off the origin. Its lattice values $`k \mapsto m k` act on trigonometric polynomials
+$`\sum_k e_k \otimes c_k` of $`L^p(\mathbb{T}^d; X)`. Restriction of Euclidean multipliers to the
+torus needs a Lebesgue point at each lattice point, and the origin is in general not one: a
+homogeneous symbol is continuous there only if it is constant. Here the zero mode is the value
+$`m(0)`, required only to lie, on every vector, in the closed convex hull of the values of $`m` off
+the origin; the spherical average is the canonical choice.
 
-For `1 < p < ∞` and every constant `C`, the following are then equivalent: `m` is a Fourier
-multiplier on `Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` with constant `C`; the lattice values satisfy the
-polynomial bound with constant `C` on all trigonometric polynomials. In positive dimension (`d`
-nonempty) both are moreover equivalent to the bound on the mean-zero polynomials, so the optimal
-constants of the three bounds, the Euclidean, full-torus and mean-zero torus multiplier norms of
-`m`, coincide. In dimension zero the only lattice point is `0`, so the mean-zero bound holds
-trivially.
+For $`1 < p < \infty` and every constant $`C`, the following are then equivalent: $`m` is a Fourier
+multiplier on $`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` with constant $`C`; the lattice
+values satisfy the polynomial bound with constant $`C` on all trigonometric polynomials. In positive
+dimension ($`d` nonempty) both are moreover equivalent to the bound on the mean-zero polynomials, so
+the optimal constants of the three bounds, the Euclidean, full-torus and mean-zero torus multiplier
+norms of $`m`, coincide. In dimension zero the only lattice point is $`0`, so the mean-zero bound
+holds trivially.
 
-The torus step is `TauCeti.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous`.
-Dilating the frequencies of a polynomial by a large integer `N` and shifting them by a nonzero
-lattice point `v` preserves `Lᵖ` norms and yields a mean-zero polynomial. On it the lattice
-symbol acts on the zero mode by `m v` and on the mode `k ≠ 0` by `m (k + v / N)`, which tends to
-`m k`. So the mean-zero bound gives the full bound with zero mode `m v`. Homogeneity and density
-of lattice directions extend this to every value `m ξ`, `ξ ≠ 0`, and the bound is preserved by
-closed convex combinations of the zero mode.
+The torus step is
+{forward}`TauCeti.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous`. Dilating the
+frequencies of a polynomial by a large integer $`N` and shifting them by a nonzero lattice point
+$`v` preserves $`L^p` norms and yields a mean-zero polynomial. On it the lattice symbol acts on the
+zero mode by $`m(v)` and on the mode $`k \ne 0` by $`m(k + v / N)`, which tends to $`m(k)`. So the
+mean-zero bound gives the full bound with zero mode $`m(v)`. Homogeneity and density of lattice
+directions extend this to every value $`m \xi`, $`\xi \ne 0`, and the bound is preserved by closed
+convex combinations of the zero mode.
 
 ## Main results
 
-* `TauCeti.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous`: the mean-zero torus
-  bound gives the full torus bound.
-* `TauCeti.fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le`: the Euclidean bound
-  is equivalent to the full torus bound.
-* `TauCeti.fourierMultiplierBound_iff_forall_zero_notMem_eLpNorm_sum_mFourier_smul_le`: the
+* {forward}`TauCeti.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous`: the mean-zero
+  torus bound gives the full torus bound.
+* {forward}`TauCeti.fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le`: the Euclidean
+  bound is equivalent to the full torus bound.
+* {forward}`TauCeti.fourierMultiplierBound_iff_forall_zero_notMem_eLpNorm_sum_mFourier_smul_le`: the
   Euclidean bound is equivalent to the mean-zero torus bound.
-* `TauCeti.fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le_of_sphereAverage`: the
-  same for the spherical average as zero mode.
+* {forward}`TauCeti.fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le_of_sphereAverage`:
+  the same for the spherical average as zero mode.
 
 ## References
 
-* K. de Leeuw, *On Lᵖ multipliers*, Ann. of Math. (2) 81 (1965), 364–379.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* K. de Leeuw, _On Lᵖ multipliers_, Ann. of Math. (2) 81 (1965), 364–379.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.7.
 -/
 
@@ -83,8 +87,8 @@ variable (hp : 1 ≤ p) (hhom : ∀ r : ℝ, 0 < r → ∀ ξ, m (r • ξ) = m 
       C * eLpNorm (fun t ↦ ∑ n ∈ s, mFourier n t • c n) p volume)
   (s : Finset (d → ℤ)) (c : (d → ℤ) → X)
 
-/-- The admissible values of the zero output coefficient: those for which the polynomial with
-output coefficients `m k (c k)` at the modes `k ≠ 0` satisfies the bound with constant `C`. -/
+/-- The admissible values of the zero output coefficient: those for which the polynomial with output
+coefficients $`m(k)(c(k))` at the modes $`k \ne 0` satisfies the bound with constant {lean}`C`. -/
 private def zeroModeSet : Set Y :=
   {y | eLpNorm (fun t ↦ ∑ k ∈ s, mFourier k t •
     Function.update (fun n ↦ m (latticePoint n) (c n)) 0 y k) p volume ≤
@@ -141,9 +145,10 @@ private theorem isClosed_zeroModeSet : IsClosed (zeroModeSet (m := m) (p := p) (
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 include hC in
-/-- For a nonzero lattice point `v` and all large `N`, the lattice symbol obeys the bound on the
-polynomial with coefficients `c k` at the frequencies `N • k + v`, all of which are nonzero. Read
-through the dilation, its output has coefficients `m (N • k + v) (c k)` at the frequencies `k`. -/
+/-- For a nonzero lattice point {lean}`v` and all large $`N`, the lattice symbol obeys the bound on
+the polynomial with coefficients $`c(k)` at the frequencies $`N \cdot k + v`, all of which are
+nonzero. Read through the dilation, its output has coefficients $`m (N \cdot k + v) (c k)` at the
+frequencies $`k`. -/
 private theorem eventually_eLpNorm_sum_mFourier_smul_symbol_zsmul_add_le {v : d → ℤ}
     (hv : v ≠ 0) : ∀ᶠ N : ℕ in atTop,
       eLpNorm (fun t ↦ ∑ k ∈ s, mFourier k t • m (latticePoint ((N : ℤ) • k + v)) (c k)) p
@@ -181,8 +186,8 @@ private theorem eventually_eLpNorm_sum_mFourier_smul_symbol_zsmul_add_le {v : d 
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 include hhom hm in
-/-- As `N → ∞`, the coefficients `m (N • k + v) (c k)` converge to `m k (c k)` for `k ≠ 0`, and
-equal `m v (c 0)` for `k = 0`. -/
+/-- As $`N \to \infty`, the coefficients $`m (N \cdot k + v) (c k)` converge to $`m(k)(c(k))` for
+$`k \ne 0`, and equal $`m(v)(c(0))` for $`k = 0`. -/
 private theorem tendsto_sum_norm_update_sub_symbol_zsmul_add (v : d → ℤ) :
     Tendsto (fun N : ℕ ↦ ∑ k ∈ s,
       ‖Function.update (fun n ↦ m (latticePoint n) (c n)) 0 (m (latticePoint v) (c 0)) k -
@@ -212,9 +217,9 @@ private theorem tendsto_sum_norm_update_sub_symbol_zsmul_add (v : d → ℤ) :
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 include hp hhom hm hC in
-/-- For a nonzero lattice point `v`, the value `m v (c 0)` is an admissible zero output
-coefficient: test the mean-zero bound on the polynomial with frequencies `N • k + v` and let `N`
-tend to infinity. -/
+/-- For a nonzero lattice point {lean}`v`, the value $`m(v)(c(0))` is an admissible zero output
+coefficient: test the mean-zero bound on the polynomial with frequencies $`N \cdot k + v` and let
+$`N` tend to infinity. -/
 private theorem symbol_latticePoint_mem_zeroModeSet {v : d → ℤ} (hv : v ≠ 0) :
     m (latticePoint v) (c 0) ∈ zeroModeSet (m := m) (p := p) (C := C) s c := by
   simp only [zeroModeSet, mem_ofPred_eq]
@@ -232,8 +237,8 @@ private theorem symbol_latticePoint_mem_zeroModeSet {v : d → ℤ} (hv : v ≠ 
 
 omit [CompleteSpace X] [CompleteSpace Y] in
 include hp hhom hm hC in
-/-- For every `ξ ≠ 0`, the value `m ξ (c 0)` is an admissible zero output coefficient: it is the
-limit of the values at the lattice points `⌊j • ξ⌋`. -/
+/-- For every $`\xi \ne 0`, the value {lean}`m ξ (c 0)` is an admissible zero output coefficient: it
+is the limit of the values at the lattice points $`\lfloor j \cdot \xi\rfloor`. -/
 private theorem symbol_mem_zeroModeSet {ξ : EuclideanSpace ℝ d} (hξ : ξ ≠ 0) :
     m ξ (c 0) ∈ zeroModeSet (m := m) (p := p) (C := C) s c := by
   have hconv := tendsto_inv_smul_latticePoint_floor tendsto_natCast_atTop_atTop ξ
@@ -253,11 +258,12 @@ private theorem symbol_mem_zeroModeSet {ξ : EuclideanSpace ℝ d} (hξ : ξ ≠
 end ZeroMode
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- **Mean-zero torus bounds give full torus bounds for homogeneous symbols.** Let `m` be
-homogeneous of degree zero and strongly continuous off the origin, with `m 0 x` in the closed
-convex hull of the values `m ξ x`, `ξ ≠ 0`, for every `x`. If the lattice values `k ↦ m k`
-satisfy the multiplier bound with constant `C` on the mean-zero trigonometric polynomials of
-`Lᵖ(𝕋ᵈ; X)`, `1 ≤ p`, then they satisfy it on all trigonometric polynomials. -/
+/-- *Mean-zero torus bounds give full torus bounds for homogeneous symbols.* Let {lean}`m` be
+homogeneous of degree zero and strongly continuous off the origin, with $`m(0)(x)` in the closed
+convex hull of the values $`m \xi x`, $`\xi \ne 0`, for every $`x`. If the lattice values
+$`k \mapsto m k` satisfy the multiplier bound with constant {lean}`C` on the mean-zero trigonometric
+polynomials of $`L^p(\mathbb{T}^d; X)`, $`1 \le p`, then they satisfy it on all trigonometric
+polynomials. -/
 theorem eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous (hp : 1 ≤ p)
     (hhom : ∀ r : ℝ, 0 < r → ∀ ξ, m (r • ξ) = m ξ)
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ)
@@ -279,7 +285,7 @@ theorem eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous (hp : 1 
 
 /-- A Fourier multiplier bound restricts to the nonzero lattice points of a symbol that is strongly
 continuous off the origin: its lattice values satisfy the same bound on the mean-zero trigonometric
-polynomials of `Lᵖ(𝕋ᵈ; X)`, `1 ≤ p < ∞`. -/
+polynomials of $`L^p(\mathbb{T}^d; X)`, $`1 \le p < \infty`. -/
 theorem FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_zero_notMem
     (h : FourierMultiplierBound p m C) (hp : 1 ≤ p) (hp' : p ≠ ∞)
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) {s : Finset (d → ℤ)} (hs : 0 ∉ s)
@@ -294,11 +300,13 @@ theorem FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_
 
 /-! ### Transference for homogeneous symbols -/
 
-/-- **Euclidean and mean-zero torus bounds of homogeneous symbols.** Let `d` be nonempty (positive
-dimension), let `1 < p < ∞` and let `m` be homogeneous of degree zero and strongly continuous off
-the origin. Then `m` is a Fourier multiplier on `Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` with constant `C` if and
-only if its lattice values satisfy the multiplier bound with constant `C` on the mean-zero
-trigonometric polynomials of `Lᵖ(𝕋ᵈ; X)`. -/
+/-- *Euclidean and mean-zero torus bounds of homogeneous symbols.* Let {lean}`d` be nonempty
+(positive dimension), let $`1 < p < \infty` and let {lean}`m` be homogeneous of degree zero and
+strongly continuous off the origin. Then {lean}`m` is a Fourier multiplier on
+$`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` with constant {lean}`C` if and only if its lattice
+values satisfy the multiplier bound with constant {lean}`C` on the mean-zero trigonometric
+polynomials of $`L^p(\mathbb{T}^d; X)`.
+-/
 theorem fourierMultiplierBound_iff_forall_zero_notMem_eLpNorm_sum_mFourier_smul_le [Nonempty d]
     (hp1 : 1 < p) (hp : p ≠ ∞) (hhom : ∀ r : ℝ, 0 < r → ∀ ξ, m (r • ξ) = m ξ)
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ) :
@@ -312,11 +320,12 @@ theorem fourierMultiplierBound_iff_forall_zero_notMem_eLpNorm_sum_mFourier_smul_
       tendsto_one_div_add_atTop_nhds_zero_nat hm fun k s hs c ↦ ?_⟩
   simpa only [hhom _ (by positivity : (0 : ℝ) < 1 / ((k : ℝ) + 1))] using hC s hs c
 
-/-- **Euclidean and torus bounds of homogeneous symbols.** Let `1 < p < ∞` and let `m` be
-homogeneous of degree zero and strongly continuous off the origin, with `m 0 x` in the closed
-convex hull of the values `m ξ x`, `ξ ≠ 0`, for every `x`. Then `m` is a Fourier multiplier on
-`Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` with constant `C` if and only if its lattice values satisfy the
-multiplier bound with constant `C` on all trigonometric polynomials of `Lᵖ(𝕋ᵈ; X)`. -/
+/-- *Euclidean and torus bounds of homogeneous symbols.* Let $`1 < p < \infty` and let {lean}`m` be
+homogeneous of degree zero and strongly continuous off the origin, with $`m(0)(x)` in the closed
+convex hull of the values $`m \xi x`, $`\xi \ne 0`, for every $`x`. Then {lean}`m` is a Fourier
+multiplier on $`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` with constant {lean}`C` if and only
+if its lattice values satisfy the multiplier bound with constant {lean}`C` on all trigonometric
+polynomials of $`L^p(\mathbb{T}^d; X)`. -/
 theorem fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le
     (hp1 : 1 < p) (hp : p ≠ ∞) (hhom : ∀ r : ℝ, 0 < r → ∀ ξ, m (r • ξ) = m ξ)
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ)
@@ -337,11 +346,12 @@ theorem fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le
   exact ⟨eLpNorm_sum_mFourier_smul_symbol_latticePoint_le_of_homogeneous hp1.le hhom hm h0,
     fun hC s _ c ↦ hC s c⟩
 
-/-- **Euclidean and torus bounds of homogeneous symbols, spherical average.** Let `1 < p < ∞`
-and let `m` be homogeneous of degree zero and strongly continuous off the origin, with `m 0` the
-spherical average of `m` on every vector. Then `m` is a Fourier multiplier on
-`Lᵖ(ℝᵈ; X) → Lᵖ(ℝᵈ; Y)` with constant `C` if and only if its lattice values satisfy the
-multiplier bound with constant `C` on all trigonometric polynomials of `Lᵖ(𝕋ᵈ; X)`. -/
+/-- *Euclidean and torus bounds of homogeneous symbols, spherical average.* Let $`1 < p < \infty`
+and let {lean}`m` be homogeneous of degree zero and strongly continuous off the origin, with
+{lean}`m 0` the spherical average of {lean}`m` on every vector. Then {lean}`m` is a Fourier
+multiplier on $`L^p(\mathbb{R}^d; X) \to L^p(\mathbb{R}^d; Y)` with constant {lean}`C` if and only
+if its lattice values satisfy the multiplier bound with constant {lean}`C` on all trigonometric
+polynomials of $`L^p(\mathbb{T}^d; X)`. -/
 theorem fourierMultiplierBound_iff_forall_eLpNorm_sum_mFourier_smul_le_of_sphereAverage
     (hp1 : 1 < p) (hp : p ≠ ∞) (hhom : ∀ r : ℝ, 0 < r → ∀ ξ, m (r • ξ) = m ξ)
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {0}ᶜ)

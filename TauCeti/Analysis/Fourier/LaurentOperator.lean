@@ -8,34 +8,37 @@ module
 public import TauCeti.Analysis.Fourier.AddCircle
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Multiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Laurent operators on circle `L²`
+# Laurent operators on circle $`L^2`
 
-A *Laurent operator* is multiplication by an essentially bounded symbol on `L²` of the circle;
-in the Fourier basis `e_n = exp (2πinx/T)` it has the bi-infinite Toeplitz matrix of the Fourier
-coefficients of its symbol. Concretely, `⟪e_m, e_n b⟫ = b̂(m - n)` for every `b ∈ L²`
-(`TauCeti.inner_fourierBasis_multiplicationOperator_fourierLp`). This file characterizes Laurent
-operators in two ways.
+A _Laurent operator_ is multiplication by an essentially bounded symbol on $`L^2` of the circle; in
+the Fourier basis $`e_n = \exp(2\pi i n x / T)` it has the bi-infinite Toeplitz matrix of the
+Fourier coefficients of its symbol. Concretely, $`\langle e_m, e_n b \rangle = \hat{b}(m - n)` for
+every $`b \in L^2` ({forward}`TauCeti.inner_fourierBasis_multiplicationOperator_fourierLp`). This
+file characterizes Laurent operators in two ways.
 
-* `TauCeti.eLpNorm_top_le_of_forall_mem_span_fourier`: the **multiplier criterion**. If a
-  function `a` satisfies `‖a q‖_p ≤ C ‖q‖_p` for every trigonometric polynomial `q`, for some
-  `1 ≤ p ≤ ∞`, then `a` is essentially bounded with `‖a‖∞ ≤ C`. No integrability or measurability
-  of `a` is assumed.
-* `TauCeti.commute_multiplicationOperator_fourierLp_one_iff`: a bounded operator on circle `L²`
-  commutes with the bilateral shift, multiplication by `e_1`, if and only if it is the
+* {forward}`TauCeti.eLpNorm_top_le_of_forall_mem_span_fourier`: the *multiplier criterion*. If a
+  function $`a` satisfies $`\|a q\|_p \le C \|q\|_p` for every trigonometric polynomial $`q`, for
+  some $`1 \le p \le \infty`, then $`a` is essentially bounded with $`\|a\|\infty \le C`. No
+  integrability or measurability of $`a` is assumed.
+* {forward}`TauCeti.commute_multiplicationOperator_fourierLp_one_iff`: a bounded operator on circle
+  $`L^2` commutes with the bilateral shift, multiplication by $`e_1`, if and only if it is the
   multiplication operator of an essentially bounded symbol.
 
-For the second statement, an operator `W` commuting with the bilateral shift sends `e_n` to
-`e_n b` with `b = W e_0` (`TauCeti.apply_fourierBasis_of_commute`), hence sends every
-trigonometric polynomial `q` to `b q` (`TauCeti.coeFn_apply_toLp_of_commute`). Since
-`‖b q‖₂ ≤ ‖W‖ ‖q‖₂`, the multiplier criterion makes `b` essentially bounded, and `W` agrees
-with multiplication by `b` on the dense span of the Fourier basis.
+For the second statement, an operator $`W` commuting with the bilateral shift sends $`e_n` to
+$`e_n b` with $`b = W e_0` ({forward}`TauCeti.apply_fourierBasis_of_commute`), hence sends every
+trigonometric polynomial $`q` to $`b q` ({forward}`TauCeti.coeFn_apply_toLp_of_commute`). Since
+$`\|b q\|_2 \le \|W\| \|q\|_2`, the multiplier criterion makes $`b` essentially bounded, and $`W`
+agrees with multiplication by $`b` on the dense span of the Fourier basis.
 
 These are the characterizations of bounded Laurent matrices through which Toeplitz operators on
 the Hardy space are recognized, as in the Brown–Halmos theorem. See A. Brown and P. R. Halmos,
-*Algebraic properties of Toeplitz operators*, J. Reine Angew. Math. 213 (1964), and
-A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators*, second edition, §2.
+_Algebraic properties of Toeplitz operators_, J. Reine Angew. Math. 213 (1964), and
+A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_, second edition, §2.
 -/
 
 public section
@@ -47,9 +50,9 @@ namespace TauCeti
 
 variable {T : ℝ} [Fact (0 < T)]
 
-/-- **Multiplier criterion on the circle.** If multiplication by a function `a` on the circle
-satisfies `‖a q‖_p ≤ C ‖q‖_p` for every trigonometric polynomial `q`, for some exponent
-`1 ≤ p ≤ ∞`, then `a` is essentially bounded by `C`. -/
+/-- *Multiplier criterion on the circle.* If multiplication by a function {lean}`a` on the circle
+satisfies $`\|a q\|_p \le C \|q\|_p` for every trigonometric polynomial $`q`, for some exponent
+$`1 \le p \le \infty`, then {lean}`a` is essentially bounded by {lean}`C`. -/
 theorem eLpNorm_top_le_of_forall_mem_span_fourier {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {a : AddCircle T → ℂ} {C : ℝ≥0∞}
     (h : ∀ q ∈ span ℂ (range (AddCircle.fourier (T := T))),
@@ -79,8 +82,8 @@ theorem eLpNorm_top_le_of_forall_mem_span_fourier {p : ℝ≥0∞} [Fact (1 ≤ 
     eLpNorm_congr_ae (Filter.EventuallyEq.rfl.mul hae)]
   exact h q hq
 
-/-- The matrix coefficient `⟪e_m, e_n b⟫` of multiplication by the Fourier monomial `e_n` is the
-Fourier coefficient `b̂(m - n)`. -/
+/-- The matrix coefficient $`\langle e_m, e_n b \rangle` of multiplication by the Fourier monomial
+$`e_n` is the Fourier coefficient $`\hat{b}(m - n)`. -/
 theorem inner_fourierBasis_multiplicationOperator_fourierLp (b : Lp ℂ 2 (haarAddCircle (T := T)))
     (m n : ℤ) :
     ⟪AddCircle.fourierBasis (T := T) m,
@@ -89,8 +92,8 @@ theorem inner_fourierBasis_multiplicationOperator_fourierLp (b : Lp ℂ 2 (haarA
   rw [inner_fourierBasis_left, Lp.multiplicationOperator_apply,
     fourierCoeff_fourierLp_smul]
 
-/-- An operator on circle `L²` commuting with the bilateral shift, multiplication by `e_1`, sends
-each Fourier mode `e_n` to `e_n b`, where `b = W e_0`. -/
+/-- An operator on circle $`L^2` commuting with the bilateral shift, multiplication by $`e_1`, sends
+each Fourier mode $`e_n` to $`e_n b`, where $`b = W e_0`. -/
 theorem apply_fourierBasis_of_commute
     {W : Lp ℂ 2 (haarAddCircle (T := T)) →L[ℂ] Lp ℂ 2 (haarAddCircle (T := T))}
     (hW : Commute W (Lp.multiplicationOperator (AddCircle.fourierLp (T := T) ∞ 1))) (n : ℤ) :
@@ -128,8 +131,8 @@ theorem apply_fourierBasis_of_commute
       _ = U (AddCircle.fourierLp (T := T) ∞ (-n - 1) • W (AddCircle.fourierBasis 0)) := by
           rw [ih, hU_smul, sub_add_cancel]
 
-/-- An operator on circle `L²` commuting with the bilateral shift, multiplication by `e_1`,
-multiplies every trigonometric polynomial `q` by `b = W e_0`. -/
+/-- An operator on circle $`L^2` commuting with the bilateral shift, multiplication by $`e_1`,
+multiplies every trigonometric polynomial {lean}`q` by $`b = W e_0`. -/
 theorem coeFn_apply_toLp_of_commute
     {W : Lp ℂ 2 (haarAddCircle (T := T)) →L[ℂ] Lp ℂ 2 (haarAddCircle (T := T))}
     (hW : Commute W (Lp.multiplicationOperator (AddCircle.fourierLp (T := T) ∞ 1)))
@@ -162,8 +165,8 @@ theorem coeFn_apply_toLp_of_commute
     rw [h, Pi.smul_apply, hqx]
     simp only [Pi.mul_apply, smul_apply, smul_eq_mul, mul_left_comm]
 
-/-- **Commutant of the bilateral shift.** A bounded operator on circle `L²` commutes with the
-bilateral shift, multiplication by the Fourier monomial `e_1`, if and only if it is
+/-- *Commutant of the bilateral shift.* A bounded operator on circle $`L^2` commutes with the
+bilateral shift, multiplication by the Fourier monomial $`e_1`, if and only if it is
 multiplication by an essentially bounded symbol. -/
 theorem commute_multiplicationOperator_fourierLp_one_iff
     {W : Lp ℂ 2 (haarAddCircle (T := T)) →L[ℂ] Lp ℂ 2 (haarAddCircle (T := T))} :

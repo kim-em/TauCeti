@@ -19,6 +19,8 @@ import TauCeti.Analysis.Fourier.Mollifier
 import TauCeti.MeasureTheory.Covering.DensityTheorem
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # The symbol norm is bounded by the Fourier multiplier norm
 
@@ -35,7 +37,7 @@ nonseparable Banach spaces. Every positive exponent, including infinity, is allo
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

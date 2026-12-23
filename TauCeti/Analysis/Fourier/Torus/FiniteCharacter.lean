@@ -11,44 +11,52 @@ public import Mathlib.LinearAlgebra.Matrix.Basis
 public import TauCeti.Topology.Algebra.Module.Matrix
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite characters on the unit torus
 
-Let `X` be a lattice, that is, a free abelian group with a finite basis `b : Basis d ℤ X`. A
-finite character is an element `f = ∑_μ m_μ e^μ` of the group algebra `R[X]`, such as the formal
-character of a finite-dimensional representation, whose coefficient `m_μ` is the multiplicity
-of the weight `μ`. The basis identifies `X` with `ℤ^d`, and so the weight `μ` with the Fourier
-monomial `mFourier (b.repr μ)` on the unit torus `UnitAddTorus d = (ℝ / ℤ)^d`. Sending
-`e^μ` to it turns a finite character into the continuous function
+Let $`X` be a lattice, that is, a free abelian group with a finite basis
+$`b : \operatorname{Basis}(d, \mathbb{Z}, X)`. A finite character is an element
+$`f = \sum_{\mu} m_{\mu} e^{\mu}` of the group algebra $`R[X]`, such as the formal character of a
+finite-dimensional representation, whose coefficient $`m_{\mu}` is the multiplicity of the weight
+$`\mu`. The basis identifies $`X` with $`\mathbb{Z}^d`, and so the weight $`\mu` with the Fourier
+monomial $`\operatorname{mFourier}(\operatorname{repr}_b(\mu))` on the unit torus
+$`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d`. Sending $`e^{\mu}` to it turns a
+finite character into the continuous function
 
-`χ_f(θ) = ∑_μ m_μ exp (2πi ⟨b.repr μ, θ⟩)`
+$`\chi_f(\theta) = \sum_{\mu} m_{\mu} \exp(2\pi i \langle \operatorname{repr}_b(\mu), \theta \rangle)`
 
-on the torus (`Module.Basis.torusEval_coe_apply`). This is `Module.Basis.torusEval`, an
-algebra homomorphism: addition and multiplication of finite characters become pointwise
-addition and multiplication of functions, and the zero weight becomes the constant function
-`1`. Its values are continuous at every point of the torus, being finite sums of continuous
-monomials.
+on the torus ({forward}`Module.Basis.torusEval_coe_apply`). This is
+{forward}`Module.Basis.torusEval`, an algebra homomorphism: addition and multiplication of finite
+characters become pointwise addition and multiplication of functions, and the zero weight becomes
+the constant function $`1`. Its values are continuous at every point of the torus, being finite sums
+of continuous monomials.
 
-By orthonormality of the monomials, the `n`-th Fourier coefficient of `χ_f` is the image in `ℂ`
-of the multiplicity of the weight with coordinates `n` (`Module.Basis.mFourierCoeff_torusEval`).
-So when `algebraMap R ℂ` is injective, for instance for `R = ℤ`, a finite character is recovered
-from its function on the torus (`Module.Basis.torusEval_injective`).
-Changing the lattice basis composes this function with the map of tori induced by the transpose
-of the change-of-basis matrix (`Module.Basis.torusEval_eq_comp_smulVecHom`); since each basis reads
-off the multiplicity of `μ` at the coordinates of `μ`, the Fourier coefficients of a weight do
-not depend on the basis.
+By orthonormality of the monomials, the $`n`-th Fourier coefficient of $`\chi_f` is the image in
+$`\mathbb{C}` of the multiplicity of the weight with coordinates $`n`
+({forward}`Module.Basis.mFourierCoeff_torusEval`). So when
+$`\operatorname{algebraMap}(R, \mathbb{C})` is injective, for instance for $`R = \mathbb{Z}`, a
+finite character is recovered from its function on the torus
+({forward}`Module.Basis.torusEval_injective`). Changing the lattice basis composes this function
+with the map of tori induced by the transpose of the change-of-basis matrix
+({forward}`Module.Basis.torusEval_eq_comp_smulVecHom`); since each basis reads off the multiplicity
+of $`\mu` at the coordinates of $`\mu`, the Fourier coefficients of a weight do not depend on the
+basis.
 
 ## Main definitions
 
-* `Module.Basis.torusEval`: the evaluation of finite characters on the unit torus.
+* {forward}`Module.Basis.torusEval`: the evaluation of finite characters on the unit torus.
 
 ## Main results
 
-* `Module.Basis.torusEval_single`: `e^μ` evaluates to the monomial at the coordinates of `μ`.
-* `Module.Basis.mFourierCoeff_torusEval`: the Fourier coefficients of `χ_f` are the images in
-  `ℂ` of the coefficients of `f`.
-* `Module.Basis.torusEval_eq_comp_smulVecHom`: the change of lattice basis.
+* {forward}`Module.Basis.torusEval_single`: $`e^{\mu}` evaluates to the monomial at the coordinates
+  of $`\mu`.
+* {forward}`Module.Basis.mFourierCoeff_torusEval`: the Fourier coefficients of $`\chi_f` are the
+  images in $`\mathbb{C}` of the coefficients of $`f`.
+* {forward}`Module.Basis.torusEval_eq_comp_smulVecHom`: the change of lattice basis.
 -/
 
 public section
@@ -62,8 +70,8 @@ namespace Module.Basis
 variable {d d' X R : Type*} [Fintype d] [Fintype d'] [AddCommGroup X]
   [CommSemiring R] [Algebra R ℂ]
 
-/-- The Fourier monomials indexed by the coordinates in the basis `b`, as a monoid homomorphism
-from `Multiplicative X`. -/
+/-- The Fourier monomials indexed by the coordinates in the basis {lean}`b`, as a monoid
+homomorphism from {lean}`Multiplicative X`. -/
 private def torusMonoidHom (b : Basis d ℤ X) : Multiplicative X →* C(UnitAddTorus d, ℂ) where
   toFun μ := mFourier (b.repr μ.toAdd)
   map_one' := by simp [mFourier_zero]
@@ -72,34 +80,39 @@ private def torusMonoidHom (b : Basis d ℤ X) : Multiplicative X →* C(UnitAdd
     simp [mFourier_add]
 
 /-- The evaluation of finite characters on the unit torus: for a lattice basis
-`b : Basis d ℤ X`, the algebra homomorphism `R[X] → C((ℝ / ℤ)^d, ℂ)` sending `e^μ` to the
-Fourier monomial `mFourier (b.repr μ)`, so that `∑_μ m_μ e^μ` becomes the function
-`θ ↦ ∑_μ m_μ exp (2πi ⟨b.repr μ, θ⟩)`. -/
+{lean}`b : Basis d ℤ X`, the algebra homomorphism
+$`R[X] \to C((\mathbb{R} / \mathbb{Z})^d, \mathbb{C})` sending $`e^{\mu}` to the Fourier monomial
+$`\operatorname{mFourier}(\operatorname{repr}_b(\mu))`, so that $`\sum_{\mu} m_{\mu} e^{\mu}`
+becomes the function
+$`\theta \mapsto \sum_{\mu} m_{\mu} \exp(2\pi i \langle \operatorname{repr}_b(\mu), \theta \rangle)`.
+-/
 def torusEval (b : Basis d ℤ X) : AddMonoidAlgebra R X →ₐ[R] C(UnitAddTorus d, ℂ) :=
   AddMonoidAlgebra.lift R C(UnitAddTorus d, ℂ) X b.torusMonoidHom
 
-/-- The weight `μ` with coefficient `r` evaluates to `r` times the Fourier monomial at the
-coordinates of `μ`. -/
+/-- The weight {lean}`μ` with coefficient {lean}`r` evaluates to {lean}`r` times the Fourier
+monomial at the coordinates of {lean}`μ`. -/
 @[simp]
 theorem torusEval_single (b : Basis d ℤ X) (μ : X) (r : R) :
     b.torusEval (AddMonoidAlgebra.single μ r) = r • mFourier (b.repr μ) := by
   simp [torusEval, torusMonoidHom]
 
-/-- The value of the evaluation of `f = ∑_μ m_μ e^μ` at a point `z` of the torus is
-`∑_μ m_μ mFourier (b.repr μ) z`. -/
+/-- The value of the evaluation of $`f = \sum_{\mu} m_{\mu} e^{\mu}` at a point {lean}`z` of the
+torus is $`\sum_{\mu} m_{\mu} \operatorname{mFourier}(\operatorname{repr}_b(\mu))(z)`. -/
 theorem torusEval_apply (b : Basis d ℤ X) (f : AddMonoidAlgebra R X) (z : UnitAddTorus d) :
     b.torusEval f z = f.coeff.sum fun μ r ↦ algebraMap R ℂ r * mFourier (b.repr μ) z := by
   simp [torusEval, torusMonoidHom, AddMonoidAlgebra.lift_apply, Finsupp.sum, Algebra.smul_def]
 
-/-- **The finite character on the torus.** At the image of `x : d → ℝ`, the evaluation of
-`f = ∑_μ m_μ e^μ` is `∑_μ m_μ exp (2πi ∑ i, (b.repr μ i) * x i)`. -/
+/-- *The finite character on the torus.* At the image of $`x : d \to \mathbb{R}`, the evaluation of
+$`f = \sum_{\mu} m_{\mu} e^{\mu}` is
+$`\sum_{\mu} m_{\mu} \exp\left(2\pi i \sum_{i} \operatorname{repr}_b(\mu)(i) \cdot x(i)\right)`. -/
 theorem torusEval_coe_apply (b : Basis d ℤ X) (f : AddMonoidAlgebra R X) (x : d → ℝ) :
     b.torusEval f (fun i ↦ (x i : UnitAddCircle)) = f.coeff.sum fun μ r ↦
       algebraMap R ℂ r * cexp (2 * π * I * ∑ i, (b.repr μ i : ℂ) * x i) := by
   simp [torusEval_apply, TauCeti.UnitAddTorus.mFourier_coe_apply]
 
-/-- The Fourier coefficient of the evaluation of `f` at the coordinates of a weight `μ` is the
-image in `ℂ` of the multiplicity of `μ` in `f`, whichever lattice basis is used. -/
+/-- The Fourier coefficient of the evaluation of {lean}`f` at the coordinates of a weight {lean}`μ`
+is the image in $`\mathbb{C}` of the multiplicity of {lean}`μ` in {lean}`f`, whichever lattice basis
+is used. -/
 @[simp↓ high]
 theorem mFourierCoeff_torusEval_repr (b : Basis d ℤ X) (f : AddMonoidAlgebra R X) (μ : X) :
     mFourierCoeff (b.torusEval f) (b.repr μ) = algebraMap R ℂ (f.coeff μ) := by
@@ -117,9 +130,9 @@ theorem mFourierCoeff_torusEval_repr (b : Basis d ℤ X) (f : AddMonoidAlgebra R
       simp
     · simp [h, b.repr.injective.ne h]
 
-/-- **Fourier coefficients of a finite character.** The `n`-th Fourier coefficient of the
-evaluation of `f` on the torus is the image in `ℂ` of the coefficient of `f` at the weight with
-coordinates `n`. -/
+/-- *Fourier coefficients of a finite character.* The {lean}`n`-th Fourier coefficient of the
+evaluation of {lean}`f` on the torus is the image in $`\mathbb{C}` of the coefficient of {lean}`f`
+at the weight with coordinates {lean}`n`. -/
 @[simp↓]
 theorem mFourierCoeff_torusEval (b : Basis d ℤ X) (f : AddMonoidAlgebra R X) (n : d → ℤ) :
     mFourierCoeff (b.torusEval f) n = algebraMap R ℂ (f.coeff (b.equivFun.symm n)) := by
@@ -127,16 +140,16 @@ theorem mFourierCoeff_torusEval (b : Basis d ℤ X) (f : AddMonoidAlgebra R X) (
     ← equivFun_apply, LinearEquiv.symm_apply_apply]
 
 /-- A finite character is determined by its function on the torus, when the coefficient ring
-embeds in `ℂ`. -/
+embeds in $`\mathbb{C}`. -/
 theorem torusEval_injective (b : Basis d ℤ X) (hR : Function.Injective (algebraMap R ℂ)) :
     Function.Injective (b.torusEval (R := R)) := fun f g h ↦ by
   ext μ
   apply hR
   rw [← mFourierCoeff_torusEval_repr b f μ, h, mFourierCoeff_torusEval_repr]
 
-/-- **Change of lattice basis.** Evaluating a finite character with the basis `b'` is evaluating
-it with the basis `b` and composing with the map of tori induced by the transpose of the
-change-of-basis matrix `b'.toMatrix b`. -/
+/-- *Change of lattice basis.* Evaluating a finite character with the basis {lean}`b'` is evaluating
+it with the basis {lean}`b` and composing with the map of tori induced by the transpose of the
+change-of-basis matrix {lean}`b'.toMatrix b`. -/
 theorem torusEval_eq_comp_smulVecHom (b : Basis d ℤ X) (b' : Basis d' ℤ X)
     (f : AddMonoidAlgebra R X) :
     b'.torusEval f = (b.torusEval f).comp

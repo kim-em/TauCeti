@@ -16,19 +16,22 @@ import TauCeti.Analysis.Distribution.TestFunction.Schwartz
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Distribution.TestFunction.Lp
 
+set_option doc.verso true
+
 /-!
 # Weak second derivatives from bounded Hessian multipliers
 
 A bounded realization of the Hessian symbol sends the distributional Laplacian of an
-`Lᵖ` function to its second directional derivative. Smooth compactly supported graph
+$`L^p` function to its second directional derivative. Smooth compactly supported graph
 approximation makes this identification without assuming that any first derivative exists.
 The estimate retains the multiplier constant and uses the existing iterated weak-derivative API.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Proposition 5.5.4 and Lemma 5.5.5.
-* The same authors, [Erratum to Lemma 5.5.5](https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf).
+* The same authors, [Erratum to Lemma
+  5.5.5](https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf).
 -/
 
 public noncomputable section
@@ -74,7 +77,7 @@ variable {E X : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- A bounded Hessian multiplier applied to a weak Laplacian is the weak second directional
-derivative. Neither intermediate first derivative is assumed to belong to `Lᵖ`. -/
+derivative. Neither intermediate first derivative is assumed to belong to $`L^p`. -/
 theorem hasWeakIteratedLineDerivOn_of_hessianSymbol
     (hp : p ≠ ∞) (v w : E)
     (T : Lp X p (volume : Measure E) →L[ℂ] Lp X p (volume : Measure E))
@@ -126,8 +129,8 @@ theorem hasWeakIteratedLineDerivOn_of_hessianSymbol
   simpa only [P, Set.mem_ofPred_eq, L, TestFunction.lpPairingCLM_apply,
     ContinuousLinearMap.lsmul_apply] using h
 
-/-- A finite Hessian multiplier bound gives an `Lᵖ` weak second directional derivative of
-every function whose weak Laplacian belongs to `Lᵖ`, with the same bound. -/
+/-- A finite Hessian multiplier bound gives an $`L^p` weak second directional derivative of
+every function whose weak Laplacian belongs to $`L^p`, with the same bound. -/
 theorem FourierMultiplierBound.exists_hasWeakIteratedLineDerivOn_of_mem_graph_weakLaplacianLp
     (hp : p ≠ ∞) {v w : E} {C : ℝ≥0}
     (h : FourierMultiplierBound p

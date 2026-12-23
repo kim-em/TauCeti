@@ -9,32 +9,38 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.Analysis.Fourier.Inversion
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.FourierCharDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms with an integrable first moment
 
-On a finite-dimensional real inner-product space, let `g` be a function, with values in a complex
-normed space, whose first moment `ξ ↦ ‖ξ‖ ‖g ξ‖` is integrable.
+On a finite-dimensional real inner-product space, let $`g` be a function, with values in a complex
+normed space, whose first moment $`\xi \mapsto \|\xi\| \|g \xi\|` is integrable.
 
-* The inverse Fourier integral `𝓕⁻ g` changes by at most `2π ‖x - y‖ ∫ ‖ξ‖ ‖g ξ‖` between `x`
-  and `y`, since the phase `ξ ↦ 𝐞 ⟪ξ, x⟫` changes by at most `2π ‖ξ‖ ‖x - y‖`. When `g` is not
-  integrable both sides are still meaningful: `𝓕⁻ g = 0`.
-* If `g = 𝓕 f` is a Fourier transform, then `g` is integrable: `𝓕 f` is bounded by `∫ ‖f‖`,
-  hence integrable on the closed unit ball, and outside it `‖𝓕 f ξ‖ ≤ ‖ξ‖ ‖𝓕 f ξ‖`. So the
-  Fourier inversion formula `𝓕⁻ (𝓕 f) = f` holds for every continuous integrable `f` whose
-  Fourier transform has an integrable first moment.
+* The inverse Fourier integral $`\mathcal{F}^- g` changes by at most
+  $`2\pi \|x - y\| \int \|\xi\| \|g(\xi)\|` between $`x` and $`y`, since the phase
+  $`\xi \mapsto \mathbf{e}(\langle \xi, x \rangle)` changes by at most $`2\pi \|\xi\| \|x - y\|`.
+  When $`g` is not integrable both sides are still meaningful: $`\mathcal{F}^- g = 0`.
+* If $`g = \mathcal{F} f` is a Fourier transform, then $`g` is integrable: $`\mathcal{F} f` is
+  bounded by $`\int \|f\|`, hence integrable on the closed unit ball, and outside it
+  $`\|\mathcal{F} f \xi\| \le \|\xi\| \|\mathcal{F} f \xi\|`. So the Fourier inversion formula
+  $`\mathcal{F}^- (\mathcal{F} f) = f` holds for every continuous integrable $`f` whose Fourier
+  transform has an integrable first moment.
 
 These are the analytic inputs of Barron's approximation bounds: see A. R. Barron, *Universal
 approximation bounds for superpositions of a sigmoidal function*, IEEE Trans. Inform. Theory 39
-(1993), 930–945, and M. Telgarsky, *Deep learning theory lecture notes* (2021), §3.
+(1993), 930–945, and M. Telgarsky, _Deep learning theory lecture notes_ (2021), §3.
 
 ## Main results
 
-* `Real.integrable_fourier_of_integrable_norm_mul`: `𝓕 f` is integrable when its first moment is.
-* `Continuous.fourierInv_fourier_eq_of_integrable_norm_mul`: Fourier inversion for a continuous
-  integrable function whose Fourier transform has an integrable first moment.
-* `Real.norm_fourierInv_sub_fourierInv_le`:
-  `‖𝓕⁻ g x - 𝓕⁻ g y‖ ≤ 2π ‖x - y‖ ∫ ‖ξ‖ ‖g ξ‖`.
+* {forward}`Real.integrable_fourier_of_integrable_norm_mul`: $`\mathcal{F} f` is integrable when its
+  first moment is.
+* {forward}`Continuous.fourierInv_fourier_eq_of_integrable_norm_mul`: Fourier inversion for a
+  continuous integrable function whose Fourier transform has an integrable first moment.
+* {forward}`Real.norm_fourierInv_sub_fourierInv_le`:
+  $`\|\mathcal{F}^- g(x) - \mathcal{F}^- g(y)\| \le 2\pi \|x - y\| \int \|\xi\| \|g(\xi)\|`.
 -/
 
 public section
@@ -47,9 +53,9 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 
 namespace Real
 
-/-- If the first moment `ξ ↦ ‖ξ‖ ‖𝓕 f ξ‖` of a Fourier transform is integrable, then so is
-`𝓕 f`: it is bounded by `∫ ‖f‖`, hence integrable on the closed unit ball, and outside the
-ball `‖𝓕 f ξ‖ ≤ ‖ξ‖ ‖𝓕 f ξ‖`. -/
+/-- If the first moment $`\xi \mapsto \|\xi\| \|\mathcal{F} f \xi\|` of a Fourier transform is
+integrable, then so is {lean}`𝓕 f`: it is bounded by $`\int \|f\|`, hence integrable on the closed
+unit ball, and outside the ball $`\|\mathcal{F} f \xi\| \le \|\xi\| \|\mathcal{F} f \xi\|`. -/
 theorem integrable_fourier_of_integrable_norm_mul {f : V → E}
     (hf : Integrable fun ξ ↦ ‖ξ‖ * ‖𝓕 f ξ‖) : Integrable (𝓕 f) := by
   by_cases hfi : Integrable f
@@ -67,9 +73,10 @@ theorem integrable_fourier_of_integrable_norm_mul {f : V → E}
   · rw [Set.indicator_of_notMem (by simpa using hξ), zero_add]
     exact le_mul_of_one_le_left (norm_nonneg _) (not_le.1 hξ).le
 
-/-- The inverse Fourier integral of a function `g` with integrable first moment
-`ξ ↦ ‖ξ‖ ‖g ξ‖` satisfies `‖𝓕⁻ g x - 𝓕⁻ g y‖ ≤ 2π ‖x - y‖ ∫ ‖ξ‖ ‖g ξ‖`. (If `g` itself is not
-integrable, then `𝓕⁻ g = 0` and the bound is trivial.) -/
+/-- The inverse Fourier integral of a function {lean}`g` with integrable first moment
+$`\xi \mapsto \|\xi\| \|g \xi\|` satisfies
+$`\|\mathcal{F}^- g(x) - \mathcal{F}^- g(y)\| \le 2\pi \|x - y\| \int \|\xi\| \|g(\xi)\|`. (If
+{lean}`g` itself is not integrable, then $`\mathcal{F}^- g = 0` and the bound is trivial.) -/
 theorem norm_fourierInv_sub_fourierInv_le {g : V → E} (hg : Integrable fun ξ ↦ ‖ξ‖ * ‖g ξ‖)
     (x y : V) : ‖𝓕⁻ g x - 𝓕⁻ g y‖ ≤ 2 * π * ‖x - y‖ * ∫ ξ, ‖ξ‖ * ‖g ξ‖ := by
   by_cases hgi : Integrable g
@@ -85,8 +92,9 @@ theorem norm_fourierInv_sub_fourierInv_le {g : V → E} (hg : Integrable fun ξ 
 
 end Real
 
-/-- **Fourier inversion** for a continuous integrable function whose Fourier transform has an
-integrable first moment `ξ ↦ ‖ξ‖ ‖𝓕 f ξ‖`: then `𝓕 f` is integrable, and `𝓕⁻ (𝓕 f) = f`. -/
+/-- *Fourier inversion* for a continuous integrable function whose Fourier transform has an
+integrable first moment $`\xi \mapsto \|\xi\| \|\mathcal{F} f \xi\|`: then {lean}`𝓕 f` is
+integrable, and {lean}`𝓕⁻ (𝓕 f) = f`. -/
 theorem Continuous.fourierInv_fourier_eq_of_integrable_norm_mul [CompleteSpace E] {f : V → E}
     (h : Continuous f) (hf : Integrable f) (hF : Integrable fun ξ ↦ ‖ξ‖ * ‖𝓕 f ξ‖) :
     𝓕⁻ (𝓕 f) = f :=

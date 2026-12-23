@@ -12,40 +12,50 @@ public import TauCeti.Algebra.Group.AddSubgroup.CharacterAnnihilator
 import TauCeti.Analysis.Fourier.CharacterAnnihilator
 import TauCeti.MeasureTheory.Group.Coset.Average
 import TauCeti.MeasureTheory.Group.OpenSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of a character of a quadratic map over growing subgroups
 
-Let `ψ : AddChar R Circle`, let `Q : QuadraticMap R V R` with polar form
-`B = QuadraticMap.polarBilin Q`, so that `Q (v + m) = Q v + Q m + B v m`, and let `μ` be a
-translation-invariant measure on `V`. This file shows that the integral of `ψ ∘ Q` over a
-subgroup `L` stops changing once `L` contains the character annihilator of a subgroup `M` on
-which `ψ ∘ Q` is trivial.
+Let $`\psi`, an additive character {name}`AddChar` from $`R` to {name}`Circle`, let
+$`Q : \operatorname{QuadraticMap}(R, V, R)` with polar form $`B`, given by
+{name}`QuadraticMap.polarBilin` applied to $`Q`, so that $`Q(v + m) = Q(v) + Q(m) + B(v, m)`, and
+let $`\mu` be a translation-invariant measure on $`V`. This file shows that the integral of
+$`\psi \circ Q` over a subgroup $`L` stops changing once $`L` contains the character annihilator of
+a subgroup $`M` on which $`\psi \circ Q` is trivial.
 
-The reason is that on a coset `v + M` the phase is `ψ (Q (v + m)) = ψ (Q v) ψ (B v m)`, and the
-character `m ↦ ψ (B v m)` of `M` is nontrivial, so has integral zero over `M`, as soon as `v` lies
-outside the annihilator `M⊥ = {w | ψ (B m w) = 1 for all m ∈ M}`. Averaging over `M` therefore
-kills the integral of `ψ ∘ Q` over `L₂ \ L₁` whenever `M ≤ L₁ ≤ L₂` and `M⊥ ≤ L₁`.
+The reason is that on a coset $`v + M` the phase is $`\psi(Q(v + m)) = \psi(Q(v))\,\psi(B(v, m))`,
+and the character $`m \mapsto \psi(B(v, m))` of $`M` is nontrivial, so has integral zero over $`M`,
+as soon as $`v` lies outside the annihilator
+$`M\bot = \{w \mid \psi(B(m, w)) = 1 \text{ for all } m \in M\}`. Averaging over $`M` therefore
+kills the integral of $`\psi \circ Q` over $`L_2 \setminus L_1` whenever $`M \le L_1 \le L_2` and
+$`M\bot \le L_1`.
 
 Over a nonarchimedean local field this is the stabilization of the quadratic Gauss integrals
-`∫_L ψ (Q x) dx` for large lattices `L`, whose limit defines the Weil index of `Q`
-(`TauCeti/NumberTheory/LocalField/AddChar/WeilIndex.lean`). No topology, nondegeneracy or Haar
-normalization is assumed here beyond what each statement uses.
+$`\int_L \psi(Q(x))\,dx` for large lattices $`L`, whose limit defines the Weil index of $`Q`
+({module -checked}`TauCeti.NumberTheory.LocalField.AddChar.WeilIndex`). No topology, nondegeneracy
+or Haar normalization is assumed here beyond what each statement uses.
 
 ## Main results
 
-* `QuadraticMap.le_characterAnnihilator_polarBilin`: `L ≤ L⊥` when `ψ ∘ Q` is trivial on `L`.
-* `QuadraticMap.char_apply_add_of_mem_characterAnnihilator`: `ψ ∘ Q` is invariant under `L` on `L⊥`
-  when it is trivial on `L`.
-* `QuadraticMap.setIntegral_char_polar_eq_zero`: `∫_M ψ (B v m) dm = 0` for `v ∉ M⊥`.
-* `QuadraticMap.setIntegral_char_polar_eq_indicator`: `∫_M ψ (B v m) dm` is `vol M` for `v ∈ M⊥`
-  and `0` otherwise.
-* `QuadraticMap.setIntegral_char_add_eq_zero`: `∫_{v + M} ψ ∘ Q = 0` for `v ∉ M⊥` when `ψ ∘ Q`
-  is trivial on `M`.
-* `QuadraticMap.setIntegral_char_eq_of_le`: `∫_{L₂} ψ ∘ Q = ∫_{L₁} ψ ∘ Q` for `M ≤ L₁ ≤ L₂`
-  with `ψ ∘ Q = 1` on `M` and `M⊥ ≤ L₁`.
-* `QuadraticMap.normSq_setIntegral_char_eq`: `|∫_L ψ ∘ Q|² = vol L · vol L⊥` when `L⊥ ≤ L` and
-  `ψ ∘ Q = 1` on `L⊥`.
+* {forward}`QuadraticMap.le_characterAnnihilator_polarBilin`: $`L \le L\bot` when $`\psi \circ Q` is
+  trivial on $`L`.
+* {forward}`QuadraticMap.char_apply_add_of_mem_characterAnnihilator`: $`\psi \circ Q` is invariant
+  under $`L` on $`L\bot` when it is trivial on $`L`.
+* {forward}`QuadraticMap.setIntegral_char_polar_eq_zero`: $`\int_M \psi(B(v, m))\,dm = 0` for
+  $`v \notin M\bot`.
+* {forward}`QuadraticMap.setIntegral_char_polar_eq_indicator`: $`\int_M \psi(B(v, m))\,dm` is
+  $`\operatorname{vol} M` for $`v \in M\bot` and $`0` otherwise.
+* {forward}`QuadraticMap.setIntegral_char_add_eq_zero`: $`\int_{v + M} \psi \circ Q = 0` for
+  $`v \notin M\bot` when $`\psi \circ Q` is trivial on $`M`.
+* {forward}`QuadraticMap.setIntegral_char_eq_of_le`:
+  $`\int_{L_2} \psi \circ Q = \int_{L_1} \psi \circ Q` for $`M \le L_1 \le L_2` with
+  $`\psi \circ Q = 1` on $`M` and $`M\bot \le L_1`.
+* {forward}`QuadraticMap.normSq_setIntegral_char_eq`:
+  $`\left|\int_L \psi \circ Q\right|^2 = \operatorname{vol} L \cdot \operatorname{vol} L\bot` when
+  $`L\bot \le L` and $`\psi \circ Q = 1` on $`L\bot`.
 
 -/
 
@@ -61,14 +71,15 @@ section CommGroup
 variable {R V M : Type*} [CommRing R] [AddCommGroup V] [Module R V] [CommGroup M]
   {ψ : AddChar R M} {Q : QuadraticMap R V R} {L : AddSubgroup V}
 
-/-- If `ψ ∘ Q` is trivial on a subgroup `L`, then `L` lies in its annihilator for `ψ ∘ B_Q`. -/
+/-- If $`\psi \circ Q` is trivial on a subgroup {lean}`L`, then {lean}`L` lies in its annihilator
+for $`\psi \circ B_Q`. -/
 theorem le_characterAnnihilator_polarBilin (hQL : ∀ x ∈ L, ψ (Q x) = 1) :
     L ≤ L.characterAnnihilator ψ (polarBilin Q) := fun x hx ↦ by
   refine AddSubgroup.mem_characterAnnihilator.mpr fun u hu ↦ ?_
   simp [polar, AddChar.map_sub_eq_div, hQL _ (L.add_mem hu hx), hQL u hu, hQL x hx]
 
-/-- If `ψ ∘ Q` is trivial on a subgroup `L`, then on the annihilator of `L` for the polar form,
-`ψ ∘ Q` is invariant under translation by `L`. -/
+/-- If $`\psi \circ Q` is trivial on a subgroup {lean}`L`, then on the annihilator of {lean}`L` for
+the polar form, $`\psi \circ Q` is invariant under translation by {lean}`L`. -/
 theorem char_apply_add_of_mem_characterAnnihilator (hQL : ∀ l ∈ L, ψ (Q l) = 1) {x l : V}
     (hx : x ∈ L.characterAnnihilator ψ (polarBilin Q)) (hl : l ∈ L) :
     ψ (Q (x + l)) = ψ (Q x) := by
@@ -82,7 +93,8 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [MeasurableSpa
   (ψ : AddChar R Circle) (Q : QuadraticMap R V R) (μ : Measure V)
 
 omit [MeasurableSpace V] in
-/-- The character of a quadratic map at a sum: `ψ (Q (v + m)) = ψ (Q v) ψ (Q m) ψ (B v m)`. -/
+/-- The character of a quadratic map at a sum:
+$`\psi(Q(v + m)) = \psi(Q(v))\,\psi(Q(m))\,\psi(B(v, m))`. -/
 theorem char_apply_add (v m : V) :
     (ψ (Q (v + m)) : ℂ) = ψ (Q v) * ψ (Q m) * ψ (polar Q v m) := by
   have h : Q (v + m) = Q v + Q m + polar Q v m := by rw [polar]; ring
@@ -92,8 +104,9 @@ theorem char_apply_add (v m : V) :
 
 variable [MeasurableAdd V] [μ.IsAddRightInvariant]
 
-/-- The character `m ↦ ψ (B v m)` of `M` integrates over `M` to the volume of `M` when `v` lies in
-the annihilator of `M` for the polar form of `Q`, and to zero otherwise. -/
+/-- The character $`m \mapsto \psi(B(v, m))` of {lean}`M` integrates over {lean}`M` to the volume of
+{lean}`M` when {lean}`v` lies in the annihilator of {lean}`M` for the polar form of {lean}`Q`, and
+to zero otherwise. -/
 theorem setIntegral_char_polar_eq_indicator {M : AddSubgroup V} (hM : MeasurableSet (M : Set V))
     (v : V) :
     ∫ m in M, (ψ (polar Q v m) : ℂ) ∂μ =
@@ -114,15 +127,16 @@ theorem setIntegral_char_polar_eq_indicator {M : AddSubgroup V} (hM : Measurable
     · rw [indicator_of_mem hv, indicator_of_mem (hneg.mpr hv), Complex.real_smul, mul_one]
     · rw [indicator_of_notMem hv, indicator_of_notMem (hneg.not.mpr hv)]
 
-/-- **A nontrivial character integrates to zero.** If `v` lies outside the annihilator of `M`
-for the polar form of `Q`, the character `m ↦ ψ (B v m)` of `M` has integral zero over `M`. -/
+/-- *A nontrivial character integrates to zero.* If {lean}`v` lies outside the annihilator of
+{lean}`M` for the polar form of {lean}`Q`, the character $`m \mapsto \psi(B(v, m))` of {lean}`M` has
+integral zero over {lean}`M`. -/
 theorem setIntegral_char_polar_eq_zero {M : AddSubgroup V} (hM : MeasurableSet (M : Set V))
     {v : V} (hv : v ∉ M.characterAnnihilator ψ (polarBilin Q)) :
     ∫ m in M, (ψ (polar Q v m) : ℂ) ∂μ = 0 := by
   rw [setIntegral_char_polar_eq_indicator ψ Q μ hM, indicator_of_notMem hv]
 
-/-- On a coset `v + M` with `v` outside the annihilator of `M`, `ψ ∘ Q` has integral zero when
-it is trivial on `M`. -/
+/-- On a coset $`v + M` with {lean}`v` outside the annihilator of {lean}`M`, $`\psi \circ Q` has
+integral zero when it is trivial on {lean}`M`. -/
 theorem setIntegral_char_add_eq_zero {M : AddSubgroup V} (hM : MeasurableSet (M : Set V))
     (hQM : ∀ m ∈ M, ψ (Q m) = 1) {v : V} (hv : v ∉ M.characterAnnihilator ψ (polarBilin Q)) :
     ∫ m in M, (ψ (Q (v + m)) : ℂ) ∂μ = 0 := by
@@ -132,10 +146,10 @@ theorem setIntegral_char_add_eq_zero {M : AddSubgroup V} (hM : MeasurableSet (M 
         simp
     _ = 0 := by rw [integral_const_mul, setIntegral_char_polar_eq_zero ψ Q μ hM hv, mul_zero]
 
-/-- **Stabilization of quadratic Gauss integrals.** Let `M ≤ L₁ ≤ L₂` be measurable subgroups with
-`ψ ∘ Q` trivial on `M`, the annihilator of `M` for the polar form contained in `L₁`, `M` of
-positive measure and `L₂` of finite measure. Then `ψ ∘ Q` has the same integral over `L₁` and
-over `L₂`. -/
+/-- *Stabilization of quadratic Gauss integrals.* Let $`M \le L_1 \le L_2` be measurable subgroups
+with $`\psi \circ Q` trivial on {lean}`M`, the annihilator of {lean}`M` for the polar form contained
+in {lean}`L₁`, {lean}`M` of positive measure and {lean}`L₂` of finite measure. Then $`\psi \circ Q`
+has the same integral over {lean}`L₁` and over {lean}`L₂`. -/
 theorem setIntegral_char_eq_of_le [MeasurableAdd₂ V] [SFinite μ] {M L₁ L₂ : AddSubgroup V}
     (hM : MeasurableSet (M : Set V)) (hL₁ : MeasurableSet (L₁ : Set V))
     (hL₂ : MeasurableSet (L₂ : Set V)) (hML₁ : M ≤ L₁) (hL₁₂ : L₁ ≤ L₂)
@@ -157,8 +171,9 @@ theorem setIntegral_char_eq_of_le [MeasurableAdd₂ V] [SFinite μ] {M L₁ L₂
 
 
 omit [μ.IsAddRightInvariant] in
-/-- **The squared integral of `ψ ∘ Q` as a double integral.** For a subgroup `L` of finite measure,
-`|∫_L ψ (Q x) dx|² = ∫_L ψ (Q z) ∫_L ψ (B z y) dy dz`. -/
+/-- *The squared integral of $`\psi \circ Q` as a double integral.* For a subgroup {lean}`L` of
+finite measure,
+$`\left|\int_L \psi(Q(x))\,dx\right|^2 = \int_L \psi(Q(z)) \int_L \psi(B(z, y))\,dy\,dz`. -/
 private theorem normSq_setIntegral_char_eq_setIntegral [MeasurableAdd₂ V] [μ.IsAddLeftInvariant]
     {L : AddSubgroup V} (hL : MeasurableSet (L : Set V)) (hμL : μ L ≠ ∞)
     (hmeas : Measurable fun v ↦ (ψ (Q v) : ℂ)) :
@@ -202,9 +217,10 @@ private theorem normSq_setIntegral_char_eq_setIntegral [MeasurableAdd₂ V] [μ.
         simp only [f]
 
 omit [μ.IsAddRightInvariant] in
-/-- **The squared integral of `ψ ∘ Q` over a large subgroup.** Let `L` be a measurable subgroup of
-finite measure whose annihilator `L⊥` for the polar form of `Q` is measurable and lies in `L`, with
-`ψ ∘ Q` trivial on `L⊥`. Then `|∫_L ψ ∘ Q|² = vol L · vol L⊥`. -/
+/-- *The squared integral of $`\psi \circ Q` over a large subgroup.* Let {lean}`L` be a measurable
+subgroup of finite measure whose annihilator $`L\bot` for the polar form of {lean}`Q` is measurable
+and lies in {lean}`L`, with $`\psi \circ Q` trivial on $`L\bot`. Then
+$`\left|\int_L \psi \circ Q\right|^2 = \operatorname{vol} L \cdot \operatorname{vol} L\bot`. -/
 theorem normSq_setIntegral_char_eq [MeasurableAdd₂ V] [μ.IsAddLeftInvariant] {L : AddSubgroup V}
     (hL : MeasurableSet (L : Set V))
     (hN : MeasurableSet (L.characterAnnihilator ψ (polarBilin Q) : Set V)) (hμL : μ L ≠ ∞)

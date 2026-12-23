@@ -11,74 +11,85 @@ import TauCeti.Analysis.InnerProductSpace.ProdL2
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Topology.Algebra.Monoid
 import TauCeti.Topology.Separation.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of pullbacks of distributions
 
-Let `f` be smooth from an open set `Ω` of a finite-dimensional real inner product space into an
-open set `Ω'`, and let `k` be smooth from `Ω'` into `Ω''`. A distribution `S` on `Ω''` whose wave
-front set does not meet the normal set of `k` has a pullback `k^* S` (`Distribution.pullback`). If
-the wave front set of `S` does not meet the normal set of `k ∘ f` either, then that of `k^* S` does
-not meet the normal set of `f` (`Distribution.adjoint_fderiv_apply_ne_zero_of_comp`), and this file
-proves that the pullback is functorial:
+Let $`f` be smooth from an open set $`\Omega` of a finite-dimensional real inner product space into
+an open set $`\Omega'`, and let $`k` be smooth from $`\Omega'` into $`\Omega''`. A distribution $`S`
+on $`\Omega''` whose wave front set does not meet the normal set of $`k` has a pullback $`k^* S`
+({name}`Distribution.pullback`). If the wave front set of $`S` does not meet the normal set of
+$`k \circ f` either, then that of $`k^* S` does not meet the normal set of $`f`
+({name}`Distribution.adjoint_fderiv_apply_ne_zero_of_comp`), and this file proves that the pullback
+is functorial:
 
-`(k ∘ f)^* S = f^* (k^* S)`
+$`(k \circ f)^* S = f^* (k^* S)`
 
-(`Distribution.pullback_comp`, Hörmander I, Theorem 8.2.4). Neither map needs to be a submersion.
-When `k` is a submersion, `k^* S` is the pullback `Distribution.compCLMOfSubmersion` by integration
-over the fibres, defined for every `S`
-(`Distribution.pullback_eq_pullback_compCLMOfSubmersion`); taking for `k` a change of variables,
-the pullback does not depend on the coordinates in the target. The composition with a submersion
-in the source, `(f ∘ k)^* T = k^* (f^* T)`, is `Distribution.pullback_comp_of_surjective`.
+({forward}`Distribution.pullback_comp`, Hörmander I, Theorem 8.2.4). Neither map needs to be a
+submersion. When $`k` is a submersion, $`k^* S` is the pullback
+{name}`Distribution.compCLMOfSubmersion` by integration over the fibres, defined for every $`S`
+({forward}`Distribution.pullback_eq_pullback_compCLMOfSubmersion`); taking for $`k` a change of
+variables, the pullback does not depend on the coordinates in the target. The composition with a
+submersion in the source, $`(f \circ k)^* T = k^* (f^* T)`, is
+{name}`Distribution.pullback_comp_of_surjective`.
 
-The pullback `f^* T` is defined as the restriction `Distribution.pullbackInl` to `E × {0}` of the
-pullback of `T` along the submersion `(x, y) ↦ f x + y`. Since the pullback along a submersion
-composes with every pullback (`Distribution.pullback_comp_of_surjective`), the theorem reduces to
-the composition rule for a smooth map `F` from an open set of `E × D` and the inclusion
-`ι x = (x, 0)`, which is not a submersion:
+The pullback $`f^* T` is defined as the restriction {name}`Distribution.pullbackInl` to
+$`E \times \{0\}` of the pullback of $`T` along the submersion $`(x, y) \mapsto f x + y`. Since the
+pullback along a submersion composes with every pullback
+({name}`Distribution.pullback_comp_of_surjective`), the theorem reduces to the composition rule for
+a smooth map $`F` from an open set of $`E \times D` and the inclusion $`\iota x = (x, 0)`, which is
+not a submersion:
 
-`ι^* (F^* S) = (F ∘ ι)^* S`
+$`\iota^* (F^* S) = (F \circ \iota)^* S`
 
-(`Distribution.pullbackInl_pullback`), applied to `F (x, y) = k (f x + y)`.
+({forward}`Distribution.pullbackInl_pullback`), applied to $`F(x, y) = k(f(x) + y)`.
 
 ## The argument
 
-Both sides of `ι^* (F^* S) = (F ∘ ι)^* S` are limits of pairings with tensor products of a test
-function `ψ` and shrinking normalized bumps: `ψ ⊗ ρ_n` with bumps `ρ_n` on `D` on the left, and
-`ψ ⊗ σ_k` with bumps `σ_k` on `E'` on the right (`Distribution.tendsto_pullbackInl`). They are
-compared through the submersion `K (x, (y, z)) = F (x, y) + z` on `E × (D × E')` and the double
-sequence `a n k = K^* S (ψ ⊗ ρ_n ⊗ σ_k)`. All three pullbacks pair test functions with the smooth
-regularizations `S_k = (w ↦ S (σ_k (· - w)))` of `S`
-(`Distribution.apply_eq_integral_smul_translatePairing_comp`,
-`TestFunction.fiberIntegralCLM_apply_eq_integral`): `a n k = ∫ (ψ ⊗ ρ_n) S_k ∘ F`.
+Both sides of $`\iota^* (F^* S) = (F \circ \iota)^* S` are limits of pairings with tensor products
+of a test function $`\psi` and shrinking normalized bumps: $`\psi \otimes \rho_n` with bumps
+$`\rho_n` on $`D` on the left, and $`\psi \otimes \sigma_k` with bumps $`\sigma_k` on $`E'` on the
+right ({name}`Distribution.tendsto_pullbackInl`). They are compared through the submersion
+$`K(x, (y, z)) = F(x, y) + z` on $`E \times (D \times E')` and the double sequence
+$`a(n, k) = K^* S(\psi \otimes \rho_n \otimes \sigma_k)`. All three pullbacks pair test functions
+with the smooth regularizations $`S_k = (w \mapsto S (\sigma_k (\cdot - w)))` of $`S`
+({name}`Distribution.apply_eq_integral_smul_translatePairing_comp`,
+{name}`TestFunction.fiberIntegralCLM_apply_eq_integral`):
+$`a(n, k) = \int (\psi \otimes \rho_n)\, S_k \circ F`.
 
-* `a n k` converges jointly in `n` and `k` to the restriction of `K^* S` to `E × {0}`, because the
-  products `ρ_n ⊗ σ_k` are again shrinking normalized bumps on `D × E'`;
-* for fixed `n`, `a n k` is also the pairing of `(ψ ⊗ ρ_n) ⊗ σ_k` with the pullback of `S` along
-  `((x, y), z) ↦ F (x, y) + z`, so it tends to `F^* S (ψ ⊗ ρ_n)` as `k → ∞`, by the definition of
-  `F^* S`;
-* for fixed `k`, the pairing of `ψ ⊗ σ_k` with the pullback of `S` along `(x, z) ↦ F (x, 0) + z`
-  is `∫ ψ S_k ∘ F ∘ ι`, so `a n k` tends to it as `n → ∞`, by continuity of `S_k ∘ F`.
+* $`a(n, k)` converges jointly in $`n` and $`k` to the restriction of $`K^* S` to $`E \times \{0\}`,
+  because the products $`\rho_n \otimes \sigma_k` are again shrinking normalized bumps on
+  $`D \times E'`;
+* for fixed $`n`, $`a(n, k)` is also the pairing of $`(\psi \otimes \rho_n) \otimes \sigma_k` with
+  the pullback of $`S` along $`((x, y), z) \mapsto F (x, y) + z`, so it tends to
+  $`F^* S(\psi \otimes \rho_n)` as $`k \to \infty`, by the definition of $`F^* S`;
+* for fixed $`k`, the pairing of $`\psi \otimes \sigma_k` with the pullback of $`S` along
+  $`(x, z) \mapsto F (x, 0) + z` is $`\int \psi\, S_k \circ F \circ \iota`, so $`a(n, k)` tends to
+  it as $`n \to \infty`, by continuity of $`S_k \circ F`.
 
 In a regular space the limits of the rows and of the columns of a jointly convergent double
-sequence are the joint limit (`Filter.Tendsto.tendsto_of_forall_tendsto`), which gives the
+sequence are the joint limit ({name}`Filter.Tendsto.tendsto_of_forall_tendsto`), which gives the
 equality.
 
 ## Main results
 
-* `Distribution.pullback_comp`: `(k ∘ f)^* S = f^* (k^* S)` for smooth maps `f` and `k`.
-* `Distribution.pullbackInl_pullback`: `ι^* (F^* S) = (F ∘ ι)^* S` for a smooth map `F` on an open
-  set of `E × D`.
-* `Distribution.notMem_waveFrontSet_pullback_inl`: the hypothesis of the restriction to `E × {0}`
-  for `F^* S`.
-* `Distribution.pullback_eq_pullback_compCLMOfSubmersion`: `(k ∘ f)^* S = f^* (k^* S)` for a
-  submersion `k`, with `k^* S` given by integration over the fibres, and
-  `Distribution.adjoint_fderiv_apply_ne_zero_compCLMOfSubmersion`, the hypothesis of the pullback
-  along `f` for this `k^* S`.
+* {forward}`Distribution.pullback_comp`: $`(k \circ f)^* S = f^* (k^* S)` for smooth maps $`f` and
+  $`k`.
+* {forward}`Distribution.pullbackInl_pullback`: $`\iota^* (F^* S) = (F \circ \iota)^* S` for a
+  smooth map $`F` on an open set of $`E \times D`.
+* {forward}`Distribution.notMem_waveFrontSet_pullback_inl`: the hypothesis of the restriction to
+  $`E \times \{0\}` for $`F^* S`.
+* {forward}`Distribution.pullback_eq_pullback_compCLMOfSubmersion`: $`(k \circ f)^* S = f^* (k^* S)`
+  for a submersion $`k`, with $`k^* S` given by integration over the fibres, and
+  {forward}`Distribution.adjoint_fderiv_apply_ne_zero_compCLMOfSubmersion`, the hypothesis of the
+  pullback along $`f` for this $`k^* S`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4.
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set*, arXiv:1409.7662v2, Proposition 5.1.
@@ -93,7 +104,7 @@ open scoped Distributions ContDiff Topology Pointwise
 
 namespace Distribution
 
-/-! ### The submersion `(x, (y, z)) ↦ F (x, y) + z` -/
+/-! ### The submersion $`(x, (y, z)) \mapsto F (x, y) + z` -/
 
 section Triple
 
@@ -101,27 +112,27 @@ variable {E D E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddC
   [NormedSpace ℝ D] [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {W : Opens (WithLp 2 (E × D))} {Ω' : Opens E'} {F : WithLp 2 (E × D) → E'}
 
-/-- The projection `(x, (y, z)) ↦ (x, y)`. -/
+/-- The projection $`(x, (y, z)) \mapsto (x, y)`. -/
 private def tripleFst : WithLp 2 (E × WithLp 2 (D × E')) →L[ℝ] WithLp 2 (E × D) :=
   (prodContinuousLinearEquiv 2 ℝ E D).symm.toContinuousLinearMap ∘L
     ((fstL 2 ℝ E (WithLp 2 (D × E'))).prod (fstL 2 ℝ D E' ∘L sndL 2 ℝ E (WithLp 2 (D × E'))))
 
-/-- The values of the projection `(x, (y, z)) ↦ (x, y)`. -/
+/-- The values of the projection $`(x, (y, z)) \mapsto (x, y)`. -/
 @[simp]
 private theorem tripleFst_apply (q : WithLp 2 (E × WithLp 2 (D × E'))) :
     tripleFst q = toLp 2 (q.fst, q.snd.fst) :=
   (rfl)
 
-/-- The map `(x, (y, z)) ↦ F (x, y) + z`, a submersion because of the last variable. -/
+/-- The map $`(x, (y, z)) \mapsto F (x, y) + z`, a submersion because of the last variable. -/
 private def tripleAdd (F : WithLp 2 (E × D) → E') (q : WithLp 2 (E × WithLp 2 (D × E'))) : E' :=
   F (toLp 2 (q.fst, q.snd.fst)) + q.snd.snd
 
-/-- `(x, (y, z)) ↦ F (x, y) + z` as `F` after a projection plus a projection. -/
+/-- $`(x, (y, z)) \mapsto F (x, y) + z` as {lean}`F` after a projection plus a projection. -/
 private theorem tripleAdd_eq (F : WithLp 2 (E × D) → E') :
     tripleAdd F = F ∘ tripleFst + ⇑(sndL 2 ℝ D E' ∘L sndL 2 ℝ E (WithLp 2 (D × E'))) :=
   rfl
 
-/-- The open set `{(x, (y, z)) | (x, y) ∈ W, F (x, y) + z ∈ Ω'}`. -/
+/-- The open set $`\{(x, (y, z)) \mid (x, y) \in W,\ F(x, y) + z \in \Omega'\}`. -/
 private def tripleDomain (hF : ContinuousOn F W) (Ω' : Opens E') :
     Opens (WithLp 2 (E × WithLp 2 (D × E'))) :=
   ⟨tripleFst ⁻¹' W ∩ tripleAdd F ⁻¹' Ω', by
@@ -131,13 +142,13 @@ private def tripleDomain (hF : ContinuousOn F W) (Ω' : Opens E') :
     exact (hF.comp tripleFst.continuous.continuousOn (mapsTo_preimage _ _)).add
       (ContinuousLinearMap.continuous _).continuousOn⟩
 
-/-- Membership in `{(x, (y, z)) | (x, y) ∈ W, F (x, y) + z ∈ Ω'}`. -/
+/-- Membership in $`\{(x, (y, z)) \mid (x, y) \in W,\ F(x, y) + z \in \Omega'\}`. -/
 private theorem mem_tripleDomain {hF : ContinuousOn F W} {q : WithLp 2 (E × WithLp 2 (D × E'))} :
     q ∈ tripleDomain hF Ω' ↔
       toLp 2 (q.fst, q.snd.fst) ∈ W ∧ F (toLp 2 (q.fst, q.snd.fst)) + q.snd.snd ∈ Ω' :=
   Iff.rfl
 
-/-- The map `(x, (y, z)) ↦ F (x, y) + z` is smooth on its domain. -/
+/-- The map $`(x, (y, z)) \mapsto F (x, y) + z` is smooth on its domain. -/
 private theorem contDiffOn_tripleAdd (hF : ContDiffOn ℝ ∞ F W) :
     ContDiffOn ℝ ∞ (tripleAdd F) (tripleDomain hF.continuousOn Ω') := by
   rw [tripleAdd_eq]
@@ -145,11 +156,11 @@ private theorem contDiffOn_tripleAdd (hF : ContDiffOn ℝ ∞ F W) :
     (mapsTo_preimage _ _)).add
     (ContinuousLinearMap.contDiff _).contDiffOn).mono inter_subset_left
 
-/-- The map `(x, (y, z)) ↦ F (x, y) + z` maps its domain into `Ω'`. -/
+/-- The map $`(x, (y, z)) \mapsto F (x, y) + z` maps its domain into {lean}`Ω'`. -/
 private theorem mapsTo_tripleAdd (hF : ContinuousOn F W) :
     MapsTo (tripleAdd F) (tripleDomain hF Ω') Ω' := fun _ hq ↦ hq.2
 
-/-- The map `(x, (y, z)) ↦ F (x, y) + z` is a submersion, already in the variable `z`. -/
+/-- The map $`(x, (y, z)) \mapsto F (x, y) + z` is a submersion, already in the variable $`z`. -/
 private theorem surjective_fderiv_tripleAdd (hF : ContDiffOn ℝ ∞ F W) :
     ∀ q ∈ tripleDomain hF.continuousOn Ω', Surjective (fderiv ℝ (tripleAdd F) q) := by
   intro q hq z
@@ -172,14 +183,14 @@ section TripleMeasure
 
 variable {E D E' : Type*} [MeasurableSpace E] [MeasurableSpace D] [MeasurableSpace E']
 
-/-- The identification of `E × (D × E')` with `(E × D) × E'`. -/
+/-- The identification of $`E \times (D \times E')` with $`(E \times D) \times E'`. -/
 private def tripleEquiv : WithLp 2 (E × WithLp 2 (D × E')) ≃ᵐ WithLp 2 (E × D) × E' :=
   (((MeasurableEquiv.toLp 2 (E × WithLp 2 (D × E'))).symm.trans
     ((MeasurableEquiv.refl E).prodCongr (MeasurableEquiv.toLp 2 (D × E')).symm)).trans
     MeasurableEquiv.prodAssoc.symm).trans
     ((MeasurableEquiv.toLp 2 (E × D)).prodCongr (MeasurableEquiv.refl E'))
 
-/-- The values of the identification of `E × (D × E')` with `(E × D) × E'`. -/
+/-- The values of the identification of $`E \times (D \times E')` with $`(E \times D) \times E'`. -/
 @[simp]
 private theorem tripleEquiv_apply (q : WithLp 2 (E × WithLp 2 (D × E'))) :
     tripleEquiv q = (toLp 2 (q.fst, q.snd.fst), q.snd.snd) :=
@@ -189,7 +200,8 @@ variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ
   [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D] [BorelSpace D]
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E'] [BorelSpace E']
 
-/-- The identification of `E × (D × E')` with `(E × D) × E'` preserves volume. -/
+/-- The identification of $`E \times (D \times E')` with $`(E \times D) \times E'` preserves volume.
+-/
 private theorem measurePreserving_tripleEquiv :
     MeasurePreserving (tripleEquiv (E := E) (D := D) (E' := E')) volume (volume.prod volume) := by
   have h₁ := volume_preserving_symm_measurableEquiv_toLp_prod E (WithLp 2 (D × E'))
@@ -214,7 +226,7 @@ variable {E D E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Norm
 variable [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E']
 
-/-- The normalized bump of `σ` as a test function on the whole space. -/
+/-- The normalized bump of {lean}`σ` as a test function on the whole space. -/
 private def normedBumpTest (σ : ContDiffBump (0 : E')) : 𝓓((⊤ : Opens E'), ℝ) where
   toFun := σ.normed volume
   contDiff' := σ.contDiff_normed
@@ -222,7 +234,8 @@ private def normedBumpTest (σ : ContDiffBump (0 : E')) : 𝓓((⊤ : Opens E'),
   tsupport_subset' := subset_univ _
 
 omit [MeasurableSpace D] [BorelSpace D] [MeasurableSpace E'] [BorelSpace E'] in
-/-- The compact set `{(x, (y, z)) | x ∈ supp ψ, ‖y‖ ≤ r, ‖z‖ ≤ s}`. -/
+/-- The compact set
+$`\{(x, (y, z)) \mid x \in \operatorname{supp} \psi,\ \|y\| \le r,\ \|z\| \le s\}`. -/
 private theorem isCompact_tripleSet (ψ : 𝓓(U, ℝ)) (r s : ℝ) :
     IsCompact ((fun t : E × D × E' ↦ toLp 2 (t.1, toLp 2 t.2)) ''
       (tsupport ψ ×ˢ (closedBall (0 : D) r ×ˢ closedBall (0 : E') s))) :=
@@ -230,7 +243,8 @@ private theorem isCompact_tripleSet (ψ : 𝓓(U, ℝ)) (r s : ℝ) :
     (isCompact_closedBall _ _))).image ((prod_continuous_toLp 2 E _).comp
       (continuous_fst.prodMk ((prod_continuous_toLp 2 D E').comp continuous_snd)))
 
-/-- The product `ψ x ρ y σ z` vanishes off `supp ψ × closedBall 0 (rOut ρ) × closedBall 0 (rOut σ)`.
+/-- The product $`\psi x \rho y \sigma z` vanishes off
+$`\operatorname{supp}(\psi) \times \operatorname{closedBall}(0, \operatorname{rOut}(\rho)) \times \operatorname{closedBall}(0, \operatorname{rOut}(\sigma))`.
 -/
 private theorem mul_mul_normed_eq_zero_of_notMem (ψ : 𝓓(U, ℝ)) (ρ : ContDiffBump (0 : D))
     (σ : ContDiffBump (0 : E')) {q : WithLp 2 (E × WithLp 2 (D × E'))}
@@ -244,8 +258,8 @@ private theorem mul_mul_normed_eq_zero_of_notMem (ψ : 𝓓(U, ℝ)) (ρ : ContD
   · exact ball_subset_closedBall (by rw [← ρ.support_normed_eq (μ := volume)]; exact h₂)
   · exact ball_subset_closedBall (by rw [← σ.support_normed_eq (μ := volume)]; exact h₃)
 
-/-- The test function `(x, (y, z)) ↦ ψ x ρ y σ z` for the normalized bumps `ρ`, `σ` of two bump
-functions. -/
+/-- The test function $`(x, (y, z)) \mapsto \psi x \rho y \sigma z` for the normalized bumps
+{lean}`ρ`, {lean}`σ` of two bump functions. -/
 private def tripleBump (ψ : 𝓓(U, ℝ)) (ρ : ContDiffBump (0 : D)) (σ : ContDiffBump (0 : E'))
     {Wq : Opens (WithLp 2 (E × WithLp 2 (D × E')))}
     (hW : ∀ x ∈ tsupport ψ, ∀ y ∈ closedBall (0 : D) ρ.rOut, ∀ z ∈ closedBall (0 : E') σ.rOut,
@@ -262,7 +276,8 @@ private def tripleBump (ψ : 𝓓(U, ℝ)) (ρ : ContDiffBump (0 : D)) (σ : Con
     rintro _ ⟨⟨x, y, z⟩, ⟨hx, hy, hz⟩, rfl⟩
     exact hW x hx y hy z hz
 
-/-- The values `ψ x ρ y σ z` of the test function `ψ ⊗ ρ ⊗ σ`. -/
+/-- The values $`\psi x \rho y \sigma z` of the test function $`\psi \otimes \rho \otimes \sigma`.
+-/
 private theorem tripleBump_apply (ψ : 𝓓(U, ℝ)) (ρ : ContDiffBump (0 : D))
     (σ : ContDiffBump (0 : E')) {Wq : Opens (WithLp 2 (E × WithLp 2 (D × E')))}
     (hW : ∀ x ∈ tsupport ψ, ∀ y ∈ closedBall (0 : D) ρ.rOut, ∀ z ∈ closedBall (0 : E') σ.rOut,
@@ -274,8 +289,9 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E'] in
-/-- If `ψ ⊗ ρ ⊗ σ` is supported in the domain of `(x, (y, z)) ↦ F (x, y) + z`, then
-`F p + z ∈ Ω'` for `p` in the support of `ψ ⊗ ρ` and `‖z‖ ≤ rOut σ`. -/
+/-- If $`\psi \otimes \rho \otimes \sigma` is supported in the domain of
+$`(x, (y, z)) \mapsto F (x, y) + z`, then {lean}`F p + z ∈ Ω'` for {lean}`p` in the support of
+$`\psi \otimes \rho` and {lean}`‖z‖ ≤ σ.rOut`. -/
 private theorem add_mem_of_mem_tsupport_tensorBump {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContinuousOn F W) (ψ : 𝓓(U, ℝ)) (ρ : ContDiffBump (0 : D))
     (σ : ContDiffBump (0 : E'))
@@ -287,8 +303,9 @@ private theorem add_mem_of_mem_tsupport_tensorBump {W : Opens (WithLp 2 (E × D)
   obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩ := tsupport_tensorBump_subset ψ ρ hW₁ hp
   simpa using (mem_tripleDomain.1 (hW₃ x hx y hy z hz)).2
 
-/-- The fibre integral of `ψ ⊗ ρ ⊗ σ` along `(x, (y, z)) ↦ F (x, y) + z` is
-`w ↦ ∫ (ψ ⊗ ρ) p σ (w - F p) dp`. -/
+/-- The fibre integral of $`\psi \otimes \rho \otimes \sigma` along
+$`(x, (y, z)) \mapsto F (x, y) + z` is
+$`w \mapsto \int (\psi \otimes \rho)(p)\, \sigma(w - F(p))\, dp`. -/
 private theorem fiberIntegralCLM_tripleBump_apply {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContDiffOn ℝ ∞ F W) (ψ : 𝓓(U, ℝ))
     (ρ : ContDiffBump (0 : D)) (σ : ContDiffBump (0 : E'))
@@ -306,8 +323,9 @@ private theorem fiberIntegralCLM_tripleBump_apply {W : Opens (WithLp 2 (E × D))
     (fun v ↦ by simp [tripleBump_apply, tensorBump_apply, mul_assoc])
     (fun _ _ ↦ by simp [tripleAdd]) w
 
-/-- **The pullback along `(x, (y, z)) ↦ F (x, y) + z` of `S` paired with `ψ ⊗ ρ ⊗ σ`** is the
-integral against `ψ ⊗ ρ` of the regularization `w ↦ S (σ (· - w))` of `S` composed with `F`. -/
+/-- *The pullback along $`(x, (y, z)) \mapsto F (x, y) + z` of {lean}`S` paired with
+$`\psi \otimes \rho \otimes \sigma`* is the integral against $`\psi \otimes \rho` of the
+regularization $`w \mapsto S (\sigma (\cdot - w))` of {lean}`S` composed with {lean}`F`. -/
 private theorem compCLMOfSubmersion_tripleBump_eq_integral {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContDiffOn ℝ ∞ F W) (S : 𝓓'(Ω', ℂ)) (ψ : 𝓓(U, ℝ))
     (ρ : ContDiffBump (0 : D)) (σ : ContDiffBump (0 : E'))
@@ -328,8 +346,9 @@ private theorem compCLMOfSubmersion_tripleBump_eq_integral {W : Opens (WithLp 2 
   rw [add_comm]
   exact add_mem_of_mem_tsupport_tensorBump hF.continuousOn ψ ρ σ hW₁ hW₃ hp hz'
 
-/-- **The pullback along `(x, z) ↦ g x + z` of `S` paired with `ψ ⊗ σ`** is the integral against
-`ψ` of the regularization `w ↦ S (σ (· - w))` of `S` composed with `g`. -/
+/-- *The pullback along $`(x, z) \mapsto g x + z` of {lean}`S` paired with $`\psi \otimes \sigma`*
+is the integral against {lean}`ψ` of the regularization $`w \mapsto S (\sigma (\cdot - w))` of
+{lean}`S` composed with {lean}`g`. -/
 private theorem addSndPullback_tensorBump_eq_integral {g : E → E'} (hg : ContDiffOn ℝ ∞ g U)
     (S : 𝓓'(Ω', ℂ)) (ψ : 𝓓(U, ℝ)) (σ : ContDiffBump (0 : E'))
     (hW₂ : ∀ x ∈ tsupport ψ, ∀ z ∈ closedBall (0 : E') σ.rOut,
@@ -350,8 +369,8 @@ private theorem addSndPullback_tensorBump_eq_integral {g : E → E'} (hg : ContD
 
 omit [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D] [FiniteDimensional ℝ E']
   [MeasurableSpace E'] [BorelSpace E'] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A tube `supp ψ × {‖y‖ < r} × {‖z‖ ≤ r / 2}` inside the domain of `(x, (y, z)) ↦ F (x, y) + z`,
-when it contains `U × {0}`. -/
+/-- A tube $`\operatorname{supp} \psi \times \{\|y\| < r\} \times \{\|z\| \le r / 2\}` inside the
+domain of $`(x, (y, z)) \mapsto F (x, y) + z`, when it contains $`U \times \{0\}`. -/
 private theorem exists_pos_forall_mem_tripleDomain {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContinuousOn F W)
     (hUq : MapsTo (fun x ↦ toLp 2 (x, (0 : WithLp 2 (D × E')))) (U : Set E)
@@ -365,10 +384,10 @@ private theorem exists_pos_forall_mem_tripleDomain {W : Opens (WithLp 2 (E × D)
         simpa using WithLp.prod_norm_le_norm_fst_add_norm_snd (toLp 2 (y, z))
     _ < δ := by linarith
 
-/-- **Integrals of a regularization against `ψ ⊗ ρ_n`.** For a fixed bump `σ`, the integrals of
-`p ↦ S (σ (· - F p))` against `ψ ⊗ ρ_n`, for the normalized bumps `ρ_n` of
-`ContDiffBump.shrinking (r / 2)`, tend to the integral of `x ↦ S (σ (· - g x))` against `ψ`, where
-`g x = F (x, 0)`. -/
+/-- *Integrals of a regularization against $`\psi \otimes \rho_n`.* For a fixed bump {lean}`σ`, the
+integrals of $`p \mapsto S(\sigma(\cdot - F(p)))` against $`\psi \otimes \rho_n`, for the normalized
+bumps $`\rho_n` of {name}`ContDiffBump.shrinking` with radius $`r / 2`, tend to the integral of
+$`x \mapsto S(\sigma(\cdot - g(x)))` against {lean}`ψ`, where $`g(x) = F(x, 0)`. -/
 private theorem tendsto_integral_tensorBump_smul_translatePairing {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContinuousOn F W) (S : 𝓓'(Ω', ℂ)) (ψ : 𝓓(U, ℝ)) {r : ℝ}
     (hr : 0 < r) (hW : ∀ n, ∀ x ∈ tsupport ψ,
@@ -403,12 +422,13 @@ private theorem tendsto_integral_tensorBump_smul_translatePairing {W : Opens (Wi
     · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hx (ψ.tsupport_subset h)]
   rwa [hH0] at hlim
 
-/-- **The pullback along a smooth map restricts to `E × {0}`.** Let `F` be smooth from an open
-set `W` of `E × D` into `Ω'`, let the wave front set of `S` not meet the normal set of `F`, and let
-`g x = F (x, 0)` on `U`. If the wave front set of `S` does not meet the normal set of `g` either,
-then no covector of the wave front set of the pullback `F^* S` over `U × {0}` is conormal to
-`E × {0}`, so that `F^* S` restricts to `E × {0}` (`Distribution.pullbackInl`) when
-`U × {0} ⊆ W`. -/
+/-- *The pullback along a smooth map restricts to $`E \times \{0\}`.* Let {lean}`F` be smooth from
+an open set {lean}`W` of $`E \times D` into {lean}`Ω'`, let the wave front set of {lean}`S` not meet
+the normal set of {lean}`F`, and let $`g(x) = F(x, 0)` on {lean}`U`. If the wave front set of
+{lean}`S` does not meet the normal set of {lean}`g` either, then no covector of the wave front set
+of the pullback $`F^* S` over $`U \times \{0\}` is conormal to $`E \times \{0\}`, so that $`F^* S`
+restricts to $`E \times \{0\}` ({name}`Distribution.pullbackInl`) when
+$`U \times \{0\} \subseteq W`. -/
 theorem notMem_waveFrontSet_pullback_inl {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContDiffOn ℝ ∞ F W) (hFW : MapsTo F W Ω') {S : 𝓓'(Ω', ℂ)}
     (hS : ∀ p ∈ W, ∀ η, (F p, η) ∈ S.waveFrontSet → (fderiv ℝ F p).adjoint η ≠ 0) {g : E → E'}
@@ -430,16 +450,18 @@ theorem notMem_waveFrontSet_pullback_inl {W : Opens (WithLp 2 (E × D))}
     fderiv_comp x hFx (inlL2 ℝ E D).differentiableAt]
   simp [ContinuousLinearMap.adjoint_comp, adjoint_inlL2, hadj]
 
-/-- **Restricting a pullback to `E × {0}`** (Hörmander I, Theorem 8.2.4). Let `F` be smooth from
-an open set `W` of `E × D` into `Ω'`, with `U × {0} ⊆ W`, and let `g = (x ↦ F (x, 0))` on `U`. If
-the wave front set of `S` meets neither the normal set of `F` nor that of `g`, then restricting
-the pullback `F^* S` to `E × {0}` gives the pullback of `S` along `g`:
+/-- *Restricting a pullback to $`E \times \{0\}`* (Hörmander I, Theorem 8.2.4). Let {lean}`F` be
+smooth from an open set {lean}`W` of $`E \times D` into {lean}`Ω'`, with
+$`U \times \{0\} \subseteq W`, and let $`g = (x \mapsto F (x, 0))` on {lean}`U`. If the wave front
+set of {lean}`S` meets neither the normal set of {lean}`F` nor that of {lean}`g`, then restricting
+the pullback $`F^* S` to $`E \times \{0\}` gives the pullback of {lean}`S` along {lean}`g`:
 
-`ι^* (F^* S) = g^* S`, where `ι x = (x, 0)`.
+$`\iota^* (F^* S) = g^* S`, where $`\iota x = (x, 0)`.
 
-This is the composition rule `(F ∘ ι)^* = ι^* ∘ F^*` for the inclusion `ι`, which is not a
-submersion. When `F` is a submersion, `F^* S` is the pullback `Distribution.compCLMOfSubmersion`
-by integration over the fibres (`Distribution.pullback_eq_compCLMOfSubmersion`). -/
+This is the composition rule $`(F \circ \iota)^* = \iota^* \circ F^*` for the inclusion $`\iota`,
+which is not a submersion. When {lean}`F` is a submersion, $`F^* S` is the pullback
+{name}`Distribution.compCLMOfSubmersion` by integration over the fibres
+({name}`Distribution.pullback_eq_compCLMOfSubmersion`). -/
 theorem pullbackInl_pullback {W : Opens (WithLp 2 (E × D))}
     {F : WithLp 2 (E × D) → E'} (hF : ContDiffOn ℝ ∞ F W) (hFW : MapsTo F W Ω') {S : 𝓓'(Ω', ℂ)}
     (hS : ∀ p ∈ W, ∀ η, (F p, η) ∈ S.waveFrontSet → (fderiv ℝ F p).adjoint η ≠ 0)
@@ -552,12 +574,13 @@ variable {E E' E'' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fi
   [InnerProductSpace ℝ E''] [FiniteDimensional ℝ E''] [MeasurableSpace E''] [BorelSpace E'']
   {Ω : Opens E} {Ω' : Opens E'} {Ω'' : Opens E''} {f : E → E'} {k : E' → E''}
 
-/-- **Composition of pullbacks** (Hörmander I, Theorem 8.2.4). Let `f` be smooth from `Ω` into
-`Ω'` and `k` smooth from `Ω'` into `Ω''`. If the wave front set of `S` meets neither the normal set
-of `k` nor that of `k ∘ f`, then the wave front set of `k^* S` does not meet the normal set of `f`
-(`Distribution.adjoint_fderiv_apply_ne_zero_of_comp`), and
+/-- *Composition of pullbacks* (Hörmander I, Theorem 8.2.4). Let {lean}`f` be smooth from {lean}`Ω`
+into {lean}`Ω'` and {lean}`k` smooth from {lean}`Ω'` into {lean}`Ω''`. If the wave front set of
+{lean}`S` meets neither the normal set of {lean}`k` nor that of $`k \circ f`, then the wave front
+set of $`k^* S` does not meet the normal set of {lean}`f`
+({name}`Distribution.adjoint_fderiv_apply_ne_zero_of_comp`), and
 
-`(k ∘ f)^* S = f^* (k^* S)`.
+$`(k \circ f)^* S = f^* (k^* S)`.
 
 Neither map needs to be a submersion. -/
 theorem pullback_comp (hf : ContDiffOn ℝ ∞ f Ω) (hfΩ : MapsTo f Ω Ω') (hk : ContDiffOn ℝ ∞ k Ω')
@@ -588,10 +611,11 @@ theorem pullback_comp (hf : ContDiffOn ℝ ∞ f Ω) (hfΩ : MapsTo f Ω Ω') (h
   exact (pullbackInl_pullback hG hGW hGS hU _ _ hkfG h).symm
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Pulling back along a submersion and then along a smooth map.** Let `k` be a submersion from
-`Ω'` into `Ω''` and `f` differentiable from `Ω` into `Ω'`. If the wave front set of `S` does not
-meet the normal set of `g = k ∘ f`, then the wave front set of the pullback `k^* S` does not meet
-the normal set of `f`, so that `f^* (k^* S)` is defined. -/
+/-- *Pulling back along a submersion and then along a smooth map.* Let {lean}`k` be a submersion
+from {lean}`Ω'` into {lean}`Ω''` and {lean}`f` differentiable from {lean}`Ω` into {lean}`Ω'`. If the
+wave front set of {lean}`S` does not meet the normal set of $`g = k \circ f`, then the wave front
+set of the pullback $`k^* S` does not meet the normal set of {lean}`f`, so that $`f^* (k^* S)` is
+defined. -/
 theorem adjoint_fderiv_apply_ne_zero_compCLMOfSubmersion (hf : DifferentiableOn ℝ f Ω)
     (hfΩ : MapsTo f Ω Ω') (hk : ContDiffOn ℝ ∞ k Ω') (hkΩ : MapsTo k Ω' Ω'')
     (hksurj : ∀ y ∈ Ω', Surjective (fderiv ℝ k y)) {g : E → E''} (hgkf : EqOn g (k ∘ f) Ω)
@@ -611,17 +635,18 @@ theorem adjoint_fderiv_apply_ne_zero_compCLMOfSubmersion (hf : DifferentiableOn 
   rwa [(eventuallyEq_of_mem (Ω.isOpen.mem_nhds hx) hgkf).fderiv_eq, fderiv_comp x hkx hfx,
     ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.comp_apply] at hne
 
-/-- **Composition of pullbacks with a submersion in the target** (Hörmander I, Theorem 8.2.4). Let
-`f` be smooth from `Ω` into `Ω'`, let `k` be a submersion from `Ω'` into `Ω''`, and let `g` be equal
-to `k ∘ f` on `Ω`. If the wave front set of `S` does not meet the normal set of `g`, then the
-pullback of `S` along `g` is the pullback along `f` of the pullback `k^* S` by integration over the
-fibres of `k`:
+/-- *Composition of pullbacks with a submersion in the target* (Hörmander I, Theorem 8.2.4). Let
+{lean}`f` be smooth from {lean}`Ω` into {lean}`Ω'`, let {lean}`k` be a submersion from {lean}`Ω'`
+into {lean}`Ω''`, and let {lean}`g` be equal to $`k \circ f` on {lean}`Ω`. If the wave front set of
+{lean}`S` does not meet the normal set of {lean}`g`, then the pullback of {lean}`S` along {lean}`g`
+is the pullback along {lean}`f` of the pullback $`k^* S` by integration over the fibres of
+{lean}`k`:
 
-`g^* S = f^* (k^* S)`.
+$`g^* S = f^* (k^* S)`.
 
-For a change of variables `k` this is the invariance of the pullback under changes of coordinates
-in the target; `Distribution.pullback_comp_of_surjective` gives the invariance under changes of
-coordinates in the source. -/
+For a change of variables {lean}`k` this is the invariance of the pullback under changes of
+coordinates in the target; {name}`Distribution.pullback_comp_of_surjective` gives the invariance
+under changes of coordinates in the source. -/
 theorem pullback_eq_pullback_compCLMOfSubmersion (hf : ContDiffOn ℝ ∞ f Ω)
     (hfΩ : MapsTo f Ω Ω') (hk : ContDiffOn ℝ ∞ k Ω') (hkΩ : MapsTo k Ω' Ω'')
     (hksurj : ∀ y ∈ Ω', Surjective (fderiv ℝ k y)) {g : E → E''} (hg : ContDiffOn ℝ ∞ g Ω)

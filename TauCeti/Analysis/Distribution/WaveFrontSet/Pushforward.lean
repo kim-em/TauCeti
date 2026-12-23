@@ -18,91 +18,113 @@ import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.PositiveDefinite.FourierAtom
 import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a pushforward along a smooth map
 
-Let `T` be a complex distribution on an open set `Ω` of a finite-dimensional real inner product
-space `E`, and let `χ` be a test function on `Ω`. For a map `Φ : E → E'` smooth on `Ω` the
-pushforward `Φ_* (χ T)` is the distribution `f ↦ T (χ (f ∘ Φ))` on an open set `Ω'` of `E'`
-(`Distribution.cutoffPushforwardCLM`); when `χ` is equal to one near the support of `T`, which is
-then compact, it is the pushforward `Φ_* T`, and for a projection it is integration over the
-fibres. This file proves Hörmander's bound for its wave front set:
+Let $`T` be a complex distribution on an open set $`\Omega` of a finite-dimensional real inner
+product space $`E`, and let $`\chi` be a test function on $`\Omega`. For a map $`\Phi : E \to E'`
+smooth on $`\Omega` the pushforward $`\Phi_*(\chi T)` is the distribution
+$`f \mapsto T (\chi (f \circ \Phi))` on an open set $`\Omega'` of $`E'`
+({name}`Distribution.cutoffPushforwardCLM`); when $`\chi` is equal to one near the support of $`T`,
+which is then compact, it is the pushforward $`\Phi_* T`, and for a projection it is integration
+over the fibres. This file proves Hörmander's bound for its wave front set:
 
-`WF(Φ_* (χ T)) ⊆ {(Φ x, η) | x ∈ supp χ ∩ supp T, DΦ(x)ᵀ η = 0 or (x, DΦ(x)ᵀ η) ∈ WF(T)}`.
+$`\operatorname{WF}(\Phi_*(\chi T)) \subseteq \{(\Phi(x), \eta) \mid x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T),\ D\Phi(x)^T \eta = 0 \text{ or } (x, D\Phi(x)^T \eta) \in \operatorname{WF}(T)\}`.
 
-The same bound holds for the pushforward `Φ_* T` along a smooth map proper on the support of `T`
-(`Distribution.pushforward`), with `x` ranging over the support of `T` in `Ω`
-(`Distribution.waveFrontSet_pushforward_subset`).
+The same bound holds for the pushforward $`\Phi_* T` along a smooth map proper on the support of
+$`T` ({name}`Distribution.pushforward`), with $`x` ranging over the support of $`T` in $`\Omega`
+({forward}`Distribution.waveFrontSet_pushforward_subset`).
 
-The localized Fourier transform of `Φ_* (χ T)` with cutoff `f` at `η` is `T` paired with
-`x ↦ χ x f (Φ x) 𝐞 (-⟪Φ x, η⟫)`
-(`Distribution.localFourier_cutoffPushforwardCLM_eq_complexPairing`).
-For linear `Φ = A` the phase `⟪A x, η⟫ = ⟪x, Aᵀ η⟫` is linear and this is a localized Fourier
-transform of `T` at the transposed frequency (`Distribution.localFourier_cutoffPushforwardCLM`). In
-general the phase is not linear. Expanding the phase factor times an auxiliary smooth cutoff `ρ`,
-equal to one near `supp φ`, in a Fourier series on a compact set
-(`Distribution.exists_forall_hasSum_localFourier_of_eq_mul`) writes `T (φ 𝐞 (-⟪Φ ·, η⟫))` as
-`∑ m, κ 𝓕 (ρ 𝐞 (-⟪Φ ·, η⟫)) (m) T (φ e_(-m))`. The terms with `-m` in a
-cone where `T (φ e_ξ)` decays rapidly and `‖m‖ ≳ ‖η‖` are small by that decay; for all the others
-the phase `⟪x, m⟫ + ⟪Φ x, η⟫` has gradient `m + DΦ(x)ᵀ η` bounded below by a multiple of
-`‖m‖ + ‖η‖`, and the Fourier coefficient is small by non-stationary phase
-(`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`). So if `DΦ(x)ᵀ η ≠ 0` and
-`T` is microlocally smooth at `(x, DΦ(x)ᵀ η)`, the pairings `T (φ 𝐞 (-⟪Φ ·, η'⟫))` decay
-rapidly for cutoffs `φ` near `x` and `η'` near the ray of `η`, and a cutoff around `y` pulls back
-to a sum of such cutoffs over the compact set `supp χ ∩ supp T ∩ Φ⁻¹ {y}`.
+The localized Fourier transform of $`\Phi_*(\chi T)` with cutoff $`f` at $`\eta` is $`T` paired with
+$`x \mapsto \chi(x) f(\Phi(x)) \mathbf{e}(-\langle \Phi(x), \eta \rangle)`
+({forward}`Distribution.localFourier_cutoffPushforwardCLM_eq_complexPairing`). For linear
+$`\Phi = A` the phase $`\langle A x, \eta \rangle = \langle x, A^T \eta \rangle` is linear and this
+is a localized Fourier transform of $`T` at the transposed frequency
+({forward}`Distribution.localFourier_cutoffPushforwardCLM`). In general the phase is not linear.
+Expanding the phase factor times an auxiliary smooth cutoff $`\rho`, equal to one near
+$`\operatorname{supp}(\varphi)`, in a Fourier series on a compact set
+({name}`Distribution.exists_forall_hasSum_localFourier_of_eq_mul`) writes
+$`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))` as
+$`\sum_m \kappa \, \mathcal{F}(\rho \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))(m) \, T(\varphi e_{-m})`.
+The terms with $`-m` in a cone where $`T(\varphi e_\xi)` decays rapidly and
+$`\|m\| \gtrsim \|\eta\|` are small by that decay; for all the others the phase
+$`\langle x, m \rangle + \langle \Phi(x), \eta \rangle` has gradient $`m + D\Phi(x)^T \eta` bounded
+below by a multiple of $`\|m\| + \|\eta\|`, and the Fourier coefficient is small by non-stationary
+phase ({name}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`). So if
+$`D\Phi(x)^T \eta \ne 0` and $`T` is microlocally smooth at $`(x, D\Phi(x)^T \eta)`, the pairings
+$`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta' \rangle))` decay rapidly for cutoffs
+$`\varphi` near $`x` and $`\eta'` near the ray of $`\eta`, and a cutoff around $`y` pulls back to a
+sum of such cutoffs over the compact set
+$`\operatorname{supp}(\chi) \cap \operatorname{supp}(T) \cap \Phi^{-1}\{y\}`.
 
-The covectors with `DΦ(x)ᵀ η = 0` cannot be omitted, even for smooth `T`: along a constant map
-with value `c` the pushforward of `T` is the multiple `T χ` of the point mass at `c`, and when
-`T χ ≠ 0` its wave front set is `{c} × (E' \ {0})`
-(`Distribution.waveFrontSet_cutoffPushforwardCLM_const`). When the differential of `Φ` is
-surjective, its transpose is injective and these covectors do not occur.
+The covectors with $`D\Phi(x)^T \eta = 0` cannot be omitted, even for smooth $`T`: along a constant
+map with value $`c` the pushforward of $`T` is the multiple $`T \chi` of the point mass at $`c`, and
+when $`T \chi \ne 0` its wave front set is $`\{c\} \times (E' \setminus \{0\})`
+({forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_const`). When the differential of $`\Phi`
+is surjective, its transpose is injective and these covectors do not occur.
 
-For a fixed set `Γ`, the pushforwards along `Φ` of all distributions with wave front set in `Γ`
-therefore have wave front set in one fixed set `TauCeti.covectorPushforward (supp χ) Φ Γ`, which
-depends on `Γ` and `supp χ` but not on the distribution; for a linear map `A` it is
-`TauCeti.pushforwardCone (supp χ) A Γ`. Since `supp χ` is compact, this set is closed away from
-the zero covectors when `Γ` is (`TauCeti.isOpen_diff_covectorPushforward`).
+For a fixed set $`\Gamma`, the pushforwards along $`\Phi` of all distributions with wave front set
+in $`\Gamma` therefore have wave front set in one fixed set
+$`\operatorname{covectorPushforward}(\operatorname{supp}(\chi), \Phi, \Gamma)`, which depends on
+$`\Gamma` and $`\operatorname{supp}(\chi)` but not on the distribution; for a linear map $`A` it is
+$`\operatorname{pushforwardCone}(\operatorname{supp}(\chi), A, \Gamma)`. Since
+$`\operatorname{supp}(\chi)` is compact, this set is closed away from the zero covectors when
+$`\Gamma` is ({forward}`TauCeti.isOpen_diff_covectorPushforward`).
 
 ## Main results
 
-* `Distribution.localFourier_cutoffPushforwardCLM`: localized Fourier transforms of `A_* (χ T)`,
-  for linear `A`, are localized Fourier transforms of `T` at the transposed frequency.
-* `Distribution.localFourier_cutoffPushforwardCLM_eq_complexPairing`: localized Fourier transforms
-  of `Φ_* (χ T)` as pairings of `T` with `χ (f ∘ Φ) 𝐞 (-⟪Φ ·, η⟫)`.
-* `Distribution.exists_one_add_norm_pow_mul_norm_complexPairing_le_of_phase`: rapid decay of
-  `T (φ 𝐞 (-⟪Φ ·, η⟫))` when the pulled-back covectors `DΦ(x)ᵀ η` stay in a cone of decay of
-  `T (φ e_ξ)`.
-* `Distribution.IsMicrolocallySmoothAt.exists_nhds_cone_forall_decay_fourierChar`,
-  `Distribution.exists_isOpen_cone_forall_decay_fourierChar_of_isCompact`: if `DΦ(x)ᵀ η ≠ 0`,
-  microlocal smoothness at `(x, DΦ(x)ᵀ η)` gives this decay uniformly near `x`, and near a
-  compact set of such `x`.
-* `Distribution.IsMicrolocallySmoothAt.cutoffPushforwardCLM`: if `DΦ(x)ᵀ η ≠ 0` and `T` is
-  microlocally smooth at `(x, DΦ(x)ᵀ η)` for every `x ∈ supp χ ∩ supp T` with `Φ x = y`, then
-  `Φ_* (χ T)` is microlocally smooth at `(y, η)`.
-* `Distribution.waveFrontSet_cutoffPushforwardCLM_subset`: the wave front bound above.
-* `Distribution.waveFrontSet_pushforward_subset`: the same bound for maps proper on the support.
-* `Distribution.waveFrontSet_cutoffPushforwardCLM_subset_of_surjective`: when `DΦ(x)` is surjective
-  on `supp χ ∩ supp T`, `WF(Φ_* (χ T)) ⊆ {(Φ x, η) | x ∈ supp χ ∩ supp T, (x, DΦ(x)ᵀ η) ∈ WF(T)}`.
-* `Distribution.waveFrontSet_cutoffPushforwardCLM_const`: the pushforward along a constant map
-  with value `c` has wave front set `{c} × (E' \ {0})` whenever `T χ ≠ 0`.
-* `TauCeti.pushforwardCone K A Γ`: the set of covectors `(A x, η)`, `x ∈ K`, with
-  `(x, Aᵀ η) ∈ Γ`, or `η ≠ 0` and `Aᵀ η = 0`.
-* `Distribution.waveFrontSet_cutoffPushforwardCLM_subset_pushforwardCone`: the pushforward of a
-  distribution with wave front set in `Γ` along a linear map has wave front set in the fixed set
-  `pushforwardCone (supp χ) A Γ`, independent of the distribution.
-* `TauCeti.covectorPushforward K Φ Γ`: the set of covectors `(Φ x, η)`, `x ∈ K`, with
-  `(x, DΦ(x)ᵀ η) ∈ Γ`, or `η ≠ 0` and `DΦ(x)ᵀ η = 0`; along a linear map it is `pushforwardCone`.
-* `TauCeti.isOpen_diff_covectorPushforward`, `TauCeti.isOpen_diff_pushforwardCone`: for compact
-  `K` inside `Ω` and `Γ` closed in `Ω × (E \ {0})`, these sets are closed away from the zero
+* {forward}`Distribution.localFourier_cutoffPushforwardCLM`: localized Fourier transforms of
+  $`A_*(\chi T)`, for linear $`A`, are localized Fourier transforms of $`T` at the transposed
+  frequency.
+* {forward}`Distribution.localFourier_cutoffPushforwardCLM_eq_complexPairing`: localized Fourier
+  transforms of $`\Phi_*(\chi T)` as pairings of $`T` with
+  $`\chi (f \circ \Phi) \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle)`.
+* {forward}`Distribution.exists_one_add_norm_pow_mul_norm_complexPairing_le_of_phase`: rapid decay
+  of $`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))` when the pulled-back covectors
+  $`D\Phi(x)^T \eta` stay in a cone of decay of $`T(\varphi e_\xi)`.
+* {forward}`Distribution.IsMicrolocallySmoothAt.exists_nhds_cone_forall_decay_fourierChar`,
+  {forward}`Distribution.exists_isOpen_cone_forall_decay_fourierChar_of_isCompact`: if
+  $`D\Phi(x)^T \eta \ne 0`, microlocal smoothness at $`(x, D\Phi(x)^T \eta)` gives this decay
+  uniformly near $`x`, and near a compact set of such $`x`.
+* {forward}`Distribution.IsMicrolocallySmoothAt.cutoffPushforwardCLM`: if $`D\Phi(x)^T \eta \ne 0`
+  and $`T` is microlocally smooth at $`(x, D\Phi(x)^T \eta)` for every
+  $`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`\Phi x = y`, then
+  $`\Phi_*(\chi T)` is microlocally smooth at $`(y, \eta)`.
+* {forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset`: the wave front bound above.
+* {forward}`Distribution.waveFrontSet_pushforward_subset`: the same bound for maps proper on the
+  support.
+* {forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_of_surjective`: when $`D\Phi(x)`
+  is surjective on $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)`,
+  $`\operatorname{WF}(\Phi_*(\chi T)) \subseteq \{(\Phi(x), \eta) \mid x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T),\ (x, D\Phi(x)^T \eta) \in \operatorname{WF}(T)\}`.
+* {forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_const`: the pushforward along a constant
+  map with value $`c` has wave front set $`\{c\} \times (E' \setminus \{0\})` whenever
+  $`T \chi \ne 0`.
+* $`\operatorname{pushforwardCone}(K, A, \Gamma)`: the set of covectors $`(A x, \eta)`, $`x \in K`,
+  with $`(x, A^T \eta) \in \Gamma`, or $`\eta \ne 0` and $`A^T \eta = 0`.
+* {forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_pushforwardCone`: the pushforward
+  of a distribution with wave front set in $`\Gamma` along a linear map has wave front set in the
+  fixed set $`\operatorname{pushforwardCone}(\operatorname{supp}(\chi), A, \Gamma)`, independent of
+  the distribution.
+* $`\operatorname{covectorPushforward}(K, \Phi, \Gamma)`: the set of covectors $`(\Phi x, \eta)`,
+  $`x \in K`, with $`(x, D\Phi(x)^T \eta) \in \Gamma`, or $`\eta \ne 0` and $`D\Phi(x)^T \eta = 0`;
+  along a linear map it is {forward (full := TauCeti.pushforwardCone)}`pushforwardCone`.
+* {forward}`TauCeti.isOpen_diff_covectorPushforward`,
+  {forward}`TauCeti.isOpen_diff_pushforwardCone`: for compact $`K` inside $`\Omega` and $`\Gamma`
+  closed in $`\Omega \times (E \setminus \{0\})`, these sets are closed away from the zero
   covectors.
-* `Distribution.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`: the pushforward of
-  a distribution with wave front set in `Γ` along a smooth map `Φ` has wave front set in the fixed
-  set `covectorPushforward (supp χ) Φ Γ`, independent of the distribution.
+* {forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`: the
+  pushforward of a distribution with wave front set in $`\Gamma` along a smooth map $`\Phi` has wave
+  front set in the fixed set
+  $`\operatorname{covectorPushforward}(\operatorname{supp}(\chi), \Phi, \Gamma)`, independent of the
+  distribution.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.13 (the wave front set of a pushforward) and Theorem 7.7.1
   (non-stationary phase).
 -/
@@ -125,9 +147,10 @@ section Linear
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {Ω : Opens E} {χ : 𝓓(Ω, ℝ)}
 
-/-- **Localized Fourier transforms of a pushforward.** The localized Fourier transform of the
-pushforward `A_* (χ T)` along a linear map `A`, with cutoff `f`, at the frequency `η`, is that of
-`T` with the cutoff `χ (f ∘ A)` at the transposed frequency `Aᵀ η`. -/
+/-- *Localized Fourier transforms of a pushforward.* The localized Fourier transform of the
+pushforward $`A_*(\chi T)` along a linear map {lean}`A`, with cutoff {lean}`f`, at the frequency
+{lean}`η`, is that of {lean}`T` with the cutoff $`\chi (f \circ A)` at the transposed frequency
+$`A^T \eta`. -/
 theorem localFourier_cutoffPushforwardCLM (A : E →L[ℝ] E') (T : 𝓓'(Ω, ℂ)) (f : 𝓓(Ω', ℂ))
     (η : E') :
     (cutoffPushforwardCLM χ A A.contDiff.contDiffOn T : 𝓓'(Ω', ℂ)).localFourier f η =
@@ -146,7 +169,8 @@ section Smooth
 
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {Ω : Opens E}
 
-/-- The covector `(z, w) ↦ ⟪m, z⟫ + ⟪η, w⟫` on `E × E'`. -/
+/-- The covector $`(z, w) \mapsto \langle m, z \rangle + \langle \eta, w \rangle` on $`E \times E'`.
+-/
 private def pairCovector (m : E) (η : E') : E × E' →L[ℝ] ℝ :=
   (innerSL ℝ m).coprod (innerSL ℝ η)
 
@@ -155,8 +179,8 @@ private theorem pairCovector_apply (m : E) (η : E') (z : E) (w : E') :
     pairCovector m η (z, w) = ⟪m, z⟫ + ⟪η, w⟫ := by
   simp [pairCovector]
 
-/-- Composed with the differential `u ↦ (u, D u)` of `x ↦ (x, Φ x)`, the covector
-`pairCovector m η` is the inner product with `m + Dᵀ η`. -/
+/-- Composed with the differential $`u \mapsto (u, D u)` of $`x \mapsto (x, \Phi x)`, the covector
+{lean}`pairCovector m η` is the inner product with $`m + D^T \eta`. -/
 private theorem pairCovector_comp_prod (m : E) (η : E') (D : E →L[ℝ] E') :
     pairCovector m η ∘L ((ContinuousLinearMap.id ℝ E).prod D) = innerSL ℝ (m + (D†) η) := by
   ext u
@@ -178,10 +202,11 @@ private theorem norm_pairCovector_le (m : E) (η : E') :
     (by rw [innerSL_apply_norm, innerSL_apply_norm])
 
 omit [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E] in
-/-- **The phase is non-stationary away from the decay cone.** Let `ξ` be a covector with
-`c ‖η‖ ≤ ‖ξ‖ ≤ M ‖η‖` whose conic ball `closedBall ξ (c ‖ξ‖)` lies in `Γ`. Unless `-m ∈ Γ` and
-`‖m‖` is comparable to `‖η‖`, the covector `m + ξ` is bounded below by a fixed multiple of
-`‖m‖ + ‖η‖`, hence of the norm of `pairCovector m η`. -/
+/-- *The phase is non-stationary away from the decay cone.* Let {lean}`ξ` be a covector with
+$`c \|\eta\| \le \|\xi\| \le M \|\eta\|` whose conic ball
+$`\operatorname{closedBall}(\xi, c \|\xi\|)` lies in {lean}`Γ`. Unless $`-m \in \Gamma` and $`\|m\|`
+is comparable to $`\|\eta\|`, the covector $`m + \xi` is bounded below by a fixed multiple of
+$`\|m\| + \|\eta\|`, hence of the norm of {lean}`pairCovector m η`. -/
 private theorem mul_norm_pairCovector_le {Γ : Set E} {c M : ℝ} (hc : 0 < c) (hM : 0 ≤ M)
     {m ξ : E} {η : E'} (hξ : c * ‖η‖ ≤ ‖ξ‖) (hξM : ‖ξ‖ ≤ M * ‖η‖)
     (hball : closedBall ξ (c * ‖ξ‖) ⊆ Γ) (h : ¬(-m ∈ Γ ∧ min (c / 2) 1 * ‖η‖ ≤ ‖m‖)) :
@@ -218,9 +243,11 @@ private theorem mul_norm_pairCovector_le {Γ : Set E} {c M : ℝ} (hc : 0 < c) (
   nlinarith
 
 omit [FiniteDimensional ℝ E'] in
-/-- A smooth map `Ψ` on all of `E` agreeing with `Φ` near a compact set `K ⊆ Ω`, written as an
-oscillatory phase `x ↦ (x, Ψ x)`: the Fourier coefficients of `χ (𝐞 (-⟪Φ ·, η⟫))` on the support
-of `χ` are oscillatory integrals with the phase `pairCovector m η ∘ (x ↦ (x, Ψ x))`. -/
+/-- A smooth map $`\Psi` on all of {lean}`E` agreeing with {lean}`Φ` near a compact set
+$`K \subseteq \Omega`, written as an oscillatory phase $`x \mapsto (x, \Psi x)`: the Fourier
+coefficients of $`\chi \, (\mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))` on the support of
+{lean}`χ` are oscillatory integrals with the phase
+$`\operatorname{pairCovector}(m, \eta) \circ (x \mapsto (x, \Psi(x)))`. -/
 private theorem exists_contDiff_fourier_eq [MeasurableSpace E] [BorelSpace E] {χ : E → ℝ}
     (hχc : HasCompactSupport χ) (hχΩ : tsupport χ ⊆ Ω) {Φ : E → E'} (hΦ : ContDiffOn ℝ ∞ Φ Ω) :
     ∃ Ψ : E → E', ContDiff ℝ ∞ Ψ ∧ (∀ x ∈ tsupport χ, fderiv ℝ Ψ x = fderiv ℝ Φ x) ∧
@@ -240,8 +267,9 @@ private theorem exists_contDiff_fourier_eq [MeasurableSpace E] [BorelSpace E] {�
     ring
 
 omit [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E] in
-/-- A term of the expansion in the decay cone: if `(1 + ‖m‖) ^ (N + r) G ≤ Cd`, `F ≤ I` and
-`ε (1 + ‖η‖) ≤ 1 + ‖m‖`, then `(1 + ‖η‖) ^ N (κ F G) ≤ κ I ε⁻ᴺ Cd (1 + ‖m‖) ^ (-r)`. -/
+/-- A term of the expansion in the decay cone: if $`(1 + \|m\|)^{N + r} G \le \mathit{Cd}`,
+$`F \le I` and $`\varepsilon (1 + \|\eta\|) \le 1 + \|m\|`, then
+$`(1 + \|\eta\|)^N (\kappa F G) \le \kappa I \varepsilon^{-N} \mathit{Cd} (1 + \|m\|)^{-r}`. -/
 private theorem one_add_pow_mul_le_of_decay {a b κ F G I ε Cd : ℝ} {N r : ℕ} (ha : 0 ≤ a)
     (hb : 0 ≤ b) (hε : 0 < ε) (hε1 : ε ≤ 1) (hab : ε * b ≤ a) (hκ : 0 ≤ κ) (hF0 : 0 ≤ F)
     (hF : F ≤ I) (hG0 : 0 ≤ G) (hG : (1 + a) ^ (N + r) * G ≤ Cd) :
@@ -255,9 +283,9 @@ private theorem one_add_pow_mul_le_of_decay {a b κ F G I ε Cd : ℝ} {N r : �
       gcongr
 
 omit [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E] in
-/-- A term of the expansion where the phase is non-stationary: if `G ≤ C₀ (1 + ‖m‖) ^ k`,
-`(1 + ‖Λ‖) ^ (N + k + r) F ≤ CB` and `‖m‖ + ‖η‖ ≤ 2 ‖Λ‖`, then
-`(1 + ‖η‖) ^ N (κ F G) ≤ κ C₀ 2 ^ (N + k + r) CB (1 + ‖m‖) ^ (-r)`. -/
+/-- A term of the expansion where the phase is non-stationary: if $`G \le C_0 (1 + \|m\|)^k`,
+$`(1 + \|\Lambda\|)^{N + k + r} F \le \mathit{CB}` and $`\|m\| + \|\eta\| \le 2 \|\Lambda\|`, then
+$`(1 + \|\eta\|)^N (\kappa F G) \le \kappa C_0 2^{N + k + r} \mathit{CB} (1 + \|m\|)^{-r}`. -/
 private theorem one_add_pow_mul_le_of_nonstationary {a b l κ F G C₀ CB : ℝ} {N k r : ℕ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b ≤ 2 * l) (hκ : 0 ≤ κ) (hF0 : 0 ≤ F) (hC₀ : 0 ≤ C₀)
     (hG : G ≤ C₀ * (1 + a) ^ k) (hF : (1 + l) ^ (N + k + r) * F ≤ CB) :
@@ -276,12 +304,14 @@ private theorem one_add_pow_mul_le_of_nonstationary {a b l κ F G C₀ CB : ℝ}
     _ = κ * C₀ * 2 ^ (N + k + r) * ((1 + l) ^ (N + k + r) * F) * ((1 + a) ^ r)⁻¹ := by ring
     _ ≤ κ * C₀ * 2 ^ (N + k + r) * CB * ((1 + a) ^ r)⁻¹ := by gcongr
 
-/-- **Rapid decay of the Fourier coefficients against a nonlinear phase.** In the setting of
-`Distribution.exists_one_add_norm_pow_mul_norm_complexPairing_le_of_phase`, let `χ` be a smooth
-compactly supported function with `tsupport χ ⊆ U ∩ Ω`. Each term
-`κ 𝓕 (χ 𝐞 (-⟪Φ ·, η⟫)) (m) T (φ e_(-m))` of the Fourier expansion of `T (φ 𝐞 (-⟪Φ ·, η⟫))` is
-bounded by `C (1 + ‖η‖) ^ (-N) (1 + ‖m‖) ^ (-r)`: either `-m` lies in the decay cone with `‖m‖`
-comparable to `‖η‖`, or the phase `⟪x, m⟫ + ⟪Φ x, η⟫` is non-stationary on `tsupport χ`. -/
+/-- *Rapid decay of the Fourier coefficients against a nonlinear phase.* In the setting of
+{forward}`Distribution.exists_one_add_norm_pow_mul_norm_complexPairing_le_of_phase`, let {lean}`χ`
+be a smooth compactly supported function with {lean}`tsupport χ ⊆ U ∩ Ω`. Each term
+$`\kappa \, \mathcal{F}(\chi \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))(m) \, T(\varphi e_{-m})`
+of the Fourier expansion of $`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))` is
+bounded by $`C (1 + \|\eta\|)^{-N} (1 + \|m\|)^{-r}`: either $`-m` lies in the decay cone with
+$`\|m\|` comparable to $`\|\eta\|`, or the phase
+$`\langle x, m \rangle + \langle \Phi(x), \eta \rangle` is non-stationary on {lean}`tsupport χ`. -/
 private theorem exists_forall_one_add_pow_mul_norm_le [MeasurableSpace E] [BorelSpace E]
     {T : 𝓓'(Ω, ℂ)} {φ : 𝓓(Ω, ℂ)} {Γ : Set E}
     (hdecay : ∀ N : ℕ, ∃ C, ∀ ξ ∈ Γ, (1 + ‖ξ‖) ^ N * ‖T.localFourier φ ξ‖ ≤ C)
@@ -337,12 +367,14 @@ private theorem exists_forall_one_add_pow_mul_norm_le [MeasurableSpace E] [Borel
     (norm_add_norm_le_two_mul_norm_pairCovector m η) (norm_nonneg _) (norm_nonneg _) hC₀
     (by simpa using hF (-m)) hB).trans (by gcongr; exact le_max_right _ _)
 
-/-- **Rapid decay against a nonlinear phase.** Let `φ` be a cutoff whose localized Fourier
-transform decays rapidly on a set `Γ`, and `Φ : E → E'` a map smooth on `Ω`. Suppose that on a
-neighbourhood `U` of the support of `φ` the pulled-back covectors `ξ = DΦ(x)ᵀ η`, for `η` in a set
-`Γ'`, satisfy `c ‖η‖ ≤ ‖ξ‖` and have their conic balls `closedBall ξ (c ‖ξ‖)` in `Γ`. Then
-`T (φ 𝐞 (-⟪Φ ·, η⟫))` decays rapidly for `η ∈ Γ'`. For linear `Φ = A` this is the decay of the
-localized Fourier transform of `T` on the cone `Aᵀ Γ'`; in general the phase `⟪Φ x, η⟫` is not
+/-- *Rapid decay against a nonlinear phase.* Let {lean}`φ` be a cutoff whose localized Fourier
+transform decays rapidly on a set {lean}`Γ`, and $`\Phi : E \to E'` a map smooth on {lean}`Ω`.
+Suppose that on a neighbourhood {lean}`U` of the support of {lean}`φ` the pulled-back covectors
+$`\xi = D\Phi(x)^T \eta`, for $`\eta` in a set {lean}`Γ'`, satisfy $`c \|\eta\| \le \|\xi\|` and
+have their conic balls $`\operatorname{closedBall}(\xi, c \|\xi\|)` in {lean}`Γ`. Then
+$`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle))` decays rapidly for
+$`\eta \in \Gamma'`. For linear $`\Phi = A` this is the decay of the localized Fourier transform of
+{lean}`T` on the cone $`A^T \Gamma'`; in general the phase $`\langle \Phi(x), \eta \rangle` is not
 linear and is handled by non-stationary phase. -/
 theorem exists_one_add_norm_pow_mul_norm_complexPairing_le_of_phase {T : 𝓓'(Ω, ℂ)}
     {φ : 𝓓(Ω, ℂ)} {Γ : Set E}
@@ -371,11 +403,12 @@ theorem exists_one_add_norm_pow_mul_norm_complexPairing_le_of_phase {T : 𝓓'(�
   rw [le_div_iff₀ hp, mul_comm] at hbound
   exact hbound
 
-/-- **Uniform localization along a smooth map.** If `T` is microlocally smooth at
-`(x, DΦ(x)ᵀ η)` with `DΦ(x)ᵀ η ≠ 0`, then there are an open neighbourhood `V` of `x` and an open
-cone `Γ'` around `η` such that for every cutoff `φ` supported in `V` the pairings
-`T (φ 𝐞 (-⟪Φ ·, η'⟫))` decay rapidly for `η' ∈ Γ'`. For linear `Φ` this is
-`Distribution.IsMicrolocallySmoothAt.exists_nhds_cone` along the transposed frequency. -/
+/-- *Uniform localization along a smooth map.* If {lean}`T` is microlocally smooth at
+$`(x, D\Phi(x)^T \eta)` with $`D\Phi(x)^T \eta \ne 0`, then there are an open neighbourhood $`V` of
+{lean}`x` and an open cone $`\Gamma'` around {lean}`η` such that for every cutoff $`\varphi`
+supported in $`V` the pairings $`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta' \rangle))`
+decay rapidly for $`\eta' \in \Gamma'`. For linear {lean}`Φ` this is
+{name}`Distribution.IsMicrolocallySmoothAt.exists_nhds_cone` along the transposed frequency. -/
 theorem IsMicrolocallySmoothAt.exists_nhds_cone_forall_decay_fourierChar {T : 𝓓'(Ω, ℂ)}
     {Φ : E → E'} (hΦ : ContDiffOn ℝ ∞ Φ Ω) {x : E} {η : E'} (hξ : ((fderiv ℝ Φ x)†) η ≠ 0)
     (h : T.IsMicrolocallySmoothAt x (((fderiv ℝ Φ x)†) η)) :
@@ -435,8 +468,10 @@ theorem IsMicrolocallySmoothAt.exists_nhds_cone_forall_decay_fourierChar {T : �
       (norm_nonneg _))).trans (hball _ (hVΓ' x' hx' η' hη').1)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- Let `φ = φ₀ + ∑ᵢ φᵢ` with `φ₀` supported off the support of `T`. A bound on the pairings of
-`T` with the pieces `φᵢ 𝐞 (-⟪Φ ·, η⟫)` bounds the pairing with `φ 𝐞 (-⟪Φ ·, η⟫)` by their sum. -/
+/-- Let $`\varphi = \varphi_0 + \sum_i \varphi_i` with {lean}`φ₀` supported off the support of
+{lean}`T`. A bound on the pairings of {lean}`T` with the pieces
+$`\varphi_i \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle)` bounds the pairing with
+$`\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta \rangle)` by their sum. -/
 private theorem one_add_pow_mul_norm_complexPairing_le_sum {T : 𝓓'(Ω, ℂ)} {Φ : E → E'}
     (hΦ : ContDiffOn ℝ ∞ Φ Ω) {φ φ₀ : 𝓓(Ω, ℂ)} {ι : Type*} [Fintype ι] {φs : ι → 𝓓(Ω, ℂ)}
     (hsum : φ₀ + ∑ i, φs i = φ) (hφ₀ : Disjoint (tsupport φ₀) (dsupport T)) {η : E'} {N : ℕ}
@@ -464,11 +499,12 @@ private theorem one_add_pow_mul_norm_complexPairing_le_sum {T : 𝓓'(Ω, ℂ)} 
         exact norm_sum_le _ _
     _ ≤ ∑ i, C i := Finset.sum_le_sum fun i _ ↦ hC i _ (hψs i)
 
-/-- **Uniform localization along a smooth map over a compact set.** If `DΦ(x)ᵀ η ≠ 0` and `T` is
-microlocally smooth at `(x, DΦ(x)ᵀ η)` for every `x` in a compact set `K`, then there are an
-open set `W ⊇ K` and an open cone `Γ'` around `η` such that for every cutoff `φ` whose support
-meets the support of `T` only inside `W`, the pairings `T (φ 𝐞 (-⟪Φ ·, η'⟫))` decay rapidly for
-`η' ∈ Γ'`. -/
+/-- *Uniform localization along a smooth map over a compact set.* If $`D\Phi(x)^T \eta \ne 0` and
+{lean}`T` is microlocally smooth at $`(x, D\Phi(x)^T \eta)` for every $`x` in a compact set
+{lean}`K`, then there are an open set $`W \supseteq K` and an open cone $`\Gamma'` around {lean}`η`
+such that for every cutoff $`\varphi` whose support meets the support of {lean}`T` only inside $`W`,
+the pairings $`T(\varphi \, \mathbf{e}(-\langle \Phi(\cdot), \eta' \rangle))` decay rapidly for
+$`\eta' \in \Gamma'`. -/
 theorem exists_isOpen_cone_forall_decay_fourierChar_of_isCompact {T : 𝓓'(Ω, ℂ)} {Φ : E → E'}
     (hΦ : ContDiffOn ℝ ∞ Φ Ω) {K : Set E} (hK : IsCompact K) {η : E'}
     (h : ∀ x ∈ K, ((fderiv ℝ Φ x)†) η ≠ 0 ∧ T.IsMicrolocallySmoothAt x (((fderiv ℝ Φ x)†) η)) :
@@ -496,10 +532,13 @@ section Pushforward
 variable {χ : 𝓓(Ω, ℝ)} {Φ : E → E'} {hΦ : ContDiffOn ℝ ∞ Φ Ω}
 
 omit [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E] in
-/-- **Localized Fourier transforms of a pushforward along a smooth map.** The localized Fourier
-transform of the pushforward `Φ_* (χ T)` with cutoff `f` at the frequency `η` pairs `T` with the
-test function `x ↦ χ x f (Φ x) 𝐞 (-⟪Φ x, η⟫)`. For linear `Φ` it is a localized Fourier transform
-of `T` (`Distribution.localFourier_cutoffPushforwardCLM`). -/
+/-- *Localized Fourier transforms of a pushforward along a smooth map.* The localized Fourier
+transform of the pushforward $`\Phi_*(\chi T)` with cutoff {lean}`f` at the frequency {lean}`η`
+pairs {lean}`T` with the test function
+$`x \mapsto \chi(x) f(\Phi(x)) \mathbf{e}(-\langle \Phi(x), \eta \rangle)`. For linear {lean}`Φ` it
+is a localized Fourier transform of {lean}`T`
+({name}`Distribution.localFourier_cutoffPushforwardCLM`).
+-/
 theorem localFourier_cutoffPushforwardCLM_eq_complexPairing (T : 𝓓'(Ω, ℂ)) (f : 𝓓(Ω', ℂ))
     (η : E') {ψ : 𝓓(Ω, ℂ)} (hψ : ∀ x, ψ x = cutoffCompCLM χ Φ hΦ f x * 𝐞 (-⟪Φ x, η⟫)) :
     (cutoffPushforwardCLM χ Φ hΦ T : 𝓓'(Ω', ℂ)).localFourier f η = T.complexPairing ψ := by
@@ -512,9 +551,10 @@ theorem localFourier_cutoffPushforwardCLM_eq_complexPairing (T : 𝓓'(Ω, ℂ))
   simp [hψ, bilinLeftCLM_apply, TauCeti.fourierAtom_eq_fourierChar, -TauCeti.fourierAtom_apply,
     mul_assoc]
 
-/-- **Microlocal smoothness of a pushforward along a smooth map.** Let `y ∈ Ω'`. If for every
-`x ∈ supp χ ∩ supp T` with `Φ x = y` the covector `DΦ(x)ᵀ η` is nonzero and `T` is microlocally
-smooth at `(x, DΦ(x)ᵀ η)`, then the pushforward `Φ_* (χ T)` is microlocally smooth at `(y, η)`. -/
+/-- *Microlocal smoothness of a pushforward along a smooth map.* Let $`y \in \Omega'`. If for every
+$`x \in \operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`\Phi x = y` the covector
+$`D\Phi(x)^T \eta` is nonzero and {lean}`T` is microlocally smooth at $`(x, D\Phi(x)^T \eta)`, then
+the pushforward $`\Phi_*(\chi T)` is microlocally smooth at $`(y, \eta)`. -/
 theorem IsMicrolocallySmoothAt.cutoffPushforwardCLM {T : 𝓓'(Ω, ℂ)} {y η : E'} (hy : y ∈ Ω')
     (h : ∀ x ∈ tsupport χ ∩ dsupport T, Φ x = y →
       ((fderiv ℝ Φ x)†) η ≠ 0 ∧ T.IsMicrolocallySmoothAt x (((fderiv ℝ Φ x)†) η)) :
@@ -551,11 +591,12 @@ theorem IsMicrolocallySmoothAt.cutoffPushforwardCLM {T : 𝓓'(Ω, ℂ)} {y η :
   rw [localFourier_cutoffPushforwardCLM_eq_complexPairing T f η' hψ']
   exact hC η' hη' _ hψ'
 
-/-- **The wave front set of a pushforward along a smooth map** (Hörmander I, Theorem 8.2.13).
-Every covector `(y, η)` in the wave front set of the pushforward `Φ_* (χ T)` lies over a point `x`
-of `supp χ ∩ supp T` with `Φ x = y`, at which either `DΦ(x)ᵀ η = 0` or `(x, DΦ(x)ᵀ η)` lies in the
-wave front set of `T`. When `χ` is equal to one near the support of `T`, this is the bound for the
-pushforward `Φ_* T` of a compactly supported distribution. -/
+/-- *The wave front set of a pushforward along a smooth map* (Hörmander I, Theorem 8.2.13). Every
+covector $`(y, \eta)` in the wave front set of the pushforward $`\Phi_*(\chi T)` lies over a point
+$`x` of $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`\Phi x = y`, at which either
+$`D\Phi(x)^T \eta = 0` or $`(x, D\Phi(x)^T \eta)` lies in the wave front set of {lean}`T`. When
+{lean}`χ` is equal to one near the support of {lean}`T`, this is the bound for the pushforward
+$`\Phi_* T` of a compactly supported distribution. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset (T : 𝓓'(Ω, ℂ)) :
     (cutoffPushforwardCLM χ Φ hΦ T : 𝓓'(Ω', ℂ)).waveFrontSet ⊆
       {p | ∃ x ∈ tsupport χ ∩ dsupport T, Φ x = p.1 ∧
@@ -571,10 +612,11 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset (T : 𝓓'(Ω, ℂ)) :
   by_contra hT
   exact hne ⟨x, hx, hxy, Or.inr (mem_waveFrontSet_iff.2 ⟨hxΩ, hη, hT⟩)⟩
 
-/-- **Pushforward along a submersion.** If the differential of `Φ` is surjective at every point of
-`supp χ ∩ supp T`, its transpose is injective there, and every covector `(y, η)` in the wave front
-set of `Φ_* (χ T)` lies over a point `x` of `supp χ ∩ supp T` with `Φ x = y` and `(x, DΦ(x)ᵀ η)`
-in the wave front set of `T`. -/
+/-- *Pushforward along a submersion.* If the differential of {lean}`Φ` is surjective at every point
+of $`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)`, its transpose is injective there, and
+every covector $`(y, \eta)` in the wave front set of $`\Phi_*(\chi T)` lies over a point $`x` of
+$`\operatorname{supp}(\chi) \cap \operatorname{supp}(T)` with $`\Phi x = y` and
+$`(x, D\Phi(x)^T \eta)` in the wave front set of {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_of_surjective {T : 𝓓'(Ω, ℂ)}
     (hΦs : ∀ x ∈ tsupport χ ∩ dsupport T, Surjective (fderiv ℝ Φ x)) :
     (cutoffPushforwardCLM χ Φ hΦ T : 𝓓'(Ω', ℂ)).waveFrontSet ⊆
@@ -588,9 +630,10 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset_of_surjective {T : 𝓓'(Ω, �
   rw [h0, inner_zero_left, hz] at h
   exact inner_self_eq_zero.1 h.symm
 
-/-- **Hörmander's wave front bound for a pushforward along a map proper on the support.**
-If the smooth map `Φ` is proper on the support of `T`, the pushforward `Φ_* T` satisfies
-`WF(Φ_* T) ⊆ {(Φ x, η) | x ∈ Ω ∩ supp T, DΦ(x)ᵀ η = 0 or (x, DΦ(x)ᵀ η) ∈ WF(T)}`. -/
+/-- *Hörmander's wave front bound for a pushforward along a map proper on the support.* If the
+smooth map {lean}`Φ` is proper on the support of {lean}`T`, the pushforward $`\Phi_* T` satisfies
+$`\operatorname{WF}(\Phi_* T) \subseteq \{(\Phi(x), \eta) \mid x \in \Omega \cap \operatorname{supp}(T),\ D\Phi(x)^T \eta = 0 \text{ or } (x, D\Phi(x)^T \eta) \in \operatorname{WF}(T)\}`.
+-/
 theorem waveFrontSet_pushforward_subset (T : 𝓓'(Ω, ℂ)) (hT : IsProperOnSupport T Φ Ω') :
     (pushforward T Φ hΦ hT : 𝓓'(Ω', ℂ)).waveFrontSet ⊆
       {p | ∃ x ∈ (Ω : Set E) ∩ dsupport T, Φ x = p.1 ∧
@@ -622,11 +665,12 @@ section Const
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E} {χ : 𝓓(Ω, ℝ)}
 
-/-- **The zero covectors cannot be omitted.** Pushing `T` forward along the constant map with
-value `c ∈ Ω'` gives the multiple `T χ` of the point mass at `c`; if `T χ ≠ 0`, its wave front set
-is `{c} × (E' \ {0})`, whatever the wave front set of `T`. The differential of a constant map is
-zero, so its transpose kills every covector, and all these covectors come from the term
-`DΦ(x)ᵀ η = 0` of `Distribution.waveFrontSet_cutoffPushforwardCLM_subset`. -/
+/-- *The zero covectors cannot be omitted.* Pushing {lean}`T` forward along the constant map with
+value $`c \in \Omega'` gives the multiple {lean}`T χ` of the point mass at {lean}`c`; if
+{lean}`T χ ≠ 0`, its wave front set is $`\{c\} \times (E' \setminus \{0\})`, whatever the wave front
+set of {lean}`T`. The differential of a constant map is zero, so its transpose kills every covector,
+and all these covectors come from the term $`D\Phi(x)^T \eta = 0` of
+{name}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_const (T : 𝓓'(Ω, ℂ)) (hT : T χ ≠ 0) {c : E'}
     (hc : c ∈ Ω') :
     (cutoffPushforwardCLM χ (fun _ => c) contDiffOn_const T : 𝓓'(Ω', ℂ)).waveFrontSet =
@@ -649,12 +693,12 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
 
 /-! ### A fixed target set for pushforwards -/
 
-/-- The covectors `(A x, η)` with `x ∈ K` such that `(x, Aᵀ η) ∈ Γ`, or `η ≠ 0` and `Aᵀ η = 0`.
-For `K = supp χ` it contains the wave front set of the pushforward `A_* (χ T)` of every
-distribution `T` with wave front set in `Γ`
-(`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_pushforwardCone`). When `Γ` contains no
-zero covectors, it consists of the nonzero covectors `(A x, η)`, `x ∈ K`, with
-`(x, Aᵀ η) ∈ Γ ∪ (K × {0})`. -/
+/-- The covectors $`(A x, \eta)` with $`x \in K` such that $`(x, A^T \eta) \in \Gamma`, or
+$`\eta \ne 0` and $`A^T \eta = 0`. For $`K = \operatorname{supp}(\chi)` it contains the wave front
+set of the pushforward $`A_*(\chi T)` of every distribution $`T` with wave front set in {lean}`Γ`
+({forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_pushforwardCone`). When {lean}`Γ`
+contains no zero covectors, it consists of the nonzero covectors $`(A x, \eta)`, $`x \in K`, with
+$`(x, A^T \eta) \in \Gamma \cup (K \times \{0\})`. -/
 def pushforwardCone (K : Set E) (A : E →L[ℝ] E') (Γ : Set (E × E)) : Set (E' × E') :=
   {p | ∃ x ∈ K, A x = p.1 ∧ ((x, (A†) p.2) ∈ Γ ∨ (p.2 ≠ 0 ∧ (A†) p.2 = 0))}
 
@@ -664,19 +708,19 @@ theorem mem_pushforwardCone {K : Set E} {A : E →L[ℝ] E'} {Γ : Set (E × E)}
       ∃ x ∈ K, A x = p.1 ∧ ((x, (A†) p.2) ∈ Γ ∨ (p.2 ≠ 0 ∧ (A†) p.2 = 0)) :=
   Iff.rfl
 
-/-- `pushforwardCone K A Γ` is monotone in `K` and in `Γ`. -/
+/-- {lean}`pushforwardCone K A Γ` is monotone in {lean}`K` and in {lean}`Γ`. -/
 theorem pushforwardCone_mono {K K' : Set E} {A : E →L[ℝ] E'} {Γ Γ' : Set (E × E)} (hK : K ⊆ K')
     (hΓ : Γ ⊆ Γ') : pushforwardCone K A Γ ⊆ pushforwardCone K' A Γ' :=
   fun _ ⟨x, hx, hxp, h⟩ ↦ ⟨x, hK hx, hxp, h.imp_left fun h ↦ hΓ h⟩
 
-/-- Over a point `A x` with `x ∈ K`, a frequency `η` outside `pushforwardCone K A Γ` has
-`(x, Aᵀ η) ∉ Γ`. -/
+/-- Over a point {lean}`A x` with $`x \in K`, a frequency {lean}`η` outside
+{lean}`pushforwardCone K A Γ` has $`(x, A^T \eta) \notin \Gamma`. -/
 theorem notMem_of_notMem_pushforwardCone {K : Set E} {A : E →L[ℝ] E'} {Γ : Set (E × E)} {x : E}
     (hx : x ∈ K) {η : E'} (h : (A x, η) ∉ pushforwardCone K A Γ) : (x, (A†) η) ∉ Γ :=
   fun hΓ ↦ h ⟨x, hx, rfl, .inl hΓ⟩
 
-/-- Over a point `A x` with `x ∈ K`, a frequency `η` outside `pushforwardCone K A Γ` with
-`Aᵀ η = 0` is zero. -/
+/-- Over a point {lean}`A x` with $`x \in K`, a frequency {lean}`η` outside
+{lean}`pushforwardCone K A Γ` with $`A^T \eta = 0` is zero. -/
 theorem eq_zero_of_adjoint_apply_eq_zero_of_notMem_pushforwardCone {K : Set E} {A : E →L[ℝ] E'}
     {Γ : Set (E × E)} {x : E} (hx : x ∈ K) {η : E'} (h : (A x, η) ∉ pushforwardCone K A Γ)
     (h0 : (A†) η = 0) : η = 0 :=
@@ -684,14 +728,14 @@ theorem eq_zero_of_adjoint_apply_eq_zero_of_notMem_pushforwardCone {K : Set E} {
 
 /-! ### A fixed target set for pushforwards along smooth maps -/
 
-/-- The pushforward of a set `Γ` of covectors along a map `Φ` over a set `K`: the covectors
-`(Φ x, η)` with `x ∈ K` such that `(x, DΦ(x)ᵀ η) ∈ Γ`, or `η ≠ 0` and `DΦ(x)ᵀ η = 0`. For
-`K = supp χ` it contains the wave front set of the pushforward `Φ_* (χ T)` of every distribution
-`T` with wave front set in `Γ`
-(`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`). When `Γ` contains
-no zero covectors, it consists of the nonzero covectors `(Φ x, η)`, `x ∈ K`, with
-`(x, DΦ(x)ᵀ η) ∈ Γ ∪ (K × {0})`. For a linear map it is `pushforwardCone`
-(`TauCeti.covectorPushforward_coe`). -/
+/-- The pushforward of a set {lean}`Γ` of covectors along a map {lean}`Φ` over a set {lean}`K`: the
+covectors $`(\Phi x, \eta)` with $`x \in K` such that $`(x, D\Phi(x)^T \eta) \in \Gamma`, or
+$`\eta \ne 0` and $`D\Phi(x)^T \eta = 0`. For $`K = \operatorname{supp}(\chi)` it contains the wave
+front set of the pushforward $`\Phi_*(\chi T)` of every distribution $`T` with wave front set in
+{lean}`Γ` ({forward}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`).
+When {lean}`Γ` contains no zero covectors, it consists of the nonzero covectors $`(\Phi x, \eta)`,
+$`x \in K`, with $`(x, D\Phi(x)^T \eta) \in \Gamma \cup (K \times \{0\})`. For a linear map it is
+{name}`pushforwardCone` ({forward}`TauCeti.covectorPushforward_coe`). -/
 def covectorPushforward (K : Set E) (Φ : E → E') (Γ : Set (E × E)) : Set (E' × E') :=
   {p | ∃ x ∈ K, Φ x = p.1 ∧
     ((x, ((fderiv ℝ Φ x)†) p.2) ∈ Γ ∨ (p.2 ≠ 0 ∧ ((fderiv ℝ Φ x)†) p.2 = 0))}
@@ -702,13 +746,13 @@ theorem mem_covectorPushforward {K : Set E} {Φ : E → E'} {Γ : Set (E × E)} 
       ((x, ((fderiv ℝ Φ x)†) p.2) ∈ Γ ∨ (p.2 ≠ 0 ∧ ((fderiv ℝ Φ x)†) p.2 = 0)) :=
   Iff.rfl
 
-/-- `covectorPushforward K Φ Γ` is monotone in `K` and in `Γ`. -/
+/-- {lean}`covectorPushforward K Φ Γ` is monotone in {lean}`K` and in {lean}`Γ`. -/
 theorem covectorPushforward_mono {K K' : Set E} {Φ : E → E'} {Γ Γ' : Set (E × E)} (hK : K ⊆ K')
     (hΓ : Γ ⊆ Γ') : covectorPushforward K Φ Γ ⊆ covectorPushforward K' Φ Γ' :=
   fun _ ⟨x, hx, hxp, h⟩ ↦ ⟨x, hK hx, hxp, h.imp_left fun h ↦ hΓ h⟩
 
-/-- Along a linear map `A`, whose derivative is `A` itself, the pushforward of covectors is
-`pushforwardCone`. -/
+/-- Along a linear map {lean}`A`, whose derivative is {lean}`A` itself, the pushforward of covectors
+is {name}`pushforwardCone`. -/
 @[simp]
 theorem covectorPushforward_coe (K : Set E) (A : E →L[ℝ] E') (Γ : Set (E × E)) :
     covectorPushforward K A Γ = pushforwardCone K A Γ := by
@@ -726,7 +770,7 @@ theorem smul_mem_covectorPushforward {K : Set E} {Φ : E → E'} {Γ : Set (E ×
     exact hcone _ h t ht
   · rw [map_smul, h.2, smul_zero]
 
-/-- If `Γ` contains no zero covector, neither does `covectorPushforward K Φ Γ`. -/
+/-- If {lean}`Γ` contains no zero covector, neither does {lean}`covectorPushforward K Φ Γ`. -/
 theorem ne_zero_of_mem_covectorPushforward {K : Set E} {Φ : E → E'} {Γ : Set (E × E)}
     (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {p : E' × E'} (hp : p ∈ covectorPushforward K Φ Γ) : p.2 ≠ 0 := by
   obtain ⟨x, -, -, h | h⟩ := hp
@@ -734,9 +778,10 @@ theorem ne_zero_of_mem_covectorPushforward {K : Set E} {Φ : E → E'} {Γ : Set
     exact hΓ0 _ h (by simp [hp0])
   · exact h.1
 
-/-- **The pushforward of a closed cone is closed.** Let `K ⊆ Ω` be compact, and let `Φ` and its
-derivative be continuous on `K`. If `Γ` is closed in `Ω × (E \ {0})`, then
-`covectorPushforward K Φ Γ` is closed in `U × (E' \ {0})` for every open `U`. -/
+/-- *The pushforward of a closed cone is closed.* Let $`K \subseteq \Omega` be compact, and let
+{lean}`Φ` and its derivative be continuous on {lean}`K`. If {lean}`Γ` is closed in
+$`\Omega \times (E \setminus \{0\})`, then {lean}`covectorPushforward K Φ Γ` is closed in
+$`U \times (E' \setminus \{0\})` for every open {lean}`U`. -/
 theorem isOpen_diff_covectorPushforward {Ω K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     {Φ : E → E'} (hΦ : ContinuousOn Φ K) (hDΦ : ContinuousOn (fderiv ℝ Φ) K) {Γ : Set (E × E)}
     (hΓ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ)) {U : Set E'} (hU : IsOpen U) :
@@ -790,13 +835,14 @@ theorem smul_mem_pushforwardCone {K : Set E} {A : E →L[ℝ] E'} {Γ : Set (E �
   covectorPushforward_coe K A Γ ▸
     smul_mem_covectorPushforward hcone (covectorPushforward_coe K A Γ ▸ hp) ht
 
-/-- If `Γ` contains no zero covector, neither does `pushforwardCone K A Γ`. -/
+/-- If {lean}`Γ` contains no zero covector, neither does {lean}`pushforwardCone K A Γ`. -/
 theorem ne_zero_of_mem_pushforwardCone {K : Set E} {A : E →L[ℝ] E'} {Γ : Set (E × E)}
     (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {p : E' × E'} (hp : p ∈ pushforwardCone K A Γ) : p.2 ≠ 0 :=
   ne_zero_of_mem_covectorPushforward hΓ0 (covectorPushforward_coe K A Γ ▸ hp)
 
-/-- **The pushforward cone of a closed cone is closed.** If `K ⊆ Ω` is compact and `Γ` is closed in
-`Ω × (E \ {0})`, then `pushforwardCone K A Γ` is closed in `U × (E' \ {0})` for every open `U`. -/
+/-- *The pushforward cone of a closed cone is closed.* If $`K \subseteq \Omega` is compact and
+{lean}`Γ` is closed in $`\Omega \times (E \setminus \{0\})`, then {lean}`pushforwardCone K A Γ` is
+closed in $`U \times (E' \setminus \{0\})` for every open {lean}`U`. -/
 theorem isOpen_diff_pushforwardCone {Ω K : Set E} (hK : IsCompact K) (hKΩ : K ⊆ Ω)
     (A : E →L[ℝ] E') {Γ : Set (E × E)} (hΓ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ)) {U : Set E'}
     (hU : IsOpen U) : IsOpen ((U ×ˢ {0}ᶜ) \ pushforwardCone K A Γ) :=
@@ -813,9 +859,10 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
   {Ω : Opens E} {Ω' : Opens E'}
 
-/-- **The wave front set of a pushforward lies in a fixed set.** If the wave front set of `T` lies
-in `Γ`, the wave front set of the pushforward `Φ_* (χ T)` along a smooth map `Φ` lies in
-`covectorPushforward (supp χ) Φ Γ`, a set independent of `T`. -/
+/-- *The wave front set of a pushforward lies in a fixed set.* If the wave front set of {lean}`T`
+lies in {lean}`Γ`, the wave front set of the pushforward $`\Phi_*(\chi T)` along a smooth map
+{lean}`Φ` lies in $`\operatorname{covectorPushforward}(\operatorname{supp}(\chi), \Phi, \Gamma)`, a
+set independent of {lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward (χ : 𝓓(Ω, ℝ)) {Φ : E → E'}
     (hΦ : ContDiffOn ℝ ∞ Φ Ω) {Γ : Set (E × E)} {T : 𝓓'(Ω, ℂ)} (hT : T.waveFrontSet ⊆ Γ) :
     (cutoffPushforwardCLM χ Φ hΦ T : 𝓓'(Ω', ℂ)).waveFrontSet ⊆
@@ -823,9 +870,10 @@ theorem waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward (χ : 𝓓(
   obtain ⟨x, hx, hxp, h⟩ := waveFrontSet_cutoffPushforwardCLM_subset T hp
   exact ⟨x, hx.1, hxp, h.symm.imp (fun h ↦ hT h) fun h ↦ ⟨(mem_waveFrontSet_iff.1 hp).2.1, h⟩⟩
 
-/-- **The wave front set of a pushforward along a map proper on the support lies in a fixed
-set.** If the wave front set of `T` lies in `Γ` and its support in `C`, the wave front set of the
-pushforward `Φ_* T` lies in `covectorPushforward (Ω ∩ C) Φ Γ`, a set independent of `T`. -/
+/-- *The wave front set of a pushforward along a map proper on the support lies in a fixed set.* If
+the wave front set of {lean}`T` lies in {lean}`Γ` and its support in {lean}`C`, the wave front set
+of the pushforward $`\Phi_* T` lies in {lean}`covectorPushforward (Ω ∩ C) Φ Γ`, a set independent of
+{lean}`T`. -/
 theorem waveFrontSet_pushforward_subset_covectorPushforward {Φ : E → E'}
     (hΦ : ContDiffOn ℝ ∞ Φ Ω) {Γ : Set (E × E)} {C : Set E} {T : 𝓓'(Ω, ℂ)}
     (hT : IsProperOnSupport T Φ Ω') (hTΓ : T.waveFrontSet ⊆ Γ) (hTC : dsupport T ⊆ C) :
@@ -836,10 +884,11 @@ theorem waveFrontSet_pushforward_subset_covectorPushforward {Φ : E → E'}
       h.symm.imp (fun h ↦ hTΓ h) fun h ↦ ⟨(mem_waveFrontSet_iff.1 hp).2.1, h⟩⟩
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Localized Fourier transforms of a pushforward along a map proper on the support.** For a
-cutoff `φ` on `Ω'` and a test function `χ` equal to one near `Ω ∩ supp T ∩ Φ⁻¹(supp φ)`, the
-localized Fourier transforms of `Φ_* T` and of `Φ_* (χ T)` with cutoff `φ` agree: the two
-pushforwards agree on the test functions supported in `supp φ`. -/
+/-- *Localized Fourier transforms of a pushforward along a map proper on the support.* For a cutoff
+{lean}`φ` on {lean}`Ω'` and a test function {lean}`χ` equal to one near
+$`\Omega \cap \operatorname{supp}(T) \cap \Phi^{-1}(\operatorname{supp}(\varphi))`, the localized
+Fourier transforms of $`\Phi_* T` and of $`\Phi_*(\chi T)` with cutoff {lean}`φ` agree: the two
+pushforwards agree on the test functions supported in $`\operatorname{supp}(\varphi)`. -/
 theorem localFourier_pushforward {Φ : E → E'} (hΦ : ContDiffOn ℝ ∞ Φ Ω) {T : 𝓓'(Ω, ℂ)}
     (hT : IsProperOnSupport T Φ Ω') {χ : 𝓓(Ω, ℝ)} {φ : 𝓓(Ω', ℂ)}
     (hχ : ∀ᶠ x in 𝓝ˢ ((Ω : Set E) ∩ dsupport T ∩ Φ ⁻¹' tsupport φ), χ x = 1) (η : E') :
@@ -861,9 +910,10 @@ theorem localFourier_pushforward {Φ : E → E'} (hΦ : ContDiffOn ℝ ∞ Φ Ω
   rw [localFourier_def, localFourier_def, complexPairing_apply, complexPairing_apply,
     h _ (hsupp _), h _ (hsupp _)]
 
-/-- **The wave front set of a pushforward along a linear map lies in a fixed set.** If the wave
-front set of `T` lies in `Γ`, the wave front set of the pushforward `A_* (χ T)` lies in
-`pushforwardCone (supp χ) A Γ`, a set independent of `T`. -/
+/-- *The wave front set of a pushforward along a linear map lies in a fixed set.* If the wave front
+set of {lean}`T` lies in {lean}`Γ`, the wave front set of the pushforward $`A_*(\chi T)` lies in
+$`\operatorname{pushforwardCone}(\operatorname{supp}(\chi), A, \Gamma)`, a set independent of
+{lean}`T`. -/
 theorem waveFrontSet_cutoffPushforwardCLM_subset_pushforwardCone (χ : 𝓓(Ω, ℝ))
     (A : E →L[ℝ] E') {Γ : Set (E × E)} {T : 𝓓'(Ω, ℂ)} (hT : T.waveFrontSet ⊆ Γ) :
     (cutoffPushforwardCLM χ A A.contDiff.contDiffOn T : 𝓓'(Ω', ℂ)).waveFrontSet ⊆

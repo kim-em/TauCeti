@@ -13,22 +13,25 @@ import TauCeti.MeasureTheory.Integral.OddSymmetric
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Fourier transforms of truncated Hilbert kernels
 
-The integrable kernel obtained by restricting `1 / (π t)` to `ε ≤ |t| ≤ R` has Fourier
-transform `-(2i/π) (Si (2πξR) - Si (2πξε))`. Its modulus is at most two for
-`0 < ε`, and its transform tends to `-i sign ξ` as the two cutoffs tend independently
-to zero and infinity. These scalar identities identify the normalization and sign of the
-principal-value Hilbert transform on inverse Fourier tests. Endpoint choices at the four
-cutoff points do not affect the integral.
+The integrable kernel obtained by restricting $`1 / (\pi t)` to $`\varepsilon \le |t| \le R` has
+Fourier transform
+$`-\frac{2i}{\pi} \left(\operatorname{Si}(2\pi\xi R) - \operatorname{Si}(2\pi\xi\varepsilon)\right)`.
+Its modulus is at most two for $`0 < \varepsilon`, and its transform tends to
+$`-i \operatorname{sign} \xi` as the two cutoffs tend independently to zero and infinity. These
+scalar identities identify the normalization and sign of the principal-value Hilbert transform on
+inverse Fourier tests. Endpoint choices at the four cutoff points do not affect the integral.
 
-The sine-integral estimates are supplied by `Real.sineIntegral`; no convergence of
+The sine-integral estimates are supplied by {name}`Real.sineIntegral`; no convergence of
 Banach-valued principal values is assumed here.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   §§5.1–5.2.
 -/
 
@@ -41,7 +44,8 @@ open scoped FourierTransform
 
 namespace TauCeti
 
-/-- The Hilbert kernel `1 / (π t)`, cut off to the closed annulus `ε ≤ |t| ≤ R`. -/
+/-- The Hilbert kernel $`1 / (\pi t)`, cut off to the closed annulus $`\varepsilon \le |t| \le R`.
+-/
 def truncatedHilbertKernel (ε R : ℝ) : ℝ → ℂ :=
   {t | ε ≤ |t| ∧ |t| ≤ R}.indicator fun t ↦ ((Real.pi * t)⁻¹ : ℝ)
 
@@ -203,7 +207,7 @@ theorem fourier_truncatedHilbertKernel {ε R : ℝ} (hε : 0 < ε) (hεR : ε �
   rw [fourier_truncatedHilbertKernel_integral hε hεR, Real.integral_sin_mul_div_eq_sub]
 
 /-- The truncated Hilbert kernel has zero Fourier coefficient at the origin.
-This form is for rewriting; simplification uses `Real.fourier_apply_zero` first. -/
+This form is for rewriting; simplification uses {name}`Real.fourier_apply_zero` first. -/
 theorem fourier_truncatedHilbertKernel_zero (ε R : ℝ) :
     𝓕 (truncatedHilbertKernel ε R) 0 = 0 := by
   rw [Real.fourier_apply_zero]
@@ -238,8 +242,9 @@ theorem norm_fourier_truncatedHilbertKernel_le {ε R : ℝ}
         Real.sineIntegral (2 * Real.pi * ξ * ε)| ≤ 2 / Real.pi * Real.pi := by gcongr
     _ = 2 := div_mul_cancel₀ _ Real.pi_ne_zero
 
-/-- The Fourier symbols converge to `-i sign ξ` as the inner and outer cutoffs tend
-independently to zero and infinity. This includes the zero frequency, where all symbols vanish. -/
+/-- The Fourier symbols converge to $`-i \operatorname{sign} \xi` as the inner and outer cutoffs
+tend independently to zero and infinity. This includes the zero frequency, where all symbols vanish.
+-/
 theorem tendsto_fourier_truncatedHilbertKernel (ξ : ℝ) :
     Tendsto (fun q : ℝ × ℝ ↦ 𝓕 (truncatedHilbertKernel q.1 q.2) ξ)
       (𝓝[>] 0 ×ˢ atTop) (𝓝 (-I * (Real.sign ξ : ℂ))) := by

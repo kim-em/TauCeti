@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Noise.Basic
 import TauCeti.Analysis.Fourier.BooleanCube.Hypercontractivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-valued noise on the Boolean cube
 
-The operator `cubeNoise` averages vectors using the scalar Boolean noise kernel.
-It multiplies the Walsh coefficient at `S` by `ρ ^ #S` and satisfies the same semigroup
-law as scalar noise. For `|ρ| ≤ 1`, `norm_cubeNoise_le` bounds the norm of the average
-by scalar noise applied to the norms. Consequently it contracts every finite `Lᵖ` norm
-with `p ≥ 1`, as well as the supremum norm. The real scalar action also covers complex
-normed spaces by restriction of scalars; completeness is unnecessary.
+The operator {forward (full := TauCeti.cubeNoise)}`cubeNoise` averages vectors using the scalar
+Boolean noise kernel. It multiplies the Walsh coefficient at $`S` by $`\rho^{\# S}` and satisfies
+the same semigroup law as scalar noise. For $`|\rho| \le 1`,
+{forward (full := TauCeti.norm_cubeNoise_le)}`norm_cubeNoise_le` bounds the norm of the average by
+scalar noise applied to the norms. Consequently it contracts every finite $`L^p` norm with
+$`p \ge 1`, as well as the supremum norm. The real scalar action also covers complex normed spaces
+by restriction of scalars; completeness is unnecessary.
 
-The same domination transfers the scalar hypercontractive inequality: for `p ≤ q` with `1 < q`
-and `ρ ^ 2 * (q - 1) ≤ p - 1`, vector noise maps `Lᵖ` into `L^q` contractively
-(`cubeNorm_norm_cubeNoise_le_of_sq_mul_le`). Sums `∑ i, walsh {i} x • y i` of degree one are
-eigenfunctions with eigenvalue `ρ` (`cubeNoise_sum_walsh_singleton_smul`), which turns
-hypercontractivity into moment comparisons for Rademacher sums.
+The same domination transfers the scalar hypercontractive inequality: for $`p \le q` with $`1 < q`
+and $`\rho^2 \cdot (q - 1) \le p - 1`, vector noise maps $`L^p` into $`L^q` contractively
+({forward (full := TauCeti.cubeNorm_norm_cubeNoise_le_of_sq_mul_le)}`cubeNorm_norm_cubeNoise_le_of_sq_mul_le`).
+Sums $`\sum_i \operatorname{walsh}(\{i\}, x) \cdot y(i)` of degree one are eigenfunctions with
+eigenvalue $`\rho`
+({forward (full := TauCeti.cubeNoise_sum_walsh_singleton_smul)}`cubeNoise_sum_walsh_singleton_smul`),
+which turns hypercontractivity into moment comparisons for Rademacher sums.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.2, pp. 18–22.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014,
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014,
   Chapter 2.
 -/
 
@@ -79,7 +85,7 @@ theorem _root_.LinearMap.map_cubeNoise {F : Type*} [AddCommMonoid F] [Module ℝ
     L (cubeNoise ρ f x) = cubeNoise ρ (fun y ↦ L (f y)) x := by
   simp [cubeNoise_apply]
 
-/-- The Walsh expansion of vector noise scales the coefficient of degree `d` by `ρ ^ d`. -/
+/-- The Walsh expansion of vector noise scales the coefficient of degree $`d` by $`\rho^d`. -/
 theorem cubeNoise_eq_sum_walshCoeff (ρ : ℝ) (f : (ι → ZMod 2) → E)
     (x : ι → ZMod 2) :
     cubeNoise ρ f x = ∑ S, walsh S x • (ρ ^ #S • walshCoeff f S) := by
@@ -130,7 +136,7 @@ theorem cubeNoise_neg_left (ρ : ℝ) (f : (ι → ZMod 2) → E) (x : ι → ZM
   ext S
   simp [S.eq_empty_of_isEmpty]
 
-/-- Sums of degree one are eigenfunctions of vector noise with eigenvalue `ρ`. -/
+/-- Sums of degree one are eigenfunctions of vector noise with eigenvalue {lean}`ρ`. -/
 @[simp] theorem cubeNoise_sum_walsh_singleton_smul (ρ : ℝ) (y : ι → E) :
     cubeNoise ρ (fun x ↦ ∑ i, walsh {i} x • y i) = fun x ↦ ρ • ∑ i, walsh {i} x • y i := by
   have h : (fun x ↦ ∑ i, walsh {i} x • y i) = ∑ i, fun x ↦ walsh {i} x • y i := by
@@ -167,23 +173,23 @@ theorem norm_cubeNoise_le_norm {ρ : ℝ} (hρ : |ρ| ≤ 1) (f : (ι → ZMod 2
           (noiseKernel_nonneg hρ x y)
     _ = ‖f‖ := by rw [← sum_mul, sum_noiseKernel, one_mul]
 
-/-- Absolute-value form of `norm_cubeNoise_le`, as used by `cubeNorm_mono`. -/
+/-- Absolute-value form of {name}`norm_cubeNoise_le`, as used by {name}`cubeNorm_mono`. -/
 private theorem abs_norm_cubeNoise_le_abs_noise {ρ : ℝ} (hρ : |ρ| ≤ 1) (f : (ι → ZMod 2) → E)
     (x : ι → ZMod 2) :
     |‖cubeNoise ρ f x‖| ≤ |noise ρ (fun y ↦ ‖f y‖) x| :=
   (abs_of_nonneg (norm_nonneg _)).le.trans ((norm_cubeNoise_le hρ f x).trans (le_abs_self _))
 
-/-- Vector noise contracts every finite uniform `Lᵖ` norm for `1 ≤ p`. -/
+/-- Vector noise contracts every finite uniform $`L^p` norm for $`1 \le p`. -/
 theorem cubeNorm_norm_cubeNoise_le {ρ p : ℝ} (hρ : |ρ| ≤ 1) (hp : 1 ≤ p)
     (f : (ι → ZMod 2) → E) :
     cubeNorm p (fun x ↦ ‖cubeNoise ρ f x‖) ≤ cubeNorm p (fun x ↦ ‖f x‖) :=
   (cubeNorm_mono (zero_le_one.trans hp) (abs_norm_cubeNoise_le_abs_noise hρ f)).trans
     (cubeNorm_noise_le_of_abs_le_one hρ hp (fun x ↦ ‖f x‖))
 
-/-- **Hypercontractivity of vector-valued Boolean noise.** For `p ≤ q` with `1 < q` and
-`ρ ^ 2 * (q - 1) ≤ p - 1`, vector noise does not increase norms from `Lᵖ` to `L^q` for
+/-- *Hypercontractivity of vector-valued Boolean noise.* For $`p \le q` with $`1 < q` and
+$`\rho^2 \cdot (q - 1) \le p - 1`, vector noise does not increase norms from $`L^p` to $`L^q` for
 functions with values in any real seminormed space, with the same threshold as the scalar
-inequality `cubeNorm_noise_le`. -/
+inequality {name}`cubeNorm_noise_le`. -/
 theorem cubeNorm_norm_cubeNoise_le_of_sq_mul_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (f : (ι → ZMod 2) → E) :
     cubeNorm q (fun x ↦ ‖cubeNoise ρ f x‖) ≤ cubeNorm p (fun x ↦ ‖f x‖) := by

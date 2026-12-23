@@ -8,44 +8,51 @@ module
 public import TauCeti.Analysis.Distribution.SchwartzSpace.LittlewoodPaley
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier kernels of the Littlewood–Paley cutoffs
 
 The homogeneous cutoffs at integer scales and the positive-index inhomogeneous cutoffs each
-give a family of dilates of a single Schwartz kernel. These estimates feed the uniform `Lᵖ`
+give a family of dilates of a single Schwartz kernel. These estimates feed the uniform $`L^p`
 block bounds, the commutator estimate and the Besov estimates.
 
-* `ContDiffBump.memLp_fourierInv_littlewoodPaley`, `ContDiffBump.eLpNorm_fourierInv_littlewoodPaley`
-  and `ContDiffBump.eLpNorm_one_fourierInv_littlewoodPaley_eq`: the homogeneous kernels belong to
-  every `Lᵖ`. Dilation by `2^j` scales their `Lʳ` norms by `2^{jn(1 - 1/r)}` for `r ≠ 0` and
-  preserves their `L¹` norm.
-* `ContDiffBump.fourierInv_inhomogeneousLittlewoodPaley_succ_apply`: the positive-index kernel
-  `𝓕⁻ ψ_{j+1}` is the pointwise dilate `2^{jn} 𝓕⁻ ψ₁ (2^j ·)`. The same norm scaling laws apply.
-  At `r = 0` both sides of each norm identity are zero by convention.
-* `ContDiffBump.eLpNorm_fourierInv_littlewoodPaley_ne_zero` and
-  `ContDiffBump.eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_ne_zero`: on a nontrivial space
-  each kernel has nonzero extended `Lʳ` seminorm for `r ≠ 0`.
-* `ContDiffBump.integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ` and
-  `ContDiffBump.exists_integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le`: the
-  `k`-th moments of the kernels `𝓕⁻ ψⱼ` are `O(2^{-jk})`.
-* `ContDiffBump.integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ`: the
-  totalized Bochner integrals with weight `‖x‖ ^ s` scale by `2^{-js}`. They are finite moments
-  when the weighted kernel norm is integrable, and zero by convention otherwise.
-* `ContDiffBump.integral_fourierInv_inhomogeneousLittlewoodPaley_succ_smul_apply_eq_zero`: the
-  kernels have vanishing polynomial moments in any complex Banach space, since `ψ_{j+1}`
-  vanishes near the origin. For an incomplete target, compose the polynomial with the
-  embedding into its completion to obtain the same cancellation there.
-* `exists_integrable_and_integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le`,
-  in the namespace `ContDiffBump`: the moments of real order `α ≥ 0` of the kernels `𝓕⁻ ψⱼ` are
-  `O(2^{-jα})`.
-* `ContDiffBump.integral_fourierInv_inhomogeneousLittlewoodPaley_succ`: the kernels `𝓕⁻ ψⱼ`,
-  `j ≥ 1`, have integral zero.
-* `ContDiffBump.fourierInv_inhomogeneousLittlewoodPaley_neg`: the kernels `𝓕⁻ ψⱼ` are even.
+* {forward}`ContDiffBump.memLp_fourierInv_littlewoodPaley`,
+  {forward}`ContDiffBump.eLpNorm_fourierInv_littlewoodPaley` and
+  {forward}`ContDiffBump.eLpNorm_one_fourierInv_littlewoodPaley_eq`: the homogeneous kernels belong
+  to every $`L^p`. Dilation by $`2^j` scales their $`L^r` norms by $`2^{jn(1 - 1/r)}` for $`r \ne 0`
+  and preserves their $`L^1` norm.
+* {forward}`ContDiffBump.fourierInv_inhomogeneousLittlewoodPaley_succ_apply`: the positive-index
+  kernel $`\mathcal{F}^- \psi_{j+1}` is the pointwise dilate
+  $`2^{jn} \mathcal{F}^- \psi_1 (2^j \cdot)`. The same norm scaling laws apply. At $`r = 0` both
+  sides of each norm identity are zero by convention.
+* {forward}`ContDiffBump.eLpNorm_fourierInv_littlewoodPaley_ne_zero` and
+  {forward}`ContDiffBump.eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_ne_zero`: on a nontrivial
+  space each kernel has nonzero extended $`L^r` seminorm for $`r \ne 0`.
+* {forward}`ContDiffBump.integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ`
+  and
+  {forward}`ContDiffBump.exists_integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le`:
+  the $`k`-th moments of the kernels $`\mathcal{F}^- \psi_j` are $`O(2^{-jk})`.
+* {forward}`ContDiffBump.integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ`:
+  the totalized Bochner integrals with weight $`\|x\|^s` scale by $`2^{-js}`. They are finite
+  moments when the weighted kernel norm is integrable, and zero by convention otherwise.
+* {forward}`ContDiffBump.integral_fourierInv_inhomogeneousLittlewoodPaley_succ_smul_apply_eq_zero`:
+  the kernels have vanishing polynomial moments in any complex Banach space, since $`\psi_{j+1}`
+  vanishes near the origin. For an incomplete target, compose the polynomial with the embedding into
+  its completion to obtain the same cancellation there.
+* {forward (full := ContDiffBump.exists_integrable_and_integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le)}`exists_integrable_and_integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le`,
+  in the namespace {name}`ContDiffBump`: the moments of real order $`\alpha \ge 0` of the kernels
+  $`\mathcal{F}^- \psi_j` are $`O(2^{-j\alpha})`.
+* {forward}`ContDiffBump.integral_fourierInv_inhomogeneousLittlewoodPaley_succ`: the kernels
+  $`\mathcal{F}^- \psi_j`, $`j \ge 1`, have integral zero.
+* {forward}`ContDiffBump.fourierInv_inhomogeneousLittlewoodPaley_neg`: the kernels
+  $`\mathcal{F}^- \psi_j` are even.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces: An Introduction*, Section 6.2.
+* J. Bergh and J. Löfström, _Interpolation Spaces: An Introduction_, Section 6.2.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.2.
 -/
@@ -67,16 +74,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- The kernel `𝓕⁻ ψⱼ` of a homogeneous Littlewood–Paley block is a Schwartz function, so it lies
-in every `Lᵖ` with `p ≠ 0`. -/
+/-- The kernel $`\mathcal{F}^- \psi_j` of a homogeneous Littlewood–Paley block is a Schwartz
+function, so it lies in every $`L^p` with $`p \ne 0`. -/
 theorem memLp_fourierInv_littlewoodPaley (j : ℤ) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (𝓕⁻ (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))) p volume := by
   rw [← coe_littlewoodPaleySchwartz, ← SchwartzMap.fourierInv_coe]
   exact (𝓕⁻ (littlewoodPaleySchwartz φ j)).memLp p hp volume
 
-/-- **The `Lʳ` norms of the homogeneous kernels.** Since `𝓕⁻ ψⱼ = 2^{jn} 𝓕⁻ ψ₀ (2^j ·)` in
-dimension `n`, the `Lʳ` norm of `𝓕⁻ ψⱼ` is `(2^j)^{n - n/r}` times that of `𝓕⁻ ψ₀`, for every
-`j ∈ ℤ`, where `1/∞ = 0`. At `r = 0` both seminorms are zero by convention. -/
+/-- *The $`L^r` norms of the homogeneous kernels.* Since
+$`\mathcal{F}^- \psi_j = 2^{jn} \mathcal{F}^- \psi_0 (2^j \cdot)` in dimension $`n`, the $`L^r` norm
+of $`\mathcal{F}^- \psi_j` is $`(2^j)^{n - n/r}` times that of $`\mathcal{F}^- \psi_0`, for every
+$`j \in \mathbb{Z}`, where $`1/\infty = 0`. At $`r = 0` both seminorms are zero by convention. -/
 theorem eLpNorm_fourierInv_littlewoodPaley (j : ℤ) (r : ℝ≥0∞) :
     eLpNorm (𝓕⁻ fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) r volume =
       ENNReal.ofReal
@@ -86,8 +94,8 @@ theorem eLpNorm_fourierInv_littlewoodPaley (j : ℤ) (r : ℝ≥0∞) :
   exact TauCeti.eLpNorm_fourierInv_comp_inv_smul (fun ξ ↦ (φ.littlewoodPaley 0 ξ : ℂ))
     (zpow_pos two_pos j) r
 
-/-- At `p = 1` dilation does not change the `L¹` norm of the kernel: `‖𝓕⁻ ψⱼ‖₁ = ‖𝓕⁻ ψ₀‖₁` for
-every `j ∈ ℤ`. -/
+/-- At $`p = 1` dilation does not change the $`L^1` norm of the kernel:
+$`\|\mathcal{F}^- \psi_j\|_1 = \|\mathcal{F}^- \psi_0\|_1` for every $`j \in \mathbb{Z}`. -/
 theorem eLpNorm_one_fourierInv_littlewoodPaley_eq (j : ℤ) :
     eLpNorm (𝓕⁻ fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) 1 volume =
       eLpNorm (𝓕⁻ fun ξ ↦ (φ.littlewoodPaley 0 ξ : ℂ)) 1 volume := by
@@ -102,16 +110,17 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 variable (φ : ContDiffBump (0 : E))
 
-/-- The Schwartz kernel `𝓕⁻ ψⱼ`, as a function, is the inverse Fourier transform of the function
-`ψⱼ`. -/
+/-- The Schwartz kernel $`\mathcal{F}^- \psi_j`, as a function, is the inverse Fourier transform of
+the function $`\psi_j`. -/
 theorem coe_fourierInv_inhomogeneousLittlewoodPaleySchwartz (j : ℕ) :
     ⇑(𝓕⁻ (φ.inhomogeneousLittlewoodPaleySchwartz j) : 𝓢(E, ℂ)) =
       𝓕⁻ fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ) := by
   rw [SchwartzMap.fourierInv_coe, φ.coe_inhomogeneousLittlewoodPaleySchwartz]
 
-/-- Dilation by `2^j` scales the totalized Bochner integral of the kernel norm weighted by
-`‖x‖ ^ s` by `2^{-js}`. This gives a finite real-order moment when the weighted norm is integrable.
-For a nonintegrable weight times the kernel norm, both integrals are zero by convention. -/
+/-- Dilation by $`2^j` scales the totalized Bochner integral of the kernel norm weighted by
+$`\|x\|^s` by $`2^{-js}`. This gives a finite real-order moment when the weighted norm is
+integrable. For a nonintegrable weight times the kernel norm, both integrals are zero by convention.
+-/
 theorem integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ (s : ℝ) (j : ℕ) :
     ∫ x, ‖x‖ ^ s * ‖𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) x‖ =
       ((2 ^ j : ℝ) ^ s)⁻¹ *
@@ -121,8 +130,9 @@ theorem integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ
     (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley 1 ξ : ℂ)) s (inv_ne_zero (pow_ne_zero _ two_ne_zero)),
     abs_of_pos (by positivity), Real.inv_rpow (by positivity)]
 
-/-- **The moments of the dyadic kernels scale with `j`.** The `k`-th moment
-`∫ ‖x‖ ^ k ‖𝓕⁻ ψ_{j+1} x‖` is `2^{-jk}` times that of `𝓕⁻ ψ₁`. -/
+/-- *The moments of the dyadic kernels scale with {lean}`j`.* The {lean}`k`-th moment
+$`\int \|x\|^k \|\mathcal{F}^- \psi_{j+1}(x)\|` is $`2^{-jk}` times that of $`\mathcal{F}^- \psi_1`.
+-/
 theorem integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ (k j : ℕ) :
     ∫ x, ‖x‖ ^ k * ‖𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) x‖ =
       ((2 ^ j) ^ k)⁻¹ *
@@ -130,11 +140,11 @@ theorem integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ 
   simpa only [Real.rpow_natCast] using
     φ.integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ k j
 
-/-- **The dyadic kernels have vanishing moments.** Since `ψ_{j+1}` vanishes near the origin, the
-kernel `𝓕⁻ ψ_{j+1}` annihilates the diagonal of a continuous multilinear map into a complex
-Banach space. The integral in an incomplete target is zero by convention. Applying the theorem
-to `UniformSpace.Completion.toComplL.compContinuousMultilinearMap A` gives the vanishing
-moment in the completion. -/
+/-- *The dyadic kernels have vanishing moments.* Since $`\psi_{j+1}` vanishes near the origin, the
+kernel $`\mathcal{F}^- \psi_{j+1}` annihilates the diagonal of a continuous multilinear map into a
+complex Banach space. The integral in an incomplete target is zero by convention. Applying the
+theorem to {lean}`UniformSpace.Completion.toComplL.compContinuousMultilinearMap A` gives the
+vanishing moment in the completion. -/
 theorem integral_fourierInv_inhomogeneousLittlewoodPaley_succ_smul_apply_eq_zero (j : ℕ) {n : ℕ}
     (A : E [×n]→L[ℝ] F) :
     ∫ y, 𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) y •
@@ -148,16 +158,18 @@ theorem integral_fourierInv_inhomogeneousLittlewoodPaley_succ_smul_apply_eq_zero
     simp [φ.inhomogeneousLittlewoodPaley_succ_eq_zero_of_norm_le (mem_closedBall_zero_iff.1 hξ)]
   simpa using (h0.iteratedFDeriv ℝ n).eq_of_nhds
 
-/-- **The dyadic kernels are `L¹`-dilates of one another.** Since `ψ_{j+1} = ψ₁ (2^{-j} ·)`, the
-kernel `𝓕⁻ ψ_{j+1}` is `2^{jn} 𝓕⁻ ψ₁ (2^j ·)` in dimension `n`, so it has the same `L¹` norm as
-`𝓕⁻ ψ₁`. -/
+/-- *The dyadic kernels are $`L^1`-dilates of one another.* Since
+$`\psi_{j+1} = \psi_1 (2^{-j} \cdot)`, the kernel $`\mathcal{F}^- \psi_{j+1}` is
+$`2^{jn} \mathcal{F}^- \psi_1 (2^j \cdot)` in dimension $`n`, so it has the same $`L^1` norm as
+$`\mathcal{F}^- \psi_1`. -/
 theorem integral_norm_fourierInv_inhomogeneousLittlewoodPaley_succ (j : ℕ) :
     ∫ x, ‖𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) x‖ =
       ∫ x, ‖𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley 1 ξ : ℂ)) x‖ := by
   simpa using φ.integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_succ 0 j
 
-/-- **The dyadic kernels are dilates of the first one.** Since `ψ_{j+1} = ψ₁ (2^{-j} ·)`, the
-kernel `𝓕⁻ ψ_{j+1}` is the `L¹`-normalised dilate `2^{jn} 𝓕⁻ ψ₁ (2^j ·)` in dimension `n`. -/
+/-- *The dyadic kernels are dilates of the first one.* Since $`\psi_{j+1} = \psi_1 (2^{-j} \cdot)`,
+the kernel $`\mathcal{F}^- \psi_{j+1}` is the $`L^1`-normalised dilate
+$`2^{jn} \mathcal{F}^- \psi_1 (2^j \cdot)` in dimension $`n`. -/
 theorem fourierInv_inhomogeneousLittlewoodPaley_succ_apply (j : ℕ) (x : E) :
     𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) x =
       ((2 : ℝ) ^ j) ^ Module.finrank ℝ E •
@@ -167,8 +179,9 @@ theorem fourierInv_inhomogeneousLittlewoodPaley_succ_apply (j : ℕ) (x : E) :
   simp [abs_of_pos]
 
 open scoped NNReal in
-/-- **The `k`-th moments of the kernels `𝓕⁻ ψⱼ` are `O(2^{-jk})`.** There is `C`, depending only
-on `φ` and `k`, with `∫ ‖x‖ ^ k ‖𝓕⁻ ψⱼ x‖ ≤ 2^{-jk} C` for every `j`. -/
+/-- *The {lean}`k`-th moments of the kernels $`\mathcal{F}^- \psi_j` are $`O(2^{-jk})`.* There is
+$`C`, depending only on {lean}`φ` and {lean}`k`, with
+$`\int \|x\|^k \|\mathcal{F}^- \psi_j(x)\| \le 2^{-jk} C` for every $`j`. -/
 theorem exists_integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le (k : ℕ) :
     ∃ C : ℝ≥0, ∀ j : ℕ,
       ∫ x, ‖x‖ ^ k * ‖𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) x‖ ≤
@@ -186,10 +199,13 @@ theorem exists_integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPale
       _ ≤ _ := by gcongr; exact le_max_right _ _
 
 open MeasureTheory in
-/-- **The moments of order `α ≥ 0` of the kernels `𝓕⁻ ψⱼ` are `O(2^{-jα})`.** There is `C`,
-depending only on `φ` and `α`, such that `x ↦ ‖x‖ ^ α ‖𝓕⁻ ψⱼ x‖` is integrable with
-`∫ ‖x‖ ^ α ‖𝓕⁻ ψⱼ x‖ ≤ 2^{-jα} C` for every `j`. This is the real-exponent form of
-`ContDiffBump.exists_integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le`. -/
+/-- *The moments of order $`\alpha \ge 0` of the kernels $`\mathcal{F}^- \psi_j` are
+$`O(2^{-j\alpha})`.* There is $`C`, depending only on {lean}`φ` and {lean}`α`, such that
+$`x \mapsto \|x\|^{\alpha} \|\mathcal{F}^- \psi_j x\|` is integrable with
+$`\int \|x\|^{\alpha} \|\mathcal{F}^- \psi_j(x)\| \le 2^{-j\alpha} C` for every $`j`. This is the
+real-exponent form of
+{name}`ContDiffBump.exists_integral_norm_pow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le`.
+-/
 theorem exists_integrable_and_integral_norm_rpow_mul_norm_fourierInv_inhomogeneousLittlewoodPaley_le
     {α : ℝ} (hα : 0 ≤ α) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ j : ℕ,
@@ -238,9 +254,9 @@ theorem exists_integrable_and_integral_norm_rpow_mul_norm_fourierInv_inhomogeneo
     _ = (c ^ α)⁻¹ * (C₀ + Cₙ) := by rw [mul_inv_cancel_left₀ (by positivity)]
 
 open MeasureTheory in
-/-- **The dyadic kernels have integral zero.** For `j ≥ 1` the symbol `ψⱼ` vanishes at the
-origin, so its kernel `𝓕⁻ ψⱼ` has integral `ψⱼ 0 = 0`: the blocks `Δⱼ` with `j ≥ 1` annihilate
-constants. -/
+/-- *The dyadic kernels have integral zero.* For $`j \ge 1` the symbol $`\psi_j` vanishes at the
+origin, so its kernel $`\mathcal{F}^- \psi_j` has integral $`\psi_j 0 = 0`: the blocks $`\Delta_j`
+with $`j \ge 1` annihilate constants. -/
 theorem integral_fourierInv_inhomogeneousLittlewoodPaley_succ (j : ℕ) :
     ∫ x, 𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) x = 0 := by
   rw [← φ.coe_fourierInv_inhomogeneousLittlewoodPaleySchwartz,
@@ -248,7 +264,7 @@ theorem integral_fourierInv_inhomogeneousLittlewoodPaley_succ (j : ℕ) :
     φ.inhomogeneousLittlewoodPaley_succ_apply]
   simp
 
-/-- The kernels `𝓕⁻ ψⱼ` are even, since the symbols `ψⱼ` are. -/
+/-- The kernels $`\mathcal{F}^- \psi_j` are even, since the symbols $`\psi_j` are. -/
 theorem fourierInv_inhomogeneousLittlewoodPaley_neg (j : ℕ) (x : E) :
     𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) (-x) =
       𝓕⁻ (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) x := by
@@ -256,9 +272,10 @@ theorem fourierInv_inhomogeneousLittlewoodPaley_neg (j : ℕ) (x : E) :
   simp only [φ.inhomogeneousLittlewoodPaley_neg]
 
 open MeasureTheory in
-/-- **The `Lʳ` norms of the dyadic kernels.** Since `𝓕⁻ ψ_{j+1} = 2^{jn} 𝓕⁻ ψ₁ (2^j ·)` in
-dimension `n`, the `Lʳ` norm of `𝓕⁻ ψ_{j+1}` is `(2^j)^{n - n/r}` times that of `𝓕⁻ ψ₁`, where
-`1/∞ = 0`. At `r = 0` both seminorms are zero by convention. -/
+/-- *The $`L^r` norms of the dyadic kernels.* Since
+$`\mathcal{F}^- \psi_{j+1} = 2^{jn} \mathcal{F}^- \psi_1 (2^j \cdot)` in dimension $`n`, the $`L^r`
+norm of $`\mathcal{F}^- \psi_{j+1}` is $`(2^j)^{n - n/r}` times that of $`\mathcal{F}^- \psi_1`,
+where $`1/\infty = 0`. At $`r = 0` both seminorms are zero by convention. -/
 theorem eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_succ (j : ℕ) (r : ENNReal) :
     eLpNorm (𝓕⁻ fun ξ ↦ (φ.inhomogeneousLittlewoodPaley (j + 1) ξ : ℂ)) r volume =
       ENNReal.ofReal
@@ -269,9 +286,9 @@ theorem eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_succ (j : ℕ) (r : ENNR
     (fun ξ ↦ (φ.inhomogeneousLittlewoodPaley 1 ξ : ℂ)) (pow_pos two_pos j) r
 
 open MeasureTheory in
-/-- **The `Lʳ` norms of the Schwartz dyadic kernels.** In dimension `n`, the `Lʳ` norm of
-`𝓕⁻ ψ_{j+1}` is `2^{n (1 - 1/r) j}` times that of `𝓕⁻ ψ₁`, where `1/∞ = 0`. At `r = 0` both
-norms are zero by convention. -/
+/-- *The $`L^r` norms of the Schwartz dyadic kernels.* In dimension $`n`, the $`L^r` norm of
+$`\mathcal{F}^- \psi_{j+1}` is $`2^{n (1 - 1/r) j}` times that of $`\mathcal{F}^- \psi_1`, where
+$`1/\infty = 0`. At $`r = 0` both norms are zero by convention. -/
 theorem norm_toLp_fourierInv_inhomogeneousLittlewoodPaleySchwartz_succ (j : ℕ) (r : ENNReal) :
     ‖(𝓕⁻ (φ.inhomogeneousLittlewoodPaleySchwartz (j + 1))).toLp r (volume : Measure E)‖ =
       (2 : ℝ) ^ ((Module.finrank ℝ E * (1 - r.toReal⁻¹)) * j) *
@@ -285,9 +302,10 @@ theorem norm_toLp_fourierInv_inhomogeneousLittlewoodPaleySchwartz_succ (j : ℕ)
   ring
 
 open MeasureTheory in
-/-- **Geometric-sequence law for weighted dyadic kernel norms.** For every `s : ℝ` and
-`r : ℝ≥0∞`, `2^{s (j+1)} ‖𝓕⁻ ψ_{j+1}‖_r = (2^s ‖𝓕⁻ ψ₁‖_r) (2^{s + n (1 - 1/r)})^j`.
-At `r = 0` both sides vanish by convention. -/
+/-- *Geometric-sequence law for weighted dyadic kernel norms.* For every $`s : \mathbb{R}` and
+$`r : \mathbb{R}\ge0\infty`,
+$`2^{s (j+1)} \|\mathcal{F}^- \psi_{j+1}\|_r = (2^s \|\mathcal{F}^- \psi_1\|_r) (2^{s + n (1 - 1/r)})^j`.
+At $`r = 0` both sides vanish by convention. -/
 theorem rpow_mul_norm_toLp_fourierInv_inhomogeneousLittlewoodPaleySchwartz_succ (s : ℝ) (j : ℕ)
     (r : ENNReal) :
     (2 : ℝ) ^ (s * (j + 1 : ℕ)) *
@@ -304,8 +322,9 @@ theorem rpow_mul_norm_toLp_fourierInv_inhomogeneousLittlewoodPaleySchwartz_succ 
     _ = 2 ^ s * c * 2 ^ ((s + m) * j) := by rw [Real.rpow_add two_pos]; ring
 
 open MeasureTheory in
-/-- **The kernels are nonzero.** On a nontrivial space, each `𝓕⁻ ψⱼ` has nonzero `Lʳ` norm for
-every `r ≠ 0`: it is continuous, so vanishing almost everywhere would force `ψⱼ = 0`. -/
+/-- *The kernels are nonzero.* On a nontrivial space, each $`\mathcal{F}^- \psi_j` has nonzero
+$`L^r` norm for every $`r \ne 0`: it is continuous, so vanishing almost everywhere would force
+$`\psi_j = 0`. -/
 theorem eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_ne_zero [Nontrivial E] (j : ℕ)
     {r : ENNReal} (hr : r ≠ 0) :
     eLpNorm (𝓕⁻ fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) r volume ≠ 0 := by
@@ -325,8 +344,8 @@ theorem eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_ne_zero [Nontrivial E] (
   exact hξ.ne' (Complex.ofReal_eq_zero.1 this.symm)
 
 open MeasureTheory in
-/-- On a nontrivial space, each Schwartz dyadic kernel `𝓕⁻ ψⱼ` has strictly positive `Lʳ` norm
-for every `r ≠ 0`. -/
+/-- On a nontrivial space, each Schwartz dyadic kernel $`\mathcal{F}^- \psi_j` has strictly positive
+$`L^r` norm for every $`r \ne 0`. -/
 theorem norm_toLp_fourierInv_inhomogeneousLittlewoodPaleySchwartz_pos [Nontrivial E] (j : ℕ)
     {r : ENNReal} (hr : r ≠ 0) :
     0 < ‖(𝓕⁻ (φ.inhomogeneousLittlewoodPaleySchwartz j)).toLp r (volume : Measure E)‖ := by
@@ -336,9 +355,10 @@ theorem norm_toLp_fourierInv_inhomogeneousLittlewoodPaleySchwartz_pos [Nontrivia
   exact φ.eLpNorm_fourierInv_inhomogeneousLittlewoodPaley_ne_zero j hr
 
 open MeasureTheory in
-/-- **The homogeneous kernels are nonzero.** On a nontrivial space, each kernel `𝓕⁻ ψⱼ` of a
-homogeneous cutoff `ψⱼ`, `j ∈ ℤ`, has nonzero `Lʳ` norm for every `r ≠ 0`, since it is a dilate,
-by a positive finite factor, of the kernel `𝓕⁻ ψ₁` of the inhomogeneous piece `ψ₁`. -/
+/-- *The homogeneous kernels are nonzero.* On a nontrivial space, each kernel
+$`\mathcal{F}^- \psi_j` of a homogeneous cutoff $`\psi_j`, $`j \in \mathbb{Z}`, has nonzero $`L^r`
+norm for every $`r \ne 0`, since it is a dilate, by a positive finite factor, of the kernel
+$`\mathcal{F}^- \psi_1` of the inhomogeneous piece $`\psi_1`. -/
 theorem eLpNorm_fourierInv_littlewoodPaley_ne_zero [Nontrivial E] (j : ℤ) {r : ENNReal}
     (hr : r ≠ 0) :
     eLpNorm (𝓕⁻ fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) r volume ≠ 0 := by

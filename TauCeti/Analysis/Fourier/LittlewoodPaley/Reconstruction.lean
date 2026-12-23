@@ -10,18 +10,21 @@ public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import Mathlib.Order.Filter.AtTopBot.Interval
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 
+set_option doc.verso true
+
 /-!
-# Littlewood–Paley reconstruction in `L²`
+# Littlewood–Paley reconstruction in $`L^2`
 
 The partial sums of the inhomogeneous Littlewood–Paley blocks converge to the identity in
-`L²`. The homogeneous blocks have the same limit on a nontrivial space, since their symbols
+$`L^2`. The homogeneous blocks have the same limit on a nontrivial space, since their symbols
 sum to one off the origin and the origin has measure zero. On the zero-dimensional space every
 homogeneous block vanishes.
 
-Both reconstruction theorems apply `MeasureTheory.Lp.tendsto_sum_fourierMultiplierCLM_of_tendsto`
-to the telescoping sums of the cutoff symbols. Lower semicontinuity then bounds the `Lʳ` norm
-of a bounded operator applied to a function by the sum of the `Lʳ` norms of its images of the
-homogeneous blocks for `1 ≤ r ≤ ∞`.
+Both reconstruction theorems apply
+{name}`MeasureTheory.Lp.tendsto_sum_fourierMultiplierCLM_of_tendsto` to the telescoping sums of the
+cutoff symbols. Lower semicontinuity then bounds the $`L^r` norm of a bounded operator applied to a
+function by the sum of the $`L^r` norms of its images of the homogeneous blocks for
+$`1 \le r \le \infty`.
 -/
 
 public section
@@ -35,9 +38,10 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- **Littlewood–Paley reconstruction in `L²`.** The partial sums `∑_{j < N} Δⱼ f` of the
-Littlewood–Paley blocks of `f ∈ L²(V, F)` converge to `f` in `L²`. Each symbol enters as any
-element of `L^∞` almost everywhere equal to the piece `ψⱼ` of the inhomogeneous partition. -/
+/-- *Littlewood–Paley reconstruction in $`L^2`.* The partial sums $`\sum_{j < N} \Delta_j f` of the
+Littlewood–Paley blocks of $`f \in L^2(V, F)` converge to {lean}`f` in $`L^2`. Each symbol enters as
+any element of $`L^{\infty}` almost everywhere equal to the piece $`\psi_j` of the inhomogeneous
+partition. -/
 theorem tendsto_sum_fourierMultiplierCLM_inhomogeneousLittlewoodPaley
     (φ : ContDiffBump (0 : V)) {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ))
@@ -64,9 +68,9 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- On the zero space every homogeneous Littlewood–Paley cutoff `ψⱼ` vanishes, and so does the
-block `Pⱼ`: the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to
-`ψⱼ` is `0`. -/
+/-- On the zero space every homogeneous Littlewood–Paley cutoff $`\psi_j` vanishes, and so does the
+block $`P_j`: the $`L^2` Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere equal
+to $`\psi_j` is $`0`. -/
 theorem fourierMultiplierCLM_littlewoodPaley_eq_zero [Subsingleton V] {φ : ContDiffBump (0 : V)}
     {j : ℤ} {m : Lp ℂ ∞ (volume : Measure V)}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -76,11 +80,11 @@ theorem fourierMultiplierCLM_littlewoodPaley_eq_zero [Subsingleton V] {φ : Cont
   filter_upwards [hm] with ξ h
   rw [h, Subsingleton.elim ξ 0, φ.littlewoodPaley_apply_zero, Complex.ofReal_zero]
 
-/-- **Homogeneous Littlewood–Paley reconstruction in `L²`.** On a nontrivial space, the partial
-sums `∑_{-N < j ≤ N} Pⱼ f` of the homogeneous Littlewood–Paley blocks of `f ∈ L²(V, F)` converge
-to `f` in `L²`. Each symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. The
-cutoffs sum to `1` only away from the origin, a null set on a nontrivial space; on the zero space
-every block vanishes. -/
+/-- *Homogeneous Littlewood–Paley reconstruction in $`L^2`.* On a nontrivial space, the partial sums
+$`\sum_{-N < j \le N} P_j f` of the homogeneous Littlewood–Paley blocks of $`f \in L^2(V, F)`
+converge to {lean}`f` in $`L^2`. Each symbol enters as any element of $`L^{\infty}` almost
+everywhere equal to $`\psi_j`. The cutoffs sum to $`1` only away from the origin, a null set on a
+nontrivial space; on the zero space every block vanishes. -/
 theorem tendsto_sum_fourierMultiplierCLM_littlewoodPaley [Nontrivial V]
     (φ : ContDiffBump (0 : V)) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
@@ -98,11 +102,11 @@ theorem tendsto_sum_fourierMultiplierCLM_littlewoodPaley [Nontrivial V]
       (Complex.continuous_ofReal.tendsto _).comp
         ((φ.hasSum_littlewoodPaley hξ).comp (Finset.tendsto_Ioc_neg (R := ℤ)))
 
-/-- **The `Lʳ` norm is at most the sum of the `Lʳ` norms of the blocks.** On a nontrivial space,
-for a bounded operator `A` on `L²(V, F)`, every `f ∈ L²` and every `1 ≤ r ≤ ∞`,
-`‖A f‖_r ≤ ∑ⱼ ‖A Pⱼ f‖_r`, where `Pⱼ` is the `L²` Fourier multiplier with symbol `ψⱼ`: the partial
-sums of the blocks converge to `f` in `L²`, and the `Lʳ` seminorm is lower semicontinuous on `L²`.
-Neither side is assumed finite. -/
+/-- *The $`L^r` norm is at most the sum of the $`L^r` norms of the blocks.* On a nontrivial space,
+for a bounded operator {lean}`A` on $`L^2(V, F)`, every $`f \in L^2` and every
+$`1 \le r \le \infty`, $`\|A f\|_r \le \sum_j \|A P_j f\|_r`, where $`P_j` is the $`L^2` Fourier
+multiplier with symbol $`\psi_j`: the partial sums of the blocks converge to {lean}`f` in $`L^2`,
+and the $`L^r` seminorm is lower semicontinuous on $`L^2`. Neither side is assumed finite. -/
 theorem eLpNorm_apply_le_tsum_eLpNorm_apply_fourierMultiplierCLM [Nontrivial V]
     (φ : ContDiffBump (0 : V)) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))

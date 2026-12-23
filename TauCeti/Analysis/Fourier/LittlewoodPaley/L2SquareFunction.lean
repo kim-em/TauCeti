@@ -8,50 +8,57 @@ module
 public import TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.SumSqBounds
 public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquareSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The optimal constants of the `L²` Littlewood–Paley inequality
+# The optimal constants of the $`L^2` Littlewood–Paley inequality
 
-Let `φ` be a bump function on a finite-dimensional real inner product space `V`, and let `Pⱼ` be
-the `L²` Fourier multipliers whose symbols are the homogeneous Littlewood–Paley cutoffs
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`, `j ∈ ℤ`, or the pieces `ψ₀ = φ, ψ₁, ψ₂, …` of the
-inhomogeneous partition. By Plancherel's theorem the square function of `f ∈ L²(V, F)` has squared
-norm
+Let $`\varphi` be a bump function on a finite-dimensional real inner product space $`V`, and let
+$`P_j` be the $`L^2` Fourier multipliers whose symbols are the homogeneous Littlewood–Paley cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`, $`j \in \mathbb{Z}`, or the pieces
+$`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` of the inhomogeneous partition. By Plancherel's theorem
+the square function of $`f \in L^2(V, F)` has squared norm
 
-`∑ⱼ ‖Pⱼ f‖₂² = ∫ (∑ⱼ ψⱼ ξ ²) ‖𝓕 f ξ‖² dξ`
+$`\sum_j \|P_j f\|_2^2 = \int \left(\sum_j \psi_j(\xi)^2\right) \|\mathcal{F} f(\xi)\|^2 \, d\xi`
 
-(`ContDiffBump.hasSum_norm_fourierMultiplierCLM_littlewoodPaley_sq`,
-`ContDiffBump.hasSum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq`).
+({forward}`ContDiffBump.hasSum_norm_fourierMultiplierCLM_littlewoodPaley_sq`,
+{forward}`ContDiffBump.hasSum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq`).
 
-When `φ.rOut ≤ 2 φ.rIn`, as for a bump equal to `1` on the unit ball and supported in the ball of
-radius `2`, the sum of squares `∑ⱼ ψⱼ ξ ²` lies between `1/2` and `1`, away from the origin for the
-homogeneous cutoffs and everywhere for the inhomogeneous partition, and takes both values, at
-points where it is continuous (`ContDiffBump.inv_two_le_sumSqLittlewoodPaley`,
-`ContDiffBump.sumSqLittlewoodPaley_le_one`). So if `V` and the Hilbert space `F` are both nonzero,
+When $`r_{\mathrm{out}} \le 2 r_{\mathrm{in}}` for the radii {name}`ContDiffBump.rOut` and
+{name}`ContDiffBump.rIn` of $`\varphi`, as for a bump equal to $`1` on the unit ball and supported
+in the ball of radius $`2`, the sum of squares $`\sum_j \psi_j(\xi)^2` lies between $`1/2` and $`1`,
+away from the origin for the homogeneous cutoffs and everywhere for the inhomogeneous partition, and
+takes both values, at points where it is continuous
+({name}`ContDiffBump.inv_two_le_sumSqLittlewoodPaley`,
+{name}`ContDiffBump.sumSqLittlewoodPaley_le_one`). So if $`V` and the Hilbert space $`F` are both
+nonzero,
 
-`‖f‖₂² / 2 ≤ ∑ⱼ ‖Pⱼ f‖₂² ≤ ‖f‖₂²`
+$`\|f\|_2^2 / 2 \le \sum_j \|P_j f\|_2^2 \le \|f\|_2^2`
 
-for all `f ∈ L²(V, F)`, and neither constant can be improved: `1/2` is the greatest lower constant
-and `1` the least upper constant, for both partitions
-(`ContDiffBump.isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq`,
-`ContDiffBump.isLeast_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq_le_mul_norm_sq` and their
-inhomogeneous versions). Since `1/2 < 1`, the identity `∑ⱼ ‖Pⱼ f‖₂² = ‖f‖₂²` fails for some `f`:
-the cutoffs sum to `1`, but their squares do not.
+for all $`f \in L^2(V, F)`, and neither constant can be improved: $`1/2` is the greatest lower
+constant and $`1` the least upper constant, for both partitions
+({forward}`ContDiffBump.isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq`,
+{forward}`ContDiffBump.isLeast_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq_le_mul_norm_sq` and
+their inhomogeneous versions). Since $`1/2 < 1`, the identity $`\sum_j \|P_j f\|_2^2 = \|f\|_2^2`
+fails for some $`f`: the cutoffs sum to $`1`, but their squares do not.
 
-The same holds for the pointwise square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}`, the function whose
-`Lᵖ` norm the Littlewood–Paley inequality of `TauCeti.Analysis.Fourier.LittlewoodPaley` controls.
-By Tonelli's theorem `‖S f‖₂² = ∑ⱼ ‖Pⱼ f‖₂²` (`MeasureTheory.Lp.eLpNorm_two_tsum_eNorm_sq_rpow`),
-so `‖S f‖₂² = ∫ (∑ⱼ ψⱼ ξ ²) ‖𝓕 f ξ‖² dξ`
-(`ContDiffBump.eLpNorm_two_tsum_eNorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow` and its
-inhomogeneous version), and `‖f‖₂² / 2 ≤ ‖S f‖₂² ≤ ‖f‖₂²` with optimal constants: on the `L²`
-norms themselves the optimal constants are `1/√2` and `1`
-(`ContDiffBump.isGreatest_mul_norm_sq_le_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq`,
-`ContDiffBump.isLeast_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq_le_mul_norm_sq`
+The same holds for the pointwise square function $`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}`, the
+function whose $`L^p` norm the Littlewood–Paley inequality of
+{module -checked}`TauCeti.Analysis.Fourier.LittlewoodPaley` controls. By Tonelli's theorem
+$`\|S f\|_2^2 = \sum_j \|P_j f\|_2^2` ({name}`MeasureTheory.Lp.eLpNorm_two_tsum_eNorm_sq_rpow`), so
+$`\|S f\|_2^2 = \int \left(\sum_j \psi_j(\xi)^2\right) \|\mathcal{F} f(\xi)\|^2 \, d\xi`
+({forward}`ContDiffBump.eLpNorm_two_tsum_eNorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow` and its
+inhomogeneous version), and $`\|f\|_2^2 / 2 \le \|S f\|_2^2 \le \|f\|_2^2` with optimal constants:
+on the $`L^2` norms themselves the optimal constants are $`1/\sqrt{2}` and $`1`
+({forward}`ContDiffBump.isGreatest_mul_norm_sq_le_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq`,
+{forward}`ContDiffBump.isLeast_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq_le_mul_norm_sq`
 and their inhomogeneous versions).
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.1.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.1.
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.2.
 -/
@@ -70,14 +77,16 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 /-! ### The homogeneous partition -/
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- The squared moduli of the cutoffs `ψⱼ`, as complex symbols, sum to `Ψ = ∑ⱼ ψⱼ²`. -/
+/-- The squared moduli of the cutoffs $`\psi_j`, as complex symbols, sum to
+$`\Psi = \sum_j \psi_j^2`. -/
 private theorem hasSum_norm_ofReal_littlewoodPaley_sq (ξ : V) :
     HasSum (fun j ↦ ‖(φ.littlewoodPaley j ξ : ℂ)‖ ^ 2) (φ.sumSqLittlewoodPaley ξ) := by
   simpa only [Complex.norm_real, Real.norm_eq_abs, sq_abs] using φ.hasSum_sq_littlewoodPaley ξ
 
-/-- **Plancherel's identity for the homogeneous Littlewood–Paley blocks.** For every `f ∈ L²(V, F)`,
-`∑ⱼ ‖Pⱼ f‖₂² = ∫ Ψ ξ ‖𝓕 f ξ‖² dξ`, where `Ψ = ∑ⱼ ψⱼ²` is the sum of squares of the cutoffs and
-`Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to `ψⱼ`. -/
+/-- *Plancherel's identity for the homogeneous Littlewood–Paley blocks.* For every
+$`f \in L^2(V, F)`, $`\sum_j \|P_j f\|_2^2 = \int \Psi(\xi) \|\mathcal{F} f(\xi)\|^2 \, d\xi`, where
+$`\Psi = \sum_j \psi_j^2` is the sum of squares of the cutoffs and $`P_j` is the $`L^2` Fourier
+multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem hasSum_norm_fourierMultiplierCLM_littlewoodPaley_sq
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
@@ -91,10 +100,10 @@ theorem hasSum_norm_fourierMultiplierCLM_littlewoodPaley_sq
       (φ.hasSum_sq_littlewoodPaley ξ).tsum_eq ▸
         Real.tsum_le_of_sum_le (fun _ ↦ sq_nonneg _) fun s ↦ hL s ξ) f
 
-/-- **The optimal lower constant of the `L²` Littlewood–Paley inequality is `1/2`.** If
-`φ.rOut ≤ 2 φ.rIn`, then `‖f‖₂² / 2 ≤ ∑ⱼ ‖Pⱼ f‖₂²` for every `f ∈ L²(V, F)`, and no larger
-constant works. Here `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost
-everywhere equal to the homogeneous cutoff `ψⱼ`. -/
+/-- *The optimal lower constant of the $`L^2` Littlewood–Paley inequality is $`1/2`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, then $`\|f\|_2^2 / 2 \le \sum_j \|P_j f\|_2^2` for every
+$`f \in L^2(V, F)`, and no larger constant works. Here $`P_j` is the $`L^2` Fourier multiplier with
+any symbol in $`L^{\infty}` almost everywhere equal to the homogeneous cutoff $`\psi_j`. -/
 theorem isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq
     [Nontrivial V] [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -116,10 +125,10 @@ theorem isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_littlewoodPaley
   exact Lp.le_of_forall_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq hm hS hSC
     (φ.contDiffAt_sumSqLittlewoodPaley (n := 0) hξ₀').continuousAt hc
 
-/-- **The optimal upper constant of the `L²` Littlewood–Paley inequality is `1`.** If
-`φ.rOut ≤ 2 φ.rIn`, then `∑ⱼ ‖Pⱼ f‖₂² ≤ ‖f‖₂²` for every `f ∈ L²(V, F)`, and no smaller constant
-works. Here `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to
-the homogeneous cutoff `ψⱼ`. -/
+/-- *The optimal upper constant of the $`L^2` Littlewood–Paley inequality is $`1`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, then $`\sum_j \|P_j f\|_2^2 \le \|f\|_2^2` for every $`f \in L^2(V, F)`,
+and no smaller constant works. Here $`P_j` is the $`L^2` Fourier multiplier with any symbol in
+$`L^{\infty}` almost everywhere equal to the homogeneous cutoff $`\psi_j`. -/
 theorem isLeast_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq_le_mul_norm_sq
     [Nontrivial V] [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -140,17 +149,18 @@ theorem isLeast_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq_le_mul_norm_sq
 
 omit [MeasurableSpace V] [BorelSpace V] in
 /-- The squared moduli of the pieces of the inhomogeneous partition, as complex symbols, sum to
-`∑ⱼ ψⱼ²`. -/
+$`\sum_j \psi_j^2`. -/
 private theorem hasSum_norm_ofReal_inhomogeneousLittlewoodPaley_sq (ξ : V) :
     HasSum (fun j ↦ ‖(φ.inhomogeneousLittlewoodPaley j ξ : ℂ)‖ ^ 2)
       (∑' j, φ.inhomogeneousLittlewoodPaley j ξ ^ 2) := by
   simpa only [Complex.norm_real, Real.norm_eq_abs, sq_abs] using
     (φ.summable_inhomogeneousLittlewoodPaley_sq ξ).hasSum
 
-/-- **Plancherel's identity for the inhomogeneous Littlewood–Paley blocks.** For every
-`f ∈ L²(V, F)`, `∑ⱼ ‖Pⱼ f‖₂² = ∫ (∑ⱼ ψⱼ ξ ²) ‖𝓕 f ξ‖² dξ`, where `ψⱼ` are the pieces of the
-inhomogeneous partition and `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost
-everywhere equal to `ψⱼ`. -/
+/-- *Plancherel's identity for the inhomogeneous Littlewood–Paley blocks.* For every
+$`f \in L^2(V, F)`,
+$`\sum_j \|P_j f\|_2^2 = \int \left(\sum_j \psi_j(\xi)^2\right) \|\mathcal{F} f(\xi)\|^2 \, d\xi`,
+where $`\psi_j` are the pieces of the inhomogeneous partition and $`P_j` is the $`L^2` Fourier
+multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem hasSum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq
     {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ))
@@ -162,10 +172,11 @@ theorem hasSum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq
   exact Lp.hasSum_norm_fourierMultiplierCLM_sq hm
     (.of_forall φ.hasSum_norm_ofReal_inhomogeneousLittlewoodPaley_sq) (.of_forall hL) f
 
-/-- **The optimal lower constant of the inhomogeneous `L²` Littlewood–Paley inequality is `1/2`.**
-If `φ.rOut ≤ 2 φ.rIn`, then `‖f‖₂² / 2 ≤ ∑ⱼ ‖Pⱼ f‖₂²` for every `f ∈ L²(V, F)`, and no larger
-constant works. Here `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost
-everywhere equal to the piece `ψⱼ` of the inhomogeneous partition. -/
+/-- *The optimal lower constant of the inhomogeneous $`L^2` Littlewood–Paley inequality is $`1/2`.*
+If {lean}`φ.rOut ≤ 2 * φ.rIn`, then $`\|f\|_2^2 / 2 \le \sum_j \|P_j f\|_2^2` for every
+$`f \in L^2(V, F)`, and no larger constant works. Here $`P_j` is the $`L^2` Fourier multiplier with
+any symbol in $`L^{\infty}` almost everywhere equal to the piece $`\psi_j` of the inhomogeneous
+partition. -/
 theorem isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq
     [Nontrivial V] [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) :
@@ -187,10 +198,10 @@ theorem isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_inhomogeneousLi
   rw [← hΨ, ← φ.tsum_inhomogeneousLittlewoodPaley_sq_eq_sumSqLittlewoodPaley hφ hξ₀.le]
   exact Lp.le_of_forall_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_sq hm hS hSC hcont hc
 
-/-- **The optimal upper constant of the inhomogeneous `L²` Littlewood–Paley inequality is `1`.** If
-`φ.rOut ≤ 2 φ.rIn`, then `∑ⱼ ‖Pⱼ f‖₂² ≤ ‖f‖₂²` for every `f ∈ L²(V, F)`, and no smaller constant
-works. Here `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to
-the piece `ψⱼ` of the inhomogeneous partition. -/
+/-- *The optimal upper constant of the inhomogeneous $`L^2` Littlewood–Paley inequality is $`1`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, then $`\sum_j \|P_j f\|_2^2 \le \|f\|_2^2` for every $`f \in L^2(V, F)`,
+and no smaller constant works. Here $`P_j` is the $`L^2` Fourier multiplier with any symbol in
+$`L^{\infty}` almost everywhere equal to the piece $`\psi_j` of the inhomogeneous partition. -/
 theorem isLeast_tsum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq_le_mul_norm_sq
     [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) :
@@ -212,11 +223,12 @@ theorem isLeast_tsum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq_l
 
 /-! ### The pointwise square function -/
 
-/-- **Plancherel's identity for the homogeneous Littlewood–Paley square function.** The pointwise
-square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` of `f ∈ L²(V, F)` has
-`‖S f‖₂ = (∫ Ψ ξ ‖𝓕 f ξ‖² dξ)^{1/2}`, where `Ψ = ∑ⱼ ψⱼ²` is the sum of squares of the
-homogeneous cutoffs and `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost
-everywhere equal to `ψⱼ`. In particular `S f ∈ L²`. -/
+/-- *Plancherel's identity for the homogeneous Littlewood–Paley square function.* The pointwise
+square function $`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` of $`f \in L^2(V, F)` has
+$`\|S f\|_2 = \left(\int \Psi(\xi) \|\mathcal{F} f(\xi)\|^2 \, d\xi\right)^{1/2}`, where
+$`\Psi = \sum_j \psi_j^2` is the sum of squares of the homogeneous cutoffs and $`P_j` is the $`L^2`
+Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`. In
+particular $`S f \in L^2`. -/
 theorem eLpNorm_two_tsum_eNorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
@@ -227,11 +239,12 @@ theorem eLpNorm_two_tsum_eNorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow
   Lp.eLpNorm_two_tsum_eNorm_sq_rpow_of_hasSum
     (φ.hasSum_norm_fourierMultiplierCLM_littlewoodPaley_sq hm f)
 
-/-- **Plancherel's identity for the inhomogeneous Littlewood–Paley square function.** The
-pointwise square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` of `f ∈ L²(V, F)` has
-`‖S f‖₂ = (∫ (∑ⱼ ψⱼ ξ ²) ‖𝓕 f ξ‖² dξ)^{1/2}`, where `ψⱼ` are the pieces of the inhomogeneous
-partition and `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal
-to `ψⱼ`. In particular `S f ∈ L²`. -/
+/-- *Plancherel's identity for the inhomogeneous Littlewood–Paley square function.* The pointwise
+square function $`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` of $`f \in L^2(V, F)` has
+$`\|S f\|_2 = \left(\int \left(\sum_j \psi_j(\xi)^2\right) \|\mathcal{F} f(\xi)\|^2 \, d\xi\right)^{1/2}`,
+where $`\psi_j` are the pieces of the inhomogeneous partition and $`P_j` is the $`L^2` Fourier
+multiplier with any symbol in $`L^{\infty}` almost everywhere equal to $`\psi_j`. In particular
+$`S f \in L^2`. -/
 theorem eLpNorm_two_tsum_eNorm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq_rpow
     {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ))
@@ -242,11 +255,11 @@ theorem eLpNorm_two_tsum_eNorm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley
   Lp.eLpNorm_two_tsum_eNorm_sq_rpow_of_hasSum
     (φ.hasSum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq hm f)
 
-/-- **The optimal lower constant of the homogeneous `L²` square function is `1/√2`.** If
-`φ.rOut ≤ 2 φ.rIn`, the pointwise square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` satisfies
-`‖f‖₂² / 2 ≤ ‖S f‖₂²` for every `f ∈ L²(V, F)`, and no larger constant works. Here `Pⱼ` is the
-`L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to the homogeneous cutoff
-`ψⱼ`. -/
+/-- *The optimal lower constant of the homogeneous $`L^2` square function is $`1/\sqrt{2}`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, the pointwise square function
+$`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` satisfies $`\|f\|_2^2 / 2 \le \|S f\|_2^2` for every
+$`f \in L^2(V, F)`, and no larger constant works. Here $`P_j` is the $`L^2` Fourier multiplier with
+any symbol in $`L^{\infty}` almost everywhere equal to the homogeneous cutoff $`\psi_j`. -/
 theorem isGreatest_mul_norm_sq_le_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq
     [Nontrivial V] [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -256,11 +269,11 @@ theorem isGreatest_mul_norm_sq_le_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_r
   simpa only [Lp.toReal_eLpNorm_two_tsum_eNorm_sq_rpow_sq] using
     φ.isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq hφ hm
 
-/-- **The optimal upper constant of the homogeneous `L²` square function is `1`.** If
-`φ.rOut ≤ 2 φ.rIn`, the pointwise square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` satisfies
-`‖S f‖₂² ≤ ‖f‖₂²` for every `f ∈ L²(V, F)`, and no smaller constant works. Here `Pⱼ` is the `L²`
-Fourier multiplier with any symbol in `L^∞` almost everywhere equal to the homogeneous cutoff
-`ψⱼ`. -/
+/-- *The optimal upper constant of the homogeneous $`L^2` square function is $`1`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, the pointwise square function
+$`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` satisfies $`\|S f\|_2^2 \le \|f\|_2^2` for every
+$`f \in L^2(V, F)`, and no smaller constant works. Here $`P_j` is the $`L^2` Fourier multiplier with
+any symbol in $`L^{\infty}` almost everywhere equal to the homogeneous cutoff $`\psi_j`. -/
 theorem isLeast_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq_le_mul_norm_sq
     [Nontrivial V] [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
@@ -270,11 +283,12 @@ theorem isLeast_toReal_eLpNorm_tsum_eNorm_littlewoodPaley_sq_rpow_sq_le_mul_norm
   simpa only [Lp.toReal_eLpNorm_two_tsum_eNorm_sq_rpow_sq] using
     φ.isLeast_tsum_norm_fourierMultiplierCLM_littlewoodPaley_sq_le_mul_norm_sq hφ hm
 
-/-- **The optimal lower constant of the inhomogeneous `L²` square function is `1/√2`.** If
-`φ.rOut ≤ 2 φ.rIn`, the pointwise square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` satisfies
-`‖f‖₂² / 2 ≤ ‖S f‖₂²` for every `f ∈ L²(V, F)`, and no larger constant works. Here `Pⱼ` is the
-`L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to the piece `ψⱼ` of the
-inhomogeneous partition. -/
+/-- *The optimal lower constant of the inhomogeneous $`L^2` square function is $`1/\sqrt{2}`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, the pointwise square function
+$`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` satisfies $`\|f\|_2^2 / 2 \le \|S f\|_2^2` for every
+$`f \in L^2(V, F)`, and no larger constant works. Here $`P_j` is the $`L^2` Fourier multiplier with
+any symbol in $`L^{\infty}` almost everywhere equal to the piece $`\psi_j` of the inhomogeneous
+partition. -/
 theorem isGreatest_mul_norm_sq_le_toReal_eLpNorm_tsum_eNorm_inhomogeneousLittlewoodPaley_sq_rpow_sq
     [Nontrivial V] [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) :
@@ -284,11 +298,12 @@ theorem isGreatest_mul_norm_sq_le_toReal_eLpNorm_tsum_eNorm_inhomogeneousLittlew
   simpa only [Lp.toReal_eLpNorm_two_tsum_eNorm_sq_rpow_sq] using
     φ.isGreatest_mul_norm_sq_le_tsum_norm_fourierMultiplierCLM_inhomogeneousLittlewoodPaley_sq hφ hm
 
-/-- **The optimal upper constant of the inhomogeneous `L²` square function is `1`.** If
-`φ.rOut ≤ 2 φ.rIn`, the pointwise square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` satisfies
-`‖S f‖₂² ≤ ‖f‖₂²` for every `f ∈ L²(V, F)`, and no smaller constant works. Here `Pⱼ` is the `L²`
-Fourier multiplier with any symbol in `L^∞` almost everywhere equal to the piece `ψⱼ` of the
-inhomogeneous partition. -/
+/-- *The optimal upper constant of the inhomogeneous $`L^2` square function is $`1`.* If
+{lean}`φ.rOut ≤ 2 * φ.rIn`, the pointwise square function
+$`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` satisfies $`\|S f\|_2^2 \le \|f\|_2^2` for every
+$`f \in L^2(V, F)`, and no smaller constant works. Here $`P_j` is the $`L^2` Fourier multiplier with
+any symbol in $`L^{\infty}` almost everywhere equal to the piece $`\psi_j` of the inhomogeneous
+partition. -/
 theorem isLeast_toReal_eLpNorm_tsum_eNorm_inhomogeneousLittlewoodPaley_sq_rpow_sq_le_mul_norm_sq
     [Nontrivial F] (hφ : φ.rOut ≤ 2 * φ.rIn) {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) :

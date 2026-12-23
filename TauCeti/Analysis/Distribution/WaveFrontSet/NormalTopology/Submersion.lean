@@ -10,58 +10,67 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.LatticeS
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Submersion
 import TauCeti.Algebra.Module.ZLattice.Scaling
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pullback along a surjective linear map in the normal topology
 
-Let `A : E →L[ℝ] E'` be a surjective linear map of finite-dimensional real inner product spaces,
-mapping an open set `Ω` of `E` into an open set `Ω'` of `E'`. Every complex distribution `T` on
-`Ω'` pulls back along `A` by integration over the fibres (`Distribution.compCLMOfSubmersion`),
-and the wave front set pulls back with the transpose `Aᵀ`
-(`Distribution.waveFrontSet_compCLMOfSubmersion_linear_subset`): if the wave front set of `T` lies
-in a cone `Γ`, that of `A^* T` lies in
+Let $`A : E \to E'` be a surjective linear map of finite-dimensional real inner product spaces,
+mapping an open set $`\Omega` of $`E` into an open set $`\Omega'` of $`E'`. Every complex
+distribution $`T` on $`\Omega'` pulls back along $`A` by integration over the fibres
+({name}`Distribution.compCLMOfSubmersion`), and the wave front set pulls back with the transpose
+$`A^T` ({name}`Distribution.waveFrontSet_compCLMOfSubmersion_linear_subset`): if the wave front set
+of $`T` lies in a cone $`\Gamma`, that of $`A^* T` lies in
 
-`Aᵀ Γ = {(x, Aᵀ η) | (A x, η) ∈ Γ}` (`TauCeti.pullbackLinearCone`).
+$`A^T \Gamma = \{(x, A^T \eta) \mid (A(x), \eta) \in \Gamma\}` ({name}`TauCeti.pullbackLinearCone`).
 
 This file proves that the pullback is continuous for the normal topologies of Hörmander's spaces
-(`TauCeti.WaveFrontSpace.pullbackLinearCLM`):
+({forward}`TauCeti.WaveFrontSpace.pullbackLinearCLM`):
 
-`A^* : 𝓓'_Γ(Ω') →L[ℂ] 𝓓'_{Aᵀ Γ}(Ω)`,
+$`A^* : \mathcal{D}'_{\Gamma}(\Omega') \to \mathcal{D}'_{A^T \Gamma}(\Omega)`, a continuous
+$`\mathbb{C}`-linear map,
 
-for every cone `Γ` of nonzero covectors over `Ω'`, closed in `Ω' × (E' \ {0})`. Since `Aᵀ` is
-injective, no conormal condition on `Γ` is needed, unlike for the restriction
-`TauCeti.WaveFrontSpace.pullbackInlCLM` (Brouder, Dang and Hélein, Theorem 6.3, for a linear
-submersion). Projections of products are the typical example: along `(x, y) ↦ y` the pullback is
-`T ↦ 1 ⊗ T`.
+for every cone $`\Gamma` of nonzero covectors over $`\Omega'`, closed in
+$`\Omega' \times (E' \setminus \{0\})`. Since $`A^T` is injective, no conormal condition on
+$`\Gamma` is needed, unlike for the restriction
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.Pullback")}`TauCeti.WaveFrontSpace.pullbackInlCLM`
+(Brouder, Dang and Hélein, Theorem 6.3, for a linear submersion). Projections of products are the
+typical example: along $`(x, y) \mapsto y` the pullback is $`T \mapsto 1 \otimes T`.
 
 ## The estimates
 
-The localized Fourier transform of `A^* T` with a cutoff `φ` is the lattice series
+The localized Fourier transform of $`A^* T` with a cutoff $`\varphi` is the lattice series
 
-`A^* T (φ e_ξ) = ∑ m, (covolume L)⁻¹ 𝓕 φ (ξ + Aᵀ m) T (χ e_(-m))`
+$`A^* T(\varphi e_\xi) = \sum_m (\operatorname{covolume} L)^{-1} \mathcal{F}\varphi(\xi + A^T m) \, T(\chi e_{-m})`
 
-(`Distribution.localFourier_compCLMOfSubmersion_linear_eq_tsum`), for a cutoff `χ` equal to one on
-`A '' supp φ` and a lattice `L` of `E'` none of whose nonzero vectors translates `supp χ` into a set
-meeting it. This is the Fourier series of the fibre integral `A_♯ (φ e_ξ)` in the modulations of
-`χ`: by the defining identity of fibre integration, its Fourier coefficients are
-`𝓕 φ (ξ + Aᵀ m)`. For a seminorm `‖A^* T‖_{φ,V,N}` of the target, the cutoff `χ` is chosen so that
-no point of `Γ` lies over its support in a direction `η` with `dist (Aᵀ η, V) ≤ ε ‖η‖`
-(`TauCeti.WaveFrontSpace.exists_cutoff_eqOn_one_forall_notMem`), and the lattice series is bounded
-by a continuous seminorm of `𝓓'_Γ(Ω')`
-(`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`). For the
-topology of `𝓓'(Ω)`, the same holds at `ξ = 0` for the cutoffs in a compact set
-(`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`).
+({name}`Distribution.localFourier_compCLMOfSubmersion_linear_eq_tsum`), for a cutoff $`\chi` equal
+to one on $`A '' \operatorname{supp}(\varphi)` and a lattice $`L` of $`E'` none of whose nonzero
+vectors translates $`\operatorname{supp}(\chi)` into a set meeting it. This is the Fourier series of
+the fibre integral $`A_\sharp(\varphi e_\xi)` in the modulations of $`\chi`: by the defining
+identity of fibre integration, its Fourier coefficients are $`\mathcal{F}\varphi(\xi + A^T m)`. For
+a seminorm $`\|A^* T\|_{\varphi,V,N}` of the target, the cutoff $`\chi` is chosen so that no point
+of $`\Gamma` lies over its support in a direction $`\eta` with
+$`\operatorname{dist} (A^T \eta, V) \le \varepsilon \|\eta\|`
+({name}`TauCeti.WaveFrontSpace.exists_cutoff_eqOn_one_forall_notMem`), and the lattice series is
+bounded by a continuous seminorm of $`\mathcal{D}'_{\Gamma}(\Omega')`
+({name}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`). For
+the topology of $`\mathcal{D}'(\Omega)`, the same holds at $`\xi = 0` for the cutoffs in a compact
+set ({name}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`).
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.pullbackLinearCLM`: the pullback `A^* : 𝓓'_Γ(Ω') →L[ℂ] 𝓓'_{Aᵀ Γ}(Ω)`.
-* `TauCeti.WaveFrontSpace.toDistribution_pullbackLinearCLM`: it is
-  `Distribution.compCLMOfSubmersion`.
+* {forward}`TauCeti.WaveFrontSpace.pullbackLinearCLM`: the pullback
+  $`A^* : \mathcal{D}'_{\Gamma}(\Omega') \to \mathcal{D}'_{A^T \Gamma}(\Omega)`, a continuous
+  $`\mathbb{C}`-linear map.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_pullbackLinearCLM`: it is
+  {name}`Distribution.compCLMOfSubmersion`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, Theorem 8.2.4 (the pullback and its sequential continuity on `𝓓'_Γ`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition, Springer,
+  1990, Theorem 8.2.4 (the pullback and its sequential continuity on $`\mathcal{D}'_{\Gamma}`).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
   (2016), arXiv:1409.7662v2, Theorem 6.3 (continuity of the pullback in the normal topology).
@@ -86,9 +95,10 @@ open Distribution ContinuousLinearMap
 variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
   {A : E →L[ℝ] E'} {Ω : Opens E} {Ω' : Opens E'} {Γ : Set (E' × E')}
 
-/-- **The seminorms of the pullback.** For the data `(φ, V, N)` of a seminorm of
-`𝓓'_{Aᵀ Γ}(Ω)`, the decay estimate `(1 + ‖ξ‖) ^ N ‖A^* T (φ e_ξ)‖ ≤ p T` on `V` holds for a
-continuous seminorm `p` of `𝓓'_Γ(Ω')`. -/
+/-- *The seminorms of the pullback.* For the data $`(\varphi, V, N)` of a seminorm of
+$`\mathcal{D}'_{A^T \Gamma}(\Omega)`, the decay estimate
+$`(1 + \|\xi\|)^N \|A^* T(\varphi e_\xi)\| \le p(T)` on $`V` holds for a continuous seminorm $`p` of
+$`\mathcal{D}'_{\Gamma}(\Omega')`. -/
 private theorem exists_seminorm_localFourier_le (hAΩ : MapsTo A Ω Ω')
     (hA : Function.Surjective A) (hΓ : IsOpen (((Ω' : Set E') ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -116,9 +126,9 @@ private theorem exists_seminorm_localFourier_le (hAΩ : MapsTo A Ω Ω')
   rw [localFourier_compCLMOfSubmersion_linear_eq_tsum hAΩ _ hχ1 L hL ξ]
   exact hpV u ξ hξ
 
-/-- **The pullback on a compact set of test functions.** For a compact set `Q` of complex test
-functions supported in a common compact subset `K` of `Ω`, the values `A^* T φ`, `φ ∈ Q`, are
-bounded by a continuous seminorm of `𝓓'_Γ(Ω')`. -/
+/-- *The pullback on a compact set of test functions.* For a compact set {lean}`Q` of complex test
+functions supported in a common compact subset {lean}`K` of {lean}`Ω`, the values $`A^* T(\varphi)`,
+$`\varphi \in Q`, are bounded by a continuous seminorm of $`\mathcal{D}'_{\Gamma}(\Omega')`. -/
 private theorem exists_seminorm_localFourier_zero_le (hAΩ : MapsTo A Ω Ω')
     (hA : Function.Surjective A) (hΓ : IsOpen (((Ω' : Set E') ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -145,8 +155,8 @@ private theorem exists_seminorm_localFourier_zero_le (hAΩ : MapsTo A Ω Ω')
   simp only [zero_add]
   exact hpQ u φ hφ
 
-/-- The pullback `A^* : 𝓓'_Γ(Ω') → 𝓓'_{Aᵀ Γ}(Ω)` as a linear map, before its continuity is
-proved. -/
+/-- The pullback $`A^* : \mathcal{D}'_{\Gamma}(\Omega') \to \mathcal{D}'_{A^T \Gamma}(\Omega)` as a
+linear map, before its continuity is proved. -/
 private def pullbackLinearₗ (hAΩ : MapsTo A Ω Ω') (hA : Function.Surjective A) :
     WaveFrontSpace Ω' Γ →ₗ[ℂ] WaveFrontSpace Ω (pullbackLinearCone A Γ) where
   toFun u := mk (compCLMOfSubmersion volume volume A A.contDiff.contDiffOn hAΩ
@@ -166,12 +176,14 @@ private theorem toDistribution_pullbackLinearₗ (hAΩ : MapsTo A Ω Ω')
         u.toDistribution :=
   toDistribution_mk _ _
 
-/-- **Continuity of the pullback along a surjective linear map in the normal topology.** Let
-`A : E →L[ℝ] E'` be surjective, mapping `Ω` into `Ω'`, and let `Γ` be a cone of nonzero
-covectors over `Ω'`, closed in `Ω' × (E' \ {0})`. Then the pullback `A^* T` by integration over
-the fibres of `A` (`Distribution.compCLMOfSubmersion`) is a continuous linear map from
-`𝓓'_Γ(Ω')` to `𝓓'_{Aᵀ Γ}(Ω)`, where `Aᵀ Γ = {(x, Aᵀ η) | (A x, η) ∈ Γ}` (Brouder, Dang and
-Hélein, Theorem 6.3, for a linear submersion). -/
+/-- *Continuity of the pullback along a surjective linear map in the normal topology.* Let
+{lean}`A : E →L[ℝ] E'` be surjective, mapping {lean}`Ω` into {lean}`Ω'`, and let {lean}`Γ` be a cone
+of nonzero covectors over {lean}`Ω'`, closed in $`\Omega' \times (E' \setminus \{0\})`. Then the
+pullback $`A^* T` by integration over the fibres of {lean}`A`
+({name}`Distribution.compCLMOfSubmersion`) is a continuous linear map from
+$`\mathcal{D}'_{\Gamma}(\Omega')` to $`\mathcal{D}'_{A^T \Gamma}(\Omega)`, where
+$`A^T \Gamma = \{(x, A^T \eta) \mid (A(x), \eta) \in \Gamma\}` (Brouder, Dang and Hélein, Theorem
+6.3, for a linear submersion). -/
 def pullbackLinearCLM (A : E →L[ℝ] E') (hAΩ : MapsTo A Ω Ω') (hA : Function.Surjective A)
     (hΓ : IsOpen (((Ω' : Set E') ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) :

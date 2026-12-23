@@ -8,23 +8,25 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Periodic.Basic
 public import TauCeti.Analysis.Fourier.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Real harmonic conjugates on the circle
 
-For real integrable inputs, the mean-zero periodic harmonic conjugate is characterized by
-vanishing of the negative Fourier coefficients of `f + i g`. Equivalently, the coefficients
-of `g` are those of `f` multiplied by the periodic Hilbert symbol `-i sign(n)`, including the
-zero mode. The mean-zero condition is necessary: adding a real constant to `g` does not change
-the negative coefficients of `f + i g`.
+For real integrable inputs, the mean-zero periodic harmonic conjugate is characterized by vanishing
+of the negative Fourier coefficients of $`f + i g`. Equivalently, the coefficients of $`g` are those
+of $`f` multiplied by the periodic Hilbert symbol $`-i \operatorname{sign}(n)`, including the zero
+mode. The mean-zero condition is necessary: adding a real constant to $`g` does not change the
+negative coefficients of $`f + i g`.
 
-The characterization applies to every periodic Hilbert realization on scalar `Lᵖ`, for
-`1 ≤ p ≤ ∞`, without requiring pointwise Fourier series convergence. A realization preserves
-real inputs. Here real means fixed by complex conjugation, expressed intrinsically in `Lᵖ`
-by `IsSelfAdjoint`.
+The characterization applies to every periodic Hilbert realization on scalar $`L^p`, for
+$`1 \le p \le \infty`, without requiring pointwise Fourier series convergence. A realization
+preserves real inputs. Here real means fixed by complex conjugation, expressed intrinsically in
+$`L^p` by {name}`IsSelfAdjoint`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.4.
 -/
 
@@ -86,7 +88,7 @@ namespace MeasureTheory.Lp
 
 variable {T : ℝ} [Fact (0 < T)] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A periodic Hilbert conjugate of a real scalar `Lᵖ` input is real. Only its Fourier
+/-- A periodic Hilbert conjugate of a real scalar $`L^p` input is real. Only its Fourier
 coefficient relation is required; boundedness of an operator is not an extra hypothesis. -/
 theorem isSelfAdjoint_of_fourierCoeff_periodicHilbert
     (f g : Lp ℂ p (haarAddCircle (T := T))) (hf : IsSelfAdjoint f)
@@ -105,9 +107,9 @@ theorem isSelfAdjoint_of_fourierCoeff_periodicHilbert
   · simp [Int.periodicHilbertSymbol_of_pos hn,
       Int.periodicHilbertSymbol_of_neg (neg_neg_of_pos hn), mul_comm]
 
-/-- The mean-zero harmonic conjugate of a real scalar `Lᵖ` function is characterized by
-real-valuedness, mean zero, and disappearance of the negative frequencies of `f + i g`.
-Here `h` can be the value of any periodic Hilbert realization at `f`. -/
+/-- The mean-zero harmonic conjugate of a real scalar $`L^p` function is characterized by
+real-valuedness, mean zero, and disappearance of the negative frequencies of $`f + i g`.
+Here {lean}`h` can be the value of any periodic Hilbert realization at {lean}`f`. -/
 theorem eq_iff_of_fourierCoeff_periodicHilbert
     (f h g : Lp ℂ p (haarAddCircle (T := T))) (hf : IsSelfAdjoint f)
     (hfh : ∀ n, AddCircle.fourierCoeff h n = periodicHilbertSymbol n • AddCircle.fourierCoeff f n) :

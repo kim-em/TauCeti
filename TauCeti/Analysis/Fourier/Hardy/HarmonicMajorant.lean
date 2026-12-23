@@ -12,58 +12,63 @@ import TauCeti.Analysis.Complex.Herglotz.Basic
 import TauCeti.Analysis.Complex.Poisson.Integral
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic-majorant description of the Hardy space
 
-A holomorphic function `F` on the open unit disk belongs to the Hardy space `H²` of the disk when
-`‖F‖ ^ 2` has a real harmonic majorant. This file identifies these functions with the disk
-functions `F_x w = ∑ n, x̂ n * w ^ n` of boundary Hardy functions `x ∈ TauCeti.HardySpace`, and
-identifies the squared boundary norm `‖x‖ ^ 2` with the least value at the origin of a harmonic
-majorant of `‖F_x‖ ^ 2`. This is the description of `H²` of the disk by harmonic majorants, the
-analytic counterpart of the boundary model used for Toeplitz operators.
+A holomorphic function $`F` on the open unit disk belongs to the Hardy space $`H^2` of the disk when
+$`\|F\|^2` has a real harmonic majorant. This file identifies these functions with the disk
+functions $`F_x(w) = \sum_n \hat{x}(n) \cdot w^n` of boundary Hardy functions $`x` in
+{name}`TauCeti.HardySpace`, and identifies the squared boundary norm $`\|x\|^2` with the least value
+at the origin of a harmonic majorant of $`\|F_x\|^2`. This is the description of $`H^2` of the disk
+by harmonic majorants, the analytic counterpart of the boundary model used for Toeplitz operators.
 
 ## Main definitions
 
-* `TauCeti.HardySpace.poissonMajorant`: the Poisson integral `w ↦ ∫ P_w(t) ‖x t‖ ^ 2 dt` of the
-  squared boundary modulus.
+* {forward}`TauCeti.HardySpace.poissonMajorant`: the Poisson integral
+  $`w \mapsto \int P_w(t) \|x(t)\|^2 \, dt` of the squared boundary modulus.
 
 ## Main results
 
-* `TauCeti.HardySpace.diskFunction_eq_integral`: the Cauchy formula
-  `F_x w = ∫ (1 - w * conj (e t))⁻¹ * x t dt`, where `e t = AddCircle.toCircle t`.
-* `TauCeti.HardySpace.diskFunction_eq_integral_poissonKernel`: the Poisson formula
-  `F_x w = ∫ P_w(t) * x t dt`.
-* `TauCeti.HardySpace.harmonicOnNhd_poissonMajorant`,
-  `TauCeti.HardySpace.norm_sq_diskFunction_le_poissonMajorant` and
-  `TauCeti.HardySpace.poissonMajorant_zero`: the Poisson majorant is a harmonic majorant of
-  `‖F_x‖ ^ 2` with value `‖x‖ ^ 2` at the origin.
-* `TauCeti.HardySpace.isLeast_harmonic_majorant_zero`: `‖x‖ ^ 2` is the least value at the origin
-  of a harmonic majorant of `‖F_x‖ ^ 2`.
-* `TauCeti.HardySpace.exists_eqOn_diskFunction_of_harmonic_majorant`: a holomorphic function on
-  the disk with a harmonic majorant `u` of its squared modulus is a disk function `F_x` with
-  `‖x‖ ^ 2 ≤ u 0`.
-* `TauCeti.HardySpace.exists_eqOn_diskFunction_iff`: the disk functions of Hardy functions are
-  exactly the holomorphic functions on the disk whose squared modulus has a harmonic majorant.
+* {forward}`TauCeti.HardySpace.diskFunction_eq_integral`: the Cauchy formula
+  $`F_x(w) = \int (1 - w \cdot \operatorname{conj}(e(t)))^{-1} \cdot x(t) \, dt`, where $`e(t)` is
+  {name}`AddCircle.toCircle` applied to $`t`.
+* {forward}`TauCeti.HardySpace.diskFunction_eq_integral_poissonKernel`: the Poisson formula
+  $`F_x(w) = \int P_w(t) \cdot x(t) \, dt`.
+* {forward}`TauCeti.HardySpace.harmonicOnNhd_poissonMajorant`,
+  {forward}`TauCeti.HardySpace.norm_sq_diskFunction_le_poissonMajorant` and
+  {forward}`TauCeti.HardySpace.poissonMajorant_zero`: the Poisson majorant is a harmonic majorant of
+  $`\|F_x\|^2` with value $`\|x\|^2` at the origin.
+* {forward}`TauCeti.HardySpace.isLeast_harmonic_majorant_zero`: $`\|x\|^2` is the least value at the
+  origin of a harmonic majorant of $`\|F_x\|^2`.
+* {forward}`TauCeti.HardySpace.exists_eqOn_diskFunction_of_harmonic_majorant`: a holomorphic
+  function on the disk with a harmonic majorant $`u` of its squared modulus is a disk function
+  $`F_x` with $`\|x\|^2 \le u 0`.
+* {forward}`TauCeti.HardySpace.exists_eqOn_diskFunction_iff`: the disk functions of Hardy functions
+  are exactly the holomorphic functions on the disk whose squared modulus has a harmonic majorant.
 
 ## Implementation notes
 
-The disk function is the Poisson integral of `x`, and the Cauchy–Schwarz inequality for the
-probability measure `P_w(t) dt` shows that the Poisson integral of `‖x‖ ^ 2` majorizes
-`‖F_x‖ ^ 2`. That Poisson integral is the real part of the Herglotz transform
-`MeasureTheory.Measure.herglotzTransform` of the measure `‖x t‖ ^ 2 dt`, hence harmonic.
+The disk function is the Poisson integral of $`x`, and the Cauchy–Schwarz inequality for the
+probability measure $`P_w(t) dt` shows that the Poisson integral of $`\|x\|^2` majorizes
+$`\|F_x\|^2`. That Poisson integral is the real part of the Herglotz transform
+{name}`MeasureTheory.Measure.herglotzTransform` of the measure $`\|x t\|^2 dt`, hence harmonic.
 
-Conversely, if `F` is holomorphic with a harmonic majorant `u`, then for `0 < r < 1` the dilation
-`w ↦ F (r * w)` is the disk function of the Hardy function with coefficients `aₙ * r ^ n`, where
-`aₙ` are the Taylor coefficients of `F` at the origin. The circle means of this dilation are
-circle means of `F`, which `TauCeti.circleAverage_le_of_harmonic_majorant` bounds by
-`u 0`; their limit gives `∑ n, ‖aₙ‖ ^ 2 * r ^ (2 * n) ≤ u 0`, and letting `r → 1⁻` shows that
-`(aₙ)` is square summable with `∑ n, ‖aₙ‖ ^ 2 ≤ u 0`.
+Conversely, if $`F` is holomorphic with a harmonic majorant $`u`, then for $`0 < r < 1` the dilation
+$`w \mapsto F(r \cdot w)` is the disk function of the Hardy function with coefficients
+$`a_n \cdot r^n`, where $`a_n` are the Taylor coefficients of $`F` at the origin. The circle means
+of this dilation are circle means of $`F`, which
+{name}`TauCeti.circleAverage_le_of_harmonic_majorant` bounds by $`u(0)`; their limit gives
+$`\sum_n \|a_n\|^2 \cdot r^{2 n} \le u(0)`, and letting $`r \to 1^-` shows that $`(a_n)` is square
+summable with $`\sum_n \|a_n\|^2 \le u(0)`.
 
 ## References
 
-* P. L. Duren, *Theory of Hᵖ Spaces*, Academic Press (1970), Chapters 1 and 2.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw–Hill (1987), Chapter 17.
+* P. L. Duren, _Theory of Hᵖ Spaces_, Academic Press (1970), Chapters 1 and 2.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw–Hill (1987), Chapter 17.
 * J. Xia, *Traces, Indices and Spectral Theory of Toeplitz Operators on Multiply Connected
   Domains*, PhD thesis, Stony Brook (1983), Theorem I.2.1, specialized to the unit disk.
 -/
@@ -83,8 +88,9 @@ private theorem integrable_coe :
     Integrable (x : Lp ℂ 2 (haarAddCircle (T := 1))) haarAddCircle :=
   (Lp.memLp _).integrable one_le_two
 
-/-- **Cauchy formula for `H²`.** On the open unit disk the disk function is the integral of the
-boundary function against the Cauchy–Szegő kernel `(1 - w * conj (e t))⁻¹`. -/
+/-- *Cauchy formula for $`H^2`.* On the open unit disk the disk function is the integral of the
+boundary function against the Cauchy–Szegő kernel $`(1 - w \cdot \operatorname{conj}(e(t)))^{-1}`.
+-/
 theorem diskFunction_eq_integral (hw : ‖w‖ < 1) :
     x.diskFunction w = ∫ t, (1 - w * conj (toCircle t : ℂ))⁻¹ *
       (x : Lp ℂ 2 (haarAddCircle (T := 1))) t ∂haarAddCircle := by
@@ -107,7 +113,7 @@ private theorem integral_inv_one_sub_conj_mul (hw : ‖w‖ < 1) :
   · simp
   · rw [x.fourierCoeff_eq_zero (by omega), mul_zero]
 
-/-- **Poisson formula for `H²`.** On the open unit disk the disk function is the Poisson integral
+/-- *Poisson formula for $`H^2`.* On the open unit disk the disk function is the Poisson integral
 of the boundary function. -/
 theorem diskFunction_eq_integral_poissonKernel (hw : ‖w‖ < 1) :
     x.diskFunction w = ∫ t, (poissonKernel 0 w (toCircle t) : ℂ) *
@@ -136,9 +142,9 @@ theorem diskFunction_eq_integral_poissonKernel (hw : ‖w‖ < 1) :
       rw [ofReal_poissonKernel_eq (z := (toCircle t : ℂ)) (by simp) hw]
       ring
 
-/-- The Poisson integral `w ↦ ∫ P_w(t) ‖x t‖² dt` of the squared boundary modulus of a Hardy
-function. On the open unit disk it is a harmonic majorant of the squared modulus of the disk
-function, with value `‖x‖ ^ 2` at the origin. -/
+/-- The Poisson integral $`w \mapsto \int P_w(t) \|x(t)\|^2 \, dt` of the squared boundary modulus
+of a Hardy function. On the open unit disk it is a harmonic majorant of the squared modulus of the
+disk function, with value $`\|x\|^2` at the origin. -/
 def poissonMajorant (w : ℂ) : ℝ :=
   ∫ t, poissonKernel 0 w (toCircle t) * ‖(x : Lp ℂ 2 (haarAddCircle (T := 1))) t‖ ^ 2
     ∂haarAddCircle
@@ -201,7 +207,7 @@ theorem norm_sq_diskFunction_le_poissonMajorant (hw : ‖w‖ < 1) :
   rw [hexp, hcross, integral_poissonKernel_toCircle hw] at hnonneg
   linarith
 
-/-- The Poisson majorant has value `‖x‖ ^ 2` at the origin. -/
+/-- The Poisson majorant has value $`\|x\|^2` at the origin. -/
 @[simp]
 theorem poissonMajorant_zero : x.poissonMajorant 0 = ‖x‖ ^ 2 := by
   rw [poissonMajorant_def, ← Submodule.norm_coe, ← Lp.integral_norm_sq_eq_norm_sq]
@@ -209,7 +215,7 @@ theorem poissonMajorant_zero : x.poissonMajorant 0 = ‖x‖ ^ 2 := by
   simp [poissonKernel_def]
 
 /-- On the open unit disk the Poisson majorant is the real part of the Herglotz transform of the
-measure `‖x t‖ ^ 2 dt`, carried to the unit circle. -/
+measure $`\|x t\|^2 dt`, carried to the unit circle. -/
 private theorem exists_poissonMajorant_eq_re_herglotzTransform :
     ∃ μ : Measure Circle, IsFiniteMeasure μ ∧
       ∀ w ∈ ball (0 : ℂ) 1, x.poissonMajorant w = (μ.herglotzTransform w).re := by
@@ -257,7 +263,7 @@ theorem harmonicOnNhd_poissonMajorant :
   refine (InnerProductSpace.harmonicAt_congr_nhds ?_).2 hG.harmonicAt_re
   filter_upwards [isOpen_ball.mem_nhds hw] with v hv using hre v hv
 
-/-- The squared boundary norm `‖x‖ ^ 2` is the least value at the origin of a real harmonic
+/-- The squared boundary norm $`\|x\|^2` is the least value at the origin of a real harmonic
 majorant of the squared modulus of the disk function, and it is attained by the Poisson
 majorant. -/
 theorem isLeast_harmonic_majorant_zero :
@@ -274,7 +280,7 @@ theorem isLeast_harmonic_majorant_zero :
 variable {F : ℂ → ℂ}
 
 /-- A holomorphic function on the open unit disk is the sum there of its Taylor series at the
-origin, with coefficients `aₙ = iteratedDeriv n F 0 / n!`. -/
+origin, with coefficients $`a_n = \operatorname{iteratedDeriv}(n, F, 0) / n!`. -/
 private theorem hasSum_taylorCoeff_mul_pow (hF : DifferentiableOn ℂ F (ball 0 1)) {z : ℂ}
     (hz : z ∈ ball (0 : ℂ) 1) :
     HasSum (fun n ↦ (n.factorial : ℂ)⁻¹ * iteratedDeriv n F 0 * z ^ n) (F z) := by
@@ -282,9 +288,9 @@ private theorem hasSum_taylorCoeff_mul_pow (hF : DifferentiableOn ℂ F (ball 0 
   simp only [sub_zero, smul_eq_mul]
   ring
 
-/-- For `0 < r < 1`, the dilation `w ↦ F (r * w)` of a holomorphic function on the open unit disk
-is the disk function of the Hardy function with coefficients `aₙ * r ^ n`, where `aₙ` are the
-Taylor coefficients of `F` at the origin: these decay geometrically. -/
+/-- For $`0 < r < 1`, the dilation $`w \mapsto F(r \cdot w)` of a holomorphic function on the open
+unit disk is the disk function of the Hardy function with coefficients $`a_n \cdot r^n`, where
+$`a_n` are the Taylor coefficients of {lean}`F` at the origin: these decay geometrically. -/
 private theorem exists_diskFunction_eq_comp_mul (hF : DifferentiableOn ℂ F (ball 0 1)) {r : ℝ}
     (hr₀ : 0 < r) (hr₁ : r < 1) :
     ∃ y : HardySpace, (∀ w ∈ ball (0 : ℂ) 1, y.diskFunction w = F (r * w)) ∧
@@ -320,9 +326,10 @@ private theorem exists_diskFunction_eq_comp_mul (hF : DifferentiableOn ℂ F (ba
   refine ((hasSum_taylorCoeff_mul_pow hF hrw).congr_fun fun n ↦ ?_).tsum_eq
   simp only [a, lp.coe_mk, mul_pow, mul_assoc]
 
-/-- For `0 < r < 1`, the Taylor coefficients `aₙ` at the origin of a holomorphic function on the
-unit disk with a harmonic majorant `u` of `‖F‖ ^ 2` satisfy `∑ n, ‖aₙ‖ ^ 2 * r ^ (2 * n) ≤ u 0`:
-the left side is the squared norm of the Hardy function whose disk function is `w ↦ F (r * w)`. -/
+/-- For $`0 < r < 1`, the Taylor coefficients $`a_n` at the origin of a holomorphic function on the
+unit disk with a harmonic majorant {lean}`u` of $`\|F\|^2` satisfy
+$`\sum_n \|a_n\|^2 \cdot r^{2 n} \le u(0)`: the left side is the squared norm of the Hardy function
+whose disk function is $`w \mapsto F(r \cdot w)`. -/
 private theorem sum_range_norm_sq_taylorCoeff_mul_le (hF : DifferentiableOn ℂ F (ball 0 1))
     {u : ℂ → ℝ} (hu : InnerProductSpace.HarmonicOnNhd u (ball 0 1))
     (hmajor : ∀ w ∈ ball (0 : ℂ) 1, ‖F w‖ ^ 2 ≤ u w) {r : ℝ} (hr₀ : 0 < r) (hr₁ : r < 1)
@@ -363,9 +370,9 @@ private theorem sum_range_norm_sq_taylorCoeff_mul_le (hF : DifferentiableOn ℂ 
   simp only [norm_mul, norm_pow, norm_real, Real.norm_of_nonneg hr₀.le]
   ring
 
-/-- **Holomorphic functions with a harmonic majorant come from `H²`.** A holomorphic function on
-the open unit disk whose squared modulus has a real harmonic majorant `u` is the disk function of a
-Hardy function `x` with `‖x‖ ^ 2 ≤ u 0`. -/
+/-- *Holomorphic functions with a harmonic majorant come from $`H^2`.* A holomorphic function on the
+open unit disk whose squared modulus has a real harmonic majorant {lean}`u` is the disk function of
+a Hardy function $`x` with $`\|x\|^2 \le u 0`. -/
 theorem exists_eqOn_diskFunction_of_harmonic_majorant (hF : DifferentiableOn ℂ F (ball 0 1))
     {u : ℂ → ℝ} (hu : InnerProductSpace.HarmonicOnNhd u (ball 0 1))
     (hmajor : ∀ w ∈ ball (0 : ℂ) 1, ‖F w‖ ^ 2 ≤ u w) :
@@ -390,7 +397,7 @@ theorem exists_eqOn_diskFunction_of_harmonic_majorant (hF : DifferentiableOn ℂ
     simp only [← HilbertBasis.repr_apply_apply, LinearIsometryEquiv.apply_symm_apply]
     exact Real.tsum_le_of_sum_range_le (fun _ ↦ by positivity) hpartial
 
-/-- **The harmonic-majorant description of `H²`.** A function on the open unit disk is the disk
+/-- *The harmonic-majorant description of $`H^2`.* A function on the open unit disk is the disk
 function of a Hardy function exactly when it is holomorphic there and its squared modulus has a
 real harmonic majorant. -/
 theorem exists_eqOn_diskFunction_iff :

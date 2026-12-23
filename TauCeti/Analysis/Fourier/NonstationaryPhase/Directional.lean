@@ -21,61 +21,70 @@ import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-stationary phase in a direction
 
-Let `f` be a smooth compactly supported complex function on a finite-dimensional real normed
-space and `Φ` a smooth real phase. If the derivative `∂_w Φ` of the phase in a direction `w` stays
-away from zero on the support of `f`, comparable to a large parameter `r`, and its own derivatives
-are `O(r)` there, then the oscillatory integral decays faster than every power of `r`:
+Let $`f` be a smooth compactly supported complex function on a finite-dimensional real normed space
+and $`\Phi` a smooth real phase. If the derivative $`\partial_w \Phi` of the phase in a direction
+$`w` stays away from zero on the support of $`f`, comparable to a large parameter $`r`, and its own
+derivatives are $`O(r)` there, then the oscillatory integral decays faster than every power of $`r`:
 
-`‖∫ f(y) 𝐞(Φ(y)) dy‖ ≤ C r^(-M)`,
+$`\|\int f(y) \mathbf{e}(\Phi(y))\, dy\| \le C r^{-M}`,
 
-with `C` depending only on `f`, `M` and the comparability constant, not on `Φ`, `w` or `r`
-(`TauCeti.exists_norm_integral_mul_fourierChar_le`). This is the principle of non-stationary
-phase, in the form used to transport the wave front set along changes of variables, where the
-phase is `⟪y, η⟫ - ⟪κ(y), ξ⟫` for a diffeomorphism `κ` and its derivative in a suitable direction
-is comparable to the frequencies.
+with $`C` depending only on $`f`, $`M` and the comparability constant, not on $`\Phi`, $`w` or $`r`
+({forward}`TauCeti.exists_norm_integral_mul_fourierChar_le`). This is the principle of
+non-stationary phase, in the form used to transport the wave front set along changes of variables,
+where the phase is $`\langle y, \eta\rangle - \langle \kappa(y), \xi\rangle` for a diffeomorphism
+$`\kappa` and its derivative in a suitable direction is comparable to the frequencies.
 
-The proof integrates by parts `M` times in the direction `w`. Since
-`∂_w 𝐞(Φ) = 2πi (∂_w Φ) 𝐞(Φ)`, each step trades the amplitude `h` for `∂_w (h v)`, where
-`v = r / ∂_w Φ` on the support of `f`, at the price of a factor `(2πr)⁻¹`. The function `v` is
-`g ∘ (∂_w Φ / r)` for a fixed smooth function `g` equal to `t ↦ t⁻¹` on `[1, ∞)`, so the bounds on
-the derivatives of `∂_w Φ / r` give bounds on those of `v` that do not depend on `r`
-(`norm_iteratedFDeriv_comp_le`), and the Leibniz rule bounds the derivatives of the successive
+The proof integrates by parts $`M` times in the direction $`w`. Since
+$`\partial_w \mathbf{e}(\Phi) = 2\pi i (\partial_w \Phi) \mathbf{e}(\Phi)`, each step trades the
+amplitude $`h` for $`\partial_w (h v)`, where $`v = r / \partial_w \Phi` on the support of $`f`, at
+the price of a factor $`(2\pi r)^{-1}`. The function $`v` is $`g \circ (\partial_w \Phi / r)` for a
+fixed smooth function $`g` equal to $`t \mapsto t^{-1}` on $`[1, \infty)`, so the bounds on the
+derivatives of $`\partial_w \Phi / r` give bounds on those of $`v` that do not depend on $`r`
+({name}`norm_iteratedFDeriv_comp_le`), and the Leibniz rule bounds the derivatives of the successive
 amplitudes.
 
-As a consequence, on a finite-dimensional real inner product space the Fourier transform at `m`
-of a cutoff `ψ` with the nonlinear phase `⟪y, Bᵀ ξ⟫ - ⟪σ y, ξ⟫` decays faster than every power of
-`‖m‖`, uniformly in `ξ`, once `Dσ` stays within `ε` of `B` on the support of `ψ` and
-`2 ε ‖ξ‖ ≤ ‖m‖` (`TauCeti.exists_norm_pow_mul_norm_fourier_mul_fourierChar_le`): the phase of
-the Fourier integral then has derivative at least `‖m‖ / 2` in the direction `-m / ‖m‖`.
+As a consequence, on a finite-dimensional real inner product space the Fourier transform at $`m` of
+a cutoff $`\psi` with the nonlinear phase
+$`\langle y, B^T \xi\rangle - \langle \sigma(y), \xi\rangle` decays faster than every power of
+$`\|m\|`, uniformly in $`\xi`, once $`D\sigma` stays within $`\varepsilon` of $`B` on the support of
+$`\psi` and $`2 \varepsilon \|\xi\| \le \|m\|`
+({forward}`TauCeti.exists_norm_pow_mul_norm_fourier_mul_fourierChar_le`): the phase of the Fourier
+integral then has derivative at least $`\|m\| / 2` in the direction $`-m / \|m\|`.
 
-A variant allows the directional derivative to change sign: for a family of phases `Φᵢ`,
-directions `‖wᵢ‖ ≤ 1` and scales `τᵢ > 0` with `|DΦᵢ(x) wᵢ| ≥ τᵢ` on the support of `ψ` and every
-derivative of `Φᵢ` of positive order `O(τᵢ)` there, `‖∫ ψ 𝐞(Φᵢ)‖ ≤ C_N τᵢ^(-N)` uniformly in `i`
-(`TauCeti.exists_norm_integral_mul_fourierChar_le_of_le_abs`). Here the integration by parts is
-against the reciprocal `(DΦᵢ · wᵢ)⁻¹` itself, whose derivatives are `O(τᵢ⁻¹)`
-(`TauCeti.exists_norm_iteratedFDeriv_inv_le_div`). It applies to the phases `⟪f x, ζ⟫ - ⟪x, ξ⟫`
-of a change of variables `f` in a Fourier integral: if `(Df(x))†` stays within `c / 2` of a linear
-map `B` on the support of `ψ`, the oscillatory integral decays faster than every power of
-`‖ξ‖ + ‖ζ‖` on the frequencies with `c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖`
-(`TauCeti.exists_norm_integral_mul_fourierChar_inner_sub_le`).
+A variant allows the directional derivative to change sign: for a family of phases $`\Phi_i`,
+directions $`\|w_i\| \le 1` and scales $`\tau_i > 0` with $`|D\Phi_i(x) w_i| \ge \tau_i` on the
+support of $`\psi` and every derivative of $`\Phi_i` of positive order $`O(\tau_i)` there,
+$`\|\int \psi \mathbf{e}(\Phi_i)\| \le C_N \tau_i^{-N}` uniformly in $`i`
+({forward}`TauCeti.exists_norm_integral_mul_fourierChar_le_of_le_abs`). Here the integration by
+parts is against the reciprocal $`(D\Phi_i \cdot w_i)^{-1}` itself, whose derivatives are
+$`O(\tau_i^{-1})` ({name}`TauCeti.exists_norm_iteratedFDeriv_inv_le_div`). It applies to the phases
+$`\langle f(x), \zeta\rangle - \langle x, \xi\rangle` of a change of variables $`f` in a Fourier
+integral: if $`(Df(x))^\dagger` stays within $`c / 2` of a linear map $`B` on the support of
+$`\psi`, the oscillatory integral decays faster than every power of $`\|\xi\| + \|\zeta\|` on the
+frequencies with $`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|`
+({forward}`TauCeti.exists_norm_integral_mul_fourierChar_inner_sub_le`).
 
 ## Main results
 
-* `TauCeti.exists_norm_integral_mul_fourierChar_le`: the non-stationary phase estimate.
-* `TauCeti.exists_norm_pow_mul_norm_fourier_mul_fourierChar_le`: rapid decay of the Fourier
+* {forward}`TauCeti.exists_norm_integral_mul_fourierChar_le`: the non-stationary phase estimate.
+* {forward}`TauCeti.exists_norm_pow_mul_norm_fourier_mul_fourierChar_le`: rapid decay of the Fourier
   transform of a cutoff with a nonlinear phase close to a linear one.
-* `TauCeti.exists_norm_integral_mul_fourierChar_le_of_le_abs`: the estimate uniformly over a family
-  of phases whose directional derivatives have size at least `τᵢ`, of either sign.
-* `TauCeti.exists_norm_integral_mul_fourierChar_inner_sub_le`: rapid decay in `‖ξ‖ + ‖ζ‖` of the
-  oscillatory integrals with phases `⟪f x, ζ⟫ - ⟪x, ξ⟫`, away from their stationary frequencies.
+* {forward}`TauCeti.exists_norm_integral_mul_fourierChar_le_of_le_abs`: the estimate uniformly over
+  a family of phases whose directional derivatives have size at least $`\tau_i`, of either sign.
+* {forward}`TauCeti.exists_norm_integral_mul_fourierChar_inner_sub_le`: rapid decay in
+  $`\|\xi\| + \|\zeta\|` of the oscillatory integrals with phases
+  $`\langle f(x), \zeta\rangle - \langle x, \xi\rangle`, away from their stationary frequencies.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 7.7.1.
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter VIII, §2.1.
@@ -92,8 +101,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A smooth function equal to `t ↦ t⁻¹` on `[1, ∞)`: the reciprocal of the smooth lower
-truncation between the levels `1 / 2` and `1`. -/
+/-- A smooth function equal to $`t \mapsto t^{-1}` on $`[1, \infty)`: the reciprocal of the smooth
+lower truncation between the levels $`1 / 2` and $`1`. -/
 private def smoothRecip (t : ℝ) : ℝ :=
   (smoothLowerTruncation (1 / 2) 1 t)⁻¹
 
@@ -104,8 +113,8 @@ private theorem contDiff_smoothRecip : ContDiff ℝ ∞ smoothRecip :=
 private theorem smoothRecip_of_one_le {t : ℝ} (ht : 1 ≤ t) : smoothRecip t = t⁻¹ := by
   rw [smoothRecip, smoothLowerTruncation_of_right_le (by norm_num) ht]
 
-/-- The amplitudes produced by integrating by parts against `𝐞(Φ)` in the direction `w`, with the
-multiplier `v`: `h₀ = f` and `h_(k+1) = ∂_w (h_k v)`. -/
+/-- The amplitudes produced by integrating by parts against $`\mathbf{e}(\Phi)` in the direction
+{lean}`w`, with the multiplier {lean}`v`: $`h_0 = f` and $`h_{k+1} = \partial_w (h_k v)`. -/
 private def ibpAmplitude (f v : E → ℂ) (w : E) : ℕ → E → ℂ
   | 0 => f
   | k + 1 => fun y ↦ fderiv ℝ (fun z ↦ ibpAmplitude f v w k z * v z) y w
@@ -128,8 +137,8 @@ private theorem tsupport_ibpAmplitude_subset (f v : E → ℂ) (w : E) (k : ℕ)
     refine ((tsupport_comp_subset (g := fun L : E →L[ℝ] ℂ ↦ L w) (by simp) _).trans
       (tsupport_fderiv_subset ℝ)).trans ((tsupport_mul_subset_left).trans ih)
 
-/-- One integration by parts: if `v ∂_w Φ = r` on the support of `f`, then
-`∫ h_k 𝐞(Φ) = -(2πir)⁻¹ ∫ h_(k+1) 𝐞(Φ)`. -/
+/-- One integration by parts: if $`v \partial_w \Phi = r` on the support of {lean}`f`, then
+$`\int h_k \mathbf{e}(\Phi) = -(2\pi i r)^{-1} \int h_{k+1} \mathbf{e}(\Phi)`. -/
 private theorem integral_ibpAmplitude_mul_fourierChar [MeasurableSpace E] [BorelSpace E]
     [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] {f v : E → ℂ}
     (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f) (hv : ContDiff ℝ ∞ v) {Φ : E → ℝ}
@@ -169,7 +178,7 @@ private theorem integral_ibpAmplitude_mul_fourierChar [MeasurableSpace E] [Borel
       ∫ y, (𝐞 (Φ y) : ℂ) * ibpAmplitude f v w (k + 1) y ∂μ by simp_rw [mul_comm], hL]
   field_simp
 
-/-- Iterating the integration by parts `k` times. -/
+/-- Iterating the integration by parts {lean}`k` times. -/
 private theorem integral_mul_fourierChar_eq_pow_mul [MeasurableSpace E] [BorelSpace E]
     [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure] {f v : E → ℂ}
     (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f) (hv : ContDiff ℝ ∞ v) {Φ : E → ℝ}
@@ -183,9 +192,9 @@ private theorem integral_mul_fourierChar_eq_pow_mul [MeasurableSpace E] [BorelSp
     rw [ih, integral_ibpAmplitude_mul_fourierChar hf hfc hv hΦ hr hvΦ k]
     ring
 
-/-- The derivatives of the amplitudes `h_k` of order at most `M - k` are bounded on the support
-of `f` by `(2 ^ M C_v) ^ k C_f`, if those of `f` and `v` of order at most `M` are bounded by `C_f`
-and `C_v` there and `‖w‖ ≤ 1`. -/
+/-- The derivatives of the amplitudes $`h_k` of order at most $`M - k` are bounded on the support of
+{lean}`f` by $`(2^M C_v)^k C_f`, if those of {lean}`f` and {lean}`v` of order at most {lean}`M` are
+bounded by $`C_f` and $`C_v` there and $`\|w\| \le 1`. -/
 private theorem norm_iteratedFDeriv_ibpAmplitude_le {f v : E → ℂ} (hf : ContDiff ℝ ∞ f)
     (hv : ContDiff ℝ ∞ v) {w : E} (hw : ‖w‖ ≤ 1) {M : ℕ} {Cf Cv : ℝ} (hCf : 0 ≤ Cf)
     (hCv : 0 ≤ Cv) (hfb : ∀ j ≤ M, ∀ y ∈ tsupport f, ‖iteratedFDeriv ℝ j f y‖ ≤ Cf)
@@ -239,9 +248,10 @@ private theorem norm_iteratedFDeriv_ibpAmplitude_le {f v : E → ℂ} (hf : Cont
           · omega
       _ = (2 ^ M * Cv) ^ (k + 1) * Cf := by ring
 
-/-- The derivatives of order at most `M` of `v = g ∘ a`, with `g` the smooth reciprocal, are
-bounded by `M! C_g D ^ M` at a point where `a ∈ [1, D]` and the derivatives of `a` of orders
-`1, …, M` are bounded by the powers of `D ≥ 1`, if those of `g` are bounded by `C_g` on `[1, D]`. -/
+/-- The derivatives of order at most {lean}`M` of $`v = g \circ a`, with $`g` the smooth reciprocal,
+are bounded by $`M! C_g D^M` at a point where $`a \in [1, D]` and the derivatives of {lean}`a` of
+orders $`1, \ldots, M` are bounded by the powers of $`D \ge 1`, if those of $`g` are bounded by
+$`C_g` on $`[1, D]`. -/
 private theorem norm_iteratedFDeriv_ofReal_smoothRecip_comp_le {a : E → ℝ} (ha : ContDiff ℝ ∞ a)
     {M : ℕ} {D Cg : ℝ} (hD : 1 ≤ D) (hCg : 0 ≤ Cg)
     (hg : ∀ i ≤ M, ∀ t ∈ Icc 1 D, ‖iteratedFDeriv ℝ i smoothRecip t‖ ≤ Cg) {y : E}
@@ -261,11 +271,12 @@ private theorem norm_iteratedFDeriv_ofReal_smoothRecip_comp_le {a : E → ℝ} (
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
 
-/-- **Non-stationary phase in a direction.** Let `f` be a smooth compactly supported function and
-`M : ℕ`, `D : ℝ`. There is a constant `C` such that for every smooth real phase `Φ`, every
-direction `w` with `‖w‖ ≤ 1` and every `r > 0`, if the derivative `∂_w Φ` lies in `[r, D r]` on the
-support of `f` and its derivatives of orders `1, …, M` are bounded by `D r` there, then
-`‖∫ f(y) 𝐞(Φ(y)) dμ‖ ≤ C / r ^ M`. -/
+/-- *Non-stationary phase in a direction.* Let {lean}`f` be a smooth compactly supported function
+and $`M : \mathbb{N}`, $`D : \mathbb{R}`. There is a constant $`C` such that for every smooth real
+phase $`\Phi`, every direction $`w` with $`\|w\| \le 1` and every $`r > 0`, if the derivative
+$`\partial_w \Phi` lies in $`[r, D r]` on the support of {lean}`f` and its derivatives of orders
+$`1, \ldots, M` are bounded by $`D r` there, then
+$`\|\int f(y) \mathbf{e}(\Phi(y))\, d\mu\| \le C / r^M`. -/
 theorem exists_norm_integral_mul_fourierChar_le (μ : Measure E) [μ.IsAddHaarMeasure]
     {f : E → ℂ} (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f) (M : ℕ) (D : ℝ) :
     ∃ C, ∀ Φ : E → ℝ, ContDiff ℝ ∞ Φ → ∀ w : E, ‖w‖ ≤ 1 → ∀ r : ℝ, 0 < r →
@@ -351,8 +362,8 @@ section InnerProductSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The derivatives of positive order of `z ↦ a - ⟪ξ, Dσ(z) w⟫` are bounded by
-`‖ξ‖ ‖D^(i+1) σ‖ ‖w‖`. -/
+/-- The derivatives of positive order of $`z \mapsto a - \langle \xi, D\sigma(z) w\rangle` are
+bounded by $`\|\xi\| \|D^{i+1} \sigma\| \|w\|`. -/
 private theorem norm_iteratedFDeriv_const_sub_inner_fderiv_le {σ : V → V} (hσ : ContDiff ℝ ∞ σ)
     (a : ℝ) (ξ w : V) {i : ℕ} (hi : i ≠ 0) (y : V) :
     ‖iteratedFDeriv ℝ i (fun z ↦ a - ⟪ξ, fderiv ℝ σ z w⟫) y‖ ≤
@@ -374,8 +385,8 @@ private theorem norm_iteratedFDeriv_const_sub_inner_fderiv_le {σ : V → V} (h�
         · exact (innerSL_apply_norm ℝ ξ).le
         · exact hσ.norm_iteratedFDeriv_fderiv_apply_le (by simp) w y
 
-/-- The phase `y ↦ ⟪Bᵀ ξ - m, y⟫ - ⟪ξ, σ y⟫` has derivative `‖m‖ + ⟪ξ, (B - Dσ(y)) w⟫` in the
-direction `w = -m / ‖m‖`. -/
+/-- The phase $`y \mapsto \langle B^T \xi - m, y\rangle - \langle \xi, \sigma(y)\rangle` has
+derivative $`\|m\| + \langle \xi, (B - D\sigma(y)) w\rangle` in the direction $`w = -m / \|m\|`. -/
 private theorem fderiv_phase_apply_neg_smul [FiniteDimensional ℝ V] {σ : V → V}
     (hσ : ContDiff ℝ ∞ σ) (B : V →L[ℝ] V) (ξ : V) {m : V} (hm : m ≠ 0) (y : V) :
     fderiv ℝ (fun y ↦ innerSL ℝ ((B†) ξ - m) y - innerSL ℝ ξ (σ y)) y (-(‖m‖⁻¹ • m)) =
@@ -392,8 +403,10 @@ private theorem fderiv_phase_apply_neg_smul [FiniteDimensional ℝ V] {σ : V �
   have hmm : ‖m‖⁻¹ * ‖m‖ ^ 2 = ‖m‖ := by field_simp
   linear_combination hmm
 
-/-- The Fourier transform at `m` of `y ↦ ψ(y) 𝐞(⟪y, Bᵀ ξ⟫ - ⟪σ y, ξ⟫)` is the oscillatory integral
-of `ψ` against the phase `y ↦ ⟪Bᵀ ξ - m, y⟫ - ⟪ξ, σ y⟫`. -/
+/-- The Fourier transform at {lean}`m` of
+$`y \mapsto \psi(y) \mathbf{e}(\langle y, B^T \xi\rangle - \langle \sigma(y), \xi\rangle)` is the
+oscillatory integral of {lean}`ψ` against the phase
+$`y \mapsto \langle B^T \xi - m, y\rangle - \langle \xi, \sigma(y)\rangle`. -/
 private theorem fourier_mul_fourierChar_eq_integral [FiniteDimensional ℝ V] [MeasurableSpace V]
     [BorelSpace V] (ψ : V → ℂ) (σ : V → V) (B : V →L[ℝ] V) (ξ m : V) :
     𝓕 (fun y ↦ ψ y * 𝐞 (⟪y, (B†) ξ⟫ - ⟪σ y, ξ⟫)) m =
@@ -406,11 +419,13 @@ private theorem fourier_mul_fourierChar_eq_integral [FiniteDimensional ℝ V] [M
   congr 3
   ring
 
-/-- **Decay of the Fourier transform of a cutoff with a nonlinear phase.** Let `ψ` be smooth with
-compact support and `σ` smooth with `‖Dσ(y) - B‖ ≤ ε` on the support of `ψ`. Then the Fourier
-transform at `m` of `y ↦ ψ(y) 𝐞(⟪y, Bᵀ ξ⟫ - ⟪σ y, ξ⟫)` decays faster than every power of `‖m‖`,
-uniformly in `ξ`, at the frequencies `m ≠ 0` with `2 ε ‖ξ‖ ≤ ‖m‖`. The phase of the Fourier
-integral has derivative at least `‖m‖ / 2` in the direction `-m / ‖m‖`. -/
+/-- *Decay of the Fourier transform of a cutoff with a nonlinear phase.* Let {lean}`ψ` be smooth
+with compact support and {lean}`σ` smooth with $`\|D\sigma(y) - B\| \le \varepsilon` on the support
+of {lean}`ψ`. Then the Fourier transform at $`m` of
+$`y \mapsto \psi(y) \mathbf{e}(\langle y, B^T \xi\rangle - \langle \sigma(y), \xi\rangle)` decays
+faster than every power of $`\|m\|`, uniformly in $`\xi`, at the frequencies $`m \ne 0` with
+$`2 \varepsilon \|\xi\| \le \|m\|`. The phase of the Fourier integral has derivative at least
+$`\|m\| / 2` in the direction $`-m / \|m\|`. -/
 theorem exists_norm_pow_mul_norm_fourier_mul_fourierChar_le [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] {ψ : V → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
     {σ : V → V} (hσ : ContDiff ℝ ∞ σ) (B : V →L[ℝ] V) {ε : ℝ} (hε : 0 < ε)
@@ -481,8 +496,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace NonstationaryPhase
 
-/-- The reciprocal of the derivative of the phase in the direction `w`, times an amplitude `u`
-supported where that derivative does not vanish, is smooth. -/
+/-- The reciprocal of the derivative of the phase in the direction {lean}`w`, times an amplitude
+{lean}`u` supported where that derivative does not vanish, is smooth. -/
 private theorem contDiff_inv_fderiv_apply_mul {u : E → ℂ} (hu : ContDiff ℝ ∞ u) {Φ : E → ℝ}
     (hΦ : ContDiff ℝ ∞ Φ) {w : E} (ha : ∀ x ∈ tsupport u, fderiv ℝ Φ x w ≠ 0) :
     ContDiff ℝ ∞ fun z ↦ ((fderiv ℝ Φ z w : ℝ) : ℂ)⁻¹ * u z := by
@@ -491,8 +506,8 @@ private theorem contDiff_inv_fderiv_apply_mul {u : E → ℂ} (hu : ContDiff ℝ
     (hac.contDiffOn.inv fun z hz ↦ hz) hu.contDiffOn
     (isOpen_ne_fun hac.continuous continuous_const) fun x hx ↦ by simpa using ha x hx
 
-/-- The amplitudes produced by integrating `k` times by parts in the direction `w` against the
-phase `𝐞 (Φ x)`, starting from `ψ`. -/
+/-- The amplitudes produced by integrating $`k` times by parts in the direction {lean}`w` against
+the phase $`\mathbf{e}(\Phi(x))`, starting from {lean}`ψ`. -/
 private noncomputable def amplitude (Φ : E → ℝ) (w : E) (ψ : E → ℂ) : ℕ → E → ℂ
   | 0 => ψ
   | k + 1 => fun x ↦ fderiv ℝ (fun z ↦ ((fderiv ℝ Φ z w : ℝ) : ℂ)⁻¹ * amplitude Φ w ψ k z) x w
@@ -510,9 +525,10 @@ private theorem contDiff_amplitude {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ) 
 
 variable {ι : Type*} {ψ : E → ℂ} {Φ : ι → E → ℝ} {w : ι → E} {τ : ι → ℝ}
 
-/-- Uniform bounds on the derivatives of the reciprocal of the phase derivative `DΦᵢ(x) wᵢ`: if it
-has size at least `τᵢ` on `K` and the derivatives of `Φᵢ` of positive order are `O(τᵢ)` on `K`, then
-the derivatives of its reciprocal are `O(τᵢ⁻¹)` on `K`. -/
+/-- Uniform bounds on the derivatives of the reciprocal of the phase derivative $`D\Phi_i(x) w_i`:
+if it has size at least $`\tau_i` on {lean}`K` and the derivatives of $`\Phi_i` of positive order
+are $`O(\tau_i)` on {lean}`K`, then the derivatives of its reciprocal are $`O(\tau_i^{-1})` on
+{lean}`K`. -/
 private theorem exists_norm_iteratedFDeriv_inv_fderiv_apply_le {K : Set E}
     (hΦ : ∀ i, ContDiff ℝ ∞ (Φ i)) (hw : ∀ i, ‖w i‖ ≤ 1) (hτ : ∀ i, 0 < τ i)
     (hlow : ∀ i, ∀ x ∈ K, τ i ≤ |fderiv ℝ (Φ i) x (w i)|)
@@ -538,7 +554,7 @@ private theorem exists_norm_iteratedFDeriv_inv_fderiv_apply_le {K : Set E}
   · rw [one_mul, norm_real, Real.norm_eq_abs]
     exact hlow i x hx
 
-/-- The phase derivative does not vanish where it is bounded below by a positive `τᵢ`. -/
+/-- The phase derivative does not vanish where it is bounded below by a positive $`\tau_i`. -/
 private theorem fderiv_apply_ne_zero_of_le_abs (hτ : ∀ i, 0 < τ i)
     (hlow : ∀ i, ∀ x ∈ tsupport ψ, τ i ≤ |fderiv ℝ (Φ i) x (w i)|) (i : ι) :
     ∀ x ∈ tsupport ψ, fderiv ℝ (Φ i) x (w i) ≠ 0 := fun x hx h ↦ by
@@ -546,7 +562,8 @@ private theorem fderiv_apply_ne_zero_of_le_abs (hτ : ∀ i, 0 < τ i)
   rw [h, abs_zero] at h'
   exact (hτ i).not_ge h'
 
-/-- Uniform bounds on the amplitudes: the derivatives of the `k`-th amplitude are `O(τᵢ⁻ᵏ)`. -/
+/-- Uniform bounds on the amplitudes: the derivatives of the {lean}`k`-th amplitude are
+$`O(\tau_i^{-k})`. -/
 private theorem exists_norm_iteratedFDeriv_amplitude_le (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ)
     (hΦ : ∀ i, ContDiff ℝ ∞ (Φ i)) (hw : ∀ i, ‖w i‖ ≤ 1) (hτ : ∀ i, 0 < τ i)
@@ -597,9 +614,9 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Meas
 
 namespace NonstationaryPhase
 
-/-- **One integration by parts in a direction `w`.** If the derivative `DΦ(x) w` of the phase does
-not vanish on the support of the amplitude `u`, then
-`∫ u 𝐞(Φ) = -(2πi)⁻¹ ∫ D((DΦ · w)⁻¹ u) w 𝐞(Φ)`. -/
+/-- *One integration by parts in a direction {lean}`w`.* If the derivative $`D\Phi(x) w` of the
+phase does not vanish on the support of the amplitude {lean}`u`, then
+$`\int u \mathbf{e}(\Phi) = -(2\pi i)^{-1} \int D((D\Phi \cdot w)^{-1} u) w \mathbf{e}(\Phi)`. -/
 private theorem integral_mul_fourierChar_eq {u : E → ℂ} (hu : ContDiff ℝ ∞ u)
     (huc : HasCompactSupport u) {Φ : E → ℝ} (hΦ : ContDiff ℝ ∞ Φ) {w : E}
     (ha : ∀ x ∈ tsupport u, fderiv ℝ Φ x w ≠ 0) :
@@ -642,8 +659,9 @@ private theorem integral_mul_fourierChar_eq {u : E → ℂ} (hu : ContDiff ℝ �
   have hc : (2 * π * I : ℂ) ≠ 0 := by simp [pi_ne_zero]
   rw [neg_mul, ← mul_neg, ← hibp, inv_mul_cancel_left₀ hc]
 
-/-- Integrating `k` times by parts: `∫ ψ 𝐞(Φ) = (-(2πi)⁻¹)ᵏ ∫ uₖ 𝐞(Φ)` for the `k`-th amplitude
-`uₖ`, as long as `DΦ(x) w` does not vanish on the support of `ψ`. -/
+/-- Integrating {lean}`k` times by parts:
+$`\int \psi \mathbf{e}(\Phi) = (-(2\pi i)^{-1})^k \int u_k \mathbf{e}(\Phi)` for the {lean}`k`-th
+amplitude $`u_k`, as long as $`D\Phi(x) w` does not vanish on the support of {lean}`ψ`. -/
 private theorem integral_mul_fourierChar_eq_pow_mul_amplitude {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) {Φ : E → ℝ} (hΦ : ContDiff ℝ ∞ Φ) {w : E}
     (ha : ∀ x ∈ tsupport ψ, fderiv ℝ Φ x w ≠ 0) (k : ℕ) :
@@ -661,17 +679,18 @@ private theorem integral_mul_fourierChar_eq_pow_mul_amplitude {ψ : E → ℂ} (
 end NonstationaryPhase
 
 open NonstationaryPhase in
-/-- **Non-stationary phase.** Let `ψ` be a smooth compactly supported amplitude on a
-finite-dimensional real normed space, and let `Φᵢ` be a family of smooth real phases, `wᵢ`
-directions with `‖wᵢ‖ ≤ 1` and `τᵢ > 0` scales such that on the support of `ψ` the derivative of
-`Φᵢ` in the direction `wᵢ` has size at least `τᵢ`, `|DΦᵢ(x) wᵢ| ≥ τᵢ`, while every derivative of
-`Φᵢ` of positive order is `O(τᵢ)`, uniformly in `i`. Then the oscillatory integrals decay faster
-than every power of `τᵢ`, uniformly in `i`:
+/-- *Non-stationary phase.* Let {lean}`ψ` be a smooth compactly supported amplitude on a
+finite-dimensional real normed space, and let $`\Phi_i` be a family of smooth real phases, $`w_i`
+directions with $`\|w_i\| \le 1` and $`\tau_i > 0` scales such that on the support of {lean}`ψ` the
+derivative of $`\Phi_i` in the direction $`w_i` has size at least $`\tau_i`,
+$`|D\Phi_i(x) w_i| \ge \tau_i`, while every derivative of $`\Phi_i` of positive order is
+$`O(\tau_i)`, uniformly in $`i`. Then the oscillatory integrals decay faster than every power of
+$`\tau_i`, uniformly in $`i`:
 
-`‖∫ ψ(x) 𝐞(Φᵢ(x)) dx‖ ≤ C_N τᵢ^(-N)`.
+$`\|\int \psi(x) \mathbf{e}(\Phi_i(x))\, dx\| \le C_N \tau_i^{-N}`.
 
-Only derivatives in the single direction `wᵢ` are integrated by parts, so no lower bound on the
-full gradient is needed beyond its component along `wᵢ`. -/
+Only derivatives in the single direction $`w_i` are integrated by parts, so no lower bound on the
+full gradient is needed beyond its component along $`w_i`. -/
 theorem exists_norm_integral_mul_fourierChar_le_of_le_abs {ι : Type*} {ψ : E → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) {Φ : ι → E → ℝ}
     (hΦ : ∀ i, ContDiff ℝ ∞ (Φ i)) {w : ι → E} (hw : ∀ i, ‖w i‖ ≤ 1) {τ : ι → ℝ} (hτ : ∀ i, 0 < τ i)
@@ -706,8 +725,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 namespace NonstationaryPhase
 
-/-- Where `(Df(x))†` is within `c / 2` of `B` and `c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖`, the derivative of
-the phase in the direction of `B ζ - ξ` is at least `c / 2 (‖ξ‖ + ‖ζ‖)`. -/
+/-- Where $`(Df(x))^\dagger` is within $`c / 2` of {lean}`B` and
+$`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|`, the derivative of the phase in the direction of
+{lean}`B ζ - ξ` is at least $`c / 2 (\|\xi\| + \|\zeta\|)`. -/
 private theorem le_inner_adjoint_sub {A : E →L[ℝ] F} {B : F →L[ℝ] E} {c : ℝ}
     (hAB : ‖A† - B‖ ≤ c / 2) {ξ : E} {ζ : F} (hξζ : c * (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖) :
     c / 2 * (‖ξ‖ + ‖ζ‖) ≤ ⟪‖B ζ - ξ‖⁻¹ • (B ζ - ξ), (A†) ζ - ξ⟫ := by
@@ -738,9 +758,10 @@ variable [MeasurableSpace E] [BorelSpace E]
 
 namespace NonstationaryPhase
 
-/-- The non-stationary phase estimate for the phases `⟪f x, ζ⟫ - ⟪x, ξ⟫` on the frequencies with
-`c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖` and `1 ≤ ‖ξ‖ + ‖ζ‖`, integrating by parts in the direction of
-`B ζ - ξ`. -/
+/-- The non-stationary phase estimate for the phases
+$`\langle f(x), \zeta\rangle - \langle x, \xi\rangle` on the frequencies with
+$`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|` and $`1 \le \|\xi\| + \|\zeta\|`, integrating by
+parts in the direction of $`B \zeta - \xi`. -/
 private theorem exists_norm_integral_mul_fourierChar_inner_sub_le_div {f : E → F}
     (hf : ContDiff ℝ ∞ f) {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
     {B : F →L[ℝ] E} {c : ℝ} (hc : 0 < c)
@@ -780,14 +801,17 @@ private theorem exists_norm_integral_mul_fourierChar_inner_sub_le_div {f : E →
 end NonstationaryPhase
 
 open NonstationaryPhase in
-/-- **Non-stationary phase for changes of variables in a Fourier integral.** Let `f` be smooth, `ψ`
-a smooth compactly supported amplitude, and `B` a linear map within `c / 2` of the transposes
-`(Df(x))†` of the derivatives of `f` on the support of `ψ`, for some `c > 0`. Then the oscillatory
-integral with phase `⟪f x, ζ⟫ - ⟪x, ξ⟫` decays faster than every power of `‖ξ‖ + ‖ζ‖` on the
-frequencies `(ξ, ζ)` with `c (‖ξ‖ + ‖ζ‖) ≤ ‖B ζ - ξ‖`, where its gradient `(Df(x))† ζ - ξ` stays
-away from zero:
+/-- *Non-stationary phase for changes of variables in a Fourier integral.* Let {lean}`f` be smooth,
+{lean}`ψ` a smooth compactly supported amplitude, and {lean}`B` a linear map within $`c / 2` of the
+transposes $`(Df(x))^\dagger` of the derivatives of {lean}`f` on the support of {lean}`ψ`, for some
+$`c > 0`. Then the oscillatory integral with phase
+$`\langle f(x), \zeta\rangle - \langle x, \xi\rangle` decays faster than every power of
+$`\|\xi\| + \|\zeta\|` on the frequencies $`(\xi, \zeta)` with
+$`c (\|\xi\| + \|\zeta\|) \le \|B \zeta - \xi\|`, where its gradient $`(Df(x))^\dagger \zeta - \xi`
+stays away from zero:
 
-`‖∫ ψ(x) 𝐞(⟪f x, ζ⟫ - ⟪x, ξ⟫) dx‖ ≤ C_N (1 + ‖ξ‖ + ‖ζ‖)^(-N)`. -/
+$`\|\int \psi(x) \mathbf{e}(\langle f(x), \zeta\rangle - \langle x, \xi\rangle)\, dx\| \le C_N (1 + \|\xi\| + \|\zeta\|)^{-N}`.
+-/
 theorem exists_norm_integral_mul_fourierChar_inner_sub_le {f : E → F} (hf : ContDiff ℝ ∞ f)
     {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) {B : F →L[ℝ] E} {c : ℝ}
     (hc : 0 < c) (hfB : ∀ x ∈ tsupport ψ, ‖(fderiv ℝ f x)† - B‖ ≤ c / 2) (N : ℕ) :

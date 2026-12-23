@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Analysis.Fourier.FourierTransform
 
+set_option doc.verso true
+
 /-!
 # Fourier transforms of zero-extended half-line functions
 
-The half-line integral of `f s * exp (2 i s x)` is Mathlib's real Fourier transform of the zero
-extension of `f` from `[0, ∞)` to `ℝ`, evaluated at frequency `-x / π`.
+The half-line integral of $`f(s) \exp(2 i s x)` is Mathlib's real Fourier transform of the zero
+extension of $`f` from $`[0, \infty)` to $`\mathbb{R}`, evaluated at frequency $`-x / \pi`.
 -/
 
 public section
@@ -21,8 +23,8 @@ open scoped FourierTransform
 
 namespace TauCeti
 
-/-- The half-line integral of `f s * exp (2 i s x)` is the Fourier transform of the zero
-extension of `f` at frequency `-x / π`. -/
+/-- The half-line integral of $`f(s) \exp(2 i s x)` is the Fourier transform of the zero
+extension of {lean}`f` at frequency $`-x / \pi`. -/
 theorem integral_Ioi_mul_exp_eq_fourier_indicator (f : ℝ → ℂ) (x : ℝ) :
     (∫ s in Ioi (0 : ℝ), f s * exp (2 * I * (s * x))) = 𝓕 ((Ici 0).indicator f) (-x / Real.pi) := by
   rw [Real.fourier_real_eq_integral_exp_smul, ← indicator_smul,

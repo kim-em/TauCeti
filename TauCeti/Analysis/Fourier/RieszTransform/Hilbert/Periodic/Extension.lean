@@ -8,22 +8,24 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Periodic.Basic
 public import TauCeti.Analysis.Fourier.PartialSum
 
+set_option doc.verso true
+
 /-!
 # Bounded periodic Hilbert transforms on Bochner Lp
 
-For `1 ≤ p < ∞`, a uniform periodic Hilbert bound on vector-valued trigonometric
-polynomials gives a unique bounded operator on all of Bochner `Lᵖ`, with the same bound.
-The operator multiplies Fourier coefficients by `-i sign(n)`, including zero at `n = 0`.
+For $`1 \le p < \infty`, a uniform periodic Hilbert bound on vector-valued trigonometric polynomials
+gives a unique bounded operator on all of Bochner $`L^p`, with the same bound. The operator
+multiplies Fourier coefficients by $`-i \operatorname{sign}(n)`, including zero at $`n = 0`.
 
 Existence of this operator is equivalent both to uniform boundedness of the symmetric
 Fourier partial sums and to their norm convergence for every input. Quantitatively, a
-Hilbert operator of norm `h` bounds every partial sum by `h + 1`, and a uniform partial-sum
-bound `K` gives a Hilbert operator of norm at most `2 * (K + 1)`. These statements do not
+Hilbert operator of norm $`h` bounds every partial sum by $`h + 1`, and a uniform partial-sum
+bound $`K` gives a Hilbert operator of norm at most $`2 \cdot (K + 1)`. These statements do not
 assume that the Banach fibre is UMD.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.4.
 -/
 
@@ -65,7 +67,7 @@ variable {T : ℝ} [Fact (0 < T)] {E : Type*}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- A periodic Hilbert bound on all finite Fourier polynomials extends uniquely to
-Bochner `Lᵖ`, keeping its constant and its Fourier-coefficient law. -/
+Bochner $`L^p`, keeping its constant and its Fourier-coefficient law. -/
 theorem exists_periodicHilbertTransform_of_bound (hp : p ≠ ∞) (C : ℝ≥0)
     (hbound : ∀ (s : Finset ℤ) (c : ℤ → E),
       eLpNorm (periodicHilbertSum (T := T) s c) p haarAddCircle ≤
@@ -84,7 +86,7 @@ theorem exists_periodicHilbertTransform_of_bound (hp : p ≠ ∞) (C : ℝ≥0)
     ContinuousLinearMap.id_apply] using hbound
 
 /-- Boundedness on finite Fourier polynomials is equivalent to existence of a bounded
-periodic Hilbert realization on all of Bochner `Lᵖ`. -/
+periodic Hilbert realization on all of Bochner $`L^p`. -/
 theorem exists_periodicHilbertTransform_iff_bound (hp : p ≠ ∞) :
     (∃ H : Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)),
       ∀ f n, AddCircle.fourierCoeff (H f) n =
@@ -100,8 +102,8 @@ theorem exists_periodicHilbertTransform_iff_bound (hp : p ≠ ∞) :
     obtain ⟨H, _, hH, _⟩ := exists_periodicHilbertTransform_of_bound hp C hC
     exact ⟨H, hH⟩
 
-/-- For finite input exponent, the bound `h + 1` for symmetric Fourier partial sums holds
-on all of Bochner `Lᵖ` when the periodic Hilbert transform has norm `h`. -/
+/-- For finite input exponent, the bound $`h + 1` for symmetric Fourier partial sums holds
+on all of Bochner $`L^p` when the periodic Hilbert transform has norm $`h`. -/
 theorem norm_fourierPartialSumCLM_le_of_periodicHilbert
     (hp : p ≠ ∞)
     (H : Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)))
@@ -114,8 +116,8 @@ theorem norm_fourierPartialSumCLM_le_of_periodicHilbert
     eLpNorm_sum_filter_fourier_smul_le_of_periodicHilbertSum_bound (Fact.out : 1 ≤ p)
       ((H.norm_le_iff_periodicHilbertSum hp hH ‖H‖₊).mp le_rfl) N s c
 
-/-- A common partial-sum bound `C` yields a periodic Hilbert transform of norm at most
-`2 * (C + 1)`. The realization is characterized on every Fourier coefficient. -/
+/-- A common partial-sum bound {lean}`C` yields a periodic Hilbert transform of norm at most
+$`2 \cdot (C + 1)`. The realization is characterized on every Fourier coefficient. -/
 theorem exists_periodicHilbertTransform_of_partialSum_bound (hp : p ≠ ∞) (C : ℝ≥0)
     (hC : ∀ N, ‖fourierPartialSumCLM (T := T) (E := E) p N‖ ≤ C) :
     ∃ H : Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)),
@@ -130,7 +132,7 @@ theorem exists_periodicHilbertTransform_of_partialSum_bound (hp : p ≠ ∞) (C 
   exact ⟨H, hnorm, hH⟩
 
 /-- A bounded periodic Hilbert transform exists exactly when the symmetric Fourier partial
-sums are uniformly bounded on Bochner `Lᵖ`, for finite input exponent. -/
+sums are uniformly bounded on Bochner $`L^p`, for finite input exponent. -/
 theorem exists_periodicHilbertTransform_iff_partialSum_bound (hp : p ≠ ∞) :
     (∃ H : Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)),
       ∀ f n, AddCircle.fourierCoeff (H f) n =
@@ -145,7 +147,7 @@ theorem exists_periodicHilbertTransform_iff_partialSum_bound (hp : p ≠ ∞) :
     exact ⟨H, hH⟩
 
 /-- A bounded periodic Hilbert transform exists exactly when symmetric Fourier partial sums
-converge in norm to every input in the Banach-valued `Lᵖ` space. -/
+converge in norm to every input in the Banach-valued $`L^p` space. -/
 theorem exists_periodicHilbertTransform_iff_tendsto_fourierPartialSumCLM (hp : p ≠ ∞) :
     (∃ H : Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)),
       ∀ f n, AddCircle.fourierCoeff (H f) n =

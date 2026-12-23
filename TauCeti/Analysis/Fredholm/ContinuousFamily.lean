@@ -10,45 +10,50 @@ public import Mathlib.Analysis.Convex.PathConnected
 public import TauCeti.Analysis.Fredholm.SmallPerturbation
 
 import TauCeti.Analysis.Fredholm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous families of Fredholm operators
 
 The Fredholm index is locally constant in a continuous family of Fredholm operators. Consequently,
 it is constant when the parameter space is preconnected, and in particular at the endpoints of a
-path of Fredholm operators, so it descends to the set of path components
-`ZerothHomotopy {T : E →L[K] F // T.IsFredholm}` (`ZerothHomotopy.fredholmIndex`). Between
+path of Fredholm operators, so it descends to the set of path components {name}`ZerothHomotopy` of
+the subtype of continuous linear maps satisfying {name}`ContinuousLinearMap.IsFredholm`
+({forward}`ZerothHomotopy.fredholmIndex`). Between
 finite-dimensional spaces over a path-connected complete nontrivially normed field, every operator
 is Fredholm and scalar interpolation makes the Fredholm locus path connected
-(`ContinuousLinearMap.instPathConnectedSpaceIsFredholmOfFiniteDimensional`).
+({forward}`ContinuousLinearMap.instPathConnectedSpaceIsFredholmOfFiniteDimensional`).
 
 This is the continuous-family form of stability under small perturbations: a family can change index
 only by leaving the Fredholm locus.
 
 The proofs use the operator-norm neighborhood on which
-`ContinuousLinearMap.IsFredholm.eventually_isFredholm_and_index_eq` makes the index constant,
+{name}`ContinuousLinearMap.IsFredholm.eventually_isFredholm_and_index_eq` makes the index constant,
 together with Mathlib's general API for locally constant functions on preconnected spaces.
 
 ## Main declarations
 
-* `Continuous.isLocallyConstant_index`: the index of a continuous Fredholm family is
+* {forward}`Continuous.isLocallyConstant_index`: the index of a continuous Fredholm family is
   locally constant.
-* `ContinuousOn.index_eq_of_isPreconnected`: two parameters in the same preconnected set
+* {forward}`ContinuousOn.index_eq_of_isPreconnected`: two parameters in the same preconnected set
   give operators of equal index.
-* `Continuous.index_eq_of_preconnectedSpace`: a continuous Fredholm family over a
+* {forward}`Continuous.index_eq_of_preconnectedSpace`: a continuous Fredholm family over a
   preconnected space has constant index.
-* `Path.index_eq`: the endpoints of a continuous Fredholm path have equal index.
-* `ContinuousLinearMap.index_eq_of_segment`: two operators joined by a Fredholm affine segment
-  have equal index.
-* `ContinuousLinearMap.bijective_of_surjective_of_segment`: a surjective operator joined to an
-  injective one by a Fredholm affine segment is bijective.
-* `ZerothHomotopy.fredholmIndex`: the Fredholm index descended to the path components of the
-  Fredholm locus.
-* `ContinuousLinearMap.instPathConnectedSpaceIsFredholmOfFiniteDimensional`: in finite dimensions
-  over a path-connected complete nontrivially normed field, the Fredholm locus is path connected.
+* {forward}`Path.index_eq`: the endpoints of a continuous Fredholm path have equal index.
+* {forward}`ContinuousLinearMap.index_eq_of_segment`: two operators joined by a Fredholm affine
+  segment have equal index.
+* {forward}`ContinuousLinearMap.bijective_of_surjective_of_segment`: a surjective operator joined to
+  an injective one by a Fredholm affine segment is bijective.
+* {forward}`ZerothHomotopy.fredholmIndex`: the Fredholm index descended to the path components of
+  the Fredholm locus.
+* {forward}`ContinuousLinearMap.instPathConnectedSpaceIsFredholmOfFiniteDimensional`: in finite
+  dimensions over a path-connected complete nontrivially normed field, the Fredholm locus is path
+  connected.
 
 The index convention and its perturbation stability follow McDuff--Salamon,
-*J-holomorphic Curves and Symplectic Topology*, Appendix A.1.
+_J-holomorphic Curves and Symplectic Topology_, Appendix A.1.
 -/
 
 public section
@@ -107,12 +112,12 @@ theorem _root_.ContinuousLinearMap.index_eq_of_segment
   apply Path.index_eq (Path.segment T S)
   simpa only [Path.segment_apply, AffineMap.lineMap_apply_module] using hFredholm
 
-/-- **Uniqueness along a Fredholm segment.** If every operator on the affine segment from `T` to
-`S` is Fredholm, `T` is injective and `S` is surjective, then `S` is bijective: the index is
-constant along the segment, the index `-dim coker T` of `T` is at most `0`, and the index
-`dim ker S` of `S` is at least `0`, so both vanish. In the method of continuity this passes
-uniqueness from `T` to `S` when only existence and a compact-error estimate, rather than a lower
-bound, are known along the segment. -/
+/-- *Uniqueness along a Fredholm segment.* If every operator on the affine segment from {lean}`T` to
+{lean}`S` is Fredholm, {lean}`T` is injective and {lean}`S` is surjective, then {lean}`S` is
+bijective: the index is constant along the segment, the index $`-\dim \operatorname{coker} T` of
+{lean}`T` is at most $`0`, and the index $`\dim \ker S` of {lean}`S` is at least $`0`, so both
+vanish. In the method of continuity this passes uniqueness from {lean}`T` to {lean}`S` when only
+existence and a compact-error estimate, rather than a lower bound, are known along the segment. -/
 theorem _root_.ContinuousLinearMap.bijective_of_surjective_of_segment
     [Module ℝ (E →L[K] F)] [ContinuousSMul ℝ (E →L[K] F)] {T S : E →L[K] F}
     (hFredholm : ∀ t : unitInterval,
@@ -138,8 +143,8 @@ noncomputable def ZerothHomotopy.fredholmIndex :
   ZerothHomotopy.lift (fun T ↦ T.val.index) fun _ _ γ ↦
     (γ.map continuous_subtypeVal).index_eq fun t ↦ (γ t).property
 
-/-- On the path component of a Fredholm operator `T`, `ZerothHomotopy.fredholmIndex` evaluates to
-`T.val.index`. -/
+/-- On the path component of a Fredholm operator {lean}`T`, {name}`ZerothHomotopy.fredholmIndex`
+evaluates to {lean}`T.val.index`. -/
 @[simp]
 theorem ZerothHomotopy.fredholmIndex_mk (T : {T : E →L[𝕜] F // T.IsFredholm}) :
     ZerothHomotopy.fredholmIndex (.mk T) = T.val.index :=
@@ -147,9 +152,9 @@ theorem ZerothHomotopy.fredholmIndex_mk (T : {T : E →L[𝕜] F // T.IsFredholm
 
 end ZerothHomotopy
 
-/-- Between finite-dimensional topological vector spaces over a path-connected complete
-nontrivially normed field (with Hausdorff target), every continuous linear map is Fredholm and
-interpolating along a scalar path from `0` to `1` in `𝕜` makes the Fredholm locus path connected. -/
+/-- Between finite-dimensional topological vector spaces over a path-connected complete nontrivially
+normed field (with Hausdorff target), every continuous linear map is Fredholm and interpolating
+along a scalar path from $`0` to $`1` in {lean}`𝕜` makes the Fredholm locus path connected. -/
 noncomputable instance ContinuousLinearMap.instPathConnectedSpaceIsFredholmOfFiniteDimensional
     {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [PathConnectedSpace 𝕜]
     [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]

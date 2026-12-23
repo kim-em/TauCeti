@@ -14,76 +14,89 @@ public import TauCeti.Topology.Homotopy.AddCircle
 import TauCeti.Analysis.Complex.ContinuousLog.AddCircle
 import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Winding number, continuous logarithms, and homotopy of nowhere-zero circle functions
 
-For a nowhere-zero continuous complex function `f : C(AddCircle T, ℂ)`, radial normalization gives
-a continuous map `f.normalizeToCircle hf : C(AddCircle T, Circle)` sending `x` to `f x / ‖f x‖`
-(`TauCeti/Topology/Circle/Normalize.lean`), and reading it as a loop along
-`AddCircle.ofUnitInterval T` via `ContinuousMap.toLoop` produces a closed loop
-`f.normalizedLoop hf` in `Circle`. Its topological degree (`Circle.degree`) is the **winding
-number** `f.windingNumber hf : ℤ` of `f` about the origin.
+For a nowhere-zero continuous complex function $`f : C(\operatorname{AddCircle}(T), \mathbb{C})`,
+radial normalization gives a continuous map {name}`ContinuousMap.normalizeToCircle` applied to $`f`
+and $`hf`, of type {forward_lean (ns := ContinuousMap)}`C(AddCircle T, Circle)` sending $`x` to
+$`f x / \|f x\|` ({module}`TauCeti.Topology.Circle.Normalize`), and reading it as a loop along
+{forward_lean}`AddCircle.ofUnitInterval T` via {name}`ContinuousMap.toLoop` produces a closed loop
+{forward}`ContinuousMap.normalizedLoop` of $`f` and $`hf` in {name}`Circle`. Its topological degree
+({name}`Circle.degree`) is the *winding number*
+$`\operatorname{windingNumber}(f, hf) \in \mathbb{Z}` of $`f` about the origin.
 
-By `TauCeti.exists_hasContinuousLogOn_div_fourier`
-(`TauCeti/Analysis/Complex/ContinuousLog/AddCircle.lean`), every nowhere-zero continuous `f`
-factors as `f x = fourier d x * Complex.exp (g x)` for some `d : ℤ` and `g : C(AddCircle T, ℂ)`.
-Because `Complex.exp (g x)` has continuous angle lift `t ↦ (g (t * T)).im` with equal endpoints and
-therefore winding number `0`, additivity of `windingNumber` and `windingNumber_fourier` identify `d`
-with `f.windingNumber hf`. Setting `k = 0` characterizes nowhere-zero circle functions admitting a
-continuous logarithm; damping `g` linearly to `0` deforms `f` through nowhere-zero functions to the
-pure Fourier mode `fourier k`, classifying homotopy classes in `C(AddCircle T, ℂ \ {0})` by their
-winding number.
+By {name}`TauCeti.exists_hasContinuousLogOn_div_fourier`
+({module}`TauCeti.Analysis.Complex.ContinuousLog.AddCircle`), every nowhere-zero continuous $`f`
+factors as $`f(x) = \operatorname{fourier}(d, x) \cdot \exp(g(x))` for some $`d : \mathbb{Z}` and
+$`g : C(\operatorname{AddCircle}(T), \mathbb{C})`. Because $`\exp(g(x))` has continuous angle lift
+$`t \mapsto \operatorname{Im}(g(t T))` with equal endpoints and therefore winding number $`0`,
+additivity of {forward (full := ContinuousMap.windingNumber)}`windingNumber` and
+{forward (full := ContinuousMap.windingNumber_fourier)}`windingNumber_fourier` identify $`d` with
+{forward}`ContinuousMap.windingNumber` of $`f` and $`hf`. Setting $`k = 0` characterizes
+nowhere-zero circle functions admitting a continuous logarithm; damping $`g` linearly to $`0`
+deforms $`f` through nowhere-zero functions to the pure Fourier mode {forward_lean}`fourier k`,
+classifying homotopy classes in $`C(\operatorname{AddCircle}(T), \mathbb{C} \setminus \{0\})` by
+their winding number.
 
 This representation also bridges the topological winding number with the contour winding integral
-`TauCeti.Contour.windingNumber`: when the unit-interval pullback of `f` is absolutely continuous on
-`[0, 1]`, damping the periodic exponent `g x - g 0` gives a fixed-endpoint path homotopy in
-`ℂ \ {0}` to `t ↦ f 0 * exp(2πikt)`, whose contour integral evaluates directly to `k`.
+{name}`TauCeti.Contour.windingNumber`: when the unit-interval pullback of $`f` is absolutely
+continuous on $`[0, 1]`, damping the periodic exponent $`g(x) - g(0)` gives a fixed-endpoint path
+homotopy in $`\mathbb{C} \setminus \{0\}` to $`t \mapsto f(0) \exp(2\pi i k t)`, whose contour
+integral evaluates directly to $`k`.
 
-Finally, if `f : C(AddCircle T, ℂ)` vanishes at some point `x₀`, Weierstrass density of Fourier
-polynomials together with factorization of the associated algebraic polynomial allows us to push the
-unit-circle root `fourier 1 x₀` slightly inside vs slightly outside the unit circle (while pushing
-all other unit-circle roots strictly inside), producing arbitrarily close nowhere-zero continuous
-functions of distinct winding numbers. Together with local constancy of the Fredholm index, this is
-the analytic core of the necessity half of the Gohberg–Krein Fredholm theorem for continuous
-Toeplitz symbols.
+Finally, if $`f : C(\operatorname{AddCircle}(T), \mathbb{C})` vanishes at some point $`x_0`,
+Weierstrass density of Fourier polynomials together with factorization of the associated algebraic
+polynomial allows us to push the unit-circle root {forward_lean}`fourier 1 x₀` slightly inside vs
+slightly outside the unit circle (while pushing all other unit-circle roots strictly inside),
+producing arbitrarily close nowhere-zero continuous functions of distinct winding numbers. Together
+with local constancy of the Fredholm index, this is the analytic core of the necessity half of the
+Gohberg–Krein Fredholm theorem for continuous Toeplitz symbols.
 
 ## Main definitions
 
-* `ContinuousMap.normalizedLoop`: the loop in `Circle` associated to `f : C(AddCircle T, ℂ)` with
-  `hf : ∀ x, f x ≠ 0`.
-* `ContinuousMap.windingNumber`: the integer winding number `Circle.degree (f.normalizedLoop hf)`.
+* {forward}`ContinuousMap.normalizedLoop`: the loop in {name}`Circle` associated to
+  $`f : C(\operatorname{AddCircle}(T), \mathbb{C})` with $`hf : \forall x,\ f(x) \ne 0`.
+* {forward}`ContinuousMap.windingNumber`: the integer winding number
+  {name}`Circle.degree` of {forward}`ContinuousMap.normalizedLoop` applied to $`f` and $`hf`.
 
 ## Main results
 
-* `ContinuousMap.windingNumber_mul`, `ContinuousMap.windingNumber_pow`,
-  `ContinuousMap.windingNumber_const`, `ContinuousMap.windingNumber_fourier`,
-  `ContinuousMap.windingNumber_fourier_sub_const_of_norm_lt_one`,
-  `ContinuousMap.windingNumber_fourier_sub_const_of_one_lt_norm`: algebraic rules and evaluations on
-  Fourier modes and shifted Fourier modes.
-* `ContinuousMap.windingNumber_eq_of_homotopy`, `ContinuousMap.windingNumber_eq_of_norm_sub_lt`:
-  homotopy invariance and Rouché stability of the winding number.
-* `ContinuousMap.exists_eq_fourier_mul_exp`: canonical factorization
-  `f x = fourier (f.windingNumber hf) x * Complex.exp (g x)` with `g : C(AddCircle T, ℂ)`.
-* `ContinuousMap.windingNumber_eq_zero_iff_exists_exp`: `f` admits a continuous logarithm on
-  `AddCircle T` if and only if `f.windingNumber hf = 0`.
-* `ContinuousMap.exists_homotopy_fourier`,
-  `ContinuousMap.windingNumber_eq_iff_exists_homotopy_fourier`: every nowhere-zero symbol is
-  homotopic through nowhere-zero symbols to `fourier k` with `k = f.windingNumber hf`, and `k` is
-  uniquely determined by this property.
-* `ContinuousMap.coe_windingNumber_eq_contour_windingNumber`,
-  `ContinuousMap.coe_windingNumber_eq_contour_windingNumber_unitAddCircle`: for absolutely
-  continuous pullbacks on `[0, 1]`, `(f.windingNumber hf : ℂ)` equals
-  `TauCeti.Contour.windingNumber` about `0`.
-* `ContinuousMap.exists_norm_sub_lt_windingNumber_ne`: if `f x₀ = 0`, every uniform neighborhood of
-  `f` contains two nowhere-zero continuous functions with distinct winding numbers.
+* {forward}`ContinuousMap.windingNumber_mul`, {forward}`ContinuousMap.windingNumber_pow`,
+  {forward}`ContinuousMap.windingNumber_const`, {forward}`ContinuousMap.windingNumber_fourier`,
+  {forward}`ContinuousMap.windingNumber_fourier_sub_const_of_norm_lt_one`,
+  {forward}`ContinuousMap.windingNumber_fourier_sub_const_of_one_lt_norm`: algebraic rules and
+  evaluations on Fourier modes and shifted Fourier modes.
+* {forward}`ContinuousMap.windingNumber_eq_of_homotopy`,
+  {forward}`ContinuousMap.windingNumber_eq_of_norm_sub_lt`: homotopy invariance and Rouché stability
+  of the winding number.
+* {forward}`ContinuousMap.exists_eq_fourier_mul_exp`: canonical factorization
+  $`f(x) = \operatorname{fourier}(\operatorname{windingNumber}(f, hf), x) \cdot \exp(g(x))` with
+  $`g : C(\operatorname{AddCircle}(T), \mathbb{C})`.
+* {forward}`ContinuousMap.windingNumber_eq_zero_iff_exists_exp`: $`f` admits a continuous logarithm
+  on $`\operatorname{AddCircle}(T)` if and only if {forward}`ContinuousMap.windingNumber` of $`f`
+  and $`hf` equals $`0`.
+* {forward}`ContinuousMap.exists_homotopy_fourier`,
+  {forward}`ContinuousMap.windingNumber_eq_iff_exists_homotopy_fourier`: every nowhere-zero symbol
+  is homotopic through nowhere-zero symbols to {forward_lean}`fourier k` with
+  $`k = \operatorname{windingNumber}(f, hf)`, and $`k` is uniquely determined by this property.
+* {forward}`ContinuousMap.coe_windingNumber_eq_contour_windingNumber`,
+  {forward}`ContinuousMap.coe_windingNumber_eq_contour_windingNumber_unitAddCircle`: for absolutely
+  continuous pullbacks on $`[0, 1]`, $`\operatorname{windingNumber}(f, hf) \in \mathbb{C}` equals
+  {name}`TauCeti.Contour.windingNumber` about $`0`.
+* {forward}`ContinuousMap.exists_norm_sub_lt_windingNumber_ne`: if $`f x_0 = 0`, every uniform
+  neighborhood of $`f` contains two nowhere-zero continuous functions with distinct winding numbers.
 
 ## References
 
 * I. C. Gohberg and M. G. Krein, *Systems of integral equations on a half line with kernels
   depending on the difference of arguments*, Amer. Math. Soc. Transl. (2) 14 (1960), 217–287.
-* R. G. Douglas, *Banach Algebra Techniques in Operator Theory*, second edition, Chapter 7.
-* A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators*, second edition, §2.
+* R. G. Douglas, _Banach Algebra Techniques in Operator Theory_, second edition, Chapter 7.
+* A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_, second edition, §2.
 -/
 
 public section
@@ -99,24 +112,24 @@ section Winding
 
 variable {T : ℝ}
 
-/-- Pulling `f.normalizeToCircle hf` back along `AddCircle.ofUnitInterval T` gives a closed loop
-in `Circle` based at `f.normalizeToCircle hf 0`. -/
+/-- Pulling {lean}`f.normalizeToCircle hf` back along {lean}`AddCircle.ofUnitInterval T` gives a
+closed loop in {name}`Circle` based at {lean}`f.normalizeToCircle hf 0`. -/
 def normalizedLoop (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) :
     Path (f.normalizeToCircle hf 0) (f.normalizeToCircle hf 0) :=
   (f.normalizeToCircle hf).toLoop
 
-/-- Evaluation of `f.normalizedLoop hf` at `t ∈ [0, 1]`. -/
+/-- Evaluation of {lean}`f.normalizedLoop hf` at $`t \in [0, 1]`. -/
 @[simp]
 theorem normalizedLoop_apply (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) (t : I) :
     f.normalizedLoop hf t = f.normalizeToCircle hf (((t : ℝ) * T : ℝ) : AddCircle T) := by
   simp [normalizedLoop]
 
-/-- The **winding number** of a nowhere-zero continuous circle function `f : C(AddCircle T, ℂ)`
-about `0`, defined as `Circle.degree (f.normalizedLoop hf)`. -/
+/-- The *winding number* of a nowhere-zero continuous circle function {lean}`f : C(AddCircle T, ℂ)`
+about $`0`, defined as {lean}`Circle.degree (f.normalizedLoop hf)`. -/
 def windingNumber (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) : ℤ :=
   Circle.degree (f.normalizedLoop hf)
 
-/-- Defining formula for `ContinuousMap.windingNumber`. -/
+/-- Defining formula for {name}`ContinuousMap.windingNumber`. -/
 theorem windingNumber_def (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) :
     f.windingNumber hf = Circle.degree (f.normalizedLoop hf) :=
   (rfl)
@@ -136,7 +149,7 @@ theorem windingNumber_congr {f g : C(AddCircle T, ℂ)} (hf : ∀ x, f x ≠ 0) 
     apply Circle.ext
     simp [hfg x]
 
-/-- A nonzero constant circle function has winding number `0`. -/
+/-- A nonzero constant circle function has winding number $`0`. -/
 theorem windingNumber_const {c : ℂ} (hc : c ≠ 0)
     (hf : ∀ x : AddCircle T, ContinuousMap.const (AddCircle T) c x ≠ 0 := fun _ => hc) :
     (ContinuousMap.const (AddCircle T) c).windingNumber hf = 0 := by
@@ -145,7 +158,7 @@ theorem windingNumber_const {c : ℂ} (hc : c ≠ 0)
   apply Circle.ext
   simp [x₀, coe_normalizeToCircle_apply]
 
-/-- The constant function `1` has winding number `0`. -/
+/-- The constant function $`1` has winding number $`0`. -/
 @[simp]
 theorem windingNumber_one
     (hf : ∀ x : AddCircle T, (1 : C(AddCircle T, ℂ)) x ≠ 0 := fun _ => one_ne_zero) :
@@ -168,7 +181,7 @@ theorem windingNumber_smul {c : ℂ} (hc : c ≠ 0) (f : C(AddCircle T, ℂ)) (h
   exact (windingNumber_congr hcf (fun x => mul_ne_zero (hc' x) (hf x)) fun _ => rfl).trans
     ((windingNumber_mul _ _ hc' hf).trans (by rw [windingNumber_const hc, zero_add]))
 
-/-- The winding number of the `n`-th pointwise power is `n` times the winding number. -/
+/-- The winding number of the {lean}`n`-th pointwise power is {lean}`n` times the winding number. -/
 theorem windingNumber_pow (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) (n : ℕ)
     (hfn : ∀ x, (f ^ n) x ≠ 0 := fun x => pow_ne_zero n (hf x)) :
     (f ^ n).windingNumber hfn = n * f.windingNumber hf := by
@@ -183,7 +196,7 @@ theorem windingNumber_pow (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) (n :
     push_cast
     ring
 
-/-- **Homotopy invariance of the winding number.** Two nowhere-zero continuous circle functions
+/-- *Homotopy invariance of the winding number.* Two nowhere-zero continuous circle functions
 joined by a continuous homotopy through nowhere-zero functions have the same winding number. -/
 theorem windingNumber_eq_of_homotopy {f g : C(AddCircle T, ℂ)}
     (hf : ∀ x, f x ≠ 0) (hg : ∀ x, g x ≠ 0) (H : C(I × AddCircle T, ℂ))
@@ -199,8 +212,8 @@ theorem windingNumber_eq_of_homotopy {f g : C(AddCircle T, ℂ)}
     simp [F, h1]
   · simp [F, AddCircle.coe_period]
 
-/-- **Rouché stability of the winding number.** If `‖g x - f x‖ < ‖f x‖` at every point of the
-circle, then `g` is nowhere zero and has the same winding number as `f`. -/
+/-- *Rouché stability of the winding number.* If $`\|g x - f x\| < \|f x\|` at every point of the
+circle, then {lean}`g` is nowhere zero and has the same winding number as {lean}`f`. -/
 theorem windingNumber_eq_of_norm_sub_lt {f g : C(AddCircle T, ℂ)}
     (hf : ∀ x, f x ≠ 0) (hfg : ∀ x, ‖g x - f x‖ < ‖f x‖)
     (hg : ∀ x, g x ≠ 0 := fun x hx => by simpa [hx] using (hfg x).ne) :
@@ -213,7 +226,8 @@ theorem windingNumber_eq_of_norm_sub_lt {f g : C(AddCircle T, ℂ)}
     (fun t => by simp only [normalizedLoop_apply, coe_normalizeToCircle_apply])
     (fun t => hfg _)
 
-/-- The `k`-th Fourier monomial `x ↦ exp(2πikx / T)` has winding number `k`. -/
+/-- The {lean}`k`-th Fourier monomial $`x \mapsto \exp(2\pi i k x / T)` has winding number
+{lean}`k`. -/
 @[simp]
 theorem windingNumber_fourier [hT : Fact (0 < T)] (k : ℤ)
     (hf : ∀ x : AddCircle T, AddCircle.fourier k x ≠ 0 := fourier_apply_ne_zero k) :
@@ -228,8 +242,8 @@ theorem windingNumber_fourier [hT : Fact (0 < T)] (k : ℤ)
   push_cast
   field_simp
 
-/-- Subtracting a constant `w` with `‖w‖ < 1` from `fourier k` leaves its winding number equal to
-`k`. -/
+/-- Subtracting a constant {lean}`w` with $`\|w\| < 1` from {lean}`AddCircle.fourier k` leaves its
+winding number equal to {lean}`k`. -/
 theorem windingNumber_fourier_sub_const_of_norm_lt_one [Fact (0 < T)] (k : ℤ) {w : ℂ}
     (hw : ‖w‖ < 1)
     (hf : ∀ x : AddCircle T,
@@ -243,7 +257,8 @@ theorem windingNumber_fourier_sub_const_of_norm_lt_one [Fact (0 < T)] (k : ℤ) 
     simpa using hw
   rw [windingNumber_eq_of_norm_sub_lt (fourier_apply_ne_zero k) hlt, windingNumber_fourier]
 
-/-- Subtracting a constant `w` with `1 < ‖w‖` from `fourier k` produces winding number `0`. -/
+/-- Subtracting a constant {lean}`w` with $`1 < \|w\|` from {lean}`AddCircle.fourier k` produces
+winding number $`0`. -/
 theorem windingNumber_fourier_sub_const_of_one_lt_norm (k : ℤ) {w : ℂ} (hw : 1 < ‖w‖)
     (hf : ∀ x : AddCircle T,
         (AddCircle.fourier (T := T) k - ContinuousMap.const (AddCircle T) w) x ≠ 0 :=
@@ -273,9 +288,10 @@ private theorem windingNumber_eq_zero_of_forall_eq_exp {f g : C(AddCircle T, ℂ
   rw [Circle.coe_exp, normalizedLoop_apply, coe_normalizeToCircle_apply, hx, Complex.norm_exp,
     hre_im, mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr (Real.exp_ne_zero _))]
 
-/-- **Canonical exponential factorization of a nowhere-zero circle function.** Every nowhere-zero
-continuous `f : C(AddCircle T, ℂ)` factors as `f x = fourier (f.windingNumber hf) x * exp(g x)`
-for some continuous `g : C(AddCircle T, ℂ)`. -/
+/-- *Canonical exponential factorization of a nowhere-zero circle function.* Every nowhere-zero
+continuous {lean}`f : C(AddCircle T, ℂ)` factors as
+$`f(x) = \operatorname{fourier}(\operatorname{windingNumber}(f, hf), x) \cdot \exp(g(x))` for some
+continuous $`g : C(\operatorname{AddCircle}(T), \mathbb{C})`. -/
 theorem exists_eq_fourier_mul_exp [Fact (0 < T)] (f : C(AddCircle T, ℂ))
     (hf : ∀ x, f x ≠ 0) :
     ∃ g : C(AddCircle T, ℂ), ∀ x,
@@ -298,8 +314,8 @@ theorem exists_eq_fourier_mul_exp [Fact (0 < T)] (f : C(AddCircle T, ℂ))
       windingNumber_eq_zero_of_forall_eq_exp heg (fun _ => rfl), add_zero]
   exact ⟨g, fun x => hd_eq ▸ hfg x⟩
 
-/-- **Continuous logarithm criterion.** A nowhere-zero continuous circle function has winding
-number `0` if and only if it is the exponential of a continuous complex function on the circle. -/
+/-- *Continuous logarithm criterion.* A nowhere-zero continuous circle function has winding
+number $`0` if and only if it is the exponential of a continuous complex function on the circle. -/
 theorem windingNumber_eq_zero_iff_exists_exp [Fact (0 < T)] (f : C(AddCircle T, ℂ))
     (hf : ∀ x, f x ≠ 0) :
     f.windingNumber hf = 0 ↔ ∃ g : C(AddCircle T, ℂ), ∀ x, f x = Complex.exp (g x) := by
@@ -310,8 +326,8 @@ theorem windingNumber_eq_zero_iff_exists_exp [Fact (0 < T)] (f : C(AddCircle T, 
   · rintro ⟨g, hg⟩
     exact windingNumber_eq_zero_of_forall_eq_exp hf hg
 
-/-- Every nowhere-zero continuous circle function `f` is continuously homotopic through
-nowhere-zero functions to the Fourier monomial `fourier (f.windingNumber hf)`. -/
+/-- Every nowhere-zero continuous circle function {lean}`f` is continuously homotopic through
+nowhere-zero functions to the Fourier monomial {lean}`AddCircle.fourier (f.windingNumber hf)`. -/
 theorem exists_homotopy_fourier [Fact (0 < T)] (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0) :
     ∃ H : C(I × AddCircle T, ℂ),
       (∀ p, H p ≠ 0) ∧ (∀ x, H (0, x) = f x) ∧
@@ -324,9 +340,9 @@ theorem exists_homotopy_fourier [Fact (0 < T)] (f : C(AddCircle T, ℂ)) (hf : �
   · simpa using (hg x).symm
   · simp
 
-/-- **Hopf classification of nowhere-zero circle functions.** A nowhere-zero continuous circle
-function has winding number `k` if and only if it is homotopic through nowhere-zero continuous
-functions to `fourier k`. -/
+/-- *Hopf classification of nowhere-zero circle functions.* A nowhere-zero continuous circle
+function has winding number {lean}`k` if and only if it is homotopic through nowhere-zero continuous
+functions to {lean}`AddCircle.fourier k`. -/
 theorem windingNumber_eq_iff_exists_homotopy_fourier [Fact (0 < T)] (f : C(AddCircle T, ℂ))
     (hf : ∀ x, f x ≠ 0) (k : ℤ) :
     f.windingNumber hf = k ↔
@@ -342,10 +358,10 @@ end Winding
 
 section ContourComparison
 
-/-- **Equality of topological and contour winding numbers on `AddCircle T`.** For a nowhere-zero
-continuous function `f : C(AddCircle T, ℂ)` whose unit-interval pullback
-`t ↦ f (((t * T : ℝ) : AddCircle T))` is absolutely continuous on `[0, 1]`, the integer winding
-number `f.windingNumber hf` equals the contour winding integral about `0`. -/
+/-- *Equality of topological and contour winding numbers on {lean}`AddCircle T`.* For a nowhere-zero
+continuous function {lean}`f : C(AddCircle T, ℂ)` whose unit-interval pullback
+{lean}`fun t : ℝ => f (((t * T : ℝ) : AddCircle T))` is absolutely continuous on $`[0, 1]`, the
+integer winding number {lean}`f.windingNumber hf` equals the contour winding integral about $`0`. -/
 theorem coe_windingNumber_eq_contour_windingNumber {T : ℝ} [hT : Fact (0 < T)]
     (f : C(AddCircle T, ℂ)) (hf : ∀ x, f x ≠ 0)
     (hac : AbsolutelyContinuousOnInterval (fun t : ℝ => f (((t * T : ℝ) : AddCircle T))) 0 1) :
@@ -402,10 +418,11 @@ theorem coe_windingNumber_eq_contour_windingNumber {T : ℝ} [hT : Fact (0 < T)]
     ← TauCeti.Contour.windingNumber_congr_curve (hq_eq.mono uIoo_subset_uIcc_self)]
   exact (TauCeti.Contour.windingNumber_const_mul_exp (hf 0) k).symm
 
-/-- **Equality of topological and contour winding numbers on `UnitAddCircle`.** For a nowhere-zero
-continuous symbol `f : C(UnitAddCircle, ℂ)` whose pullback `t ↦ f (t : UnitAddCircle)` is
-absolutely continuous on `[0, 1]`, `(f.windingNumber hf : ℂ)` equals the contour winding integral
-`TauCeti.Contour.windingNumber (fun t : ℝ => f (t : UnitAddCircle)) 0 1 0`. -/
+/-- *Equality of topological and contour winding numbers on {name}`UnitAddCircle`.* For a
+nowhere-zero continuous symbol {lean}`f : C(UnitAddCircle, ℂ)` whose pullback
+{lean}`fun t : ℝ => f (t : UnitAddCircle)` is absolutely continuous on $`[0, 1]`,
+{lean}`(f.windingNumber hf : ℂ)` equals the contour winding integral
+{lean}`TauCeti.Contour.windingNumber (fun t : ℝ => f (t : UnitAddCircle)) 0 1 0`. -/
 theorem coe_windingNumber_eq_contour_windingNumber_unitAddCircle (f : C(UnitAddCircle, ℂ))
     (hf : ∀ x, f x ≠ 0)
     (hac : AbsolutelyContinuousOnInterval (fun t : ℝ => f (t : UnitAddCircle)) 0 1) :
@@ -420,8 +437,9 @@ section ZeroPerturbation
 
 variable {T : ℝ}
 
-/-- Degenerate zero-perturbation step: if `‖f‖ < η < ε`, small nonzero scalar multiples of
-`fourier 1` and `fourier 0` lie within `ε` of `f` and have winding numbers `1 ≠ 0`. -/
+/-- Degenerate zero-perturbation step: if $`\|f\| < \eta < \varepsilon`, small nonzero scalar
+multiples of {lean}`AddCircle.fourier 1` and {lean}`AddCircle.fourier 0` lie within {lean}`ε` of
+{lean}`f` and have winding numbers $`1 \ne 0`. -/
 private theorem exists_norm_sub_lt_windingNumber_ne_of_norm_lt [Fact (0 < T)]
     {f : C(AddCircle T, ℂ)} {η ε : ℝ} (hf : ‖f‖ < η) (hηε : η < ε) :
     ∃ (g₁ g₂ : C(AddCircle T, ℂ)) (hg₁ : ∀ x, g₁ x ≠ 0) (hg₂ : ∀ x, g₂ x ≠ 0),
@@ -446,12 +464,13 @@ private theorem exists_norm_sub_lt_windingNumber_ne_of_norm_lt [Fact (0 < T)]
     fun x => mul_ne_zero hc (fourier_apply_ne_zero 0 x), hbound 1, hbound 0, ?_⟩
   simp [windingNumber_smul hc]
 
-/-- Scales unit-circle roots radially by `1 - δ` while leaving off-circle roots fixed. -/
+/-- Scales unit-circle roots radially by $`1 - \delta` while leaving off-circle roots fixed. -/
 private def pushUnitCircleRoot (r : ℂ) (δ : ℝ) : ℂ :=
   if ‖r‖ = 1 then ((1 - δ : ℝ) : ℂ) * r else r
 
-/-- Product of the deformed linear Fourier factors `fourier 1 - const (pushUnitCircleRoot r δ)`
-over a multiset of roots `M`. -/
+/-- Product of the deformed linear Fourier factors
+$`\operatorname{fourier}(1) - \operatorname{const}(\operatorname{pushUnitCircleRoot}(r, \delta))`
+over a multiset of roots {lean}`M`. -/
 private def pushedRootsProd (M : Multiset ℂ) (δ : ℝ) : C(AddCircle T, ℂ) :=
   (M.map fun r => AddCircle.fourier 1 - ContinuousMap.const (AddCircle T) (pushUnitCircleRoot r
       δ)).prod
@@ -488,8 +507,9 @@ private theorem pushedRootsProd_apply_ne_zero (M : Multiset ℂ) {δ : ℝ} (hδ
     linarith
   · exact hr hnorm_eq.symm
 
-/-- Continuous one-parameter root-deformation family pushing a distinguished root `z₀` to
-`(1 + s * δ) * z₀` while pushing every unit-circle root in `M` inward to `(1 - δ) * r`. -/
+/-- Continuous one-parameter root-deformation family pushing a distinguished root {lean}`z₀` to
+$`(1 + s \cdot \delta) \cdot z_0` while pushing every unit-circle root in {lean}`M` inward to
+$`(1 - \delta) \cdot r`. -/
 private def rootPushFamily (c z₀ : ℂ) (N : ℕ) (M : Multiset ℂ) (s δ : ℝ) : C(AddCircle T, ℂ) :=
   (AddCircle.fourier 1 - ContinuousMap.const (AddCircle T) (((1 + s * δ : ℝ) : ℂ) * z₀)) *
     (ContinuousMap.const (AddCircle T) c * AddCircle.fourier (-N) * pushedRootsProd M δ)
@@ -512,10 +532,11 @@ private theorem rootPushFamily_apply_ne_zero {c z₀ : ℂ} (hc : c ≠ 0) (hz�
       Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hpos] at h
   exact mul_ne_zero hs hδ0.ne' (by linarith)
 
-/-- Root-pushing perturbation step: if `q x = fourier (-N) x * P.eval (fourier 1 x)` with `P ≠ 0`
-and `q x₀ = 0`, pushing `z₀ = fourier 1 x₀` slightly inside vs slightly outside the unit circle
-(while pushing every other unit-circle root of `P` inside) yields nowhere-zero approximations
-within `η` of `q` whose winding numbers differ by `1`. -/
+/-- Root-pushing perturbation step: if
+{lean}`∀ x, q x = AddCircle.fourier (-N) x * P.eval (AddCircle.fourier 1 x)` with $`P \ne 0` and
+{lean}`q x₀ = 0`, pushing {forward_lean}`z₀ = fourier 1 x₀` slightly inside vs slightly outside the
+unit circle (while pushing every other unit-circle root of {lean}`P` inside) yields nowhere-zero
+approximations within {lean}`η` of {lean}`q` whose winding numbers differ by $`1`. -/
 private theorem exists_norm_sub_lt_windingNumber_ne_of_eq_fourier_mul_eval [Fact (0 < T)]
     {q : C(AddCircle T, ℂ)} {N : ℕ} {P : Polynomial ℂ} (hP0 : P ≠ 0)
     (hP : ∀ x, q x = AddCircle.fourier (-N) x * P.eval (AddCircle.fourier 1 x))
@@ -577,9 +598,9 @@ private theorem exists_norm_sub_lt_windingNumber_ne_of_eq_fourier_mul_eval [Fact
     windingNumber_fourier_sub_const_of_one_lt_norm 1 hw₂]
   omega
 
-/-- **Instability of winding at a zero.** Every continuous function `f : C(AddCircle T, ℂ)` that
-vanishes at some point `x₀` can be uniformly approximated within any `ε > 0` by two nowhere-zero
-continuous functions of distinct winding numbers. -/
+/-- *Instability of winding at a zero.* Every continuous function {lean}`f : C(AddCircle T, ℂ)` that
+vanishes at some point {lean}`x₀` can be uniformly approximated within any $`\varepsilon > 0` by two
+nowhere-zero continuous functions of distinct winding numbers. -/
 theorem exists_norm_sub_lt_windingNumber_ne [Fact (0 < T)] (f : C(AddCircle T, ℂ))
     {x₀ : AddCircle T} (hx₀ : f x₀ = 0) {ε : ℝ} (hε : 0 < ε) :
     ∃ (g₁ g₂ : C(AddCircle T, ℂ)) (hg₁ : ∀ x, g₁ x ≠ 0) (hg₂ : ∀ x, g₂ x ≠ 0),

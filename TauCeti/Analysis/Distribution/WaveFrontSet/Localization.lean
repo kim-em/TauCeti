@@ -16,114 +16,128 @@ import TauCeti.Analysis.Distribution.TestFunction.FourierAtom
 import TauCeti.Analysis.Distribution.TestFunction.Frechet
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of the wave front set
 
-The definition of microlocal smoothness of a distribution `T` at `(x, ξ)` asks for *one* cutoff `φ`
-with `φ x ≠ 0` whose localized Fourier transform `η ↦ T (φ e_η)` decays rapidly in an open cone
-around `ξ`. This file shows that the choice of cutoff does not matter near `x`: multiplying `φ` by
-a smooth function keeps rapid decay, at the price of shrinking the cone (Hörmander I,
-Lemma 8.1.1). Consequently the wave front set of a sum lies in the union of the wave front sets,
-multiplication by a smooth function `g` does not enlarge the wave front set and leaves it unchanged
-where `g ≠ 0` (for the inclusion, `g` need only be smooth on `Ω`), and the wave front set of the
-restriction of a distribution to an open subset is the part of its wave front set lying over that
-subset. In particular the wave front set over an
-open set depends only on the restriction to it.
+The definition of microlocal smoothness of a distribution $`T` at $`(x, \xi)` asks for _one_ cutoff
+$`\varphi` with $`\varphi x \ne 0` whose localized Fourier transform
+$`\eta \mapsto T(\varphi e_{\eta})` decays rapidly in an open cone around $`\xi`. This file shows
+that the choice of cutoff does not matter near $`x`: multiplying $`\varphi` by a smooth function
+keeps rapid decay, at the price of shrinking the cone (Hörmander I, Lemma 8.1.1). Consequently the
+wave front set of a sum lies in the union of the wave front sets, multiplication by a smooth
+function $`g` does not enlarge the wave front set and leaves it unchanged where $`g \ne 0` (for the
+inclusion, $`g` need only be smooth on $`\Omega`), and the wave front set of the restriction of a
+distribution to an open subset is the part of its wave front set lying over that subset. In
+particular the wave front set over an open set depends only on the restriction to it.
 
-The proof expands the multiplier in a Fourier series. If `ψ = φ g` with `g` smooth, choose a compact
-set `K` around the support of `φ` and a full lattice `L` none of whose nonzero translates of `K`
-meet `K`. On `K`, the function `g` (times a cutoff) is the sum, in the topology of smooth functions
-supported in `K`, of its Fourier series along the dual lattice `L^∨`, with rapidly decreasing
-coefficients `a_m` (`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`). Pairing with `T`
-turns this into the discrete convolution formula
+The proof expands the multiplier in a Fourier series. If $`\psi = \varphi g` with $`g` smooth,
+choose a compact set $`K` around the support of $`\varphi` and a full lattice $`L` none of whose
+nonzero translates of $`K` meet $`K`. On $`K`, the function $`g` (times a cutoff) is the sum, in the
+topology of smooth functions supported in $`K`, of its Fourier series along the dual lattice
+$`L^\vee`, with rapidly decreasing coefficients $`a_m`
+({name}`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate`). Pairing with $`T` turns this into the
+discrete convolution formula
 
-`T (ψ e_η) = ∑ m : L^∨, a_m T (φ e_(η - m))`
+$`T(\psi e_{\eta}) = \sum_{m \in L^\vee} a_m T(\varphi e_{\eta - m})`
 
-(`Distribution.exists_hasSum_localFourier_of_eq_mul`). The localized Fourier transform grows at
-most polynomially (`Distribution.exists_norm_localFourier_le`). For `η` in a smaller cone `Γ'`,
-the terms with `‖m‖ ≤ c ‖η‖` evaluate the transform of `φ T` inside the original cone `Γ`, where it
-decays rapidly, and the remaining terms are controlled by the rapid decay of `a_m`.
+({forward}`Distribution.exists_hasSum_localFourier_of_eq_mul`). The localized Fourier transform
+grows at most polynomially ({forward}`Distribution.exists_norm_localFourier_le`). For $`\eta` in a
+smaller cone $`\Gamma'`, the terms with $`\|m\| \le c \|\eta\|` evaluate the transform of
+$`\varphi T` inside the original cone $`\Gamma`, where it decays rapidly, and the remaining terms
+are controlled by the rapid decay of $`a_m`.
 
 ## Main results
 
-* `Distribution.localFourier_eq_complexPairing_modulate`,
-  `Distribution.localFourier_eq_complexPairing_mul_modulate`: the localized Fourier transform as
-  the pairing with a modulated test function; `Distribution.hasSum_mul_localFourier_neg` pairs
-  `T` with a convergent series of modulated cutoffs termwise.
-* `Distribution.exists_norm_localFourier_le`: the localized Fourier transform of a distribution
-  grows at most polynomially, with a degree and a constant that are uniform over the cutoffs
-  supported in a fixed compact set with bounded derivatives
-  (`Distribution.exists_forall_norm_localFourier_le`), and also over a set of distributions
-  bounded at every test function (`Distribution.exists_norm_localFourier_le_of_bddAbove`,
-  `Distribution.exists_forall_norm_localFourier_le_of_bddAbove`, by the Banach–Steinhaus
+* {forward}`Distribution.localFourier_eq_complexPairing_modulate`,
+  {forward}`Distribution.localFourier_eq_complexPairing_mul_modulate`: the localized Fourier
+  transform as the pairing with a modulated test function;
+  {forward}`Distribution.hasSum_mul_localFourier_neg` pairs $`T` with a convergent series of
+  modulated cutoffs termwise.
+* {forward}`Distribution.exists_norm_localFourier_le`: the localized Fourier transform of a
+  distribution grows at most polynomially, with a degree and a constant that are uniform over the
+  cutoffs supported in a fixed compact set with bounded derivatives
+  ({forward}`Distribution.exists_forall_norm_localFourier_le`), and also over a set of distributions
+  bounded at every test function ({forward}`Distribution.exists_norm_localFourier_le_of_bddAbove`,
+  {forward}`Distribution.exists_forall_norm_localFourier_le_of_bddAbove`, by the Banach–Steinhaus
   theorem); it is moreover Lipschitz with a polynomially growing constant
-  (`Distribution.exists_norm_localFourier_sub_le`).
-* `Distribution.exists_forall_hasSum_localFourier_of_eq_mul`,
-  `Distribution.exists_hasSum_localFourier_of_eq_mul`: the localized Fourier transform with
-  cutoff `φ g` is a superposition of translates of the one with cutoff `φ`, whose coefficients
-  are the Fourier coefficients `κ 𝓕 (χ g) (m)` of `g` cut off near the support of `φ`, rapidly
-  decreasing in `m`, with the same lattice, constant `κ` and cutoff `χ` for every `g`;
-  `Distribution.hasSum_localFourier_ofSupportedIn` is the same formula for a cutoff `φ` supported
-  in a compact set `K` and a fixed cutoff `χ` equal to one on its support, with the explicit
-  Fourier coefficients of `φ`.
-* `Distribution.hasSum_fourier_mul_localFourier`,
-  `Distribution.hasSum_fourier_ofReal_mul_localFourier`: at the frequency `0`, the pairing of `T`
-  with a test function `φ` as the lattice series
-  `T φ = ∑ m, (covolume L)⁻¹ 𝓕 φ (m) T.localFourier χ (-m)`;
-  `Distribution.hasSum_fourier_add_mul_localFourier` is the same series for `φ e_η`,
-  `T (φ e_η) = ∑ m, (covolume L)⁻¹ 𝓕 φ (m + η) T.localFourier χ (-m)`, whose frequencies `-m`
-  do not depend on `η`.
-* `Distribution.exists_one_add_norm_pow_mul_norm_localFourier_le_of_eq_mul`: decay of each order
-  of the localized Fourier transform on a set `Γ` survives multiplication of the cutoff by a smooth
-  function, on any set `Γ'` whose conic neighbourhoods `closedBall η (c ‖η‖)` lie in `Γ`.
-* `Distribution.IsMicrolocallySmoothAt.exists_nhds_cone`: at a point of microlocal smoothness
-  there are a neighbourhood `U` of `x` and an open cone `Γ` around `ξ` such that every cutoff
-  supported in `U` has localized Fourier transform rapidly decreasing on `Γ`;
-  `IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le`
-  makes the decay uniform over the cutoffs supported in `U` with bounded derivatives of some order,
+  ({forward}`Distribution.exists_norm_localFourier_sub_le`).
+* {forward}`Distribution.exists_forall_hasSum_localFourier_of_eq_mul`,
+  {forward}`Distribution.exists_hasSum_localFourier_of_eq_mul`: the localized Fourier transform with
+  cutoff $`\varphi g` is a superposition of translates of the one with cutoff $`\varphi`, whose
+  coefficients are the Fourier coefficients $`\kappa \mathcal{F}(\chi g)(m)` of $`g` cut off near
+  the support of $`\varphi`, rapidly decreasing in $`m`, with the same lattice, constant $`\kappa`
+  and cutoff $`\chi` for every $`g`; {forward}`Distribution.hasSum_localFourier_ofSupportedIn` is
+  the same formula for a cutoff $`\varphi` supported in a compact set $`K` and a fixed cutoff
+  $`\chi` equal to one on its support, with the explicit Fourier coefficients of $`\varphi`.
+* {forward}`Distribution.hasSum_fourier_mul_localFourier`,
+  {forward}`Distribution.hasSum_fourier_ofReal_mul_localFourier`: at the frequency $`0`, the pairing
+  of $`T` with a test function $`\varphi` as the lattice series
+  $`T(\varphi) = \sum_m \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(m) \operatorname{localFourier}(T, \chi, -m)`;
+  {forward}`Distribution.hasSum_fourier_add_mul_localFourier` is the same series for
+  $`\varphi e_{\eta}`,
+  $`T(\varphi e_{\eta}) = \sum_m \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(m + \eta) \operatorname{localFourier}(T, \chi, -m)`,
+  whose frequencies $`-m` do not depend on $`\eta`.
+* {forward}`Distribution.exists_one_add_norm_pow_mul_norm_localFourier_le_of_eq_mul`: decay of each
+  order of the localized Fourier transform on a set $`\Gamma` survives multiplication of the cutoff
+  by a smooth function, on any set $`\Gamma'` whose conic neighbourhoods
+  $`\operatorname{closedBall}(\eta, c \|\eta\|)` lie in $`\Gamma`.
+* {forward}`Distribution.IsMicrolocallySmoothAt.exists_nhds_cone`: at a point of microlocal
+  smoothness there are a neighbourhood $`U` of $`x` and an open cone $`\Gamma` around $`\xi` such
+  that every cutoff supported in $`U` has localized Fourier transform rapidly decreasing on
+  $`\Gamma`;
+  {forward (full := Distribution.IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le)}`IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le`
+  makes the decay uniform over the cutoffs supported in $`U` with bounded derivatives of some order,
   so that it applies to cutoffs depending on the frequency;
-  `Distribution.exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le` does so
-  for finitely many distributions on one neighbourhood and one cone.
-* `Distribution.exists_isOpen_cone_forall_decay_of_isCompact`: the same holds uniformly over a
-  compact set `K` of points of microlocal smoothness: there is an open `W ⊇ K` such that it holds
-  for every cutoff supported in `W ∪ (dsupport T)ᶜ`, that is, whose support meets the support of
-  `T` only inside `W`;
-  `exists_isOpen_cone_forall_one_add_norm_pow_mul_norm_localFourier_le_of_isCompact` makes the
-  decay uniform over the cutoffs supported in `K` with bounded derivatives of some order, and
-  `Distribution.exists_isOpen_cone_forall_decay_of_isClosed_cone` makes the cone contain all the
-  nonzero directions of a closed cone at which `T` is microlocally smooth over `K`.
-* `Distribution.exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint`: rapid decay
-  of a localized Fourier transform on a closed cone of directions avoiding the wave front set over
-  the support of the cutoff.
-* `Distribution.IsMicrolocallySmoothAt.add`, `Distribution.IsMicrolocallySmoothAt.sum`,
-  `Distribution.waveFrontSet_add_subset`, `Distribution.waveFrontSet_sub_subset`,
-  `Distribution.waveFrontSet_sum_subset`: the wave front set of a sum lies in the union of the
-  wave front sets.
-* `Distribution.IsMicrolocallySmoothAt.re`: the real part of a distribution is microlocally
-  smooth at `(x, ξ)` if the distribution is microlocally smooth at `(x, ξ)` and at `(x, -ξ)`.
-* `Distribution.IsMicrolocallySmoothAt.smulLeftCLM`,
-  `Distribution.isMicrolocallySmoothAt_smulLeftCLM_iff`,
-  `Distribution.waveFrontSet_smulLeftCLM_subset`, `Distribution.mem_waveFrontSet_smulLeftCLM_iff`:
-  the wave front set of a smooth multiple `g T` lies in that of `T` over `tsupport g`, with
-  equality at the points where `g ≠ 0`, and everywhere when `g` vanishes nowhere over `WF(T)`
-  (`Distribution.waveFrontSet_smulLeftCLM_of_forall_mem_ne_zero`), for instance nowhere on `Ω`
-  (`Distribution.waveFrontSet_smulLeftCLM_of_ne_zero`).
-* `Distribution.IsMicrolocallySmoothAt.smulLeftCLMOfContDiffOn`,
-  `Distribution.waveFrontSet_smulLeftCLMOfContDiffOn_subset`: the same inclusion for a multiplier
-  `g` that is smooth on `Ω` only.
-* `Distribution.isMicrolocallySmoothAt_restrictCLM_iff`, `Distribution.waveFrontSet_restrictCLM`:
-  for an open subset `Ω' ≤ Ω`, `WF(T|_{Ω'}) = WF(T) ∩ (Ω' × E)`.
-* `Distribution.waveFrontSet_inter_eq_of_restrictCLM_eq`: distributions with the same restriction
-  to an open set have the same wave front set over it;
-  `Distribution.mem_waveFrontSet_iff_of_isVanishingOn_sub` is the same statement over one point,
-  for distributions whose difference vanishes on an open neighbourhood of it.
+  {forward}`Distribution.exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le`
+  does so for finitely many distributions on one neighbourhood and one cone.
+* {forward}`Distribution.exists_isOpen_cone_forall_decay_of_isCompact`: the same holds uniformly
+  over a compact set $`K` of points of microlocal smoothness: there is an open $`W \supseteq K` such
+  that it holds for every cutoff supported in $`W \cup (\operatorname{dsupport}(T))^c`, that is,
+  whose support meets the support of $`T` only inside $`W`;
+  {forward (full := Distribution.exists_isOpen_cone_forall_one_add_norm_pow_mul_norm_localFourier_le_of_isCompact)}`exists_isOpen_cone_forall_one_add_norm_pow_mul_norm_localFourier_le_of_isCompact`
+  makes the decay uniform over the cutoffs supported in $`K` with bounded derivatives of some order,
+  and {forward}`Distribution.exists_isOpen_cone_forall_decay_of_isClosed_cone` makes the cone
+  contain all the nonzero directions of a closed cone at which $`T` is microlocally smooth over
+  $`K`.
+* {forward}`Distribution.exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint`: rapid
+  decay of a localized Fourier transform on a closed cone of directions avoiding the wave front set
+  over the support of the cutoff.
+* {forward}`Distribution.IsMicrolocallySmoothAt.add`,
+  {forward}`Distribution.IsMicrolocallySmoothAt.sum`,
+  {forward}`Distribution.waveFrontSet_add_subset`, {forward}`Distribution.waveFrontSet_sub_subset`,
+  {forward}`Distribution.waveFrontSet_sum_subset`: the wave front set of a sum lies in the union of
+  the wave front sets.
+* {forward}`Distribution.IsMicrolocallySmoothAt.re`: the real part of a distribution is microlocally
+  smooth at $`(x, \xi)` if the distribution is microlocally smooth at $`(x, \xi)` and at
+  $`(x, -\xi)`.
+* {forward}`Distribution.IsMicrolocallySmoothAt.smulLeftCLM`,
+  {forward}`Distribution.isMicrolocallySmoothAt_smulLeftCLM_iff`,
+  {forward}`Distribution.waveFrontSet_smulLeftCLM_subset`,
+  {forward}`Distribution.mem_waveFrontSet_smulLeftCLM_iff`: the wave front set of a smooth multiple
+  $`g T` lies in that of $`T` over $`\operatorname{tsupport}(g)`, with equality at the points where
+  $`g \ne 0`, and everywhere when $`g` vanishes nowhere over $`\operatorname{WF}(T)`
+  ({forward}`Distribution.waveFrontSet_smulLeftCLM_of_forall_mem_ne_zero`), for instance nowhere on
+  $`\Omega` ({forward}`Distribution.waveFrontSet_smulLeftCLM_of_ne_zero`).
+* {forward}`Distribution.IsMicrolocallySmoothAt.smulLeftCLMOfContDiffOn`,
+  {forward}`Distribution.waveFrontSet_smulLeftCLMOfContDiffOn_subset`: the same inclusion for a
+  multiplier $`g` that is smooth on $`\Omega` only.
+* {forward}`Distribution.isMicrolocallySmoothAt_restrictCLM_iff`,
+  {forward}`Distribution.waveFrontSet_restrictCLM`: for an open subset $`\Omega' \le \Omega`,
+  $`\operatorname{WF}(T|_{\Omega'}) = \operatorname{WF}(T) \cap (\Omega' \times E)`.
+* {forward}`Distribution.waveFrontSet_inter_eq_of_restrictCLM_eq`: distributions with the same
+  restriction to an open set have the same wave front set over it;
+  {forward}`Distribution.mem_waveFrontSet_iff_of_isVanishingOn_sub` is the same statement over one
+  point, for distributions whose difference vanishes on an open neighbourhood of it.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Lemma 8.1.1 and §8.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, Lecture I, §7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, Lecture I, §7.
 -/
 
 public section
@@ -139,8 +153,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Opens E}
 
 omit [FiniteDimensional ℝ E] in
-/-- The localized Fourier transform of `T` with cutoff `φ` at `η` pairs `T` with the modulation by
-`-η` of any test function `f` supported in a compact set `K ⊆ Ω` that agrees with `φ`. -/
+/-- The localized Fourier transform of {lean}`T` with cutoff {lean}`φ` at {lean}`η` pairs {lean}`T`
+with the modulation by $`-\eta` of any test function {lean}`f` supported in a compact set
+$`K \subseteq \Omega` that agrees with {lean}`φ`. -/
 theorem localFourier_eq_complexPairing_modulate (T : 𝓓'(Ω, ℂ)) {φ : 𝓓(Ω, ℂ)} {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) {f : 𝓓_{K}(E, ℂ)} (hf : ∀ x, f x = φ x) (η : E) :
     T.localFourier φ η = T.complexPairing (ofSupportedIn hKΩ (f.modulate (-η))) := by
@@ -152,9 +167,10 @@ theorem localFourier_eq_complexPairing_modulate (T : 𝓓'(Ω, ℂ)) {φ : 𝓓(
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- **The pairing with a series of modulated cutoffs.** If the series `∑ m, c m • χ e_{w m}` of
-modulations of the cutoff `χ` converges in `𝓓_{tsupport χ}`, then the pairing of `T` with it is
-the series `∑ m, c m T.localFourier χ (-w m)`. -/
+/-- *The pairing with a series of modulated cutoffs.* If the series
+$`\sum_m c(m) \cdot \chi e_{w(m)}` of modulations of the cutoff {lean}`χ` converges in
+$`\mathcal{D}_{\operatorname{tsupport}(\chi)}`, then the pairing of {lean}`T` with it is the series
+{lean}`∑' m, c m * T.localFourier χ (-w m)`. -/
 theorem hasSum_mul_localFourier_neg (T : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℂ)) {ι : Type*} {c : ι → ℂ}
     {w : ι → E} (hc : Summable fun m ↦ c m • χ.toSupportedInTSupport.modulate (w m)) :
     HasSum (fun m ↦ c m * T.localFourier χ (-w m)) (T.complexPairing
@@ -170,9 +186,9 @@ theorem hasSum_mul_localFourier_neg (T : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℂ)) {�
   exact (T.complexPairing.comp (ofSupportedInCLM ℂ χ.tsupport_subset)).hasSum hc.hasSum
 
 omit [FiniteDimensional ℝ E] in
-/-- If the cutoff `ψ` is `φ f` with `f` a test function supported in a compact set `K ⊆ Ω`, the
-localized Fourier transform of `T` with cutoff `ψ` at `η` pairs `T` with `φ` times the modulation
-of `f` by `-η`. -/
+/-- If the cutoff {lean}`ψ` is $`\varphi f` with {lean}`f` a test function supported in a compact
+set $`K \subseteq \Omega`, the localized Fourier transform of {lean}`T` with cutoff {lean}`ψ` at
+{lean}`η` pairs {lean}`T` with {lean}`φ` times the modulation of {lean}`f` by $`-\eta`. -/
 theorem localFourier_eq_complexPairing_mul_modulate (T : 𝓓'(Ω, ℂ)) {φ ψ : 𝓓(Ω, ℂ)}
     {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω) {f : 𝓓_{K}(E, ℂ)} (hψ : ∀ x, ψ x = φ x * f x)
     (η : E) :
@@ -189,12 +205,13 @@ theorem localFourier_eq_complexPairing_mul_modulate (T : 𝓓'(Ω, ℂ)) {φ ψ 
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- **Polynomial growth of the localized Fourier transform, uniformly in the cutoff and over a
-pointwise bounded set of distributions.** Let `B` be a set of complex distributions whose values at
-every real test function are bounded, and `K ⊆ Ω` compact. There are a degree `k` and a constant
-`C` such that for every `T ∈ B` and every complex test function `φ` supported in `K` whose
-derivatives of order at most `k` are bounded by `M`, the localized Fourier transform
-`η ↦ T (φ e_η)` is bounded by `C M (1 + ‖η‖) ^ k`. -/
+/-- *Polynomial growth of the localized Fourier transform, uniformly in the cutoff and over a
+pointwise bounded set of distributions.* Let {lean}`B` be a set of complex distributions whose
+values at every real test function are bounded, and $`K \subseteq \Omega` compact. There are a
+degree $`k` and a constant $`C` such that for every $`T \in B` and every complex test function
+$`\varphi` supported in {lean}`K` whose derivatives of order at most $`k` are bounded by $`M`, the
+localized Fourier transform $`\eta \mapsto T(\varphi e_{\eta})` is bounded by
+$`C M (1 + \|\eta\|)^k`. -/
 theorem exists_forall_norm_localFourier_le_of_bddAbove {B : Set 𝓓'(Ω, ℂ)}
     (hB : ∀ φ : 𝓓(Ω, ℝ), BddAbove ((fun T : 𝓓'(Ω, ℂ) ↦ ‖T φ‖) '' B)) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) :
@@ -222,11 +239,11 @@ theorem exists_forall_norm_localFourier_le_of_bddAbove {B : Set 𝓓'(Ω, ℂ)}
         exact le_max_left _ _
 
 omit [FiniteDimensional ℝ E] in
-/-- **Polynomial growth of the localized Fourier transform, uniformly in the cutoff.** For a
-complex distribution `T` and a compact set `K ⊆ Ω` there are a degree `k` and a constant `C` such
-that for every complex test function `φ` supported in `K` whose derivatives of order at most `k`
-are bounded by `B`, the localized Fourier transform `η ↦ T (φ e_η)` is bounded by
-`C B (1 + ‖η‖) ^ k`. -/
+/-- *Polynomial growth of the localized Fourier transform, uniformly in the cutoff.* For a complex
+distribution {lean}`T` and a compact set $`K \subseteq \Omega` there are a degree $`k` and a
+constant $`C` such that for every complex test function $`\varphi` supported in {lean}`K` whose
+derivatives of order at most $`k` are bounded by $`B`, the localized Fourier transform
+$`\eta \mapsto T(\varphi e_{\eta})` is bounded by $`C B (1 + \|\eta\|)^k`. -/
 theorem exists_forall_norm_localFourier_le (T : 𝓓'(Ω, ℂ)) {K : Compacts E}
     (hKΩ : (K : Set E) ⊆ Ω) :
     ∃ (k : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ φ : 𝓓(Ω, ℂ), tsupport φ ⊆ K → ∀ B : ℝ,
@@ -237,11 +254,11 @@ theorem exists_forall_norm_localFourier_le (T : 𝓓'(Ω, ℂ)) {K : Compacts E}
   exact ⟨k, C, hC, h T rfl⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **Polynomial growth of the localized Fourier transform, uniformly over a pointwise bounded set
-of distributions.** Let `B` be a set of complex distributions whose values at every real test
-function are bounded. For a complex test function `φ`, the localized Fourier transforms
-`η ↦ T (φ e_η)`, `T ∈ B`, are bounded by `C (1 + ‖η‖) ^ k` for some `C` and `k` independent of
-`T`. -/
+/-- *Polynomial growth of the localized Fourier transform, uniformly over a pointwise bounded set of
+distributions.* Let {lean}`B` be a set of complex distributions whose values at every real test
+function are bounded. For a complex test function {lean}`φ`, the localized Fourier transforms
+$`\eta \mapsto T(\varphi e_{\eta})`, $`T \in B`, are bounded by $`C (1 + \|\eta\|)^k` for some $`C`
+and $`k` independent of $`T`. -/
 theorem exists_norm_localFourier_le_of_bddAbove {B : Set 𝓓'(Ω, ℂ)}
     (hB : ∀ φ : 𝓓(Ω, ℝ), BddAbove ((fun T : 𝓓'(Ω, ℂ) ↦ ‖T φ‖) '' B)) (φ : 𝓓(Ω, ℂ)) :
     ∃ (C : ℝ) (k : ℕ), ∀ T ∈ B, ∀ η, ‖T.localFourier φ η‖ ≤ C * (1 + ‖η‖) ^ k := by
@@ -259,18 +276,20 @@ theorem exists_norm_localFourier_le_of_bddAbove {B : Set 𝓓'(Ω, ℂ)}
     (Finset.mem_Iic.2 hi) φK)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Polynomial growth of the localized Fourier transform.** For a complex distribution `T` and a
-complex test function `φ`, the localized Fourier transform `η ↦ T (φ e_η)` is bounded by
-`C (1 + ‖η‖) ^ k` for some `C` and `k`. -/
+/-- *Polynomial growth of the localized Fourier transform.* For a complex distribution {lean}`T` and
+a complex test function {lean}`φ`, the localized Fourier transform
+$`\eta \mapsto T(\varphi e_{\eta})` is bounded by $`C (1 + \|\eta\|)^k` for some $`C` and $`k`. -/
 theorem exists_norm_localFourier_le (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     ∃ (C : ℝ) (k : ℕ), ∀ η, ‖T.localFourier φ η‖ ≤ C * (1 + ‖η‖) ^ k := by
   obtain ⟨C, k, h⟩ := exists_norm_localFourier_le_of_bddAbove (B := {T}) (fun φ ↦ by simp) φ
   exact ⟨C, k, h T rfl⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Leibniz's rule for the derivatives of `(1 - e_θ) f`, where `e_θ = fourierAtom θ`: if the
-derivatives of `f` of order at most `i` at `x` are bounded by `S`, and `‖θ‖ ≤ 1`, the derivative
-of order `i` of `(1 - e_θ) f` at `x` is at most `2π (1 + 2π) ^ i (1 + ‖x‖) S ‖θ‖`. -/
+/-- Leibniz's rule for the derivatives of $`(1 - e_{\theta}) f`, where
+$`e_{\theta} = \operatorname{fourierAtom}(\theta)`: if the derivatives of {lean}`f` of order at most
+{lean}`i` at {lean}`x` are bounded by {lean}`S`, and $`\|\theta\| \le 1`, the derivative of order
+{lean}`i` of $`(1 - e_{\theta}) f` at {lean}`x` is at most
+$`2\pi (1 + 2\pi)^i (1 + \|x\|) S \|\theta\|`. -/
 private theorem norm_iteratedFDeriv_one_sub_fourierAtom_mul_le {f : E → ℂ}
     (hf : ContDiff ℝ ∞ f) {θ : E} (hθ : ‖θ‖ ≤ 1) (x : E) {i : ℕ} {S : ℝ}
     (hS : ∀ m ≤ i, ‖iteratedFDeriv ℝ m f x‖ ≤ S) :
@@ -296,11 +315,12 @@ private theorem norm_iteratedFDeriv_one_sub_fourierAtom_mul_le {f : E → ℂ}
         ring
 
 omit [FiniteDimensional ℝ E] in
-/-- **The localized Fourier transform is Lipschitz with polynomially growing constant.** For a
-complex distribution `T` and a complex test function `φ` there are `A` and `k` with
-`‖T (φ e_η) - T (φ e_ζ)‖ ≤ A (1 + ‖η‖) ^ k ‖η - ζ‖` whenever `‖η - ζ‖ ≤ 1`. Indeed
-`φ e_η - φ e_ζ = (1 - e_(ζ - η)) φ e_η`, and the derivatives of the cutoff `(1 - e_(ζ - η)) φ`
-are `O(‖η - ζ‖)`. -/
+/-- *The localized Fourier transform is Lipschitz with polynomially growing constant.* For a complex
+distribution {lean}`T` and a complex test function {lean}`φ` there are $`A` and $`k` with
+$`\|T (\varphi e_{\eta}) - T (\varphi e_{\zeta})\| \le A (1 + \|\eta\|)^k \|\eta - \zeta\|` whenever
+$`\|\eta - \zeta\| \le 1`. Indeed
+$`\varphi e_{\eta} - \varphi e_{\zeta} = (1 - e_{\zeta - \eta}) \varphi e_{\eta}`, and the
+derivatives of the cutoff $`(1 - e_{\zeta - \eta}) \varphi` are $`O(\|\eta - \zeta\|)`. -/
 theorem exists_norm_localFourier_sub_le (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     ∃ (A : ℝ) (k : ℕ), ∀ η ζ : E, ‖η - ζ‖ ≤ 1 →
       ‖T.localFourier φ η - T.localFourier φ ζ‖ ≤ A * (1 + ‖η‖) ^ k * ‖η - ζ‖ := by
@@ -349,14 +369,17 @@ theorem exists_norm_localFourier_sub_le (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)
   calc ‖T.localFourier ψ η‖ ≤ C * (B * ‖θ‖) * (1 + ‖η‖) ^ k := hC ψ hsupp _ hψder η
     _ = _ := by rw [hθ]; ring
 
-/-- **The localized Fourier transform of a smooth multiple, with explicit coefficients.** For a
-cutoff `φ` and a neighbourhood `U` of `tsupport φ`, there are a discrete subgroup `L` of `E`, a
-constant `κ` and a smooth compactly supported `χ` with `tsupport χ ⊆ U ∩ Ω` such that for every
-`g` smooth on `Ω` and every cutoff `ψ = φ g`,
-`T (ψ e_η) = ∑ m : L, κ 𝓕 (χ g) (m) T (φ e_(η - m))`
-for every frequency `η`. This is the discrete form of the convolution formula
-`(φ g T)^ = ĝ * (φ T)^`: the coefficients are those of a Fourier series of `χ g` on a compact set
-around the support of `φ`, and the same `L`, `κ` and `χ` serve for every `g`. -/
+/-- *The localized Fourier transform of a smooth multiple, with explicit coefficients.* For a cutoff
+{lean}`φ` and a neighbourhood {lean}`U` of {lean}`tsupport φ`, there are a discrete subgroup $`L` of
+{lean}`E`, a constant $`\kappa` and a smooth compactly supported $`\chi` with
+$`\operatorname{tsupport}(\chi) \subseteq U \cap \Omega` such that for every $`g` smooth on
+{lean}`Ω` and every cutoff $`\psi = \varphi g`,
+$`T(\psi e_{\eta}) = \sum_{m \in L} \kappa \mathcal{F}(\chi g)(m) T(\varphi e_{\eta - m})` for every
+frequency $`\eta`. This is the discrete form of the convolution formula
+$`(\varphi g T)^{\wedge} = \hat{g} * (\varphi T)^{\wedge}`: the coefficients are those of a Fourier
+series of $`\chi g` on a compact set around the support of {lean}`φ`, and the same $`L`, $`\kappa`
+and $`\chi` serve for every $`g`.
+-/
 theorem exists_forall_hasSum_localFourier_of_eq_mul [MeasurableSpace E] [BorelSpace E]
     (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) {U : Set E} (hU : U ∈ 𝓝ˢ (tsupport φ)) :
     ∃ (L : Submodule ℤ E) (κ : ℂ) (χ : E → ℝ), DiscreteTopology L ∧ ContDiff ℝ ∞ χ ∧
@@ -414,13 +437,14 @@ theorem exists_forall_hasSum_localFourier_of_eq_mul [MeasurableSpace E] [BorelSp
   rw [← h1, ← hf]
   exact (hexp.map Λ Λ.continuous).congr_fun fun m ↦ (h2 m _).symm
 
-/-- **The localized Fourier transform of a smooth multiple.** If the cutoff `ψ` is `φ g` with `g`
-smooth on `Ω`, then there are a subgroup `L` of `E` and rapidly decreasing coefficients `a : L → ℂ`
-such that
-`T (ψ e_η) = ∑ m : L, a m T (φ e_(η - m))`
-for every frequency `η`. This is the discrete form of the convolution formula
-`(φ g T)^ = ĝ * (φ T)^`: the coefficients are those of a Fourier series of `g` on a compact set
-around the support of `φ` (`Distribution.exists_forall_hasSum_localFourier_of_eq_mul`). -/
+/-- *The localized Fourier transform of a smooth multiple.* If the cutoff {lean}`ψ` is $`\varphi g`
+with {lean}`g` smooth on {lean}`Ω`, then there are a subgroup $`L` of {lean}`E` and rapidly
+decreasing coefficients $`a : L \to \mathbb{C}` such that
+$`T(\psi e_{\eta}) = \sum_{m \in L} a(m) T(\varphi e_{\eta - m})` for every frequency $`\eta`. This
+is the discrete form of the convolution formula
+$`(\varphi g T)^{\wedge} = \hat{g} * (\varphi T)^{\wedge}`: the coefficients are those of a Fourier
+series of {lean}`g` on a compact set around the support of {lean}`φ`
+({name}`Distribution.exists_forall_hasSum_localFourier_of_eq_mul`). -/
 theorem exists_hasSum_localFourier_of_eq_mul (T : 𝓓'(Ω, ℂ)) {φ ψ : 𝓓(Ω, ℂ)} {g : E → ℂ}
     (hg : ContDiffOn ℝ ∞ g Ω) (hψ : ∀ x, ψ x = φ x * g x) :
     ∃ (L : Submodule ℤ E) (a : L → ℂ),
@@ -444,12 +468,13 @@ theorem exists_hasSum_localFourier_of_eq_mul (T : 𝓓'(Ω, ℂ)) {φ ψ : 𝓓(
   rw [norm_mul]
   ring
 
-/-- **Localization of decay** (Hörmander I, Lemma 8.1.1). Suppose `(1 + ‖η‖) ^ N` times the
-localized Fourier transform of `T` with cutoff `φ` is bounded on a set `Γ`, and `Γ'` is a set such
-that for some `c > 0` the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in `Γ`. Then for
-every cutoff `ψ = φ g` with `g` smooth on `Ω`, `(1 + ‖η‖) ^ N` times the localized Fourier
-transform of `T` with cutoff `ψ` is bounded on `Γ'`. Each point `ξ` of an open cone `Γ` lies in
-an open cone `Γ'` of this kind (`IsOpen.exists_cone_closedBall_subset`). -/
+/-- *Localization of decay* (Hörmander I, Lemma 8.1.1). Suppose $`(1 + \|\eta\|)^N` times the
+localized Fourier transform of {lean}`T` with cutoff {lean}`φ` is bounded on a set {lean}`Γ`, and
+{lean}`Γ'` is a set such that for some $`c > 0` the closed ball of radius $`c \|\eta\|` about every
+$`\eta \in \Gamma'` lies in {lean}`Γ`. Then for every cutoff $`\psi = \varphi g` with {lean}`g`
+smooth on {lean}`Ω`, $`(1 + \|\eta\|)^N` times the localized Fourier transform of {lean}`T` with
+cutoff {lean}`ψ` is bounded on {lean}`Γ'`. Each point $`\xi` of an open cone {lean}`Γ` lies in an
+open cone {lean}`Γ'` of this kind ({name}`IsOpen.exists_cone_closedBall_subset`). -/
 theorem exists_one_add_norm_pow_mul_norm_localFourier_le_of_eq_mul {T : 𝓓'(Ω, ℂ)}
     {φ ψ : 𝓓(Ω, ℂ)} {g : E → ℂ} (hg : ContDiffOn ℝ ∞ g Ω) (hψ : ∀ x, ψ x = φ x * g x)
     {Γ Γ' : Set E} {c : ℝ} (hc : 0 < c) (hΓ' : ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ)
@@ -461,10 +486,10 @@ theorem exists_one_add_norm_pow_mul_norm_localFourier_le_of_eq_mul {T : 𝓓'(Ω
     (fun m : L ↦ (m : E)) hF hc hΓ' hdecay
   exact ⟨_, fun η hη ↦ hD a (ha _) η hη _ (hsum η)⟩
 
-/-- **Independence of the cutoff.** If `T` is microlocally smooth at `(x, ξ)`, then there are a
-neighbourhood `U` of `x` and an open cone `Γ` containing `ξ` such that for *every* test function
-`ψ` supported in `U`, the localized Fourier transform of `T` with cutoff `ψ` decays rapidly on
-`Γ`. -/
+/-- *Independence of the cutoff.* If {lean}`T` is microlocally smooth at $`(x, \xi)`, then there are
+a neighbourhood $`U` of {lean}`x` and an open cone $`\Gamma` containing {lean}`ξ` such that for
+_every_ test function $`\psi` supported in $`U`, the localized Fourier transform of {lean}`T` with
+cutoff $`\psi` decays rapidly on $`\Gamma`. -/
 theorem IsMicrolocallySmoothAt.exists_nhds_cone {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySmoothAt x ξ) :
     ∃ U ∈ 𝓝 x, ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
@@ -480,15 +505,17 @@ theorem IsMicrolocallySmoothAt.exists_nhds_cone {T : 𝓓'(Ω, ℂ)} {x ξ : E}
   exact exists_one_add_norm_pow_mul_norm_localFourier_le_of_eq_mul g.contDiff.contDiffOn hψg hc hΓ'
     (hdecay N)
 
-/-- **The localized Fourier transform as a discrete convolution.** Let `L` be a full lattice and
-`K ⊆ Ω` a compact set meeting none of its translates by nonzero vectors of `L`, and let `χ` be a
-smooth function supported in `K` equal to one on the support of `φ`. Then the localized Fourier
-transform of `T` with cutoff `φ` is the superposition of translates of the one with cutoff `χ`,
+/-- *The localized Fourier transform as a discrete convolution.* Let {lean}`L` be a full lattice and
+$`K \subseteq \Omega` a compact set meeting none of its translates by nonzero vectors of {lean}`L`,
+and let {lean}`χ` be a smooth function supported in {lean}`K` equal to one on the support of
+{lean}`φ`. Then the localized Fourier transform of {lean}`T` with cutoff {lean}`φ` is the
+superposition of translates of the one with cutoff {lean}`χ`,
 
-`T (φ e_η) = ∑ m : L^∨, ((covolume L)⁻¹ 𝓕 φ (m)) T (χ e_(η - m))`,
+$`T(\varphi e_{\eta}) = \sum_{m \in L^\vee} (\operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(m)) T(\chi e_{\eta - m})`,
 
-obtained by pairing `T` with the Fourier expansion
-`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate` of `φ` in the modulations of `χ`. -/
+obtained by pairing {lean}`T` with the Fourier expansion
+{name}`ContDiffMapSupportedIn.hasSum_fourier_smul_modulate` of {lean}`φ` in the modulations of
+{lean}`χ`. -/
 theorem hasSum_localFourier_ofSupportedIn [MeasurableSpace E] [BorelSpace E] (T : 𝓓'(Ω, ℂ))
     {K : Compacts E} (hKΩ : (K : Set E) ⊆ Ω) (L : Submodule ℤ E) [DiscreteTopology L]
     [IsZLattice ℝ L]
@@ -513,13 +540,13 @@ theorem hasSum_localFourier_ofSupportedIn [MeasurableSpace E] [BorelSpace E] (T 
   rw [h1] at hsum
   simpa only [Function.comp_def, h2] using hsum
 
-/-- **The pairing with a test function as a lattice Fourier series.** Let `L` be a full lattice
-none of whose nonzero vectors translates `tsupport χ` into a set meeting it. If `χ = 1` on the
-support of a test function `φ`, then
+/-- *The pairing with a test function as a lattice Fourier series.* Let {lean}`L` be a full lattice
+none of whose nonzero vectors translates {lean}`tsupport χ` into a set meeting it. If $`\chi = 1` on
+the support of a test function {lean}`φ`, then
 
-`T φ = ∑ m : L^∨, (covolume L)⁻¹ 𝓕 φ (m) T.localFourier χ (-m)`.
+$`T(\varphi) = \sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(m) \operatorname{localFourier}(T, \chi, -m)`.
 
-This is the frequency `η = 0` of `Distribution.hasSum_localFourier_ofSupportedIn`. -/
+This is the frequency $`\eta = 0` of {name}`Distribution.hasSum_localFourier_ofSupportedIn`. -/
 theorem hasSum_fourier_mul_localFourier [MeasurableSpace E] [BorelSpace E] (T : 𝓓'(Ω, ℂ))
     (χ : 𝓓(Ω, ℂ)) (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
     (hL : ∀ x ∈ tsupport χ, ∀ ℓ ∈ L, x + ℓ ∈ tsupport χ → ℓ = 0) {φ : 𝓓(Ω, ℂ)}
@@ -545,14 +572,14 @@ theorem hasSum_fourier_mul_localFourier [MeasurableSpace E] [BorelSpace E] (T : 
   rw [hχK, hφK', localFourier_at_zero, hφK''] at h
   simpa only [zero_sub, smul_eq_mul] using h
 
-/-- **The localized Fourier transform as a lattice series.** Let `L` be a full lattice none of
-whose nonzero vectors translates `tsupport χ` into a set meeting it. If `χ = 1` on the support of
-a test function `φ`, then
+/-- *The localized Fourier transform as a lattice series.* Let {lean}`L` be a full lattice none of
+whose nonzero vectors translates {lean}`tsupport χ` into a set meeting it. If $`\chi = 1` on the
+support of a test function {lean}`φ`, then
 
-`T (φ e_η) = ∑ m : L^∨, (covolume L)⁻¹ 𝓕 φ (m + η) T.localFourier χ (-m)`.
+$`T(\varphi e_{\eta}) = \sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(m + \eta) \operatorname{localFourier}(T, \chi, -m)`.
 
-Unlike `Distribution.hasSum_localFourier_ofSupportedIn`, the frequencies `-m` at which the
-localized Fourier transform of `T` is evaluated do not depend on `η`. -/
+Unlike {name}`Distribution.hasSum_localFourier_ofSupportedIn`, the frequencies $`-m` at which the
+localized Fourier transform of {lean}`T` is evaluated do not depend on {lean}`η`. -/
 theorem hasSum_fourier_add_mul_localFourier [MeasurableSpace E] [BorelSpace E] (T : 𝓓'(Ω, ℂ))
     (χ : 𝓓(Ω, ℂ)) (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
     (hL : ∀ x ∈ tsupport χ, ∀ ℓ ∈ L, x + ℓ ∈ tsupport χ → ℓ = 0) {φ : 𝓓(Ω, ℂ)}
@@ -565,8 +592,9 @@ theorem hasSum_fourier_add_mul_localFourier [MeasurableSpace E] [BorelSpace E] (
   rw [← localFourier_def] at h
   simpa only [TestFunction.fourier_bilinLeftCLM_fourierAtom] using h
 
-/-- `Distribution.hasSum_fourier_mul_localFourier` for a real test function `φ`:
-`T φ = ∑ m : L^∨, (covolume L)⁻¹ 𝓕 φ (m) T.localFourier χ (-m)`. -/
+/-- {name}`Distribution.hasSum_fourier_mul_localFourier` for a real test function {lean}`φ`:
+$`T(\varphi) = \sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(m) \operatorname{localFourier}(T, \chi, -m)`.
+-/
 theorem hasSum_fourier_ofReal_mul_localFourier [MeasurableSpace E] [BorelSpace E]
     (T : 𝓓'(Ω, ℂ)) (χ : 𝓓(Ω, ℂ)) (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
     (hL : ∀ x ∈ tsupport χ, ∀ ℓ ∈ L, x + ℓ ∈ tsupport χ → ℓ = 0) {φ : 𝓓(Ω, ℝ)}
@@ -578,12 +606,13 @@ theorem hasSum_fourier_ofReal_mul_localFourier [MeasurableSpace E] [BorelSpace E
   simpa only [complexPairing_postcompCLM_ofRealCLM, postcompCLM_apply, Function.comp_def,
     ofRealCLM_apply] using h
 
-/-- **Uniform independence of the cutoff.** If `T` is microlocally smooth at `(x, ξ)`, then there
-are a neighbourhood `U` of `x` and an open cone `Γ` containing `ξ` on which the decay of every order
-`N` holds uniformly over the cutoffs supported in `U` with bounded derivatives: for some `r` and
-`C`, every test function `φ` supported in `U` whose derivatives of order at most `r` are bounded by
-`B` satisfies `(1 + ‖η‖) ^ N ‖T (φ e_η)‖ ≤ C B` for `η ∈ Γ`. This is the form in which the decay
-applies to cutoffs that depend on the frequency `η` itself. -/
+/-- *Uniform independence of the cutoff.* If {lean}`T` is microlocally smooth at $`(x, \xi)`, then
+there are a neighbourhood $`U` of {lean}`x` and an open cone $`\Gamma` containing {lean}`ξ` on which
+the decay of every order $`N` holds uniformly over the cutoffs supported in $`U` with bounded
+derivatives: for some $`r` and $`C`, every test function $`\varphi` supported in $`U` whose
+derivatives of order at most $`r` are bounded by $`B` satisfies
+$`(1 + \|\eta\|)^N \|T (\varphi e_{\eta})\| \le C B` for $`\eta \in \Gamma`. This is the form in
+which the decay applies to cutoffs that depend on the frequency $`\eta` itself. -/
 theorem IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm_localFourier_le
     {T : 𝓓'(Ω, ℂ)} {x ξ : E} (h : T.IsMicrolocallySmoothAt x ξ) :
     ∃ U ∈ 𝓝 x, ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
@@ -637,8 +666,8 @@ theorem IsMicrolocallySmoothAt.exists_nhds_cone_forall_one_add_norm_pow_mul_norm
     _ = ‖(ZLattice.covolume L : ℂ)⁻¹‖ * C₁ * B := by ring
 
 /-- Rapid decay of the localized Fourier transforms of finitely many distributions microlocally
-smooth at `(x, ξ)`, on one neighbourhood of `x` and one cone around `ξ`, uniformly over the cutoffs
-with bounded derivatives. -/
+smooth at $`(x, \xi)`, on one neighbourhood of {lean}`x` and one cone around {lean}`ξ`, uniformly
+over the cutoffs with bounded derivatives. -/
 theorem exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le
     {ι : Type*} [Finite ι] {R : ι → 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : ∀ j, (R j).IsMicrolocallySmoothAt x ξ) :
@@ -661,10 +690,11 @@ theorem exists_nhds_cone_forall_forall_one_add_norm_pow_mul_norm_localFourier_le
   gcongr
   exact Finset.single_le_sum (fun j _ ↦ hC0 j) (Finset.mem_univ j)
 
-/-- **Uniform decay over a compact set.** If `T` is microlocally smooth at `(x, ξ)` for every `x` in
-a compact set `K`, then there are an open set `W` containing `K` and an open cone `Γ` containing
-`ξ` such that every cutoff `ψ` supported in `W ∪ (dsupport T)ᶜ`, that is, whose support meets the
-support of `T` only inside `W`, has localized Fourier transform rapidly decreasing on `Γ`. -/
+/-- *Uniform decay over a compact set.* If {lean}`T` is microlocally smooth at $`(x, \xi)` for every
+$`x` in a compact set {lean}`K`, then there are an open set $`W` containing {lean}`K` and an open
+cone $`\Gamma` containing {lean}`ξ` such that every cutoff $`\psi` supported in
+$`W \cup (\operatorname{dsupport}(T))^c`, that is, whose support meets the support of {lean}`T` only
+inside $`W`, has localized Fourier transform rapidly decreasing on $`\Gamma`. -/
 theorem exists_isOpen_cone_forall_decay_of_isCompact {T : 𝓓'(Ω, ℂ)} {K : Set E} {ξ : E}
     (hK : IsCompact K) (h : ∀ x ∈ K, T.IsMicrolocallySmoothAt x ξ) :
     ∃ W : Set E, IsOpen W ∧ K ⊆ W ∧ ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧
@@ -691,11 +721,12 @@ theorem exists_isOpen_cone_forall_decay_of_isCompact {T : 𝓓'(Ω, ℂ)} {K : S
         exact norm_sum_le _ _
     _ ≤ ∑ x, C x := Finset.sum_le_sum fun x _ ↦ hC x η (mem_iInter₂.1 hη x x.property)
 
-/-- **Uniform decay over a compact set and a closed cone.** If `T` is microlocally smooth at
-`(x, ξ)` for every `x` in a compact set `K` and every nonzero `ξ` in a closed cone `V`, then there
-are an open set `W` containing `K` and an open cone `Γ` containing the nonzero vectors of `V` such
-that every cutoff `ψ` supported in `W ∪ (dsupport T)ᶜ` has localized Fourier transform rapidly
-decreasing on `Γ`. -/
+/-- *Uniform decay over a compact set and a closed cone.* If {lean}`T` is microlocally smooth at
+$`(x, \xi)` for every $`x` in a compact set {lean}`K` and every nonzero $`\xi` in a closed cone
+{lean}`V`, then there are an open set $`W` containing {lean}`K` and an open cone $`\Gamma`
+containing the nonzero vectors of {lean}`V` such that every cutoff $`\psi` supported in
+$`W \cup (\operatorname{dsupport}(T))^c` has localized Fourier transform rapidly decreasing on
+$`\Gamma`. -/
 theorem exists_isOpen_cone_forall_decay_of_isClosed_cone {T : 𝓓'(Ω, ℂ)} {K V : Set E}
     (hK : IsCompact K) (hV : IsClosed V) (hVcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ V, t • ξ ∈ V)
     (h : ∀ x ∈ K, ∀ ξ ∈ V, ξ ≠ 0 → T.IsMicrolocallySmoothAt x ξ) :
@@ -730,10 +761,11 @@ theorem exists_isOpen_cone_forall_decay_of_isClosed_cone {T : 𝓓'(Ω, ℂ)} {K
     exact TauCeti.exists_forall_le_of_diff_singleton_subset_biUnion
       (V := ⋃ ξ ∈ t, Γ ξ) (fun η hη ↦ hη.1) hC |>.imp fun _ h ↦ h.2
 
-/-- **Rapid decay on a closed cone.** If `V` is a closed cone of frequencies such that no point of
-the wave front set of `T` lies over the support of `φ` in a direction of `V`, then the localized
-Fourier transform `η ↦ T (φ e_η)` decreases rapidly on all of `V`: for every `N` there is a
-constant `C` with `(1 + ‖η‖)^N ‖T (φ e_η)‖ ≤ C` for `η ∈ V`. -/
+/-- *Rapid decay on a closed cone.* If {lean}`V` is a closed cone of frequencies such that no point
+of the wave front set of {lean}`T` lies over the support of {lean}`φ` in a direction of {lean}`V`,
+then the localized Fourier transform $`\eta \mapsto T(\varphi e_{\eta})` decreases rapidly on all of
+{lean}`V`: for every {lean}`N` there is a constant $`C` with
+$`(1 + \|\eta\|)^N \|T (\varphi e_{\eta})\| \le C` for $`\eta \in V`. -/
 theorem exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint {T : 𝓓'(Ω, ℂ)}
     {φ : 𝓓(Ω, ℂ)} {V : Set E} (hV : IsClosed V) (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ V, t • η ∈ V)
     (h : Disjoint (tsupport φ ×ˢ V) T.waveFrontSet) (N : ℕ) :
@@ -750,11 +782,12 @@ theorem exists_forall_one_add_norm_pow_mul_norm_localFourier_le_of_disjoint {T :
   · exact (hC η (hVΓ η hη hη0)).trans ((le_abs_self C).trans (le_add_of_nonneg_right
       (norm_nonneg _)))
 
-/-- **Uniform decay over a compact set, uniformly in the cutoff.** If `T` is microlocally smooth
-at `(x, ξ)` for every `x` in a compact set `K`, then there is an open cone `Γ` containing `ξ` on
-which the decay of every order `N` holds uniformly over the cutoffs supported in `K` with bounded
-derivatives: for some `r` and `C`, every test function `φ` supported in `K` whose derivatives of
-order at most `r` are bounded by `B` satisfies `(1 + ‖η‖) ^ N ‖T (φ e_η)‖ ≤ C B` for `η ∈ Γ`. -/
+/-- *Uniform decay over a compact set, uniformly in the cutoff.* If {lean}`T` is microlocally smooth
+at $`(x, \xi)` for every $`x` in a compact set {lean}`K`, then there is an open cone $`\Gamma`
+containing {lean}`ξ` on which the decay of every order $`N` holds uniformly over the cutoffs
+supported in {lean}`K` with bounded derivatives: for some $`r` and $`C`, every test function
+$`\varphi` supported in {lean}`K` whose derivatives of order at most $`r` are bounded by $`B`
+satisfies $`(1 + \|\eta\|)^N \|T (\varphi e_{\eta})\| \le C B` for $`\eta \in \Gamma`. -/
 theorem exists_isOpen_cone_forall_one_add_norm_pow_mul_norm_localFourier_le_of_isCompact
     {T : 𝓓'(Ω, ℂ)} {K : Set E} {ξ : E} (hK : IsCompact K)
     (h : ∀ x ∈ K, T.IsMicrolocallySmoothAt x ξ) :
@@ -811,7 +844,7 @@ theorem exists_isOpen_cone_forall_one_add_norm_pow_mul_norm_localFourier_le_of_i
         rw [Finset.sum_mul]
         exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- The sum of two distributions microlocally smooth at `(x, ξ)` is microlocally smooth there. -/
+/-- The sum of two distributions microlocally smooth at $`(x, \xi)` is microlocally smooth there. -/
 theorem IsMicrolocallySmoothAt.add {S T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hS : S.IsMicrolocallySmoothAt x ξ) (hT : T.IsMicrolocallySmoothAt x ξ) :
     (S + T).IsMicrolocallySmoothAt x ξ := by
@@ -835,8 +868,8 @@ theorem IsMicrolocallySmoothAt.add {S T : 𝓓'(Ω, ℂ)} {x ξ : E}
         exact norm_add_le _ _
     _ ≤ C + C' := add_le_add (hC η hη.1) (hC' η hη.2)
 
-/-- A finite sum of distributions microlocally smooth at `(x, ξ)`, for `x ∈ Ω`, is microlocally
-smooth there. -/
+/-- A finite sum of distributions microlocally smooth at $`(x, \xi)`, for $`x \in \Omega`, is
+microlocally smooth there. -/
 theorem IsMicrolocallySmoothAt.sum {ι : Type*} (s : Finset ι) {T : ι → 𝓓'(Ω, ℂ)} {x ξ : E}
     (hx : x ∈ Ω) (h : ∀ i ∈ s, (T i).IsMicrolocallySmoothAt x ξ) :
     (∑ i ∈ s, T i).IsMicrolocallySmoothAt x ξ := by
@@ -850,9 +883,9 @@ theorem IsMicrolocallySmoothAt.sum {ι : Type*} (s : Finset ι) {T : ι → 𝓓
     exact (h i (Finset.mem_insert_self i s)).add
       (ih fun j hj ↦ h j (Finset.mem_insert_of_mem hj))
 
-/-- The real part of a distribution `T` is microlocally smooth at `(x, ξ)` if `T` is microlocally
-smooth at `(x, ξ)` and at `(x, -ξ)`: it is the average of `T` and its complex conjugate, and
-conjugation reflects the frequency. -/
+/-- The real part of a distribution {lean}`T` is microlocally smooth at $`(x, \xi)` if {lean}`T` is
+microlocally smooth at $`(x, \xi)` and at $`(x, -\xi)`: it is the average of {lean}`T` and its
+complex conjugate, and conjugation reflects the frequency. -/
 theorem IsMicrolocallySmoothAt.re {T : 𝓓'(Ω, ℂ)} {x ξ : E} (h : T.IsMicrolocallySmoothAt x ξ)
     (h' : T.IsMicrolocallySmoothAt x (-ξ)) :
     (mapCLM (ofRealCLM ∘L reCLM) T).IsMicrolocallySmoothAt x ξ := by
@@ -887,8 +920,8 @@ section SmulLeft
 
 variable {g : E → ℝ}
 
-/-- A multiple `g T` of a distribution microlocally smooth at `(x, ξ)`, by a function `g` smooth on
-`Ω` only, is microlocally smooth there. -/
+/-- A multiple $`g T` of a distribution microlocally smooth at $`(x, \xi)`, by a function {lean}`g`
+smooth on {lean}`Ω` only, is microlocally smooth there. -/
 theorem IsMicrolocallySmoothAt.smulLeftCLMOfContDiffOn {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySmoothAt x ξ) (hg : ContDiffOn ℝ ∞ g Ω) :
     (smulLeftCLMOfContDiffOn hg T).IsMicrolocallySmoothAt x ξ := by
@@ -901,9 +934,9 @@ theorem IsMicrolocallySmoothAt.smulLeftCLMOfContDiffOn {T : 𝓓'(Ω, ℂ)} {x �
   exact exists_one_add_norm_pow_mul_norm_localFourier_le_of_eq_mul
     (ofRealCLM.contDiff.comp_contDiffOn hg) (fun y ↦ by simp [mul_comm]) hc hΓ' (hdecay N)
 
-/-- **Multiplication by a function smooth on `Ω`** (Hörmander I, §8.1). The wave front set of
-`g T`, for `g` smooth on `Ω` with no condition off `Ω`, lies in the wave front set of `T`, over the
-support of `g`. -/
+/-- *Multiplication by a function smooth on {lean}`Ω`* (Hörmander I, §8.1). The wave front set of
+$`g T`, for {lean}`g` smooth on {lean}`Ω` with no condition off {lean}`Ω`, lies in the wave front
+set of {lean}`T`, over the support of {lean}`g`. -/
 theorem waveFrontSet_smulLeftCLMOfContDiffOn_subset (T : 𝓓'(Ω, ℂ)) (hg : ContDiffOn ℝ ∞ g Ω) :
     (smulLeftCLMOfContDiffOn hg T).waveFrontSet ⊆ T.waveFrontSet ∩ tsupport g ×ˢ univ := by
   rintro ⟨x, ξ⟩ hp
@@ -912,7 +945,7 @@ theorem waveFrontSet_smulLeftCLMOfContDiffOn_subset (T : 𝓓'(Ω, ℂ)) (hg : C
     (dsupport_smulLeftCLMOfContDiffOn_subset_inter hg T
       (waveFrontSet_subset_dsupport _ hp).1).1, trivial⟩
 
-/-- A smooth multiple `g T` of a distribution microlocally smooth at `(x, ξ)` is microlocally
+/-- A smooth multiple $`g T` of a distribution microlocally smooth at $`(x, \xi)` is microlocally
 smooth there. -/
 theorem IsMicrolocallySmoothAt.smulLeftCLM {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySmoothAt x ξ) (hg : ContDiff ℝ ∞ g) :
@@ -920,8 +953,8 @@ theorem IsMicrolocallySmoothAt.smulLeftCLM {T : 𝓓'(Ω, ℂ)} {x ξ : E}
   smulLeftCLMOfContDiffOn_eq_smulLeftCLM (Ω := Ω) (F := ℂ) hg ▸
     h.smulLeftCLMOfContDiffOn hg.contDiffOn
 
-/-- Where `g` does not vanish, a smooth multiple `g T` is microlocally smooth exactly where `T`
-is. -/
+/-- Where {lean}`g` does not vanish, a smooth multiple $`g T` is microlocally smooth exactly where
+{lean}`T` is. -/
 theorem isMicrolocallySmoothAt_smulLeftCLM_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} (hg : ContDiff ℝ ∞ g)
     (hx : g x ≠ 0) :
     (smulLeftCLM Ω ℂ ⊤ g T).IsMicrolocallySmoothAt x ξ ↔ T.IsMicrolocallySmoothAt x ξ := by
@@ -932,15 +965,15 @@ theorem isMicrolocallySmoothAt_smulLeftCLM_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} (
     ⟨TestFunction.smulLeftCLM _ _ _ g φ, by simp [hg, hx, hφx], Γ, hΓ, hξ, hcone, ?_⟩
   simpa [localFourier_smulLeftCLM T hg] using hdecay
 
-/-- **Smooth multiplication** (Hörmander I, §8.1). The wave front set of a smooth multiple
-`g T` lies in the wave front set of `T`, over the support of `g`. -/
+/-- *Smooth multiplication* (Hörmander I, §8.1). The wave front set of a smooth multiple
+$`g T` lies in the wave front set of {lean}`T`, over the support of {lean}`g`. -/
 theorem waveFrontSet_smulLeftCLM_subset (T : 𝓓'(Ω, ℂ)) (hg : ContDiff ℝ ∞ g) :
     (smulLeftCLM Ω ℂ ⊤ g T).waveFrontSet ⊆ T.waveFrontSet ∩ tsupport g ×ˢ univ :=
   smulLeftCLMOfContDiffOn_eq_smulLeftCLM (Ω := Ω) (F := ℂ) hg ▸
     waveFrontSet_smulLeftCLMOfContDiffOn_subset T hg.contDiffOn
 
-/-- Over the points where `g` does not vanish, a smooth multiple `g T` has the same wave front set
-as `T`. -/
+/-- Over the points where {lean}`g` does not vanish, a smooth multiple $`g T` has the same wave
+front set as {lean}`T`. -/
 theorem mem_waveFrontSet_smulLeftCLM_iff {T : 𝓓'(Ω, ℂ)} {x ξ : E} (hg : ContDiff ℝ ∞ g)
     (hx : g x ≠ 0) : (x, ξ) ∈ (smulLeftCLM Ω ℂ ⊤ g T).waveFrontSet ↔ (x, ξ) ∈ T.waveFrontSet := by
   simp [isMicrolocallySmoothAt_smulLeftCLM_iff hg hx]
@@ -953,8 +986,8 @@ theorem waveFrontSet_smulLeftCLM_of_forall_mem_ne_zero (T : 𝓓'(Ω, ℂ)) (hg 
   Subset.antisymm (fun _ hp ↦ (waveFrontSet_smulLeftCLM_subset T hg hp).1)
     fun p hp ↦ (mem_waveFrontSet_smulLeftCLM_iff hg (hg0 p hp)).2 hp
 
-/-- Multiplying by a smooth function that vanishes nowhere on `Ω` does not change the wave front
-set. -/
+/-- Multiplying by a smooth function that vanishes nowhere on {lean}`Ω` does not change the wave
+front set. -/
 theorem waveFrontSet_smulLeftCLM_of_ne_zero (T : 𝓓'(Ω, ℂ)) (hg : ContDiff ℝ ∞ g)
     (hg0 : ∀ x ∈ Ω, g x ≠ 0) : (smulLeftCLM Ω ℂ ⊤ g T).waveFrontSet = T.waveFrontSet :=
   waveFrontSet_smulLeftCLM_of_forall_mem_ne_zero T hg fun p hp ↦
@@ -966,8 +999,8 @@ section Restriction
 
 variable {Ω' : Opens E}
 
-/-- At a point of an open subset `Ω' ≤ Ω`, the restriction `T|_{Ω'}` is microlocally smooth
-exactly where `T` is. -/
+/-- At a point of an open subset $`\Omega' \le \Omega`, the restriction $`T|_{\Omega'}` is
+microlocally smooth exactly where {lean}`T` is. -/
 theorem isMicrolocallySmoothAt_restrictCLM_iff (h : Ω' ≤ Ω) {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hx : x ∈ Ω') :
     (restrictCLM T : 𝓓'(Ω', ℂ)).IsMicrolocallySmoothAt x ξ ↔ T.IsMicrolocallySmoothAt x ξ := by
@@ -985,8 +1018,8 @@ theorem isMicrolocallySmoothAt_restrictCLM_iff (h : Ω' ≤ Ω) {T : 𝓓'(Ω, �
     simp only [localFourier_restrictCLM]
     exact hdecay _ (by simpa [h] using hφ) N
 
-/-- **Restriction** to an open subset `Ω' ≤ Ω` cuts the wave front set down to the points of
-`Ω'`. -/
+/-- *Restriction* to an open subset $`\Omega' \le \Omega` cuts the wave front set down to the points
+of {lean}`Ω'`. -/
 theorem waveFrontSet_restrictCLM (h : Ω' ≤ Ω) (T : 𝓓'(Ω, ℂ)) :
     (restrictCLM T : 𝓓'(Ω', ℂ)).waveFrontSet = T.waveFrontSet ∩ (Ω' : Set E) ×ˢ univ := by
   ext ⟨x, ξ⟩
@@ -998,14 +1031,14 @@ theorem waveFrontSet_restrictCLM (h : Ω' ≤ Ω) (T : 𝓓'(Ω, ℂ)) :
     exact ⟨hx, hξ, fun h' ↦ hT ((isMicrolocallySmoothAt_restrictCLM_iff h hx).1 h')⟩
 
 /-- The wave front set is local: two distributions with the same restriction to an open set
-`U ≤ Ω` have the same wave front set over `U`. -/
+$`U \le \Omega` have the same wave front set over {lean}`U`. -/
 theorem waveFrontSet_inter_eq_of_restrictCLM_eq {S T : 𝓓'(Ω, ℂ)} {U : Opens E} (hU : U ≤ Ω)
     (h : (restrictCLM S : 𝓓'(U, ℂ)) = restrictCLM T) :
     S.waveFrontSet ∩ (U : Set E) ×ˢ univ = T.waveFrontSet ∩ (U : Set E) ×ˢ univ := by
   rw [← waveFrontSet_restrictCLM hU, h, waveFrontSet_restrictCLM hU]
 
-/-- The wave front set is local: if `S - T` vanishes on an open set `O ∋ x`, then `S` and `T` have
-the same singularities over `x`. -/
+/-- The wave front set is local: if $`S - T` vanishes on an open set $`O \ni x`, then {lean}`S` and
+{lean}`T` have the same singularities over {lean}`x`. -/
 theorem mem_waveFrontSet_iff_of_isVanishingOn_sub {S T : 𝓓'(Ω, ℂ)} {O : Set E} {x ξ : E}
     (hO : IsOpen O) (hx : x ∈ O) (h : IsVanishingOn ⇑(S - T) O) :
     (x, ξ) ∈ S.waveFrontSet ↔ (x, ξ) ∈ T.waveFrontSet := by

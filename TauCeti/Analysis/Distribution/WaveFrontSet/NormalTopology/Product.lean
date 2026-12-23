@@ -10,71 +10,86 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.TensorPr
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Product.Cone
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Pullback.Product
 import TauCeti.Topology.Sets.Opens.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the product of distributions in the normal topology
 
-Let `Γ₁` and `Γ₂` be cones of nonzero covectors over an open set `Ω` of a finite-dimensional real
-inner product space `E`, closed in `Ω × (E \ {0})`, such that no covector `(x, ξ)` of `Γ₁` is
-opposite to a covector `(x, -ξ)` of `Γ₂` at a point `x ∈ Ω`. Then any `u ∈ 𝓓'_{Γ₁}(Ω)` and
-`v ∈ 𝓓'_{Γ₂}(Ω)` satisfy Hörmander's condition for the product (Hörmander I, Theorem 8.2.10), so
-their product `u v` (`Distribution.product`) is defined, and its wave front set lies in the fixed
-cone
+Let $`\Gamma_1` and $`\Gamma_2` be cones of nonzero covectors over an open set $`\Omega` of a
+finite-dimensional real inner product space $`E`, closed in $`\Omega \times (E \setminus \{0\})`,
+such that no covector $`(x, \xi)` of $`\Gamma_1` is opposite to a covector $`(x, -\xi)` of
+$`\Gamma_2` at a point $`x \in \Omega`. Then any $`u \in \mathcal{D}'_{\Gamma_1}(\Omega)` and
+$`v \in \mathcal{D}'_{\Gamma_2}(\Omega)` satisfy Hörmander's condition for the product (Hörmander I,
+Theorem 8.2.10), so their product $`u v` ({name}`Distribution.product`) is defined, and its wave
+front set lies in the fixed cone
 
-`Γ₁ + Γ₂ = {(x, ξ + η) ≠ (x, 0) | ξ = 0 or (x, ξ) ∈ Γ₁, η = 0 or (x, η) ∈ Γ₂}`
-(`TauCeti.productCone`)
+$`\Gamma_1 + \Gamma_2 = \{(x, \xi + \eta) \ne (x, 0) \mid \xi = 0 \text{ or } (x, \xi) \in \Gamma_1,\ \eta = 0 \text{ or } (x, \eta) \in \Gamma_2\}`
+({name}`TauCeti.productCone`)
 
-(`Distribution.waveFrontSet_product_subset_productCone`). This file proves that the product is
-separately continuous for the normal topologies of Hörmander's spaces: for fixed `v`, and for
-fixed `u`,
+({name}`Distribution.waveFrontSet_product_subset_productCone`). This file proves that the product is
+separately continuous for the normal topologies of Hörmander's spaces: for fixed $`v`, and for
+fixed $`u`,
 
-`· v : 𝓓'_{Γ₁}(Ω) →L[ℂ] 𝓓'_{Γ₁ + Γ₂}(Ω)` (`TauCeti.WaveFrontSpace.productRightCLM`),
-`u · : 𝓓'_{Γ₂}(Ω) →L[ℂ] 𝓓'_{Γ₁ + Γ₂}(Ω)` (`TauCeti.WaveFrontSpace.productLeftCLM`).
+$`\cdot\, v`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma_1}(\Omega)` to
+$`\mathcal{D}'_{\Gamma_1 + \Gamma_2}(\Omega)` ({forward}`TauCeti.WaveFrontSpace.productRightCLM`),
+$`u\, \cdot`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma_2}(\Omega)` to
+$`\mathcal{D}'_{\Gamma_1 + \Gamma_2}(\Omega)` ({forward}`TauCeti.WaveFrontSpace.productLeftCLM`).
 
-The cone `Γ₁ + Γ₂` and its properties are in
-`TauCeti.Analysis.Distribution.WaveFrontSet.Product.Cone`. It is again closed in `Ω × (E \ {0})`
-(`TauCeti.isOpen_diff_productCone`), so the target spaces are of the same kind as the sources, and
-products of several factors compose.
+The cone $`\Gamma_1 + \Gamma_2` and its properties are in
+{module}`TauCeti.Analysis.Distribution.WaveFrontSet.Product.Cone`. It is again closed in
+$`\Omega \times (E \setminus \{0\})` ({name}`TauCeti.isOpen_diff_productCone`), so the target spaces
+are of the same kind as the sources, and products of several factors compose.
 
-The product is moreover **hypocontinuous**: the maps `u ↦ (v ↦ u v)`
-(`TauCeti.WaveFrontSpace.continuous_productLeftCLM`) and `v ↦ (u ↦ u v)`
-(`TauCeti.WaveFrontSpace.continuous_productRightCLM`) are continuous into the spaces of
+The product is moreover *hypocontinuous*: the maps $`u \mapsto (v \mapsto u v)`
+({forward}`TauCeti.WaveFrontSpace.continuous_productLeftCLM`) and $`v \mapsto (u \mapsto u v)`
+({forward}`TauCeti.WaveFrontSpace.continuous_productRightCLM`) are continuous into the spaces of
 continuous linear maps with the topology of uniform convergence on bounded sets, so as one factor
-tends to `0` the product tends to `0` uniformly for the other factor in a bounded set. This follows
-from the hypocontinuity of the tensor product
-(`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`) by composing with the fixed continuous
-pullback along the diagonal.
+tends to $`0` the product tends to $`0` uniformly for the other factor in a bounded set. This
+follows from the hypocontinuity of the tensor product
+({name}`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`) by composing with the fixed
+continuous pullback along the diagonal.
 
 ## The argument
 
-The product is the pullback of the tensor product along the diagonal `Δ x = (x, x)`
-(`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`), so `· v` is the
+The product is the pullback of the tensor product along the diagonal $`\Delta x = (x, x)`
+({name}`Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product`), so $`\cdot v` is the
 composition of two maps already known to be continuous in the normal topology, with fixed cones in
 between:
 
-* `· ⊗ v : 𝓓'_{Γ₁}(Ω) →L[ℂ] 𝓓'_{Γ₁ ⊠ Γ₂}(Ω × Ω)` (`TauCeti.WaveFrontSpace.tensorProductRightCLM`);
-* `Δ^* : 𝓓'_{Γ₁ ⊠ Γ₂}(Ω × Ω) →L[ℂ] 𝓓'_{Δ^* (Γ₁ ⊠ Γ₂)}(Ω)` (`TauCeti.WaveFrontSpace.pullbackCLM`).
+* $`\cdot \otimes v`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma_1}(\Omega)`
+  to $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(\Omega \times \Omega)`
+  ({name}`TauCeti.WaveFrontSpace.tensorProductRightCLM`);
+* $`\Delta^*`, a continuous $`\mathbb{C}`-linear map from
+  $`\mathcal{D}'_{\Gamma_1 \boxtimes \Gamma_2}(\Omega \times \Omega)` to
+  $`\mathcal{D}'_{\Delta^*(\Gamma_1 \boxtimes \Gamma_2)}(\Omega)`
+  ({name}`TauCeti.WaveFrontSpace.pullbackCLM`).
 
-The transpose of the derivative of `Δ` is `(ξ, η) ↦ ξ + η`, so a covector of `Γ₁ ⊠ Γ₂` over the
-diagonal is in the normal set of `Δ` only if it is `(ξ, -ξ)` with `(x, ξ) ∈ Γ₁` and
-`(x, -ξ) ∈ Γ₂`, which the hypothesis excludes
-(`TauCeti.adjoint_fderiv_diagonal_apply_ne_zero_of_mem_tensorCone`); and
-`Δ^* (Γ₁ ⊠ Γ₂) ⊆ Γ₁ + Γ₂`. Continuity in the second factor follows by commutativity of the product
-(`Distribution.product_comm`).
+The transpose of the derivative of $`\Delta` is $`(\xi, \eta) \mapsto \xi + \eta`, so a covector of
+$`\Gamma_1 \boxtimes \Gamma_2` over the diagonal is in the normal set of $`\Delta` only if it is
+$`(\xi, -\xi)` with $`(x, \xi) \in \Gamma_1` and $`(x, -\xi) \in \Gamma_2`, which the hypothesis
+excludes ({name}`TauCeti.adjoint_fderiv_diagonal_apply_ne_zero_of_mem_tensorCone`); and
+$`\Delta^*(\Gamma_1 \boxtimes \Gamma_2) \subseteq \Gamma_1 + \Gamma_2`. Continuity in the second
+factor follows by commutativity of the product ({name}`Distribution.product_comm`).
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.noOppositeCovectorsOn_toDistribution`: elements of `𝓓'_{Γ₁}(Ω)` and
-  `𝓓'_{Γ₂}(Ω)` satisfy Hörmander's condition for the product.
-* `TauCeti.WaveFrontSpace.productRightCLM`, `TauCeti.WaveFrontSpace.productLeftCLM`: the product
-  as a continuous linear map in each factor, with `toDistribution_productRightCLM`,
-  `toDistribution_productLeftCLM` and `productLeftCLM_apply`.
-* `TauCeti.WaveFrontSpace.continuous_productRightCLM`,
-  `TauCeti.WaveFrontSpace.continuous_productLeftCLM`: hypocontinuity of the product.
+* {forward}`TauCeti.WaveFrontSpace.noOppositeCovectorsOn_toDistribution`: elements of
+  $`\mathcal{D}'_{\Gamma_1}(\Omega)` and $`\mathcal{D}'_{\Gamma_2}(\Omega)` satisfy Hörmander's
+  condition for the product.
+* {forward}`TauCeti.WaveFrontSpace.productRightCLM`,
+  {forward}`TauCeti.WaveFrontSpace.productLeftCLM`: the product as a continuous linear map in each
+  factor, with
+  {forward (full := TauCeti.WaveFrontSpace.toDistribution_productRightCLM)}`toDistribution_productRightCLM`,
+  {forward (full := TauCeti.WaveFrontSpace.toDistribution_productLeftCLM)}`toDistribution_productLeftCLM`
+  and {forward (full := TauCeti.WaveFrontSpace.productLeftCLM_apply)}`productLeftCLM_apply`.
+* {forward}`TauCeti.WaveFrontSpace.continuous_productRightCLM`,
+  {forward}`TauCeti.WaveFrontSpace.continuous_productLeftCLM`: hypocontinuity of the product.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10 (the product of distributions and its wave front set).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
@@ -106,7 +121,8 @@ private theorem isOpen_diff_tensorCone_prodL2Opens (hΓ₁ : IsOpen (((Ω : Set 
 
 variable [FiniteDimensional ℝ E]
 
-/-- Pulling `Γ₁ ⊠ Γ₂` back along the diagonal gives covectors of `productCone Γ₁ Γ₂`. -/
+/-- Pulling $`\Gamma_1 \boxtimes \Gamma_2` back along the diagonal gives covectors of
+{lean}`productCone Γ₁ Γ₂`. -/
 private theorem covectorPullback_diagonal_tensorCone_subset
     (hopp : ∀ x ∈ Ω, ∀ ξ, (x, ξ) ∈ Γ₁ → (x, -ξ) ∉ Γ₂) :
     covectorPullback (fun x : E ↦ toLp 2 (x, x)) Ω (tensorCone Γ₁ Γ₂) ⊆
@@ -120,8 +136,8 @@ private theorem covectorPullback_diagonal_tensorCone_subset
   simp only [toLp_fst, toLp_snd] at h₁ h₂
   exact mem_productCone.2 ⟨hne, η.fst, η.snd, h₁, h₂, hηζ⟩
 
-/-- Cones without opposite covectors over `Ω` give distributions satisfying Hörmander's condition
-for the product at every point. -/
+/-- Cones without opposite covectors over {lean}`Ω` give distributions satisfying Hörmander's
+condition for the product at every point. -/
 theorem noOppositeCovectorsOn_toDistribution
     (hopp : ∀ x ∈ Ω, ∀ ξ, (x, ξ) ∈ Γ₁ → (x, -ξ) ∉ Γ₂) (u : WaveFrontSpace Ω Γ₁)
     (v : WaveFrontSpace Ω Γ₂) (x : E) :
@@ -132,13 +148,15 @@ theorem noOppositeCovectorsOn_toDistribution
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **Continuity of the product in the normal topology.** Let `Γ₁` and `Γ₂` be cones of nonzero
-covectors over `Ω`, closed in `Ω × (E \ {0})`, with no covector of `Γ₁` opposite to a covector of
-`Γ₂` at a point of `Ω`. For a fixed `v ∈ 𝓓'_{Γ₂}(Ω)`, the product `u ↦ u v`
-(`Distribution.product`) is a continuous linear map from `𝓓'_{Γ₁}(Ω)` to
-`𝓓'_{Γ₁ + Γ₂}(Ω)`, where `Γ₁ + Γ₂` (`TauCeti.productCone`) consists of the nonzero covectors
-`(x, ξ + η)` with `ξ` either `0` or a frequency of `Γ₁` at `x`, and `η` either `0` or a frequency
-of `Γ₂` at `x`. -/
+/-- *Continuity of the product in the normal topology.* Let {lean}`Γ₁` and {lean}`Γ₂` be cones of
+nonzero covectors over {lean}`Ω`, closed in $`\Omega \times (E \setminus \{0\})`, with no covector
+of {lean}`Γ₁` opposite to a covector of {lean}`Γ₂` at a point of {lean}`Ω`. For a fixed
+$`v \in \mathcal{D}'_{\Gamma_2}(\Omega)`, the product $`u \mapsto u v`
+({name}`Distribution.product`) is a continuous linear map from $`\mathcal{D}'_{\Gamma_1}(\Omega)` to
+$`\mathcal{D}'_{\Gamma_1 + \Gamma_2}(\Omega)`, where $`\Gamma_1 + \Gamma_2`
+({name}`TauCeti.productCone`) consists of the nonzero covectors $`(x, \xi + \eta)` with $`\xi`
+either $`0` or a frequency of {lean}`Γ₁` at $`x`, and $`\eta` either $`0` or a frequency of
+{lean}`Γ₂` at $`x`. -/
 def productRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))
@@ -169,11 +187,12 @@ theorem toDistribution_productRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}�
   exact Distribution.pullback_diagonal_transportCLM_tensorProduct_eq_product (Opens.coe_prod Ω Ω)
     (mapsTo_prodL2Opens Ω) _ (mapsTo_diagonal_prodL2Opens Ω)
 
-/-- **Continuity of the product in the second factor.** Under the hypotheses of
-`TauCeti.WaveFrontSpace.productRightCLM`, for a fixed `u ∈ 𝓓'_{Γ₁}(Ω)` the product `v ↦ u v`
-(`Distribution.product`) is a continuous linear map from `𝓓'_{Γ₂}(Ω)` to
-`𝓓'_{Γ₁ + Γ₂}(Ω)`. Since the product is commutative, it is `productRightCLM` with the roles of
-`Γ₁` and `Γ₂` exchanged. -/
+/-- *Continuity of the product in the second factor.* Under the hypotheses of
+{name}`TauCeti.WaveFrontSpace.productRightCLM`, for a fixed $`u \in \mathcal{D}'_{\Gamma_1}(\Omega)`
+the product $`v \mapsto u v` ({name}`Distribution.product`) is a continuous linear map from
+$`\mathcal{D}'_{\Gamma_2}(\Omega)` to $`\mathcal{D}'_{\Gamma_1 + \Gamma_2}(\Omega)`. Since the
+product is commutative, it is {name}`productRightCLM` with the roles of {lean}`Γ₁` and {lean}`Γ₂`
+exchanged. -/
 def productLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))
@@ -198,8 +217,9 @@ theorem toDistribution_productLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}�
     toDistribution_productRightCLM]
   exact Distribution.product_comm _
 
-/-- The two partial maps of the product agree: `productLeftCLM u v = productRightCLM v u`, both
-being the product `u v`. -/
+/-- The two partial maps of the product agree:
+{lean}`productLeftCLM hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 hopp u v = productRightCLM hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0 hopp v u`,
+both being the product $`u v`. -/
 theorem productLeftCLM_apply (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))
@@ -212,8 +232,9 @@ theorem productLeftCLM_apply (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ�
 
 /-! ### Hypocontinuity -/
 
-/-- The factorisation of `TauCeti.WaveFrontSpace.productRightCLM` through the tensor product:
-`v ↦ (u ↦ u v)` is `v ↦ (u ↦ u ⊗ v)` followed by the fixed pullback along the diagonal. -/
+/-- The factorisation of {name}`TauCeti.WaveFrontSpace.productRightCLM` through the tensor product:
+$`v \mapsto (u \mapsto u v)` is $`v \mapsto (u \mapsto u \otimes v)` followed by the fixed pullback
+along the diagonal. -/
 private theorem productRightCLM_eq_postcomp (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))
@@ -233,8 +254,9 @@ private theorem productRightCLM_eq_postcomp (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ
   ext v u : 2
   simp [productRightCLM]
 
-/-- The factorisation of `TauCeti.WaveFrontSpace.productLeftCLM` through
-`TauCeti.WaveFrontSpace.productRightCLM` with the roles of `Γ₁` and `Γ₂` exchanged. -/
+/-- The factorisation of {name}`TauCeti.WaveFrontSpace.productLeftCLM` through
+{name}`TauCeti.WaveFrontSpace.productRightCLM` with the roles of {lean}`Γ₁` and {lean}`Γ₂`
+exchanged. -/
 private theorem productLeftCLM_eq_postcomp (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))
@@ -247,13 +269,15 @@ private theorem productLeftCLM_eq_postcomp (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ 
   ext u v : 2
   simp [productLeftCLM]
 
-/-- **Hypocontinuity of the product in the normal topology, second factor.** Under the hypotheses
-of `TauCeti.WaveFrontSpace.productRightCLM`, the map `v ↦ (u ↦ u v)`
-(`TauCeti.WaveFrontSpace.productRightCLM`) is continuous from `𝓓'_{Γ₂}(Ω)` to the continuous
-linear maps `𝓓'_{Γ₁}(Ω) →L[ℂ] 𝓓'_{Γ₁ + Γ₂}(Ω)` with the topology of uniform convergence on
-bounded sets: as `v` tends to `0`, `u v` tends to `0` uniformly for `u` in a bounded set of
-`𝓓'_{Γ₁}(Ω)`. It is the pullback along the diagonal of the hypocontinuous tensor product
-(`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`). -/
+/-- *Hypocontinuity of the product in the normal topology, second factor.* Under the hypotheses of
+{name}`TauCeti.WaveFrontSpace.productRightCLM`, the map $`v \mapsto (u \mapsto u v)`
+({name}`TauCeti.WaveFrontSpace.productRightCLM`) is continuous from
+$`\mathcal{D}'_{\Gamma_2}(\Omega)` to the continuous linear maps (over $`\mathbb{C}`) from
+$`\mathcal{D}'_{\Gamma_1}(\Omega)` to $`\mathcal{D}'_{\Gamma_1 + \Gamma_2}(\Omega)` with the
+topology of uniform convergence on bounded sets: as $`v` tends to $`0`, $`u v` tends to $`0`
+uniformly for $`u` in a bounded set of $`\mathcal{D}'_{\Gamma_1}(\Omega)`. It is the pullback along
+the diagonal of the hypocontinuous tensor product
+({name}`TauCeti.WaveFrontSpace.continuous_tensorProductRightCLM`). -/
 theorem continuous_productRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))
@@ -264,13 +288,15 @@ theorem continuous_productRightCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) 
   exact (ContinuousLinearMap.postcomp _ _).continuous.comp (continuous_tensorProductRightCLM
     (Opens.coe_prod Ω Ω) (mapsTo_prodL2Opens Ω) hΓ₁ hcone₁ hΓ₁0 hΓ₂ hcone₂ hΓ₂0)
 
-/-- **Hypocontinuity of the product in the normal topology, first factor.** Under the hypotheses
-of `TauCeti.WaveFrontSpace.productRightCLM`, the map `u ↦ (v ↦ u v)`
-(`TauCeti.WaveFrontSpace.productLeftCLM`) is continuous from `𝓓'_{Γ₁}(Ω)` to the continuous
-linear maps `𝓓'_{Γ₂}(Ω) →L[ℂ] 𝓓'_{Γ₁ + Γ₂}(Ω)` with the topology of uniform convergence on
-bounded sets: as `u` tends to `0`, `u v` tends to `0` uniformly for `v` in a bounded set of
-`𝓓'_{Γ₂}(Ω)`. Together with `TauCeti.WaveFrontSpace.continuous_productRightCLM`, the product is
-hypocontinuous (Brouder, Dang and Hélein, Theorem 6.3). -/
+/-- *Hypocontinuity of the product in the normal topology, first factor.* Under the hypotheses of
+{name}`TauCeti.WaveFrontSpace.productRightCLM`, the map $`u \mapsto (v \mapsto u v)`
+({name}`TauCeti.WaveFrontSpace.productLeftCLM`) is continuous from
+$`\mathcal{D}'_{\Gamma_1}(\Omega)` to the continuous linear maps (over $`\mathbb{C}`) from
+$`\mathcal{D}'_{\Gamma_2}(\Omega)` to $`\mathcal{D}'_{\Gamma_1 + \Gamma_2}(\Omega)` with the
+topology of uniform convergence on bounded sets: as $`u` tends to $`0`, $`u v` tends to $`0`
+uniformly for $`v` in a bounded set of $`\mathcal{D}'_{\Gamma_2}(\Omega)`. Together with
+{name}`TauCeti.WaveFrontSpace.continuous_productRightCLM`, the product is hypocontinuous (Brouder,
+Dang and Hélein, Theorem 6.3). -/
 theorem continuous_productLeftCLM (hΓ₁ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₁))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁) (hΓ₁0 : ∀ p ∈ Γ₁, p.2 ≠ 0)
     (hΓ₂ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ₂))

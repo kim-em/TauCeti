@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Analysis.Fourier.Multiplier.Basic
 
+set_option doc.verso true
+
 /-!
 # Optimal Fourier multiplier bounds
 
 The extended multiplier norm is the infimum of all finite bounds on inverse transforms of
-integrable frequency data whose inverse transforms belong to `Lᵖ`. It is infinite when no bound
-exists. Every finite upper bound on this infimum is itself admissible. Addition requires `1 ≤ p`,
+integrable frequency data whose inverse transforms belong to $`L^p`. It is infinite when no bound
+exists. Every finite upper bound on this infimum is itself admissible. Addition requires $`1 \le p`,
 and composition requires both multiplier norms to be finite. The fibres are complex Banach
 spaces; neither Hilbert structure nor reflexivity is assumed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -101,7 +103,7 @@ theorem fourierMultiplierNorm_zero : fourierMultiplierNorm p (0 : V → X →L[�
   le_antisymm (by simpa only [ENNReal.coe_zero] using
     (fourierMultiplierBound_zero (p := p) (V := V) (X := X) (Y := Y) (C := 0)).norm_le) zero_le
 
-/-- Subadditivity of the Fourier multiplier norm for `1 ≤ p`, including the infinite exponent. -/
+/-- Subadditivity of the Fourier multiplier norm for $`1 \le p`, including the infinite exponent. -/
 theorem fourierMultiplierNorm_add_le (hp : 1 ≤ p) (m n : V → X →L[ℂ] Y) :
     fourierMultiplierNorm p (m + n) ≤ fourierMultiplierNorm p m + fourierMultiplierNorm p n := by
   rw [fourierMultiplierNorm_def (m := m), fourierMultiplierNorm_def (m := n)]
@@ -135,7 +137,7 @@ theorem fourierMultiplierNorm_neg (m : V → X →L[ℂ] Y) :
     fourierMultiplierNorm p (-m) = fourierMultiplierNorm p m := by
   simpa using fourierMultiplierNorm_smul (p := p) (-1) m
 
-/-- The triangle inequality for the multiplier norm of a difference when `1 ≤ p`. -/
+/-- The triangle inequality for the multiplier norm of a difference when $`1 \le p`. -/
 theorem fourierMultiplierNorm_sub_le (hp : 1 ≤ p) (m n : V → X →L[ℂ] Y) :
     fourierMultiplierNorm p (m - n) ≤ fourierMultiplierNorm p m + fourierMultiplierNorm p n := by
   simpa only [sub_eq_add_neg, fourierMultiplierNorm_neg] using
@@ -173,9 +175,10 @@ theorem fourierMultiplierNorm_comp_comp_le {X' Y' : Type*} [NormedAddCommGroup X
         ((fourierMultiplierBound_norm_toNNReal hm).comp
           (A.fourierMultiplierBound_const (V := V) (p := p)))).norm_le
 
-/-- **Conjugation by isometric isomorphisms of the fibres preserves the multiplier norm.** For
-`e : X ≃ₗᵢ X'` and `f : Y ≃ₗᵢ Y'`, the symbol `ξ ↦ f ∘ m ξ ∘ e⁻¹` between `X'` and `Y'` has the
-same multiplier norm as `m`. -/
+/-- *Conjugation by isometric isomorphisms of the fibres preserves the multiplier norm.* For
+{lean}`(e : X ≃ₗᵢ[ℂ] X')` and {lean}`(f : Y ≃ₗᵢ[ℂ] Y')`, the symbol
+$`\xi \mapsto f \circ m \xi \circ e^{-1}` between {lean}`X'` and {lean}`Y'` has the same multiplier
+norm as {lean}`m`. -/
 theorem fourierMultiplierNorm_conj {X' Y' : Type*} [NormedAddCommGroup X'] [NormedSpace ℂ X']
     [CompleteSpace X'] [NormedAddCommGroup Y'] [NormedSpace ℂ Y'] [CompleteSpace Y']
     (e : X ≃ₗᵢ[ℂ] X') (f : Y ≃ₗᵢ[ℂ] Y') (m : V → X →L[ℂ] Y) :
@@ -196,7 +199,7 @@ theorem fourierMultiplierNorm_conj {X' Y' : Type*} [NormedAddCommGroup X'] [Norm
   ext x
   simp
 
-/-- The multiplier norm of a scalar symbol `m • id` is the same on isometrically isomorphic
+/-- The multiplier norm of a scalar symbol $`m \cdot id` is the same on isometrically isomorphic
 fibres. -/
 theorem fourierMultiplierNorm_smul_id_congr {X' : Type*} [NormedAddCommGroup X']
     [NormedSpace ℂ X'] [CompleteSpace X'] (e : X ≃ₗᵢ[ℂ] X') (m : V → ℂ) :

@@ -8,45 +8,50 @@ module
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 public import Mathlib.LinearAlgebra.Matrix.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann--Lebesgue for Fourier coefficients, sine modulation and along a vertical line
 
-The Fourier coefficients of any function on the circle `AddCircle T` tend to `0` as the frequency
-`n → ±∞`, that is, along the cofinite filter on `ℤ`. This is Mathlib's Riemann--Lebesgue lemma on
-`ℝ` applied to the restriction of the function to a period interval. As there, no hypothesis on
-the function is needed: if it is not integrable, every coefficient is `0`. The same holds for the
-coefficients `fourierCoeffOn` of a function on an interval `[a, b]`.
+The Fourier coefficients of any function on the circle {name}`AddCircle` $`T` tend to $`0` as the
+frequency $`n \to \pm\infty`, that is, along the cofinite filter on $`\mathbb{Z}`. This is Mathlib's
+Riemann--Lebesgue lemma on $`\mathbb{R}` applied to the restriction of the function to a period
+interval. As there, no hypothesis on the function is needed: if it is not integrable, every
+coefficient is $`0`. The same holds for the coefficients {name}`AddCircle.fourierCoeffOn` of a
+function on an interval $`[a, b]`.
 
-Testing a function on the vertical line `Re s = c` against a Dirichlet series produces the
-oscillating factor `x ^ (i t)`, which is the Fourier character of frequency `-(2π)⁻¹ log x` in
-the variable `t`. Letting `x → ∞` therefore pushes the frequency out of every compact set, and the
-Riemann--Lebesgue lemma makes the integral vanish: this is Mathlib's
-`Real.tendsto_integral_cpow_mul_I_smul_atTop`.
+Testing a function on the vertical line $`\operatorname{Re} s = c` against a Dirichlet series
+produces the oscillating factor $`x^{i t}`, which is the Fourier character of frequency
+$`-(2\pi)^{-1} \log x` in the variable $`t`. Letting $`x \to \infty` therefore pushes the frequency
+out of every compact set, and the Riemann--Lebesgue lemma makes the integral vanish: this is
+Mathlib's {name}`Real.tendsto_integral_cpow_mul_I_smul_atTop`.
 
-The same factor has modulus `1` and is continuous in `t`, so it multiplies an integrable function
+The same factor has modulus $`1` and is continuous in $`t`, so it multiplies an integrable function
 into an integrable one, also after multiplying by a bounded continuous function such as the
-simple-pole factor `1 / (σ + i t - 1)` for `σ > 1`.
+simple-pole factor $`1 / (\sigma + i t - 1)` for $`\sigma > 1`.
 
 ## Main declarations
 
-* `TauCeti.tendsto_fourierCoeff_cofinite`, `TauCeti.tendsto_fourierCoeffOn_cofinite`: the Fourier
-  coefficients of any function on the circle, or on an interval, tend to `0` as `n → ±∞`.
-* `TauCeti.tendsto_integral_exp_sum_mul_I_smul_cocompact`,
-  `TauCeti.tendsto_integral_exp_sum_int_mul_I_smul_cofinite`: the Fourier integrals
-  `∫ e^{i ∑ᵢ ξᵢxᵢ} f(x) dx` of any function on `ℝ^ι` tend to `0` as `ξ → ∞` in `ℝ^ι`, or in
-  `ℤ^ι`.
-* `TauCeti.tendsto_intervalIntegral_exp_mul_I_smul_cocompact`: Fourier integrals over an oriented
-  interval tend to `0` as the absolute value of the real frequency tends to infinity.
-* `MeasureTheory.Integrable.tendsto_integral_sin_smul_atTop`: sine-modulated integrals
+* {forward}`TauCeti.tendsto_fourierCoeff_cofinite`,
+  {forward}`TauCeti.tendsto_fourierCoeffOn_cofinite`: the Fourier coefficients of any function on
+  the circle, or on an interval, tend to $`0` as $`n \to \pm\infty`.
+* {forward}`TauCeti.tendsto_integral_exp_sum_mul_I_smul_cocompact`,
+  {forward}`TauCeti.tendsto_integral_exp_sum_int_mul_I_smul_cofinite`: the Fourier integrals
+  $`\int e^{i \sum_i \xi_i x_i} f(x)\,dx` of any function on $`\mathbb{R}^{\iota}` tend to $`0` as
+  $`\xi \to \infty` in $`\mathbb{R}^{\iota}`, or in $`\mathbb{Z}^{\iota}`.
+* {forward}`TauCeti.tendsto_intervalIntegral_exp_mul_I_smul_cocompact`: Fourier integrals over an
+  oriented interval tend to $`0` as the absolute value of the real frequency tends to infinity.
+* {forward}`MeasureTheory.Integrable.tendsto_integral_sin_smul_atTop`: sine-modulated integrals
   tend to zero as the real frequency tends to positive infinity.
-* `MeasureTheory.Integrable.tendsto_integral_mul_sin_atTop`: the same for a real function and
-  the frequency written as a factor, `∫ g(u) sin (T u) du → 0`.
+* {forward}`MeasureTheory.Integrable.tendsto_integral_mul_sin_atTop`: the same for a real function
+  and the frequency written as a factor, $`\int g(u) \sin(T u)\,du \to 0`.
 
-* `TauCeti.continuous_cpow_mul_I`, `TauCeti.norm_cpow_mul_I`: the factor `x ^ (t * I)` is
-  continuous in `t` and has modulus `1`.
-* `TauCeti.integrable_inv_sub_one_mul_mul_cpow`: the simple-pole integrand
-  `1 / (σ + t I - 1) * psi t * x ^ (t I)` is integrable when `psi` is.
+* {forward}`TauCeti.continuous_cpow_mul_I`, {forward}`TauCeti.norm_cpow_mul_I`: the factor
+  $`x^{t \cdot I}` is continuous in $`t` and has modulus $`1`.
+* {forward}`TauCeti.integrable_inv_sub_one_mul_mul_cpow`: the simple-pole integrand
+  $`\frac{1}{\sigma + t I - 1} \cdot \psi(t) \cdot x^{t I}` is integrable when $`\psi` is.
 -/
 
 public section
@@ -58,8 +63,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Riemann--Lebesgue for Fourier coefficients**: the Fourier coefficients of any function on
-`AddCircle T` tend to `0` as `n → ±∞`. If `f` is not integrable, every coefficient is `0`. -/
+/-- *Riemann--Lebesgue for Fourier coefficients*: the Fourier coefficients of any function on
+{lean}`AddCircle T` tend to $`0` as $`n \to \pm\infty`. If {lean}`f` is not integrable, every
+coefficient is $`0`. -/
 theorem tendsto_fourierCoeff_cofinite {T : ℝ} [hT : Fact (0 < T)] (f : AddCircle T → E) :
     Tendsto (AddCircle.fourierCoeff f) cofinite (𝓝 0) := by
   have hfreq : Tendsto (fun n : ℤ ↦ (n : ℝ) * T⁻¹) cofinite (cocompact ℝ) :=
@@ -80,26 +86,29 @@ theorem tendsto_fourierCoeff_cofinite {T : ℝ} [hT : Fact (0 < T)] (f : AddCirc
   push_cast
   field_simp
 
-/-- **Riemann--Lebesgue for Fourier coefficients on an interval**: the Fourier coefficients
-`fourierCoeffOn hab f n` of any function `f` on `[a, b]` tend to `0` as `n → ±∞`. -/
+/-- *Riemann--Lebesgue for Fourier coefficients on an interval*: the Fourier coefficients
+{lean}`AddCircle.fourierCoeffOn hab f` at $`n` of any function {lean}`f` on $`[a, b]` tend to $`0`
+as $`n \to \pm\infty`.
+-/
 theorem tendsto_fourierCoeffOn_cofinite {a b : ℝ} (hab : a < b) (f : ℝ → E) :
     Tendsto (AddCircle.fourierCoeffOn hab f) cofinite (𝓝 0) := by
   -- `fourierCoeffOn` is defined as the Fourier coefficient of the `(b - a)`-periodic lift of `f`.
   have := Fact.mk (sub_pos.2 hab)
   exact tendsto_fourierCoeff_cofinite _
 
-/-- The oscillating factor `t ↦ x ^ (t * I)` is continuous for `x > 0`. -/
+/-- The oscillating factor $`t \mapsto x^{t \cdot I}` is continuous for $`x > 0`. -/
 theorem continuous_cpow_mul_I {x : ℝ} (hx : 0 < x) : Continuous fun t : ℝ ↦ (x : ℂ) ^ (t * I) :=
   continuous_const.cpow (continuous_ofReal.mul continuous_const) (by simp [hx])
 
-/-- The oscillating factor `x ^ (t * I)` has modulus `1` for `x > 0`. -/
+/-- The oscillating factor $`x^{t \cdot I}` has modulus $`1` for $`x > 0`. -/
 @[simp]
 theorem norm_cpow_mul_I {x : ℝ} (hx : 0 < x) (t : ℝ) : ‖(x : ℂ) ^ (t * I)‖ = 1 := by
   rw [Complex.norm_cpow_eq_rpow_re_of_pos hx]
   simp
 
-/-- The simple-pole integrand `1 / (s - 1) * psi * x ^ (i t)` on the line `Re s = sigma > 1` is
-integrable once `psi` is: the pole factor is bounded by `(sigma - 1)⁻¹`. -/
+/-- The simple-pole integrand $`\frac{1}{s - 1} \cdot \psi \cdot x^{i t}` on the line
+$`\operatorname{Re} s = \sigma > 1` is integrable once {lean}`psi` is: the pole factor is bounded by
+{lean}`(sigma - 1)⁻¹`. -/
 theorem integrable_inv_sub_one_mul_mul_cpow {psi : ℝ → ℂ} {x sigma : ℝ} (hpsi : Integrable psi)
     (hx : 0 < x) (hsigma : 1 < sigma) :
     Integrable fun t : ℝ ↦ (1 / (sigma + t * I - 1)) * psi t * x ^ (t * I) := by
@@ -120,9 +129,9 @@ theorem integrable_inv_sub_one_mul_mul_cpow {psi : ℝ → ℂ} {x sigma : ℝ} 
       (continuous_cpow_mul_I hx)).aestronglyMeasurable (.of_forall hpolebound)).congr
     (.of_forall fun t ↦ by ring)
 
-/-- The linear map `x ↦ -(2π)⁻¹ ∑ᵢ xᵢ ⬝ᵢ` from `ℝ^ι` to its dual, sending `x` to the frequency
-of the character `e^{i ∑ᵢ xᵢyᵢ}` in the normalization of `Real.fourierChar`. It is Mathlib's
-`dotProductEquiv`, scaled by `-(2π)⁻¹`. -/
+/-- The linear map $`x \mapsto -(2\pi)^{-1} \sum_i x_i \cdot_i` from $`\mathbb{R}^{\iota}` to its
+dual, sending $`x` to the frequency of the character $`e^{i \sum_i x_i y_i}` in the normalization of
+{name}`Real.fourierChar`. It is Mathlib's {name}`dotProductEquiv`, scaled by $`-(2\pi)^{-1}`. -/
 private noncomputable def charFreq (ι : Type*) [Fintype ι] [DecidableEq ι] :
     (ι → ℝ) →ₗ[ℝ] StrongDual ℝ (ι → ℝ) :=
   -(2 * π)⁻¹ • (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ (dotProductEquiv ℝ ι).toLinearMap)
@@ -137,9 +146,10 @@ private theorem charFreq_injective (ι : Type*) [Fintype ι] [DecidableEq ι] :
     (by simp [Real.pi_ne_zero])).comp
     (LinearMap.toContinuousLinearMap.injective.comp (dotProductEquiv ℝ ι).injective)
 
-/-- **Riemann--Lebesgue on `ℝ^ι`**: the Fourier integrals `∫ e^{i ∑ᵢ ξᵢxᵢ} f(x) dx` of any
-function `f` on `ℝ^ι`, for a finite index type `ι`, tend to `0` as the real frequency `ξ → ∞` in
-`ℝ^ι`. If `f` is not integrable, every integral is `0`. -/
+/-- *Riemann--Lebesgue on $`\mathbb{R}^{\iota}`*: the Fourier integrals
+$`\int e^{i \sum_i \xi_i x_i} f(x)\,dx` of any function {lean}`f` on $`\mathbb{R}^{\iota}`, for a
+finite index type {lean}`ι`, tend to $`0` as the real frequency $`\xi \to \infty` in
+$`\mathbb{R}^{\iota}`. If {lean}`f` is not integrable, every integral is $`0`. -/
 theorem tendsto_integral_exp_sum_mul_I_smul_cocompact {ι : Type*} [Fintype ι]
     (f : (ι → ℝ) → E) :
     Tendsto (fun ξ : ι → ℝ ↦ ∫ x, exp ((∑ i, ξ i * x i : ℝ) * I) • f x) (cocompact (ι → ℝ))
@@ -154,9 +164,11 @@ theorem tendsto_integral_exp_sum_mul_I_smul_cocompact {ι : Type*} [Fintype ι]
   congr 3
   field_simp
 
-/-- **Riemann--Lebesgue on `ℝ^ι` along `ℤ^ι`**: the Fourier integrals `∫ e^{i ∑ᵢ dᵢxᵢ} f(x) dx`
-of any function `f` on `ℝ^ι`, for a finite index type `ι`, tend to `0` as `d → ∞` in `ℤ^ι`. This
-is `tendsto_integral_exp_sum_mul_I_smul_cocompact` restricted to the closed lattice `ℤ^ι`. -/
+/-- *Riemann--Lebesgue on $`\mathbb{R}^{\iota}` along $`\mathbb{Z}^{\iota}`*: the Fourier integrals
+$`\int e^{i \sum_i d_i x_i} f(x)\,dx` of any function {lean}`f` on $`\mathbb{R}^{\iota}`, for a
+finite index type {lean}`ι`, tend to $`0` as $`d \to \infty` in $`\mathbb{Z}^{\iota}`. This is
+{name}`tendsto_integral_exp_sum_mul_I_smul_cocompact` restricted to the closed lattice
+$`\mathbb{Z}^{\iota}`. -/
 theorem tendsto_integral_exp_sum_int_mul_I_smul_cofinite {ι : Type*} [Fintype ι]
     (f : (ι → ℝ) → E) :
     Tendsto (fun d : ι → ℤ ↦ ∫ x, exp ((∑ i, d i * x i : ℝ) * I) • f x) cofinite (𝓝 0) := by
@@ -164,7 +176,7 @@ theorem tendsto_integral_exp_sum_int_mul_I_smul_cofinite {ι : Type*} [Fintype �
   exact (tendsto_integral_exp_sum_mul_I_smul_cocompact f).comp
     (Topology.IsClosedEmbedding.piMap fun _ ↦ Int.isClosedEmbedding_coe_real).tendsto_cocompact
 
-/-- The Fourier integral of `f` over an oriented interval tends to `0` as the absolute value
+/-- The Fourier integral of {lean}`f` over an oriented interval tends to $`0` as the absolute value
 of the frequency tends to infinity. No integrability hypothesis is needed, as the Bochner
 integral vanishes on nonintegrable functions. -/
 theorem tendsto_intervalIntegral_exp_mul_I_smul_cocompact (f : ℝ → E) (u v : ℝ) :
@@ -232,8 +244,9 @@ theorem MeasureTheory.Integrable.tendsto_integral_sin_smul_atTop
       rw [show (2 * π * T) * u = -2 * π * u * -T by ring]
     exact heq ▸ hi (2 * π * T)
 
-/-- **Riemann--Lebesgue for real sine modulation**: for an integrable real function `g`, the
-integral `∫ g(u) sin (T u) du` tends to zero as the frequency `T` tends to positive infinity. -/
+/-- *Riemann--Lebesgue for real sine modulation*: for an integrable real function {lean}`g`, the
+integral $`\int g(u) \sin(T u)\,du` tends to zero as the frequency $`T` tends to positive infinity.
+-/
 theorem MeasureTheory.Integrable.tendsto_integral_mul_sin_atTop {g : ℝ → ℝ} (hg : Integrable g) :
     Tendsto (fun T : ℝ ↦ ∫ u, g u * Real.sin (T * u)) atTop (nhds 0) := by
   have h := ((hg.ofReal (𝕜 := ℂ)).tendsto_integral_sin_smul_atTop.comp

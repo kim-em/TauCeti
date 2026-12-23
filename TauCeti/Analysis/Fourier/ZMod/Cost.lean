@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Fourier.CostModel
 public import TauCeti.Analysis.Fourier.ZMod.RadixTwo
 import TauCeti.Data.ZMod.Count
 import TauCeti.Data.ZMod.FinEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic costs of radix-2 Fourier transforms
@@ -16,15 +19,15 @@ import TauCeti.Data.ZMod.FinEquiv
 We count real multiplications and additions, in that order, for sparse matrix-vector
 products. Permutations are free. Each butterfly row needs one complex addition, and each
 twiddle block has a half-block of roots of unity whose cost depends on their orders.
-`TauCeti.factorizationCost_sandeTukey_and_cooleyTukey` gives both algorithms’ exact counts
-for lengths at least four, while `TauCeti.factorizationCost_sandeTukeyFactors_zero` and
-`TauCeti.factorizationCost_sandeTukeyFactors_one` cover lengths one and two. By
-`TauCeti.factorizationCost_cooleyTukeyFactors` the transposed algorithm costs the same at
+{forward}`TauCeti.factorizationCost_sandeTukey_and_cooleyTukey` gives both algorithms’ exact counts
+for lengths at least four, while {forward}`TauCeti.factorizationCost_sandeTukeyFactors_zero` and
+{forward}`TauCeti.factorizationCost_sandeTukeyFactors_one` cover lengths one and two. By
+{forward}`TauCeti.factorizationCost_cooleyTukeyFactors` the transposed algorithm costs the same at
 every length.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, Birkhäuser,
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, Birkhäuser,
   2018, §5.2.5, Remark 5.10 and Example 5.11, pp. 250–253.
 -/
 
@@ -89,7 +92,7 @@ theorem mulVecCost_twiddleMatrix {t n : ℕ} (hn : n < t) :
   · rw [constMulCost_exp_neg (by positivity), ite_eq_left (dvd_mul_of_dvd_right hd _)]
   · exact constMulCost_one
 
-/-- In a half-block of length `4d`, two fourth roots save three multiplications and three
+/-- In a half-block of length $`4d`, two fourth roots save three multiplications and three
 additions each, and two primitive eighth roots save one multiplication and one addition each,
 compared with general constants. -/
 private theorem twiddle_half_cost (d : ℕ) {N : ℕ} [NeZero N] (hN : N = 4 * d) :
@@ -143,7 +146,7 @@ theorem mulVecCost_twiddleMatrix_add {t n : ℕ} (hn : n + 3 ≤ t) :
   rw [he, ← smul_add, h, hsub, pow_add 2 (n + 2)]
   simp [Prod.smul_mk, mul_assoc, mul_comm]
 
-/-- The arithmetic cost through stage `n` at fixed transform length `2 ^ t`. -/
+/-- The arithmetic cost through stage {lean}`n` at fixed transform length $`2^t`. -/
 private def partialCost (t n : ℕ) : ℕ × ℕ :=
   ((List.range n).flatMap fun i =>
     [twiddleMatrix t (i + 1), butterflyMatrix t (i + 1)]).factorizationCost
@@ -153,10 +156,10 @@ private theorem partialCost_succ {t n : ℕ} (hn : n < t) :
       (0, 2 * 2 ^ t) := by
   simp [partialCost, List.range_succ, hn, add_assoc]
 
-/-- Cumulative arithmetic cost through stage `n + 2` for `n + 2 ≤ t`, written in additive form in
-`ℕ`: relative to `(3 * 2 ^ (t - 1), 7 * 2 ^ (t - 1))` per stage, the total savings through stage
-`n + 2` are `5 * 2 ^ t - 8 * 2 ^ (t - (n + 2))` of each operation (for stages numbered at least
-three, the per-stage twiddle savings halve at each step). -/
+/-- Cumulative arithmetic cost through stage $`n + 2` for $`n + 2 \le t`, written in additive form
+in $`\mathbb{N}`: relative to $`(3 \cdot 2^{t - 1}, 7 \cdot 2^{t - 1})` per stage, the total savings
+through stage $`n + 2` are $`5 \cdot 2^t - 8 \cdot 2^{t - (n + 2)}` of each operation (for stages
+numbered at least three, the per-stage twiddle savings halve at each step). -/
 private theorem partialCost_add {t n : ℕ} (hn : n + 2 ≤ t) :
     partialCost t (n + 2) + (5 * 2 ^ t, 5 * 2 ^ t) =
       (3 * 2 ^ (t - 1) * (n + 2) + 8 * 2 ^ (t - (n + 2)),
@@ -197,8 +200,8 @@ private theorem partialCost_add {t n : ℕ} (hn : n + 2 ≤ t) :
     (cooleyTukeyFactors t).factorizationCost = (sandeTukeyFactors t).factorizationCost := by
   rw [cooleyTukeyFactors_eq_reverse, List.factorizationCost_reverse]
 
-/-- For `t ≥ 2` the Sande–Tukey and Cooley–Tukey FFTs of length `N = 2 ^ t` each use
-`3Nt/2 - 5N + 8` real multiplications and `7Nt/2 - 5N + 8` real additions. -/
+/-- For $`t \ge 2` the Sande–Tukey and Cooley–Tukey FFTs of length $`N = 2^t` each use
+$`3Nt/2 - 5N + 8` real multiplications and $`7Nt/2 - 5N + 8` real additions. -/
 theorem factorizationCost_sandeTukey_and_cooleyTukey {t : ℕ} (ht : 2 ≤ t) :
     (((sandeTukeyFactors t).factorizationCost.1 : ℤ) = 3 * 2 ^ (t - 1) * t - 5 * 2 ^ t + 8 ∧
      ((sandeTukeyFactors t).factorizationCost.2 : ℤ) = 7 * 2 ^ (t - 1) * t - 5 * 2 ^ t + 8) ∧

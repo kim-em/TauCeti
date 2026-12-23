@@ -12,62 +12,74 @@ public import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fourier integral on `L¹ ∩ L²`
+# The Fourier integral on $`L^1 \cap L^2`
 
-On a finite-dimensional real inner product space `E`, Mathlib has two Fourier transforms: the
-Fourier integral `𝓕 f ξ = ∫ 𝐞(-⟪x, ξ⟫) • f x` of a function, and the Fourier transform on
-`L²(E, F)` (`MeasureTheory.Lp.fourierTransformₗᵢ`), obtained by extending the Fourier transform of
-Schwartz functions by continuity. This file proves **Plancherel's theorem on `L¹ ∩ L²`**: if `f`
-is integrable and square integrable, then `𝓕 f` is square integrable with `‖𝓕 f‖₂ = ‖f‖₂`, and
-the Fourier integral preserves the `L²` inner product of two such functions (Parseval's identity).
+On a finite-dimensional real inner product space $`E`, Mathlib has two Fourier transforms: the
+Fourier integral $`\mathcal{F} f(\xi) = \int \mathbf{e}(-\langle x, \xi \rangle) \cdot f(x)` of a
+function, and the Fourier transform on $`L^2(E, F)` ({name}`MeasureTheory.Lp.fourierTransformₗᵢ`),
+obtained by extending the Fourier transform of Schwartz functions by continuity. This file proves
+*Plancherel's theorem on $`L^1 \cap L^2`*: if $`f` is integrable and square integrable, then
+$`\mathcal{F} f` is square integrable with $`\|\mathcal{F} f\|_2 = \|f\|_2`, and the Fourier
+integral preserves the $`L^2` inner product of two such functions (Parseval's identity).
 
-It rests on the fact that the two transforms agree on `L¹ ∩ L²`: the `L²` Fourier
-transform of the class of such an `f` is almost everywhere the Fourier integral of `f`. Both are
-the Fourier transform of `f` as a tempered distribution
-(`MeasureTheory.Lp.fourier_toTemperedDistribution_eq`,
-`MeasureTheory.Lp.fourier_toTemperedDistribution_apply`), and an `L²` function is determined
+It rests on the fact that the two transforms agree on $`L^1 \cap L^2`: the $`L^2` Fourier
+transform of the class of such an $`f` is almost everywhere the Fourier integral of $`f`. Both are
+the Fourier transform of $`f` as a tempered distribution
+({name}`MeasureTheory.Lp.fourier_toTemperedDistribution_eq`,
+{name}`MeasureTheory.Lp.fourier_toTemperedDistribution_apply`), and an $`L^2` function is determined
 almost everywhere by its pairings with Schwartz functions.
 
-Together with the `L¹ → L^∞` bound `‖𝓕 f‖_∞ ≤ ‖f‖₁` (`TauCeti.eLpNorm_fourier_top_le`), these are
-the two endpoint estimates which the Riesz–Thorin theorem interpolates to the Hausdorff–Young
-inequality, in `TauCeti.Analysis.Fourier.HausdorffYoung`.
+Together with the $`L^1 \to L^{\infty}` bound $`\|\mathcal{F} f\|_\infty \le \|f\|_1`
+({name}`TauCeti.eLpNorm_fourier_top_le`), these are the two endpoint estimates which the
+Riesz–Thorin theorem interpolates to the Hausdorff–Young inequality, in
+{module -checked}`TauCeti.Analysis.Fourier.HausdorffYoung`.
 
-The file also records the Fourier transform of an `L²` derivative: if the tempered distribution
-`f` has a Fourier transform `v ∈ L^q`, `1 ≤ q`, and the derivative `∂_m f` is an `L²` function
-`d`, then `𝓕 d(ξ) = 2πi⟪ξ, m⟫ v(ξ)` almost everywhere; the reflection formula
-`𝓕⁻ f(ξ) = 𝓕 f(-ξ)` for `f ∈ L²`, with its consequence `𝓕 (𝓕 f)(ξ) = f(-ξ)`; and the Fourier
-transform of an `L²` dilation: the `L²` Fourier transform turns the normalized dilation `D_r` into
-`D_{r⁻¹}`.
+The file also records the Fourier transform of an $`L^2` derivative: if the tempered distribution
+$`f` has a Fourier transform $`v \in L^q`, $`1 \le q`, and the derivative $`\partial_m f` is an
+$`L^2` function $`d`, then $`\mathcal{F} d(\xi) = 2\pi i \langle \xi, m \rangle v(\xi)` almost
+everywhere; the reflection formula $`\mathcal{F}^- f(\xi) = \mathcal{F} f(-\xi)` for $`f \in L^2`,
+with its consequence $`\mathcal{F}(\mathcal{F} f)(\xi) = f(-\xi)`; and the Fourier transform of an
+$`L^2` dilation: the $`L^2` Fourier transform turns the normalized dilation $`D_r` into
+$`D_{r^{-1}}`.
 
 ## Main declarations
 
-* `MeasureTheory.Integrable.coeFn_fourier_toLp`: on `L¹ ∩ L²` the `L²` Fourier transform is the
-  Fourier integral.
-* `MeasureTheory.Integrable.coeFn_fourier_compLp`: the same for `L ∘ w`, with `L` continuous
-  linear and `w ∈ L¹ ∩ L²`.
-* `MeasureTheory.Integrable.eLpNorm_fourier_two_eq`: Plancherel's theorem on `L¹ ∩ L²`.
-* `MeasureTheory.Integrable.memLp_fourier_two`: the Fourier integral of a function in `L¹ ∩ L²`
-  lies in `L²`.
-* `MeasureTheory.Integrable.integral_inner_fourier_fourier`: Parseval's identity on `L¹ ∩ L²`.
-* `MeasureTheory.Lp.fourier_ae_eq_of_lineDerivOp_eq`: the Fourier transform of an `L²` derivative
-  `∂_m f` is `2πi⟪ξ, m⟫ 𝓕f`.
-* `MeasureTheory.Lp.fourierTransformₗᵢ_apply`: the linear isometry `Lp.fourierTransformₗᵢ` is the
-  Fourier transform `𝓕` on `L²`.
-* `MeasureTheory.Lp.ext_fourier`: two `L²` functions with almost everywhere equal Fourier
-  transforms are equal, and `MeasureTheory.Lp.eq_zero_iff_fourier_ae_eq_zero`, its form for `0`.
-* `MeasureTheory.Lp.coeFn_fourierInv`: `𝓕⁻ f ξ = 𝓕 f (-ξ)` almost everywhere, for `f ∈ L²`.
-* `MeasureTheory.Lp.coeFn_fourier_fourier`: `𝓕 (𝓕 f) ξ = f (-ξ)` almost everywhere, for `f ∈ L²`.
-* `MeasureTheory.Lp.eLpNorm_fourier_eq`: Plancherel, `‖𝓕 f‖_{L²} = ‖f‖_{L²}` for the
-  representative of `𝓕 f`.
-* `MeasureTheory.Lp.fourier_dilateLp`: the `L²` Fourier transform turns the normalized dilation
-  `D_r` of `L²` into `D_{r⁻¹}`.
+* {forward}`MeasureTheory.Integrable.coeFn_fourier_toLp`: on $`L^1 \cap L^2` the $`L^2` Fourier
+  transform is the Fourier integral.
+* {forward}`MeasureTheory.Integrable.coeFn_fourier_compLp`: the same for $`L \circ w`, with $`L`
+  continuous linear and $`w \in L^1 \cap L^2`.
+* {forward}`MeasureTheory.Integrable.eLpNorm_fourier_two_eq`: Plancherel's theorem on
+  $`L^1 \cap L^2`.
+* {forward}`MeasureTheory.Integrable.memLp_fourier_two`: the Fourier integral of a function in
+  $`L^1 \cap L^2` lies in $`L^2`.
+* {forward}`MeasureTheory.Integrable.integral_inner_fourier_fourier`: Parseval's identity on
+  $`L^1 \cap L^2`.
+* {forward}`MeasureTheory.Lp.fourier_ae_eq_of_lineDerivOp_eq`: the Fourier transform of an $`L^2`
+  derivative $`\partial_m f` is $`2\pi i \langle \xi, m \rangle \mathcal{F} f`.
+* {forward}`MeasureTheory.Lp.fourierTransformₗᵢ_apply`: the linear isometry
+  {name (full := MeasureTheory.Lp.fourierTransformₗᵢ)}`Lp.fourierTransformₗᵢ` is the Fourier
+  transform $`\mathcal{F}` on $`L^2`.
+* {forward}`MeasureTheory.Lp.ext_fourier`: two $`L^2` functions with almost everywhere equal Fourier
+  transforms are equal, and {forward}`MeasureTheory.Lp.eq_zero_iff_fourier_ae_eq_zero`, its form for
+  $`0`.
+* {forward}`MeasureTheory.Lp.coeFn_fourierInv`: $`\mathcal{F}^- f \xi = \mathcal{F} f (-\xi)` almost
+  everywhere, for $`f \in L^2`.
+* {forward}`MeasureTheory.Lp.coeFn_fourier_fourier`: $`\mathcal{F}(\mathcal{F} f)(\xi) = f(-\xi)`
+  almost everywhere, for $`f \in L^2`.
+* {forward}`MeasureTheory.Lp.eLpNorm_fourier_eq`: Plancherel,
+  $`\|\mathcal{F} f\|_{L^2} = \|f\|_{L^2}` for the representative of $`\mathcal{F} f`.
+* {forward}`MeasureTheory.Lp.fourier_dilateLp`: the $`L^2` Fourier transform turns the normalized
+  dilation $`D_r` of $`L^2` into $`D_{r^{-1}}`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 2.2.4.
-* E. M. Stein, G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 2.2.4.
+* E. M. Stein, G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I,
   Theorem 2.1.
 -/
 
@@ -83,8 +95,9 @@ namespace MeasureTheory.Integrable
 
 variable [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {f : E → F}
 
-/-- On `L¹ ∩ L²` the Fourier transform on `L²` is the Fourier integral: for `f` integrable and
-square integrable, the `L²` Fourier transform of the class of `f` is almost everywhere `𝓕 f`. -/
+/-- On $`L^1 \cap L^2` the Fourier transform on $`L^2` is the Fourier integral: for {lean}`f`
+integrable and square integrable, the $`L^2` Fourier transform of the class of {lean}`f` is almost
+everywhere {lean}`𝓕 f`. -/
 theorem coeFn_fourier_toLp (hf : Integrable f) (hf₂ : MemLp f 2) :
     ⇑(𝓕 (hf₂.toLp f) : Lp F 2 (volume : Measure E)) =ᵐ[volume] 𝓕 f := by
   refine Lp.ae_eq_of_toTemperedDistribution_apply_eq _ hf.continuous_fourier.locallyIntegrable
@@ -92,8 +105,8 @@ theorem coeFn_fourier_toLp (hf : Integrable f) (hf₂ : MemLp f 2) :
   rw [← Lp.fourier_toTemperedDistribution_eq]
   exact Lp.fourier_toTemperedDistribution_apply _ hf hf₂.coeFn_toLp φ
 
-/-- For a continuous linear map `L` and an integrable `w ∈ L²`, the `L²` Fourier transform of
-`L ∘ w` is almost everywhere the Fourier integral of `x ↦ L (w x)`. -/
+/-- For a continuous linear map {lean}`L` and an integrable $`w \in L^2`, the $`L^2` Fourier
+transform of $`L \circ w` is almost everywhere the Fourier integral of {lean}`fun x ↦ L (w x)`. -/
 theorem coeFn_fourier_compLp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {w : Lp G 2 (volume : Measure E)} (hw : Integrable w) (L : G →L[ℝ] F) :
     ⇑(𝓕 (L.compLp w) : Lp F 2 (volume : Measure E)) =ᵐ[volume] 𝓕 fun x ↦ L (w x) := by
@@ -105,7 +118,7 @@ theorem coeFn_fourier_compLp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ
   rw [hL]
   exact (L.integrable_comp hw).coeFn_fourier_toLp hf₂
 
-/-- On `L¹ ∩ L²`, the inverse Fourier transform on `L²` agrees almost everywhere with the
+/-- On $`L^1 \cap L^2`, the inverse Fourier transform on $`L^2` agrees almost everywhere with the
 inverse Fourier integral. -/
 theorem coeFn_fourierInv_toLp (hf : Integrable f) (hf₂ : MemLp f 2) :
     ⇑(𝓕⁻ (hf₂.toLp f) : Lp F 2 (volume : Measure E)) =ᵐ[volume] 𝓕⁻ f := by
@@ -117,8 +130,8 @@ theorem coeFn_fourierInv_toLp (hf : Integrable f) (hf₂ : MemLp f 2) :
   rw [← Lp.fourierInv_toTemperedDistribution_eq]
   exact Lp.fourierInv_toTemperedDistribution_apply _ hf hf₂.coeFn_toLp φ
 
-/-- **Plancherel's theorem on `L¹ ∩ L²`.** The Fourier integral of an integrable, square
-integrable function has the same `L²` norm as the function. -/
+/-- *Plancherel's theorem on $`L^1 \cap L^2`.* The Fourier integral of an integrable, square
+integrable function has the same $`L^2` norm as the function. -/
 theorem eLpNorm_fourier_two_eq (hf : Integrable f) (hf₂ : MemLp f 2) :
     eLpNorm (𝓕 f) 2 volume = eLpNorm f 2 volume := by
   rw [← eLpNorm_congr_ae (hf.coeFn_fourier_toLp hf₂), ← eLpNorm_congr_ae hf₂.coeFn_toLp,
@@ -126,7 +139,7 @@ theorem eLpNorm_fourier_two_eq (hf : Integrable f) (hf₂ : MemLp f 2) :
     ← Lp.norm_def, Lp.norm_fourier_eq]
 
 /-- Plancherel in integral form. The Fourier integral preserves the integral of the
-squared norm on `L¹ ∩ L²`. -/
+squared norm on $`L^1 \cap L^2`. -/
 theorem integral_norm_fourier_sq_eq (hf : Integrable f) (hf₂ : MemLp f 2) :
     ∫ ξ, ‖𝓕 f ξ‖ ^ 2 = ∫ x, ‖f x‖ ^ 2 := by
   rw [integral_norm_sq_eq_toReal_eLpNorm_sq hf.continuous_fourier.aestronglyMeasurable,
@@ -138,8 +151,8 @@ theorem memLp_fourier_two (hf : Integrable f) (hf₂ : MemLp f 2) : MemLp (𝓕 
     ((hf.eLpNorm_fourier_two_eq hf₂).trans_lt hf₂.eLpNorm_lt_top)
 
 open scoped ComplexInnerProductSpace in
-/-- **Parseval's identity on `L¹ ∩ L²`.** The Fourier integrals of two integrable, square
-integrable functions have the same `L²` inner product as the functions. -/
+/-- *Parseval's identity on $`L^1 \cap L^2`.* The Fourier integrals of two integrable, square
+integrable functions have the same $`L^2` inner product as the functions. -/
 theorem integral_inner_fourier_fourier (hf : Integrable f) (hf₂ : MemLp f 2) {g : E → F}
     (hg : Integrable g) (hg₂ : MemLp g 2) :
     ∫ ξ, ⟪𝓕 f ξ, 𝓕 g ξ⟫ = ∫ x, ⟪f x, g x⟫ := by
@@ -166,35 +179,36 @@ open scoped LineDeriv SchwartzMap Real
 
 variable [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- The linear isometry `Lp.fourierTransformₗᵢ` is the Fourier transform `𝓕` on `L²`. -/
+/-- The linear isometry {name}`Lp.fourierTransformₗᵢ` is the Fourier transform $`\mathcal{F}` on
+$`L^2`. -/
 @[simp]
 theorem fourierTransformₗᵢ_apply (f : Lp F 2 (volume : Measure E)) :
     fourierTransformₗᵢ E F f = 𝓕 f :=
   rfl
 
-/-- The inverse of the linear isometry `Lp.fourierTransformₗᵢ` is the inverse Fourier transform
-`𝓕⁻` on `L²`. -/
+/-- The inverse of the linear isometry {name}`Lp.fourierTransformₗᵢ` is the inverse Fourier
+transform $`\mathcal{F}^-` on $`L^2`. -/
 @[simp]
 theorem fourierTransformₗᵢ_symm_apply (f : Lp F 2 (volume : Measure E)) :
     (fourierTransformₗᵢ E F).symm f = 𝓕⁻ f :=
   rfl
 
-/-- **Fourier uniqueness on `L²`.** Two `L²` functions whose Fourier transforms agree almost
+/-- *Fourier uniqueness on $`L^2`.* Two $`L^2` functions whose Fourier transforms agree almost
 everywhere are equal. -/
 theorem ext_fourier {f g : Lp F 2 (volume : Measure E)}
     (h : (𝓕 f : Lp F 2 (volume : Measure E)) =ᵐ[volume] (𝓕 g : Lp F 2 (volume : Measure E))) :
     f = g :=
   (fourierTransformₗᵢ E F).injective (Lp.ext h)
 
-/-- An `L²` function vanishes exactly when its Fourier transform vanishes almost everywhere. -/
+/-- An $`L^2` function vanishes exactly when its Fourier transform vanishes almost everywhere. -/
 theorem eq_zero_iff_fourier_ae_eq_zero {f : Lp F 2 (volume : Measure E)} :
     f = 0 ↔ (𝓕 f : Lp F 2 (volume : Measure E)) =ᵐ[volume] 0 := by
   rw [← (fourierTransformₗᵢ E F).map_eq_zero_iff, fourierTransformₗᵢ_apply,
     Lp.eq_zero_iff_ae_eq_zero]
 
-/-- **The Fourier transform of a derivative.** If a tempered distribution `f` has the `L^q`
-Fourier transform `v` and its derivative in the direction `m` is an `L²` function `d`, then
-`𝓕 d(ξ) = 2πi⟪ξ, m⟫ v(ξ)` almost everywhere. -/
+/-- *The Fourier transform of a derivative.* If a tempered distribution {lean}`f` has the $`L^q`
+Fourier transform {lean}`v` and its derivative in the direction {lean}`m` is an $`L^2` function
+{lean}`d`, then $`\mathcal{F} d(\xi) = 2\pi i \langle \xi, m \rangle v(\xi)` almost everywhere. -/
 theorem fourier_ae_eq_of_lineDerivOp_eq {f : 𝓢'(E, F)} {q : ℝ≥0∞} [Fact (1 ≤ q)]
     {v : Lp F q (volume : Measure E)} {d : Lp F 2 (volume : Measure E)} (hv : 𝓕 f = v) {m : E}
     (hd : ∂_{m} f = d) :
@@ -204,8 +218,8 @@ theorem fourier_ae_eq_of_lineDerivOp_eq {f : 𝓢'(E, F)} {q : ℝ≥0∞} [Fact
   exact (DFunLike.congr_fun (smulLeftCLM_smul (F := F) (g := fun ξ : E ↦ (inner ℝ ξ m : ℂ))
     (by fun_prop) (2 * π * Complex.I)) _).symm
 
-/-- The inverse Fourier transform on `L²` is the reflection of the Fourier transform:
-`𝓕⁻ f ξ = 𝓕 f (-ξ)` for almost every `ξ`. -/
+/-- The inverse Fourier transform on $`L^2` is the reflection of the Fourier transform:
+$`\mathcal{F}^- f \xi = \mathcal{F} f (-\xi)` for almost every $`\xi`. -/
 theorem coeFn_fourierInv (f : Lp F 2 (volume : Measure E)) :
     (𝓕⁻ f : Lp F 2 (volume : Measure E)) =ᵐ[volume] fun ξ ↦ 𝓕 f (-ξ) := by
   have hneg := (Lp.memLp (𝓕 f)).comp_measurePreserving (Measure.measurePreserving_neg volume)
@@ -225,8 +239,8 @@ theorem coeFn_fourierInv (f : Lp F 2 (volume : Measure E)) :
         rw [toTemperedDistribution_apply, ← integral_neg_eq_self]
         simp [ψ, SchwartzMap.compCLMOfContinuousLinearEquiv_apply]
 
-/-- Applying the Fourier transform on `L²` twice reflects the variable:
-`𝓕 (𝓕 f) ξ = f (-ξ)` for almost every `ξ`, for `f ∈ L²`. -/
+/-- Applying the Fourier transform on $`L^2` twice reflects the variable:
+$`\mathcal{F}(\mathcal{F} f)(\xi) = f(-\xi)` for almost every $`\xi`, for $`f \in L^2`. -/
 theorem coeFn_fourier_fourier (f : Lp F 2 (volume : Measure E)) :
     (𝓕 (𝓕 f : Lp F 2 (volume : Measure E)) : Lp F 2 (volume : Measure E)) =ᵐ[volume]
       fun ξ ↦ f (-ξ) := by
@@ -235,8 +249,8 @@ theorem coeFn_fourier_fourier (f : Lp F 2 (volume : Measure E)) :
   rw [neg_neg, FourierTransform.fourierInv_fourier_eq] at hξ
   exact hξ.symm
 
-/-- **Plancherel's theorem** for the `L²` seminorm of the representative of `𝓕 f`:
-`‖𝓕 f‖_{L²} = ‖f‖_{L²}`. -/
+/-- *Plancherel's theorem* for the $`L^2` seminorm of the representative of {lean}`𝓕 f`:
+$`\|\mathcal{F} f\|_{L^2} = \|f\|_{L^2}`. -/
 @[simp]
 theorem eLpNorm_fourier_eq (f : Lp F 2 (volume : Measure E)) :
     eLpNorm (𝓕 f : Lp F 2 (volume : Measure E)) 2 volume = ‖f‖ₑ := by
@@ -248,7 +262,7 @@ section Dilation
 
 open Measure Module
 
-/-- `MeasureTheory.Lp.fourier_dilateLp` for the class of a Schwartz function. -/
+/-- {forward}`MeasureTheory.Lp.fourier_dilateLp` for the class of a Schwartz function. -/
 private theorem fourier_dilateLp_toLp {r : ℝ} (hr : 0 < r) (φ : 𝓢(E, F)) :
     𝓕 (dilateLp volume ℝ 2 r hr (φ.toLp 2)) =
       dilateLp volume ℝ 2 r⁻¹ (inv_pos.2 hr) (𝓕 (φ.toLp 2)) := by
@@ -275,9 +289,10 @@ private theorem fourier_dilateLp_toLp {r : ℝ} (hr : 0 < r) (φ : 𝓢(E, F)) :
     ← Real.rpow_add_natCast hr.ne']
   ring_nf
 
-/-- **The `L²` Fourier transform of a dilation.** The Fourier transform on `L²` turns the normalized
-dilation by `r > 0` into the normalized dilation by `r⁻¹`: replacing `f` by
-`r ^ (-n/2) • f (r⁻¹ • ·)` replaces `𝓕 f` by `r ^ (n/2) • 𝓕 f (r • ·)`. -/
+/-- *The $`L^2` Fourier transform of a dilation.* The Fourier transform on $`L^2` turns the
+normalized dilation by $`r > 0` into the normalized dilation by $`r^{-1}`: replacing {lean}`f` by
+$`r^{-n/2} \cdot f (r^{-1} \cdot \cdot)` replaces {lean}`𝓕 f` by
+$`r^{n/2} \cdot \mathcal{F} f (r \cdot \cdot)`. -/
 theorem fourier_dilateLp {r : ℝ} (hr : 0 < r) (f : Lp F 2 (volume : Measure E)) :
     𝓕 (dilateLp volume ℝ 2 r hr f) = dilateLp volume ℝ 2 r⁻¹ (inv_pos.2 hr) (𝓕 f) := by
   have hc₁ : Continuous fun f : Lp F 2 (volume : Measure E) ↦ 𝓕 (dilateLp volume ℝ 2 r hr f) :=

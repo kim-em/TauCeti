@@ -15,94 +15,105 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Range
 import TauCeti.Algebra.Ring.Commutator
 import TauCeti.Analysis.Normed.Operator.ApproximateInverse
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compressions of operators between ranges of idempotents
 
-For continuous linear endomorphisms `p`, `q` and `T` of a topological module `M`, the
-*compression* `ContinuousLinearMap.compress p q T` is the operator `x ↦ q (T x)` from the range of
-`p` to the range of `q`. When `p` and `q` are idempotent these ranges are closed complemented
-subspaces, and `compress p q T` is the operator `q T p` regarded as a map between them. Toeplitz
-operators, the compressions `P u P` of an invertible operator by a projection, and the
-compressions `e F e` of the operator of a Fredholm module by an idempotent, from which the index
-pairing of a Fredholm module with K-theory is built, are all of this form. The idempotents need
-not be self-adjoint, or even defined on a Hilbert space.
+For continuous linear endomorphisms $`p`, $`q` and $`T` of a topological module $`M`, the
+_compression_ {forward}`ContinuousLinearMap.compress` $`p`, $`q`, $`T` is the operator
+$`x \mapsto q(T(x))` from the range of $`p` to the range of $`q`. When $`p` and $`q` are idempotent
+these ranges are closed complemented subspaces, and $`\operatorname{compress}(p, q, T)` is the
+operator $`q T p` regarded as a map between them. Toeplitz operators, the compressions $`P u P` of
+an invertible operator by a projection, and the compressions $`e F e` of the operator of a Fredholm
+module by an idempotent, from which the index pairing of a Fredholm module with K-theory is built,
+are all of this form. The idempotents need not be self-adjoint, or even defined on a Hilbert space.
 
-Compression is linear in `T` and composes as
-`compress q r S ∘ compress p q T = compress p r (S q T)`. A compact operator compresses to a
-compact operator, and compression only sees `T` through `T p`. Atkinson's theorem then gives a
-Fredholm criterion: `compress p q T` is Fredholm as soon as `compress q p S` inverts it modulo
-compact operators, which holds when `p S q T p - p` and `q T p S q - q` are compact
-(`ContinuousLinearMap.isFredholm_compress`). In particular, if `T` is
-invertible and commutes with an idempotent `p` modulo compact operators, then `p T p` is Fredholm
-on the range of `p` (`ContinuousLinearMap.isFredholm_compress_self`), which is the abstract form of
-the Fredholm property of Toeplitz operators with invertible symbol.
+Compression is linear in $`T` and composes as
+$`\operatorname{compress}(q, r, S) \circ \operatorname{compress}(p, q, T) = \operatorname{compress}(p, r, S q T)`.
+A compact operator compresses to a compact operator, and compression only sees $`T` through $`T p`.
+Atkinson's theorem then gives a Fredholm criterion: $`\operatorname{compress}(p, q, T)` is Fredholm
+as soon as $`\operatorname{compress}(q, p, S)` inverts it modulo compact operators, which holds when
+$`p S q T p - p` and $`q T p S q - q` are compact
+({forward}`ContinuousLinearMap.isFredholm_compress`). In particular, if $`T` is invertible and
+commutes with an idempotent $`p` modulo compact operators, then $`p T p` is Fredholm on the range of
+$`p` ({forward}`ContinuousLinearMap.isFredholm_compress_self`), which is the abstract form of the
+Fredholm property of Toeplitz operators with invertible symbol.
 
-The same argument with small defects in place of compact ones inverts a compression outright.
-The compression of `S` inverts that of `T` up to the compressions of `p S q T p - p` and
-`q T p S q - q` (`ContinuousLinearMap.compress_comp_compress_sub_one`), so when both defects have
-norm less than one, `compress p q T` is invertible on a Banach space
-(`ContinuousLinearMap.isInvertible_compress`), with inverse of norm at most
-`‖p S q‖ / (1 - ‖p S q T p - p‖)` and within a corresponding distance of `compress q p S`
-(`ContinuousLinearMap.norm_inverse_compress_le`,
-`ContinuousLinearMap.norm_inverse_compress_sub_compress_le`). An invertible operator need not have
-an invertible compression: the coordinate swap of `𝕜 × 𝕜` compresses to zero on either factor.
-What is needed is control of the blocks that leave the range of `p`. For an invertible `T` with
-inverse `S`, the defects are `p S [p, T] p` and `p T [p, S] p`, so a compression `p T p` is
-invertible once the commutator `[p, T]` is small against `‖p‖² ‖S‖ (1 + ‖T‖ ‖S‖)`
-(`ContinuousLinearMap.isInvertible_compress_self`). Invertibility of compressions is also stable:
-when `compress q p R` inverts `compress p q T` exactly, the compressions of every `T'` by
-idempotents `p'` and `q'` close to `T`, `p` and `q` are invertible, with uniformly bounded
-inverses (`ContinuousLinearMap.eventually_isInvertible_compress_and_norm_inverse_le`). This is
-how the compression of an operator to the moving ranges of a family of idempotents, such as the
+The same argument with small defects in place of compact ones inverts a compression outright. The
+compression of $`S` inverts that of $`T` up to the compressions of $`p S q T p - p` and
+$`q T p S q - q` ({forward}`ContinuousLinearMap.compress_comp_compress_sub_one`), so when both
+defects have norm less than one, $`\operatorname{compress}(p, q, T)` is invertible on a Banach space
+({forward}`ContinuousLinearMap.isInvertible_compress`), with inverse of norm at most
+$`\|p S q\| / (1 - \|p S q T p - p\|)` and within a corresponding distance of
+$`\operatorname{compress}(q, p, S)` ({forward}`ContinuousLinearMap.norm_inverse_compress_le`,
+{forward}`ContinuousLinearMap.norm_inverse_compress_sub_compress_le`). An invertible operator need
+not have an invertible compression: the coordinate swap of $`\mathbb{k} \times \mathbb{k}`
+compresses to zero on either factor. What is needed is control of the blocks that leave the range of
+$`p`. For an invertible $`T` with inverse $`S`, the defects are $`p S [p, T] p` and $`p T [p, S] p`,
+so a compression $`p T p` is invertible once the commutator $`[p, T]` is small against
+$`\|p\|^2 \|S\| (1 + \|T\| \|S\|)` ({forward}`ContinuousLinearMap.isInvertible_compress_self`).
+Invertibility of compressions is also stable: when $`\operatorname{compress}(q, p, R)` inverts
+$`\operatorname{compress}(p, q, T)` exactly, the compressions of every $`T'` by idempotents $`p'`
+and $`q'` close to $`T`, $`p` and $`q` are invertible, with uniformly bounded inverses
+({forward}`ContinuousLinearMap.eventually_isInvertible_compress_and_norm_inverse_le`). This is how
+the compression of an operator to the moving ranges of a family of idempotents, such as the
 complements of the kernels of a family of Fredholm operators, is inverted with uniform bounds.
 
 ## Main definitions
 
-* `ContinuousLinearMap.compress p q T`: the compression `q T p : range p → range q`.
+* {forward}`ContinuousLinearMap.compress` $`p`, $`q`, $`T`: the compression
+  $`q T p : \operatorname{range}(p) \to \operatorname{range}(q)`.
 
 ## Main results
 
-* `ContinuousLinearMap.compress_comp_compress`, `ContinuousLinearMap.compress_one`: composition
-  of compressions, and the compression of the identity by an idempotent.
-* `ContinuousLinearMap.compress_mul_self`: compression only depends on `T p`.
-* `IsCompactOperator.compress`: compressions of compact operators are compact.
-* `ContinuousLinearMap.isCompactOperator_compress_mul_sub`: if `T` commutes with an idempotent
-  `p` modulo compact operators, then compressing `S T` by `p` is the product of the compressions
-  modulo compact operators.
-* `ContinuousLinearMap.isFredholm_compress`: Atkinson's criterion for compressions.
-* `ContinuousLinearMap.isFredholm_compress_self`: the compression of an invertible operator by an
-  idempotent commuting with it modulo compact operators is Fredholm.
-* `ContinuousLinearMap.isFredholm_compress_add_of_isCompactOperator`,
-  `ContinuousLinearMap.index_compress_add_of_isCompactOperator`: perturbing `T` by an operator `K`
-  with `K p` compact preserves the Fredholm property and the index of the compression.
-* `ContinuousLinearMap.index_compress_mul`: if `T` commutes with an idempotent `p` modulo compact
-  operators, the index of the compression of `S T` by `p` is the sum of the indices.
-* `ContinuousLinearMap.index_compress_conj`, `ContinuousLinearMap.index_compress_conjStarAlgEquiv`:
-  conjugating by an isomorphism, or by a unitary of Hilbert spaces, preserves the index of the
+* {forward}`ContinuousLinearMap.compress_comp_compress`,
+  {forward}`ContinuousLinearMap.compress_one`: composition of compressions, and the compression of
+  the identity by an idempotent.
+* {forward}`ContinuousLinearMap.compress_mul_self`: compression only depends on $`T p`.
+* {forward}`IsCompactOperator.compress`: compressions of compact operators are compact.
+* {forward}`ContinuousLinearMap.isCompactOperator_compress_mul_sub`: if $`T` commutes with an
+  idempotent $`p` modulo compact operators, then compressing $`S T` by $`p` is the product of the
+  compressions modulo compact operators.
+* {forward}`ContinuousLinearMap.isFredholm_compress`: Atkinson's criterion for compressions.
+* {forward}`ContinuousLinearMap.isFredholm_compress_self`: the compression of an invertible operator
+  by an idempotent commuting with it modulo compact operators is Fredholm.
+* {forward}`ContinuousLinearMap.isFredholm_compress_add_of_isCompactOperator`,
+  {forward}`ContinuousLinearMap.index_compress_add_of_isCompactOperator`: perturbing $`T` by an
+  operator $`K` with $`K p` compact preserves the Fredholm property and the index of the
   compression.
-* `ContinuousLinearMap.index_compress_eq_zero`: a compression with a two-sided inverse among the
-  compressions has index zero.
-* `ContinuousLinearMap.compress_prodMap`, `ContinuousLinearMap.index_compress_prodMap`,
-  `ContinuousLinearMap.index_compress_withLpProdMap`: compressions of products and block sums are
-  the products of the compressions, and their indices add.
-* `ContinuousLinearMap.compress_comp_compress_sub_one`: the defect of a compressed left inverse.
-* `ContinuousLinearMap.isInvertible_compress`, `ContinuousLinearMap.norm_inverse_compress_le`,
-  `ContinuousLinearMap.norm_inverse_compress_sub_compress_le`: a compression is invertible when
-  the compression of `S` inverts it up to defects of norm less than one, with bounds on the
+* {forward}`ContinuousLinearMap.index_compress_mul`: if $`T` commutes with an idempotent $`p` modulo
+  compact operators, the index of the compression of $`S T` by $`p` is the sum of the indices.
+* {forward}`ContinuousLinearMap.index_compress_conj`,
+  {forward}`ContinuousLinearMap.index_compress_conjStarAlgEquiv`: conjugating by an isomorphism, or
+  by a unitary of Hilbert spaces, preserves the index of the compression.
+* {forward}`ContinuousLinearMap.index_compress_eq_zero`: a compression with a two-sided inverse
+  among the compressions has index zero.
+* {forward}`ContinuousLinearMap.compress_prodMap`,
+  {forward}`ContinuousLinearMap.index_compress_prodMap`,
+  {forward}`ContinuousLinearMap.index_compress_withLpProdMap`: compressions of products and block
+  sums are the products of the compressions, and their indices add.
+* {forward}`ContinuousLinearMap.compress_comp_compress_sub_one`: the defect of a compressed left
   inverse.
-* `ContinuousLinearMap.isInvertible_compress_self`,
-  `ContinuousLinearMap.norm_inverse_compress_self_le`: the compression of an invertible operator
-  by an idempotent nearly commuting with it is invertible.
-* `ContinuousLinearMap.eventually_isInvertible_compress_and_norm_inverse_le`: invertible
+* {forward}`ContinuousLinearMap.isInvertible_compress`,
+  {forward}`ContinuousLinearMap.norm_inverse_compress_le`,
+  {forward}`ContinuousLinearMap.norm_inverse_compress_sub_compress_le`: a compression is invertible
+  when the compression of $`S` inverts it up to defects of norm less than one, with bounds on the
+  inverse.
+* {forward}`ContinuousLinearMap.isInvertible_compress_self`,
+  {forward}`ContinuousLinearMap.norm_inverse_compress_self_le`: the compression of an invertible
+  operator by an idempotent nearly commuting with it is invertible.
+* {forward}`ContinuousLinearMap.eventually_isInvertible_compress_and_norm_inverse_le`: invertible
   compressions stay invertible, with bounded inverses, when the idempotents and the operator
   move.
 
 ## References
 
-* R. G. Douglas, *Banach Algebra Techniques in Operator Theory*, second edition, Springer GTM 179,
+* R. G. Douglas, _Banach Algebra Techniques in Operator Theory_, second edition, Springer GTM 179,
   Chapter 7.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), Chapter 8,
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), Chapter 8,
   §8.7.
 -/
 
@@ -114,20 +125,20 @@ section Semiring
 
 variable {R M : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
 
-/-- The **compression** of `T` by `p` and `q`: the operator `x ↦ q (T x)` from the range of `p`
-to the range of `q`. For idempotents `p` and `q` it is the operator `q T p` regarded as a map
-between these ranges. -/
+/-- The *compression* of {lean}`T` by {lean}`p` and {lean}`q`: the operator $`x \mapsto q(T(x))`
+from the range of {lean}`p` to the range of {lean}`q`. For idempotents {lean}`p` and {lean}`q` it is
+the operator $`q T p` regarded as a map between these ranges. -/
 def compress (p q T : M →L[R] M) : p.range →L[R] q.range :=
   (q * T).restrict fun x _ ↦ ⟨T x, rfl⟩
 
-/-- The compression of `T` by `p` and `q` applies `q ∘ T`. -/
+/-- The compression of {lean}`T` by {lean}`p` and {lean}`q` applies $`q \circ T`. -/
 @[simp]
 theorem coe_compress_apply (p q T : M →L[R] M) (x : p.range) :
     (compress p q T x : M) = q (T x) :=
   (rfl)
 
-/-- **Composition of compressions.** Compressing `T` by `p` and `q` and then `S` by `q` and `r`
-is compressing `S q T` by `p` and `r`. -/
+/-- *Composition of compressions.* Compressing {lean}`T` by {lean}`p` and {lean}`q` and then
+{lean}`S` by {lean}`q` and {lean}`r` is compressing $`S q T` by {lean}`p` and {lean}`r`. -/
 theorem compress_comp_compress (p q r S T : M →L[R] M) :
     compress q r S ∘L compress p q T = compress p r (S * q * T) := by
   ext x
@@ -158,34 +169,34 @@ section Ring
 
 variable {R M : Type*} [Ring R] [TopologicalSpace M] [AddCommGroup M] [Module R M]
 
-/-- The compression of the identity by an idempotent `p` is the identity of its range. -/
+/-- The compression of the identity by an idempotent {lean}`p` is the identity of its range. -/
 @[simp]
 theorem compress_one {p : M →L[R] M} (hp : IsIdempotentElem p) : compress p p 1 = 1 := by
   ext x
   simp [IsIdempotentElem.apply_coe_range hp]
 
-/-- The compression by an idempotent `p` only depends on `T p`. -/
+/-- The compression by an idempotent {lean}`p` only depends on $`T p`. -/
 theorem compress_mul_self {p : M →L[R] M} (hp : IsIdempotentElem p) (q T : M →L[R] M) :
     compress p q (T * p) = compress p q T := by
   ext x
   simp [IsIdempotentElem.apply_coe_range hp]
 
-/-- The compression into the range of an idempotent `q` only depends on `q T`. -/
+/-- The compression into the range of an idempotent {lean}`q` only depends on $`q T`. -/
 theorem compress_self_mul {q : M →L[R] M} (hq : IsIdempotentElem q) (p T : M →L[R] M) :
     compress p q (q * T) = compress p q T := by
   ext x
   simpa using congr($hq.eq (T x))
 
-/-- If `S q T p = p` for an idempotent `p`, then the compression of `S` by `q` and `p` is a left
-inverse of the compression of `T` by `p` and `q`. -/
+/-- If $`S q T p = p` for an idempotent {lean}`p`, then the compression of {lean}`S` by {lean}`q`
+and {lean}`p` is a left inverse of the compression of {lean}`T` by {lean}`p` and {lean}`q`. -/
 theorem compress_comp_compress_eq_one {p q S T : M →L[R] M} (hp : IsIdempotentElem p)
     (h : S * q * T * p = p) : compress q p S ∘L compress p q T = 1 := by
   rw [compress_comp_compress, ← compress_mul_self hp, h, ← compress_one hp,
     ← compress_mul_self hp p 1, one_mul]
 
-/-- **Invertible compressions have index zero.** If `S q T p = p` and `T p S q = q` for
-idempotents `p` and `q`, then the compression of `T` from the range of `p` to the range of `q` is
-invertible, with inverse the compression of `S`, so its index is zero. -/
+/-- *Invertible compressions have index zero.* If $`S q T p = p` and $`T p S q = q` for idempotents
+{lean}`p` and {lean}`q`, then the compression of {lean}`T` from the range of {lean}`p` to the range
+of {lean}`q` is invertible, with inverse the compression of {lean}`S`, so its index is zero. -/
 theorem index_compress_eq_zero {p q S T : M →L[R] M} (hp : IsIdempotentElem p)
     (hq : IsIdempotentElem q) (hpq : S * q * T * p = p) (hqp : T * p * S * q = q) :
     (compress p q T).index = 0 := by
@@ -219,9 +230,10 @@ theorem compress_sub (p q S T : M →L[R] M) :
   ext x
   simp
 
-/-- **The defect of a compressed left inverse.** For an idempotent `p`, composing the compression
-of `T` by `p` and `q` with the compression of `S` by `q` and `p` differs from the identity of the
-range of `p` by the compression of `p S q T p - p`. -/
+/-- *The defect of a compressed left inverse.* For an idempotent {lean}`p`, composing the
+compression of {lean}`T` by {lean}`p` and {lean}`q` with the compression of {lean}`S` by {lean}`q`
+and {lean}`p` differs from the identity of the range of {lean}`p` by the compression of
+$`p S q T p - p`. -/
 theorem compress_comp_compress_sub_one {p : M →L[R] M} (hp : IsIdempotentElem p)
     (q S T : M →L[R] M) :
     compress q p S ∘L compress p q T - 1 = compress p p (p * S * q * T * p - p) := by
@@ -236,17 +248,17 @@ theorem _root_.IsCompactOperator.compress [T1Space M] {T : M →L[R] M} (hT : Is
   ((hT.clm_comp q).comp_clm p.range.subtypeL).codRestrict _
     (IsIdempotentElem.isClosed_range hq)
 
-/-- If `K p` is compact for an idempotent `p`, then the compression of `K` by `p` and an
-idempotent `q` is compact. -/
+/-- If $`K p` is compact for an idempotent {lean}`p`, then the compression of {lean}`K` by {lean}`p`
+and an idempotent {lean}`q` is compact. -/
 theorem isCompactOperator_compress_of_isCompactOperator_mul [T1Space M] {p q K : M →L[R] M}
     (hp : IsIdempotentElem p) (hq : IsIdempotentElem q) (hK : IsCompactOperator (K * p)) :
     IsCompactOperator (compress p q K) := by
   rw [← compress_mul_self hp]
   exact hK.compress p hq
 
-/-- **Compressions of products.** If `T p - p T` is compact for an idempotent `p`, then the
-compression of `S T` by `p` is the product of the compressions of `S` and `T` modulo compact
-operators: `p S T p - (p S p) (p T p) = p S (T p - p T) p`. -/
+/-- *Compressions of products.* If $`T p - p T` is compact for an idempotent {lean}`p`, then the
+compression of $`S T` by {lean}`p` is the product of the compressions of {lean}`S` and {lean}`T`
+modulo compact operators: $`p S T p - (p S p) (p T p) = p S (T p - p T) p`. -/
 theorem isCompactOperator_compress_mul_sub [T1Space M] {p : M →L[R] M} (hp : IsIdempotentElem p)
     (S : M →L[R] M) {T : M →L[R] M} (hT : IsCompactOperator (T * p - p * T)) :
     IsCompactOperator (compress p p (S * T) - compress p p S ∘L compress p p T) := by
@@ -266,15 +278,16 @@ section Conj
 variable {R M N : Type*} [Ring R] [TopologicalSpace M] [AddCommGroup M] [Module R M]
   [TopologicalSpace N] [AddCommGroup N] [Module R N] (U : M ≃L[R] N)
 
-/-- An isomorphism `U` carries the range of `p` onto the range of `U p U⁻¹`. -/
+/-- An isomorphism {lean}`U` carries the range of {lean}`p` onto the range of $`U p U^{-1}`. -/
 theorem _root_.ContinuousLinearEquiv.map_range_eq_range_conj (p : M →L[R] M) :
     p.range.map (U : M →ₗ[R] N) = ((U : M →L[R] N) ∘L p ∘L (U.symm : N →L[R] M)).range := by
   rw [toLinearMap_comp, toLinearMap_comp, LinearMap.range_comp,
     LinearMap.range_comp_of_range_eq_top, ContinuousLinearEquiv.toLinearMap_toContinuousLinearMap]
   exact LinearMap.range_eq_top.2 U.symm.surjective
 
-/-- **Conjugation of compressions.** Conjugating `p`, `q` and `T` by an isomorphism `U`
-conjugates the compression of `T` by the isomorphisms of ranges induced by `U`. -/
+/-- *Conjugation of compressions.* Conjugating {lean}`p`, {lean}`q` and {lean}`T` by an isomorphism
+{lean}`U` conjugates the compression of {lean}`T` by the isomorphisms of ranges induced by
+{lean}`U`. -/
 theorem compress_conj (p q T : M →L[R] M) :
     compress ((U : M →L[R] N) ∘L p ∘L (U.symm : N →L[R] M))
         ((U : M →L[R] N) ∘L q ∘L (U.symm : N →L[R] M))
@@ -290,8 +303,8 @@ theorem compress_conj (p q T : M →L[R] M) :
     ContinuousLinearEquiv.ofSubmodules_apply, ContinuousLinearEquiv.ofSubmodules_symm_apply,
     ContinuousLinearEquiv.symm_apply_apply]
 
-/-- Conjugating `p`, `q` and `T` by an isomorphism does not change the index of the
-compression. -/
+/-- Conjugating {lean}`p`, {lean}`q` and {lean}`T` by an isomorphism does not change the index of
+the compression. -/
 @[simp]
 theorem index_compress_conj (p q T : M →L[R] M) :
     (compress ((U : M →L[R] N) ∘L p ∘L (U.symm : N →L[R] M))
@@ -306,8 +319,8 @@ section ConjStarAlgEquiv
 variable {𝕜 H K : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
   [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace 𝕜 K] [CompleteSpace K]
 
-/-- Conjugating `p`, `q` and `T` by a unitary `U` of Hilbert spaces does not change the index of
-the compression. -/
+/-- Conjugating {lean}`p`, {lean}`q` and {lean}`T` by a unitary {lean}`U` of Hilbert spaces does not
+change the index of the compression. -/
 @[simp]
 theorem index_compress_conjStarAlgEquiv (U : H ≃ₗᵢ[𝕜] K) (p q T : H →L[𝕜] H) :
     (compress (U.conjStarAlgEquiv p) (U.conjStarAlgEquiv q) (U.conjStarAlgEquiv T)).index =
@@ -324,9 +337,9 @@ variable {R M₁ M₂ : Type*} [Semiring R]
   [TopologicalSpace M₁] [AddCommMonoid M₁] [Module R M₁]
   [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂]
 
-/-- **Compressions of Cartesian products.** Compressing a product `T₁ × T₂` by products of
+/-- *Compressions of Cartesian products.* Compressing a product $`T_1 \times T_2` by products of
 endomorphisms is the product of the compressions, read through the identification
-`ContinuousLinearMap.rangeProdMapEquiv` of the range of a product with the product of the
+{name}`ContinuousLinearMap.rangeProdMapEquiv` of the range of a product with the product of the
 ranges. -/
 theorem compress_prodMap (p₁ q₁ T₁ : M₁ →L[R] M₁) (p₂ q₂ T₂ : M₂ →L[R] M₂) :
     compress (p₁.prodMap p₂) (q₁.prodMap q₂) (T₁.prodMap T₂) =
@@ -352,7 +365,7 @@ variable {K M₁ M₂ : Type*} [NontriviallyNormedField K]
   [TopologicalSpace M₂] [AddCommGroup M₂] [Module K M₂]
   {p₁ q₁ T₁ : M₁ →L[K] M₁} {p₂ q₂ T₂ : M₂ →L[K] M₂}
 
-/-- **The index of a compressed product** is the sum of the indices of the compressions, when
+/-- *The index of a compressed product* is the sum of the indices of the compressions, when
 these are Fredholm. -/
 theorem index_compress_prodMap (h₁ : (compress p₁ q₁ T₁).IsFredholm)
     (h₂ : (compress p₂ q₂ T₂).IsFredholm) :
@@ -360,7 +373,7 @@ theorem index_compress_prodMap (h₁ : (compress p₁ q₁ T₁).IsFredholm)
       (compress p₁ q₁ T₁).index + (compress p₂ q₂ T₂).index := by
   rw [compress_prodMap, index_equiv_comp, index_comp_equiv, h₁.index_prodMap h₂]
 
-/-- **The index of a compressed block sum** on an `L^r` product is the sum of the indices of the
+/-- *The index of a compressed block sum* on an $`L^r` product is the sum of the indices of the
 compressions of the blocks, when these are Fredholm. -/
 theorem index_compress_withLpProdMap (r : ℝ≥0∞) (h₁ : (compress p₁ q₁ T₁).IsFredholm)
     (h₂ : (compress p₂ q₂ T₂).IsFredholm) :
@@ -373,8 +386,8 @@ theorem index_compress_withLpProdMap (r : ℝ≥0∞) (h₁ : (compress p₁ q�
 
 end IndexProd
 
-/-- For a left inverse `S` of `T` and an idempotent `p` of a ring, the defect `p S p T p - p` is
-`p S [p, T] p`. -/
+/-- For a left inverse {lean}`S` of {lean}`T` and an idempotent {lean}`p` of a ring, the defect
+$`p S p T p - p` is $`p S [p, T] p`. -/
 private theorem mul_inv_mul_compress_sub_eq {R : Type*} [Ring R] {p S T : R}
     (hp : IsIdempotentElem p) (hST : S * T = 1) :
     p * S * p * T * p - p = p * S * (p * T - T * p) * p :=
@@ -388,17 +401,18 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField �
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] {p q : E →L[𝕜] E}
 
 omit [IsRCLikeNormedField 𝕜] [CompleteSpace 𝕜] [CompleteSpace E] in
-/-- `compress q p S` inverts `compress p q T` on the left modulo compact operators when
-`p S q T p - p` is compact. -/
+/-- {lean}`compress q p S` inverts {lean}`compress p q T` on the left modulo compact operators when
+$`p S q T p - p` is compact. -/
 private theorem isCompactOperator_compress_comp_compress_sub_one (hp : IsIdempotentElem p)
     {S T : E →L[𝕜] E} (h : IsCompactOperator (p * S * q * T * p - p)) :
     IsCompactOperator (compress q p S ∘L compress p q T - 1 : p.range →L[𝕜] p.range) := by
   rw [compress_comp_compress_sub_one hp]
   exact h.compress p hp
 
-/-- **Atkinson's criterion for compressions.** Let `p` and `q` be idempotents of a Banach space.
-If `p S q T p - p` and `q T p S q - q` are compact, then the compression of `T`, from the range of
-`p` to the range of `q`, is Fredholm, with parametrix the compression of `S`. -/
+/-- *Atkinson's criterion for compressions.* Let {lean}`p` and {lean}`q` be idempotents of a Banach
+space. If $`p S q T p - p` and $`q T p S q - q` are compact, then the compression of {lean}`T`, from
+the range of {lean}`p` to the range of {lean}`q`, is Fredholm, with parametrix the compression of
+{lean}`S`. -/
 theorem isFredholm_compress (hp : IsIdempotentElem p) (hq : IsIdempotentElem q) {S T : E →L[𝕜] E}
     (hpq : IsCompactOperator (p * S * q * T * p - p))
     (hqp : IsCompactOperator (q * T * p * S * q - q)) :
@@ -409,9 +423,9 @@ theorem isFredholm_compress (hp : IsIdempotentElem p) (hq : IsIdempotentElem q) 
     (isCompactOperator_compress_comp_compress_sub_one hp hpq)
     (isCompactOperator_compress_comp_compress_sub_one hq hqp)
 
-/-- **Compressions of invertible operators.** If `T` is invertible and commutes with an idempotent
-`p` modulo compact operators, then the compression `p T p` of `T` to the range of `p` is Fredholm,
-with parametrix the compression of `T⁻¹`. -/
+/-- *Compressions of invertible operators.* If {lean}`T` is invertible and commutes with an
+idempotent {lean}`p` modulo compact operators, then the compression $`p T p` of {lean}`T` to the
+range of {lean}`p` is Fredholm, with parametrix the compression of $`T^{-1}`. -/
 theorem isFredholm_compress_self (hp : IsIdempotentElem p) {S T : E →L[𝕜] E} (hST : S * T = 1)
     (hTS : T * S = 1) (hT : IsCompactOperator (p * T - T * p)) :
     (compress p p T).IsFredholm := by
@@ -425,8 +439,8 @@ theorem isFredholm_compress_self (hp : IsIdempotentElem p) {S T : E →L[𝕜] E
   · rw [mul_inv_mul_compress_sub_eq hp hTS]
     exact (hS.mul_left (p * T)).mul_right p
 
-/-- **Relatively compact perturbations of compressions.** If the compression of `T` is Fredholm
-and `K p` is compact, then the compression of `T + K` is Fredholm. -/
+/-- *Relatively compact perturbations of compressions.* If the compression of {lean}`T` is Fredholm
+and $`K p` is compact, then the compression of $`T + K` is Fredholm. -/
 theorem isFredholm_compress_add_of_isCompactOperator (hp : IsIdempotentElem p)
     (hq : IsIdempotentElem q) {T K : E →L[𝕜] E} (hT : (compress p q T).IsFredholm)
     (hK : IsCompactOperator (K * p)) : (compress p q (T + K)).IsFredholm := by
@@ -435,8 +449,8 @@ theorem isFredholm_compress_add_of_isCompactOperator (hp : IsIdempotentElem p)
   rw [compress_add]
   exact hT.add_of_isCompactOperator (isCompactOperator_compress_of_isCompactOperator_mul hp hq hK)
 
-/-- **Relatively compact perturbations of compressions.** If the compression of `T` is Fredholm
-and `K p` is compact, then the compression of `T + K` has the same index. -/
+/-- *Relatively compact perturbations of compressions.* If the compression of {lean}`T` is Fredholm
+and $`K p` is compact, then the compression of $`T + K` has the same index. -/
 theorem index_compress_add_of_isCompactOperator (hp : IsIdempotentElem p)
     (hq : IsIdempotentElem q) {T K : E →L[𝕜] E} (hT : (compress p q T).IsFredholm)
     (hK : IsCompactOperator (K * p)) : (compress p q (T + K)).index = (compress p q T).index := by
@@ -446,9 +460,9 @@ theorem index_compress_add_of_isCompactOperator (hp : IsIdempotentElem p)
   exact index_add_of_isCompactOperator hT
     (isCompactOperator_compress_of_isCompactOperator_mul hp hq hK)
 
-/-- **Index of a compressed product.** If the compressions of `S` and `T` by an idempotent `p` are
-Fredholm and `T p - p T` is compact, then the index of the compression of `S T` is the sum of
-their indices. -/
+/-- *Index of a compressed product.* If the compressions of {lean}`S` and {lean}`T` by an idempotent
+{lean}`p` are Fredholm and $`T p - p T` is compact, then the index of the compression of $`S T` is
+the sum of their indices. -/
 theorem index_compress_mul (hp : IsIdempotentElem p) {S T : E →L[𝕜] E}
     (hS : (compress p p S).IsFredholm) (hT : (compress p p T).IsFredholm)
     (hTc : IsCompactOperator (T * p - p * T)) :
@@ -465,19 +479,20 @@ section Invertible
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {p q : E →L[𝕜] E}
 
-/-- The norm of the compression of `T` by `p` and `q` is at most the norm of `q T`. -/
+/-- The norm of the compression of {lean}`T` by {lean}`p` and {lean}`q` is at most the norm of
+$`q T`. -/
 theorem norm_compress_le (p q T : E →L[𝕜] E) : ‖compress p q T‖ ≤ ‖q * T‖ :=
   opNorm_le_bound _ (norm_nonneg _) fun x ↦ (q * T).le_opNorm x
 
-/-- The norm of the compression of `T` by an idempotent `p` and by `q` is at most the norm of
-`q T p`. -/
+/-- The norm of the compression of {lean}`T` by an idempotent {lean}`p` and by {lean}`q` is at most
+the norm of $`q T p`. -/
 theorem norm_compress_le_of_isIdempotentElem (hp : IsIdempotentElem p) (q T : E →L[𝕜] E) :
     ‖compress p q T‖ ≤ ‖q * T * p‖ := by
   rw [← compress_mul_self hp, mul_assoc]
   exact norm_compress_le p q (T * p)
 
-/-- The compression of `S` inverts that of `T` on the left up to an operator of norm at most
-`‖p S q T p - p‖`. -/
+/-- The compression of {lean}`S` inverts that of {lean}`T` on the left up to an operator of norm at
+most $`\|p S q T p - p\|`. -/
 private theorem norm_one_sub_compress_comp_compress_le (hp : IsIdempotentElem p)
     (S T : E →L[𝕜] E) :
     ‖(1 : p.range →L[𝕜] p.range) - compress q p S ∘L compress p q T‖ ≤
@@ -487,11 +502,12 @@ private theorem norm_one_sub_compress_comp_compress_le (hp : IsIdempotentElem p)
   rw [norm_sub_rev, compress_comp_compress_sub_one hp]
   simpa only [h] using norm_compress_le p p (p * S * q * T * p - p)
 
-/-- **Invertibility of compressions from approximate inverses.** Let `p` and `q` be idempotents of
-a Banach space. If `p S q T p - p` and `q T p S q - q` have norm less than one, then the
-compression of `T`, from the range of `p` to the range of `q`, is invertible: the compression of
-`S` inverts it up to these defects. This is the norm analogue of Atkinson's criterion
-`ContinuousLinearMap.isFredholm_compress`, with compact defects replaced by small ones. -/
+/-- *Invertibility of compressions from approximate inverses.* Let {lean}`p` and {lean}`q` be
+idempotents of a Banach space. If $`p S q T p - p` and $`q T p S q - q` have norm less than one,
+then the compression of {lean}`T`, from the range of {lean}`p` to the range of {lean}`q`, is
+invertible: the compression of {lean}`S` inverts it up to these defects. This is the norm analogue
+of Atkinson's criterion {name}`ContinuousLinearMap.isFredholm_compress`, with compact defects
+replaced by small ones. -/
 theorem isInvertible_compress [CompleteSpace E] (hp : IsIdempotentElem p)
     (hq : IsIdempotentElem q) {S T : E →L[𝕜] E} (hpq : ‖p * S * q * T * p - p‖ < 1)
     (hqp : ‖q * T * p * S * q - q‖ < 1) :
@@ -502,9 +518,9 @@ theorem isInvertible_compress [CompleteSpace E] (hp : IsIdempotentElem p)
   · exact (norm_one_sub_compress_comp_compress_le hp S T).trans_lt hpq
   · exact (norm_one_sub_compress_comp_compress_le hq T S).trans_lt hqp
 
-/-- **The inverse of an invertible compression is bounded by an approximate inverse.** If the
-compression of `T` by an idempotent `p` and an idempotent `q` is invertible and
-`‖p S q T p - p‖ < 1`, its inverse has norm at most `‖p S q‖ / (1 - ‖p S q T p - p‖)`. -/
+/-- *The inverse of an invertible compression is bounded by an approximate inverse.* If the
+compression of {lean}`T` by an idempotent {lean}`p` and an idempotent {lean}`q` is invertible and
+$`\|p S q T p - p\| < 1`, its inverse has norm at most $`\|p S q\| / (1 - \|p S q T p - p\|)`. -/
 theorem norm_inverse_compress_le (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
     {S T : E →L[𝕜] E} (hT : (compress p q T).IsInvertible) (hpq : ‖p * S * q * T * p - p‖ < 1) :
     ‖(compress p q T).inverse‖ ≤ ‖p * S * q‖ / (1 - ‖p * S * q * T * p - p‖) := by
@@ -513,10 +529,11 @@ theorem norm_inverse_compress_le (hp : IsIdempotentElem p) (hq : IsIdempotentEle
   exact div_le_div₀ (norm_nonneg _) (norm_compress_le_of_isIdempotentElem hq p S)
     (sub_pos.2 hpq) (sub_le_sub_left hd 1)
 
-/-- **The compression of an approximate inverse approximates the inverse of a compression.** If
-the compression of `T` by an idempotent `p` and an idempotent `q` is invertible and
-`‖p S q T p - p‖ < 1`, its inverse is within `‖p S q T p - p‖ ‖p S q‖ / (1 - ‖p S q T p - p‖)` of
-the compression of `S` by `q` and `p`. -/
+/-- *The compression of an approximate inverse approximates the inverse of a compression.* If the
+compression of {lean}`T` by an idempotent {lean}`p` and an idempotent {lean}`q` is invertible and
+$`\|p S q T p - p\| < 1`, its inverse is within
+$`\|p S q T p - p\| \|p S q\| / (1 - \|p S q T p - p\|)` of the compression of {lean}`S` by
+{lean}`q` and {lean}`p`. -/
 theorem norm_inverse_compress_sub_compress_le (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
     {S T : E →L[𝕜] E} (hT : (compress p q T).IsInvertible) (hpq : ‖p * S * q * T * p - p‖ < 1) :
     ‖(compress p q T).inverse - compress q p S‖ ≤
@@ -527,8 +544,8 @@ theorem norm_inverse_compress_sub_compress_le (hp : IsIdempotentElem p) (hq : Is
     (mul_le_mul hd (norm_compress_le_of_isIdempotentElem hq p S) (norm_nonneg _)
       (norm_nonneg _)) (sub_pos.2 hpq) (sub_le_sub_left hd 1)
 
-/-- For a left inverse `S` of `T` and an idempotent `p`, the defect `p S p T p - p` has norm at
-most `‖p‖² ‖S‖ ‖p T - T p‖`. -/
+/-- For a left inverse {lean}`S` of {lean}`T` and an idempotent {lean}`p`, the defect
+$`p S p T p - p` has norm at most $`\|p\|^2 \|S\| \|p T - T p\|`. -/
 private theorem norm_mul_inv_mul_compress_sub_le (hp : IsIdempotentElem p) {S T : E →L[𝕜] E}
     (hST : S * T = 1) : ‖p * S * p * T * p - p‖ ≤ ‖p‖ ^ 2 * ‖S‖ * ‖p * T - T * p‖ := by
   rw [mul_inv_mul_compress_sub_eq hp hST]
@@ -538,12 +555,13 @@ private theorem norm_mul_inv_mul_compress_sub_le (hp : IsIdempotentElem p) {S T 
 
 variable [CompleteSpace E]
 
-/-- **Compressions of operators nearly commuting with an idempotent.** Let `T` be invertible, with
-inverse `S`, and let `p` be an idempotent. If the commutator `[p, T]` is so small that
-`‖p‖² ‖S‖ (1 + ‖T‖ ‖S‖) ‖p T - T p‖ < 1`, then the compression `p T p` of `T` to the range of `p`
-is invertible. This is the norm analogue of `ContinuousLinearMap.isFredholm_compress_self`; with no
-bound on the commutator it fails, as for the coordinate swap of `𝕜 × 𝕜`, whose compression to
-either factor is zero. -/
+/-- *Compressions of operators nearly commuting with an idempotent.* Let {lean}`T` be invertible,
+with inverse {lean}`S`, and let {lean}`p` be an idempotent. If the commutator $`[p, T]` is so small
+that $`\|p\|^2 \|S\| (1 + \|T\| \|S\|) \|p T - T p\| < 1`, then the compression $`p T p` of
+{lean}`T` to the range of {lean}`p` is invertible. This is the norm analogue of
+{name}`ContinuousLinearMap.isFredholm_compress_self`; with no bound on the commutator it fails, as
+for the coordinate swap of $`\mathbb{k} \times \mathbb{k}`, whose compression to either factor is
+zero. -/
 theorem isInvertible_compress_self (hp : IsIdempotentElem p) {S T : E →L[𝕜] E} (hST : S * T = 1)
     (hTS : T * S = 1) (h : ‖p‖ ^ 2 * ‖S‖ * (1 + ‖T‖ * ‖S‖) * ‖p * T - T * p‖ < 1) :
     (compress p p T).IsInvertible := by
@@ -562,10 +580,10 @@ theorem isInvertible_compress_self (hp : IsIdempotentElem p) {S T : E →L[𝕜]
           nlinarith
 
 omit [CompleteSpace E] in
-/-- **The inverse of the compression of an operator nearly commuting with an idempotent.** If `S`
-is a left inverse of `T`, the compression `p T p` of `T` to the range of an idempotent `p` is
-invertible, and `‖p‖² ‖S‖ ‖p T - T p‖ < 1`, then the inverse of the compression has norm at most
-`‖p‖² ‖S‖ / (1 - ‖p‖² ‖S‖ ‖p T - T p‖)`. -/
+/-- *The inverse of the compression of an operator nearly commuting with an idempotent.* If
+{lean}`S` is a left inverse of {lean}`T`, the compression $`p T p` of {lean}`T` to the range of an
+idempotent {lean}`p` is invertible, and $`\|p\|^2 \|S\| \|p T - T p\| < 1`, then the inverse of the
+compression has norm at most $`\|p\|^2 \|S\| / (1 - \|p\|^2 \|S\| \|p T - T p\|)`. -/
 theorem norm_inverse_compress_self_le (hp : IsIdempotentElem p) {S T : E →L[𝕜] E}
     (hST : S * T = 1) (hT : (compress p p T).IsInvertible)
     (h : ‖p‖ ^ 2 * ‖S‖ * ‖p * T - T * p‖ < 1) :
@@ -577,11 +595,12 @@ theorem norm_inverse_compress_self_le (hp : IsIdempotentElem p) {S T : E →L[�
     _ = ‖p‖ ^ 2 * ‖S‖ := by ring
 
 open Filter Topology in
-/-- **Invertible compressions persist when the idempotents and the operator move.** Let
-`p R q T p = p` and `q T p R q = q`; for idempotents `p` and `q`, this says that the compression
-of `R` inverts the compression of `T`. Then for all idempotents `p'` and `q'` and operators `T'`
-close enough to `p`, `q` and `T`, the compression of `T'`, from the range of `p'` to the range of
-`q'`, is invertible, with inverse of norm at most `2 (‖p R q‖ + 1)`. -/
+/-- *Invertible compressions persist when the idempotents and the operator move.* Let
+$`p R q T p = p` and $`q T p R q = q`; for idempotents {lean}`p` and {lean}`q`, this says that the
+compression of {lean}`R` inverts the compression of {lean}`T`. Then for all idempotents $`p'` and
+$`q'` and operators $`T'` close enough to {lean}`p`, {lean}`q` and {lean}`T`, the compression of
+$`T'`, from the range of $`p'` to the range of $`q'`, is invertible, with inverse of norm at most
+$`2 (\|p R q\| + 1)`. -/
 theorem eventually_isInvertible_compress_and_norm_inverse_le {R T : E →L[𝕜] E}
     (hpq : p * R * q * T * p = p) (hqp : q * T * p * R * q = q) :
     ∀ᶠ x : (E →L[𝕜] E) × (E →L[𝕜] E) × (E →L[𝕜] E) in 𝓝 (p, q, T),

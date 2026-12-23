@@ -13,24 +13,33 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block boundary Hardy space and matrix symbols
 
-This file sets up the ambient `L²` orthogonal splitting and scalar matrix-entry maps that supply
+This file sets up the ambient $`L^2` orthogonal splitting and scalar matrix-entry maps that supply
 the compression and entrywise reduction for block Toeplitz and block Hankel operators. For block
-size `r`, `TauCeti.BlockHardySpace r` is `PiLp 2 (fun _ : Fin r ↦ HardySpace)`. Under
-`MeasureTheory.Lp.piLpEquiv` and `LinearIsometryEquiv.submodulePiLp`, `TauCeti.blockHardyEquiv` and
-`TauCeti.blockHardyOrthogonalEquiv` identify `BlockHardySpace r` and
-`PiLp 2 (fun _ : Fin r ↦ ↥hardySubmoduleᗮ)` unitarily with `TauCeti.blockHardySubmodule r` and
-`(blockHardySubmodule r)ᗮ` in `Lp (EuclideanSpace ℂ (Fin r)) 2 haarAddCircle`. Combining
-`hardyBasis.repr` with `lp.piLpEquiv` gives `TauCeti.blockHardyRepr`, and the `(ℕ × Fin r)` Fourier
-modes form `TauCeti.blockHardyBasis`. On `TauCeti.BlockSymbol r`, `TauCeti.blockSymbolEntry` and
-`TauCeti.blockSymbolSingle` extract and insert scalar `L∞` matrix entries compatibly with algebra
-operations, scalar `L∞` `•`, `ContinuousMap.toLp`, `star`, and `fourierCoeff`.
+size $`r`, {forward_lean}`TauCeti.BlockHardySpace r` is
+{forward_lean (ns := TauCeti)}`PiLp 2 (fun _ : Fin r ↦ HardySpace)`. Under
+{name}`MeasureTheory.Lp.piLpEquiv` and {name}`LinearIsometryEquiv.submodulePiLp`,
+{forward}`TauCeti.blockHardyEquiv` and {forward}`TauCeti.blockHardyOrthogonalEquiv` identify
+{forward_lean (ns := TauCeti)}`BlockHardySpace r` and
+{forward_lean (ns := TauCeti)}`PiLp 2 (fun _ : Fin r ↦ ↥hardySubmoduleᗮ)` unitarily with
+{forward_lean}`TauCeti.blockHardySubmodule r` and
+{forward_lean (ns := TauCeti)}`(blockHardySubmodule r)ᗮ` in
+{forward_lean (ns := TauCeti)}`MeasureTheory.Lp (EuclideanSpace ℂ (Fin r)) 2 (AddCircle.haarAddCircle (T := 1))`.
+Combining {forward_lean (ns := TauCeti)}`hardyBasis.repr` with {name}`lp.piLpEquiv` gives
+{forward}`TauCeti.blockHardyRepr`, and the {forward_lean}`(ℕ × Fin r)` Fourier modes form
+{forward}`TauCeti.blockHardyBasis`. On {forward_lean}`TauCeti.BlockSymbol r`,
+{forward}`TauCeti.blockSymbolEntry` and {forward}`TauCeti.blockSymbolSingle` extract and insert
+scalar $`L^\infty` matrix entries compatibly with algebra operations, scalar $`L^\infty` $`\bullet`,
+{name}`ContinuousMap.toLp`, {name}`star`, and {name}`AddCircle.fourierCoeff`.
 
-References: A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators* (2nd ed., §2.9);
-J. B. Conway, *A Course in Functional Analysis* (2nd ed.); E. Park, *Toeplitz operators*.
+References: A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_ (2nd ed., §2.9);
+J. B. Conway, _A Course in Functional Analysis_ (2nd ed.); E. Park, _Toeplitz operators_.
 -/
 
 public noncomputable section
@@ -40,28 +49,30 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- The `r`-block boundary Hardy Hilbert space `PiLp 2 (fun _ : Fin r ↦ HardySpace)`. -/
+/-- The {lean}`r`-block boundary Hardy Hilbert space {lean}`PiLp 2 (fun _ : Fin r ↦ HardySpace)`. -/
 abbrev BlockHardySpace (r : ℕ) := PiLp 2 (fun _ : Fin r ↦ HardySpace)
 
-/-- Vector-valued circle Fourier mode concentrated in coordinate `i : Fin r` at frequency `n`. -/
+/-- Vector-valued circle Fourier mode concentrated in coordinate {lean}`i : Fin r` at frequency
+{lean}`n`. -/
 def blockFourierMode (r : ℕ) (n : ℤ) (i : Fin r) :
     Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1)) :=
   (Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))).symm
     (PiLp.single 2 i (AddCircle.fourierBasis (T := 1) n))
 
-/-- Coordinatewise evaluation of `blockFourierMode` under `Lp.piLpEquiv`. -/
+/-- Coordinatewise evaluation of {name}`blockFourierMode` under {name}`Lp.piLpEquiv`. -/
 @[simp] theorem piLpEquiv_blockFourierMode (r : ℕ) (n : ℤ) (i j : Fin r) :
     Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) (blockFourierMode r n i) j =
       if j = i then AddCircle.fourierBasis (T := 1) n else 0 := by simp [blockFourierMode,
           PiLp.single_apply]
 
-/-- `Lp.piLpSingleLI` sends `fourierBasis n` in slot `i` to `blockFourierMode r n i`. -/
+/-- {name}`Lp.piLpSingleLI` sends $`\operatorname{fourierBasis}(n)` in slot {lean}`i` to
+{lean}`blockFourierMode r n i`. -/
 theorem piLpSingleLI_fourierBasis (r : ℕ) (n : ℤ) (i : Fin r) :
     Lp.piLpSingleLI 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) i (AddCircle.fourierBasis (T
         := 1) n) =
       blockFourierMode r n i := by rw [Lp.piLpSingleLI_eq_symm_single, blockFourierMode]
 
-/-- Almost-everywhere pointwise evaluation of `blockFourierMode`. -/
+/-- Almost-everywhere pointwise evaluation of {name}`blockFourierMode`. -/
 theorem coeFn_blockFourierMode (r : ℕ) (n : ℤ) (i : Fin r) :
     blockFourierMode r n i =ᵐ[haarAddCircle (T := 1)]
       fun x ↦ EuclideanSpace.single i (AddCircle.fourier n x) := by
@@ -69,7 +80,9 @@ theorem coeFn_blockFourierMode (r : ℕ) (n : ℤ) (i : Fin r) :
     (AddCircle.fourierBasis (T := 1) n), AddCircle.coeFn_fourierLp (T := 1) 2 n] with x hx hn
   rw [blockFourierMode, hx, AddCircle.coe_fourierBasis, hn, EuclideanSpace.single]
 
-/-- `fourierCoeff (blockFourierMode r n i) k` is `single i 1` at `n` and `0` elsewhere. -/
+/-- $`\operatorname{fourierCoeff}(\operatorname{blockFourierMode}(r, n, i), k)` is
+{lean}`(EuclideanSpace.single i (1 : ℂ) : EuclideanSpace ℂ (Fin r))` at {lean}`n` and $`0`
+elsewhere. -/
 @[simp] theorem fourierCoeff_blockFourierMode (r : ℕ) (n k : ℤ) (i : Fin r) :
     AddCircle.fourierCoeff (blockFourierMode r n i) k =
       if k = n then EuclideanSpace.single i 1 else 0 := by
@@ -80,17 +93,17 @@ theorem coeFn_blockFourierMode (r : ℕ) (n : ℤ) (i : Fin r) :
   · rw [ite_eq_right hji, AddCircle.fourierCoeff_congr_ae (Lp.coeFn_zero _ _ _)]
     rcases eq_or_ne k n with rfl | hkn <;> simp [*, AddCircle.fourierCoeff, EuclideanSpace.single]
 
-/-- Closed subspace of vector-valued circle `L²` spanned by nonnegative vector Fourier modes. -/
+/-- Closed subspace of vector-valued circle $`L^2` spanned by nonnegative vector Fourier modes. -/
 def blockHardySubmodule (r : ℕ) :
     Submodule ℂ (Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) :=
   (span ℂ (Set.range fun p : ℕ × Fin r ↦ blockFourierMode r (p.1 : ℤ) p.2)).topologicalClosure
 
-/-- `blockHardySubmodule r` is the closed span of the nonnegative vector Fourier modes. -/
+/-- {lean}`blockHardySubmodule r` is the closed span of the nonnegative vector Fourier modes. -/
 theorem blockHardySubmodule_def (r : ℕ) : blockHardySubmodule r =
     (span ℂ (Set.range fun p : ℕ × Fin r ↦ blockFourierMode r (p.1 : ℤ) p.2)).topologicalClosure :=
   (rfl)
 
-/-- `blockHardySubmodule r` is closed in vector-valued circle `L²`. -/
+/-- {lean}`blockHardySubmodule r` is closed in vector-valued circle $`L^2`. -/
 theorem isClosed_blockHardySubmodule (r : ℕ) :
     IsClosed (blockHardySubmodule r :
       Set (Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1)))) :=
@@ -99,12 +112,13 @@ theorem isClosed_blockHardySubmodule (r : ℕ) :
 instance (r : ℕ) : CompleteSpace ↥(blockHardySubmodule r) :=
   (isClosed_blockHardySubmodule r).completeSpace_coe
 
-/-- Every nonnegative vector Fourier mode belongs to `blockHardySubmodule r`. -/
+/-- Every nonnegative vector Fourier mode belongs to {lean}`blockHardySubmodule r`. -/
 theorem blockFourierMode_mem_blockHardySubmodule (r : ℕ) (n : ℕ) (i : Fin r) :
     blockFourierMode r (n : ℤ) i ∈ blockHardySubmodule r :=
   le_topologicalClosure _ (subset_span ⟨(n, i), rfl⟩)
 
-/-- Membership in `blockHardySubmodule r` is coordinatewise membership in `hardySubmodule`. -/
+/-- Membership in {lean}`blockHardySubmodule r` is coordinatewise membership in
+{name}`hardySubmodule`. -/
 theorem mem_blockHardySubmodule_iff_piLpEquiv {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) :
     f ∈ blockHardySubmodule r ↔ ∀ i : Fin r,
@@ -127,7 +141,7 @@ theorem mem_blockHardySubmodule_iff_piLpEquiv {r : ℕ}
     rintro _ ⟨n, rfl⟩; rw [piLpSingleLI_fourierBasis]
     exact blockFourierMode_mem_blockHardySubmodule r n i
 
-/-- `f` lies in `blockHardySubmodule r` iff all negative Fourier coefficients vanish. -/
+/-- {lean}`f` lies in {lean}`blockHardySubmodule r` iff all negative Fourier coefficients vanish. -/
 theorem mem_blockHardySubmodule_iff {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) :
     f ∈ blockHardySubmodule r ↔ ∀ n : ℤ, n < 0 → AddCircle.fourierCoeff f n = 0 := by
@@ -135,7 +149,7 @@ theorem mem_blockHardySubmodule_iff {r : ℕ}
   simp_rw [mem_hardySubmodule_iff, PiLp.ext_iff, PiLp.zero_apply, Lp.fourierCoeff_piLp_apply]
   exact ⟨fun h n hn i ↦ h i n hn, fun h i n hn ↦ h n hn i⟩
 
-/-- The span of all vector Fourier modes is dense in vector-valued circle `L²`. -/
+/-- The span of all vector Fourier modes is dense in vector-valued circle $`L^2`. -/
 theorem dense_span_blockFourierMode (r : ℕ) :
     Dense (span ℂ (Set.range fun p : ℤ × Fin r ↦ blockFourierMode r p.1 p.2) :
       Set (Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1)))) := by
@@ -147,7 +161,8 @@ theorem dense_span_blockFourierMode (r : ℕ) :
   rintro _ ⟨n, rfl⟩; rw [piLpSingleLI_fourierBasis]
   exact le_topologicalClosure _ (subset_span ⟨(n, i), rfl⟩)
 
-/-- High Fourier modes shift any vector trigonometric polynomial into `blockHardySubmodule r`. -/
+/-- High Fourier modes shift any vector trigonometric polynomial into {lean}`blockHardySubmodule r`.
+-/
 theorem eventually_fourierLp_smul_mem_blockHardySubmodule {r : ℕ}
     {g : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))}
     (hg : g ∈ span ℂ (Set.range fun p : ℤ × Fin r ↦ blockFourierMode r p.1 p.2)) :
@@ -168,25 +183,25 @@ theorem eventually_fourierLp_smul_mem_blockHardySubmodule {r : ℕ}
     eventually_fourierLp_smul_mem_hardySubmodule (hcoord i)] with N hN
   rw [mem_blockHardySubmodule_iff_piLpEquiv]; exact fun i ↦ by rw [Lp.piLpEquiv_lpSMul]; exact hN i
 
-/-- Unitary equivalence between `blockHardySubmodule r` and `BlockHardySpace r`. -/
+/-- Unitary equivalence between {lean}`blockHardySubmodule r` and {lean}`BlockHardySpace r`. -/
 def blockHardyEquiv (r : ℕ) : ↥(blockHardySubmodule r) ≃ₗᵢ[ℂ] BlockHardySpace r :=
   (Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))).submodulePiLp
     (blockHardySubmodule r) (fun _ ↦ hardySubmodule) mem_blockHardySubmodule_iff_piLpEquiv
 
-/-- Coordinatewise evaluation of `blockHardyEquiv r` in circle `L²`. -/
+/-- Coordinatewise evaluation of {lean}`blockHardyEquiv r` in circle $`L^2`. -/
 @[simp] theorem coe_blockHardyEquiv_apply {r : ℕ} (f : ↥(blockHardySubmodule r)) (i : Fin r) :
     (blockHardyEquiv r f i : Lp ℂ 2 (haarAddCircle (T := 1))) =
       Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) f.val i :=
   LinearIsometryEquiv.coe_submodulePiLp_apply _ _ _ _ f i
 
-/-- Coordinatewise evaluation of `(blockHardyEquiv r).symm` under `Lp.piLpEquiv`. -/
+/-- Coordinatewise evaluation of {lean}`(blockHardyEquiv r).symm` under {name}`Lp.piLpEquiv`. -/
 @[simp] theorem piLpEquiv_coe_blockHardyEquiv_symm {r : ℕ} (g : BlockHardySpace r) (i : Fin r) :
     Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))
       ((blockHardyEquiv r).symm g : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) i =
       (g i : Lp ℂ 2 (haarAddCircle (T := 1))) :=
   LinearIsometryEquiv.apply_coe_submodulePiLp_symm _ _ _ _ g i
 
-/-- Embedding a single-coordinate block Hardy vector into ambient vector `L²`. -/
+/-- Embedding a single-coordinate block Hardy vector into ambient vector $`L^2`. -/
 theorem coe_blockHardyEquiv_symm_single {r : ℕ} (j : Fin r) (h : HardySpace) :
     ((blockHardyEquiv r).symm (PiLp.single 2 j h) :
       Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) =
@@ -195,7 +210,8 @@ theorem coe_blockHardyEquiv_symm_single {r : ℕ} (j : Fin r) (h : HardySpace) :
   LinearIsometryEquiv.coe_submodulePiLp_symm_single _ (blockHardySubmodule r)
     (fun _ ↦ hardySubmodule) _ j h
 
-/-- Orthogonal projection onto `blockHardySubmodule r` acts coordinatewise as Hardy projection. -/
+/-- Orthogonal projection onto {lean}`blockHardySubmodule r` acts coordinatewise as Hardy
+projection. -/
 @[simp] theorem blockHardyEquiv_orthogonalProjectionOnto {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) (i : Fin r) :
     blockHardyEquiv r ((blockHardySubmodule r).orthogonalProjectionOnto f) i =
@@ -203,7 +219,7 @@ theorem coe_blockHardyEquiv_symm_single {r : ℕ} (j : Fin r) (h : HardySpace) :
         (Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) f i) :=
   LinearIsometryEquiv.submodulePiLp_orthogonalProjectionOnto _ _ _ _ f i
 
-/-- Ambient `starProjection` onto `blockHardySubmodule r` acts coordinatewise. -/
+/-- Ambient {name}`starProjection` onto {lean}`blockHardySubmodule r` acts coordinatewise. -/
 @[simp] theorem piLpEquiv_blockHardySubmodule_starProjection {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) (i : Fin r) :
     Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))
@@ -212,7 +228,7 @@ theorem coe_blockHardyEquiv_symm_single {r : ℕ} (j : Fin r) (h : HardySpace) :
         (Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) f i) :=
   LinearIsometryEquiv.map_starProjection_apply _ mem_blockHardySubmodule_iff_piLpEquiv f i
 
-/-- Orthogonal projection onto `blockHardySubmodule r` zeroes negative Fourier modes. -/
+/-- Orthogonal projection onto {lean}`blockHardySubmodule r` zeroes negative Fourier modes. -/
 @[simp] theorem fourierCoeff_blockHardySubmodule_starProjection {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) (n : ℤ) :
     AddCircle.fourierCoeff ((blockHardySubmodule r).starProjection f) n =
@@ -221,7 +237,8 @@ theorem coe_blockHardyEquiv_symm_single {r : ℕ} (j : Fin r) (h : HardySpace) :
     fourierCoeff_hardySubmodule_starProjection]
   split_ifs <;> simp [Lp.fourierCoeff_piLp_apply]
 
-/-- Membership in `(blockHardySubmodule r)ᗮ` is coordinatewise membership in `hardySubmoduleᗮ`. -/
+/-- Membership in {lean}`(blockHardySubmodule r)ᗮ` is coordinatewise membership in
+{lean}`hardySubmoduleᗮ`. -/
 theorem mem_blockHardySubmodule_orthogonal_iff_piLpEquiv {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) :
     f ∈ (blockHardySubmodule r)ᗮ ↔ ∀ i : Fin r,
@@ -229,7 +246,8 @@ theorem mem_blockHardySubmodule_orthogonal_iff_piLpEquiv {r : ℕ}
   LinearIsometryEquiv.mem_orthogonal_iff_forall_mem_orthogonal _
     mem_blockHardySubmodule_iff_piLpEquiv f
 
-/-- `(blockHardySubmodule r)ᗮ` consists of vector `L²` functions with zero nonnegative modes. -/
+/-- {lean}`(blockHardySubmodule r)ᗮ` consists of vector $`L^2` functions with zero nonnegative
+modes. -/
 theorem mem_blockHardySubmodule_orthogonal_iff {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) :
     f ∈ (blockHardySubmodule r)ᗮ ↔ ∀ n : ℕ, AddCircle.fourierCoeff f (n : ℤ) = 0 := by
@@ -238,26 +256,28 @@ theorem mem_blockHardySubmodule_orthogonal_iff {r : ℕ}
     Lp.fourierCoeff_piLp_apply]
   exact ⟨fun h n i ↦ h i n, fun h i n ↦ h n i⟩
 
-/-- Every strictly negative vector Fourier mode belongs to `(blockHardySubmodule r)ᗮ`. -/
+/-- Every strictly negative vector Fourier mode belongs to {lean}`(blockHardySubmodule r)ᗮ`. -/
 theorem blockFourierMode_mem_blockHardySubmodule_orthogonal (r : ℕ) (n : ℕ) (i : Fin r) :
     blockFourierMode r (-(n : ℤ) - 1) i ∈ (blockHardySubmodule r)ᗮ := by
   rw [mem_blockHardySubmodule_orthogonal_iff]; intro m
   rw [fourierCoeff_blockFourierMode, ite_eq_right (by omega)]
 
-/-- Unitary equivalence `↥(blockHardySubmodule r)ᗮ ≃ₗᵢ[ℂ] PiLp 2 (fun _ ↦ ↥hardySubmoduleᗮ)`. -/
+/-- Unitary equivalence
+{lean}`↥(blockHardySubmodule r)ᗮ ≃ₗᵢ[ℂ] PiLp 2 (fun _ : Fin r ↦ ↥hardySubmoduleᗮ)`. -/
 def blockHardyOrthogonalEquiv (r : ℕ) :
     ↥(blockHardySubmodule r)ᗮ ≃ₗᵢ[ℂ] PiLp 2 (fun _ : Fin r ↦ ↥hardySubmoduleᗮ) :=
   (Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))).submodulePiLp
     (blockHardySubmodule r)ᗮ (fun _ ↦ hardySubmoduleᗮ)
     mem_blockHardySubmodule_orthogonal_iff_piLpEquiv
 
-/-- Coordinatewise evaluation of `blockHardyOrthogonalEquiv r` in circle `L²`. -/
+/-- Coordinatewise evaluation of {lean}`blockHardyOrthogonalEquiv r` in circle $`L^2`. -/
 @[simp] theorem coe_blockHardyOrthogonalEquiv_apply {r : ℕ} (f : ↥(blockHardySubmodule r)ᗮ)
     (i : Fin r) : (blockHardyOrthogonalEquiv r f i : Lp ℂ 2 (haarAddCircle (T := 1))) =
       Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) f.val i :=
   LinearIsometryEquiv.coe_submodulePiLp_apply _ _ _ _ f i
 
-/-- Coordinatewise evaluation of `(blockHardyOrthogonalEquiv r).symm` under `Lp.piLpEquiv`. -/
+/-- Coordinatewise evaluation of {lean}`(blockHardyOrthogonalEquiv r).symm` under
+{name}`Lp.piLpEquiv`. -/
 @[simp] theorem piLpEquiv_coe_blockHardyOrthogonalEquiv_symm {r : ℕ}
     (g : PiLp 2 (fun _ : Fin r ↦ ↥hardySubmoduleᗮ)) (i : Fin r) :
     Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1))
@@ -266,7 +286,8 @@ def blockHardyOrthogonalEquiv (r : ℕ) :
       (g i : Lp ℂ 2 (haarAddCircle (T := 1))) :=
   LinearIsometryEquiv.apply_coe_submodulePiLp_symm _ _ _ _ g i
 
-/-- Embedding a single-coordinate vector in `PiLp 2 (fun _ ↦ ↥hardySubmoduleᗮ)` into vector `L²`. -/
+/-- Embedding a single-coordinate vector in {lean}`PiLp 2 (fun _ ↦ ↥hardySubmoduleᗮ)` into vector
+$`L^2`. -/
 theorem coe_blockHardyOrthogonalEquiv_symm_single {r : ℕ} (j : Fin r) (h : ↥hardySubmoduleᗮ) :
     ((blockHardyOrthogonalEquiv r).symm (PiLp.single 2 j h) :
       Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) =
@@ -275,7 +296,8 @@ theorem coe_blockHardyOrthogonalEquiv_symm_single {r : ℕ} (j : Fin r) (h : ↥
   LinearIsometryEquiv.coe_submodulePiLp_symm_single _ (blockHardySubmodule r)ᗮ
     (fun _ ↦ hardySubmoduleᗮ) _ j h
 
-/-- `blockHardyOrthogonalEquiv r` sends `blockFourierMode r (-n - 1) i` to `single 2 i e_{-n-1}`. -/
+/-- {lean}`blockHardyOrthogonalEquiv r` sends {lean}`blockFourierMode r (-n - 1) i` to
+$`\operatorname{single}(2, i, e_{-n-1})`. -/
 @[simp] theorem blockHardyOrthogonalEquiv_blockFourierMode (r : ℕ) (n : ℕ) (i : Fin r) :
     blockHardyOrthogonalEquiv r ⟨blockFourierMode r (-(n : ℤ) - 1) i,
       blockFourierMode_mem_blockHardySubmodule_orthogonal r n i⟩ =
@@ -284,7 +306,7 @@ theorem coe_blockHardyOrthogonalEquiv_symm_single {r : ℕ} (j : Fin r) (h : ↥
     rw [LinearIsometryEquiv.symm_apply_apply, Subtype.coe_mk,
       coe_blockHardyOrthogonalEquiv_symm_single, coe_negativeHardyBasis, blockFourierMode]
 
-/-- Orthogonal projection onto `(blockHardySubmodule r)ᗮ` acts coordinatewise. -/
+/-- Orthogonal projection onto {lean}`(blockHardySubmodule r)ᗮ` acts coordinatewise. -/
 @[simp] theorem blockHardyOrthogonalEquiv_orthogonalProjectionOnto {r : ℕ}
     (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) (i : Fin r) :
     blockHardyOrthogonalEquiv r ((blockHardySubmodule r)ᗮ.orthogonalProjectionOnto f) i =
@@ -292,22 +314,24 @@ theorem coe_blockHardyOrthogonalEquiv_symm_single {r : ℕ} (j : Fin r) (h : ↥
         (Lp.piLpEquiv 2 ℂ (fun _ : Fin r ↦ ℂ) (haarAddCircle (T := 1)) f i) :=
   LinearIsometryEquiv.submodulePiLp_orthogonalProjectionOnto _ _ _ _ f i
 
-/-- Isometric Fourier-sequence representation of `BlockHardySpace r` in vector-valued `ℓ²`. -/
+/-- Isometric Fourier-sequence representation of {lean}`BlockHardySpace r` in vector-valued
+$`\mathcal{l}^2`. -/
 def blockHardyRepr (r : ℕ) : BlockHardySpace r ≃ₗᵢ[ℂ] lp (fun _ : ℕ ↦ EuclideanSpace ℂ (Fin r)) 2 :=
   (LinearIsometryEquiv.piLpCongrRight 2 fun _ : Fin r ↦ hardyBasis.repr).trans
     (lp.piLpEquiv 2 ℂ (fun _ : ℕ ↦ fun _ : Fin r ↦ ℂ)).symm
 
-/-- Coordinatewise evaluation of `blockHardyRepr r`. -/
+/-- Coordinatewise evaluation of {lean}`blockHardyRepr r`. -/
 @[simp] theorem blockHardyRepr_apply {r : ℕ} (f : BlockHardySpace r) (n : ℕ) (i : Fin r) :
     blockHardyRepr r f n i = hardyBasis.repr (f i) n := by simp [blockHardyRepr]
 
-/-- Coordinatewise evaluation of `(blockHardyRepr r).symm`. -/
+/-- Coordinatewise evaluation of {lean}`(blockHardyRepr r).symm`. -/
 @[simp] theorem blockHardyRepr_symm_apply {r : ℕ} (c : lp (fun _ : ℕ ↦ EuclideanSpace ℂ (Fin r)) 2)
     (i : Fin r) : (blockHardyRepr r).symm c i =
       hardyBasis.repr.symm (lp.piLpEquiv 2 ℂ (fun _ : ℕ ↦ fun _ : Fin r ↦ ℂ) c i) := by
   simp [blockHardyRepr]
 
-/-- Under `blockHardyEquiv r`, `blockHardyRepr r` extracts nonnegative vector Fourier modes. -/
+/-- Under {lean}`blockHardyEquiv r`, {lean}`blockHardyRepr r` extracts nonnegative vector Fourier
+modes. -/
 theorem blockHardyRepr_blockHardyEquiv_eq_fourierCoeff {r : ℕ} (f : ↥(blockHardySubmodule r))
     (n : ℕ) : blockHardyRepr r (blockHardyEquiv r f) n =
       AddCircle.fourierCoeff (f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) (n : ℤ)
@@ -315,7 +339,7 @@ theorem blockHardyRepr_blockHardyEquiv_eq_fourierCoeff {r : ℕ} (f : ↥(blockH
   PiLp.ext fun i ↦ by rw [blockHardyRepr_apply, hardyBasis_repr, coe_blockHardyEquiv_apply,
     Lp.fourierCoeff_piLp_apply]
 
-/-- The `(ℕ × Fin r)`-indexed Fourier Hilbert basis of `BlockHardySpace r`. -/
+/-- The {lean}`(ℕ × Fin r)`-indexed Fourier Hilbert basis of {lean}`BlockHardySpace r`. -/
 def blockHardyBasis (r : ℕ) : HilbertBasis (ℕ × Fin r) ℂ (BlockHardySpace r) :=
   HilbertBasis.mkOfOrthogonalEqBot (v := fun p : ℕ × Fin r ↦ PiLp.single 2 p.2 (hardyBasis p.1))
     (by
@@ -327,77 +351,87 @@ def blockHardyBasis (r : ℕ) : HilbertBasis (ℕ × Fin r) ℂ (BlockHardySpace
       simpa [HilbertBasis.repr_apply_apply] using
         (mem_orthogonal _ _).mp hx (PiLp.single 2 i (hardyBasis n)) (subset_span ⟨(n, i), rfl⟩))
 
-/-- Evaluation of `blockHardyBasis r` at `(n, i)` as `PiLp.single 2 i (hardyBasis n)`. -/
+/-- Evaluation of {lean}`blockHardyBasis r` at $`(n, i)` as
+$`\operatorname{single}(2, i, \operatorname{hardyBasis}(n))`. -/
 @[simp] theorem blockHardyBasis_apply (r : ℕ) (p : ℕ × Fin r) :
     blockHardyBasis r p = PiLp.single 2 p.2 (hardyBasis p.1) :=
   congrFun (HilbertBasis.coe_mkOfOrthogonalEqBot _ _) p
 
-/-- Enumerate the block Hardy basis by increasing position, then coordinate within the block.
-For a scalar index, `HilbertBasis.reindex_apply` and `Equiv.symm_symm` reduce evaluation to
-the quotient and remainder given by `Nat.divModEquiv_apply`. -/
+/-- Enumerate the block Hardy basis by increasing position, then coordinate within the block. For a
+scalar index, {name}`HilbertBasis.reindex_apply` and {name}`Equiv.symm_symm` reduce evaluation to
+the quotient and remainder given by {name}`Nat.divModEquiv_apply`. -/
 def blockHardyBasisNat (r : ℕ) [NeZero r] : HilbertBasis ℕ ℂ (BlockHardySpace r) :=
   (blockHardyBasis r).reindex (Nat.divModEquiv r).symm
 
-/-- Block order sends position `k` and coordinate `i` to `k * r + i`. -/
+/-- Block order sends position {lean}`k` and coordinate {lean}`i` to $`k \cdot r + i`. -/
 @[simp] theorem blockHardyBasisNat_apply (r : ℕ) [NeZero r] (k : ℕ) (i : Fin r) :
     blockHardyBasisNat r (k * r + i) = blockHardyBasis r (k, i) := by
   rw [blockHardyBasisNat, HilbertBasis.reindex_apply, Equiv.symm_symm]
   rw [← Nat.divModEquiv_symm_apply r (k, i), Equiv.apply_symm_apply]
 
-/-- Coordinate representation in `blockHardyBasis r` evaluates coordinatewise via `hardyBasis`. -/
+/-- Coordinate representation in {lean}`blockHardyBasis r` evaluates coordinatewise via
+{name}`hardyBasis`. -/
 @[simp] theorem blockHardyBasis_repr {r : ℕ} (f : BlockHardySpace r) (p : ℕ × Fin r) :
     (blockHardyBasis r).repr f p = hardyBasis.repr (f p.2) p.1 := by
   rw [HilbertBasis.repr_apply_apply, blockHardyBasis_apply, PiLp.inner_single_left,
     ← HilbertBasis.repr_apply_apply]
 
-/-- `(blockHardyEquiv r).symm` sends `blockHardyBasis r p` to `blockFourierMode r p.1 p.2`. -/
+/-- {lean}`(blockHardyEquiv r).symm` sends {lean}`blockHardyBasis r p` to
+{lean}`blockFourierMode r p.1 p.2`. -/
 theorem coe_blockHardyEquiv_symm_blockHardyBasis (r : ℕ) (p : ℕ × Fin r) :
     ((blockHardyEquiv r).symm (blockHardyBasis r p) :
       Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) =
       blockFourierMode r (p.1 : ℤ) p.2 := by
   rw [blockHardyBasis_apply, coe_blockHardyEquiv_symm_single, coe_hardyBasis, blockFourierMode]
 
-/-- `blockHardyEquiv r` sends `blockFourierMode r n i` to `blockHardyBasis r (n, i)`. -/
+/-- {lean}`blockHardyEquiv r` sends {lean}`blockFourierMode r n i` to
+{lean}`blockHardyBasis r (n, i)`. -/
 @[simp] theorem blockHardyEquiv_blockFourierMode (r : ℕ) (n : ℕ) (i : Fin r) :
     blockHardyEquiv r ⟨blockFourierMode r (n : ℤ) i,
       blockFourierMode_mem_blockHardySubmodule r n i⟩ = blockHardyBasis r (n, i) :=
   (blockHardyEquiv r).symm.injective <| Subtype.ext <| by
     rw [LinearIsometryEquiv.symm_apply_apply, coe_blockHardyEquiv_symm_blockHardyBasis]
 
-/-- `blockHardyRepr r` sends `PiLp.single 2 i (hardyBasis n)` to `lp.single 2 n (single i 1)`. -/
+/-- {lean}`blockHardyRepr r` sends $`\operatorname{single}(2, i, \operatorname{hardyBasis}(n))` to
+{lean}`(lp.single 2 n (EuclideanSpace.single i (1 : ℂ)) : lp (fun _ : ℕ ↦ EuclideanSpace ℂ (Fin r)) 2)`.
+-/
 @[simp] theorem blockHardyRepr_single_hardyBasis {r : ℕ} (i : Fin r) (n : ℕ) :
     blockHardyRepr r (PiLp.single 2 i (hardyBasis n)) =
       lp.single 2 n (EuclideanSpace.single i 1) := by simp [blockHardyRepr, HilbertBasis.repr_self]
 
-/-- `(blockHardyRepr r).symm` sends `lp.single 2 n (single i 1)` to `blockHardyBasis r (n, i)`. -/
+/-- {lean}`(blockHardyRepr r).symm` sends
+{lean}`(lp.single 2 n (EuclideanSpace.single i (1 : ℂ)) : lp (fun _ : ℕ ↦ EuclideanSpace ℂ (Fin r)) 2)`
+to {lean}`blockHardyBasis r (n, i)`. -/
 @[simp] theorem blockHardyRepr_symm_single {r : ℕ} (n : ℕ) (i : Fin r) :
     (blockHardyRepr r).symm (lp.single 2 n (EuclideanSpace.single i 1)) =
       blockHardyBasis r (n, i) :=
   (blockHardyRepr r).symm_apply_eq.mpr (by simp)
 
-/-! ### Operator-normed matrix symbols on the unit circle -/
+/-! ## Operator-normed matrix symbols on the unit circle -/
 
-/-- Essentially bounded `(r × r)` operator-normed matrix symbols on the unit circle. -/
+/-- Essentially bounded $`(r \times r)` operator-normed matrix symbols on the unit circle. -/
 abbrev BlockSymbol (r : ℕ) :=
   Lp (EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) ∞ (haarAddCircle (T := 1))
 
-/-- Extract the `(i, j)` scalar `L∞` entry of a block symbol `A : BlockSymbol r`. -/
+/-- Extract the $`(i, j)` scalar $`L^\infty` entry of a block symbol $`A` of type
+{lean}`BlockSymbol r`. -/
 def blockSymbolEntry (r : ℕ) (i j : Fin r) : BlockSymbol r →L[ℂ] Lp ℂ ∞ (haarAddCircle (T := 1)) :=
   (euclideanEntryCLM ℂ i j).compLpL ∞ (haarAddCircle (T := 1))
 
-/-- Insert a scalar `L∞` symbol into the `(i, j)` matrix-unit entry of `BlockSymbol r`. -/
+/-- Insert a scalar $`L^\infty` symbol into the $`(i, j)` matrix-unit entry of
+{lean}`BlockSymbol r`. -/
 def blockSymbolSingle (r : ℕ) (i j : Fin r) : Lp ℂ ∞ (haarAddCircle (T := 1)) →L[ℂ] BlockSymbol r :=
   (toSpanSingleton ℂ (Matrix.toEuclideanCLM (n := Fin r) (𝕜 := ℂ) (Matrix.single i j 1))).compLpL
     ∞ (haarAddCircle (T := 1))
 
-/-- Almost-everywhere evaluation of `blockSymbolEntry r i j A`. -/
+/-- Almost-everywhere evaluation of {lean}`blockSymbolEntry r i j A`. -/
 theorem coeFn_blockSymbolEntry {r : ℕ} (i j : Fin r) (A : BlockSymbol r) :
     blockSymbolEntry r i j A =ᵐ[haarAddCircle (T := 1)]
       fun x ↦ A x (EuclideanSpace.single j 1) i := by
   filter_upwards [(euclideanEntryCLM ℂ i j).coeFn_compLpL A] with x hx
   simpa only [blockSymbolEntry, euclideanEntryCLM_apply] using hx
 
-/-- Almost-everywhere evaluation of `blockSymbolSingle r i j a`. -/
+/-- Almost-everywhere evaluation of {lean}`blockSymbolSingle r i j a`. -/
 theorem coeFn_blockSymbolSingle {r : ℕ} (i j : Fin r) (a : Lp ℂ ∞ (haarAddCircle (T := 1))) :
     blockSymbolSingle r i j a =ᵐ[haarAddCircle (T := 1)]
       fun x ↦ Matrix.toEuclideanCLM (n := Fin r) (𝕜 := ℂ) (Matrix.single i j (a x)) := by
@@ -406,7 +440,8 @@ theorem coeFn_blockSymbolSingle {r : ℕ} (i j : Fin r) (a : Lp ℂ ∞ (haarAdd
   rw [blockSymbolSingle, hx, toSpanSingleton_apply, ← map_smul, Matrix.smul_single, smul_eq_mul,
     mul_one]
 
-/-- Extracting entry `(i, j)` of `blockSymbolSingle r k l a` gives `a` at `(k, l)` and `0` else. -/
+/-- Extracting entry $`(i, j)` of {lean}`blockSymbolSingle r k l a` gives {lean}`a` at $`(k, l)` and
+$`0` else. -/
 @[simp] theorem blockSymbolEntry_blockSymbolSingle {r : ℕ} (i j k l : Fin r)
     (a : Lp ℂ ∞ (haarAddCircle (T := 1))) :
     blockSymbolEntry r i j (blockSymbolSingle r k l a) = if i = k ∧ j = l then a else 0 := by
@@ -419,7 +454,8 @@ theorem coeFn_blockSymbolSingle {r : ℕ} (i j : Fin r) (a : Lp ℂ ∞ (haarAdd
     rw [h₁, h₂, h₀]
     simp [show ¬(k = i ∧ l = j) from fun ⟨hki, hlj⟩ ↦ h ⟨hki.symm, hlj.symm⟩, EuclideanSpace.single]
 
-/-- Extracting entry `(i, j)` from a sum of `blockSymbolSingle` entries recovers `a i j`. -/
+/-- Extracting entry $`(i, j)` from a sum of {name}`blockSymbolSingle` entries recovers
+{lean}`a i j`. -/
 theorem blockSymbolEntry_sum_blockSymbolSingle {r : ℕ}
     (a : Fin r → Fin r → Lp ℂ ∞ (haarAddCircle (T := 1))) (i j : Fin r) :
     blockSymbolEntry r i j (∑ k : Fin r, ∑ l : Fin r, blockSymbolSingle r k l (a k l)) = a i j := by
@@ -452,7 +488,7 @@ theorem blockSymbol_ext_iff {r : ℕ} {A B : BlockSymbol r} :
   ⟨fun h _ _ ↦ h ▸ rfl, fun h ↦ by
     rw [eq_sum_blockSymbolSingle A, eq_sum_blockSymbolSingle B]; simp_rw [h]⟩
 
-/-- The `(i, j)` scalar entry of `A * B` is the matrix product sum of their scalar entries. -/
+/-- The $`(i, j)` scalar entry of $`A \cdot B` is the matrix product sum of their scalar entries. -/
 theorem blockSymbolEntry_mul {r : ℕ} (A B : BlockSymbol r) (i j : Fin r) :
     blockSymbolEntry r i j (A * B) =
       ∑ k : Fin r, blockSymbolEntry r i k A * blockSymbolEntry r k j B := Lp.ext <| by
@@ -465,7 +501,8 @@ theorem blockSymbolEntry_mul {r : ℕ} (A B : BlockSymbol r) (i j : Fin r) :
   simp only [EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply]
   simpa [map_sum] using Finset.sum_congr rfl fun k _ ↦ by simp [(hk k).1, (hk k).2, mul_comm]
 
-/-- Matrix-unit product rule `E_{i,j}(a) * E_{k,l}(b) = δ_{j,k} E_{i,l}(a * b)` on symbols. -/
+/-- Matrix-unit product rule $`E_{i,j}(a) \cdot E_{k,l}(b) = \delta_{j,k} E_{i,l}(a \cdot b)` on
+symbols. -/
 @[simp] theorem blockSymbolSingle_mul_blockSymbolSingle {r : ℕ} (i j k l : Fin r)
     (a b : Lp ℂ ∞ (haarAddCircle (T := 1))) :
     blockSymbolSingle r i j a * blockSymbolSingle r k l b =
@@ -477,7 +514,7 @@ theorem blockSymbolEntry_mul {r : ℕ} (A B : BlockSymbol r) (i j : Fin r) :
   · rw [ite_eq_right hjk, (blockSymbolEntry r p q).map_zero]
     exact Finset.sum_eq_zero fun m _ ↦ by rcases eq_or_ne m j with rfl | hmj <;> simp [*]
 
-/-- Scalar `(i, j)` entry of a constant operator-valued circle symbol. -/
+/-- Scalar $`(i, j)` entry of a constant operator-valued circle symbol. -/
 @[simp] theorem blockSymbolEntry_const {r : ℕ}
     (M : EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r)) (i j : Fin r) :
     blockSymbolEntry r i j (Lp.const ∞ (haarAddCircle (T := 1)) M) =
@@ -487,19 +524,21 @@ theorem blockSymbolEntry_mul {r : ℕ} (A B : BlockSymbol r) (i j : Fin r) :
     Lp.coeFn_const ∞ (haarAddCircle (T := 1)) (M (EuclideanSpace.single j 1) i)] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]; simp
 
-/-- Scalar `(i, j)` entry of `algebraMap ℂ (BlockSymbol r) c`. -/
+/-- Scalar $`(i, j)` entry of
+$`\operatorname{algebraMap}(\mathbb{C}, \operatorname{BlockSymbol}(r), c)`. -/
 @[simp] theorem blockSymbolEntry_algebraMap {r : ℕ} (c : ℂ) (i j : Fin r) :
     blockSymbolEntry r i j ((algebraMap ℂ (BlockSymbol r) : ℂ →+* BlockSymbol r) c) =
       if i = j then algebraMap ℂ (Lp ℂ ∞ (haarAddCircle (T := 1))) c else 0 := by
   rw [Lp.algebraMap_eq_const, blockSymbolEntry_const, Algebra.algebraMap_eq_smul_one]
   rcases eq_or_ne i j with rfl | hij <;> simp [*, Lp.algebraMap_eq_const, EuclideanSpace.single]
 
-/-- Scalar `(i, j)` entry of `1 : BlockSymbol r` is `1` on the diagonal and `0` off it. -/
+/-- Scalar $`(i, j)` entry of {lean}`1 : BlockSymbol r` is $`1` on the diagonal and $`0` off it. -/
 @[simp] theorem blockSymbolEntry_one {r : ℕ} (i j : Fin r) :
     blockSymbolEntry r i j (1 : BlockSymbol r) = if i = j then 1 else 0 := by
   simpa using blockSymbolEntry_algebraMap (r := r) 1 i j
 
-/-- Scalar `L∞` action on `BlockSymbol r` acts by multiplication on every matrix entry. -/
+/-- Scalar $`L^\infty` action on {lean}`BlockSymbol r` acts by multiplication on every matrix entry.
+-/
 theorem blockSymbolEntry_lpSMul {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1)))
     (A : BlockSymbol r) (i j : Fin r) :
     blockSymbolEntry r i j (a • A : BlockSymbol r) = a * blockSymbolEntry r i j A := Lp.ext <| by
@@ -507,7 +546,8 @@ theorem blockSymbolEntry_lpSMul {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1
     Lp.coeFn_mul a (blockSymbolEntry r i j A), coeFn_blockSymbolEntry i j A] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, Pi.mul_apply, h₄]; simp
 
-/-- Scalar `L∞` action on `blockSymbolSingle r i j b` multiplies its scalar entry by `a`. -/
+/-- Scalar $`L^\infty` action on {lean}`blockSymbolSingle r i j b` multiplies its scalar entry by
+{lean}`a`. -/
 @[simp] theorem lpSMul_blockSymbolSingle {r : ℕ} (i j : Fin r)
     (a b : Lp ℂ ∞ (haarAddCircle (T := 1))) :
     (a • blockSymbolSingle r i j b : BlockSymbol r) = blockSymbolSingle r i j (a * b) := by
@@ -515,12 +555,13 @@ theorem blockSymbolEntry_lpSMul {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1
   rw [blockSymbolEntry_lpSMul, blockSymbolEntry_blockSymbolSingle,
     blockSymbolEntry_blockSymbolSingle]; split_ifs <;> simp
 
-/-- Scalar `(i, j)` entry of `a • (1 : BlockSymbol r)` is `a` on the diagonal and `0` off it. -/
+/-- Scalar $`(i, j)` entry of {lean}`a • (1 : BlockSymbol r)` is {lean}`a` on the diagonal and $`0`
+off it. -/
 theorem blockSymbolEntry_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T := 1))) (i j : Fin r) :
     blockSymbolEntry r i j (a • (1 : BlockSymbol r) : BlockSymbol r) = if i = j then a else 0 := by
   rw [blockSymbolEntry_lpSMul, blockSymbolEntry_one]; split_ifs <;> simp
 
-/-- Extracting the `(i, j)` scalar entry commutes with `ContinuousMap.toLp ∞`. -/
+/-- Extracting the $`(i, j)` scalar entry commutes with {lean}`ContinuousMap.toLp ∞`. -/
 @[simp] theorem blockSymbolEntry_toLp {r : ℕ}
     (F : C(UnitAddCircle, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r))) (i j : Fin r) :
     blockSymbolEntry r i j (ContinuousMap.toLp ∞ (haarAddCircle (T := 1)) ℂ F) =
@@ -532,7 +573,7 @@ theorem blockSymbolEntry_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T :=
       ⟨fun x ↦ F x (EuclideanSpace.single j 1) i, by fun_prop⟩] with x h₁ h₂ h₃
   rw [h₁, h₂, h₃]; simp
 
-/-- The scalar entry of a continuous matrix symbol agrees with its entrywise `L∞` class. -/
+/-- The scalar entry of a continuous matrix symbol agrees with its entrywise $`L^\infty` class. -/
 @[simp high] theorem blockSymbolEntry_toLp_matrix {r : ℕ}
     (F : C(UnitAddCircle, Matrix (Fin r) (Fin r) ℂ)) (i j : Fin r) :
     blockSymbolEntry r i j (ContinuousMap.toLp ∞ (haarAddCircle (T := 1)) ℂ
@@ -547,7 +588,7 @@ theorem blockSymbolEntry_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T :=
     congrArg (fun v : EuclideanSpace ℂ (Fin r) => v i)
       (Matrix.toEuclideanCLM_apply_single (F t) j)
 
-/-- Entry `(i, j)` of `star A` is `star` of entry `(j, i)` of `A`. -/
+/-- Entry $`(i, j)` of {lean}`star A` is {name}`star` of entry $`(j, i)` of {lean}`A`. -/
 @[simp] theorem blockSymbolEntry_star {r : ℕ} (A : BlockSymbol r) (i j : Fin r) :
     blockSymbolEntry r i j (star A) = star (blockSymbolEntry r j i A) := Lp.ext <| by
   filter_upwards [coeFn_blockSymbolEntry i j (star A), Lp.coeFn_star A,
@@ -556,18 +597,21 @@ theorem blockSymbolEntry_smul_one {r : ℕ} (a : Lp ℂ ∞ (haarAddCircle (T :=
   simpa [EuclideanSpace.inner_single_left, EuclideanSpace.inner_single_right, RCLike.star_def] using
     adjoint_inner_right (A x) (EuclideanSpace.single i (1 : ℂ)) (EuclideanSpace.single j (1 : ℂ))
 
-/-- `star` on `blockSymbolSingle r i j a` transposes `(i, j)` to `(j, i)` and conjugates `a`. -/
+/-- {name}`star` on {lean}`blockSymbolSingle r i j a` transposes $`(i, j)` to $`(j, i)` and
+conjugates {lean}`a`. -/
 @[simp] theorem star_blockSymbolSingle {r : ℕ} (i j : Fin r) (a : Lp ℂ ∞ (haarAddCircle (T := 1))) :
     star (blockSymbolSingle r i j a) = blockSymbolSingle r j i (star a) := by
   rw [blockSymbol_ext_iff]; intro k l; simp [and_comm]
 
-/-- Scalar `(i, j)` Fourier coefficient of `A` equals entry `(i, j)` of `fourierCoeff A n`. -/
+/-- Scalar $`(i, j)` Fourier coefficient of {lean}`A` equals entry $`(i, j)` of
+$`\operatorname{fourierCoeff}(A, n)`. -/
 theorem fourierCoeff_blockSymbolEntry {r : ℕ} (A : BlockSymbol r) (i j : Fin r) (n : ℤ) :
     AddCircle.fourierCoeff (blockSymbolEntry r i j A) n = AddCircle.fourierCoeff A n
         (EuclideanSpace.single j 1) i := by
   rw [blockSymbolEntry, ContinuousLinearMap.fourierCoeff_compLpL, euclideanEntryCLM_apply]
 
-/-- `fourierCoeff (blockSymbolSingle r i j a) n` is `Matrix.single i j (fourierCoeff a n)`. -/
+/-- $`\operatorname{fourierCoeff}(\operatorname{blockSymbolSingle}(r, i, j, a), n)` is
+{lean}`Matrix.single i j (AddCircle.fourierCoeff a n)`. -/
 theorem fourierCoeff_blockSymbolSingle {r : ℕ} (i j : Fin r) (a : Lp ℂ ∞ (haarAddCircle (T := 1)))
     (n : ℤ) : AddCircle.fourierCoeff (blockSymbolSingle r i j a) n =
       Matrix.toEuclideanCLM (n := Fin r) (𝕜 := ℂ) (Matrix.single i j (AddCircle.fourierCoeff a n))
@@ -575,7 +619,7 @@ theorem fourierCoeff_blockSymbolSingle {r : ℕ} (i j : Fin r) (a : Lp ℂ ∞ (
   rw [blockSymbolSingle, ContinuousLinearMap.fourierCoeff_compLpL]
   simp [← map_smul, Matrix.smul_single]
 
-/-- Standard-basis matrix element form of `fourierCoeff_blockSymbolEntry`. -/
+/-- Standard-basis matrix element form of {name}`fourierCoeff_blockSymbolEntry`. -/
 theorem inner_single_fourierCoeff_blockSymbol {r : ℕ} (A : BlockSymbol r) (i j : Fin r) (n : ℤ) :
     ⟪EuclideanSpace.single i (1 : ℂ),
         AddCircle.fourierCoeff A n (EuclideanSpace.single j (1 : ℂ))⟫_ℂ =

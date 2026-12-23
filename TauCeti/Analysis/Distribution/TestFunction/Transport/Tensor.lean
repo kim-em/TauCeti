@@ -18,8 +18,8 @@ Transport of test functions along continuous linear equivalences
 ({name}`ContinuousLinearEquiv.transportTestFunction`) is compatible with tensor products of
 complex test functions ({name}`TestFunction.tensor`): transport along a product
 $`e_1 \times e_2` of continuous linear equivalences takes $`\varphi \otimes \psi` to the tensor
-product of the transports of $`\varphi` along $`e_1` and of $`\psi` along $`e_2`. This reduces statements about tensor products on open sets of
-finite-dimensional spaces to linear coordinates.
+product of the transports of $`\varphi` along $`e_1` and of $`\psi` along $`e_2`. This reduces
+statements about tensor products on open sets of finite-dimensional spaces to linear coordinates.
 
 The result lives in its own file so that neither the transport file nor the product file has to
 import the other.

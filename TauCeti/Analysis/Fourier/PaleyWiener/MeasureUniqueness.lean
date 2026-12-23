@@ -15,6 +15,8 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Measures determined by Paley–Wiener norms
 
@@ -24,9 +26,9 @@ modulations identify the characteristic function of the resulting finite measure
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, for the uniqueness of the spectral measure.
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §8, Theorem 16.
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §8, Theorem 16.
 -/
 
 public section

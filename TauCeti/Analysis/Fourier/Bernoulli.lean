@@ -7,12 +7,15 @@ module
 
 public import Mathlib.NumberTheory.ZetaValues
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.UnitCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier series of the first periodic Bernoulli function
 
-* `TauCeti.tendsto_sum_Icc_sin_div_neg_bernoulliFun_one_fract` identifies the limit of
-  the ordered sine sums as `-B₁({x})` off the integers.
+* {forward}`TauCeti.tendsto_sum_Icc_sin_div_neg_bernoulliFun_one_fract` identifies the limit of
+  the ordered sine sums as $`-B_1(\{x\})` off the integers.
 -/
 
 public section
@@ -21,7 +24,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- Away from integer arguments, the ordered partial sums of `sin(2πnx)/(nπ)` converge to
+/-- Away from integer arguments, the ordered partial sums of $`\sin(2\pi n x)/(n\pi)` converge to
 the negative of the first periodic Bernoulli function. -/
 theorem tendsto_sum_Icc_sin_div_neg_bernoulliFun_one_fract {x : ℝ}
     (hx : x ∉ Set.range (Int.cast : ℤ → ℝ)) :

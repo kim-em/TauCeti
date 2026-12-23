@@ -10,6 +10,8 @@ public import Mathlib.Data.Finset.Max
 public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 import TauCeti.Analysis.Convex.StrictConvexSpace
 
+set_option doc.verso true
+
 /-!
 # Walsh differences and randomized extraction of the Rademacher projection
 
@@ -27,7 +29,7 @@ independent auxiliary signs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   §4.3, pp. 309–311.
 -/
 
@@ -40,7 +42,8 @@ namespace TauCeti
 
 variable {ι E : Type*} [Fintype ι] [LinearOrder ι] [AddCommGroup E] [Module ℝ E]
 
-/-- The Walsh difference at `j` retains the frequencies whose greatest coordinate is `j`. -/
+/-- The Walsh difference at {lean}`j` retains the frequencies whose greatest coordinate is
+{lean}`j`. -/
 noncomputable def walshLastDifference (j : ι) :
     ((ι → ZMod 2) → E) →ₗ[ℝ] ((ι → ZMod 2) → E) where
   toFun f x := ∑ S : Finset ι with S.max = (j : WithBot ι), walsh S x • walshCoeff f S
@@ -77,7 +80,7 @@ theorem const_walshCoeff_empty_add_sum_walshLastDifference (f : (ι → ZMod 2) 
   · obtain ⟨j, hj⟩ := max_of_nonempty hS
     simp [hS.ne_empty, hj]
 
-/-- The difference at `j` depends only on coordinates at most `j`. -/
+/-- The difference at {lean}`j` depends only on coordinates at most {lean}`j`. -/
 theorem walshLastDifference_eq_of_forall_le_eq (j : ι) (f : (ι → ZMod 2) → E)
     {x y : ι → ZMod 2} (hxy : ∀ i ≤ j, x i = y i) :
     walshLastDifference j f x = walshLastDifference j f y := by
@@ -143,9 +146,9 @@ theorem finiteMean_apply_rademacherProjection_le (f : (ι → ZMod 2) → E)
       exact finiteMean_comp_equiv (R := ℝ)
         (fun x ↦ Φ (∑ j, walsh {j} ε • walshLastDifference j f x)) (Equiv.addRight ε)
 
-/-- The averaged `p`-th power of the norm of the Rademacher projection is at most the
-averaged `p`-th power of the norm of the randomized coordinate martingale differences.
-This comparison has constant one and holds for every real `p ≥ 1`. -/
+/-- The averaged {lean}`p`-th power of the norm of the Rademacher projection is at most the
+averaged {lean}`p`-th power of the norm of the randomized coordinate martingale differences.
+This comparison has constant one and holds for every real $`p \ge 1`. -/
 theorem finiteMean_norm_rademacherProjection_rpow_le
     {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F]
     (f : (ι → ZMod 2) → F) {p : ℝ} (hp : 1 ≤ p) :

@@ -28,111 +28,131 @@ import TauCeti.Analysis.Fourier.Mollifier
 import TauCeti.Analysis.Fourier.Prod
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pulling a distribution back to `E × {0}`
+# Pulling a distribution back to $`E \times \{0\}`
 
-Let `T` be a complex distribution on an open set `W` of the Euclidean product `WithLp 2 (E × D)` of
-finite-dimensional real inner product spaces, and let `U` be an open set of `E` with
-`U × {0} ⊆ W`. The inclusion `ι : x ↦ (x, 0)` has transpose `ιᵀ (ξ, η) = ξ`, so its normal set
-consists of the covectors `((x, 0), (0, η))` with `η ≠ 0`, conormal to `E × {0}`. If none of them
-over `U` lies in the wave front set of `T`, then `T` has a pullback `ι^* T` to `U`
-(Hörmander I, Theorem 8.2.4): the distribution `Distribution.pullbackInl` with
+Let $`T` be a complex distribution on an open set $`W` of the Euclidean product
+{forward_lean}`WithLp 2 (E × D)` of finite-dimensional real inner product spaces, and let $`U` be an
+open set of $`E` with $`U \times \{0\} \subseteq W`. The inclusion $`\iota : x \mapsto (x, 0)` has
+transpose $`\iota^T (\xi, \eta) = \xi`, so its normal set consists of the covectors
+$`((x, 0), (0, \eta))` with $`\eta \ne 0`, conormal to $`E \times \{0\}`. If none of them over $`U`
+lies in the wave front set of $`T`, then $`T` has a pullback $`\iota^* T` to $`U` (Hörmander I,
+Theorem 8.2.4): the distribution {forward}`Distribution.pullbackInl` with
 
-`(ι^* T) ψ = lim T ((x, y) ↦ ψ x ρ y)`,
+$`(\iota^* T)(\psi) = \lim T((x, y) \mapsto \psi(x) \rho(y))`,
 
-the limit being taken as `ρ` runs through smooth functions supported in balls about `0 ∈ D` of
-radii tending to zero, with integrals tending to one and bounded integrals of `|ρ|`, for instance
-smooth nonnegative functions of integral one (`Distribution.tendsto_pullbackInl`). The limit does
-not depend on these functions. For a function `F` continuous on `W` which satisfies the hypothesis
-on the wave front set, for instance a smooth one, the pullback is the restriction `x ↦ F (x, 0)`
-(`Distribution.pullbackInl_ofFun`), and it is linear in `T`. It commutes with multiplication by
-smooth functions: the pullback of `h T` is `h (·, 0)` times the pullback of `T`
-(`Distribution.pullbackInl_smulLeftCLMOfContDiffOn`). Without the hypothesis
-the limit need not exist: the surface measure `T = 1 ⊗ δ₀` of `E × {0}` has its conormal set as wave
-front set, and `T (ψ ⊗ ρ) = (∫ ψ) ρ 0` is unbounded as `ρ` concentrates at `0` when `∫ ψ ≠ 0`.
+the limit being taken as $`\rho` runs through smooth functions supported in balls about $`0 \in D`
+of radii tending to zero, with integrals tending to one and bounded integrals of $`|\rho|`, for
+instance smooth nonnegative functions of integral one ({forward}`Distribution.tendsto_pullbackInl`).
+The limit does not depend on these functions. For a function $`F` continuous on $`W` which satisfies
+the hypothesis on the wave front set, for instance a smooth one, the pullback is the restriction
+$`x \mapsto F (x, 0)` ({forward}`Distribution.pullbackInl_ofFun`), and it is linear in $`T`. It
+commutes with multiplication by smooth functions: the pullback of $`h T` is $`h (\cdot, 0)` times
+the pullback of $`T` ({forward}`Distribution.pullbackInl_smulLeftCLMOfContDiffOn`). Without the
+hypothesis the limit need not exist: the surface measure $`T = 1 \otimes \delta_0` of
+$`E \times \{0\}` has its conormal set as wave front set, and
+$`T (\psi \otimes \rho) = (\int \psi) \rho(0)` is unbounded as $`\rho` concentrates at $`0` when
+$`\int \psi \ne 0`.
 
-The wave front set of the pullback lies in the image of that of `T` over `E × {0}` under the
-transpose `ιᵀ`:
+The wave front set of the pullback lies in the image of that of $`T` over $`E \times \{0\}` under
+the transpose $`\iota^T`:
 
-`WF(ι^* T) ⊆ {(x, ξ) | ∃ η, ((x, 0), (ξ, η)) ∈ WF(T)}`
+$`\operatorname{WF}(\iota^* T) \subseteq \{(x, \xi) \mid \exists \eta, ((x, 0), (\xi, \eta)) \in \operatorname{WF}(T)\}`
 
-(`Distribution.waveFrontSet_pullbackInl_subset`).
+({forward}`Distribution.waveFrontSet_pullbackInl_subset`).
 
-Every injective linear map is such an inclusion after a linear change of coordinates. In
-particular, after the change `(x, y) ↦ (x, y - x)` the diagonal of `E × E` becomes `E × {0}`, and
-pulling back the tensor product `S ⊗ T` along it is how the product of two distributions with no
-opposite wave front covectors over a common point is defined (Hörmander I, Theorem 8.2.10).
+Every injective linear map is such an inclusion after a linear change of coordinates. In particular,
+after the change $`(x, y) \mapsto (x, y - x)` the diagonal of $`E \times E` becomes
+$`E \times \{0\}`, and pulling back the tensor product $`S \otimes T` along it is how the product of
+two distributions with no opposite wave front covectors over a common point is defined (Hörmander I,
+Theorem 8.2.10).
 
 ## Main declarations
 
-* `Distribution.pullbackInl`: the pullback of `T` along `x ↦ (x, 0)`, under the hypothesis that no
-  conormal covector of `E × {0}` over `U` lies in the wave front set of `T`.
-* `Distribution.tendsto_pullbackInl`: its values are the limits of `T (ψ ⊗ ρ)` as `ρ` concentrates
-  at `0`; `Distribution.exists_seq_tensor_mollifier` supplies such a sequence `ψ ⊗ ρ_n` of test
-  functions, built as `TestFunction.tensorBump`.
-* `Distribution.pullbackInl_ofFun`: for a continuous function satisfying the hypothesis it is the
-  restriction to `E × {0}`.
-* `TauCeti.pullbackInlCone Γ`: the cone `ιᵀ Γ = {(x, ξ) | ∃ η, ((x, 0), (ξ, η)) ∈ Γ}`, monotone in
-  `Γ` (`TauCeti.pullbackInlCone_mono`).
-* `Distribution.isMicrolocallySmoothAt_pullbackInl`, `Distribution.waveFrontSet_pullbackInl_subset`:
-  the wave front set of the pullback lies in the image `ιᵀ WF(T)` of that of `T` under `ιᵀ`.
-* `Distribution.waveFrontSet_pullbackInl_subset_pullbackInlCone`: so it lies in `ιᵀ Γ` when the
-  wave front set of `T` lies in `Γ`.
-* `Distribution.localFourier_pullbackInl_eq_tsum`: the localized Fourier transform of the pullback
-  as a lattice series of localized Fourier transforms of `T`, for a cutoff `χ` equal to one near
-  the support of the cutoff of the pullback, as supplied by
-  `TestFunction.exists_cutoff_eq_one_prod_closedBall`.
-  The cutoff can have any order and take values in any normed real space with a distinguished one.
-* `Distribution.pullbackInl_add`, `Distribution.pullbackInl_smul`,
-  `Distribution.pullbackInl_smul_of_ne_zero`, `Distribution.pullbackInl_zero`,
-  `Distribution.pullbackInl_neg`, `Distribution.pullbackInl_sub`: linearity in `T`.
-* `Distribution.pullbackInl_smulLeftCLMOfContDiffOn`: the pullback of `h T` is `h (·, 0)` times the
-  pullback of `T`, for `h` smooth on `W`.
+* {forward}`Distribution.pullbackInl`: the pullback of $`T` along $`x \mapsto (x, 0)`, under the
+  hypothesis that no conormal covector of $`E \times \{0\}` over $`U` lies in the wave front set of
+  $`T`.
+* {forward}`Distribution.tendsto_pullbackInl`: its values are the limits of $`T (\psi \otimes \rho)`
+  as $`\rho` concentrates at $`0`; {forward}`Distribution.exists_seq_tensor_mollifier` supplies such
+  a sequence $`\psi \otimes \rho_n` of test functions, built as {forward}`TestFunction.tensorBump`.
+* {forward}`Distribution.pullbackInl_ofFun`: for a continuous function satisfying the hypothesis it
+  is the restriction to $`E \times \{0\}`.
+* {forward}`TauCeti.pullbackInlCone` Γ: the cone
+  $`\iota^T \Gamma = \{(x, \xi) \mid \exists \eta, ((x, 0), (\xi, \eta)) \in \Gamma\}`, monotone in
+  $`\Gamma` ({forward}`TauCeti.pullbackInlCone_mono`).
+* {forward}`Distribution.isMicrolocallySmoothAt_pullbackInl`,
+  {forward}`Distribution.waveFrontSet_pullbackInl_subset`: the wave front set of the pullback lies
+  in the image $`\iota^T \operatorname{WF}(T)` of that of $`T` under $`\iota^T`.
+* {forward}`Distribution.waveFrontSet_pullbackInl_subset_pullbackInlCone`: so it lies in
+  $`\iota^T \Gamma` when the wave front set of $`T` lies in $`\Gamma`.
+* {forward}`Distribution.localFourier_pullbackInl_eq_tsum`: the localized Fourier transform of the
+  pullback as a lattice series of localized Fourier transforms of $`T`, for a cutoff $`\chi` equal
+  to one near the support of the cutoff of the pullback, as supplied by
+  {forward}`TestFunction.exists_cutoff_eq_one_prod_closedBall`. The cutoff can have any order and
+  take values in any normed real space with a distinguished one.
+* {forward}`Distribution.pullbackInl_add`, {forward}`Distribution.pullbackInl_smul`,
+  {forward}`Distribution.pullbackInl_smul_of_ne_zero`, {forward}`Distribution.pullbackInl_zero`,
+  {forward}`Distribution.pullbackInl_neg`, {forward}`Distribution.pullbackInl_sub`: linearity in
+  $`T`.
+* {forward}`Distribution.pullbackInl_smulLeftCLMOfContDiffOn`: the pullback of $`h T` is
+  $`h (\cdot, 0)` times the pullback of $`T`, for $`h` smooth on $`W`.
 
 ## Implementation notes
 
-Fix a test function `ψ`, and a cutoff `χ` equal to one near `tsupport ψ × {0}`. Expanding
-`ψ ⊗ ρ` in a Fourier series along a lattice adapted to `tsupport χ`
-(`Distribution.hasSum_fourier_ofReal_mul_localFourier`) gives
+Fix a test function $`\psi`, and a cutoff $`\chi` equal to one near
+$`\operatorname{tsupport}(\psi) \times \{0\}`. Expanding $`\psi \otimes \rho` in a Fourier series
+along a lattice adapted to $`\operatorname{tsupport}(\chi)`
+({name}`Distribution.hasSum_fourier_ofReal_mul_localFourier`) gives
 
-`T (ψ ⊗ ρ) = ∑ m, c 𝓕 ψ (m.fst) 𝓕 ρ (m.snd) T (χ e_(-m))`.
+$`T (\psi \otimes \rho) = \sum_m c\, \mathcal{F} \psi (\operatorname{fst}(m))\, \mathcal{F} \rho (\operatorname{snd}(m))\, T (\chi e_{-m})`.
 
-As `ρ` concentrates at `0`, the factors `𝓕 ρ (m.snd)` stay bounded by `∫ |ρ|` and tend to one
-(`Real.tendsto_fourier_of_support_subset`). The
-hypothesis on the wave front set makes `T (χ e_(-m))` decay rapidly on a cone around the conormal
-directions `{0} × D`, while off that cone `‖m‖` is comparable to `‖m.fst‖`, where `𝓕 ψ` decays
-rapidly. So the summands are dominated by a summable sequence, and by dominated convergence
-`T (ψ ⊗ ρ)` tends to the lattice sum without the factors `𝓕 ρ (m.snd)`.
+As $`\rho` concentrates at $`0`, the factors $`\mathcal{F} \rho (\operatorname{snd}(m))` stay
+bounded by $`\int |\rho|` and tend to one ({name}`Real.tendsto_fourier_of_support_subset`). The
+hypothesis on the wave front set makes $`T (\chi e_{-m})` decay rapidly on a cone around the
+conormal directions $`\{0\} \times D`, while off that cone $`\|m\|` is comparable to
+$`\|\operatorname{fst}(m)\|`, where $`\mathcal{F} \psi` decays rapidly. So the summands are
+dominated by a summable sequence, and by dominated convergence $`T (\psi \otimes \rho)` tends to the
+lattice sum without the factors $`\mathcal{F} \rho (\operatorname{snd}(m))`.
 
-For the test functions supported in a fixed compact set `K`, the maps `ψ ↦ T (ψ ⊗ ρ_n)` for a
-sequence of bumps `ρ_n` are continuous linear maps on the Fréchet space `𝓓_K`, so their pointwise
-limit is continuous by the Banach–Steinhaus theorem (`continuousLinearMapOfTendsto`), and
-`TestFunction.limitCLM` assembles these limits into a distribution on `U`.
+For the test functions supported in a fixed compact set $`K`, the maps
+$`\psi \mapsto T (\psi \otimes \rho_n)` for a sequence of bumps $`\rho_n` are continuous linear maps
+on the Fréchet space $`\mathcal{D}_K`, so their pointwise limit is continuous by the
+Banach–Steinhaus theorem ({name}`continuousLinearMapOfTendsto`), and {name}`TestFunction.limitCLM`
+assembles these limits into a distribution on $`U`.
 
-For a continuous function `F`, Fubini's theorem writes `∫ (ψ ⊗ ρ_n) F` as the convolution
-`(ρ_n ⋆ g) (0)` of the function `g y = ∫ ψ (x) F (x, -y) dx`, which is continuous near `0`, so it
-tends to `g 0 = ∫ ψ (x) F (x, 0) dx` (`ContDiffBump.tendsto_integral_prod_normed_smul`).
+For a continuous function $`F`, Fubini's theorem writes $`\int (\psi \otimes \rho_n) F` as the
+convolution $`(\rho_n \star g)(0)` of the function $`g(y) = \int \psi(x) F(x, -y) \, dx`, which is
+continuous near $`0`, so it tends to $`g(0) = \int \psi(x) F(x, 0) \, dx`
+({name}`ContDiffBump.tendsto_integral_prod_normed_smul`).
 
-For a smooth multiplier `h`, write `h (x, y) - h (x, 0) = ∑ᵢ ℓᵢ y Hᵢ (x, y)` near `supp ψ × {0}`
-by Hadamard's lemma (`ContDiff.exists_contDiff_sub_eq_sum_smul`), for the coordinate forms `ℓᵢ`
-of a basis of `D`. Each `T (Hᵢ (ψ ⊗ ℓᵢ ρ))` is the difference of the values of `Hᵢ T` at
-`ψ ⊗ (ρ + ℓᵢ ρ)` and at `ψ ⊗ ρ`, which have the same limit since `∫ ℓᵢ ρ → 0`. So
-`T (h (ψ ⊗ ρ))` and `T (h (·, 0) ψ ⊗ ρ)` have the same limit.
+For a smooth multiplier $`h`, write $`h(x, y) - h(x, 0) = \sum_i \mathcal{l}_i(y) H_i(x, y)` near
+$`\operatorname{supp}(\psi) \times \{0\}` by Hadamard's lemma
+({name}`ContDiff.exists_contDiff_sub_eq_sum_smul`), for the coordinate forms $`\mathcal{l}_i` of a
+basis of $`D`. Each $`T (H_i (\psi \otimes \mathcal{l}_i \rho))` is the difference of the values of
+$`H_i T` at $`\psi \otimes (\rho + \mathcal{l}_i \rho)` and at $`\psi \otimes \rho`, which have the
+same limit since $`\int \mathcal{l}_i \rho \to 0`. So $`T (h (\psi \otimes \rho))` and
+$`T (h (\cdot, 0) \psi \otimes \rho)` have the same limit.
 
-For the wave front set, let `T` be microlocally smooth at every `((x₀, 0), (ξ₀, η))`. Together with
-the conormal directions, these covectors form the closed cone `V` of the `ζ` with `ζ.fst` on the ray
-through `ξ₀`, so the localized Fourier transform of `T` with a cutoff `χ` near `(x₀, 0)` decays
-rapidly on an open cone `Γ ⊇ V \ {0}`. Applying the lattice series to the modulated cutoff `φ e_ξ`,
-whose Fourier transform is `𝓕 φ (· + ξ)`, writes the localized Fourier transform of `ι^* T` at `ξ`
-as `∑ m, c 𝓕 φ (ξ + m.fst) T (χ e_(-m))`. For `ξ` in a small cone `Γ'` around `ξ₀` and
-`-m ∉ Γ`, `‖ξ + m.fst‖ ≥ c' (‖ξ‖ + ‖m‖)` (`IsOpen.exists_cone_mul_add_le_norm_apply_sub`), so
-every summand decays rapidly in `ξ` and `m` jointly
-(`TauCeti.exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le`).
+For the wave front set, let $`T` be microlocally smooth at every $`((x_0, 0), (\xi_0, \eta))`.
+Together with the conormal directions, these covectors form the closed cone $`V` of the $`\zeta`
+with $`\operatorname{fst}(\zeta)` on the ray through $`\xi_0`, so the localized Fourier transform of
+$`T` with a cutoff $`\chi` near $`(x_0, 0)` decays rapidly on an open cone
+$`\Gamma \supseteq V \setminus \{0\}`. Applying the lattice series to the modulated cutoff
+$`\varphi e_{\xi}`, whose Fourier transform is $`\mathcal{F} \varphi (\cdot + \xi)`, writes the
+localized Fourier transform of $`\iota^* T` at $`\xi` as
+$`\sum_m c\, \mathcal{F} \varphi (\xi + \operatorname{fst}(m))\, T (\chi e_{-m})`. For $`\xi` in a
+small cone $`\Gamma'` around $`\xi_0` and $`-m \notin \Gamma`,
+$`\|\xi + \operatorname{fst}(m)\| \ge c' (\|\xi\| + \|m\|)`
+({name}`IsOpen.exists_cone_mul_add_le_norm_apply_sub`), so every summand decays rapidly in $`\xi`
+and $`m` jointly ({name}`TauCeti.exists_one_add_norm_pow_mul_one_add_norm_pow_mul_norm_mul_le`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4 (pullback of distributions whose wave front set avoids the normal
   set) and Theorem 8.2.10 (products of distributions).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -154,8 +174,9 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The tensor product of a test function with a normalized bump -/
 
-/-- The product `ψ(x) ρ(y)` of a test function `ψ` with the normalized bump `ρ` of `σ` vanishes off
-`supp ψ × closedBall 0 (rOut σ)`. -/
+/-- The product $`\psi(x) \rho(y)` of a test function {lean}`ψ` with the normalized bump $`\rho` of
+{lean}`σ` vanishes off
+$`\operatorname{supp}(\psi) \times \operatorname{closedBall}(0, \operatorname{rOut}(\sigma))`. -/
 theorem mul_normed_eq_zero_of_notMem [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓(U, ℝ))
     (σ : ContDiffBump (0 : D)) {x : E} {y : D}
     (h : (x, y) ∉ tsupport ψ ×ˢ closedBall (0 : D) σ.rOut) :
@@ -165,16 +186,17 @@ theorem mul_normed_eq_zero_of_notMem [MeasurableSpace D] [BorelSpace D] (ψ : �
       ((σ.support_normed_eq (μ := volume)).subset hy)⟩, mul_zero]
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_mul]
 
-/-- The product of the support of a test function `ψ` with a closed ball about `0`, as a subset of
-`WithLp 2 (E × D)`, is compact. -/
+/-- The product of the support of a test function {lean}`ψ` with a closed ball about $`0`, as a
+subset of {lean}`WithLp 2 (E × D)`, is compact. -/
 theorem isCompact_image_toLp_tsupport_prod_closedBall (ψ : 𝓓(U, ℝ)) (r : ℝ) :
     IsCompact (toLp 2 '' (tsupport ψ ×ˢ closedBall (0 : D) r)) :=
   (ψ.hasCompactSupport.isCompact.prod (isCompact_closedBall _ _)).image
     (prod_continuous_toLp 2 E D)
 
-/-- **The tensor product of a test function with a normalized bump.** The test function
-`(x, y) ↦ ψ(x) ρ(y)` on an open set `W` of `E × D` containing `supp ψ × closedBall 0 (rOut σ)`,
-for the normalized bump `ρ` of `σ`. -/
+/-- *The tensor product of a test function with a normalized bump.* The test function
+$`(x, y) \mapsto \psi(x) \rho(y)` on an open set {lean}`W` of $`E \times D` containing
+$`\operatorname{supp}(\psi) \times \operatorname{closedBall}(0, \operatorname{rOut}(\sigma))`, for
+the normalized bump $`\rho` of {lean}`σ`. -/
 def tensorBump [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓(U, ℝ)) (σ : ContDiffBump (0 : D))
     (hW : ∀ x ∈ tsupport ψ, ∀ y ∈ closedBall (0 : D) σ.rOut, toLp 2 (x, y) ∈ W) : 𝓓(W, ℝ) where
   toFun p := ψ p.fst * σ.normed volume p.snd
@@ -189,7 +211,7 @@ def tensorBump [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓(U, ℝ)) (σ : Cont
     rintro _ ⟨⟨x, y⟩, ⟨hx, hy⟩, rfl⟩
     exact hW x hx y hy
 
-/-- The values `(ψ ⊗ ρ) (x, y) = ψ x ρ y` of `TestFunction.tensorBump`. -/
+/-- The values $`(\psi \otimes \rho) (x, y) = \psi x \rho y` of {name}`TestFunction.tensorBump`. -/
 @[simp]
 theorem tensorBump_apply [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓(U, ℝ))
     (σ : ContDiffBump (0 : D))
@@ -198,8 +220,9 @@ theorem tensorBump_apply [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓(U, ℝ))
     tensorBump ψ σ hW p = ψ p.fst * σ.normed volume p.snd :=
   (rfl)
 
-/-- If `K` is compact, `K × {0} ⊆ W` and `G` is a neighbourhood of `K × {0}`, there is a cutoff
-of any order on `W` supported in `G`, equal to one on `K × closedBall 0 δ` for some `δ > 0`. -/
+/-- If {lean}`K` is compact, $`K \times \{0\} \subseteq W` and {lean}`G` is a neighbourhood of
+$`K \times \{0\}`, there is a cutoff of any order on {lean}`W` supported in {lean}`G`, equal to one
+on {forward_lean}`K × closedBall 0 δ` for some $`\delta > 0`. -/
 theorem exists_cutoff_eq_one_prod_closedBall {E D F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]
@@ -223,7 +246,8 @@ theorem exists_cutoff_eq_one_prod_closedBall {E D F : Type*}
   exact ⟨δ / 2, half_pos hδ, χ, fun x hx y hy ↦
     hχ1.self_of_nhdsSet _ ⟨(x, y), ⟨hx, by simpa using hy⟩, rfl⟩, hχG.trans interior_subset⟩
 
-/-- The test function `ψ ⊗ σ` is supported in `supp ψ × closedBall 0 (rOut σ)`. -/
+/-- The test function $`\psi \otimes \sigma` is supported in
+$`\operatorname{supp}(\psi) \times \operatorname{closedBall}(0, \operatorname{rOut}(\sigma))`. -/
 theorem tsupport_tensorBump_subset [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓(U, ℝ))
     (σ : ContDiffBump (0 : D))
     (hW : ∀ x ∈ tsupport ψ, ∀ y ∈ closedBall (0 : D) σ.rOut, toLp 2 (x, y) ∈ W) :
@@ -232,9 +256,10 @@ theorem tsupport_tensorBump_subset [MeasurableSpace D] [BorelSpace D] (ψ : 𝓓
     mul_normed_eq_zero_of_notMem ψ σ (mt (mem_image_of_mem (toLp 2)) hp))
     (isCompact_image_toLp_tsupport_prod_closedBall ψ σ.rOut).isClosed
 
-/-- **Integrals against `ψ ⊗ ρᵢ` concentrate on `E × {0}`.** For any family of normalized
-bumps whose outer radii tend to zero, `∫ (ψ ⊗ ρᵢ) • G → ∫ ψ x • G (x, 0) dx` whenever
-`G` is continuous at the points `(x, y)` with `x ∈ supp ψ` and `‖y‖ < r`. -/
+/-- *Integrals against $`\psi \otimes \rho_i` concentrate on $`E \times \{0\}`.* For any family of
+normalized bumps whose outer radii tend to zero,
+$`\int (\psi \otimes \rho_i) \cdot G \to \int \psi(x) \cdot G(x, 0) \, dx` whenever {lean}`G` is
+continuous at the points $`(x, y)` with $`x \in \operatorname{supp}(\psi)` and $`\|y\| < r`. -/
 theorem tendsto_integral_tensorBump_smul [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] [MeasurableSpace D] [BorelSpace D] {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] (ψ : 𝓓(U, ℝ)) {ι : Type*} {l : Filter ι} {σ : ι → ContDiffBump (0 : D)}
@@ -274,9 +299,10 @@ section Cone
 
 variable {E D : Type*} [Zero D]
 
-/-- The cone `ιᵀ Γ = {(x, ξ) | ∃ η, ((x, 0), (ξ, η)) ∈ Γ}`: the part of `Γ` over `E × {0}`, moved
-by the transpose `(ξ, η) ↦ ξ` of the inclusion `ι : x ↦ (x, 0)`. The wave front set of the
-pullback along `ι` of a distribution with wave front set in `Γ` lies in it. -/
+/-- The cone $`\iota^T \Gamma = \{(x, \xi) \mid \exists \eta, ((x, 0), (\xi, \eta)) \in \Gamma\}`:
+the part of {lean}`Γ` over $`E \times \{0\}`, moved by the transpose $`(\xi, \eta) \mapsto \xi` of
+the inclusion $`\iota : x \mapsto (x, 0)`. The wave front set of the pullback along $`\iota` of a
+distribution with wave front set in {lean}`Γ` lies in it. -/
 def pullbackInlCone (Γ : Set (WithLp 2 (E × D) × WithLp 2 (E × D))) : Set (E × E) :=
   {p | ∃ η : D, (toLp 2 (p.1, (0 : D)), toLp 2 (p.2, η)) ∈ Γ}
 
@@ -285,7 +311,7 @@ theorem mem_pullbackInlCone {Γ : Set (WithLp 2 (E × D) × WithLp 2 (E × D))} 
     p ∈ pullbackInlCone Γ ↔ ∃ η : D, (toLp 2 (p.1, (0 : D)), toLp 2 (p.2, η)) ∈ Γ :=
   Iff.rfl
 
-/-- The cone `ιᵀ Γ` is monotone in `Γ`. -/
+/-- The cone $`\iota^T \Gamma` is monotone in {lean}`Γ`. -/
 @[gcongr]
 theorem pullbackInlCone_mono {Γ Γ' : Set (WithLp 2 (E × D) × WithLp 2 (E × D))} (h : Γ ⊆ Γ') :
     pullbackInlCone Γ ⊆ pullbackInlCone Γ' :=
@@ -301,11 +327,11 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
   {U : Opens E} {W : Opens (WithLp 2 (E × D))}
 
-/-! ### Neighbourhoods of `E × {0}` and decay in the conormal directions -/
+/-! ### Neighbourhoods of $`E \times \{0\}` and decay in the conormal directions -/
 
 omit [FiniteDimensional ℝ E] in
-/-- An open cone of `E × D` containing the nonzero conormal vectors `(0, b)` contains a cone
-`‖ζ.fst‖ < c ‖ζ.snd‖` around them. -/
+/-- An open cone of $`E \times D` containing the nonzero conormal vectors $`(0, b)` contains a cone
+$`\|\operatorname{fst}(\zeta)\| < c \|\operatorname{snd}(\zeta)\|` around them. -/
 private theorem exists_pos_forall_norm_fst_lt_imp_mem {Γ : Set (WithLp 2 (E × D))}
     (hΓ : IsOpen Γ) (hcone : ∀ t : ℝ, 0 < t → ∀ ζ ∈ Γ, t • ζ ∈ Γ)
     (hD : ∀ b : D, b ≠ 0 → toLp 2 ((0 : E), b) ∈ Γ) :
@@ -316,10 +342,11 @@ private theorem exists_pos_forall_norm_fst_lt_imp_mem {Γ : Set (WithLp 2 (E × 
   refine ⟨c, hc, fun ζ hζ ↦ ?_⟩
   simpa using hcΓ (a := ofLp ζ) (by simpa using hζ)
 
-/-! ### The limit of `T (ψ ⊗ ρ)` as `ρ` concentrates at `0` -/
+/-! ### The limit of $`T (\psi \otimes \rho)` as $`\rho` concentrates at $`0` -/
 
-/-- The summands `(covolume L)⁻¹ 𝓕 ψ (m.fst) T (χ e_(-m))` of the lattice series for the pullback
-decay rapidly, hence are summable over the dual lattice. -/
+/-- The summands
+$`(\operatorname{covolume}(L))^{-1} \mathcal{F} \psi (\operatorname{fst}(m))\, T (\chi e_{-m})` of
+the lattice series for the pullback decay rapidly, hence are summable over the dual lattice. -/
 private theorem summable_norm_fourier_mul_localFourier_neg [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ)) {χ : 𝓓(W, ℂ)}
     (L : Submodule ℤ (WithLp 2 (E × D))) [DiscreteTopology L] [IsZLattice ℝ L] {c : ℝ}
@@ -356,12 +383,14 @@ private theorem summable_norm_fourier_mul_localFourier_neg [MeasurableSpace E] [
         exact mul_le_mul_of_nonneg_left hζ (norm_nonneg _)⟩) 0
   simpa [mul_assoc] using h
 
-/-- **The core convergence.** Let `χ = 1` on `tsupport ψ × closedBall 0 δ`, let the localized
-Fourier transform of `T` with cutoff `χ` decay rapidly on a cone `‖ζ.fst‖ < c ‖ζ.snd‖`, and let
-`L` be a lattice separating `tsupport χ` from its translates. If test functions `f i` are
-`ψ ⊗ ρ i` for functions `ρ i` with `∫ |ρ i| ≤ M` and `∫ ρ i → 1`, supported in balls of radii
-`r i → 0`, then `T (f i)` converges to the lattice sum
-`∑ m, (covolume L)⁻¹ 𝓕 ψ (m.fst) T (χ e_(-m))`. -/
+/-- *The core convergence.* Let $`\chi = 1` on {lean}`tsupport ψ × closedBall 0 δ`, let the
+localized Fourier transform of {lean}`T` with cutoff {lean}`χ` decay rapidly on a cone
+$`\|\operatorname{fst}(\zeta)\| < c \|\operatorname{snd}(\zeta)\|`, and let {lean}`L` be a lattice
+separating {lean}`tsupport χ` from its translates. If test functions $`f(i)` are
+$`\psi \otimes \rho i` for functions $`\rho i` with $`\int |\rho_i| \le M` and $`\int \rho_i \to 1`,
+supported in balls of radii $`r i \to 0`, then $`T(f(i))` converges to the lattice sum
+$`\sum_m (\operatorname{covolume}(L))^{-1} \mathcal{F} \psi (\operatorname{fst}(m))\, T (\chi e_{-m})`.
+-/
 private theorem tendsto_apply_tsum [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D]
     [BorelSpace D] (T : 𝓓'(W, ℂ)) {ψ : 𝓓(U, ℝ)} {χ : 𝓓(W, ℂ)}
     {δ : ℝ} (hδ : 0 < δ) (hχ : ∀ x ∈ tsupport ψ, ∀ y : D, ‖y‖ ≤ δ → χ (toLp 2 (x, y)) = 1)
@@ -413,8 +442,8 @@ private theorem tendsto_apply_tsum [MeasurableSpace E] [BorelSpace E] [Measurabl
       ‖a‖ * ‖Ψ (m : WithLp 2 (E × D)).fst‖ * ‖T.localFourier χ (-m)‖)]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ D] in
-/-- If `T` has no wave front covectors `((x, 0), (0, η))` in the conormal directions, it is
-microlocally smooth at `(x, 0)` in every nonzero direction `ζ` with `ζ.fst = 0`. -/
+/-- If {lean}`T` has no wave front covectors $`((x, 0), (0, \eta))` in the conormal directions, it
+is microlocally smooth at $`(x, 0)` in every nonzero direction {lean}`ζ` with {lean}`ζ.fst = 0`. -/
 private theorem isMicrolocallySmoothAt_of_fst_eq_zero (T : 𝓓'(W, ℂ)) {x : E}
     (hx : toLp 2 (x, (0 : D)) ∈ W)
     (h : ∀ η : D, η ≠ 0 → (toLp 2 (x, (0 : D)), toLp 2 ((0 : E), η)) ∉ T.waveFrontSet)
@@ -428,9 +457,10 @@ private theorem isMicrolocallySmoothAt_of_fst_eq_zero (T : 𝓓'(W, ℂ)) {x : E
   rw [← hζeq] at hmem
   exact h ζ.snd hsnd hmem
 
-/-- Around `K × {0}`, for a compact set `K` over which `T` has no conormal wave front covectors,
-there is a cutoff `χ` equal to one on `K × closedBall 0 δ` whose localized Fourier transform
-decays rapidly on a cone `‖ζ.fst‖ < c ‖ζ.snd‖`. -/
+/-- Around $`K \times \{0\}`, for a compact set {lean}`K` over which {lean}`T` has no conormal wave
+front covectors, there is a cutoff $`\chi` equal to one on {forward_lean}`K × closedBall 0 δ` whose
+localized Fourier transform decays rapidly on a cone
+$`\|\operatorname{fst}(\zeta)\| < c \|\operatorname{snd}(\zeta)\|`. -/
 private theorem exists_cutoff_decay (T : 𝓓'(W, ℂ)) {K : Set E} (hK : IsCompact K)
     (hKW : ∀ x ∈ K, toLp 2 (x, (0 : D)) ∈ W)
     (h : ∀ x ∈ K, ∀ η : D, η ≠ 0 → (toLp 2 (x, (0 : D)), toLp 2 ((0 : E), η)) ∉ T.waveFrontSet) :
@@ -456,7 +486,7 @@ private theorem exists_cutoff_decay (T : 𝓓'(W, ℂ)) {K : Set E} (hK : IsComp
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ D]
   [FiniteDimensional ℝ D] in
-/-- The radius of a tube around `K × {0}` inside `W`. -/
+/-- The radius of a tube around $`K \times \{0\}` inside {lean}`W`. -/
 private def tubeRadius (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) (K : Compacts E)
     (hK : (K : Set E) ⊆ U) : ℝ :=
   (K.isCompact.exists_pos_forall_toLp_mem W.isOpen fun _ hx ↦ hU (hK hx)).choose
@@ -469,7 +499,7 @@ private theorem tubeRadius_pos (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U :
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ D]
   [FiniteDimensional ℝ D] in
-/-- The tube of radius `tubeRadius` around `K × {0}` lies in `W`. -/
+/-- The tube of radius {name}`tubeRadius` around $`K \times \{0\}` lies in {lean}`W`. -/
 private theorem toLp_mem_of_lt_tubeRadius
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) (K : Compacts E)
     (hK : (K : Set E) ⊆ U) {x x' : E} (hx : x ∈ (K : Set E)) {y : D}
@@ -478,9 +508,10 @@ private theorem toLp_mem_of_lt_tubeRadius
   (K.isCompact.exists_pos_forall_toLp_mem W.isOpen fun _ hx ↦ hU (hK hx)).choose_spec.2
     x hx x' y hx' hy
 
-/-- The normalized bump `ρ_n` of the shrinking sequence `ContDiffBump.shrinking (δ / 2)`, of
-integral one and supported in the closed ball of radius `δ / (2 (n + 1))`, as a test function on
-the open ball of radius `δ`. It is normalized for the Lebesgue measure of the Borel σ-algebra. -/
+/-- The normalized bump $`\rho_n` of the shrinking sequence {name}`ContDiffBump.shrinking` for
+{lean}`δ / 2`, of integral one and supported in the closed ball of radius $`\delta / (2 (n + 1))`,
+as a test function on the open ball of radius {lean}`δ`. It is normalized for the Lebesgue measure
+of the Borel σ-algebra. -/
 private def mollifier {δ : ℝ} (hδ : 0 < δ) (n : ℕ) :
     𝓓((⟨ball (0 : D) δ, isOpen_ball⟩ : Opens D), ℝ) :=
   letI : MeasurableSpace D := borel D
@@ -501,8 +532,9 @@ private theorem mollifier_apply [MeasurableSpace D] [BorelSpace D] {δ : ℝ} (h
   obtain rfl := BorelSpace.measurable_eq (α := D)
   rfl
 
-/-- The mollified tensor products `φ ↦ ((x, y) ↦ φ x ρ_n y)` of the test functions supported in a
-compact `K ⊆ U`, as continuous linear maps into the test functions on `W`. -/
+/-- The mollified tensor products $`\varphi \mapsto ((x, y) \mapsto \varphi x \rho_n y)` of the test
+functions supported in a compact $`K \subseteq U`, as continuous linear maps into the test functions
+on {lean}`W`. -/
 private def tensorCLM (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) (K : Compacts E)
     (hK : (K : Set E) ⊆ U) (n : ℕ) : 𝓓_{K}(E, ℝ) →L[ℝ] 𝓓(W, ℝ) :=
   let δ := tubeRadius hU K hK
@@ -519,7 +551,8 @@ private def tensorCLM (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W
       ofSupportedInCLM ℝ hKΩ)
 
 omit [FiniteDimensional ℝ E] in
-/-- The values `(φ ⊗ ρ_n) (x, y) = φ x ρ_n y` of the mollified tensor products. -/
+/-- The values $`(\varphi \otimes \rho_n) (x, y) = \varphi x \rho_n y` of the mollified tensor
+products. -/
 private theorem tensorCLM_apply [MeasurableSpace D] [BorelSpace D]
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (K : Compacts E) (hK : (K : Set E) ⊆ U) (n : ℕ) (φ : 𝓓_{K}(E, ℝ)) (p : WithLp 2 (E × D)) :
@@ -533,8 +566,9 @@ private theorem tensorCLM_apply [MeasurableSpace D] [BorelSpace D]
   simp [mollifier_apply, mul_comm]
 
 omit [FiniteDimensional ℝ E] in
-/-- The normalized bumps `ρ_n` of `ContDiffBump.shrinking R` have `∫ |ρ_n| = 1` and `∫ ρ_n = 1`,
-and are supported in the closed balls of radii `R / (n + 1) → 0`. -/
+/-- The normalized bumps $`\rho_n` of {forward_lean}`ContDiffBump.shrinking R` have
+$`\int |\rho_n| = 1` and $`\int \rho_n = 1`, and are supported in the closed balls of radii
+$`R / (n + 1) \to 0`. -/
 private theorem shrinking_normed_properties [MeasurableSpace D] [BorelSpace D] {R : ℝ}
     (hR : 0 < R) :
     (∀ᶠ n in atTop, ∫ y, |(ContDiffBump.shrinking (c := (0 : D)) hR n).normed volume y| ≤ 1) ∧
@@ -552,15 +586,16 @@ private theorem shrinking_normed_properties [MeasurableSpace D] [BorelSpace D] {
       exact ball_subset_closedBall,
     ContDiffBump.tendsto_rOut_shrinking hR⟩
 
-/-- The candidate value of the pullback at `ψ`: the limit of `T (ψ ⊗ ρ_n)` for the normalized
-bumps `ρ_n`. -/
+/-- The candidate value of the pullback at {lean}`ψ`: the limit of $`T (\psi \otimes \rho_n)` for
+the normalized bumps $`\rho_n`. -/
 private def pullbackInlValue (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) (ψ : 𝓓(U, ℝ)) : ℂ :=
   limUnder atTop fun n ↦ T (tensorCLM hU ⟨tsupport ψ, ψ.hasCompactSupport⟩ ψ.tsupport_subset n
     (ContDiffMapSupportedIn.of_support_subset ψ.contDiff (subset_tsupport _)))
 
-/-- `T (ψ ⊗ ρ i)` converges to the candidate value for every family of functions `ρ i` with
-bounded `∫ |ρ i|` and `∫ ρ i → 1`, supported in balls of radii tending to zero. -/
+/-- $`T (\psi \otimes \rho_i)` converges to the candidate value for every family of functions
+$`\rho i` with bounded $`\int |\rho_i|` and $`\int \rho_i \to 1`, supported in balls of radii
+tending to zero. -/
 private theorem tendsto_pullbackInlValue [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -586,7 +621,8 @@ private theorem tendsto_pullbackInlValue [MeasurableSpace D] [BorelSpace D] (T :
   rw [pullbackInlValue, hcan.limUnder_eq]
   exact tendsto_apply_tsum T hδ hχ L hL hc hdecay hρM hρ1 hρr hr hf
 
-/-- `T (φ ⊗ ρ_n)` tends to the candidate value at `φ` for the normalized bumps `ρ_n`. -/
+/-- $`T (\varphi \otimes \rho_n)` tends to the candidate value at {lean}`φ` for the normalized bumps
+$`\rho_n`. -/
 private theorem tendsto_apply_tensorCLM (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -602,14 +638,16 @@ private theorem tendsto_apply_tensorCLM (T : 𝓓'(W, ℂ))
       rw [coe_ofSupportedIn]
       exact tensorCLM_apply hU K hK n φ p)
 
-/-- **The pullback to `E × {0}`.** Let `T` be a distribution on an open set `W` of the Euclidean
-product `WithLp 2 (E × D)`, and `U` an open set of `E` with `U × {0} ⊆ W`. Suppose that no
-covector `((x, 0), (0, η))` with `x ∈ U` and `η ≠ 0`, conormal to `E × {0}`, lies in the wave
-front set of `T`. Then `T` has a pullback along the inclusion `x ↦ (x, 0)`: the distribution on `U`
-whose value at `ψ` is the limit of `T (ψ ⊗ ρ)` as the smooth functions `ρ`, of integral tending to
-one and bounded `∫ |ρ|`, concentrate at `0 ∈ D` (`Distribution.tendsto_pullbackInl`). For a
-continuous function satisfying the wave front hypothesis it is the restriction to `E × {0}`
-(`Distribution.pullbackInl_ofFun`). -/
+/-- *The pullback to $`E \times \{0\}`.* Let {lean}`T` be a distribution on an open set {lean}`W` of
+the Euclidean product {lean}`WithLp 2 (E × D)`, and {lean}`U` an open set of {lean}`E` with
+$`U \times \{0\} \subseteq W`. Suppose that no covector $`((x, 0), (0, \eta))` with $`x \in U` and
+$`\eta \ne 0`, conormal to $`E \times \{0\}`, lies in the wave front set of {lean}`T`. Then
+{lean}`T` has a pullback along the inclusion $`x \mapsto (x, 0)`: the distribution on {lean}`U`
+whose value at $`\psi` is the limit of $`T (\psi \otimes \rho)` as the smooth functions $`\rho`, of
+integral tending to one and bounded $`\int |\rho|`, concentrate at $`0 \in D`
+({forward}`Distribution.tendsto_pullbackInl`). For a continuous function satisfying the wave front
+hypothesis it is the restriction to $`E \times \{0\}` ({forward}`Distribution.pullbackInl_ofFun`).
+-/
 def pullbackInl (T : 𝓓'(W, ℂ)) (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
       (toLp 2 (x, (0 : D)), toLp 2 ((0 : E), η)) ∉ T.waveFrontSet) : 𝓓'(U, ℂ) :=
@@ -626,9 +664,10 @@ private theorem pullbackInl_apply (T : 𝓓'(W, ℂ))
     T.pullbackInl hU h ψ = pullbackInlValue T hU ψ :=
   rfl
 
-/-- **Characterization of the pullback to `E × {0}`.** If `f i` are the test functions
-`(x, y) ↦ ψ x ρ i y` for functions `ρ i` with `∫ |ρ i| ≤ M` and `∫ ρ i → 1`, supported in the
-closed balls of radii `r i → 0`, then `T (f i)` tends to the pullback of `T` evaluated at `ψ`. -/
+/-- *Characterization of the pullback to $`E \times \{0\}`.* If $`f(i)` are the test functions
+$`(x, y) \mapsto \psi x \rho i y` for functions $`\rho i` with $`\int |\rho_i| \le M` and
+$`\int \rho_i \to 1`, supported in the closed balls of radii $`r i \to 0`, then $`T(f(i))` tends to
+the pullback of {lean}`T` evaluated at {lean}`ψ`. -/
 theorem tendsto_pullbackInl [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -641,10 +680,11 @@ theorem tendsto_pullbackInl [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ
   rw [pullbackInl_apply]
   exact tendsto_pullbackInlValue T hU h ψ hρM hρ1 hρr hr hf
 
-/-- **The pullback to `E × {0}` as a limit over bumps.** If `σ i` are bumps centred at `0` whose
-outer radii tend to zero, and `f i` are the test functions `(x, y) ↦ ψ x σ_i y` for the normalized
-bumps (for instance `TestFunction.tensorBump`), then `T (f i)` tends to the pullback of `T`
-evaluated at `ψ`. -/
+/-- *The pullback to $`E \times \{0\}` as a limit over bumps.* If $`\sigma i` are bumps centred at
+$`0` whose outer radii tend to zero, and $`f(i)` are the test functions
+$`(x, y) \mapsto \psi x \sigma_i y` for the normalized bumps (for instance
+{name}`TestFunction.tensorBump`), then $`T(f(i))` tends to the pullback of {lean}`T` evaluated at
+{lean}`ψ`. -/
 theorem tendsto_pullbackInl_bump [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -661,10 +701,11 @@ theorem tendsto_pullbackInl_bump [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W
       simpa only [(σ i).support_normed_eq] using ball_subset_closedBall)
     hσ hf
 
-/-- **The pullback to `E × {0}` as a limit over products of bumps.** Let `D₁ × D₂` be a product of
-finite-dimensional spaces. If `ρ i` and `σ i` are bumps centred at `0` in `D₁` and `D₂` whose outer
-radii tend to zero, and `f i` are the test functions `(x, (y, z)) ↦ ψ x ρ_i y σ_i z` for the
-normalized bumps, then `T (f i)` tends to the pullback of `T` evaluated at `ψ`. -/
+/-- *The pullback to $`E \times \{0\}` as a limit over products of bumps.* Let $`D_1 \times D_2` be
+a product of finite-dimensional spaces. If $`\rho i` and $`\sigma i` are bumps centred at $`0` in
+{lean}`D₁` and {lean}`D₂` whose outer radii tend to zero, and $`f(i)` are the test functions
+$`(x, (y, z)) \mapsto \psi x \rho_i y \sigma_i z` for the normalized bumps, then $`T(f(i))` tends to
+the pullback of {lean}`T` evaluated at {lean}`ψ`. -/
 theorem tendsto_pullbackInl_prod_bump {D₁ D₂ : Type*} [NormedAddCommGroup D₁]
     [InnerProductSpace ℝ D₁] [FiniteDimensional ℝ D₁] [MeasurableSpace D₁] [BorelSpace D₁]
     [NormedAddCommGroup D₂] [InnerProductSpace ℝ D₂] [FiniteDimensional ℝ D₂] [MeasurableSpace D₂]
@@ -704,7 +745,8 @@ theorem tendsto_pullbackInl_prod_bump {D₁ D₂ : Type*} [NormedAddCommGroup D�
 
 /-! ### Linearity and agreement with the restriction of continuous functions -/
 
-/-- `T (ψ ⊗ ρ_n)` tends to the pullback of `T` at `ψ` for the normalized bumps `ρ_n`. -/
+/-- $`T (\psi \otimes \rho_n)` tends to the pullback of {lean}`T` at {lean}`ψ` for the normalized
+bumps $`\rho_n`. -/
 private theorem tendsto_apply_tensorCLM_pullbackInl (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -715,11 +757,12 @@ private theorem tendsto_apply_tensorCLM_pullbackInl (T : 𝓓'(W, ℂ))
   tendsto_apply_tensorCLM T hU h _ ψ.tsupport_subset _
 
 omit [FiniteDimensional ℝ E] in
-/-- Every test function `ψ` on `U` has a sequence of test functions `(x, y) ↦ ψ x ρ_n y` on `W`
-as in `Distribution.tendsto_pullbackInl`, where `ρ_n` is the normalized bump function of a bump
-`σ_n` centred at `0`: a smooth nonnegative function of integral one supported in the closed ball of
-radius `rOut (σ_n)`. These radii tend to zero, and the product of `supp ψ` with each of these closed
-balls lies in `W`. -/
+/-- Every test function {lean}`ψ` on {lean}`U` has a sequence of test functions
+$`(x, y) \mapsto \psi x \rho_n y` on {lean}`W` as in {name}`Distribution.tendsto_pullbackInl`, where
+$`\rho_n` is the normalized bump function of a bump $`\sigma_n` centred at $`0`: a smooth
+nonnegative function of integral one supported in the closed ball of radius
+$`\operatorname{rOut}(\sigma_n)`. These radii tend to zero, and the product of
+$`\operatorname{supp}(\psi)` with each of these closed balls lies in {lean}`W`. -/
 theorem exists_seq_tensor_mollifier [MeasurableSpace D] [BorelSpace D]
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) (ψ : 𝓓(U, ℝ)) :
     ∃ (σ : ℕ → ContDiffBump (0 : D)) (f : ℕ → 𝓓(W, ℝ)),
@@ -737,7 +780,7 @@ theorem exists_seq_tensor_mollifier [MeasurableSpace D] [BorelSpace D]
   exact ⟨fun n ↦ ContDiffBump.shrinking (half_pos hδ) n, fun n ↦ tensorBump ψ _ (hW n),
     ContDiffBump.tendsto_rOut_shrinking (half_pos hδ), hW, fun n ↦ tensorBump_apply ψ _ (hW n)⟩
 
-/-- **Additivity of the pullback in the distribution.** -/
+/-- *Additivity of the pullback in the distribution.* -/
 theorem pullbackInl_add (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     {T S : 𝓓'(W, ℂ)}
     (hT : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -752,7 +795,7 @@ theorem pullbackInl_add (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E)
   simpa using (tendsto_apply_tensorCLM_pullbackInl T hU hT ψ).add
     (tendsto_apply_tensorCLM_pullbackInl S hU hS ψ)
 
-/-- **Homogeneity of the pullback in the distribution.** -/
+/-- *Homogeneity of the pullback in the distribution.* -/
 theorem pullbackInl_smul (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) (c : ℂ)
     {T : 𝓓'(W, ℂ)}
     (hT : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -763,8 +806,8 @@ theorem pullbackInl_smul (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E
   refine tendsto_nhds_unique (tendsto_apply_tensorCLM_pullbackInl _ hU _ ψ) ?_
   simpa using (tendsto_apply_tensorCLM_pullbackInl T hU hT ψ).const_smul c
 
-/-- **Homogeneity of the pullback in the distribution**, for a nonzero scalar `c`, with the
-hypothesis on the wave front set stated for `c • T`. -/
+/-- *Homogeneity of the pullback in the distribution*, for a nonzero scalar {lean}`c`, with the
+hypothesis on the wave front set stated for $`c \cdot T`. -/
 @[simp]
 theorem pullbackInl_smul_of_ne_zero (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     {c : ℂ} (hc : c ≠ 0) {T : 𝓓'(W, ℂ)}
@@ -809,10 +852,12 @@ theorem pullbackInl_sub (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E)
   simpa using (tendsto_apply_tensorCLM_pullbackInl T hU hT ψ).sub
     (tendsto_apply_tensorCLM_pullbackInl S hU hS ψ)
 
-/-- **Agreement with the restriction of continuous functions.** For a function `F` continuous on
-`W` whose wave front set has no covectors conormal to `E × {0}` over `U`, the pullback of `F` to
-`E × {0}` is the function `x ↦ F (x, 0)`. This applies in particular to every smooth `F`, whose
-wave front set is empty (`Distribution.waveFrontSet_ofFun_eq_empty`). -/
+/-- *Agreement with the restriction of continuous functions.* For a function {lean}`F` continuous on
+{lean}`W` whose wave front set has no covectors conormal to $`E \times \{0\}` over {lean}`U`, the
+pullback of {lean}`F` to $`E \times \{0\}` is the function $`x \mapsto F (x, 0)`. This applies in
+particular to every smooth {lean}`F`, whose wave front set is empty
+({name}`Distribution.waveFrontSet_ofFun_eq_empty`).
+-/
 theorem pullbackInl_ofFun [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D]
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     {F : WithLp 2 (E × D) → ℂ} (hF : ContinuousOn F W)
@@ -833,10 +878,11 @@ theorem pullbackInl_ofFun [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D]
 
 /-! ### Multiplication by smooth functions -/
 
-/-- **The pullback to `E × {0}` does not see first-order terms in `y`.** For a linear form `ℓ` on
-`D` and normalized bumps `ρ_n` of radii tending to zero, `T (ψ ⊗ ℓ ρ_n) → 0`. It is the difference
-of the values of `T` at `ψ ⊗ (ρ_n + ℓ ρ_n)` and at `ψ ⊗ ρ_n`, which both tend to the pullback of
-`T` at `ψ`, since `∫ ℓ ρ_n → 0`. -/
+/-- *The pullback to $`E \times \{0\}` does not see first-order terms in $`y`.* For a linear form
+{lean}`ℓ` on {lean}`D` and normalized bumps $`\rho_n` of radii tending to zero,
+$`T (\psi \otimes \mathcal{l} \rho_n) \to 0`. It is the difference of the values of {lean}`T` at
+$`\psi \otimes (\rho_n + \mathcal{l} \rho_n)` and at $`\psi \otimes \rho_n`, which both tend to the
+pullback of {lean}`T` at {lean}`ψ`, since $`\int \mathcal{l} \rho_n \to 0`. -/
 private theorem tendsto_apply_smulLeftCLM_comp_sndL [MeasurableSpace D] [BorelSpace D]
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) {T : 𝓓'(W, ℂ)}
     (hT : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -864,9 +910,11 @@ private theorem tendsto_apply_smulLeftCLM_comp_sndL [MeasurableSpace D] [BorelSp
       ring)
   simpa only [map_add, add_sub_cancel_left, sub_self] using h₂.sub h₁
 
-/-- **`T (k (ψ ⊗ ρ_n)) → 0` for `k` vanishing on `E × {0}`.** By Hadamard's lemma,
-`k (x, y) = ∑ᵢ ℓᵢ y Hᵢ (x, y)` for the coordinate forms `ℓᵢ` of a basis of `D` and smooth
-functions `Hᵢ`, so `T (k (ψ ⊗ ρ_n)) = ∑ᵢ (Hᵢ T) (ψ ⊗ ℓᵢ ρ_n)`, and every term tends to zero. -/
+/-- *$`T (k (\psi \otimes \rho_n)) \to 0` for {lean}`k` vanishing on $`E \times \{0\}`.* By
+Hadamard's lemma, $`k(x, y) = \sum_i \mathcal{l}_i(y) H_i(x, y)` for the coordinate forms
+$`\mathcal{l}_i` of a basis of {lean}`D` and smooth functions $`H_i`, so
+$`T (k (\psi \otimes \rho_n)) = \sum_i (H_i T) (\psi \otimes \mathcal{l}_i \rho_n)`, and every term
+tends to zero. -/
 private theorem tendsto_apply_smulLeftCLM_of_eq_zero [MeasurableSpace D] [BorelSpace D]
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) {T : 𝓓'(W, ℂ)}
     (hT : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -904,8 +952,9 @@ private theorem tendsto_apply_smulLeftCLM_of_eq_zero [MeasurableSpace D] [BorelS
     (fun x hx η hη hm ↦ hT x hx η hη (waveFrontSet_smulLeftCLM_subset T (hH i) hm).1) ψ (ℓ i) hσ hf
   rwa [Finset.sum_const_zero] at h
 
-/-- A function smooth on `W` agrees, on a tube `supp ψ × closedBall 0 δ` inside `W`, with a function
-smooth on the whole space: its product with a cutoff equal to one near the tube. -/
+/-- A function smooth on {lean}`W` agrees, on a tube
+$`\operatorname{supp}(\psi) \times \operatorname{closedBall}(0, \delta)` inside {lean}`W`, with a
+function smooth on the whole space: its product with a cutoff equal to one near the tube. -/
 private theorem exists_contDiff_eq_on_tube
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) {h : WithLp 2 (E × D) → ℝ}
     (hh : ContDiffOn ℝ ∞ h W) (ψ : 𝓓(U, ℝ)) :
@@ -917,9 +966,9 @@ private theorem exists_contDiff_eq_on_tube
     (TestFunction.smulLeftCLMOfContDiffOn hh θ).contDiff, fun x hx y hy ↦ ?_⟩
   simp [TestFunction.smulLeftCLMOfContDiffOn_apply, hθ1 x hx y hy]
 
-/-- **The pullback to `E × {0}` commutes with multiplication by smooth functions**: for `h` smooth
-on `W`, the pullback of `h T` is the restriction `x ↦ h (x, 0)` of `h` times the pullback of
-`T`. -/
+/-- *The pullback to $`E \times \{0\}` commutes with multiplication by smooth functions*: for
+{lean}`h` smooth on {lean}`W`, the pullback of $`h T` is the restriction $`x \mapsto h (x, 0)` of
+{lean}`h` times the pullback of {lean}`T`. -/
 theorem pullbackInl_smulLeftCLMOfContDiffOn
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) {h : WithLp 2 (E × D) → ℝ}
     (hh : ContDiffOn ℝ ∞ h W) {T : 𝓓'(W, ℂ)}
@@ -977,10 +1026,12 @@ theorem pullbackInl_smulLeftCLMOfContDiffOn
 
 /-! ### The wave front set of the pullback -/
 
-/-- **The pullback as a lattice series.** For a real test function `ψ` on `U` and a cutoff `χ`
-equal to one on `tsupport ψ × closedBall 0 δ` whose localized Fourier transform decays rapidly on a
-cone `‖ζ.fst‖ < c ‖ζ.snd‖`, the pullback of `T` at `ψ` is the lattice series
-`∑ m, (covolume L)⁻¹ 𝓕 ψ (m.fst) T (χ e_(-m))`. -/
+/-- *The pullback as a lattice series.* For a real test function {lean}`ψ` on {lean}`U` and a cutoff
+{lean}`χ` equal to one on {lean}`tsupport ψ × closedBall 0 δ` whose localized Fourier transform
+decays rapidly on a cone $`\|\operatorname{fst}(\zeta)\| < c \|\operatorname{snd}(\zeta)\|`, the
+pullback of {lean}`T` at {lean}`ψ` is the lattice series
+$`\sum_m (\operatorname{covolume}(L))^{-1} \mathcal{F} \psi (\operatorname{fst}(m))\, T (\chi e_{-m})`.
+-/
 private theorem pullbackInl_apply_eq_tsum [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D]
     [BorelSpace D] (T : 𝓓'(W, ℂ)) (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -1005,8 +1056,8 @@ private theorem pullbackInl_apply_eq_tsum [MeasurableSpace E] [BorelSpace E] [Me
     (tendsto_apply_tsum T hδ hχ L hL hc hdecay hM h1 (Eventually.of_forall hρr) hr
       (Eventually.of_forall hf))
 
-/-- `Distribution.pullbackInl_apply_eq_tsum` for a complex test function `ψ`, through its real and
-imaginary parts. -/
+/-- {name}`Distribution.pullbackInl_apply_eq_tsum` for a complex test function {lean}`ψ`, through
+its real and imaginary parts. -/
 private theorem complexPairing_pullbackInl_eq_tsum [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
@@ -1047,12 +1098,14 @@ private theorem complexPairing_pullbackInl_eq_tsum [MeasurableSpace E] [BorelSpa
   simp only [hF, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **The localized Fourier transform of the pullback as a lattice series.** Let `χ` be equal to
-one on `tsupport φ × closedBall 0 δ`, let the translates of `tsupport χ` by the lattice `L` meet it
-only for the translation `0`, and let the localized Fourier transform of `T` with cutoff `χ` decay
-rapidly on the cone `‖ζ.fst‖ < c ‖ζ.snd‖`. Then
+/-- *The localized Fourier transform of the pullback as a lattice series.* Let {lean}`χ` be equal to
+one on {lean}`tsupport φ × closedBall 0 δ`, let the translates of {lean}`tsupport χ` by the lattice
+{lean}`L` meet it only for the translation $`0`, and let the localized Fourier transform of
+{lean}`T` with cutoff {lean}`χ` decay rapidly on the cone
+$`\|\operatorname{fst}(\zeta)\| < c \|\operatorname{snd}(\zeta)\|`. Then
 
-`ι^* T (φ e_ξ) = ∑ m ∈ L*, (covolume L)⁻¹ 𝓕 φ (ξ + m.fst) T (χ e_(-m))`. -/
+$`\iota^* T (\varphi e_\xi) = \sum_{m \in L^*} (\operatorname{covolume}(L))^{-1} \mathcal{F} \varphi (\xi + \operatorname{fst}(m))\, T (\chi e_{-m})`.
+-/
 theorem localFourier_pullbackInl_eq_tsum [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
@@ -1074,11 +1127,12 @@ theorem localFourier_pullbackInl_eq_tsum [MeasurableSpace E] [BorelSpace E]
     simp only [bilinLeftCLM_apply, ContinuousLinearMap.mul_apply'] at hx
     exact tsupport_mul_subset_left hx
 
-/-- **Rapid decay of the localized Fourier transform of the pullback.** Let `χ` be equal to one on
-`tsupport φ × closedBall 0 δ`, with localized Fourier transform rapidly decreasing on an open set
-`Γ` containing the cone `‖ζ.fst‖ < c ‖ζ.snd‖`. If the first components of the covectors outside
-`Γ` stay away from a set `Γ'` of frequencies, then the localized Fourier transform of the pullback
-with cutoff `φ` decays rapidly on `Γ'`. -/
+/-- *Rapid decay of the localized Fourier transform of the pullback.* Let {lean}`χ` be equal to one
+on {lean}`tsupport φ × closedBall 0 δ`, with localized Fourier transform rapidly decreasing on an
+open set {lean}`Γ` containing the cone
+$`\|\operatorname{fst}(\zeta)\| < c \|\operatorname{snd}(\zeta)\|`. If the first components of the
+covectors outside {lean}`Γ` stay away from a set {lean}`Γ'` of frequencies, then the localized
+Fourier transform of the pullback with cutoff {lean}`φ` decays rapidly on {lean}`Γ'`. -/
 private theorem exists_decay_localFourier_pullbackInl [MeasurableSpace E] [BorelSpace E]
     [MeasurableSpace D] [BorelSpace D] (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
@@ -1126,9 +1180,10 @@ private theorem exists_decay_localFourier_pullbackInl [MeasurableSpace E] [Borel
     _ = _ := by field_simp
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ D] in
-/-- If `T` is microlocally smooth at the covectors `((x₀, 0), (ξ₀, η))` for every `η`, and has no
-wave front set in the conormal directions `((x₀, 0), (0, η))`, then it is microlocally smooth at
-`(x₀, 0)` in every nonzero direction whose first component lies on the ray through `ξ₀`. -/
+/-- If {lean}`T` is microlocally smooth at the covectors $`((x_0, 0), (\xi_0, \eta))` for every
+$`\eta`, and has no wave front set in the conormal directions $`((x_0, 0), (0, \eta))`, then it is
+microlocally smooth at $`(x_0, 0)` in every nonzero direction whose first component lies on the ray
+through {lean}`ξ₀`. -/
 private theorem isMicrolocallySmoothAt_of_fst_eq_smul (T : 𝓓'(W, ℂ)) {x₀ ξ₀ : E}
     (hx₀ : toLp 2 (x₀, (0 : D)) ∈ W) (h : ∀ η : D, η ≠ 0 →
       (toLp 2 (x₀, (0 : D)), toLp 2 ((0 : E), η)) ∉ T.waveFrontSet)
@@ -1146,11 +1201,11 @@ private theorem isMicrolocallySmoothAt_of_fst_eq_smul (T : 𝓓'(W, ℂ)) {x₀ 
     rw [← hζs, isMicrolocallySmoothAt_smul_iff hs]
     exact hT _
 
-/-- **The wave front set of the pullback to `E × {0}`, pointwise** (Hörmander I, Theorem 8.2.4).
-Let `ξ₀ ≠ 0`. If `T` is microlocally smooth at the covectors `((x₀, 0), (ξ₀, η))` for every
-`η ∈ D`, that is, at every covector over `(x₀, 0)` which the transpose `(ξ, η) ↦ ξ` of the
-inclusion sends to `ξ₀`, then the pullback of `T` to `E × {0}` is microlocally smooth at
-`(x₀, ξ₀)`. -/
+/-- *The wave front set of the pullback to $`E \times \{0\}`, pointwise* (Hörmander I, Theorem
+8.2.4). Let $`\xi_0 \ne 0`. If {lean}`T` is microlocally smooth at the covectors
+$`((x_0, 0), (\xi_0, \eta))` for every $`\eta \in D`, that is, at every covector over $`(x_0, 0)`
+which the transpose $`(\xi, \eta) \mapsto \xi` of the inclusion sends to {lean}`ξ₀`, then the
+pullback of {lean}`T` to $`E \times \{0\}` is microlocally smooth at $`(x_0, \xi_0)`. -/
 theorem isMicrolocallySmoothAt_pullbackInl (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -1192,11 +1247,13 @@ theorem isMicrolocallySmoothAt_pullbackInl (T : 𝓓'(W, ℂ))
       (fun x hx ↦ hχ1 x (ball_subset_closedBall (hφ hx))) hc hcΓ
       (hdecay χ (hχG.trans subset_union_left)) hc' hsep⟩
 
-/-- **The wave front set of the pullback to `E × {0}`** (Hörmander I, Theorem 8.2.4). The
-transpose of the inclusion `ι : x ↦ (x, 0)` is `ιᵀ (ξ, η) = ξ`, and the wave front set of the
-pullback `ι^* T` lies in the image of the wave front set of `T` over `E × {0}` under `ιᵀ`:
+/-- *The wave front set of the pullback to $`E \times \{0\}`* (Hörmander I, Theorem 8.2.4). The
+transpose of the inclusion $`\iota : x \mapsto (x, 0)` is $`\iota^T (\xi, \eta) = \xi`, and the wave
+front set of the pullback $`\iota^* T` lies in the image of the wave front set of {lean}`T` over
+$`E \times \{0\}` under $`\iota^T`:
 
-`WF(ι^* T) ⊆ {(x, ξ) | ∃ η, ((x, 0), (ξ, η)) ∈ WF(T)}`. -/
+$`\operatorname{WF}(\iota^* T) \subseteq \{(x, \xi) \mid \exists \eta, ((x, 0), (\xi, \eta)) \in \operatorname{WF}(T)\}`.
+-/
 theorem waveFrontSet_pullbackInl_subset (T : 𝓓'(W, ℂ))
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (h : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -1210,8 +1267,8 @@ theorem waveFrontSet_pullbackInl_subset (T : 𝓓'(W, ℂ))
   refine hmem ⟨η, mem_waveFrontSet_iff.2 ⟨hU hx, fun h0 ↦ hξ ?_, hns'⟩⟩
   simpa using congrArg WithLp.fst h0
 
-/-- The wave front set of the pullback to `E × {0}` of a distribution with wave front set in `Γ`
-lies in the cone `ιᵀ Γ`. -/
+/-- The wave front set of the pullback to $`E \times \{0\}` of a distribution with wave front set in
+{lean}`Γ` lies in the cone $`\iota^T \Gamma`. -/
 theorem waveFrontSet_pullbackInl_subset_pullbackInlCone
     {Γ : Set (WithLp 2 (E × D) × WithLp 2 (E × D))}
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W) {T : 𝓓'(W, ℂ)}

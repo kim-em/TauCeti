@@ -13,50 +13,66 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.LaplaceTransform.Truncated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paley–Wiener functions
 
-For `t ≥ 0` and a density `φ ∈ L²(-t, t)`, the **Paley–Wiener function** of `φ` is
-`F(z) = ∫_{-t}^{t} φ(s) e^{isz} ds` (`TauCeti.paleyWienerFunction`). These functions form the
-Paley–Wiener space `PW_t`; on the real line `F` is, up to a rescaling, the Fourier transform of the
-extension of `φ` by zero, and in the complex plane it is entire of exponential type at most `t`.
+For $`t \ge 0` and a density $`\varphi \in L^2(-t, t)`, the *Paley–Wiener function* of $`\varphi` is
+$`F(z) = \int_{-t}^{t} \varphi(s) e^{isz}\, ds` ({forward}`TauCeti.paleyWienerFunction`). These
+functions form the Paley–Wiener space $`PW_t`; on the real line $`F` is, up to a rescaling, the
+Fourier transform of the extension of $`\varphi` by zero, and in the complex plane it is entire of
+exponential type at most $`t`.
 
 ## Main results
 
-* `TauCeti.differentiable_paleyWienerFunction`: `F` is entire.
-* `TauCeti.norm_paleyWienerFunction_le`: `|F(z)| ≤ (∫_{-t}^{t} |φ|) e^{t |Im z|}`, and
-  `TauCeti.norm_paleyWienerFunction_le_sqrt`: `|F(z)| ≤ √(2t) ‖φ‖₂ e^{t |Im z|}`.
-* `TauCeti.paleyWienerFunction_ofReal_eq_fourier`: on `ℝ`, `F(x) = 𝓕(φ 1_{(-t, t]})(-x / 2π)`
-  for Mathlib's Fourier transform `𝓕 g(w) = ∫ e^{-2πivw} g(v) dv`.
-* `TauCeti.integral_paleyWienerFunction_mul_conj`: Parseval's identity
-  `∫_ℝ F(x) conj(G(x)) dx = 2π ∫_{-t}^{t} φ(s) conj(ψ(s)) ds` for the Paley–Wiener functions `F`,
-  `G` of `φ`, `ψ`; in particular `TauCeti.integral_norm_paleyWienerFunction_sq`:
-  `‖F‖²_{L²(ℝ)} = 2π ‖φ‖²_{L²(-t, t)}`, and `F` is square integrable on `ℝ`
-  (`TauCeti.memLp_paleyWienerFunction`).
-* `TauCeti.conj_paleyWienerFunction_conj`: the reflection `F#(z) = conj(F(conj z))` is the
-  Paley–Wiener function of `s ↦ conj(φ(-s))`.
-* `TauCeti.paleyWienerFunction_eq_paleyWienerFunction_indicator`: for `0 ≤ s ≤ t`, a Paley–Wiener
-  function for the interval `[-s, s]` is one for `[-t, t]`, so that `PW_s ⊆ PW_t`.
-* `TauCeti.paleyWienerFunction_cexp_mul`: the Paley–Wiener function of the exponential
-  `e^{isw}` is `2 sin(t(z + w))/(z + w)` for `z + w ≠ 0`; for `w = 0` it is `2 sin(tz)/z` for
-  `z ≠ 0`.
-* `TauCeti.paleyWienerFunction_eq_integral_mul_conj_paleyWienerKernel`: the reproducing property
-  `F(λ) = ∫_ℝ F(x) conj(k_t(λ, x)) dx` of the kernel
-  `k_t(λ, z) = sin(t(z - conj λ))/(π(z - conj λ))` (`TauCeti.paleyWienerKernel`), which lies in
-  `PW_t` (`TauCeti.paleyWienerKernel_def` with `TauCeti.memLp_paleyWienerKernel_density`), is
-  square integrable on `ℝ` (`TauCeti.memLp_paleyWienerKernel`) and has
-  `‖k_t(λ, ·)‖²_{L²(ℝ)} = k_t(λ, λ)` (`TauCeti.integral_norm_paleyWienerKernel_sq`), which is
-  `sinh(2t Im λ)/(2π Im λ)` for `Im λ ≠ 0` (`TauCeti.paleyWienerKernel_self`,
-  `TauCeti.integral_norm_paleyWienerKernel_sq_eq_sinh`) and `t/π` for real `λ`
-  (`TauCeti.paleyWienerKernel_ofReal_self`, `TauCeti.integral_norm_paleyWienerKernel_ofReal_sq`).
+* {forward}`TauCeti.differentiable_paleyWienerFunction`: $`F` is entire.
+* {forward}`TauCeti.norm_paleyWienerFunction_le`:
+  $`|F(z)| \le (\int_{-t}^t |\varphi|) e^{t |\operatorname{Im} z|}`, and
+  {forward}`TauCeti.norm_paleyWienerFunction_le_sqrt`:
+  $`|F(z)| \le \sqrt{2t} \|\varphi\|_2 e^{t |\operatorname{Im} z|}`.
+* {forward}`TauCeti.paleyWienerFunction_ofReal_eq_fourier`: on $`\mathbb{R}`,
+  $`F(x) = \mathcal{F}(\varphi 1_{(-t, t]})(-x / 2\pi)` for Mathlib's Fourier transform
+  $`\mathcal{F} g(w) = \int e^{-2\pi i v w} g(v)\, dv`.
+* {forward}`TauCeti.integral_paleyWienerFunction_mul_conj`: Parseval's identity
+  $`\int_{\mathbb{R}} F(x) \operatorname{conj}(G(x))\, dx = 2\pi \int_{-t}^{t} \varphi(s) \operatorname{conj}(\psi(s))\, ds`
+  for the Paley–Wiener functions $`F`, $`G` of $`\varphi`, $`\psi`; in particular
+  {forward}`TauCeti.integral_norm_paleyWienerFunction_sq`:
+  $`\|F\|^2_{L^2(\mathbb{R})} = 2\pi \|\varphi\|^2_{L^2(-t, t)}`, and $`F` is square integrable on
+  $`\mathbb{R}` ({forward}`TauCeti.memLp_paleyWienerFunction`).
+* {forward}`TauCeti.conj_paleyWienerFunction_conj`: the reflection
+  $`F^{\#}(z) = \operatorname{conj}(F(\operatorname{conj} z))` is the Paley–Wiener function of
+  $`s \mapsto \operatorname{conj}(\varphi(-s))`.
+* {forward}`TauCeti.paleyWienerFunction_eq_paleyWienerFunction_indicator`: for $`0 \le s \le t`, a
+  Paley–Wiener function for the interval $`[-s, s]` is one for $`[-t, t]`, so that
+  $`PW_s \subseteq PW_t`.
+* {forward}`TauCeti.paleyWienerFunction_cexp_mul`: the Paley–Wiener function of the exponential
+  $`e^{isw}` is $`2 \sin(t(z + w))/(z + w)` for $`z + w \ne 0`; for $`w = 0` it is $`2 \sin(tz)/z`
+  for $`z \ne 0`.
+* {forward}`TauCeti.paleyWienerFunction_eq_integral_mul_conj_paleyWienerKernel`: the reproducing
+  property $`F(\lambda) = \int_{\mathbb{R}} F(x) \operatorname{conj}(k_t(\lambda, x))\, dx` of the
+  kernel
+  $`k_t(\lambda, z) = \sin(t(z - \operatorname{conj} \lambda))/(\pi(z - \operatorname{conj} \lambda))`
+  ({forward}`TauCeti.paleyWienerKernel`), which lies in $`PW_t`
+  ({forward}`TauCeti.paleyWienerKernel_def` with
+  {forward}`TauCeti.memLp_paleyWienerKernel_density`), is square integrable on $`\mathbb{R}`
+  ({forward}`TauCeti.memLp_paleyWienerKernel`) and has
+  $`\|k_t(\lambda, \cdot)\|^2_{L^2(\mathbb{R})} = k_t(\lambda, \lambda)`
+  ({forward}`TauCeti.integral_norm_paleyWienerKernel_sq`), which is
+  $`\sinh(2t \operatorname{Im} \lambda)/(2\pi \operatorname{Im} \lambda)` for
+  $`\operatorname{Im} \lambda \ne 0` ({forward}`TauCeti.paleyWienerKernel_self`,
+  {forward}`TauCeti.integral_norm_paleyWienerKernel_sq_eq_sinh`) and $`t/\pi` for real $`\lambda`
+  ({forward}`TauCeti.paleyWienerKernel_ofReal_self`,
+  {forward}`TauCeti.integral_norm_paleyWienerKernel_ofReal_sq`).
 
 ## References
 
-* R. E. A. C. Paley, N. Wiener, *Fourier transforms in the complex domain*, Amer. Math. Soc.
+* R. E. A. C. Paley, N. Wiener, _Fourier transforms in the complex domain_, Amer. Math. Soc.
   Colloq. Publ. 19, 1934.
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
-  199 (2024), 741–793, §2, for the space `PW_t` and its reproducing kernel.
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
+  199 (2024), 741–793, §2, for the space $`PW_t` and its reproducing kernel.
 -/
 
 public section
@@ -68,8 +84,9 @@ namespace TauCeti
 
 variable {t : ℝ} {φ ψ : ℝ → ℂ}
 
-/-- The **Paley–Wiener function** `F(z) = ∫_{-t}^{t} φ(s) e^{isz} ds` of a density `φ`. For
-`t ≥ 0` and `φ ∈ L²(-t, t)` these functions form the Paley–Wiener space `PW_t`. -/
+/-- The *Paley–Wiener function* $`F(z) = \int_{-t}^{t} \varphi(s) e^{isz}\, ds` of a density
+{lean}`φ`. For $`t \ge 0` and $`\varphi \in L^2(-t, t)` these functions form the Paley–Wiener space
+$`PW_t`. -/
 noncomputable def paleyWienerFunction (t : ℝ) (φ : ℝ → ℂ) (z : ℂ) : ℂ :=
   ∫ s in -t..t, φ s * cexp (I * s * z)
 
@@ -78,14 +95,14 @@ theorem paleyWienerFunction_def (t : ℝ) (φ : ℝ → ℂ) (z : ℂ) :
     paleyWienerFunction t φ z = ∫ s in -t..t, φ s * cexp (I * s * z) :=
   (rfl)
 
-/-- On the trivial interval the Paley–Wiener function vanishes: `PW_0 = {0}`. -/
+/-- On the trivial interval the Paley–Wiener function vanishes: $`PW_0 = \{0\}`. -/
 @[simp]
 theorem paleyWienerFunction_zero_left (φ : ℝ → ℂ) : paleyWienerFunction 0 φ = 0 := by
   ext z
   simp [paleyWienerFunction_def]
 
-/-- **Paley–Wiener functions are entire.** No integrability is needed: if `φ` is not integrable
-on `[-t, t]`, the Paley–Wiener function is `0`. -/
+/-- *Paley–Wiener functions are entire.* No integrability is needed: if {lean}`φ` is not integrable
+on $`[-t, t]`, the Paley–Wiener function is $`0`. -/
 theorem differentiable_paleyWienerFunction (t : ℝ) (φ : ℝ → ℂ) :
     Differentiable ℂ (paleyWienerFunction t φ) := by
   have h := (differentiable_intervalIntegral_mul_cexp_neg_mul (f := φ) (a := -t) (b := t)).comp
@@ -113,7 +130,7 @@ theorem paleyWienerFunction_smul (c : ℂ) (t : ℝ) (φ : ℝ → ℂ) :
   simp only [paleyWienerFunction_def, Pi.smul_apply, smul_eq_mul, mul_assoc,
     intervalIntegral.integral_const_mul]
 
-/-- The Paley–Wiener function only depends on the density almost everywhere on `[-t, t]`. -/
+/-- The Paley–Wiener function only depends on the density almost everywhere on $`[-t, t]`. -/
 theorem paleyWienerFunction_congr_ae (h : ∀ᵐ s ∂volume, s ∈ Ι (-t) t → φ s = ψ s) :
     paleyWienerFunction t φ = paleyWienerFunction t ψ := by
   ext z
@@ -131,7 +148,7 @@ theorem paleyWienerFunction_congr_ae_restrict {φ ψ : ℝ → ℂ} (ht : 0 ≤ 
 
 /-! ### Growth -/
 
-/-- `|e^{isz}| ≤ e^{t |Im z|}` for `|s| ≤ t`. -/
+/-- $`|e^{isz}| \le e^{t |\operatorname{Im} z|}` for $`|s| \le t`. -/
 theorem norm_cexp_I_mul_le {s : ℝ} (hs : |s| ≤ t) (z : ℂ) :
     ‖cexp (I * s * z)‖ ≤ Real.exp (t * |z.im|) := by
   rw [norm_exp, Real.exp_le_exp]
@@ -141,7 +158,7 @@ theorem norm_cexp_I_mul_le {s : ℝ} (hs : |s| ≤ t) (z : ℂ) :
     _ = |s| * |z.im| := abs_mul _ _
     _ ≤ t * |z.im| := mul_le_mul_of_nonneg_right hs (abs_nonneg _)
 
-/-- **Exponential type.** `|F(z)| ≤ (∫_{-t}^{t} |φ|) e^{t |Im z|}`. -/
+/-- *Exponential type.* $`|F(z)| \le (\int_{-t}^t |\varphi|) e^{t |\operatorname{Im} z|}`. -/
 theorem norm_paleyWienerFunction_le (ht : 0 ≤ t) (φ : ℝ → ℂ) (z : ℂ) :
     ‖paleyWienerFunction t φ z‖ ≤ (∫ s in -t..t, ‖φ s‖) * Real.exp (t * |z.im|) := by
   have htt : -t ≤ t := neg_le_self ht
@@ -161,7 +178,8 @@ theorem norm_paleyWienerFunction_le (ht : 0 ≤ t) (φ : ℝ → ℂ) (z : ℂ) 
     exact mul_nonneg (intervalIntegral.integral_nonneg htt fun _ _ ↦ norm_nonneg _)
       (Real.exp_pos _).le
 
-/-- **Exponential type, `L²` form.** `|F(z)| ≤ √(2t) ‖φ‖_{L²(-t, t)} e^{t |Im z|}`. -/
+/-- *Exponential type, $`L^2` form.*
+$`|F(z)| \le \sqrt{2t} \|\varphi\|_{L^2(-t, t)} e^{t |\operatorname{Im} z|}`. -/
 theorem norm_paleyWienerFunction_le_sqrt (ht : 0 ≤ t)
     (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t))) (z : ℂ) :
     ‖paleyWienerFunction t φ z‖ ≤
@@ -184,7 +202,8 @@ theorem norm_paleyWienerFunction_le_sqrt (ht : 0 ≤ t)
 /-! ### The Paley–Wiener function on the real line -/
 
 /-- On the real line the Paley–Wiener function is a rescaled Fourier transform: with Mathlib's
-`𝓕 g(w) = ∫ e^{-2πivw} g(v) dv`, `F(x) = 𝓕(φ 1_{(-t, t]})(-x / 2π)`. -/
+$`\mathcal{F} g(w) = \int e^{-2\pi i v w} g(v)\, dv`,
+$`F(x) = \mathcal{F}(\varphi 1_{(-t, t]})(-x / 2\pi)`. -/
 theorem paleyWienerFunction_ofReal_eq_fourier (ht : 0 ≤ t) (φ : ℝ → ℂ) (x : ℝ) :
     paleyWienerFunction t φ x = 𝓕 ((Ioc (-t) t).indicator φ) (-(2 * π)⁻¹ * x) := by
   rw [Real.fourier_real_eq_integral_exp_smul, paleyWienerFunction_def,
@@ -198,9 +217,9 @@ theorem paleyWienerFunction_ofReal_eq_fourier (ht : 0 ≤ t) (φ : ℝ → ℂ) 
     field_simp
   · simp [indicator_of_notMem hv]
 
-/-- **Parseval's identity for Paley–Wiener functions.** For densities `φ, ψ ∈ L²(-t, t)`,
-`∫_ℝ F(x) conj(G(x)) dx = 2π ∫_{-t}^{t} φ(s) conj(ψ(s)) ds`, where `F` and `G` are the
-Paley–Wiener functions of `φ` and `ψ`. -/
+/-- *Parseval's identity for Paley–Wiener functions.* For densities $`\varphi, \psi \in L^2(-t, t)`,
+$`\int_{\mathbb{R}} F(x) \operatorname{conj}(G(x))\, dx = 2\pi \int_{-t}^{t} \varphi(s) \operatorname{conj}(\psi(s))\, ds`,
+where $`F` and $`G` are the Paley–Wiener functions of {lean}`φ` and {lean}`ψ`. -/
 theorem integral_paleyWienerFunction_mul_conj (ht : 0 ≤ t)
     (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t)))
     (hψ : MemLp ψ 2 (volume.restrict (Ioc (-t) t))) :
@@ -223,8 +242,8 @@ theorem integral_paleyWienerFunction_mul_conj (ht : 0 ≤ t)
   congr 2 with s
   by_cases hs : s ∈ Ioc (-t) t <;> simp [hs]
 
-/-- **Plancherel's identity for Paley–Wiener functions.** For `φ ∈ L²(-t, t)`,
-`‖F‖²_{L²(ℝ)} = 2π ‖φ‖²_{L²(-t, t)}`. -/
+/-- *Plancherel's identity for Paley–Wiener functions.* For $`\varphi \in L^2(-t, t)`,
+$`\|F\|^2_{L^2(\mathbb{R})} = 2\pi \|\varphi\|^2_{L^2(-t, t)}`. -/
 theorem integral_norm_paleyWienerFunction_sq (ht : 0 ≤ t)
     (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t))) :
     ∫ x : ℝ, ‖paleyWienerFunction t φ x‖ ^ 2 = 2 * π * ∫ s in -t..t, ‖φ s‖ ^ 2 := by
@@ -233,7 +252,7 @@ theorem integral_norm_paleyWienerFunction_sq (ht : 0 ≤ t)
   rw [integral_complex_ofReal, intervalIntegral.integral_ofReal] at h
   exact_mod_cast h
 
-/-- A Paley–Wiener function of a density in `L²(-t, t)` is square integrable on `ℝ`. -/
+/-- A Paley–Wiener function of a density in $`L^2(-t, t)` is square integrable on $`\mathbb{R}`. -/
 theorem memLp_paleyWienerFunction (ht : 0 ≤ t) (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t))) :
     MemLp (fun x : ℝ ↦ paleyWienerFunction t φ x) 2 := by
   have hφ₁ := (integrable_indicator_iff measurableSet_Ioc).2 (hφ.integrable one_le_two)
@@ -248,8 +267,10 @@ theorem memLp_paleyWienerFunction (ht : 0 ≤ t) (hφ : MemLp φ 2 (volume.restr
 
 /-! ### Reflection and nesting -/
 
-/-- **Reflection.** The reflection `F#(z) = conj(F(conj z))` of the Paley–Wiener function of `φ` is
-the Paley–Wiener function of `s ↦ conj(φ(-s))`; in particular `F ∈ PW_t` implies `F# ∈ PW_t`. -/
+/-- *Reflection.* The reflection $`F^{\#}(z) = \operatorname{conj}(F(\operatorname{conj} z))` of the
+Paley–Wiener function of {lean}`φ` is the Paley–Wiener function of
+$`s \mapsto \operatorname{conj}(\varphi(-s))`; in particular $`F \in PW_t` implies
+$`F^{\#} \in PW_t`. -/
 theorem conj_paleyWienerFunction_conj (t : ℝ) (φ : ℝ → ℂ) (z : ℂ) :
     conj (paleyWienerFunction t φ (conj z)) =
       paleyWienerFunction t (fun s ↦ conj (φ (-s))) z := by
@@ -263,9 +284,10 @@ theorem conj_paleyWienerFunction_conj (t : ℝ) (φ : ℝ → ℂ) (z : ℂ) :
   simpa using intervalIntegral.integral_comp_neg
     (fun s : ℝ ↦ conj (φ (-s)) * cexp (I * s * z)) (a := -t) (b := t)
 
-/-- **Nesting.** For `0 ≤ s ≤ t`, the Paley–Wiener function of `φ` on `[-s, s]` is the one of
-`φ 1_{(-s, s]}` on `[-t, t]`; together with `MeasureTheory.memLp_indicator_iff_restrict` and
-`MeasureTheory.Measure.restrict_restrict` this gives `PW_s ⊆ PW_t`. -/
+/-- *Nesting.* For $`0 \le s \le t`, the Paley–Wiener function of {lean}`φ` on $`[-s, s]` is the one
+of $`\varphi 1_{(-s, s]}` on $`[-t, t]`; together with
+{name}`MeasureTheory.memLp_indicator_iff_restrict` and
+{name}`MeasureTheory.Measure.restrict_restrict` this gives $`PW_s \subseteq PW_t`. -/
 theorem paleyWienerFunction_eq_paleyWienerFunction_indicator {s : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
     (φ : ℝ → ℂ) :
     paleyWienerFunction s φ = paleyWienerFunction t ((Ioc (-s) s).indicator φ) := by
@@ -282,8 +304,8 @@ theorem paleyWienerFunction_eq_paleyWienerFunction_indicator {s : ℝ} (hs : 0 �
 
 /-! ### Exponentials and the reproducing kernel -/
 
-/-- The Paley–Wiener function of the exponential `e^{isw}` is `2 sin(t(z + w))/(z + w)` for
-`z + w ≠ 0`. -/
+/-- The Paley–Wiener function of the exponential $`e^{isw}` is $`2 \sin(t(z + w))/(z + w)` for
+$`z + w \ne 0`. -/
 theorem paleyWienerFunction_cexp_mul (t : ℝ) {w z : ℂ} (h : z + w ≠ 0) :
     paleyWienerFunction t (fun s ↦ cexp (I * s * w)) z = 2 * sin (t * (z + w)) / (z + w) := by
   have hc : I * (z + w) ≠ 0 := mul_ne_zero I_ne_zero h
@@ -298,27 +320,29 @@ theorem paleyWienerFunction_cexp_mul (t : ℝ) {w z : ℂ} (h : z + w ≠ 0) :
     div_eq_div_iff hc h]
   linear_combination (cexp (t * (z + w) * I) - cexp (-(t * (z + w)) * I)) * (z + w) * I_sq
 
-/-- The Paley–Wiener function of the constant `1` is `2 sin(tz)/z` for `z ≠ 0`. -/
+/-- The Paley–Wiener function of the constant $`1` is $`2 \sin(tz)/z` for $`z \ne 0`. -/
 theorem paleyWienerFunction_one (t : ℝ) {z : ℂ} (hz : z ≠ 0) :
     paleyWienerFunction t 1 z = 2 * sin (t * z) / z := by
   have h := paleyWienerFunction_cexp_mul t (w := 0) (z := z) (by simpa using hz)
   simp only [mul_zero, Complex.exp_zero, add_zero] at h
   rwa [Pi.one_def]
 
-/-- The **reproducing kernel** `k_t(λ, z)` of the Paley–Wiener space `PW_t`: the Paley–Wiener
-function of `s ↦ e^{-is conj λ}/(2π)`, which is `sin(t(z - conj λ))/(π(z - conj λ))` for
-`z ≠ conj λ` (`TauCeti.paleyWienerKernel_eq`). -/
+/-- The *reproducing kernel* $`k_t(\lambda, z)` of the Paley–Wiener space $`PW_t`: the Paley–Wiener
+function of $`s \mapsto e^{-is \operatorname{conj} \lambda}/(2\pi)`, which is
+$`\sin(t(z - \operatorname{conj} \lambda))/(\pi(z - \operatorname{conj} \lambda))` for
+$`z \ne \operatorname{conj} \lambda` ({forward}`TauCeti.paleyWienerKernel_eq`). -/
 noncomputable def paleyWienerKernel (t : ℝ) (w z : ℂ) : ℂ :=
   paleyWienerFunction t (fun s ↦ cexp (I * s * (-conj w)) / (2 * π)) z
 
-/-- The defining formula of the reproducing kernel of `PW_t`. -/
+/-- The defining formula of the reproducing kernel of $`PW_t`. -/
 theorem paleyWienerKernel_def (t : ℝ) (w z : ℂ) :
     paleyWienerKernel t w z =
       paleyWienerFunction t (fun s ↦ cexp (I * s * (-conj w)) / (2 * π)) z :=
   (rfl)
 
-/-- The reproducing kernel of `PW_t` in closed form:
-`k_t(λ, z) = sin(t(z - conj λ))/(π(z - conj λ))` for `z ≠ conj λ`. -/
+/-- The reproducing kernel of $`PW_t` in closed form:
+$`k_t(\lambda, z) = \sin(t(z - \operatorname{conj} \lambda))/(\pi(z - \operatorname{conj} \lambda))`
+for $`z \ne \operatorname{conj} \lambda`. -/
 theorem paleyWienerKernel_eq (t : ℝ) {w z : ℂ} (h : z ≠ conj w) :
     paleyWienerKernel t w z = sin (t * (z - conj w)) / (π * (z - conj w)) := by
   have h' : z + -conj w ≠ 0 := by rwa [← sub_eq_add_neg, sub_ne_zero]
@@ -331,7 +355,8 @@ theorem paleyWienerKernel_eq (t : ℝ) {w z : ℂ} (h : z ≠ conj w) :
     paleyWienerFunction_cexp_mul t h', ← sub_eq_add_neg, smul_eq_mul]
   field_simp
 
-/-- On the antidiagonal `z = conj λ` the reproducing kernel of `PW_t` is `t/π`. -/
+/-- On the antidiagonal $`z = \operatorname{conj} \lambda` the reproducing kernel of $`PW_t` is
+$`t/\pi`. -/
 @[simp]
 theorem paleyWienerKernel_conj_self (t : ℝ) (w : ℂ) : paleyWienerKernel t w (conj w) = t / π := by
   have h : (fun s : ℝ ↦ cexp (I * s * (-conj w)) / (2 * π) * cexp (I * s * conj w)) =
@@ -345,8 +370,8 @@ theorem paleyWienerKernel_conj_self (t : ℝ) (w : ℂ) : paleyWienerKernel t w 
   field_simp
   ring
 
-/-- The density `s ↦ e^{-is conj λ}/(2π)` of the reproducing kernel of `PW_t` lies in
-`L²(-t, t)`. -/
+/-- The density $`s \mapsto e^{-is \operatorname{conj} \lambda}/(2\pi)` of the reproducing kernel of
+$`PW_t` lies in $`L^2(-t, t)`. -/
 theorem memLp_paleyWienerKernel_density (t : ℝ) (w : ℂ) :
     MemLp (fun s : ℝ ↦ cexp (I * s * (-conj w)) / (2 * π)) 2 (volume.restrict (Ioc (-t) t)) := by
   refine MemLp.of_bound (by fun_prop) (Real.exp (t * |(-conj w).im|) / (2 * π))
@@ -355,13 +380,15 @@ theorem memLp_paleyWienerKernel_density (t : ℝ) (w : ℂ) :
   exact div_le_div_of_nonneg_right (norm_cexp_I_mul_le (abs_le.2 ⟨hs.1.le, hs.2⟩) _)
     Real.two_pi_pos.le
 
-/-- The reproducing kernel `k_t(λ, ·)` of `PW_t` is square integrable on `ℝ`. -/
+/-- The reproducing kernel $`k_t(\lambda, \cdot)` of $`PW_t` is square integrable on $`\mathbb{R}`.
+-/
 theorem memLp_paleyWienerKernel (ht : 0 ≤ t) (w : ℂ) :
     MemLp (fun x : ℝ ↦ paleyWienerKernel t w x) 2 :=
   memLp_paleyWienerFunction ht (memLp_paleyWienerKernel_density t w)
 
-/-- **The reproducing property.** For `φ ∈ L²(-t, t)` with Paley–Wiener function `F` and every
-`λ ∈ ℂ`, `F(λ) = ∫_ℝ F(x) conj(k_t(λ, x)) dx`. -/
+/-- *The reproducing property.* For $`\varphi \in L^2(-t, t)` with Paley–Wiener function $`F` and
+every $`\lambda \in \mathbb{C}`,
+$`F(\lambda) = \int_{\mathbb{R}} F(x) \operatorname{conj}(k_t(\lambda, x))\, dx`. -/
 theorem paleyWienerFunction_eq_integral_mul_conj_paleyWienerKernel (ht : 0 ≤ t)
     (hφ : MemLp φ 2 (volume.restrict (Ioc (-t) t))) (w : ℂ) :
     paleyWienerFunction t φ w =
@@ -377,8 +404,8 @@ theorem paleyWienerFunction_eq_integral_mul_conj_paleyWienerKernel (ht : 0 ≤ t
   rw [h]
   field_simp
 
-/-- The squared `L²(ℝ)` norm of the reproducing kernel `k_t(λ, ·)` of `PW_t` is `k_t(λ, λ)`: the
-reproducing property applied to the kernel itself. -/
+/-- The squared $`L^2(\mathbb{R})` norm of the reproducing kernel $`k_t(\lambda, \cdot)` of $`PW_t`
+is $`k_t(\lambda, \lambda)`: the reproducing property applied to the kernel itself. -/
 theorem integral_norm_paleyWienerKernel_sq (ht : 0 ≤ t) (w : ℂ) :
     ∫ x : ℝ, ‖paleyWienerKernel t w x‖ ^ 2 = (paleyWienerKernel t w w).re := by
   have h := paleyWienerFunction_eq_integral_mul_conj_paleyWienerKernel ht
@@ -386,8 +413,9 @@ theorem integral_norm_paleyWienerKernel_sq (ht : 0 ≤ t) (w : ℂ) :
   simp_rw [← paleyWienerKernel_def, Complex.mul_conj', ← ofReal_pow] at h
   rw [h, integral_complex_ofReal, ofReal_re]
 
-/-- **The diagonal of the reproducing kernel**: `k_t(λ, λ) = sinh(2t Im λ)/(2π Im λ)` for
-`Im λ ≠ 0`. -/
+/-- *The diagonal of the reproducing kernel*:
+$`k_t(\lambda, \lambda) = \sinh(2t \operatorname{Im} \lambda)/(2\pi \operatorname{Im} \lambda)` for
+$`\operatorname{Im} \lambda \ne 0`. -/
 theorem paleyWienerKernel_self (t : ℝ) {w : ℂ} (hw : w.im ≠ 0) :
     paleyWienerKernel t w w = Real.sinh (2 * t * w.im) / (2 * π * w.im) := by
   have hne : w ≠ conj w := fun h ↦ hw (conj_eq_iff_im.1 h.symm)
@@ -399,20 +427,21 @@ theorem paleyWienerKernel_self (t : ℝ) {w : ℂ} (hw : w.im ≠ 0) :
   push_cast
   field_simp
 
-/-- **The diagonal of the reproducing kernel on the real line**: `k_t(x, x) = t/π`. -/
+/-- *The diagonal of the reproducing kernel on the real line*: $`k_t(x, x) = t/\pi`. -/
 @[simp]
 theorem paleyWienerKernel_ofReal_self (t x : ℝ) : paleyWienerKernel t x x = t / π := by
   simpa using paleyWienerKernel_conj_self t (x : ℂ)
 
-/-- **The norm of the reproducing kernel**: `‖k_t(λ, ·)‖²_{L²(ℝ)} = sinh(2t Im λ)/(2π Im λ)` for
-`t ≥ 0` and `Im λ ≠ 0`. -/
+/-- *The norm of the reproducing kernel*:
+$`\|k_t(\lambda, \cdot)\|^2_{L^2(\mathbb{R})} = \sinh(2t \operatorname{Im} \lambda)/(2\pi \operatorname{Im} \lambda)`
+for $`t \ge 0` and $`\operatorname{Im} \lambda \ne 0`. -/
 theorem integral_norm_paleyWienerKernel_sq_eq_sinh (ht : 0 ≤ t) {w : ℂ} (hw : w.im ≠ 0) :
     ∫ x : ℝ, ‖paleyWienerKernel t w x‖ ^ 2 = Real.sinh (2 * t * w.im) / (2 * π * w.im) := by
   rw [integral_norm_paleyWienerKernel_sq ht, paleyWienerKernel_self t hw]
   norm_cast
 
-/-- **The norm of the reproducing kernel at a real point**: `‖k_t(x, ·)‖²_{L²(ℝ)} = t/π` for
-`t ≥ 0`. -/
+/-- *The norm of the reproducing kernel at a real point*:
+$`\|k_t(x, \cdot)\|^2_{L^2(\mathbb{R})} = t/\pi` for $`t \ge 0`. -/
 theorem integral_norm_paleyWienerKernel_ofReal_sq (ht : 0 ≤ t) (x : ℝ) :
     ∫ y : ℝ, ‖paleyWienerKernel t x y‖ ^ 2 = t / π := by
   rw [integral_norm_paleyWienerKernel_sq ht, paleyWienerKernel_ofReal_self]

@@ -9,38 +9,43 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodization of functions on the real line
 
-The `T`-periodization of `f : ℝ → E` is `x ↦ ∑' r : ℤ, f (x + r * T)` (`TauCeti.periodize`). It
-is always `T`-periodic, and for `T ≠ 0` it is continuous when `f` is continuous with compact
-support, since then near every point only finitely many translates are nonzero.
+The $`T`-periodization of $`f : \mathbb{R} \to E` is $`x \mapsto \sum_{r \in \mathbb{Z}} f(x + r T)`
+({forward}`TauCeti.periodize`). It is always $`T`-periodic, and for $`T \ne 0` it is continuous when
+$`f` is continuous with compact support, since then near every point only finitely many translates
+are nonzero.
 
-For an integrable `f` and `T > 0`, the Fourier coefficients of the periodization on `[0, T]` are
-the samples of the Fourier transform of `f` at the frequencies `k / T`:
+For an integrable $`f` and $`T > 0`, the Fourier coefficients of the periodization on $`[0, T]` are
+the samples of the Fourier transform of $`f` at the frequencies $`k / T`:
 
-`c_k(periodize T f) = T⁻¹ • 𝓕 f (k / T)`.
+$`c_k(\operatorname{periodize}(T, f)) = T^{-1} \cdot \mathcal{F}(f, k / T)`.
 
-The proof unfolds the integral over `ℝ` into the integrals over the period intervals
-`(rT, (r + 1)T]`. This is the identity behind Poisson summation (Mathlib's
-`Real.fourierCoeff_tsum_comp_add`, for period `1`, continuous `f` and locally uniformly summable
-translates); here only integrability is assumed. It computes the Fourier coefficients of periodized
-windows, such as the dilated B-splines of the nonequispaced fast Fourier transform.
+The proof unfolds the integral over $`\mathbb{R}` into the integrals over the period intervals
+$`(rT, (r + 1)T]`. This is the identity behind Poisson summation (Mathlib's
+{name (scope := "Mathlib.Analysis.Fourier.PoissonSummation")}`Real.fourierCoeff_tsum_comp_add`, for
+period $`1`, continuous $`f` and locally uniformly summable translates); here only integrability is
+assumed. It computes the Fourier coefficients of periodized windows, such as the dilated B-splines
+of the nonequispaced fast Fourier transform.
 
 ## Main definitions
 
-* `TauCeti.periodize T f`: the `T`-periodization of `f`.
+* {forward}`TauCeti.periodize` $`T` $`f`: the $`T`-periodization of $`f`.
 
 ## Main results
 
-* `TauCeti.periodic_periodize`: the periodization is `T`-periodic.
-* `TauCeti.continuous_periodize`: the periodization of a continuous compactly supported function
-  is continuous.
-* `TauCeti.intervalIntegral_periodize`: the integral of the periodization over a period is the
-  integral of the function over `ℝ`.
-* `TauCeti.fourierCoeffOn_periodize`: the Fourier coefficients of the periodization are samples
-  of the Fourier transform.
+* {forward}`TauCeti.periodic_periodize`: the periodization is $`T`-periodic.
+* {forward}`TauCeti.continuous_periodize`: the periodization of a continuous compactly supported
+  function is continuous.
+* {forward}`TauCeti.intervalIntegral_periodize`: the integral of the periodization over a period is
+  the integral of the function over $`\mathbb{R}`.
+* {forward}`TauCeti.fourierCoeffOn_periodize`: the Fourier coefficients of the periodization are
+  samples of the Fourier transform.
 -/
 
 public section
@@ -56,10 +61,10 @@ section Zero
 
 variable {E : Type*} [Zero E]
 
-/-- Near each point, only finitely many translates of a compactly supported function by the
-integer multiples of `T ≠ 0` are nonzero. This is the one-dimensional, period-`T` analogue of
-`HasCompactSupport.exists_finset_eventually_comp_add_eq_zero` in
-`TauCeti.Analysis.Fourier.Torus.Periodization`. -/
+/-- Near each point, only finitely many translates of a compactly supported function by the integer
+multiples of $`T \ne 0` are nonzero. This is the one-dimensional, period-{lean}`T` analogue of
+{name (scope := "TauCeti.Analysis.Fourier.Torus.Periodization")}`HasCompactSupport.exists_finset_eventually_comp_add_eq_zero`
+in {module -checked}`TauCeti.Analysis.Fourier.Torus.Periodization`. -/
 theorem _root_.HasCompactSupport.exists_finset_eventually_comp_add_mul_eq_zero {f : ℝ → E}
     (hf : HasCompactSupport f) {T : ℝ} (hT : T ≠ 0) (x₀ : ℝ) :
     ∃ s : Finset ℤ, ∀ᶠ x in 𝓝 x₀, ∀ r ∉ s, f (x + r * T) = 0 := by
@@ -91,16 +96,17 @@ section Topological
 
 variable {E : Type*} [AddCommMonoid E] [TopologicalSpace E]
 
-/-- The `T`-periodization `x ↦ ∑' r : ℤ, f (x + r * T)` of a function `f` on the real line. -/
+/-- The {lean}`T`-periodization $`x \mapsto \sum_{r \in \mathbb{Z}} f(x + r T)` of a function
+{lean}`f` on the real line. -/
 def periodize (T : ℝ) (f : ℝ → E) (x : ℝ) : E :=
   ∑' r : ℤ, f (x + r * T)
 
-/-- The defining formula of `periodize`. -/
+/-- The defining formula of {name}`periodize`. -/
 theorem periodize_def (T : ℝ) (f : ℝ → E) (x : ℝ) :
     periodize T f x = ∑' r : ℤ, f (x + r * T) :=
   (rfl)
 
-/-- The periodization is `T`-periodic. -/
+/-- The periodization is {lean}`T`-periodic. -/
 theorem periodic_periodize (T : ℝ) (f : ℝ → E) : Function.Periodic (periodize T f) T := by
   intro x
   rw [periodize_def, periodize_def, ← (Equiv.addRight (1 : ℤ)).tsum_eq fun r : ℤ ↦ f (x + r * T)]
@@ -114,7 +120,7 @@ theorem periodize_zero (T : ℝ) : periodize T (0 : ℝ → E) = 0 := by
   funext x
   simp [periodize_def]
 
-/-- The periodization vanishes at a point where all the translates of `f` vanish. -/
+/-- The periodization vanishes at a point where all the translates of {lean}`f` vanish. -/
 theorem periodize_apply_eq_zero_of_forall {T : ℝ} {f : ℝ → E} {x : ℝ}
     (h : ∀ r : ℤ, f (x + r * T) = 0) : periodize T f x = 0 := by
   simp [periodize_def, h]
@@ -153,8 +159,8 @@ section Smul
 variable {𝕜 E : Type*} [DivisionSemiring 𝕜] [AddCommMonoid E] [TopologicalSpace E] [Module 𝕜 E]
   [ContinuousConstSMul 𝕜 E] [T2Space E]
 
-/-- The periodization of `e • f` for a `T`-periodic scalar function `e` is `e` times the
-periodization of `f`. -/
+/-- The periodization of $`e \cdot f` for a {lean}`T`-periodic scalar function {lean}`e` is
+{lean}`e` times the periodization of {lean}`f`. -/
 theorem periodize_smul_of_periodic {T : ℝ} {e : ℝ → 𝕜} (he : Function.Periodic e T)
     (f : ℝ → E) : periodize T (fun y ↦ e y • f y) = fun x ↦ e x • periodize T f x := by
   funext x
@@ -172,9 +178,10 @@ section Integral
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Unfolding over the period intervals.** For `T > 0` and an integrable `g`, the integrals over
-`[0, T]` of the translates `x ↦ g (x + r * T)` sum to the integral of `g` over `ℝ`. This is the
-period-`T` version of Mathlib's `MeasureTheory.Integrable.hasSum_intervalIntegral_comp_add_int`. -/
+/-- *Unfolding over the period intervals.* For $`T > 0` and an integrable {lean}`g`, the integrals
+over $`[0, T]` of the translates $`x \mapsto g(x + r T)` sum to the integral of {lean}`g` over
+$`\mathbb{R}`. This is the period-{lean}`T` version of Mathlib's
+{name}`MeasureTheory.Integrable.hasSum_intervalIntegral_comp_add_int`. -/
 theorem _root_.MeasureTheory.Integrable.hasSum_intervalIntegral_comp_add_mul {g : ℝ → F}
     (hg : Integrable g) {T : ℝ} (hT : 0 < T) :
     HasSum (fun r : ℤ ↦ ∫ x in 0..T, g (x + r * T)) (∫ x, g x) := by
@@ -187,8 +194,9 @@ theorem _root_.MeasureTheory.Integrable.hasSum_intervalIntegral_comp_add_mul {g 
   rw [intervalIntegral.smul_integral_comp_mul_left (fun x ↦ g (x + T * r)), mul_zero, mul_one]
   simp only [mul_comm T]
 
-/-- **The unfolding identity.** For `T > 0` and an integrable `g`, the integral of the
-`T`-periodization of `g` over one period `[0, T]` is the integral of `g` over `ℝ`. -/
+/-- *The unfolding identity.* For $`T > 0` and an integrable {lean}`g`, the integral of the
+{lean}`T`-periodization of {lean}`g` over one period $`[0, T]` is the integral of {lean}`g` over
+$`\mathbb{R}`. -/
 theorem intervalIntegral_periodize {g : ℝ → F} (hg : Integrable g) {T : ℝ} (hT : 0 < T) :
     ∫ x in 0..T, periodize T g x = ∫ x, g x := by
   simp only [periodize_def]
@@ -205,8 +213,9 @@ section FourierCoeff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Fourier coefficients of a periodization.** For `T > 0` and an integrable `f`, the `k`-th
-Fourier coefficient on `[0, T]` of the `T`-periodization of `f` is `T⁻¹ • 𝓕 f (k / T)`. -/
+/-- *Fourier coefficients of a periodization.* For $`T > 0` and an integrable {lean}`f`, the
+{lean}`k`-th Fourier coefficient on $`[0, T]` of the {lean}`T`-periodization of {lean}`f` is
+{lean}`T⁻¹ • 𝓕 f (k / T)`. -/
 theorem fourierCoeffOn_periodize {f : ℝ → E} (hf : Integrable f) {T : ℝ} (hT : 0 < T) (k : ℤ) :
     AddCircle.fourierCoeffOn hT (periodize T f) k = T⁻¹ • 𝓕 f (k / T) := by
   set e : ℝ → ℂ := fun x ↦ cexp (↑(-2 * Real.pi * x * (k / T)) * I)

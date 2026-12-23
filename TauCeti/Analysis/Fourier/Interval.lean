@@ -11,22 +11,28 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.Fourier.PeriodicSinc
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms of interval cutoffs
 
-For a spectrum supported on `[a, b]` with `a < b`, `TauCeti.fourierInv_div_eq_smul_fourierCoeffOn`
-identifies the sample at `n / (b - a)` with the interval coefficient at `-n` times `b - a`.
-For a square-integrable spectrum, `TauCeti.hasSum_norm_sq_fourierInv_div` gives Parseval on this
-grid: the sample energy equals the interval width times the energy of the spectrum.
+For a spectrum supported on $`[a, b]` with $`a < b`,
+{forward}`TauCeti.fourierInv_div_eq_smul_fourierCoeffOn` identifies the sample at $`n / (b - a)`
+with the interval coefficient at $`-n` times $`b - a`. For a square-integrable spectrum,
+{forward}`TauCeti.hasSum_norm_sq_fourierInv_div` gives Parseval on this grid: the sample energy
+equals the interval width times the energy of the spectrum.
 
-An interval integral against the Fourier kernel gives the transform of a function
-extended by zero outside a closed interval. Pairing opposite frequencies gives
-an interval integral against a cosine. The transform of the indicator of `[α, β]` itself is
-`(β - α) exp (-π i (α + β) w) sinc (π (β - α) w)` (`TauCeti.fourier_indicator_Icc_one`).
-For `α ≤ β`, its modulus is `(β - α) |sinc (π (β - α) w)|`
-(`TauCeti.norm_fourier_indicator_Icc_one`). The transform of the indicator of `(-r, r]`
-has modulus at least `r` on the band `2π |t| r ≤ 1/2` (`Real.le_norm_fourier_indicator_Ioc`).
+An interval integral against the Fourier kernel gives the transform of a function extended by zero
+outside a closed interval. Pairing opposite frequencies gives an interval integral against a cosine.
+The transform of the indicator of $`[\alpha, \beta]` itself is
+$`(\beta - \alpha) \exp(-\pi i (\alpha + \beta) w) \operatorname{sinc}(\pi (\beta - \alpha) w)`
+({forward}`TauCeti.fourier_indicator_Icc_one`). For $`\alpha \le \beta`, its modulus is
+$`(\beta - \alpha) |\operatorname{sinc}(\pi (\beta - \alpha) w)|`
+({forward}`TauCeti.norm_fourier_indicator_Icc_one`). The transform of the indicator of $`(-r, r]`
+has modulus at least $`r` on the band $`2\pi |t| r \le 1/2`
+({forward}`Real.le_norm_fourier_indicator_Ioc`).
 -/
 
 public section
@@ -67,7 +73,7 @@ theorem fourierInv_div_eq_smul_fourierCoeffOn {a b : ℝ} (hab : a < b) {G : ℝ
         smul_inv_smul₀ (sub_pos.mpr hab).ne']
 
 /-- The sample energy at the reciprocal spacing of a frequency interval equals its width
-times the energy of the spectrum. For `b ≤ a` the spectrum vanishes almost everywhere
+times the energy of the spectrum. For $`b \le a` the spectrum vanishes almost everywhere
 and both energies are zero. -/
 theorem hasSum_norm_sq_fourierInv_div {a b : ℝ} {G : ℝ → ℂ}
     (hG : MemLp G 2) (hs : ∀ x ∉ Icc a b, G x = 0) :
@@ -96,7 +102,7 @@ theorem hasSum_norm_sq_fourierInv_div {a b : ℝ} {G : ℝ → ℂ}
 
 end Samples
 
-/-- The Fourier transform of the indicator truncation to `[a, b]` is the interval integral
+/-- The Fourier transform of the indicator truncation to $`[a, b]` is the interval integral
 of the function against the Fourier kernel. -/
 theorem fourier_indicator_Icc_eq_intervalIntegral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {a b : ℝ} (hab : a ≤ b) (f : ℝ → E) (w : ℝ) :
@@ -106,7 +112,7 @@ theorem fourier_indicator_Icc_eq_intervalIntegral {E : Type*} [NormedAddCommGrou
     integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc,
     intervalIntegral.integral_of_le hab]
 
-/-- The sum of the Fourier transforms of an interval truncation at frequencies `w` and `-w`
+/-- The sum of the Fourier transforms of an interval truncation at frequencies {lean}`w` and $`-w`
 is the interval integral against twice the cosine. -/
 theorem fourier_indicator_Icc_pair {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {a b : ℝ} {f : ℝ → E} (hab : a ≤ b) (hf : IntervalIntegrable f volume a b) (w : ℝ) :
@@ -136,8 +142,8 @@ theorem fourier_indicator_Icc_pair {E : Type*} [NormedAddCommGroup E] [NormedSpa
       rw [Complex.two_cos, neg_mul, add_comm]
     _ = ↑(2 * Real.cos θ) := by norm_cast
 
-/-- The Fourier transform of the indicator of the interval `[α, β]` is
-`(β - α) exp (-π i (α + β) w) sinc (π (β - α) w)`. -/
+/-- The Fourier transform of the indicator of the interval $`[\alpha, \beta]` is
+$`(\beta - \alpha) \exp(-\pi i (\alpha + \beta) w) \operatorname{sinc}(\pi (\beta - \alpha) w)`. -/
 theorem fourier_indicator_Icc_one {α β : ℝ} (hαβ : α ≤ β) (w : ℝ) :
     𝓕 ((Icc α β).indicator (1 : ℝ → ℂ)) w =
       (β - α) * (cexp (-(π * (α + β) * w : ℝ) * I) * Real.sinc (π * (β - α) * w)) := by
@@ -168,8 +174,8 @@ theorem fourier_indicator_Icc_one {α β : ℝ} (hαβ : α ≤ β) (w : ℝ) :
   push_cast
   ring
 
-/-- The modulus of the Fourier transform of the indicator of `[α, β]` is the interval
-length times `|sinc (π (β - α) w)|`. -/
+/-- The modulus of the Fourier transform of the indicator of $`[\alpha, \beta]` is the interval
+length times $`|\operatorname{sinc}(\pi (\beta - \alpha) w)|`. -/
 theorem norm_fourier_indicator_Icc_one {α β : ℝ} (hαβ : α ≤ β) (w : ℝ) :
     ‖𝓕 ((Icc α β).indicator (1 : ℝ → ℂ)) w‖ = (β - α) * |Real.sinc (π * (β - α) * w)| := by
   rw [fourier_indicator_Icc_one hαβ, ← Complex.ofReal_sub, ← Complex.ofReal_neg]
@@ -178,8 +184,8 @@ theorem norm_fourier_indicator_Icc_one {α β : ℝ} (hαβ : α ≤ β) (w : �
 
 end TauCeti
 
-/-- On the frequency band `2π |t| r ≤ 1/2`, the Fourier transform of the indicator of
-`(-r, r]` has modulus at least `r`. -/
+/-- On the frequency band $`2\pi |t| r \le 1/2`, the Fourier transform of the indicator of
+$`(-r, r]` has modulus at least {lean}`r`. -/
 theorem Real.le_norm_fourier_indicator_Ioc {r t : ℝ}
     (ht : 2 * Real.pi * |t| * r ≤ 1 / 2) :
     r ≤ ‖𝓕 ((Set.Ioc (-r) r).indicator (fun _ ↦ (1 : ℂ))) t‖ := by

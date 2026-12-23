@@ -19,80 +19,94 @@ import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
 import Mathlib.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier series of smooth functions on the torus
 
-A function `f` on the unit torus `UnitAddTorus d = (ℝ / ℤ)^d` is read through its lift
-`x ↦ f (fun i ↦ (x i : UnitAddCircle))`, a `ℤ^d`-periodic function on `d → ℝ`. This file proves
-that differentiating the lift multiplies the Fourier coefficients by the corresponding symbol, and
-deduces that the Fourier coefficients of a `C^k` function decay like `‖n‖^(-k)`, with the constant
-given by the sup norm of the `k`-th derivative. For `k` larger than the dimension `card d` the
+A function $`f` on the unit torus $`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` is
+read through its lift $`x \mapsto f(i \mapsto (x(i) : \operatorname{UnitAddCircle}))`, a
+$`\mathbb{Z}^d`-periodic function on $`d \to \mathbb{R}`. This file proves that differentiating the
+lift multiplies the Fourier coefficients by the corresponding symbol, and deduces that the Fourier
+coefficients of a $`C^k` function decay like $`\|n\|^{-k}`, with the constant given by the sup norm
+of the $`k`-th derivative. For $`k` larger than the dimension $`\operatorname{card} d` the
 coefficients are therefore absolutely summable, and the Fourier series converges to the function
-uniformly, together with its termwise derivatives of order `j` when the lift is `C^(j + k)`.
+uniformly, together with its termwise derivatives of order $`j` when the lift is $`C^{j + k}`.
 
-The derivative formula comes from translation. Translating `f` by `v` multiplies its `n`-th
-coefficient by the character `mFourier n v` (`mFourierCoeff_comp_add`). Differentiating this along
-the line `t ↦ t • w`, under the integral on the left and explicitly on the right, gives the
-coefficient of the directional derivative of `f` along `w`
-(`mFourierCoeff_eq_smul_of_hasDerivAt`):
+The derivative formula comes from translation. Translating $`f` by $`v` multiplies its $`n`-th
+coefficient by the character $`\operatorname{mFourier}(n, v)`
+({forward (full := UnitAddTorus.mFourierCoeff_comp_add)}`mFourierCoeff_comp_add`). Differentiating
+this along the line $`t \mapsto t \cdot w`, under the integral on the left and explicitly on the
+right, gives the coefficient of the directional derivative of $`f` along $`w`
+({forward (full := TauCeti.UnitAddTorus.mFourierCoeff_eq_smul_of_hasDerivAt)}`mFourierCoeff_eq_smul_of_hasDerivAt`):
 
-`mFourierCoeff g n = (2πi ∑ i, n i * w i) • mFourierCoeff f n`.
+$`\operatorname{mFourierCoeff}(g, n) = \left(2\pi i \sum_i n(i) \, w(i)\right) \cdot \operatorname{mFourierCoeff}(f, n)`.
 
 No integration by parts over a fundamental domain is needed. Iterating along the directions
-`v 0, …, v (k - 1)` identifies the coefficients of the function whose lift is
-`x ↦ iteratedFDeriv ℝ k F x v` (`mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`). Taking all
-directions equal to a coordinate vector of maximal `|n i|`, the coefficient bound
-`‖mFourierCoeff g n‖ ≤ sup ‖g‖` gives the decay estimate
-`(2π ‖n‖) ^ k * ‖mFourierCoeff f n‖ ≤ M` whenever `M` bounds `‖iteratedFDeriv ℝ k F‖`
-(`pow_mul_norm_mFourierCoeff_le`). Here `‖n‖` is the sup norm on `d → ℤ`.
+$`v 0, \ldots, v (k - 1)` identifies the coefficients of the function whose lift is
+$`x \mapsto \operatorname{iteratedFDeriv}(\mathbb{R}, k, F, x, v)`
+({forward (full := TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv)}`mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`).
+Taking all directions equal to a coordinate vector of maximal $`|n(i)|`, the coefficient bound
+$`\|\operatorname{mFourierCoeff}(g, n)\| \le \sup \|g\|` gives the decay estimate
+$`(2\pi \|n\|)^k \cdot \|\operatorname{mFourierCoeff}(f, n)\| \le M` whenever $`M` bounds
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, k, F)\|`
+({forward (full := TauCeti.UnitAddTorus.pow_mul_norm_mFourierCoeff_le)}`pow_mul_norm_mFourierCoeff_le`).
+Here $`\|n\|` is the sup norm on $`d \to \mathbb{Z}`.
 
-The `k`-th derivative of the lift of a mode `mFourier n` is bounded by `(2π ∑ i, |n i|) ^ k`
-(`norm_iteratedFDeriv_mFourier_coe_le`, in `TauCeti.Analysis.Fourier.Monomial`). Against the
-decay estimate this makes the Fourier series of a `C^K` function differentiable termwise `k` times
-when `K > card d + k` (`iteratedFDeriv_eq_tsum_mFourier`), and its partial sums converge to the
-function in every `C^k` norm (`tendstoUniformly_iteratedFDeriv_sum_mFourier`).
+The $`k`-th derivative of the lift of a mode $`\operatorname{mFourier}(n)` is bounded by
+$`\left(2\pi \sum_i |n(i)|\right)^k`
+({name (full := TauCeti.UnitAddTorus.norm_iteratedFDeriv_mFourier_coe_le)}`norm_iteratedFDeriv_mFourier_coe_le`,
+in {module}`TauCeti.Analysis.Fourier.Monomial`). Against the decay estimate this makes the Fourier
+series of a $`C^K` function differentiable termwise $`k` times when $`K > \operatorname{card} d + k`
+({forward (full := TauCeti.UnitAddTorus.iteratedFDeriv_eq_tsum_mFourier)}`iteratedFDeriv_eq_tsum_mFourier`),
+and its partial sums converge to the function in every $`C^k` norm
+({forward (full := TauCeti.UnitAddTorus.tendstoUniformly_iteratedFDeriv_sum_mFourier)}`tendstoUniformly_iteratedFDeriv_sum_mFourier`).
 
-A smooth function `g` on `d → ℝ` supported in the open unit cube `‖x‖ < 1 / 2` (sup norm) agrees
-there with its periodic extension `x ↦ ∑ᶠ m, g (x + m)`, which is the lift of a function on the
-torus with smooth lift. Hence `g` is the limit, in every `C^k` norm on the cube, of trigonometric
-polynomials `∑ n ∈ s, c n exp (2πi ∑ i, n i x i)`
-(`exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp`). This expands test functions on a compact
-coordinate box in Fourier modes, as in the Fourier-series proof that tensor products of test
-functions are dense, the uniqueness part of the Schwartz kernel theorem.
+A smooth function $`g` on $`d \to \mathbb{R}` supported in the open unit cube $`\|x\| < 1 / 2` (sup
+norm) agrees there with its periodic extension $`x \mapsto \sum_m g(x + m)`, which is the lift of a
+function on the torus with smooth lift. Hence $`g` is the limit, in every $`C^k` norm on the cube,
+of trigonometric polynomials $`\sum_{n \in s} c(n) \exp\left(2\pi i \sum_i n(i) \, x(i)\right)`
+({forward (full := TauCeti.UnitAddTorus.exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp)}`exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp`).
+This expands test functions on a compact coordinate box in Fourier modes, as in the Fourier-series
+proof that tensor products of test functions are dense, the uniqueness part of the Schwartz kernel
+theorem.
 
 ## Main results
 
-* `UnitAddTorus.mFourierCoeff_comp_add`: the coefficients of a translate.
-* `TauCeti.UnitAddTorus.mFourierCoeff_eq_smul_of_hasDerivAt`: the coefficients of a directional
-  derivative.
-* `TauCeti.UnitAddTorus.exists_continuous_comp_coe_eq_iteratedFDeriv` and
-  `TauCeti.UnitAddTorus.exists_forall_norm_iteratedFDeriv_le`: a continuous iterated derivative of
-  the lift descends to a continuous function on the torus, and is bounded.
-* `TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`: the coefficients of an
-  iterated derivative of a `C^k` function.
-* `TauCeti.UnitAddTorus.pow_mul_norm_mFourierCoeff_le`: the decay estimate in terms of a bound for
-  the `k`-th derivative.
-* `TauCeti.UnitAddTorus.exists_pow_mul_norm_mFourierCoeff_le`: `‖n‖ ^ k * ‖mFourierCoeff f n‖` is
-  bounded for a `C^k` function.
-* `TauCeti.UnitAddTorus.summable_norm_mFourierCoeff`: the coefficients of a `C^k` function are
-  absolutely summable when `k` exceeds the dimension.
-* `TauCeti.UnitAddTorus.hasSum_mFourier_series_of_contDiff`: the Fourier series of such a function
-  converges to it uniformly.
-* `TauCeti.UnitAddTorus.hasSum_mFourier_series_of_iteratedFDeriv`: so do its termwise derivatives.
-* `TauCeti.UnitAddTorus.summable_pow_mul_norm_mFourierCoeff`: `∑ n, ‖n‖ ^ j ‖mFourierCoeff f n‖`
-  converges for a `C^k` function when `k` exceeds `card d + j`.
-* `TauCeti.UnitAddTorus.iteratedFDeriv_eq_tsum_mFourier`: termwise differentiation of the Fourier
-  series in the multilinear norm.
-* `TauCeti.UnitAddTorus.tendstoUniformly_iteratedFDeriv_sum_mFourier`: the partial sums of the
-  Fourier series converge in every `C^k` norm.
-* `TauCeti.UnitAddTorus.exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp`: a smooth function
-  supported in the open unit cube is a `C^k` limit of trigonometric polynomials on the cube, for
-  every `k`.
+* {forward}`UnitAddTorus.mFourierCoeff_comp_add`: the coefficients of a translate.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_eq_smul_of_hasDerivAt`: the coefficients of a
+  directional derivative.
+* {forward}`TauCeti.UnitAddTorus.exists_continuous_comp_coe_eq_iteratedFDeriv` and
+  {forward}`TauCeti.UnitAddTorus.exists_forall_norm_iteratedFDeriv_le`: a continuous iterated
+  derivative of the lift descends to a continuous function on the torus, and is bounded.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`: the coefficients of
+  an iterated derivative of a $`C^k` function.
+* {forward}`TauCeti.UnitAddTorus.pow_mul_norm_mFourierCoeff_le`: the decay estimate in terms of a
+  bound for the $`k`-th derivative.
+* {forward}`TauCeti.UnitAddTorus.exists_pow_mul_norm_mFourierCoeff_le`:
+  $`\|n\|^k \cdot \|\operatorname{mFourierCoeff}(f, n)\|` is bounded for a $`C^k` function.
+* {forward}`TauCeti.UnitAddTorus.summable_norm_mFourierCoeff`: the coefficients of a $`C^k` function
+  are absolutely summable when $`k` exceeds the dimension.
+* {forward}`TauCeti.UnitAddTorus.hasSum_mFourier_series_of_contDiff`: the Fourier series of such a
+  function converges to it uniformly.
+* {forward}`TauCeti.UnitAddTorus.hasSum_mFourier_series_of_iteratedFDeriv`: so do its termwise
+  derivatives.
+* {forward}`TauCeti.UnitAddTorus.summable_pow_mul_norm_mFourierCoeff`:
+  $`\sum_n \|n\|^j \, \|\operatorname{mFourierCoeff}(f, n)\|` converges for a $`C^k` function when
+  $`k` exceeds $`\operatorname{card} d + j`.
+* {forward}`TauCeti.UnitAddTorus.iteratedFDeriv_eq_tsum_mFourier`: termwise differentiation of the
+  Fourier series in the multilinear norm.
+* {forward}`TauCeti.UnitAddTorus.tendstoUniformly_iteratedFDeriv_sum_mFourier`: the partial sums of
+  the Fourier series converge in every $`C^k` norm.
+* {forward}`TauCeti.UnitAddTorus.exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp`: a smooth
+  function supported in the open unit cube is a $`C^k` limit of trigonometric polynomials on the
+  cube, for every $`k`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, third edition, Graduate Texts in Mathematics 249,
+* L. Grafakos, _Classical Fourier Analysis_, third edition, Graduate Texts in Mathematics 249,
   Springer, 2014, Section 3.2 (decay of the Fourier coefficients of smooth functions on the torus).
 -/
 
@@ -111,9 +125,9 @@ open _root_.UnitAddTorus
 
 variable {d : Type*}
 
-/-! ### The quotient map `(d → ℝ) → UnitAddTorus d` -/
+/-! ### The quotient map {forward_lean}`(d → ℝ) → UnitAddTorus d` -/
 
-/-- The quotient map from `d → ℝ` onto the unit torus. -/
+/-- The quotient map from $`d \to \mathbb{R}` onto the unit torus. -/
 private def toTorus (x : d → ℝ) : UnitAddTorus d := fun i ↦ (x i : UnitAddCircle)
 
 private theorem toTorus_apply (x : d → ℝ) (i : d) : toTorus x i = (x i : UnitAddCircle) := rfl
@@ -135,8 +149,8 @@ namespace UnitAddTorus
 
 variable {d : Type*} {E : Type*} [NormedAddCommGroup E] [Fintype d] [NormedSpace ℂ E]
 
-/-- **Fourier coefficients of a translate.** Translating a function by `v` multiplies its `n`-th
-Fourier coefficient by `mFourier n v`. -/
+/-- *Fourier coefficients of a translate.* Translating a function by {lean}`v` multiplies its
+{lean}`n`-th Fourier coefficient by {lean}`mFourier n v`. -/
 theorem mFourierCoeff_comp_add (f : UnitAddTorus d → E) (v : UnitAddTorus d) (n : d → ℤ) :
     mFourierCoeff (fun z ↦ f (z + v)) n = mFourier n v • mFourierCoeff f n := by
   simp only [TauCeti.UnitAddTorus.mFourierCoeff_eq_integral_volume, ← integral_smul]
@@ -153,7 +167,7 @@ open _root_.UnitAddTorus
 
 variable {d : Type*} {E : Type*} [NormedAddCommGroup E] [Fintype d] [NormedSpace ℂ E]
 
-/-- The Fourier coefficients of `f` are bounded by any bound for `f`. -/
+/-- The Fourier coefficients of {lean}`f` are bounded by any bound for {lean}`f`. -/
 theorem norm_mFourierCoeff_le {f : UnitAddTorus d → E} {M : ℝ} (hM : ∀ z, ‖f z‖ ≤ M)
     (n : d → ℤ) : ‖mFourierCoeff f n‖ ≤ M := by
   rw [mFourierCoeff_eq_integral_volume]
@@ -164,9 +178,9 @@ theorem norm_mFourierCoeff_le {f : UnitAddTorus d → E} {M : ℝ} (hM : ∀ z, 
 
 /-! ### Derivatives and the Fourier coefficients -/
 
-/-- **Fourier coefficients of a directional derivative.** If `g` is the derivative of `f` along
-the direction `w : d → ℝ`, then the `n`-th Fourier coefficient of `g` is that of `f` multiplied by
-`2πi ∑ i, n i * w i`. -/
+/-- *Fourier coefficients of a directional derivative.* If {lean}`g` is the derivative of {lean}`f`
+along the direction $`w : d \to \mathbb{R}`, then the {lean}`n`-th Fourier coefficient of {lean}`g`
+is that of {lean}`f` multiplied by $`2\pi i \sum_i n(i) \, w(i)`. -/
 theorem mFourierCoeff_eq_smul_of_hasDerivAt {f g : UnitAddTorus d → E}
     {w : d → ℝ} (hf : Continuous f) (hg : Continuous g)
     (hfg : ∀ z, HasDerivAt (fun t : ℝ ↦ f (z + fun i ↦ ((t * w i : ℝ) : UnitAddCircle))) (g z) 0)
@@ -225,8 +239,8 @@ section Lift
 
 variable (f : UnitAddTorus d → E)
 
-/-- If the `j`-th derivative of the lift of a function `f` on the torus is continuous, then its
-values on fixed directions `v` descend to a continuous function on the torus. -/
+/-- If the {lean}`j`-th derivative of the lift of a function {lean}`f` on the torus is continuous,
+then its values on fixed directions {lean}`v` descend to a continuous function on the torus. -/
 theorem exists_continuous_comp_coe_eq_iteratedFDeriv {j : ℕ}
     (hc : Continuous (iteratedFDeriv ℝ j fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)))
     (v : Fin j → d → ℝ) :
@@ -235,8 +249,8 @@ theorem exists_continuous_comp_coe_eq_iteratedFDeriv {j : ℕ}
   exists_continuous_comp_coe_eq ((continuous_eval_const v).comp hc)
     fun m x ↦ by simp only [((periodic_comp_coe f m).iteratedFDeriv j) x]
 
-/-- If the `j`-th derivative of the lift of a function `f` on the torus is continuous, then it is
-bounded. -/
+/-- If the {lean}`j`-th derivative of the lift of a function {lean}`f` on the torus is continuous,
+then it is bounded. -/
 theorem exists_forall_norm_iteratedFDeriv_le {j : ℕ}
     (hc : Continuous (iteratedFDeriv ℝ j fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))) :
     ∃ M, ∀ x, ‖iteratedFDeriv ℝ j (fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) x‖ ≤ M := by
@@ -248,10 +262,11 @@ theorem exists_forall_norm_iteratedFDeriv_le {j : ℕ}
 
 end Lift
 
-/-- **Fourier coefficients of an iterated derivative.** Let `f` be a function on the torus whose
-lift `F` to `d → ℝ` is `C^k`, and let `g` be the function on the torus whose lift is the `k`-th
-derivative of `F` in the directions `v 0, …, v (k - 1)`. Then the `n`-th Fourier coefficient of
-`g` is that of `f` multiplied by `∏ l, 2πi ∑ i, n i * v l i`. -/
+/-- *Fourier coefficients of an iterated derivative.* Let {lean}`f` be a function on the torus whose
+lift $`F` to $`d \to \mathbb{R}` is $`C^k`, and let {lean}`g` be the function on the torus whose
+lift is the {lean}`k`-th derivative of $`F` in the directions $`v 0, \ldots, v (k - 1)`. Then the
+{lean}`n`-th Fourier coefficient of {lean}`g` is that of {lean}`f` multiplied by
+$`\prod_l 2\pi i \sum_i n(i) \, v(l, i)`. -/
 theorem mFourierCoeff_eq_prod_smul_of_iteratedFDeriv {f g : UnitAddTorus d → E}
     {k : ℕ} (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))
     (v : Fin k → d → ℝ)
@@ -297,9 +312,11 @@ theorem mFourierCoeff_eq_prod_smul_of_iteratedFDeriv {f g : UnitAddTorus d → E
 
 /-! ### Decay of the Fourier coefficients -/
 
-/-- **Decay of the Fourier coefficients of a `C^k` function on the torus.** If the lift of `f` to
-`d → ℝ` is `C^k` and its `k`-th derivative is bounded by `M`, then
-`(2π ‖n‖) ^ k * ‖mFourierCoeff f n‖ ≤ M`, where `‖n‖` is the sup norm of `n : d → ℤ`. -/
+/-- *Decay of the Fourier coefficients of a $`C^k` function on the torus.* If the lift of {lean}`f`
+to $`d \to \mathbb{R}` is $`C^k` and its {lean}`k`-th derivative is bounded by {lean}`M`, then
+$`(2\pi \|n\|)^k \cdot \|\operatorname{mFourierCoeff}(f, n)\| \le M`, where $`\|n\|` is the sup norm
+of $`n : d \to \mathbb{Z}`.
+-/
 theorem pow_mul_norm_mFourierCoeff_le {f : UnitAddTorus d → E} {k : ℕ}
     (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) {M : ℝ}
     (hM : ∀ x, ‖iteratedFDeriv ℝ k (fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) x‖ ≤ M)
@@ -339,7 +356,8 @@ theorem pow_mul_norm_mFourierCoeff_le {f : UnitAddTorus d → E} {k : ℕ}
   convert h using 2
   simp [hni, abs_of_pos Real.pi_pos]
 
-/-- If the lift of `f` to `d → ℝ` is `C^k`, then `‖n‖ ^ k * ‖mFourierCoeff f n‖` is bounded. -/
+/-- If the lift of {lean}`f` to $`d \to \mathbb{R}` is $`C^k`, then
+$`\|n\|^k \cdot \|\operatorname{mFourierCoeff}(f, n)\|` is bounded. -/
 theorem exists_pow_mul_norm_mFourierCoeff_le {f : UnitAddTorus d → E} {k : ℕ}
     (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) :
     ∃ C, ∀ n : d → ℤ, ‖n‖ ^ k * ‖mFourierCoeff f n‖ ≤ C := by
@@ -348,8 +366,9 @@ theorem exists_pow_mul_norm_mFourierCoeff_le {f : UnitAddTorus d → E} {k : ℕ
   rw [le_div_iff₀ (by positivity), mul_right_comm, ← mul_pow, mul_comm _ (2 * π)]
   exact pow_mul_norm_mFourierCoeff_le hf hM n
 
-/-- If the lift of `f` to `d → ℝ` is `C^k` for some `k` exceeding `card d + j`, then
-`∑ n, ‖n‖ ^ j * ‖mFourierCoeff f n‖ < ∞`. -/
+/-- If the lift of {lean}`f` to $`d \to \mathbb{R}` is $`C^k` for some {lean}`k` exceeding
+$`\operatorname{card} d + j`, then
+$`\sum_n \|n\|^j \cdot \|\operatorname{mFourierCoeff}(f, n)\| < \infty`. -/
 theorem summable_pow_mul_norm_mFourierCoeff {f : UnitAddTorus d → E} {j k : ℕ}
     (hk : Fintype.card d + j < k)
     (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) :
@@ -368,27 +387,29 @@ theorem summable_pow_mul_norm_mFourierCoeff {f : UnitAddTorus d → E} {j k : �
     _ ≤ ‖n‖ ^ j * C := mul_le_mul_of_nonneg_left (hC n) (by positivity)
     _ = C * ‖n‖ ^ j := mul_comm _ _
 
-/-- **Absolute convergence of the Fourier coefficients.** If the lift of `f` to `d → ℝ` is `C^k`
-for some `k` exceeding the dimension `d`, then `∑ n, ‖mFourierCoeff f n‖ < ∞`. -/
+/-- *Absolute convergence of the Fourier coefficients.* If the lift of {lean}`f` to
+$`d \to \mathbb{R}` is $`C^k` for some {lean}`k` exceeding the dimension {lean}`d`, then
+$`\sum_n \|\operatorname{mFourierCoeff}(f, n)\| < \infty`. -/
 theorem summable_norm_mFourierCoeff {f : UnitAddTorus d → E} {k : ℕ}
     (hk : Fintype.card d < k)
     (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) :
     Summable fun n ↦ ‖mFourierCoeff f n‖ := by
   simpa using summable_pow_mul_norm_mFourierCoeff (j := 0) (by omega) hf
 
-/-- **Uniform convergence of the Fourier series.** If the lift of a continuous function `f` on the
-torus to `d → ℝ` is `C^k` for some `k` exceeding the dimension `d`, then its Fourier series
-converges to `f` absolutely and uniformly. -/
+/-- *Uniform convergence of the Fourier series.* If the lift of a continuous function {lean}`f` on
+the torus to $`d \to \mathbb{R}` is $`C^k` for some {lean}`k` exceeding the dimension {lean}`d`,
+then its Fourier series converges to {lean}`f` absolutely and uniformly. -/
 theorem hasSum_mFourier_series_of_contDiff {f : C(UnitAddTorus d, ℂ)} {k : ℕ}
     (hk : Fintype.card d < k)
     (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) :
     HasSum (fun n ↦ mFourierCoeff f n • mFourier n) f :=
   hasSum_mFourier_series_of_summable (summable_norm_mFourierCoeff hk hf).of_norm
 
-/-- **Termwise differentiation of the Fourier series.** If the lift `F` of a continuous function
-`f` on the torus is `C^(j + k)` for some `k` exceeding the dimension `d`, then the Fourier series
-differentiated termwise `j` times in the directions `v 0, …, v (j - 1)` converges absolutely and
-uniformly to the function `g` on the torus whose lift is the corresponding derivative of `F`. -/
+/-- *Termwise differentiation of the Fourier series.* If the lift $`F` of a continuous function
+{lean}`f` on the torus is $`C^{j + k}` for some {lean}`k` exceeding the dimension {lean}`d`, then
+the Fourier series differentiated termwise {lean}`j` times in the directions
+$`v 0, \ldots, v (j - 1)` converges absolutely and uniformly to the function {lean}`g` on the torus
+whose lift is the corresponding derivative of $`F`. -/
 theorem hasSum_mFourier_series_of_iteratedFDeriv {f g : C(UnitAddTorus d, ℂ)} {j k : ℕ}
     (hk : Fintype.card d < k)
     (hf : ContDiff ℝ (j + k) fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))
@@ -405,10 +426,11 @@ theorem hasSum_mFourier_series_of_iteratedFDeriv {f g : C(UnitAddTorus d, ℂ)} 
     smul_eq_mul] using hasSum_mFourier_series_of_contDiff hk hgk
 
 
-/-! ### Convergence of the Fourier series in every `C^k` norm -/
+/-! ### Convergence of the Fourier series in every $`C^k` norm -/
 
-/-- A multiple `c • mFourier n` of a Fourier mode, read on `d → ℝ`, has `j`-th derivative bounded
-by `‖c‖ (2π card d) ^ j ‖n‖ ^ j`, where `‖n‖` is the sup norm. -/
+/-- A multiple {lean}`c • mFourier n` of a Fourier mode, read on $`d \to \mathbb{R}`, has
+{lean}`j`-th derivative bounded by $`\|c\| (2\pi \operatorname{card} d)^j \|n\|^j`, where $`\|n\|`
+is the sup norm. -/
 private theorem norm_iteratedFDeriv_smul_mFourier_coe_le (c : ℂ) (n : d → ℤ) (j : ℕ)
     (x : d → ℝ) :
     ‖iteratedFDeriv ℝ j (fun y : d → ℝ ↦ c • mFourier n fun i ↦ (y i : UnitAddCircle)) x‖ ≤
@@ -424,9 +446,10 @@ private theorem norm_iteratedFDeriv_smul_mFourier_coe_le (c : ℂ) (n : d → �
     (norm_nonneg _)
   exact pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left hsum_abs (by positivity)) j
 
-/-- **Termwise differentiation of the Fourier series.** If the lift of `f` to `d → ℝ` is `C^K` for
-some `K` exceeding `card d + k`, then its `k`-th derivative is the sum of the `k`-th derivatives
-of the terms `mFourierCoeff f n • mFourier n` of its Fourier series. -/
+/-- *Termwise differentiation of the Fourier series.* If the lift of {lean}`f` to
+$`d \to \mathbb{R}` is $`C^K` for some {lean}`K` exceeding $`\operatorname{card} d + k`, then its
+{lean}`k`-th derivative is the sum of the {lean}`k`-th derivatives of the terms
+$`\operatorname{mFourierCoeff}(f, n) \cdot \operatorname{mFourier}(n)` of its Fourier series. -/
 theorem iteratedFDeriv_eq_tsum_mFourier {f : UnitAddTorus d → ℂ} {k K : ℕ}
     (hK : Fintype.card d + k < K)
     (hf : ContDiff ℝ K fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) (x : d → ℝ) :
@@ -449,10 +472,12 @@ theorem iteratedFDeriv_eq_tsum_mFourier {f : UnitAddTorus d → ℂ} {k K : ℕ}
     ((2 * π * Fintype.card d) ^ j)).congr fun n ↦ ?_
   ring
 
-/-- **Convergence of the Fourier series in `C^k`.** If the lift of `f` to `d → ℝ` is `C^K` for
-some `K` exceeding `card d + k`, then the `k`-th derivatives of the partial sums
-`∑ n ∈ s, mFourierCoeff f n • mFourier n` of its Fourier series, read on `d → ℝ`, converge
-uniformly to the `k`-th derivative of the lift as the finite set `s` of frequencies grows. -/
+/-- *Convergence of the Fourier series in $`C^k`.* If the lift of {lean}`f` to $`d \to \mathbb{R}`
+is $`C^K` for some {lean}`K` exceeding $`\operatorname{card} d + k`, then the {lean}`k`-th
+derivatives of the partial sums
+$`\sum_{n \in s} \operatorname{mFourierCoeff}(f, n) \cdot \operatorname{mFourier}(n)` of its Fourier
+series, read on $`d \to \mathbb{R}`, converge uniformly to the {lean}`k`-th derivative of the lift
+as the finite set $`s` of frequencies grows. -/
 theorem tendstoUniformly_iteratedFDeriv_sum_mFourier {f : UnitAddTorus d → ℂ} {k K : ℕ}
     (hK : Fintype.card d + k < K)
     (hf : ContDiff ℝ K fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) :
@@ -480,7 +505,8 @@ theorem tendstoUniformly_iteratedFDeriv_sum_mFourier {f : UnitAddTorus d → ℂ
 
 /-! ### Trigonometric approximation on the open unit cube -/
 
-/-- The periodic extension `x ↦ ∑ᶠ m, g (x + m)` of a function `g` on `d → ℝ`. -/
+/-- The periodic extension $`x \mapsto \sum_m g(x + m)` of a function {lean}`g` on
+$`d \to \mathbb{R}`. -/
 private def periodize (g : (d → ℝ) → ℂ) (x : d → ℝ) : ℂ :=
   ∑ᶠ m : d → ℤ, g (x + fun i ↦ (m i : ℝ))
 
@@ -565,12 +591,13 @@ private theorem periodize_eq_of_mem_ball (hg : Function.support g ⊆ Metric.bal
         _ ≤ |x i + m i| + |x i| := abs_sub _ _
     linarith
 
-/-- **Trigonometric approximation in `C^∞` on the open unit cube.** A smooth function `g` on
-`d → ℝ` supported in the open unit cube `‖x‖ < 1 / 2` (sup norm) is approximated in every `C^k`
-norm on that cube by trigonometric polynomials: there are coefficients `c n` (the Fourier
-coefficients of the periodic extension of `g`) such that for every `k`, the `k`-th derivatives of
-`∑ n ∈ s, c n exp (2πi ∑ i, n i x i)` converge to that of `g`, uniformly on the cube, as the
-finite set `s` of frequencies grows. -/
+/-- *Trigonometric approximation in $`C^{\infty}` on the open unit cube.* A smooth function
+{lean}`g` on $`d \to \mathbb{R}` supported in the open unit cube $`\|x\| < 1 / 2` (sup norm) is
+approximated in every $`C^k` norm on that cube by trigonometric polynomials: there are coefficients
+$`c(n)` (the Fourier coefficients of the periodic extension of {lean}`g`) such that for every $`k`,
+the $`k`-th derivatives of $`\sum_{n \in s} c(n) \exp\left(2\pi i \sum_i n(i) \, x(i)\right)`
+converge to that of {lean}`g`, uniformly on the cube, as the finite set $`s` of frequencies grows.
+-/
 theorem exists_tendstoUniformlyOn_iteratedFDeriv_sum_cexp
     (hg : ContDiff ℝ ∞ g) (hsupp : Function.support g ⊆ Metric.ball 0 (1 / 2)) :
     ∃ c : (d → ℤ) → ℂ, ∀ k : ℕ, TendstoUniformlyOn

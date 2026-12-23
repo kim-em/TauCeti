@@ -13,6 +13,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Averaging Haar shifts over random dyadic grids
 
@@ -28,7 +30,7 @@ All identities hold at every point for locally integrable Banach-valued inputs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (averaging translated dyadic shifts).
 -/
 
@@ -41,8 +43,8 @@ namespace TauCeti
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- For `r > 0`, the generation at length `2 ^ j * r` on the dyadic grid with offsets
-`r * randomDyadicOffset ω j`. Each Haar coefficient is divided by the cell length. -/
+/-- For $`r > 0`, the generation at length $`2^j \cdot r` on the dyadic grid with offsets
+{lean}`r * randomDyadicOffset ω j`. Each Haar coefficient is divided by the cell length. -/
 def randomHaarShiftGeneration (k : ℝ → ℝ) (f : ℝ → X) (r : ℝ) (j : ℤ)
     (ω : ℤ → Fin 2) (x : ℝ) : X :=
   haarShiftGeneration k (fun y ↦ f (((2 : ℝ) ^ j * r) * y))
@@ -70,8 +72,8 @@ theorem randomHaarShiftGeneration_zero_right (k : ℝ → ℝ) (r : ℝ) (j : �
     simp only [Pi.zero_apply]
   rw [randomHaarShiftGeneration_def, hz, haarShiftGeneration_zero_right]
 
-/-- The spatial formula on cells of length `2 ^ j * r` with physical offset
-`r * randomDyadicOffset ω j`. -/
+/-- The spatial formula on cells of length $`2^j \cdot r` with physical offset
+{lean}`r * randomDyadicOffset ω j`. -/
 theorem randomHaarShiftGeneration_eq_tsum (k : ℝ → ℝ) (f : ℝ → X) {r : ℝ}
     (hr : 0 < r) (j : ℤ) (ω : ℤ → Fin 2) (x : ℝ) :
     randomHaarShiftGeneration k f r j ω x =
@@ -162,7 +164,7 @@ theorem integral_sum_randomHaarShiftGeneration {k : ℝ → ℝ} {f : ℝ → X}
 
 /-- Averaging a uniformly bounded finite sum of random-grid Haar shifts yields the same
 bound for the corresponding weighted sum of dyadic convolutions. The exponent is arbitrary
-in `1 ≤ p < ∞`, as are the Banach fibre, finite scales and real or complex coefficients. -/
+in $`1 \le p < \infty`, as are the Banach fibre, finite scales and real or complex coefficients. -/
 theorem eLpNorm_sum_dyadic_convolution_le_of_randomHaarShiftGeneration_bound
     {k : ℝ → ℝ} {f : ℝ → X} {M r : ℝ} {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hp_top : p ≠ ∞) (hr : 0 < r) (hk : Measurable k)

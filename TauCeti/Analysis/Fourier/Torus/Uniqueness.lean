@@ -10,38 +10,43 @@ import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.MeasureTheory.Function.AEEqOfIntegral.Continuous
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Fourier coefficients on the torus
 
-On the unit torus `UnitAddTorus d = (ℝ / ℤ)^d` with its volume, the product of the Haar
-probability measures of the circle factors, an integrable function `f` with values in a complex
-Banach space is determined up to almost everywhere equality by its Fourier coefficients
-`mFourierCoeff f n = ∫ e_{-n} • f`.
+On the unit torus $`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` with its volume,
+the product of the Haar probability measures of the circle factors, an integrable function $`f` with
+values in a complex Banach space is determined up to almost everywhere equality by its Fourier
+coefficients $`\operatorname{mFourierCoeff}(f, n) = \int e_{-n} \cdot f`.
 
-If all Fourier coefficients of `f` vanish, integration against `f` vanishes on the monomials
-`mFourier n`, hence on every continuous function, because their span is uniformly dense
-(`UnitAddTorus.span_mFourier_closure_eq_top` and
-`MeasureTheory.Integrable.integral_smul_eq_zero_of_span_closure_eq_top`). This forces `f = 0`
-almost everywhere (`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero`). This is
-the multivariate form of `MeasureTheory.Integrable.ae_eq_zero_of_forall_fourierCoeff_eq_zero`. In
-particular an integrable function whose Fourier coefficients vanish outside a finite set `s` is
-almost everywhere the trigonometric polynomial `∑ n ∈ s, mFourier n • mFourierCoeff f n`.
+If all Fourier coefficients of $`f` vanish, integration against $`f` vanishes on the monomials
+$`\operatorname{mFourier}(n)`, hence on every continuous function, because their span is uniformly
+dense ({name}`UnitAddTorus.span_mFourier_closure_eq_top` and
+{name}`MeasureTheory.Integrable.integral_smul_eq_zero_of_span_closure_eq_top`). This forces $`f = 0`
+almost everywhere ({name}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero`).
+This is the multivariate form of
+{name (scope := "TauCeti.Analysis.Fourier.Uniqueness")}`MeasureTheory.Integrable.ae_eq_zero_of_forall_fourierCoeff_eq_zero`.
+In particular an integrable function whose Fourier coefficients vanish outside a finite set $`s` is
+almost everywhere the trigonometric polynomial
+$`\sum_{n \in s} \operatorname{mFourier}(n) \cdot \operatorname{mFourierCoeff}(f, n)`.
 
 ## Main declarations
 
-* `MeasureTheory.Integrable.ae_eq_zero_of_forall_mFourierCoeff_eq_zero`: uniqueness of Fourier
-  coefficients for integrable functions.
-* `MeasureTheory.Integrable.ae_eq_of_forall_mFourierCoeff_eq`: integrable functions with the same
-  Fourier coefficients agree almost everywhere.
-* `MeasureTheory.Integrable.ae_eq_sum_mFourier_smul_mFourierCoeff`: an integrable function with
-  finitely many nonzero Fourier coefficients agrees almost everywhere with a trigonometric
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_mFourierCoeff_eq_zero`: uniqueness of
+  Fourier coefficients for integrable functions.
+* {forward}`MeasureTheory.Integrable.ae_eq_of_forall_mFourierCoeff_eq`: integrable functions with
+  the same Fourier coefficients agree almost everywhere.
+* {forward}`MeasureTheory.Integrable.ae_eq_sum_mFourier_smul_mFourierCoeff`: an integrable function
+  with finitely many nonzero Fourier coefficients agrees almost everywhere with a trigonometric
   polynomial.
-* `Continuous.eq_of_mFourierCoeff_eq`: continuous functions with the same Fourier coefficients
-  are equal.
-* `TauCeti.UnitAddTorus.coeFn_ae_eq_sum_mFourier_smul_mFourierCoeff`: the same for elements of
-  `L²(𝕋ᵈ)` taken for the product of the Haar probability measures, the space of Mathlib's
-  `UnitAddTorus.mFourierBasis`.
+* {forward}`Continuous.eq_of_mFourierCoeff_eq`: continuous functions with the same Fourier
+  coefficients are equal.
+* {forward}`TauCeti.UnitAddTorus.coeFn_ae_eq_sum_mFourier_smul_mFourierCoeff`: the same for elements
+  of $`L^2(\mathbb{T}^d)` taken for the product of the Haar probability measures, the space of
+  Mathlib's {name}`UnitAddTorus.mFourierBasis`.
 -/
 
 public section
@@ -55,7 +60,7 @@ namespace MeasureTheory
 
 open TauCeti.UnitAddTorus
 
-/-- **Uniqueness of Fourier coefficients on the torus.** An integrable function on the torus whose
+/-- *Uniqueness of Fourier coefficients on the torus.* An integrable function on the torus whose
 Fourier coefficients all vanish is zero almost everywhere. -/
 theorem Integrable.ae_eq_zero_of_forall_mFourierCoeff_eq_zero (hf : Integrable f)
     (h : ∀ n, mFourierCoeff f n = 0) : f =ᵐ[volume] 0 :=
@@ -75,8 +80,9 @@ theorem Integrable.ae_eq_of_forall_mFourierCoeff_eq (hf : Integrable f) (hg : In
   filter_upwards [hfg] with x hx
   simpa [sub_eq_zero] using hx
 
-/-- An integrable function on the torus whose Fourier coefficients vanish outside a finite set `s`
-is almost everywhere the trigonometric polynomial `∑ n ∈ s, mFourier n • mFourierCoeff f n`. -/
+/-- An integrable function on the torus whose Fourier coefficients vanish outside a finite set
+{lean}`s` is almost everywhere the trigonometric polynomial
+$`\sum_{n \in s} \operatorname{mFourier}(n) \cdot \operatorname{mFourierCoeff}(f, n)`. -/
 theorem Integrable.ae_eq_sum_mFourier_smul_mFourierCoeff (hf : Integrable f)
     {s : Finset (d → ℤ)} (hs : ∀ n ∉ s, mFourierCoeff f n = 0) :
     f =ᵐ[volume] fun x ↦ ∑ n ∈ s, mFourier n x • mFourierCoeff f n :=
@@ -116,10 +122,10 @@ namespace TauCeti.UnitAddTorus
 -- probability measure); use it here so that the statement applies to elements of that space.
 open scoped TauCeti.UnitAddTorus.Haar
 
-/-- A function in `L²(𝕋ᵈ)` whose Fourier coefficients vanish off a finite set `s` agrees almost
-everywhere with the trigonometric polynomial `∑_{n ∈ s} f̂(n) eₙ`: the form of
-`MeasureTheory.Integrable.ae_eq_sum_mFourier_smul_mFourierCoeff` for the product of the Haar
-probability measures on the circle factors. -/
+/-- A function in $`L^2(\mathbb{T}^d)` whose Fourier coefficients vanish off a finite set {lean}`s`
+agrees almost everywhere with the trigonometric polynomial $`\sum_{n \in s} \hat{f}(n) e_n`: the
+form of {name}`MeasureTheory.Integrable.ae_eq_sum_mFourier_smul_mFourierCoeff` for the product of
+the Haar probability measures on the circle factors. -/
 theorem coeFn_ae_eq_sum_mFourier_smul_mFourierCoeff
     {f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))} {s : Finset (d → ℤ)}
     (hs : ∀ n ∉ s, mFourierCoeff f n = 0) :

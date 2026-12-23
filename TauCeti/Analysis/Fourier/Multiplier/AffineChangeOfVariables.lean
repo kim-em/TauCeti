@@ -11,14 +11,16 @@ public import TauCeti.Analysis.Fourier.Multiplier.Norm
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 
+set_option doc.verso true
+
 /-!
 # Affine invariance of the full Fourier multiplier norm
 
-An invertible affine change of frequency coordinates preserves `FourierMultiplierBound` and
-the optimal norm `fourierMultiplierNorm`. This includes frequency translations, nonzero
-dilations and changes of lattice coordinates. The result retains both the symbol's
-almost-everywhere strong measurability on each vector and the output's membership in `Lᵖ`.
-Operator-norm Bochner measurability is unnecessary.
+An invertible affine change of frequency coordinates preserves
+{name}`TauCeti.FourierMultiplierBound` and the optimal norm {name}`TauCeti.fourierMultiplierNorm`.
+This includes frequency translations, nonzero dilations and changes of lattice coordinates. The
+result retains both the symbol's almost-everywhere strong measurability on each vector and the
+output's membership in $`L^p`. Operator-norm Bochner measurability is unnecessary.
 
 The underlying inverse Fourier seminorm estimates already account for modulation and the
 Jacobian of the linear change. Here they give invariance of the complete multiplier condition,
@@ -26,7 +28,7 @@ including at the extended endpoints and when the optimal multiplier norm is infi
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

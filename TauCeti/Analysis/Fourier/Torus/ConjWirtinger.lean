@@ -11,54 +11,63 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.Analysis.Fourier.Torus.Uniqueness
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy-Riemann operator on the square torus
 
-The square torus `ℂ / (ℤ + iℤ)` is `UnitAddTorus (Fin 2)`, with real coordinates `(s, t)` lifting
-to `z = s + i t`. On functions on it, the Cauchy-Riemann operator is
-`∂bar = (∂_s + i ∂_t) / 2`. This file shows that `∂bar` maps smooth functions to smooth functions
-and multiplies the `n`-th Fourier coefficient by `π i (n₀ + i n₁)`. This multiplier vanishes only
-at `n = 0`, and has norm at least `1` elsewhere, so dividing rapidly decreasing coefficients by it
-keeps them rapidly decreasing. Hence:
+The square torus $`\mathbb{C} / (\mathbb{Z} + i\mathbb{Z})` is {lean}`UnitAddTorus (Fin 2)`, with
+real coordinates $`(s, t)` lifting to $`z = s + i t`. On functions on it, the Cauchy-Riemann
+operator is $`\partial\operatorname{bar} = (\partial_s + i \partial_t) / 2`. This file shows that
+$`\partial\operatorname{bar}` maps smooth functions to smooth functions and multiplies the $`n`-th
+Fourier coefficient by $`\pi i (n_0 + i n_1)`. This multiplier vanishes only at $`n = 0`, and has
+norm at least $`1` elsewhere, so dividing rapidly decreasing coefficients by it keeps them rapidly
+decreasing. Hence:
 
-* the kernel of `∂bar` on smooth functions consists of the constant functions;
+* the kernel of $`\partial\operatorname{bar}` on smooth functions consists of the constant
+  functions;
 * its range consists of the smooth functions with mean zero (zeroth Fourier coefficient zero), so
-  its cokernel is a copy of `ℂ`, spanned by the class of the constant function `1`; this class is
-  detected by integrating against the antiholomorphic `(0, 1)`-forms `c d(conj z)`;
-* kernel and cokernel both have complex dimension `1`, so real dimension `2`, and the index of
-  `∂bar` on functions on the torus is `0 = 1 · χ(T²) + 2 · 0`.
+  its cokernel is a copy of $`\mathbb{C}`, spanned by the class of the constant function $`1`; this
+  class is detected by integrating against the antiholomorphic $`(0, 1)`-forms
+  $`c \, d(\operatorname{conj}(z))`;
+* kernel and cokernel both have complex dimension $`1`, so real dimension $`2`, and the index of
+  $`\partial\operatorname{bar}` on functions on the torus is $`0 = 1 \cdot \chi(T^2) + 2 \cdot 0`.
 
 ## Main definitions
 
-* `UnitAddTorus.conjWirtingerDeriv f`: the Cauchy-Riemann operator
-  `∂bar f = (∂_s f + i ∂_t f) / 2` on `UnitAddTorus (Fin 2)`.
-* `TauCeti.UnitAddTorus.conjWirtingerDerivₗ`: `∂bar` as a complex-linear map on smooth functions.
-* `TauCeti.UnitAddTorus.kerConjWirtingerDerivEquiv`: the kernel of `∂bar` on smooth functions
-  is a copy of `ℂ`.
+* {forward_lean}`UnitAddTorus.conjWirtingerDeriv f`: the Cauchy-Riemann operator
+  $`\partial\operatorname{bar}(f) = (\partial_s f + i \partial_t f) / 2` on
+  {lean}`UnitAddTorus (Fin 2)`.
+* {forward}`TauCeti.UnitAddTorus.conjWirtingerDerivₗ`: $`\partial\operatorname{bar}` as a
+  complex-linear map on smooth functions.
+* {forward}`TauCeti.UnitAddTorus.kerConjWirtingerDerivEquiv`: the kernel of
+  $`\partial\operatorname{bar}` on smooth functions is a copy of $`\mathbb{C}`.
 
 ## Main results
 
-* `UnitAddTorus.mFourierCoeff_conjWirtingerDeriv`: the Fourier multiplier
-  `π i (n₀ + i n₁)` of `∂bar`.
-* `conjWirtingerDeriv_eq_zero_iff`: a smooth function is in the kernel of
-  `∂bar` if and only if it is constant.
-* `UnitAddTorus.exists_conjWirtingerDeriv_eq_iff`: a smooth function is `∂bar` of a smooth
-  function if and only if its mean vanishes.
-* `TauCeti.UnitAddTorus.ker_conjWirtingerDerivₗ`, `TauCeti.UnitAddTorus.range_conjWirtingerDerivₗ`
-  and `TauCeti.UnitAddTorus.cokernelConjWirtingerDerivEquiv`: the kernel, range and cokernel of
-  `∂bar` on smooth functions.
-* `TauCeti.UnitAddTorus.finrank_ker_conjWirtingerDerivₗ` and
-  `TauCeti.UnitAddTorus.finrank_cokernel_conjWirtingerDerivₗ`: complex dimension `1` for kernel
-  and cokernel.
-* `TauCeti.UnitAddTorus.finrank_real_ker_conjWirtingerDerivₗ`,
-  `TauCeti.UnitAddTorus.finrank_real_cokernel_conjWirtingerDerivₗ` and
-  `TauCeti.UnitAddTorus.finrank_ker_sub_finrank_cokernel_conjWirtingerDerivₗ`: real dimension `2`
-  for kernel and cokernel, and index `0`.
+* {forward}`UnitAddTorus.mFourierCoeff_conjWirtingerDeriv`: the Fourier multiplier
+  $`\pi i (n_0 + i n_1)` of $`\partial\operatorname{bar}`.
+* {forward (full := UnitAddTorus.conjWirtingerDeriv_eq_zero_iff)}`conjWirtingerDeriv_eq_zero_iff`: a
+  smooth function is in the kernel of $`\partial\operatorname{bar}` if and only if it is constant.
+* {forward}`UnitAddTorus.exists_conjWirtingerDeriv_eq_iff`: a smooth function is
+  $`\partial\operatorname{bar}` of a smooth function if and only if its mean vanishes.
+* {forward}`TauCeti.UnitAddTorus.ker_conjWirtingerDerivₗ`,
+  {forward}`TauCeti.UnitAddTorus.range_conjWirtingerDerivₗ` and
+  {forward}`TauCeti.UnitAddTorus.cokernelConjWirtingerDerivEquiv`: the kernel, range and cokernel of
+  $`\partial\operatorname{bar}` on smooth functions.
+* {forward}`TauCeti.UnitAddTorus.finrank_ker_conjWirtingerDerivₗ` and
+  {forward}`TauCeti.UnitAddTorus.finrank_cokernel_conjWirtingerDerivₗ`: complex dimension $`1` for
+  kernel and cokernel.
+* {forward}`TauCeti.UnitAddTorus.finrank_real_ker_conjWirtingerDerivₗ`,
+  {forward}`TauCeti.UnitAddTorus.finrank_real_cokernel_conjWirtingerDerivₗ` and
+  {forward}`TauCeti.UnitAddTorus.finrank_ker_sub_finrank_cokernel_conjWirtingerDerivₗ`: real
+  dimension $`2` for kernel and cokernel, and index $`0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   American Mathematical Society Colloquium Publications 52, 2012, Appendix C.1 (the Riemann-Roch
   theorem for the Cauchy-Riemann operator on a closed Riemann surface).
 -/
@@ -74,7 +83,8 @@ namespace TauCeti.UnitAddTorus
 
 /-! ### The Fourier multiplier of the Cauchy-Riemann operator -/
 
-/-- The Fourier multiplier `π i (n₀ + i n₁)` of `∂bar` vanishes only at `n = 0`. -/
+/-- The Fourier multiplier $`\pi i (n_0 + i n_1)` of $`\partial\operatorname{bar}` vanishes only at
+$`n = 0`. -/
 theorem conjWirtingerMultiplier_ne_zero {n : Fin 2 → ℤ} (hn : n ≠ 0) :
     (π * I * (n 0 + I * n 1) : ℂ) ≠ 0 := by
   refine mul_ne_zero (mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) I_ne_zero) fun h ↦ hn ?_
@@ -87,7 +97,8 @@ theorem conjWirtingerMultiplier_ne_zero {n : Fin 2 → ℤ} (hn : n ≠ 0) :
   · simpa using h0
   · simpa using h1
 
-/-- For `n ≠ 0`, the Fourier multiplier of `∂bar` has norm at least `1`. -/
+/-- For $`n \ne 0`, the Fourier multiplier of $`\partial\operatorname{bar}` has norm at least $`1`.
+-/
 private theorem one_le_norm_conjWirtingerMultiplier {n : Fin 2 → ℤ} (hn : n ≠ 0) :
     1 ≤ ‖(π * I * (n 0 + I * n 1) : ℂ)‖ := by
   have h1 : 1 ≤ ‖(n 0 + I * n 1 : ℂ)‖ := by
@@ -111,14 +122,17 @@ open TauCeti.UnitAddTorus
 
 /-! ### The Cauchy-Riemann operator -/
 
-/-- The **Cauchy-Riemann operator** `∂bar f = (∂_s f + i ∂_t f) / 2` on functions on the square
-torus `UnitAddTorus (Fin 2) = ℂ / (ℤ + iℤ)`, whose real coordinates `(s, t)` lift to
-`z = s + i t`. -/
+/-- The *Cauchy-Riemann operator*
+$`\partial\operatorname{bar}(f) = (\partial_s f + i \partial_t f) / 2` on functions on the square
+torus
+$`\operatorname{UnitAddTorus}(\operatorname{Fin}(2)) = \mathbb{C} / (\mathbb{Z} + i\mathbb{Z})`,
+whose real coordinates $`(s, t)` lift to $`z = s + i t`. -/
 def conjWirtingerDeriv (f : UnitAddTorus (Fin 2) → ℂ) : UnitAddTorus (Fin 2) → ℂ :=
   (2 : ℂ)⁻¹ • (lineDeriv f (Pi.single 0 1) + I • lineDeriv f (Pi.single 1 1))
 
-/-- `∂bar` on the torus is the planar Cauchy-Riemann operator `TauCeti.conjWirtingerDeriv · · 1`
-applied to the lift `w ↦ f (Re w, Im w)` of `f` to `ℂ`. -/
+/-- $`\partial\operatorname{bar}` on the torus is the planar Cauchy-Riemann operator
+{name}`TauCeti.conjWirtingerDeriv` taken in the direction $`1` applied to the lift
+$`w \mapsto f(\operatorname{Re}(w), \operatorname{Im}(w))` of {lean}`f` to $`\mathbb{C}`. -/
 theorem conjWirtingerDeriv_coe {f : UnitAddTorus (Fin 2) → ℂ} (hf : f ∈ smoothFunctions (Fin 2))
     (z : ℂ) :
     conjWirtingerDeriv f (fun i ↦ (![z.re, z.im] i : UnitAddCircle)) =
@@ -150,15 +164,16 @@ theorem conjWirtingerDeriv_coe {f : UnitAddTorus (Fin 2) → ℂ} (hf : f ∈ sm
     lineDeriv_coe _ _ (hF.differentiable (by simp) _),
     lineDeriv_coe _ _ (hF.differentiable (by simp) _)]
 
-/-- `∂bar` maps smooth functions to smooth functions. -/
+/-- $`\partial\operatorname{bar}` maps smooth functions to smooth functions. -/
 theorem conjWirtingerDeriv_mem_smoothFunctions {f : UnitAddTorus (Fin 2) → ℂ}
     (hf : f ∈ smoothFunctions (Fin 2)) : conjWirtingerDeriv f ∈ smoothFunctions (Fin 2) := by
   rw [conjWirtingerDeriv]
   exact Submodule.smul_mem _ _ (Submodule.add_mem _ (lineDeriv_mem_smoothFunctions hf _)
     (Submodule.smul_mem _ _ (lineDeriv_mem_smoothFunctions hf _)))
 
-/-- **The Fourier multiplier of `∂bar`.** On a smooth function, `∂bar` multiplies the `n`-th Fourier
-coefficient by `π i (n₀ + i n₁)`. -/
+/-- *The Fourier multiplier of $`\partial\operatorname{bar}`.* On a smooth function,
+$`\partial\operatorname{bar}` multiplies the {lean}`n`-th Fourier coefficient by
+$`\pi i (n_0 + i n_1)`. -/
 theorem mFourierCoeff_conjWirtingerDeriv {f : UnitAddTorus (Fin 2) → ℂ}
     (hf : f ∈ smoothFunctions (Fin 2)) (n : Fin 2 → ℤ) :
     mFourierCoeff (conjWirtingerDeriv f) n = π * I * (n 0 + I * n 1) * mFourierCoeff f n := by
@@ -174,8 +189,8 @@ theorem mFourierCoeff_conjWirtingerDeriv {f : UnitAddTorus (Fin 2) → ℂ}
 
 /-! ### Kernel and range -/
 
-/-- **The kernel of `∂bar`.** A smooth function on the torus satisfies `∂bar f = 0` if and only if
-it is constant. -/
+/-- *The kernel of $`\partial\operatorname{bar}`.* A smooth function on the torus satisfies
+$`\partial\operatorname{bar}(f) = 0` if and only if it is constant. -/
 theorem conjWirtingerDeriv_eq_zero_iff {f : UnitAddTorus (Fin 2) → ℂ}
     (hf : f ∈ smoothFunctions (Fin 2)) : conjWirtingerDeriv f = 0 ↔ ∃ c : ℂ, f = fun _ ↦ c := by
   constructor
@@ -200,8 +215,9 @@ theorem conjWirtingerDeriv_eq_zero_iff {f : UnitAddTorus (Fin 2) → ℂ}
     funext z
     simp [conjWirtingerDeriv]
 
-/-- **The range of `∂bar`.** A smooth function `g` on the torus is `∂bar f` for some smooth function
-`f` if and only if its mean `mFourierCoeff g 0` vanishes. -/
+/-- *The range of $`\partial\operatorname{bar}`.* A smooth function {lean}`g` on the torus is
+$`\partial\operatorname{bar}(f)` for some smooth function $`f` if and only if its mean
+{lean}`mFourierCoeff g 0` vanishes. -/
 theorem exists_conjWirtingerDeriv_eq_iff {g : UnitAddTorus (Fin 2) → ℂ}
     (hg : g ∈ smoothFunctions (Fin 2)) :
     (∃ f ∈ smoothFunctions (Fin 2), conjWirtingerDeriv f = g) ↔ mFourierCoeff g 0 = 0 := by
@@ -229,7 +245,7 @@ theorem exists_conjWirtingerDeriv_eq_iff {g : UnitAddTorus (Fin 2) → ℂ}
       simp [hg0]
     · exact mul_div_cancel₀ _ (conjWirtingerMultiplier_ne_zero hn)
 
-/-- `∂bar` is additive on smooth functions. -/
+/-- $`\partial\operatorname{bar}` is additive on smooth functions. -/
 theorem conjWirtingerDeriv_add {f g : UnitAddTorus (Fin 2) → ℂ} (hf : f ∈ smoothFunctions (Fin 2))
     (hg : g ∈ smoothFunctions (Fin 2)) :
     conjWirtingerDeriv (f + g) = conjWirtingerDeriv f + conjWirtingerDeriv g := by
@@ -246,7 +262,8 @@ theorem conjWirtingerDeriv_add {f g : UnitAddTorus (Fin 2) → ℂ} (hf : f ∈ 
     mFourierCoeff_add (integrable_of_mem_smoothFunctions hf)
       (integrable_of_mem_smoothFunctions hg), mul_add]
 
-/-- `∂bar` commutes with multiplication by complex scalars on smooth functions. -/
+/-- $`\partial\operatorname{bar}` commutes with multiplication by complex scalars on smooth
+functions. -/
 theorem conjWirtingerDeriv_smul {f : UnitAddTorus (Fin 2) → ℂ} (hf : f ∈ smoothFunctions (Fin 2))
     (c : ℂ) : conjWirtingerDeriv (c • f) = c • conjWirtingerDeriv f := by
   have hcf := Submodule.smul_mem _ c hf
@@ -264,10 +281,10 @@ namespace TauCeti.UnitAddTorus
 
 open _root_.UnitAddTorus
 
-/-! ### `∂bar` as a linear map on smooth functions -/
+/-! ### $`\partial\operatorname{bar}` as a linear map on smooth functions -/
 
-/-- The Cauchy-Riemann operator `∂bar` as a complex-linear map on the smooth functions on the square
-torus. -/
+/-- The Cauchy-Riemann operator $`\partial\operatorname{bar}` as a complex-linear map on the smooth
+functions on the square torus. -/
 def conjWirtingerDerivₗ : smoothFunctions (Fin 2) →ₗ[ℂ] smoothFunctions (Fin 2) where
   toFun f := ⟨UnitAddTorus.conjWirtingerDeriv f, conjWirtingerDeriv_mem_smoothFunctions f.property⟩
   map_add' f g := Subtype.ext (UnitAddTorus.conjWirtingerDeriv_add f.property g.property)
@@ -278,8 +295,8 @@ theorem coe_conjWirtingerDerivₗ_apply (f : smoothFunctions (Fin 2)) :
     (conjWirtingerDerivₗ f : UnitAddTorus (Fin 2) → ℂ) = UnitAddTorus.conjWirtingerDeriv f :=
   (rfl)
 
-/-- The kernel of `∂bar` on smooth functions is the line of constant functions, spanned by the
-constant function `1 = mFourier 0`. -/
+/-- The kernel of $`\partial\operatorname{bar}` on smooth functions is the line of constant
+functions, spanned by the constant function $`1 = \operatorname{mFourier}(0)`. -/
 theorem ker_conjWirtingerDerivₗ :
     LinearMap.ker conjWirtingerDerivₗ = ℂ ∙ mFourierSmooth (0 : Fin 2 → ℤ) := by
   ext f
@@ -298,7 +315,8 @@ theorem ker_conjWirtingerDerivₗ :
     funext z
     simp
 
-/-- The range of `∂bar` on smooth functions is the hyperplane of functions with mean zero. -/
+/-- The range of $`\partial\operatorname{bar}` on smooth functions is the hyperplane of functions
+with mean zero. -/
 theorem range_conjWirtingerDerivₗ :
     LinearMap.range conjWirtingerDerivₗ = LinearMap.ker (mFourierCoeffₗ (0 : Fin 2 → ℤ)) := by
   ext g
@@ -310,8 +328,8 @@ theorem range_conjWirtingerDerivₗ :
   · rintro ⟨f, hf, hfg⟩
     exact ⟨⟨f, hf⟩, Subtype.ext hfg⟩
 
-/-- **The cokernel of `∂bar`.** The cokernel of `∂bar` on smooth functions on the torus is
-identified with `ℂ` by taking the mean. -/
+/-- *The cokernel of $`\partial\operatorname{bar}`.* The cokernel of $`\partial\operatorname{bar}`
+on smooth functions on the torus is identified with $`\mathbb{C}` by taking the mean. -/
 def cokernelConjWirtingerDerivEquiv :
     (smoothFunctions (Fin 2) ⧸ LinearMap.range conjWirtingerDerivₗ) ≃ₗ[ℂ] ℂ :=
   (Submodule.quotEquivOfEq _ _ range_conjWirtingerDerivₗ).trans
@@ -319,7 +337,8 @@ def cokernelConjWirtingerDerivEquiv :
       ⟨c • mFourierSmooth 0, by
         rw [map_smul, mFourierCoeffₗ_zero_mFourierSmooth_zero, smul_eq_mul, mul_one]⟩)
 
-/-- The class of a smooth function `f` in the cokernel of `∂bar` corresponds to the mean of `f`. -/
+/-- The class of a smooth function {lean}`f` in the cokernel of $`\partial\operatorname{bar}`
+corresponds to the mean of {lean}`f`. -/
 @[simp]
 theorem cokernelConjWirtingerDerivEquiv_mk (f : smoothFunctions (Fin 2)) :
     cokernelConjWirtingerDerivEquiv (Submodule.Quotient.mk f) =
@@ -328,7 +347,8 @@ theorem cokernelConjWirtingerDerivEquiv_mk (f : smoothFunctions (Fin 2)) :
     ← mFourierCoeffₗ_apply]
   exact LinearMap.quotKerEquivOfSurjective_apply_mk _ _ f
 
-/-- The cokernel of `∂bar` is spanned by the class of the constant function `1`. -/
+/-- The cokernel of $`\partial\operatorname{bar}` is spanned by the class of the constant function
+$`1`. -/
 theorem cokernelConjWirtingerDerivEquiv_mk_mFourierSmooth_zero :
     cokernelConjWirtingerDerivEquiv (Submodule.Quotient.mk (mFourierSmooth 0)) = 1 := by
   rw [cokernelConjWirtingerDerivEquiv_mk, ← mFourierCoeffₗ_apply,
@@ -336,21 +356,22 @@ theorem cokernelConjWirtingerDerivEquiv_mk_mFourierSmooth_zero :
 
 /-! ### Dimensions and the index -/
 
-/-- The kernel of `∂bar` on smooth functions is a copy of `ℂ`: the constant function `c` corresponds
-to `c`. -/
+/-- The kernel of $`\partial\operatorname{bar}` on smooth functions is a copy of $`\mathbb{C}`: the
+constant function $`c` corresponds to $`c`. -/
 def kerConjWirtingerDerivEquiv : LinearMap.ker conjWirtingerDerivₗ ≃ₗ[ℂ] ℂ :=
   (LinearEquiv.ofEq _ _ ker_conjWirtingerDerivₗ).trans
     (LinearEquiv.toSpanNonzeroSingleton ℂ _ _ mFourierSmooth_zero_ne_zero).symm
 
-/-- The scalar `c` corresponds to the constant function `c = c • mFourier 0` in the kernel of
-`∂bar`. -/
+/-- The scalar {lean}`c` corresponds to the constant function
+$`c = c \cdot \operatorname{mFourier}(0)` in the kernel of $`\partial\operatorname{bar}`. -/
 @[simp]
 theorem coe_kerConjWirtingerDerivEquiv_symm_apply (c : ℂ) :
     (kerConjWirtingerDerivEquiv.symm c : smoothFunctions (Fin 2)) = c • mFourierSmooth 0 := by
   rw [kerConjWirtingerDerivEquiv, LinearEquiv.symm_trans_apply, LinearEquiv.symm_symm,
     LinearEquiv.ofEq_symm, LinearEquiv.coe_ofEq_apply, LinearEquiv.toSpanNonzeroSingleton_apply]
 
-/-- A function in the kernel of `∂bar`, a constant, corresponds to its mean. -/
+/-- A function in the kernel of $`\partial\operatorname{bar}`, a constant, corresponds to its mean.
+-/
 @[simp]
 theorem kerConjWirtingerDerivEquiv_apply (f : LinearMap.ker conjWirtingerDerivₗ) :
     kerConjWirtingerDerivEquiv f = mFourierCoeff (f : UnitAddTorus (Fin 2) → ℂ) 0 := by
@@ -358,29 +379,35 @@ theorem kerConjWirtingerDerivEquiv_apply (f : LinearMap.ker conjWirtingerDeriv�
   rw [← mFourierCoeffₗ_apply, coe_kerConjWirtingerDerivEquiv_symm_apply, map_smul,
     mFourierCoeffₗ_zero_mFourierSmooth_zero, smul_eq_mul, mul_one]
 
-/-- The kernel of `∂bar` on smooth functions, the constants, has complex dimension `1`. -/
+/-- The kernel of $`\partial\operatorname{bar}` on smooth functions, the constants, has complex
+dimension $`1`. -/
 theorem finrank_ker_conjWirtingerDerivₗ :
     Module.finrank ℂ (LinearMap.ker conjWirtingerDerivₗ) = 1 := by
   rw [kerConjWirtingerDerivEquiv.finrank_eq, Module.finrank_self]
 
-/-- The cokernel of `∂bar` on smooth functions on the torus has complex dimension `1`. -/
+/-- The cokernel of $`\partial\operatorname{bar}` on smooth functions on the torus has complex
+dimension $`1`. -/
 theorem finrank_cokernel_conjWirtingerDerivₗ :
     Module.finrank ℂ (smoothFunctions (Fin 2) ⧸ LinearMap.range conjWirtingerDerivₗ) = 1 := by
   rw [cokernelConjWirtingerDerivEquiv.finrank_eq, Module.finrank_self]
 
-/-- The kernel of `∂bar` on smooth functions on the torus, the constants, has real dimension `2`. -/
+/-- The kernel of $`\partial\operatorname{bar}` on smooth functions on the torus, the constants, has
+real dimension $`2`.
+-/
 theorem finrank_real_ker_conjWirtingerDerivₗ :
     Module.finrank ℝ (LinearMap.ker conjWirtingerDerivₗ) = 2 := by
   rw [(kerConjWirtingerDerivEquiv.restrictScalars ℝ).finrank_eq, finrank_real_complex]
 
-/-- The cokernel of `∂bar` on smooth functions on the torus has real dimension `2`. -/
+/-- The cokernel of $`\partial\operatorname{bar}` on smooth functions on the torus has real
+dimension $`2`. -/
 theorem finrank_real_cokernel_conjWirtingerDerivₗ :
     Module.finrank ℝ (smoothFunctions (Fin 2) ⧸ LinearMap.range conjWirtingerDerivₗ) = 2 := by
   rw [(cokernelConjWirtingerDerivEquiv.restrictScalars ℝ).finrank_eq, finrank_real_complex]
 
-/-- **The index of `∂bar` on the torus.** On smooth functions on the torus, `∂bar` has index
-`dim ker ∂bar - dim coker ∂bar = 0`, which is `n χ(T²) + 2 c₁ = 1 · 0 + 2 · 0` for the trivial line
-bundle. -/
+/-- *The index of $`\partial\operatorname{bar}` on the torus.* On smooth functions on the torus,
+$`\partial\operatorname{bar}` has index
+$`\dim \ker \partial\operatorname{bar} - \dim \operatorname{coker} \partial\operatorname{bar} = 0`,
+which is $`n \chi(T^2) + 2 c_1 = 1 \cdot 0 + 2 \cdot 0` for the trivial line bundle. -/
 theorem finrank_ker_sub_finrank_cokernel_conjWirtingerDerivₗ :
     (Module.finrank ℝ (LinearMap.ker conjWirtingerDerivₗ) : ℤ) -
       Module.finrank ℝ (smoothFunctions (Fin 2) ⧸ LinearMap.range conjWirtingerDerivₗ) = 0 := by

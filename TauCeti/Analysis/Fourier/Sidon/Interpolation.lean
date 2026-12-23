@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Dual
 
 import TauCeti.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+
 /-!
 # Sidon bounds and interpolation by measures
 
@@ -25,12 +27,12 @@ uncountable. The bound and the interpolation statement include the empty family 
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Definition 6.5.2 and the interpolation argument in the proof of Theorem 6.5.5.
 
 The representation of continuous functionals by measures is supplied by
-`MeasureTheory.VectorMeasure.regularSubmodule.dualEquiv`. The descent of the coefficient
-functional through synthesis uses `LinearMap.exists_comp_eq_of_norm_le`.
+{name}`MeasureTheory.VectorMeasure.regularSubmodule.dualEquiv`. The descent of the coefficient
+functional through synthesis uses {name}`LinearMap.exists_comp_eq_of_norm_le`.
 -/
 
 public section
@@ -102,9 +104,9 @@ theorem familySidon_iff_interpolates (φ : ι → C(K, ℂ)) (Λ : Set ι) (C : 
     _ ≤ (C : ℝ) * ‖Finsupp.linearCombination ℂ (fun i : Λ ↦ φ i) a‖ :=
       (μ.integralContinuousMap.le_opNorm _).trans (by gcongr)
 
-/-- A set of integer frequencies has Sidon bound `C` exactly when every closed-disk datum
+/-- A set of integer frequencies has Sidon bound {lean}`C` exactly when every closed-disk datum
 on it is interpolated by the character moments of a regular complex measure of variation at
-most `C`. -/
+most {lean}`C`. -/
 theorem sidon_iff_interpolates (Λ : Set ℤ) (C : ℝ≥0) :
     SidonBound Λ C ↔ ∀ u : Λ → ℂ, (∀ i, ‖u i‖ ≤ 1) →
       ∃ μ : VectorMeasure (AddCircle (1 : ℝ)) ℂ,

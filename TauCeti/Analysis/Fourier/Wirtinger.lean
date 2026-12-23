@@ -19,82 +19,88 @@ import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wirtinger's inequality for periodic functions and for arcs
 
-Let `f : ℝ → V` be an absolutely continuous function on `[a, b]` with `f a = f b`, valued in a
-finite-dimensional real inner product space, whose almost-everywhere derivative `f'` is square
-integrable. **Wirtinger's inequality** bounds the `L²` distance of `f` from its mean by its
+Let $`f : \mathbb{R} \to V` be an absolutely continuous function on $`[a, b]` with $`f(a) = f(b)`,
+valued in a finite-dimensional real inner product space, whose almost-everywhere derivative $`f'` is
+square integrable. *Wirtinger's inequality* bounds the $`L^2` distance of $`f` from its mean by its
 derivative, with the sharp constant:
 
-`∫ x in a..b, ‖f x - ⨍ y in a..b, f y‖ ^ 2 ≤ ((b - a) / (2π)) ^ 2 * ∫ x in a..b, ‖f' x‖ ^ 2`
-(`TauCeti.integral_norm_sub_average_sq_le`).
+$`\int_a^b \left\|f(x) - \frac{1}{b - a}\int_a^b f(y)\,dy\right\|^2 dx \le \left(\frac{b - a}{2\pi}\right)^2 \int_a^b \|f'(x)\|^2 dx`
+({forward}`TauCeti.integral_norm_sub_average_sq_le`).
 
-Equality holds exactly when `f` is its mean plus a first harmonic, that is, when there are
-`u v : V` with `f t = ⨍ y in a..b, f y + cos (2π t / (b - a)) • u + sin (2π t / (b - a)) • v`
-for every `t ∈ [a, b]` (`TauCeti.integral_norm_sub_average_sq_eq_iff`). Taking `V = ℂ` gives
-the complex-valued statements.
+Equality holds exactly when $`f` is its mean plus a first harmonic, that is, when there are
+$`u, v \in V` with
+$`f(t) = \frac{1}{b - a}\int_a^b f(y)\,dy + \cos(2\pi t / (b - a))\, u + \sin(2\pi t / (b - a))\, v`
+for every $`t \in [a, b]` ({forward}`TauCeti.integral_norm_sub_average_sq_eq_iff`). Taking
+$`V = \mathbb{C}` gives the complex-valued statements.
 
-The proof is Fourier-analytic: for an absolutely continuous closed curve the `n`-th Fourier
-coefficient of `f'` on `[a, b]` is that of `f` multiplied by `2πin / (b - a)`
-(`TauCeti.hasSum_sq_frequency_mul_sq_fourierCoeffOn`), the zeroth coefficient of `f` minus its
-mean vanishes, and Parseval's identity (`hasSum_sq_fourierCoeffOn`) turns the coefficientwise
-comparison into the inequality. Equality forces every coefficient of frequency `|n| ≥ 2` to
-vanish, and a continuous closed curve with finitely many nonzero coefficients is the sum of its
-Fourier series at every point. Vector values reduce to complex scalars coordinatewise in an
-orthonormal basis. No smoothness beyond absolute continuity is assumed.
+The proof is Fourier-analytic: for an absolutely continuous closed curve the $`n`-th Fourier
+coefficient of $`f'` on $`[a, b]` is that of $`f` multiplied by $`2\pi i n / (b - a)`
+({name}`TauCeti.hasSum_sq_frequency_mul_sq_fourierCoeffOn`), the zeroth coefficient of $`f` minus
+its mean vanishes, and Parseval's identity ({name}`AddCircle.hasSum_sq_fourierCoeffOn`) turns the
+coefficientwise comparison into the inequality. Equality forces every coefficient of frequency
+$`|n| \ge 2` to vanish, and a continuous closed curve with finitely many nonzero coefficients is the
+sum of its Fourier series at every point. Vector values reduce to complex scalars coordinatewise in
+an orthonormal basis. No smoothness beyond absolute continuity is assumed.
 
 Together with the Cauchy--Schwarz inequality it bounds the integral of any continuous bilinear
-form along a loop: since `∫ B(m, f') = B(m, f b - f a) = 0` for the mean `m`,
+form along a loop: since $`\int B(m, f') = B(m, f(b) - f(a)) = 0` for the mean $`m`,
 
-`‖∫ x in a..b, B (f x) (f' x)‖ ≤ ‖B‖ * ((b - a) / (2π)) * ∫ x in a..b, ‖f' x‖ ^ 2`
-(`ContinuousLinearMap.norm_integral_apply_apply_le`).
+$`\left\|\int_a^b B(f(x), f'(x))\,dx\right\| \le \|B\| \cdot \frac{b - a}{2\pi} \cdot \int_a^b \|f'(x)\|^2 dx`
+({forward}`ContinuousLinearMap.norm_integral_apply_apply_le`).
 
-For `B` a symplectic form this is the isoperimetric inequality for the symplectic area of a loop,
+For $`B` a symplectic form this is the isoperimetric inequality for the symplectic area of a loop,
 the estimate behind removal of singularities and energy quantization for holomorphic curves.
 
-An arc `f` on `[a, b]` whose endpoints lie in a subspace `K` satisfies the same inequality with
-the doubled constant `(b - a) / π`, measured from a suitable point of `K`
-(`TauCeti.exists_mem_integral_norm_sub_sq_le`): doubling `f` across `a`, the copy reflected in
-`K`, gives a loop on `[2a - b, b]` whose mean lies in `K`. For `K = ⊥` this is the Dirichlet and
-for `K = ⊤` the Neumann Poincaré inequality on an interval. If `B` vanishes on `K`, the integral of
-`B (f x) (f' x)` along such an arc is bounded as for loops, with `(b - a) / π` in place of
-`(b - a) / (2π)` (`ContinuousLinearMap.norm_integral_apply_apply_le_of_mem`). This is the
-isoperimetric inequality for arcs with boundary on an isotropic subspace, used at boundary
-punctures of holomorphic curves with totally real boundary conditions.
+An arc $`f` on $`[a, b]` whose endpoints lie in a subspace $`K` satisfies the same inequality with
+the doubled constant $`(b - a) / \pi`, measured from a suitable point of $`K`
+({forward}`TauCeti.exists_mem_integral_norm_sub_sq_le`): doubling $`f` across $`a`, the copy
+reflected in $`K`, gives a loop on $`[2a - b, b]` whose mean lies in $`K`. For $`K = \bot` this is
+the Dirichlet and for $`K = \top` the Neumann Poincaré inequality on an interval. If $`B` vanishes
+on $`K`, the integral of $`B(f(x), f'(x))` along such an arc is bounded as for loops, with
+$`(b - a) / \pi` in place of $`(b - a) / (2\pi)`
+({forward}`ContinuousLinearMap.norm_integral_apply_apply_le_of_mem`). This is the isoperimetric
+inequality for arcs with boundary on an isotropic subspace, used at boundary punctures of
+holomorphic curves with totally real boundary conditions.
 
 ## Main results
 
-* `TauCeti.integral_norm_sub_average_sq_le`: Wirtinger's inequality.
-* `TauCeti.integral_norm_sub_average_sq_eq_iff`: its equality case.
-* `TauCeti.integral_norm_sq_le_of_integral_eq_zero`: Wirtinger's inequality for mean-zero `C¹`
-  loops.
-* `TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_fderiv_sq`: the same on the slices
-  `t ↦ ξ(s, t)` of a `C¹` map over a rectangle `[a₁, b₁] × [a, b]`,
-  `(2π / (b - a))² ∫ ‖ξ‖² ≤ ∫ ‖∂t ξ‖²`.
-* `TauCeti.integral_norm_sq_eq_sum_integral_inner_sq`: the interval integral of `‖F‖ ^ 2` is the
-  sum of those of the squared coordinates of `F` in an orthonormal basis.
-* `TauCeti.exists_mem_integral_norm_sub_sq_le`: Wirtinger's inequality for arcs with endpoints in
-  a subspace.
-* `TauCeti.integral_sq_le_of_eq_zero_of_hasDerivAt`, `TauCeti.integral_sq_le_of_eq_zero`:
-  the zero-endpoint inequality with constant `(b - a) / π`.
-* `TauCeti.integral_sq_le_of_hasDerivWithinAt_of_eq_zero`: the corresponding estimate
+* {forward}`TauCeti.integral_norm_sub_average_sq_le`: Wirtinger's inequality.
+* {forward}`TauCeti.integral_norm_sub_average_sq_eq_iff`: its equality case.
+* {forward}`TauCeti.integral_norm_sq_le_of_integral_eq_zero`: Wirtinger's inequality for mean-zero
+  $`C^1` loops.
+* {forward}`TauCeti.mul_setIntegral_norm_sq_le_setIntegral_norm_fderiv_sq`: the same on the slices
+  $`t \mapsto \xi(s, t)` of a $`C^1` map over a rectangle $`[a_1, b_1] \times [a, b]`,
+  $`(2\pi / (b - a))^2 \int \|\xi\|^2 \le \int \|\partial_t \xi\|^2`.
+* {forward}`TauCeti.integral_norm_sq_eq_sum_integral_inner_sq`: the interval integral of $`\|F\|^2`
+  is the sum of those of the squared coordinates of $`F` in an orthonormal basis.
+* {forward}`TauCeti.exists_mem_integral_norm_sub_sq_le`: Wirtinger's inequality for arcs with
+  endpoints in a subspace.
+* {forward}`TauCeti.integral_sq_le_of_eq_zero_of_hasDerivAt`,
+  {forward}`TauCeti.integral_sq_le_of_eq_zero`: the zero-endpoint inequality with constant
+  $`(b - a) / \pi`.
+* {forward}`TauCeti.integral_sq_le_of_hasDerivWithinAt_of_eq_zero`: the corresponding estimate
   of the first derivative by the second derivative for zero-endpoint functions.
-* `ContinuousLinearMap.norm_integral_apply_apply_le`: the bound on the integral of a bilinear form
-  along a loop.
-* `ContinuousLinearMap.norm_integral_apply_apply_le_of_mem`: the same along an arc with endpoints
-  in a subspace on which the form vanishes.
+* {forward}`ContinuousLinearMap.norm_integral_apply_apply_le`: the bound on the integral of a
+  bilinear form along a loop.
+* {forward}`ContinuousLinearMap.norm_integral_apply_apply_le_of_mem`: the same along an arc with
+  endpoints in a subspace on which the form vanishes.
 
 ## References
 
 * M. T. Nakao, M. Plum and Y. Watanabe, *Numerical Verification Methods and Computer-Assisted
   Proofs for Partial Differential Equations*, Springer, 2019, Theorem 1.5, pp. 15–16.
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 258 (Wirtinger's inequality).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 4.4 (the isoperimetric inequality, proved by the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 4.4 (the isoperimetric inequality, proved by the
   same Fourier argument).
 -/
 
@@ -111,7 +117,7 @@ section Complex
 
 /-- The coefficientwise comparison behind Wirtinger's inequality, for a complex closed curve whose
 zeroth Fourier coefficient vanishes: the inequality holds, with equality exactly when every
-coefficient of frequency `|n| ≥ 2` vanishes. -/
+coefficient of frequency $`|n| \ge 2` vanishes. -/
 private theorem integral_norm_sq_le_and_eq_iff_of_fourierCoeffOn_zero (hab : a < b)
     {g g' : ℝ → ℂ} (hg : AbsolutelyContinuousOnInterval g a b)
     (hgg' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt g (g' t) t) (hgab : g a = g b)
@@ -220,7 +226,7 @@ section Vector
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {f f' : ℝ → V}
 
-/-- Wirtinger's inequality and its equality case for a single coordinate `⟪w, f⟫`. -/
+/-- Wirtinger's inequality and its equality case for a single coordinate $`\langle w, f \rangle`. -/
 private theorem integral_inner_sub_average_sq_le_and_eq_iff (hab : a < b)
     (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t) (hfab : f a = f b)
@@ -249,9 +255,9 @@ private theorem integral_inner_sub_average_sq_le_and_eq_iff (hab : a < b)
   · rw [huv t ht]
     simp only [ofReal_add, ofReal_mul, real_smul]
 
-/-- **Splitting an `L²` norm into coordinates.** For `F` square integrable on `(a, b]` and valued
-in a finite-dimensional real inner product space, the interval integral of `‖F‖ ^ 2` is the sum of
-those of the squares of its coordinates in the standard orthonormal basis. -/
+/-- *Splitting an $`L^2` norm into coordinates.* For {lean}`F` square integrable on $`(a, b]` and
+valued in a finite-dimensional real inner product space, the interval integral of $`\|F\|^2` is the
+sum of those of the squares of its coordinates in the standard orthonormal basis. -/
 theorem integral_norm_sq_eq_sum_integral_inner_sq {F : ℝ → V} (hab : a ≤ b)
     (hF : MemLp F 2 (volume.restrict (Ioc a b))) :
     ∫ x in a..b, ‖F x‖ ^ 2 = ∑ i, ∫ x in a..b, ⟪stdOrthonormalBasis ℝ V i, F x⟫ ^ 2 := by
@@ -274,10 +280,10 @@ private theorem integral_norm_sq_eq_sum (hab : a < b) (hfc : ContinuousOn f [[a,
       (hc.memLp_restrict_of_subset_isCompact isCompact_Icc measurableSet_Ioc Ioc_subset_Icc_self 2),
     integral_norm_sq_eq_sum_integral_inner_sq hab.le hf'⟩
 
-/-- **Wirtinger's inequality.** An absolutely continuous function on `[a, b]` with `f a = f b`,
+/-- *Wirtinger's inequality.* An absolutely continuous function on $`[a, b]` with {lean}`f a = f b`,
 valued in a finite-dimensional real inner product space and with square-integrable
-almost-everywhere derivative, deviates from its mean in `L²` by at most `(b - a) / (2π)` times
-the `L²` norm of its derivative. -/
+almost-everywhere derivative, deviates from its mean in $`L^2` by at most $`(b - a) / (2\pi)` times
+the $`L^2` norm of its derivative. -/
 theorem integral_norm_sub_average_sq_le (hab : a < b)
     (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t) (hfab : f a = f b)
@@ -289,9 +295,9 @@ theorem integral_norm_sub_average_sq_le (hab : a < b)
   exact Finset.sum_le_sum fun i _ =>
     (integral_inner_sub_average_sq_le_and_eq_iff hab hf hff' hfab hf' _).1
 
-/-- **Wirtinger's inequality for mean-zero `C¹` loops.** If `f` has a continuous derivative `f'`,
-`f a = f b` and `f` has mean zero on `[a, b]`, then
-`∫ₐᵇ ‖f‖² ≤ ((b - a) / (2π))² ∫ₐᵇ ‖f'‖²`. -/
+/-- *Wirtinger's inequality for mean-zero $`C^1` loops.* If {lean}`f` has a continuous derivative
+{lean}`f'`, {lean}`f a = f b` and {lean}`f` has mean zero on $`[a, b]`, then
+$`\int_a^b \|f\|^2 \le ((b - a) / (2\pi))^2 \int_a^b \|f'\|^2`. -/
 theorem integral_norm_sq_le_of_integral_eq_zero (hab : a < b)
     (hff' : ∀ t, HasDerivAt f (f' t) t) (hf' : Continuous f') (hfab : f a = f b)
     (hmean : ∫ x in a..b, f x = 0) :
@@ -305,8 +311,9 @@ theorem integral_norm_sq_le_of_integral_eq_zero (hab : a < b)
       Ioc_subset_Icc_self 2)
   simpa [interval_average_eq, hmean] using h
 
-/-- **Equality in Wirtinger's inequality.** Equality holds exactly when, on `[a, b]`, the function
-is its mean plus a first harmonic `cos (2π t / (b - a)) • u + sin (2π t / (b - a)) • v`. -/
+/-- *Equality in Wirtinger's inequality.* Equality holds exactly when, on $`[a, b]`, the function is
+its mean plus a first harmonic $`\cos (2\pi t / (b - a)) \cdot u + \sin (2\pi t / (b - a)) \cdot v`.
+-/
 theorem integral_norm_sub_average_sq_eq_iff (hab : a < b)
     (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t) (hfab : f a = f b)
@@ -331,10 +338,10 @@ theorem integral_norm_sub_average_sq_eq_iff (hab : a < b)
     refine ⟨⟪e i, u⟫, ⟪e i, v⟫, fun t ht => ?_⟩
     rw [huv t ht, inner_add_right, real_inner_smul_right, real_inner_smul_right]
 
-/-- **Wirtinger's inequality on the slices of a rectangle.** If `ξ` is a `C¹` map into a
-finite-dimensional real inner product space whose slices `t ↦ ξ(s, t)` take equal values at
-`t = a` and `t = b` and have mean zero on `[a, b]`, then over the rectangle `[a₁, b₁] × [a, b]`,
-`(2π / (b - a))² ∫ ‖ξ‖² ≤ ∫ ‖∂t ξ‖²`. -/
+/-- *Wirtinger's inequality on the slices of a rectangle.* If {lean}`ξ` is a $`C^1` map into a
+finite-dimensional real inner product space whose slices $`t \mapsto \xi(s, t)` take equal values at
+$`t = a` and $`t = b` and have mean zero on $`[a, b]`, then over the rectangle
+$`[a_1, b_1] \times [a, b]`, $`(2\pi / (b - a))^2 \int \|\xi\|^2 \le \int \|\partial_t \xi\|^2`. -/
 theorem mul_setIntegral_norm_sq_le_setIntegral_norm_fderiv_sq {ξ : ℝ × ℝ → V} {a₁ b₁ : ℝ}
     (hab : a < b) (hξ : ContDiff ℝ 1 ξ) (hper : ∀ s, ξ (s, a) = ξ (s, b))
     (hmean : ∀ s, ∫ t in a..b, ξ (s, t) = 0) :
@@ -357,12 +364,15 @@ theorem mul_setIntegral_norm_sq_le_setIntegral_norm_fderiv_sq {ξ : ℝ × ℝ �
       |>.integrableOn_Icc_prod_Icc) hslice
   rwa [← le_div_iff₀' hc, div_eq_inv_mul]
 
-/-- The double of an arc `f` across `a`: `f` from `a` on, and before `a` the reflection in `K` of
-`t ↦ f (2a - t)`. For `f` on `[a, b]` with endpoints in `K` it is a loop on `[2a - b, b]`. -/
+/-- The double of an arc {lean}`f` across {lean}`a`: {lean}`f` from {lean}`a` on, and before
+{lean}`a` the reflection in {lean}`K` of $`t \mapsto f (2a - t)`. For {lean}`f` on $`[a, b]` with
+endpoints in {lean}`K` it is a loop on $`[2a - b, b]`. -/
 private noncomputable def arcDouble (K : Submodule ℝ V) (a : ℝ) (f : ℝ → V) (t : ℝ) : V :=
   if a ≤ t then f t else K.reflection (f (2 * a - t))
 
-/-- The derivative of `arcDouble K a f`, away from `a`, for `f` with derivative `f'`. -/
+/-- The derivative of {name}`arcDouble` applied to {lean}`K`, {lean}`a` and $`f`, away from
+{lean}`a`, for $`f` with derivative {lean}`f'`.
+-/
 private noncomputable def arcDoubleDeriv (K : Submodule ℝ V) (a : ℝ) (f' : ℝ → V) : ℝ → V :=
   (Ioi a).piecewise f' fun t ↦ -K.reflection (f' (2 * a - t))
 
@@ -435,7 +445,7 @@ private theorem memLp_arcDoubleDeriv (K : Submodule ℝ V) {f' : ℝ → V}
     exact (K.reflection.toContinuousLinearEquiv.toContinuousLinearMap.comp_memLp'
       (hf'Ico.comp_measurePreserving hmp)).neg
 
-/-- An integral over the doubled half `[2a - b, a]` is the integral over `[a, b]` of the
+/-- An integral over the doubled half $`[2a - b, a]` is the integral over $`[a, b]` of the
 reflected arc. -/
 private theorem integral_arcDouble_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Submodule ℝ V) (hab : a ≤ b) {f : ℝ → V} (ha : f a ∈ K) (F : V → E) :
@@ -445,14 +455,14 @@ private theorem integral_arcDouble_left {E : Type*} [NormedAddCommGroup E] [Norm
     intervalIntegral.integral_comp_sub_left (fun x ↦ F (K.reflection (f x))),
     show 2 * a - a = a by ring, show 2 * a - (2 * a - b) = b by ring]
 
-/-- An integral over `[a, b]` of the doubled arc is the integral of the arc. -/
+/-- An integral over $`[a, b]` of the doubled arc is the integral of the arc. -/
 private theorem integral_arcDouble_right {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Submodule ℝ V) (hab : a ≤ b) {f : ℝ → V} (F : V → E) :
     ∫ x in a..b, F (arcDouble K a f x) = ∫ x in a..b, F (f x) :=
   intervalIntegral.integral_congr fun x hx ↦ by
     simp only [arcDouble_of_le K ((uIcc_of_le hab).subset hx).1]
 
-/-- An integral over `[2a - b, b]` splits at `a`. -/
+/-- An integral over $`[2a - b, b]` splits at {lean}`a`. -/
 private theorem integral_add_adjacent_two_mul_sub {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hab : a ≤ b) {g : ℝ → E} (hg : IntervalIntegrable g volume (2 * a - b) b) :
     ∫ x in (2 * a - b)..b, g x = (∫ x in (2 * a - b)..a, g x) + ∫ x in a..b, g x := by
@@ -462,7 +472,7 @@ private theorem integral_add_adjacent_two_mul_sub {E : Type*} [NormedAddCommGrou
     (hg.mono_set (uIcc_of_le hcb ▸ uIcc_subset_Icc ⟨le_rfl, hcb⟩ hamem))
     (hg.mono_set (uIcc_of_le hcb ▸ uIcc_subset_Icc hamem ⟨hcb, le_rfl⟩))).symm
 
-/-- An integral over `[2a - b, b]` of the doubled arc is the sum of the integrals over `[a, b]`
+/-- An integral over $`[2a - b, b]` of the doubled arc is the sum of the integrals over $`[a, b]`
 of the reflected arc and of the arc. -/
 private theorem integral_arcDouble {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K : Submodule ℝ V) (hab : a ≤ b) {f : ℝ → V} (ha : f a ∈ K) {F : V → E}
@@ -472,8 +482,8 @@ private theorem integral_arcDouble {E : Type*} [NormedAddCommGroup E] [NormedSpa
   rw [integral_add_adjacent_two_mul_sub hab hF, integral_arcDouble_left K hab ha F,
     integral_arcDouble_right K hab F]
 
-/-- The mean of the doubled arc over `[2a - b, b]` is fixed by the reflection in `K`, so it lies
-in `K`. -/
+/-- The mean of the doubled arc over $`[2a - b, b]` is fixed by the reflection in {lean}`K`, so it
+lies in {lean}`K`. -/
 private theorem average_arcDouble_mem (K : Submodule ℝ V) (hab : a ≤ b) {f : ℝ → V}
     (hf : ContinuousOn f (Icc a b)) (ha : f a ∈ K) :
     ⨍ y in (2 * a - b)..b, arcDouble K a f y ∈ K := by
@@ -485,7 +495,7 @@ private theorem average_arcDouble_mem (K : Submodule ℝ V) (hab : a ≤ b) {f :
   rw [← K.reflection_eq_self_iff, interval_average_eq, hint, map_smul, map_add,
     K.reflection_reflection, add_comm]
 
-/-- The energy of the doubled arc over `[2a - b, b]` is twice the energy of the arc. -/
+/-- The energy of the doubled arc over $`[2a - b, b]` is twice the energy of the arc. -/
 private theorem integral_norm_arcDoubleDeriv_sq (K : Submodule ℝ V) (hab : a ≤ b) {f' : ℝ → V}
     (hf' : MemLp f' 2 (volume.restrict (Ioc a b))) :
     ∫ x in (2 * a - b)..b, ‖arcDoubleDeriv K a f' x‖ ^ 2 = 2 * ∫ x in a..b, ‖f' x‖ ^ 2 := by
@@ -507,12 +517,12 @@ private theorem integral_norm_arcDoubleDeriv_sq (K : Submodule ℝ V) (hab : a �
     show 2 * a - a = a by ring, show 2 * a - (2 * a - b) = b by ring]
   ring
 
-/-- **Wirtinger's inequality for arcs with endpoints on a subspace.** If `f` is continuous on
-`[a, b]`, differentiable on `(a, b)` with square-integrable derivative, and both endpoints lie in
-a subspace `K`, then some point `m` of `K` satisfies
-`∫ₐᵇ ‖f - m‖² ≤ ((b - a) / π)² ∫ₐᵇ ‖f'‖²`. For `K = ⊥` this is the sharp Poincaré inequality for
-functions vanishing at both ends, with `m = 0`; for `K = ⊤`, which imposes no condition at the
-ends, it is the Neumann Poincaré inequality. -/
+/-- *Wirtinger's inequality for arcs with endpoints on a subspace.* If {lean}`f` is continuous on
+$`[a, b]`, differentiable on $`(a, b)` with square-integrable derivative, and both endpoints lie in
+a subspace {lean}`K`, then some point $`m` of {lean}`K` satisfies
+$`\int_a^b \|f - m\|^2 \le ((b - a) / \pi)^2 \int_a^b \|f'\|^2`. For $`K = \bot` this is the sharp
+Poincaré inequality for functions vanishing at both ends, with $`m = 0`; for $`K = \top`, which
+imposes no condition at the ends, it is the Neumann Poincaré inequality. -/
 theorem exists_mem_integral_norm_sub_sq_le (K : Submodule ℝ V) (hab : a < b) {f f' : ℝ → V}
     (hf : ContinuousOn f (Icc a b)) (hff' : ∀ t ∈ Ioo a b, HasDerivAt f (f' t) t)
     (hf' : MemLp f' 2 (volume.restrict (Ioc a b))) (ha : f a ∈ K) (hb : f b ∈ K) :
@@ -553,9 +563,9 @@ theorem exists_mem_integral_norm_sub_sq_le (K : Submodule ℝ V) (hab : a < b) {
 
 end Vector
 
-/-- **Wirtinger's inequality with zero end values.** A continuous real function on `[a, b]` that
-vanishes at `a` and `b` and has a square-integrable derivative `e'` on `(a, b)` satisfies
-`∫ e² ≤ ((b - a) / π)² ∫ e'²`. -/
+/-- *Wirtinger's inequality with zero end values.* A continuous real function on $`[a, b]` that
+vanishes at {lean}`a` and {lean}`b` and has a square-integrable derivative {lean}`e'` on $`(a, b)`
+satisfies $`\int e^2 \le ((b - a) / \pi)^2 \int e'^2`. -/
 theorem integral_sq_le_of_eq_zero_of_hasDerivAt (hab : a ≤ b) {e e' : ℝ → ℝ}
     (he : ContinuousOn e (Icc a b)) (hee' : ∀ t ∈ Ioo a b, HasDerivAt e (e' t) t)
     (he' : MemLp e' 2 (volume.restrict (Ioc a b))) (ha : e a = 0) (hb : e b = 0) :
@@ -567,8 +577,8 @@ theorem integral_sq_le_of_eq_zero_of_hasDerivAt (hab : a ≤ b) {e e' : ℝ → 
   rw [(Submodule.mem_bot ℝ).1 hm] at h
   simpa only [sub_zero, Real.norm_eq_abs, sq_abs] using h
 
-/-- **Wirtinger's inequality with the sharp constant.** A `C¹` function vanishing at both ends of
-`[a, b]` has `∫ e² ≤ ((b - a) / π)² ∫ e'²`. -/
+/-- *Wirtinger's inequality with the sharp constant.* A $`C^1` function vanishing at both ends of
+$`[a, b]` has $`\int e^2 \le ((b - a) / \pi)^2 \int e'^2`. -/
 theorem integral_sq_le_of_eq_zero (hab : a ≤ b) {e : ℝ → ℝ}
     (he : ContDiffOn ℝ 1 e (Icc a b)) (ha : e a = 0) (hb : e b = 0) :
     ∫ x in a..b, e x ^ 2 ≤ ((b - a) / π) ^ 2 * ∫ x in a..b, deriv e x ^ 2 := by
@@ -588,9 +598,10 @@ theorem integral_sq_le_of_eq_zero (hab : a ≤ b) {e : ℝ → ℝ}
   rwa [integral_congr_Ioo_of_le hab.le (f := fun x ↦ derivWithin e (Icc a b) x ^ 2)
     (g := fun x ↦ deriv e x ^ 2) (fun t ht ↦ by simp only [heq ht])] at h
 
-/-- **The derivative of a function with zero end values is bounded by its second derivative.** Let
-`e` have derivative `e'` and `e'` derivative `e''` on `[c, d]`, with `e''` square integrable and
-`e c = e d = 0`. Then `∫ e'² ≤ ((d - c) / π)² ∫ e''²`. -/
+/-- *The derivative of a function with zero end values is bounded by its second derivative.* Let
+{lean}`e` have derivative {lean}`e'` and {lean}`e'` derivative {lean}`e''` on $`[c, d]`, with
+{lean}`e''` square integrable and $`e(c) = e(d) = 0`. Then
+$`\int e'^2 \le ((d - c) / \pi)^2 \int e''^2`. -/
 theorem integral_sq_le_of_hasDerivWithinAt_of_eq_zero {c d : ℝ} (hcd : c ≤ d) {e e' e'' : ℝ → ℝ}
     (hd : ∀ x ∈ Icc c d, HasDerivWithinAt e (e' x) (Icc c d) x)
     (hd' : ∀ x ∈ Icc c d, HasDerivWithinAt e' (e'' x) (Icc c d) x)
@@ -645,9 +656,9 @@ namespace ContinuousLinearMap
 
 variable {a b : ℝ}
 
-/-- If `B m (f a) = B m (f b)` and `f - m` satisfies the Poincaré inequality
-`∫ₐᵇ ‖f - m‖² ≤ c² ∫ₐᵇ ‖f'‖²`, then the integral of a continuous bilinear form `B (f x) (f' x)` is
-bounded by `‖B‖ c` times the `L²` energy `∫ₐᵇ ‖f'‖²`. -/
+/-- If {lean}`B m (f a) = B m (f b)` and $`f - m` satisfies the Poincaré inequality
+$`\int_a^b \|f - m\|^2 \le c^2 \int_a^b \|f'\|^2`, then the integral of a continuous bilinear form
+$`B(f(x), f'(x))` is bounded by $`\|B\| c` times the $`L^2` energy $`\int_a^b \|f'\|^2`. -/
 theorem norm_integral_apply_apply_le_of_integral_norm_sub_sq_le {V G : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (B : V →L[ℝ] V →L[ℝ] G) (hab : a ≤ b) {f f' : ℝ → V} {m : V} {c : ℝ} (hc : 0 < c)
@@ -683,10 +694,10 @@ theorem norm_integral_apply_apply_le_of_integral_norm_sub_sq_le {V G : Type*}
         gcongr
     _ = ‖B‖ * c * ∫ x in a..b, ‖f' x‖ ^ 2 := by ring
 
-/-- Along a loop `f` on `[a, b]` with square-integrable derivative, the integral of a continuous
-bilinear form `B (f x) (f' x)` is bounded by `‖B‖ (b - a) / (2π)` times the `L²` energy of the
-loop. For a symplectic form `B` the left side is twice the symplectic area enclosed by the loop,
-and this is the isoperimetric inequality. -/
+/-- Along a loop {lean}`f` on $`[a, b]` with square-integrable derivative, the integral of a
+continuous bilinear form $`B(f(x), f'(x))` is bounded by $`\|B\| (b - a) / (2\pi)` times the $`L^2`
+energy of the loop. For a symplectic form {lean}`B` the left side is twice the symplectic area
+enclosed by the loop, and this is the isoperimetric inequality. -/
 theorem norm_integral_apply_apply_le {V G : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (B : V →L[ℝ] V →L[ℝ] G) (hab : a < b) {f f' : ℝ → V}
@@ -707,10 +718,11 @@ theorem norm_integral_apply_apply_le {V G : Type*} [NormedAddCommGroup V]
       (fun t ht => hf t (Ioo_subset_Icc_self ht.1)) hf'ii)
     (Filter.Eventually.of_forall fun t ht => hf t (uIoc_subset_uIcc ht)) hfab hf'
 
-/-- Along an arc `f` on `[a, b]` with square-integrable derivative whose endpoints lie in a
-subspace `K` on which `B` vanishes, the integral of a continuous bilinear form `B (f x) (f' x)` is
-bounded by `‖B‖ (b - a) / π` times the `L²` energy of the arc. For a symplectic form `B` and an
-isotropic subspace `K` this is the isoperimetric inequality for arcs with boundary on `K`. -/
+/-- Along an arc {lean}`f` on $`[a, b]` with square-integrable derivative whose endpoints lie in a
+subspace {lean}`K` on which {lean}`B` vanishes, the integral of a continuous bilinear form
+$`B(f(x), f'(x))` is bounded by $`\|B\| (b - a) / \pi` times the $`L^2` energy of the arc. For a
+symplectic form {lean}`B` and an isotropic subspace {lean}`K` this is the isoperimetric inequality
+for arcs with boundary on {lean}`K`. -/
 theorem norm_integral_apply_apply_le_of_mem {V G : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup G] [NormedSpace ℝ G]
     (B : V →L[ℝ] V →L[ℝ] G) {K : Submodule ℝ V} (hK : ∀ v ∈ K, ∀ w ∈ K, B v w = 0)

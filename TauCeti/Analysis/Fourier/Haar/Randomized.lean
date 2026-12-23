@@ -9,18 +9,20 @@ public import TauCeti.Analysis.Fourier.Haar.Localized
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Averaging
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # Randomized reciprocal Haar cutoffs
 
 The reciprocal Fourier transform of the even Haar correlation, restricted to the reference
-band `(1/2, 1)`, has randomized multiplier bound at most nine times the Hilbert bound.
+band $`(1/2, 1)`, has randomized multiplier bound at most nine times the Hilbert bound.
 Each summand may have its own translation and nonzero signed dilation. The constant is
 independent of the number of summands, so the estimate removes the smooth Haar factors
 from randomized sharp frequency projections simultaneously on all dyadic bands.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 
@@ -36,10 +38,10 @@ variable {ι X : Type*} [Fintype ι]
   {ν : Measure Circle} [IsProbabilityMeasure ν] [ν.IsMulLeftInvariant]
   {p : ℝ≥0∞} {C : ℝ≥0}
 
-/-- Independently affine copies of the reciprocal even Haar cutoff have randomized
-multiplier bound `9 C` whenever the Hilbert multiplier has bound `C`. The slopes may be
-negative and the bands may overlap. The estimate holds on the full inverse Fourier core,
-including both endpoint exponents. -/
+/-- Independently affine copies of the reciprocal even Haar cutoff have randomized multiplier bound
+{lean}`9 * C` whenever the Hilbert multiplier has bound {lean}`C`. The slopes may be negative and
+the bands may overlap. The estimate holds on the full inverse Fourier core, including both endpoint
+exponents. -/
 theorem FourierMultiplierBound.randomized_inv_fourier_shiftCorrelation_haarStep_le
     (h : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)
@@ -72,7 +74,7 @@ theorem FourierMultiplierBound.randomized_inv_fourier_shiftCorrelation_haarStep_
   exact_mod_cast mul_le_mul_of_nonneg_right hnum C.val_nonneg
 
 /-- Sharp affine reference-band projections are bounded by the randomized inputs with
-their even Haar factors applied. Only these cutoff inputs need belong to `Lᵖ`; the
+their even Haar factors applied. Only these cutoff inputs need belong to $`L^p`; the
 original inverse Fourier transforms need not. -/
 theorem FourierMultiplierBound.randomized_intervalProjection_le_shiftCorrelation_haarStep
     (h : FourierMultiplierBound p

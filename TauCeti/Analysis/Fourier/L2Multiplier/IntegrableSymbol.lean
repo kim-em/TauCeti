@@ -9,23 +9,28 @@ public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.L2Multiplier.SquareIntegrableSymbol
 import TauCeti.Analysis.Fourier.LpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier multipliers with integrable symbols
 
-A Fourier multiplier `T_m f = 𝓕⁻ (m • 𝓕 f)` on `L²(E, F)` with a bounded symbol `m` maps `L²` to
-`L²`. If the symbol is moreover integrable and `f ∈ L¹ ∩ L²`, then `𝓕 f` is the Fourier integral
-of `f`, bounded by `‖f‖₁`, so `m • 𝓕 f` is integrable and `T_m f` is the inverse Fourier integral
-of an integrable function. Hence `T_m f` is essentially bounded:
+A Fourier multiplier $`T_m f = \mathcal{F}^- (m \cdot \mathcal{F} f)` on $`L^2(E, F)` with a bounded
+symbol $`m` maps $`L^2` to $`L^2`. If the symbol is moreover integrable and $`f \in L^1 \cap L^2`,
+then $`\mathcal{F} f` is the Fourier integral of $`f`, bounded by $`\|f\|_1`, so
+$`m \cdot \mathcal{F} f` is integrable and $`T_m f` is the inverse Fourier integral of an integrable
+function. Hence $`T_m f` is essentially bounded:
 
-`‖T_m f‖_∞ ≤ ‖m‖₁ ‖f‖₁`
+$`\|T_m f\|_\infty \le \|m\|_1 \|f\|_1`
 
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one`). It is the `L¹` counterpart
-of the bound `‖T_m f‖_∞ ≤ ‖m‖₂ ‖f‖₂` for square-integrable symbols
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_two`): a multiplier whose symbol
-differs from that of another by an integrable function differs from it, on `L¹ ∩ L²`, by an
-operator from `L¹` to `L^∞`. Both are instances of the bound `‖T_m f‖_∞ ≤ ‖ψ • 𝓕 f‖₁`
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_integrable`).
+({forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one`). It is the $`L^1`
+counterpart of the bound $`\|T_m f\|_\infty \le \|m\|_2 \|f\|_2` for square-integrable symbols
+({name}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_two`): a multiplier whose
+symbol differs from that of another by an integrable function differs from it, on $`L^1 \cap L^2`,
+by an operator from $`L^1` to $`L^{\infty}`. Both are instances of the bound
+$`\|T_m f\|_\infty \le \|\psi \cdot \mathcal{F} f\|_1`
+({name}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_integrable`).
 -/
 
 public section
@@ -40,8 +45,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- **The `L¹ → L^∞` bound for an integrable symbol.** If the bounded symbol `m` agrees almost
-everywhere with an integrable `ψ`, then `‖T_m f‖_∞ ≤ ‖ψ‖₁ ‖f‖₁` for every `f ∈ L²`. -/
+/-- *The $`L^1 \to L^{\infty}` bound for an integrable symbol.* If the bounded symbol {lean}`m`
+agrees almost everywhere with an integrable {lean}`ψ`, then
+$`\|T_m f\|_\infty \le \|\psi\|_1 \|f\|_1` for every $`f \in L^2`. -/
 theorem eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one {m : Lp ℂ ∞ (volume : Measure E)}
     {ψ : E → ℂ} (hm : m =ᵐ[volume] ψ) (hψ : MemLp ψ 1 volume) (f : Lp F 2 (volume : Measure E)) :
     eLpNorm (fourierMultiplierCLM F m f) ∞ volume ≤ eLpNorm ψ 1 volume * eLpNorm f 1 volume := by

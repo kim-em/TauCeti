@@ -15,52 +15,62 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.SpecialFunctions.SmoothLowerTruncation
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-stationary phase
 
-Let `a` be a smooth compactly supported function on a finite-dimensional real inner product space
-`E`, and `Φ : E → F` a smooth map into a finite-dimensional real normed space. For a covector
-`Λ : F →L[ℝ] ℝ` consider the oscillatory integral
+Let $`a` be a smooth compactly supported function on a finite-dimensional real inner product space
+$`E`, and $`\Phi : E \to F` a smooth map into a finite-dimensional real normed space. For a covector
+$`\Lambda` (a continuous $`\mathbb{R}`-linear map from $`F` to $`\mathbb{R}`) consider the
+oscillatory integral
 
-`∫ 𝐞 (-Λ (Φ x)) a x dx`,
+$`\int \mathbf{e}(-\Lambda(\Phi(x)))\, a(x)\, dx`,
 
-whose phase `x ↦ Λ (Φ x)` has differential `Λ ∘ DΦ(x)`. If this differential is bounded below by a
-fixed multiple of `‖Λ‖` on the support of `a`, that is, if the phase has no stationary point there
-uniformly in the direction of `Λ`, then the integral decays faster than every power of `‖Λ‖`:
+whose phase $`x \mapsto \Lambda(\Phi(x))` has differential $`\Lambda \circ D\Phi(x)`. If this
+differential is bounded below by a fixed multiple of $`\|\Lambda\|` on the support of $`a`, that is,
+if the phase has no stationary point there uniformly in the direction of $`\Lambda`, then the
+integral decays faster than every power of $`\|\Lambda\|`:
 
-`(1 + ‖Λ‖) ^ N ‖∫ 𝐞 (-Λ (Φ x)) a x dx‖ ≤ C_N` whenever `c ‖Λ‖ ≤ ‖Λ ∘ DΦ(x)‖` on `supp a`
+$`(1 + \|\Lambda\|)^N \left\|\int \mathbf{e}(-\Lambda(\Phi(x)))\, a(x)\, dx\right\| \le C_N`
+whenever $`c \|\Lambda\| \le \|\Lambda \circ D\Phi(x)\|` on $`\operatorname{supp}(a)`
 
-(`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`). For linear `Φ` the integral
-is a Fourier transform of `a`; for `Φ x = (x, f x)` and `Λ (z, w) = ⟪z, ζ⟫ + ⟪w, η⟫` it is the
-oscillatory integral `∫ 𝐞 (-(⟪x, ζ⟫ + ⟪f x, η⟫)) a x dx` that controls the localized Fourier
-transforms of a pushforward along a smooth map `f`.
+({forward}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`). For linear $`\Phi`
+the integral is a Fourier transform of $`a`; for $`\Phi x = (x, f x)` and
+$`\Lambda(z, w) = \langle z, \zeta \rangle + \langle w, \eta \rangle` it is the oscillatory integral
+$`\int \mathbf{e}(-(\langle x, \zeta \rangle + \langle f(x), \eta \rangle))\, a(x)\, dx` that
+controls the localized Fourier transforms of a pushforward along a smooth map $`f`.
 
 ## Proof
 
-Write `Λ = ‖Λ‖ θ` with `‖θ‖ = 1`. The vector field `v = ∇ψ / ‖∇ψ‖²`, for the phase
-`ψ x = θ (Φ x)`, satisfies `Dψ(x) (v x) = 1`, so `𝐞 (-Λ (Φ x))` is `(-2πi‖Λ‖)⁻¹` times its
-derivative along `v`. Integrating by parts along `v` gives
+Write $`\Lambda = \|\Lambda\| \theta` with $`\|\theta\| = 1`. The vector field
+$`v = \nabla\psi / \|\nabla\psi\|^2`, for the phase $`\psi(x) = \theta(\Phi(x))`, satisfies
+$`D\psi(x)(v(x)) = 1`, so $`\mathbf{e}(-\Lambda(\Phi(x)))` is $`(-2\pi i\|\Lambda\|)^{-1}` times its
+derivative along $`v`. Integrating by parts along $`v` gives
 
-`∫ 𝐞 (-Λ (Φ x)) a x dx = (2πi‖Λ‖)⁻¹ ∫ 𝐞 (-Λ (Φ x)) (L_θ a) x dx`,
+$`\int \mathbf{e}(-\Lambda(\Phi(x)))\, a(x)\, dx = (2\pi i\|\Lambda\|)^{-1} \int \mathbf{e}(-\Lambda(\Phi(x)))\, (L_{\theta} a)(x)\, dx`,
 
-with `L_θ a = div (a v)`, and `N` integrations by parts gain `‖Λ‖ ^ (-N)`. The amplitudes
-`L_θ^N a` depend smoothly on `θ` and `x` jointly, so they are bounded uniformly for `θ` in the
-compact set of unit covectors with `c ≤ ‖θ ∘ DΦ(x)‖` on `supp a`. To keep everything smooth on
-all of `E`, the factor `‖∇ψ‖⁻²` is replaced by a smooth function that agrees with it where
-`‖∇ψ‖ ≥ c`.
+with $`L_{\theta}(a) = \operatorname{div}(a(v))`, and $`N` integrations by parts gain
+$`\|\Lambda\|^{-N}`. The amplitudes $`L_{\theta}^N a` depend smoothly on $`\theta` and $`x` jointly,
+so they are bounded uniformly for $`\theta` in the compact set of unit covectors with
+$`c \le \|\theta \circ D\Phi(x)\|` on $`\operatorname{supp}(a)`. To keep everything smooth on all of
+$`E`, the factor $`\|\nabla\psi\|^{-2}` is replaced by a smooth function that agrees with it where
+$`\|\nabla\psi\| \ge c`.
 
 ## Main results
 
-* `TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`: decay of order `N` of the
-  oscillatory integral with phase `Λ ∘ Φ`, uniformly over the covectors `Λ` whose phase is
-  uniformly non-stationary on the support of the amplitude.
-* `TauCeti.exists_one_add_norm_add_norm_pow_mul_norm_integral_mul_fourierChar_le`: the case of the
-  phase `⟪g x, m⟫ + ⟪x, ξ⟫` of a smooth map `g`, with decay in `1 + ‖m‖ + ‖ξ‖`.
+* {forward}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le`: decay of order $`N`
+  of the oscillatory integral with phase $`\Lambda \circ \Phi`, uniformly over the covectors
+  $`\Lambda` whose phase is uniformly non-stationary on the support of the amplitude.
+* {forward}`TauCeti.exists_one_add_norm_add_norm_pow_mul_norm_integral_mul_fourierChar_le`: the case
+  of the phase $`\langle g(x), m \rangle + \langle x, \xi \rangle` of a smooth map $`g`, with decay
+  in $`1 + \|m\| + \|\xi\|`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 7.7.1.
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Chapter VIII, §2, Proposition 4.
@@ -80,11 +90,12 @@ namespace NonstationaryPhaseAux
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The differential `θ ∘ DΦ(x)` of the phase `x ↦ θ (Φ x)`, as a function of `p = (θ, x)`. -/
+/-- The differential $`\theta \circ D\Phi(x)` of the phase $`x \mapsto \theta(\Phi(x))`, as a
+function of $`p = (\theta, x)`. -/
 private def dphase (Φ : E → F) (p : (F →L[ℝ] ℝ) × E) : E →L[ℝ] ℝ :=
   p.1.comp (fderiv ℝ Φ p.2)
 
-/-- The oscillating factor `𝐞 (-Λ (Φ y))`. -/
+/-- The oscillating factor {lean}`𝐞 (-Λ (Φ y))`. -/
 private def osc (Φ : E → F) (Λ : F →L[ℝ] ℝ) (y : E) : ℂ :=
   𝐞 (-Λ (Φ y))
 
@@ -111,12 +122,13 @@ private theorem contDiff_dphase {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) : Con
 
 variable [FiniteDimensional ℝ E]
 
-/-- The gradient of the phase `x ↦ θ (Φ x)`, as a function of `p = (θ, x)`. -/
+/-- The gradient of the phase $`x \mapsto \theta(\Phi(x))`, as a function of $`p = (\theta, x)`. -/
 private def grad (Φ : E → F) (p : (F →L[ℝ] ℝ) × E) : E :=
   (InnerProductSpace.toDual ℝ E).symm (dphase Φ p)
 
-/-- The vector field `∇ψ / ‖∇ψ‖²` along which the phase `ψ` has derivative one, with `‖∇ψ‖²`
-replaced by a smooth function bounded below by `δ` and equal to it where `‖∇ψ‖² ≥ 2 δ`. -/
+/-- The vector field $`\nabla\psi / \|\nabla\psi\|^2` along which the phase $`\psi` has derivative
+one, with $`\|\nabla\psi\|^2` replaced by a smooth function bounded below by {lean}`δ` and equal to
+it where $`\|\nabla\psi\|^2 \ge 2 \delta`. -/
 private def field (Φ : E → F) (δ : ℝ) (p : (F →L[ℝ] ℝ) × E) : E :=
   (smoothLowerTruncation δ (2 * δ) (‖grad Φ p‖ ^ 2))⁻¹ • grad Φ p
 
@@ -133,7 +145,7 @@ private theorem contDiff_field {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) {δ : 
   exact ((contDiff_smoothLowerTruncation δ (2 * δ)).comp (hg.norm_sq ℝ)).inv fun p ↦
     (hδ.trans_le (le_smoothLowerTruncation (by linarith) _)).ne'
 
-/-- Where `‖∇ψ‖² ≥ 2 δ`, the phase has derivative one along the vector field. -/
+/-- Where $`\|\nabla\psi\|^2 \ge 2 \delta`, the phase has derivative one along the vector field. -/
 private theorem dphase_field {Φ : E → F} {δ : ℝ} (hδ : 0 < δ) {p : (F →L[ℝ] ℝ) × E}
     (hp : 2 * δ ≤ ‖dphase Φ p‖ ^ 2) : dphase Φ p (field Φ δ p) = 1 := by
   have hpos : 0 < ‖dphase Φ p‖ ^ 2 := by linarith
@@ -141,12 +153,12 @@ private theorem dphase_field {Φ : E → F} {δ : ℝ} (hδ : 0 < δ) {p : (F �
     grad, ← InnerProductSpace.toDual_symm_apply, real_inner_self_eq_norm_sq, ← grad, norm_grad]
   exact inv_mul_cancel₀ hpos.ne'
 
-/-- The orthonormal basis of `E` used to write the divergence. -/
+/-- The orthonormal basis of {lean}`E` used to write the divergence. -/
 private abbrev obasis (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] := stdOrthonormalBasis ℝ E
 
-/-- The transpose `A ↦ div (A v)` of the derivative along the vector field `v`, acting on
-amplitudes `A (θ, x)` in the variable `x`. -/
+/-- The transpose $`A \mapsto \operatorname{div}(A v)` of the derivative along the vector field
+$`v`, acting on amplitudes $`A (\theta, x)` in the variable $`x`. -/
 private def lop (Φ : E → F) (δ : ℝ) (A : (F →L[ℝ] ℝ) × E → ℂ) (p : (F →L[ℝ] ℝ) × E) : ℂ :=
   ∑ i, fderiv ℝ (fun y ↦ ((⟪obasis E i, field Φ δ (p.1, y)⟫ : ℝ) : ℂ) * A (p.1, y)) p.2
     (obasis E i)
@@ -161,7 +173,7 @@ private theorem contDiff_lop {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) {δ : �
   exact (ofRealCLM.contDiff.comp (contDiff_const.inner ℝ ((contDiff_field hΦ hδ).comp h1))).mul
     (hA.comp h1)
 
-/-- `lop` does not enlarge the support in the variable `x`. -/
+/-- {name}`lop` does not enlarge the support in the variable $`x`. -/
 private theorem lop_eq_zero {Φ : E → F} {δ : ℝ} {A : (F →L[ℝ] ℝ) × E → ℂ} {K : Set E}
     (hK : IsClosed K) (hA : ∀ p : (F →L[ℝ] ℝ) × E, p.2 ∉ K → A p = 0) {p : (F →L[ℝ] ℝ) × E}
     (hp : p.2 ∉ K) : lop Φ δ A p = 0 := by
@@ -190,7 +202,7 @@ variable [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasur
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The derivative of the oscillating factor, in terms of the differential of the phase
-`θ ∘ Φ` for `θ = Λ / ‖Λ‖`. -/
+$`\theta \circ \Phi` for $`\theta = \Lambda / \|\Lambda\|`. -/
 private theorem fderiv_osc_apply {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) {Λ : F →L[ℝ] ℝ} (hΛ : Λ ≠ 0)
     (y u : E) : fderiv ℝ (osc Φ Λ) y u =
       -2 * Real.pi * I * ‖Λ‖ * dphase Φ (‖Λ‖⁻¹ • Λ, y) u * osc Φ Λ y := by
@@ -247,9 +259,10 @@ private theorem integral_mul_fderiv_osc {Φ : E → F} (hΦ : ContDiff ℝ ∞ �
     (fun y _ ↦ hf.differentiable (by simp) y)
     (fun y _ ↦ (hasFDerivAt_osc hΦ Λ y).differentiableAt)
 
-/-- **One integration by parts.** If the phase `θ ∘ Φ`, `θ = Λ / ‖Λ‖`, satisfies
-`2 δ ≤ ‖∇(θ ∘ Φ)‖²` on a compact set `K` outside which the amplitude vanishes, then integrating by
-parts along the vector field gains a factor `(2πi‖Λ‖)⁻¹`. -/
+/-- *One integration by parts.* If the phase $`\theta \circ \Phi`,
+$`\theta = \Lambda / \|\Lambda\|`, satisfies $`2 \delta \le \|\nabla(\theta \circ \Phi)\|^2` on a
+compact set {lean}`K` outside which the amplitude vanishes, then integrating by parts along the
+vector field gains a factor $`(2\pi i\|\Lambda\|)^{-1}`. -/
 private theorem integral_osc_mul_eq {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) {δ : ℝ} (hδ : 0 < δ)
     {A : (F →L[ℝ] ℝ) × E → ℂ} (hA : ContDiff ℝ ∞ A) {K : Set E} (hK : IsCompact K)
     (hAK : ∀ p : (F →L[ℝ] ℝ) × E, p.2 ∉ K → A p = 0) {Λ : F →L[ℝ] ℝ} (hΛ : Λ ≠ 0)
@@ -291,7 +304,8 @@ private theorem integral_osc_mul_eq {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) {
         simp_rw [hlop, Finset.mul_sum]
         rw [integral_finsetSum _ fun i _ ↦ (hibp i).2.1]
 
-/-- **Iterated integration by parts**: `k` integrations by parts gain `(2πi‖Λ‖)⁻ᵏ`. -/
+/-- *Iterated integration by parts*: {lean}`k` integrations by parts gain
+$`(2\pi i\|\Lambda\|)^{-k}`. -/
 private theorem integral_osc_mul_eq_iterate {Φ : E → F} (hΦ : ContDiff ℝ ∞ Φ) {δ : ℝ}
     (hδ : 0 < δ) {A : (F →L[ℝ] ℝ) × E → ℂ} (hA : ContDiff ℝ ∞ A) {K : Set E} (hK : IsCompact K)
     (hAK : ∀ p : (F →L[ℝ] ℝ) × E, p.2 ∉ K → A p = 0) {Λ : F →L[ℝ] ℝ} (hΛ : Λ ≠ 0)
@@ -323,7 +337,7 @@ private theorem norm_integral_osc_mul_le {Φ : E → F} {Λ θ : F →L[ℝ] ℝ
     · simp [indicator_of_notMem hy, hBK y hy]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The factor gained by `N` integrations by parts beats `(1 + t) ^ N` for `t ≥ 1`. -/
+/-- The factor gained by {lean}`N` integrations by parts beats $`(1 + t)^N` for $`t \ge 1`. -/
 private theorem one_add_pow_mul_norm_inv_le {t X Y : ℝ} (ht : 1 ≤ t) (hX : 0 ≤ X) (hXY : X ≤ Y)
     (N : ℕ) : (1 + t) ^ N * (‖(2 * Real.pi * I * t : ℂ)⁻¹‖ ^ N * X) ≤ Real.pi⁻¹ ^ N * Y := by
   have hnorm : ‖(2 * Real.pi * I * t : ℂ)⁻¹‖ = (2 * Real.pi * t)⁻¹ := by
@@ -340,11 +354,12 @@ end NonstationaryPhaseAux
 
 open NonstationaryPhaseAux
 
-/-- **Non-stationary phase.** Let `a` be a smooth compactly supported function on `E` and
-`Φ : E → F` a smooth map. For every `c > 0` and every `N`, the oscillatory integral
-`∫ 𝐞 (-Λ (Φ x)) a x dx` is `O(‖Λ‖ ^ (-N))` uniformly over the covectors `Λ` whose phase
-`x ↦ Λ (Φ x)` is uniformly non-stationary on the support of `a`, in the sense that
-`c ‖Λ‖ ≤ ‖Λ ∘ DΦ(x)‖` for every `x ∈ supp a`. -/
+/-- *Non-stationary phase.* Let {lean}`a` be a smooth compactly supported function on {lean}`E` and
+$`\Phi : E \to F` a smooth map. For every $`c > 0` and every {lean}`N`, the oscillatory integral
+$`\int \mathbf{e}(-\Lambda(\Phi(x)))\, a(x)\, dx` is $`O(\|\Lambda\|^{-N})` uniformly over the
+covectors $`\Lambda` whose phase $`x \mapsto \Lambda(\Phi(x))` is uniformly non-stationary on the
+support of {lean}`a`, in the sense that $`c \|\Lambda\| \le \|\Lambda \circ D\Phi(x)\|` for every
+$`x \in \operatorname{supp}(a)`. -/
 theorem exists_one_add_norm_pow_mul_norm_integral_fourierChar_le
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -400,14 +415,16 @@ theorem exists_one_add_norm_pow_mul_norm_integral_fourierChar_le
   rw [hosc, integral_osc_mul_eq_iterate hΦ hδ hA hK hAK hΛ0 hKΛ N, norm_mul, norm_pow]
   exact one_add_pow_mul_norm_inv_le h1.le (norm_nonneg _) hbound N
 
-/-- **Non-stationary phase for a graph phase.** For a smooth compactly supported `ψ` on `E` and a
-smooth map `g : E → F`, the oscillatory integral `∫ ψ(x) 𝐞(-(⟪g x, m⟫ + ⟪x, ξ⟫)) dx` decays
-faster than every power of `1 + ‖m‖ + ‖ξ‖`, uniformly over the pairs `(m, ξ)` for which the
-gradient `Dg(x)ᵀ m + ξ` of the phase is at least `c (‖m‖ + ‖ξ‖)` on the support of `ψ`. This is
-`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le` for `Φ x = (g x, x)` and the
-covector `(z, w) ↦ ⟪m, z⟫ + ⟪ξ, w⟫`. Unlike
-`TauCeti.exists_norm_integral_mul_fourierChar_inner_sub_le`, the gradient is bounded below
-pointwise rather than through a fixed approximation of `Dg(x)ᵀ`. -/
+/-- *Non-stationary phase for a graph phase.* For a smooth compactly supported {lean}`ψ` on
+{lean}`E` and a smooth map $`g : E \to F`, the oscillatory integral
+$`\int \psi(x)\, \mathbf{e}(-(\langle g(x), m \rangle + \langle x, \xi \rangle))\, dx` decays faster
+than every power of $`1 + \|m\| + \|\xi\|`, uniformly over the pairs $`(m, \xi)` for which the
+gradient $`Dg(x)^T m + \xi` of the phase is at least $`c (\|m\| + \|\xi\|)` on the support of
+{lean}`ψ`. This is {name}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_fourierChar_le` for
+$`\Phi x = (g x, x)` and the covector
+$`(z, w) \mapsto \langle m, z \rangle + \langle \xi, w \rangle`. Unlike
+{name (scope := "TauCeti.Analysis.Fourier.NonstationaryPhase.Directional")}`TauCeti.exists_norm_integral_mul_fourierChar_inner_sub_le`,
+the gradient is bounded below pointwise rather than through a fixed approximation of $`Dg(x)^T`. -/
 theorem exists_one_add_norm_add_norm_pow_mul_norm_integral_mul_fourierChar_le
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]

@@ -10,15 +10,17 @@ public import TauCeti.Analysis.Normed.Module.ProjectionFamily.Basic
 import TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic
 import Mathlib.Order.Filter.AtTopBot.Interval
 
+set_option doc.verso true
+
 /-!
 # Fourier partial sums on Banach-valued Lp spaces
 
-Finite Fourier sums, built from `TauCeti.ProjectionFamily`, act as bounded projections on
-`Lp E p haarAddCircle`. For `1 ≤ p < ∞`, the vector-valued Fourier modes span a dense
-subspace. Consequently,
-uniform boundedness of the symmetric Fourier partial sums is equivalent to their
-norm convergence to every input. Bounds can be tested on trigonometric polynomials
-without increasing the constant.
+Finite Fourier sums, built from {name}`TauCeti.ProjectionFamily`, act as bounded projections on
+{name (full := MeasureTheory.Lp)}`Lp` of $`E` with exponent $`p` over
+{name}`AddCircle.haarAddCircle`. For $`1 \le p < \infty`, the vector-valued Fourier modes span a
+dense subspace. Consequently, uniform boundedness of the symmetric Fourier partial sums is
+equivalent to their norm convergence to every input. Bounds can be tested on trigonometric
+polynomials without increasing the constant.
 
 The circle has arbitrary positive period and Haar probability measure. No geometric
 assumption on the complex Banach space is made: the equivalence does not assert that
@@ -26,7 +28,7 @@ either condition holds for every Banach space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.4.
 -/
 
@@ -44,7 +46,7 @@ variable {T : ℝ} [Fact (0 < T)] {E : Type*}
 
 variable [CompleteSpace E]
 
-/-- The mutually annihilating Fourier mode projections on Bochner `Lᵖ`. -/
+/-- The mutually annihilating Fourier mode projections on Bochner $`L^p`. -/
 def fourierProjectionFamily (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     ProjectionFamily ℤ ℂ (Lp E p (haarAddCircle (T := T))) where
   component n := (fourierModeLp p n).comp (fourierCoeffCLM p n)
@@ -65,7 +67,7 @@ theorem fourierProjectionFamily_component (n : ℤ) (f : Lp E p (haarAddCircle (
       fourierModeLp (T := T) p n (AddCircle.fourierCoeff f n) := by
   simp only [fourierProjectionFamily, ContinuousLinearMap.comp_apply, fourierCoeffCLM_apply]
 
-/-- Projection onto a finite set of Fourier frequencies on Bochner `Lᵖ` with Banach fibre. -/
+/-- Projection onto a finite set of Fourier frequencies on Bochner $`L^p` with Banach fibre. -/
 def fourierSumCLM (p : ℝ≥0∞) [Fact (1 ≤ p)] (s : Finset ℤ) :
     Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)) :=
   (fourierProjectionFamily p).partialSum s
@@ -158,7 +160,7 @@ theorem finiteSumsOfRanges_fourierProjectionFamily :
     rintro f ⟨n, x, rfl⟩
     exact Submodule.mem_iSup_of_mem n ⟨fourierModeLp p n x, by simp⟩
 
-/-- The symmetric Fourier partial sum, with frequencies `-N, …, N`. -/
+/-- The symmetric Fourier partial sum, with frequencies $`-N, \ldots, N`. -/
 def fourierPartialSumCLM (p : ℝ≥0∞) [Fact (1 ≤ p)] (N : ℕ) :
     Lp E p (haarAddCircle (T := T)) →L[ℂ] Lp E p (haarAddCircle (T := T)) :=
   fourierSumCLM p (Finset.Icc (-(N : ℤ)) N)
@@ -231,7 +233,7 @@ theorem eventually_fourierPartialSumCLM_eq_self_of_mem_span
     (by rwa [finiteSumsOfRanges_fourierProjectionFamily]))
 
 /-- Bounds on trigonometric polynomials characterize the norm of each symmetric Fourier
-partial sum for `1 ≤ p < ∞`, with exactly the same constant on all of Bochner `Lᵖ`. -/
+partial sum for $`1 \le p < \infty`, with exactly the same constant on all of Bochner $`L^p`. -/
 theorem norm_fourierPartialSumCLM_le_iff (hp : p ≠ ∞) (N : ℕ) (C : ℝ≥0) :
     ‖fourierPartialSumCLM (T := T) (E := E) p N‖ ≤ C ↔
       ∀ (s : Finset ℤ) (c : ℤ → E),
@@ -259,7 +261,7 @@ theorem norm_fourierPartialSumCLM_le_iff_eLpNorm (hp : p ≠ ∞) (N : ℕ) (C :
   simpa only [hm, Finset.sum_filter, smul_ite, smul_zero] using
     (fourierPartialSumCLM (T := T) (E := E) p N).norm_le_iff_periodicMultiplier hp hS C
 
-/-- For `1 ≤ p < ∞`, a common operator bound makes symmetric Fourier partial sums converge
+/-- For $`1 \le p < \infty`, a common operator bound makes symmetric Fourier partial sums converge
 to every input. -/
 theorem tendsto_fourierPartialSumCLM_of_bound (hp : p ≠ ∞) {C : ℝ}
     (hC : ∀ N, ‖fourierPartialSumCLM (T := T) (E := E) p N‖ ≤ C)
@@ -272,7 +274,7 @@ theorem tendsto_fourierPartialSumCLM_of_bound (hp : p ≠ ∞) {C : ℝ}
     (Filter.EventuallyEq.symm (eventually_fourierPartialSumCLM_eq_self_of_mem_span hg))
 
 /-- Symmetric Fourier partial sums are uniformly bounded exactly when they converge in norm
-to every input in the Banach-valued `Lᵖ` space, for `1 ≤ p < ∞`. -/
+to every input in the Banach-valued $`L^p` space, for $`1 \le p < \infty`. -/
 theorem exists_bound_fourierPartialSumCLM_iff_tendsto (hp : p ≠ ∞) :
     (∃ C : ℝ, ∀ N, ‖fourierPartialSumCLM (T := T) (E := E) p N‖ ≤ C) ↔
       ∀ f : Lp E p (haarAddCircle (T := T)),

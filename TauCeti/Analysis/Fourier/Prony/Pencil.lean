@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.Fourier.Prony
 public import TauCeti.LinearAlgebra.Matrix.Charpoly.Companion
 
+set_option doc.verso true
+
 /-!
 # The matrix pencil of an exponential sum
 
-For samples `h n = ∑ j, c j * z j ^ n`, let `H s` have entries `h (s + i + k)`.
+For samples $`h(n) = \sum_j c(j) \cdot z(j)^n`, let $`H(s)` have entries $`h(s + i + k)`.
 Multiplication on the right by the companion matrix of a monic polynomial vanishing at the nodes
 advances the samples by one when the column count is its degree. For the square sections of size
-`M`, the number of terms, this gives `det (ζ • H 0 - H 1) = det (H 0) * ∏ j, (ζ - z j)`.
-Over an integral domain, with exactly `M` columns and at least `M` rows, the pencil recovers the
-pairwise distinct nodes when each shifted weight `c j * z j ^ s` is nonzero. With more columns
-the coefficient vector of the nodal polynomial lies in
-the kernel of every section, so the pencil equation holds for every scalar.
+$`M`, the number of terms, this gives
+$`\det(\zeta \cdot H(0) - H(1)) = \det(H(0)) \cdot \prod_j (\zeta - z(j))`. Over an integral domain,
+with exactly $`M` columns and at least $`M` rows, the pencil recovers the pairwise distinct nodes
+when each shifted weight $`c(j) \cdot z(j)^s` is nonzero. With more columns the coefficient vector
+of the nodal polynomial lies in the kernel of every section, so the pencil equation holds for every
+scalar.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, §10.2,
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, §10.2,
   Lemma 10.9 and equation (10.23).
 -/
 
@@ -32,7 +35,7 @@ open Finset Function Lagrange Matrix Polynomial
 
 namespace TauCeti
 
-/-- The rectangular Hankel matrix of exponential samples, starting at sample `s`. -/
+/-- The rectangular Hankel matrix of exponential samples, starting at sample {lean}`s`. -/
 def pronyHankel {R ι : Type*} [Semiring R] [Fintype ι] (z c : ι → R) (L K s : ℕ) :
     Matrix (Fin L) (Fin K) R :=
   Matrix.of fun i k ↦ ∑ j, c j * z j ^ (s + i.val + k.val)
@@ -141,7 +144,7 @@ theorem exists_pronyHankel_eigenvector {R : Type*} [CommRing R] [Nontrivial R] {
     ring
   · simp [p, eval_nodal_at_node (mem_erase.mpr ⟨hij, mem_univ i⟩)]
 
-/-- Taking the first `m` rows of a Prony matrix preserves its starting sample. -/
+/-- Taking the first {lean}`m` rows of a Prony matrix preserves its starting sample. -/
 theorem pronyHankel_submatrix_castLE {R ι : Type*} [Semiring R] [Fintype ι] (z c : ι → R)
     {m L : ℕ} (hL : m ≤ L) (K s : ℕ) :
     (pronyHankel z c L K s).submatrix (Fin.castLE hL) id = pronyHankel z c m K s := by
@@ -149,7 +152,7 @@ theorem pronyHankel_submatrix_castLE {R ι : Type*} [Semiring R] [Fintype ι] (z
   simp only [submatrix_apply, pronyHankel_apply, Fin.val_castLE, id_eq]
 
 /-- Over an integral domain, suppose the nodes are pairwise distinct and every shifted weight
-`c j * z j ^ s` is nonzero. With exactly as many columns as nodes and at least that many rows,
+$`c(j) \cdot z(j)^s` is nonzero. With exactly as many columns as nodes and at least that many rows,
 a nonzero vector solves the pencil equation exactly at a node. -/
 theorem exists_pronyHankel_eigenvector_iff {R : Type*} [CommRing R] [IsDomain R] {M L : ℕ}
     {z : Fin M → R} (c : Fin M → R) (hL : M ≤ L) (hz : Injective z) (s : ℕ)

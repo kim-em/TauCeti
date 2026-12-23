@@ -9,25 +9,27 @@ public import TauCeti.Analysis.Fourier.Torus.ZLattice.Quotient
 public import TauCeti.Analysis.Fourier.Multiplier.DeLeeuw
 import TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables
 
+set_option doc.verso true
+
 /-!
 # Reverse transference along a dual lattice
 
-Let `L` be a full period lattice in Euclidean space and put Haar probability on its quotient.
+Let $`L` be a full period lattice in Euclidean space and put Haar probability on its quotient.
 A symbol strongly continuous off zero is a Euclidean Fourier multiplier whenever its values on
 successively finer copies of the dual lattice give uniformly bounded multipliers on mean-zero
 Fourier polynomials of the quotient. More precisely, the Euclidean multiplier norm is bounded
 by the liminf of the polynomial bounds along any positive mesh sequence tending to zero.
 
-The Fourier modes are `Module.Basis.latticeFourier`; their frequencies are
-`Module.Basis.dualLatticePoint`, the inverse transpose of the period basis applied to an integer
-index. Circle coordinates identify the quotient measures, while linear coordinate invariance
+The Fourier modes are {name}`Module.Basis.latticeFourier`; their frequencies are
+{name}`Module.Basis.dualLatticePoint`, the inverse transpose of the period basis applied to an
+integer index. Circle coordinates identify the quotient measures, while linear coordinate invariance
 of Euclidean multiplier norms cancels the determinant factors. No orthogonality or covolume
 normalization of the period basis is required.
 
 ## References
 
-* K. de Leeuw, *On Lᵖ multipliers*, Ann. of Math. (2) 81 (1965), 364–379.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* K. de Leeuw, _On Lᵖ multipliers_, Ann. of Math. (2) 81 (1965), 364–379.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2 and 5.7.
 -/
 

@@ -12,28 +12,32 @@ import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.Analysis.Fourier.Torus.Uniqueness
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier symbol of a constant-coefficient second-order operator on the torus
 
-On `UnitAddTorus d`, the operator `-∑ i, ∑ j, A i j ∂ᵢ∂ⱼ` has real Fourier symbol
-`(2π)² k ⬝ᵥ (A *ᵥ k)`. This uses the sign of the nonnegative Laplacian for a
-positive definite coefficient matrix. The formula holds for any real matrix and includes
-mixed derivatives, as needed for a flat metric in nonorthogonal coordinates.
+On {forward_lean}`UnitAddTorus d`, the operator $`-\sum_i \sum_j A_{ij} \partial_i \partial_j` has
+real Fourier symbol $`(2\pi)^2 \, k \cdot (A k)`. This uses the sign of the nonnegative Laplacian
+for a positive definite coefficient matrix. The formula holds for any real matrix and includes mixed
+derivatives, as needed for a flat metric in nonorthogonal coordinates.
 
-The eigen-equation on functions with a `C²` lift holds exactly when every nonzero Fourier
+The eigen-equation on functions with a $`C^2` lift holds exactly when every nonzero Fourier
 coefficient has the prescribed symbol value. Every integer frequency gives a smooth eigenmode.
 
-For a flat torus in lattice coordinates, take `A` to be the inverse Gram matrix of the
+For a flat torus in lattice coordinates, take $`A` to be the inverse Gram matrix of the
 lattice basis. The eigenvalue criterion then reduces the spectral calculation to the values
 of this quadratic form on integer frequencies.
 
 ## Related results
 
-* `UnitAddTorus.mFourierCoeff_lineDeriv` and its coordinate specialization
-  `UnitAddTorus.mFourierCoeff_lineDeriv_single`: first-order Fourier multipliers.
-* `MeasureTheory.Integrable.ae_eq_of_forall_mFourierCoeff_eq`: Fourier uniqueness for integrable
-  functions; `Continuous.eq_of_mFourierCoeff_eq` is the continuous-function counterpart.
+* {name}`UnitAddTorus.mFourierCoeff_lineDeriv` and its coordinate specialization
+  {name}`UnitAddTorus.mFourierCoeff_lineDeriv_single`: first-order Fourier multipliers.
+* {name}`MeasureTheory.Integrable.ae_eq_of_forall_mFourierCoeff_eq`: Fourier uniqueness for
+  integrable functions; {name}`Continuous.eq_of_mFourierCoeff_eq` is the continuous-function
+  counterpart.
 -/
 
 public section
@@ -47,7 +51,7 @@ namespace Matrix
 
 variable {d : Type*} [Fintype d]
 
-/-- The real Fourier symbol of `-∑ i, ∑ j, A i j ∂ᵢ∂ⱼ` on the unit torus. -/
+/-- The real Fourier symbol of $`-\sum_i \sum_j A_{ij} \partial_i \partial_j` on the unit torus. -/
 def torusSecondOrderSymbol (A : Matrix d d ℝ) (k : d → ℤ) : ℝ :=
   (2 * π) ^ 2 * ((fun i ↦ (k i : ℝ)) ⬝ᵥ (A *ᵥ fun i ↦ (k i : ℝ)))
 
@@ -66,7 +70,8 @@ theorem zero_torusSecondOrderSymbol (k : d → ℤ) :
   simp [torusSecondOrderSymbol]
 
 open Classical in
-/-- The constant-coefficient operator `-∑ i, ∑ j, A i j ∂ᵢ∂ⱼ` on the unit torus. -/
+/-- The constant-coefficient operator $`-\sum_i \sum_j A_{ij} \partial_i \partial_j` on the unit
+torus. -/
 def torusSecondOrderOperator (A : Matrix d d ℝ) (f : UnitAddTorus d → ℂ) : UnitAddTorus d → ℂ :=
   ∑ i, ∑ j, -(A i j : ℂ) • lineDeriv (lineDeriv f (Pi.single j 1)) (Pi.single i 1)
 
@@ -101,7 +106,7 @@ theorem torusSecondOrderOperator_zero (A : Matrix d d ℝ) :
     A.torusSecondOrderOperator 0 = 0 :=
   A.torusSecondOrderOperator_const 0
 
-/-- A constant-coefficient second-order operator maps `C^(n+2)` lifts to `C^n` lifts. -/
+/-- A constant-coefficient second-order operator maps $`C^{n+2}` lifts to $`C^n` lifts. -/
 theorem contDiff_torusSecondOrderOperator (A : Matrix d d ℝ) {f : UnitAddTorus d → ℂ} {n : ℕ∞ω}
     (hf : ContDiff ℝ (n + 2) fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) :
     ContDiff ℝ n fun x : d → ℝ ↦ A.torusSecondOrderOperator f (fun i ↦ (x i : UnitAddCircle)) := by
@@ -117,8 +122,9 @@ theorem torusSecondOrderOperator_mem_smoothFunctions (A : Matrix d d ℝ) {f : U
     (by simpa only [← one_add_one_eq_two, ← add_assoc, ENat.coe_top_add_one]
       using mem_smoothFunctions.1 hf))
 
-/-- For `f` with a `C²` lift, the `k`-th Fourier coefficient of `A.torusSecondOrderOperator f`
-is the coefficient of `f` multiplied by the real quadratic symbol at `k`. -/
+/-- For {lean}`f` with a $`C^2` lift, the {lean}`k`-th Fourier coefficient of
+{lean}`A.torusSecondOrderOperator f` is the coefficient of {lean}`f` multiplied by the real
+quadratic symbol at {lean}`k`. -/
 @[simp]
 theorem mFourierCoeff_torusSecondOrderOperator (A : Matrix d d ℝ) {f : UnitAddTorus d → ℂ}
     (hf : ContDiff ℝ 2 fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) (k : d → ℤ) :
@@ -145,7 +151,7 @@ theorem mFourierCoeff_torusSecondOrderOperator (A : Matrix d d ℝ) {f : UnitAdd
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   linear_combination -(2 * π : ℂ) ^ 2 * A i j * k i * k j * mFourierCoeff f k * Complex.I_sq
 
-/-- A function with a `C²` lift satisfies the eigen-equation exactly when its nonzero
+/-- A function with a $`C^2` lift satisfies the eigen-equation exactly when its nonzero
 coefficients lie at frequencies with the prescribed symbol value. -/
 theorem torusSecondOrderOperator_eq_smul_iff (A : Matrix d d ℝ) {f : UnitAddTorus d → ℂ}
     (hf : ContDiff ℝ 2 fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) {μ : ℂ} :
@@ -166,7 +172,7 @@ theorem torusSecondOrderOperator_eq_smul_iff (A : Matrix d d ℝ) {f : UnitAddTo
     · simp [hk]
     · rw [h k hk]
 
-/-- Every nonzero eigenfunction with a `C²` lift has a nonzero Fourier coefficient at a
+/-- Every nonzero eigenfunction with a $`C^2` lift has a nonzero Fourier coefficient at a
 frequency whose symbol is its eigenvalue. -/
 theorem exists_torusSecondOrderSymbol_eq_of_eigenfunction (A : Matrix d d ℝ)
     {f : UnitAddTorus d → ℂ}
@@ -177,8 +183,8 @@ theorem exists_torusSecondOrderSymbol_eq_of_eigenfunction (A : Matrix d d ℝ)
   obtain ⟨k, hk⟩ := hc.exists_mFourierCoeff_ne_zero hne
   exact ⟨k, hk, (A.torusSecondOrderOperator_eq_smul_iff hf).1 h k hk⟩
 
-/-- The Fourier monomial at `k` is a smooth eigenfunction with eigenvalue
-`A.torusSecondOrderSymbol k`. -/
+/-- The Fourier monomial at {lean}`k` is a smooth eigenfunction with eigenvalue
+{lean}`A.torusSecondOrderSymbol k`. -/
 @[simp]
 theorem torusSecondOrderOperator_mFourier (A : Matrix d d ℝ) (k : d → ℤ) :
     A.torusSecondOrderOperator (mFourier k) = (A.torusSecondOrderSymbol k : ℂ) • ⇑(mFourier k) := by
@@ -190,7 +196,7 @@ theorem torusSecondOrderOperator_mFourier (A : Matrix d d ℝ) (k : d → ℤ) :
     rfl
   · exact (hl (by simp [mFourierCoeff_mFourier, h])).elim
 
-/-- The second-order torus operator is additive on functions with `C²` lifts. -/
+/-- The second-order torus operator is additive on functions with $`C^2` lifts. -/
 theorem torusSecondOrderOperator_add (A : Matrix d d ℝ) {f g : UnitAddTorus d → ℂ}
     (hf : ContDiff ℝ 2 fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))
     (hg : ContDiff ℝ 2 fun x : d → ℝ ↦ g fun i ↦ (x i : UnitAddCircle)) :
@@ -210,7 +216,7 @@ theorem torusSecondOrderOperator_add (A : Matrix d d ℝ) {f g : UnitAddTorus d 
     mul_add]
 
 /-- The second-order torus operator commutes with complex scalar multiplication on functions
-with `C²` lifts. -/
+with $`C^2` lifts. -/
 theorem torusSecondOrderOperator_smul (A : Matrix d d ℝ) {f : UnitAddTorus d → ℂ}
     (hf : ContDiff ℝ 2 fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) (c : ℂ) :
     A.torusSecondOrderOperator (c • f) = c • A.torusSecondOrderOperator f := by

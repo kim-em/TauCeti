@@ -15,47 +15,57 @@ import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
 import TauCeti.MeasureTheory.Function.SimpleFunc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier type of the Lions–Peetre mean spaces
 
-Let `(X₀, X₁)` be a compatible couple of complex Banach spaces and `0 < θ < 1`. Suppose that `Xⱼ`
-has the Fourier bound `Aⱼ` at the exponents `(pⱼ, qⱼ)` on a finite-dimensional real inner product
-space `E` (`TauCeti.FourierBound`), where `1 ≤ pⱼ < ∞` and `pⱼ ≤ qⱼ`. Measure functions with values
-in `X₀ ∩ X₁` by the Lions–Peetre second mean `S = TauCeti.CompatibleCouple.secondMean θ p₀ p₁`
-built from the same exponents `p₀, p₁`. For `1 / p = (1 - θ) / p₀ + θ / p₁` and
-`1 / q = (1 - θ) / q₀ + θ / q₁`, every simple function `u : E → X₀ ∩ X₁` whose support has finite
-measure satisfies
+Let $`(X_0, X_1)` be a compatible couple of complex Banach spaces and $`0 < \theta < 1`. Suppose
+that $`X_j` has the Fourier bound $`A_j` at the exponents $`(p_j, q_j)` on a finite-dimensional real
+inner product space $`E` ({name}`TauCeti.FourierBound`), where $`1 \le p_j < \infty` and
+$`p_j \le q_j`. Measure functions with values in $`X_0 \cap X_1` by the Lions–Peetre second mean
+$`S = \operatorname{secondMean}(\theta, p_0, p_1)` ({name}`TauCeti.CompatibleCouple.secondMean`)
+built from the same exponents $`p_0, p_1`. For $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`, every simple function $`u : E \to X_0 \cap X_1` whose
+support has finite measure satisfies
 
-`‖ξ ↦ S (𝓕 u ξ)‖_{L^q} ≤ A₀ ^ (1 - θ) A₁ ^ θ ‖x ↦ S (u x)‖_{Lᵖ}`
+$`\|\xi \mapsto S(\mathcal{F} u \xi)\|_{L^q} \le A_0^{1 - \theta} A_1^{\theta} \|x \mapsto S(u(x))\|_{L^p}`
 
-(`TauCeti.CompatibleCouple.eLpNorm_secondMean_fourier_le`). The fibre intersection is dense in
-the mean space, so this gives a Fourier operator on the full Bochner space with the same bound
-and agreement with the Fourier integral (`TauCeti.CompatibleCouple.fourierBound_meanSpace`).
-For conjugate exponents `qⱼ = pⱼ'` with `pⱼ ≤ 2`, the mean space thus has Fourier type `p` with
-constant `A₀ ^ (1 - θ) A₁ ^ θ`.
+({forward}`TauCeti.CompatibleCouple.eLpNorm_secondMean_fourier_le`). The fibre intersection is dense
+in the mean space, so this gives a Fourier operator on the full Bochner space with the same bound
+and agreement with the Fourier integral
+({forward}`TauCeti.CompatibleCouple.fourierBound_meanSpace`). For conjugate exponents $`q_j = p_j'`
+with $`p_j \le 2`, the mean space thus has Fourier type $`p` with constant
+$`A_0^{1 - \theta} A_1^{\theta}`.
 
 ## The argument
 
-Fix `r > 1`. Each nonzero value `y` of `u` has a mean representation `ρ y` whose two weighted norms
-are at most `(r S y) ^ (p / p₀)` and `(r S y) ^ (p / p₁)`
-(`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_rpow`). Writing
-`u = ∑ y, 1_{u = y} y`, the function `R ξ = ∑ y, 𝓕 1_{u = y} ξ • ρ y` represents `𝓕 u ξ`, so
-`S (𝓕 u ξ) ≤ α ξ ^ (1 - θ) β ξ ^ θ` for the two weighted norms `α ξ`, `β ξ` of `R ξ`. Hölder's
-inequality bounds `‖ξ ↦ S (𝓕 u ξ)‖_q` by `‖α‖_{q₀} ^ (1 - θ) ‖β‖_{q₁} ^ θ`. For each `t > 0` the
-function `ξ ↦ R ξ t` is the Fourier transform of `x ↦ ρ (u x) t`. Minkowski's inequality for mixed
-norms (`p₀ ≤ q₀`), the Fourier bound in `X₀` and Fubini's theorem therefore give
+Fix $`r > 1`. Each nonzero value $`y` of $`u` has a mean representation $`\rho y` whose two weighted
+norms are at most $`(r S y)^{p / p_0}` and $`(r S y)^{p / p_1}`
+({name}`TauCeti.CompatibleCouple.exists_isMeanRepresentation_meanENorm_le_rpow`). Writing
+$`u = \sum_y 1_{u = y} y`, the function $`R \xi = \sum_y \mathcal{F} 1_{u = y}(\xi) \cdot \rho y`
+represents $`\mathcal{F} u \xi`, so
+$`S(\mathcal{F} u \xi) \le (\alpha \xi)^{1 - \theta} (\beta \xi)^{\theta}` for the two weighted
+norms $`\alpha \xi`, $`\beta \xi` of $`R \xi`. Hölder's inequality bounds
+$`\|\xi \mapsto S(\mathcal{F} u \xi)\|_q` by
+$`\|\alpha\|_{q_0}^{1 - \theta} \|\beta\|_{q_1}^{\theta}`. For each $`t > 0` the function
+$`\xi \mapsto R \xi t` is the Fourier transform of $`x \mapsto \rho(u(x))(t)`. Minkowski's
+inequality for mixed norms ($`p_0 \le q_0`), the Fourier bound in $`X_0` and Fubini's theorem
+therefore give
 
-`‖α‖_{q₀} ≤ A₀ ‖x ↦ ‖t ^ (-θ) ρ (u x) t‖_{L^{p₀}(dt / t; X₀)}‖_{p₀} ≤ A₀ ‖r S ∘ u‖_p ^ (p / p₀)`,
+$`\|\alpha\|_{q_0} \le A_0 \|x \mapsto \|t^{-\theta} \rho(u(x))(t)\|_{L^{p_0}(dt / t; X_0)}\|_{p_0} \le A_0 \|r S \circ u\|_p^{p / p_0}`,
 
-and similarly `‖β‖_{q₁} ≤ A₁ ‖r S ∘ u‖_p ^ (p / p₁)`. Since `(1 - θ) p / p₀ + θ p / p₁ = 1`, the
-product is `A₀ ^ (1 - θ) A₁ ^ θ r ‖S ∘ u‖_p`, and `r` can be taken arbitrarily close to `1`.
+and similarly $`\|\beta\|_{q_1} \le A_1 \|r S \circ u\|_p^{p / p_1}`. Since
+$`(1 - \theta) p / p_0 + \theta p / p_1 = 1`, the product is
+$`A_0^{1 - \theta} A_1^{\theta} r \|S \circ u\|_p`, and $`r` can be taken arbitrarily close to $`1`.
 
 ## References
 
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend. Sem.
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_, Rend. Sem.
   Mat. Univ. Padova 42 (1969).
-* J.-L. Lions and J. Peetre, *Sur une classe d'espaces d'interpolation*, Publ. Math. IHÉS 19
+* J.-L. Lions and J. Peetre, _Sur une classe d'espaces d'interpolation_, Publ. Math. IHÉS 19
   (1964), Chapter I.
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Springer, 2016, Section 2.4 and Appendix C.3.
@@ -82,8 +92,10 @@ section Endpoint
 variable [DecidableEq C.inter] {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
   (L : C.inter →L[ℂ] Y) (a : ℝ) (u : SimpleFunc E C.inter) {ρ : C.inter → ℝ → C.inter}
 
-/-- The weighted integrand `(t, ξ) ↦ t ^ a ‖L (R ξ t)‖` of the endpoint estimate, for
-`R ξ = ∑ y, 𝓕 1_{u = y} ξ • ρ y` summed over the nonzero values of `u`, is jointly measurable. -/
+/-- The weighted integrand $`(t, \xi) \mapsto t^a \|L(R \xi t)\|` of the endpoint estimate, for
+$`R \xi = \sum_y \mathcal{F} 1_{u = y}(\xi) \cdot \rho y` summed over the nonzero values of
+{lean}`u`, is jointly measurable.
+-/
 private theorem aestronglyMeasurable_sum_fourier_smul (hu : volume (Function.support u) < ∞)
     (hρ : ∀ y, AEStronglyMeasurable (ρ y) multHaar) :
     AEStronglyMeasurable (fun z : ℝ × E ↦ z.1 ^ a * ‖L ((∑ y ∈ u.range.erase 0,
@@ -97,7 +109,7 @@ private theorem aestronglyMeasurable_sum_fourier_smul (hu : volume (Function.sup
       (hρ y).comp_fst
 
 omit [DecidableEq C.inter] in
-/-- The weighted integrand `(t, x) ↦ t ^ a ‖L (ρ (u x) t)‖` is jointly measurable. -/
+/-- The weighted integrand $`(t, x) \mapsto t^a \|L(\rho(u(x))(t))\|` is jointly measurable. -/
 private theorem aestronglyMeasurable_comp_simpleFunc
     (hρ : ∀ y, AEStronglyMeasurable (ρ y) multHaar) (hρ0 : ρ 0 = 0) :
     AEStronglyMeasurable (fun z : ℝ × E ↦ z.1 ^ a * ‖L (ρ (u z.2) z.1)‖)
@@ -112,9 +124,10 @@ private theorem aestronglyMeasurable_comp_simpleFunc
       ((measurable_const.indicator (u.measurableSet_fiber y)).aestronglyMeasurable.comp_snd).smul
         (L.continuous.comp_aestronglyMeasurable (hρ y)).comp_fst).norm
 
-/-- **The Fourier bound on a slice.** For fixed `t`, the function `ξ ↦ L (R ξ t)`, with
-`R ξ = ∑ y, 𝓕 1_{u = y} ξ • ρ y`, is the Fourier transform of `x ↦ L (ρ (u x) t)`, so a Fourier
-bound `A` for `Y` at `(p', q')` bounds its weighted `L^{q'}` norm. -/
+/-- *The Fourier bound on a slice.* For fixed {lean}`t`, the function $`\xi \mapsto L(R \xi t)`,
+with $`R \xi = \sum_y \mathcal{F} 1_{u = y}(\xi) \cdot \rho y`, is the Fourier transform of
+$`x \mapsto L(\rho(u(x))(t))`, so a Fourier bound {lean}`A` for {lean}`Y` at $`(p', q')` bounds its
+weighted $`L^{q'}` norm. -/
 private theorem eLpNorm_sum_fourier_slice_le [CompleteSpace Y] {p' q' : ℝ≥0∞} [Fact (1 ≤ p')]
     [Fact (1 ≤ q')] {A : ℝ≥0} (hA : FourierBound Y E p' q' A)
     (hu : volume (Function.support u) < ∞) (hρ0 : ρ 0 = 0) (t : ℝ) :
@@ -159,14 +172,16 @@ private theorem eLpNorm_sum_fourier_slice_le [CompleteSpace Y] {p' q' : ℝ≥0�
         rw [mul_left_comm, ← hmul hgi.aestronglyMeasurable]
         simp only [hg]
 
-/-- **One endpoint of the estimate.** Let `L : X₀ ∩ X₁ → Y` be continuous linear, let `Y` have the
-Fourier bound `A` at `(p', q')` with `p' ≤ q'`, and let `ρ y : ℝ → X₀ ∩ X₁` be strongly measurable
-with `ρ 0 = 0` and weighted norms `‖t ↦ t ^ a ‖L (ρ y t)‖‖_{L^{p'}(dt / t)} ≤ h y ^ r`, where
-`p' r = p`. For a simple function `u` whose support has finite measure, put
-`R ξ = ∑ y, 𝓕 1_{u = y} ξ • ρ y`, the sum over the nonzero values of `u`. Then the `L^{q'}` norm in
-`ξ` of `‖t ↦ t ^ a ‖L (R ξ t)‖‖_{L^{p'}(dt / t)}` is at most `A ‖h ∘ u‖_p ^ r`: Minkowski's
-inequality for mixed norms moves the `L^{q'}` norm inside, the Fourier bound applies on each slice
-`t`, and Fubini's theorem exchanges the two `L^{p'}` norms. -/
+/-- *One endpoint of the estimate.* Let $`L : X_0 \cap X_1 \to Y` be continuous linear, let
+{lean}`Y` have the Fourier bound {lean}`A` at $`(p', q')` with $`p' \le q'`, and let
+$`\rho y : \mathbb{R} \to X_0 \cap X_1` be strongly measurable with {lean}`ρ 0 = 0` and weighted
+norms $`\|t \mapsto t^a \|L(\rho y t)\|\|_{L^{p'}(dt / t)} \le h(y)^r`, where $`p' r = p`. For a
+simple function {lean}`u` whose support has finite measure, put
+$`R \xi = \sum_y \mathcal{F} 1_{u = y}(\xi) \cdot \rho y`, the sum over the nonzero values of
+{lean}`u`. Then the $`L^{q'}` norm in $`\xi` of $`\|t \mapsto t^a \|L(R \xi t)\|\|_{L^{p'}(dt / t)}`
+is at most $`A \|h \circ u\|_p^r`: Minkowski's inequality for mixed norms moves the $`L^{q'}` norm
+inside, the Fourier bound applies on each slice $`t`, and Fubini's theorem exchanges the two
+$`L^{p'}` norms. -/
 private theorem eLpNorm_eLpNorm_sum_fourier_le [CompleteSpace Y] {p' q' p : ℝ≥0∞} [Fact (1 ≤ p')]
     [Fact (1 ≤ q')] (hpq : p' ≤ q') {A : ℝ≥0} (hA : FourierBound Y E p' q' A)
     (hu : volume (Function.support u) < ∞) (hρ : ∀ y, AEStronglyMeasurable (ρ y) multHaar)
@@ -199,9 +214,9 @@ end Endpoint
 
 /-! ### The estimate -/
 
-/-- If `ρ y` represents each value `y` of a simple function `u` whose support has finite measure,
-then `∑ y, 𝓕 1_{u = y} ξ • ρ y`, summed over the nonzero values of `u`, represents `𝓕 u ξ`: write
-`u = ∑ y, 1_{u = y} • y`. -/
+/-- If $`\rho y` represents each value $`y` of a simple function {lean}`u` whose support has finite
+measure, then $`\sum_y \mathcal{F} 1_{u = y}(\xi) \cdot \rho y`, summed over the nonzero values of
+{lean}`u`, represents $`\mathcal{F} u \xi`: write $`u = \sum_y 1_{u = y} \cdot y`. -/
 private theorem isMeanRepresentation_sum_fourier_smul [DecidableEq C.inter] [CompleteSpace X₀]
     [CompleteSpace X₁] [ContinuousAdd V] [T2Space V] (u : SimpleFunc E C.inter)
     (hu : volume (Function.support u) < ∞) {ρ : C.inter → ℝ → C.inter}
@@ -221,10 +236,11 @@ private theorem isMeanRepresentation_sum_fourier_smul [DecidableEq C.inter] [Com
   simp only [map_sum, map_smul]
   exact IsMeanRepresentation.sum s fun y _ ↦ (hρ y).smul _
 
-/-- **The estimate for given representations.** If every value `y` of `u` has a mean
-representation `ρ y` whose weighted norms are at most `h y ^ r₀` and `h y ^ r₁`, where
-`p₀ r₀ = p₁ r₁ = p` and `(1 - θ) r₀ + θ r₁ = 1`, then
-`‖ξ ↦ S (𝓕 u ξ)‖_{L^q} ≤ A₀ ^ (1 - θ) A₁ ^ θ ‖h ∘ u‖_{Lᵖ}`. -/
+/-- *The estimate for given representations.* If every value $`y` of {lean}`u` has a mean
+representation $`\rho y` whose weighted norms are at most $`h y^r_0` and $`h y^r_1`, where
+$`p_0 r_0 = p_1 r_1 = p` and $`(1 - \theta) r_0 + \theta r_1 = 1`, then
+$`\|\xi \mapsto S(\mathcal{F} u \xi)\|_{L^q} \le A_0^{1 - \theta} A_1^{\theta} \|h \circ u\|_{L^p}`.
+-/
 private theorem eLpNorm_secondMean_fourier_le_of_isMeanRepresentation [CompleteSpace X₀]
     [CompleteSpace X₁] [ContinuousAdd V] [T2Space V] {θ : ℝ} (hθ : θ ∈ Ioo 0 1)
     {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ q₀)]
@@ -286,12 +302,14 @@ private theorem eLpNorm_secondMean_fourier_le_of_isMeanRepresentation [CompleteS
         ring
     _ = _ := by rw [hr, ENNReal.rpow_one]
 
-/-- **Fourier type of the Lions–Peetre mean space.** Let `0 < θ < 1`, let `Xⱼ` have the Fourier
-bound `Aⱼ` at the exponents `(pⱼ, qⱼ)` with `1 ≤ pⱼ < ∞` and `pⱼ ≤ qⱼ`, and let
-`1 / p = (1 - θ) / p₀ + θ / p₁` and `1 / q = (1 - θ) / q₀ + θ / q₁`. Measured in the second mean
-`S = secondMean θ p₀ p₁` built from the same exponents, every simple function `u : E → X₀ ∩ X₁`
-whose support has finite measure satisfies
-`‖ξ ↦ S (𝓕 u ξ)‖_{L^q} ≤ A₀ ^ (1 - θ) A₁ ^ θ ‖x ↦ S (u x)‖_{Lᵖ}`. -/
+/-- *Fourier type of the Lions–Peetre mean space.* Let $`0 < \theta < 1`, let $`X_j` have the
+Fourier bound $`A_j` at the exponents $`(p_j, q_j)` with $`1 \le p_j < \infty` and $`p_j \le q_j`,
+and let $`1 / p = (1 - \theta) / p_0 + \theta / p_1` and
+$`1 / q = (1 - \theta) / q_0 + \theta / q_1`. Measured in the second mean
+$`S = \operatorname{secondMean}(\theta, p_0, p_1)` built from the same exponents, every simple
+function $`u : E \to X_0 \cap X_1` whose support has finite measure satisfies
+$`\|\xi \mapsto S(\mathcal{F} u \xi)\|_{L^q} \le A_0^{1 - \theta} A_1^{\theta} \|x \mapsto S(u(x))\|_{L^p}`.
+-/
 theorem eLpNorm_secondMean_fourier_le [CompleteSpace X₀] [CompleteSpace X₁] [ContinuousAdd V]
     [T2Space V] {θ : ℝ} (hθ : θ ∈ Ioo 0 1) {p₀ p₁ p q₀ q₁ q : ℝ≥0∞} [Fact (1 ≤ p₀)]
     [Fact (1 ≤ p₁)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] (hp₀ : p₀ ≠ ∞) (hp₁ : p₁ ≠ ∞)
@@ -348,10 +366,11 @@ theorem eLpNorm_secondMean_fourier_le [CompleteSpace X₀] [CompleteSpace X₁] 
           (u.map S).measurable.aestronglyMeasurable]
         ring
 
-/-- The Lions–Peetre second mean space inherits Fourier bounds from the two endpoints with
-constant `A₀ ^ (1 - θ) * A₁ ^ θ`. The representation exponents are the source exponents
-`p₀, p₁`, and the interpolated Fourier operator agrees with the integral on `L¹ ∩ Lᵖ`.
-In particular, taking `qⱼ` conjugate to `pⱼ ≤ 2` gives Fourier type `p` in the second mean norm. -/
+/-- The Lions–Peetre second mean space inherits Fourier bounds from the two endpoints with constant
+$`A_0^{1 - \theta} \cdot A_1^{\theta}`. The representation exponents are the source exponents
+$`p_0, p_1`, and the interpolated Fourier operator agrees with the integral on $`L^1 \cap L^p`. In
+particular, taking $`q_j` conjugate to $`p_j \le 2` gives Fourier type {lean}`p` in the second mean
+norm. -/
 theorem fourierBound_meanSpace [CompleteSpace X₀] [CompleteSpace X₁] [ContinuousAdd V]
     [T2Space V] {θ : ℝ} [hθ : Fact (θ ∈ Ioo 0 1)] {p₀ p₁ p q₀ q₁ q : ℝ≥0∞}
     [Fact (1 ≤ p₀)] [Fact (1 ≤ p₁)] [Fact (1 ≤ q₀)] [Fact (1 ≤ q₁)] [Fact (1 ≤ p)] [Fact (1 ≤ q)]

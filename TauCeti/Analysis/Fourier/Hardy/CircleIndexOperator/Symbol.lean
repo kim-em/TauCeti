@@ -9,27 +9,32 @@ public import TauCeti.Analysis.Fourier.Hardy.CircleIndexOperator.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Elliptic
 import TauCeti.Analysis.Fourier.Uniqueness
 import TauCeti.Analysis.Fredholm.FiniteRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical symbols for the circle Fourier index operator
 
-In period-one coordinates the Fourier mode of index `n` has angular frequency `2πn`.
-`circleHardyProjectionSymbol` is the cutoff of the positive-frequency branch, and
-`circleFourierIndexSymbol` has principal branches given by the first character on the positive
-axis and the identity on the negative axis. Its full symbol is periodic in position and its
-principal symbol is elliptic.
+In period-one coordinates the Fourier mode of index $`n` has angular frequency $`2\pi n`.
+{forward (full := TauCeti.circleHardyProjectionSymbol)}`circleHardyProjectionSymbol` is the cutoff
+of the positive-frequency branch, and
+{forward (full := TauCeti.circleFourierIndexSymbol)}`circleFourierIndexSymbol` has principal
+branches given by the first character on the positive axis and the identity on the negative axis.
+Its full symbol is periodic in position and its principal symbol is elliptic.
 
-The samples of the full Hardy symbol at `2πn` are the indicator of the positive integers.
-The corresponding multiplier is the projection onto the strictly positive Fourier modes.
-For every cutoff the full circle index symbol sends mode `n` to mode `n + 1` for `n > 0`
-and fixes the other modes. The operator `circleFourierIndexSymbolOperator` realizes this action
-on the Fourier basis. Its output coefficient at frequency `1` vanishes for every input.
-Its difference from the original operator is supported on the constant input mode, and the
-finite-rank perturbation preserves the index `-1`.
+The samples of the full Hardy symbol at $`2\pi n` are the indicator of the positive integers. The
+corresponding multiplier is the projection onto the strictly positive Fourier modes. For every
+cutoff the full circle index symbol sends mode $`n` to mode $`n + 1` for $`n > 0` and fixes the
+other modes. The operator
+{forward (full := TauCeti.circleFourierIndexSymbolOperator)}`circleFourierIndexSymbolOperator`
+realizes this action on the Fourier basis. Its output coefficient at frequency $`1` vanishes for
+every input. Its difference from the original operator is supported on the constant input mode, and
+the finite-rank perturbation preserves the index $`-1`.
 
-The circle projection and operator come from Atiyah–Singer, *The Index of Elliptic Operators: I*,
-§8, pp. 525–526. The homogeneous branch arguments are adapted from `PeriodicFourierSymbol.lean`
-and `CircleFourierPseudodifferential.lean` in the Lean-Atiyah-Singer formalization by Alpha Squared
+The circle projection and operator come from Atiyah–Singer, _The Index of Elliptic Operators: I_,
+§8, pp. 525–526. The homogeneous branch arguments are adapted from PeriodicFourierSymbol.lean
+and CircleFourierPseudodifferential.lean in the Lean-Atiyah-Singer formalization by Alpha Squared
 Labs and Codex.
 [Atiyah–Singer I](https://doi.org/10.2307/1970715)
 [Lean-Atiyah-Singer](https://github.com/alpha-squared-labs/Lean-Atiyah-Singer)
@@ -98,7 +103,7 @@ theorem coefficient_toSymbol_circleHardyProjectionSymbol (ρ : FrequencyCutoff (
   ext1
   split_ifs <;> simp [Complex.real_smul]
 
-/-- The full circle index symbol is the identity plus the cutoff positive branch of `z - 1`. -/
+/-- The full circle index symbol is the identity plus the cutoff positive branch of $`z - 1`. -/
 @[simp]
 theorem coefficient_toSymbol_circleFourierIndexSymbol (ρ : FrequencyCutoff (CoordinateSpace 1))
     (x ξ : CoordinateSpace 1) : (circleFourierIndexSymbol ρ).toSymbol.coefficient (x, ξ) =
@@ -140,7 +145,7 @@ theorem coefficient_principal_circleHardyProjectionSymbol
   simp only [circleHardyProjectionSymbol, ClassicalSymbol.principal_ofHomogeneous,
     coefficient_circlePositiveBranch]
 
-/-- The principal circle index symbol multiplies by `z` on the positive axis and by one on the
+/-- The principal circle index symbol multiplies by $`z` on the positive axis and by one on the
 negative axis. Its value at the zero covector is zero. -/
 @[simp]
 theorem coefficient_principal_circleFourierIndexSymbol
@@ -173,11 +178,12 @@ theorem isElliptic_circleFourierIndexSymbol (ρ : FrequencyCutoff (CoordinateSpa
   · rw [one_smul, ContinuousLinearMap.coe_id']
     exact Function.bijective_id
 
-/-- The sample at angular frequency `2πn` of the full Hardy projection symbol, applied to one. -/
+/-- The sample at angular frequency $`2\pi n` of the full Hardy projection symbol, applied to one.
+-/
 def circleHardyProjectionSample (ρ : FrequencyCutoff (CoordinateSpace 1)) (n : ℤ) : ℂ :=
   (circleHardyProjectionSymbol ρ).toSymbol.coefficient (0, ι (2 * Real.pi * (n : ℝ))) 1
 
-/-- At angular frequency `2πn`, the sample is the cutoff value on the positive branch and zero
+/-- At angular frequency $`2\pi n`, the sample is the cutoff value on the positive branch and zero
 on the nonpositive branch. -/
 theorem circleHardyProjectionSample_eq_cutoff
     (ρ : FrequencyCutoff (CoordinateSpace 1)) (n : ℤ) :
@@ -230,8 +236,8 @@ theorem fourierBasis_projection_Ioi_eq_diagonal_circleHardyProjectionSample
   rw [HilbertBasis.projection_eq_diagonal _ _ h]
   exact congrArg _ (lp.ext (circleHardyProjectionSample_eq_indicator ρ).symm)
 
-/-- At angular frequency `2πn` the full index symbol sends the character of index `n` to
-the next character for `n > 0` and fixes it for `n ≤ 0`. -/
+/-- At angular frequency $`2\pi n` the full index symbol sends the character of index {lean}`n` to
+the next character for $`n > 0` and fixes it for $`n \le 0`. -/
 @[simp↓]
 theorem coefficient_toSymbol_circleFourierIndexSymbol_apply_fourier
     (ρ : FrequencyCutoff (CoordinateSpace 1)) (n : ℤ) (x : ℝ) :
@@ -266,8 +272,8 @@ theorem circleFourierIndexSymbolOperator_fourierLp (n : ℤ) :
   rw [circleFourierIndexSymbolOperator_apply, fourierBasis_projection_fourierLp]
   by_cases hn : 0 < n <;> simp [hn, fourierLp_smul_fourierLp, add_comm 1 n]
 
-/-- On any circle `L²` input, the sampled operator preserves nonpositive Fourier coefficients
-and shifts the positive coefficients up by one. The output coefficient at frequency `1` is zero. -/
+/-- On any circle $`L^2` input, the sampled operator preserves nonpositive Fourier coefficients
+and shifts the positive coefficients up by one. The output coefficient at frequency $`1` is zero. -/
 @[simp]
 theorem fourierCoeff_circleFourierIndexSymbolOperator (f : L²) (n : ℤ) :
     AddCircle.fourierCoeff (circleFourierIndexSymbolOperator f) n =
@@ -355,7 +361,7 @@ theorem isFredholm_circleFourierIndexSymbolOperator :
   simpa [neg_sub] using isFredholm_circleFourierIndexOperator.add_hasFiniteRange
     (v := -(circleFourierIndexOperator - circleFourierIndexSymbolOperator)) h
 
-/-- The sampled circle index operator has Fredholm index `-1`. -/
+/-- The sampled circle index operator has Fredholm index $`-1`. -/
 theorem index_circleFourierIndexSymbolOperator : circleFourierIndexSymbolOperator.index = -1 := by
   have h := hasFiniteRange_circleFourierIndexOperator_sub_circleFourierIndexSymbolOperator.neg
   have heq := ContinuousLinearMap.index_add_of_hasFiniteRange

@@ -10,16 +10,19 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 import Mathlib.Data.Finsupp.Indicator
 import TauCeti.Analysis.Normed.Ring.CompactMonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sidon bounds for continuous families
 
-A continuous scalar family has a Sidon bound when the sum of the absolute values of its
-coefficients is controlled by the uniform norm of each finite linear combination.
-This file defines the bound, its finite-subset characterization, finite-tuple estimates, and
-monotonicity in the selected index set and the constant. On a compact group, every continuous
-multiplicative member of a Sidon family takes values in the unit circle. `SidonBound`
-specializes to the integer characters of the period-one circle.
+A continuous scalar family has a Sidon bound when the sum of the absolute values of its coefficients
+is controlled by the uniform norm of each finite linear combination. This file defines the bound,
+its finite-subset characterization, finite-tuple estimates, and monotonicity in the selected index
+set and the constant. On a compact group, every continuous multiplicative member of a Sidon family
+takes values in the unit circle. {forward (full := TauCeti.SidonBound)}`SidonBound` specializes to
+the integer characters of the period-one circle.
 
 This is the harmonic-analysis notion of a Sidon family, distinct from the additive-combinatorial
 Sidon property. Coefficients are finitely supported on the selected index set, which may be
@@ -27,7 +30,7 @@ uncountable. The bound includes the empty family and bound zero.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Definition 6.5.2.
 -/
 
@@ -39,8 +42,9 @@ namespace TauCeti
 
 variable {K ι : Type*} [TopologicalSpace K] [CompactSpace K]
 
-/-- A Sidon bound for a continuous family on the index set `Λ`: the coefficient `ℓ¹` norm
-of every finite linear combination is at most `C` times its uniform norm. -/
+/-- A Sidon bound for a continuous family on the index set {lean}`Λ`: the coefficient
+$`\mathcal{l}^1` norm of every finite linear combination is at most {lean}`C` times its uniform
+norm. -/
 def FamilySidonBound (φ : ι → C(K, ℂ)) (Λ : Set ι) (C : ℝ≥0) : Prop :=
   ∀ a : Λ →₀ ℂ, a.sum (fun _ z ↦ ‖z‖) ≤
     (C : ℝ) * ‖Finsupp.linearCombination ℂ (fun i : Λ ↦ φ i) a‖

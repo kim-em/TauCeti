@@ -9,24 +9,28 @@ public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.SpecialFunctions.SmoothLowerTruncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts with a normalized phase derivative
 
 Away from critical points of the phase, an oscillatory integral
-`∫ exp (i * φ x / s) • a x dx` is `O(|s| ^ N)`.
-`TauCeti.norm_integral_oscillation_le_of_directional_coefficients` proves this by integrating by
-parts `N` times: if smooth coefficients `vᵢ` and unit directions `wᵢ` satisfy
-`∑ vᵢ x * Dφ x wᵢ = 1` on the support of `a`, each integration by parts gains a factor `s` and
-replaces `a` by the divergence-type amplitude `∑ D (vᵢ • a) wᵢ`, whose derivatives are bounded
-explicitly by the Leibniz rule.
+$`\int \exp(i \varphi(x) / s) \cdot a(x) \, dx` is $`O(|s|^N)`.
+{forward}`TauCeti.norm_integral_oscillation_le_of_directional_coefficients` proves this by
+integrating by parts $`N` times: if smooth coefficients $`v_i` and unit directions $`w_i` satisfy
+$`\sum v_i(x) \, D\varphi(x)(w_i) = 1` on the support of $`a`, each integration by parts gains a
+factor $`s` and replaces $`a` by the divergence-type amplitude $`\sum D(v_i \cdot a)(w_i)`, whose
+derivatives are bounded explicitly by the Leibniz rule.
 
-`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower` constructs such coefficients from a
-lower bound `δ ≤ ‖Dφ‖` on a compact set, as smooth functions of `Dφ`. The resulting constant
-depends only on the compact set, `N`, `δ` and a bound for the derivatives of the phase, uniformly
-over phases and over complex normed amplitudes. In the holomorphic stationary-phase theorem
-`TauCeti.stationaryPhase_leadingTerm`, this bounds the contribution of the part of the amplitude
-supported away from the critical point.
+{forward}`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower` constructs such coefficients
+from a lower bound $`\delta \le \|D\varphi\|` on a compact set, as smooth functions of $`D\varphi`.
+The resulting constant depends only on the compact set, $`N`, $`\delta` and a bound for the
+derivatives of the phase, uniformly over phases and over complex normed amplitudes. In the
+holomorphic stationary-phase theorem
+{name (scope := "TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm")}`TauCeti.stationaryPhase_leadingTerm`,
+this bounds the contribution of the part of the amplitude supported away from the critical point.
 -/
 
 public section
@@ -163,13 +167,15 @@ private theorem integral_oscillation_divergenceAmplitude {φ : E → ℝ}
   exact Finset.sum_congr rfl fun i _ ↦ by rw [hIBP i, neg_neg]
 
 omit [CompleteSpace V] in
-/-- **Nonstationary phase bound from directional coefficients.** Let `φ` be a real `C¹` phase
-and `K` compact, and suppose the directions `w i` (of norm at most `1`) and coefficients `v i`
-satisfy `∑ i, v i x * Dφ x (w i) = 1` on `K`, with the derivatives of each `v i` of order at
-most `N` bounded by `B` on `K`. If the amplitude `a` vanishes off `K` and its derivatives of order
-at most `N` are bounded by `S` on `K`, then for `s ≠ 0`
-`‖∫ exp (i φ x / s) • a x ∂μ‖ ≤ (card ι * 2 ^ N * B) ^ N * μ K * S * |s| ^ N`.
-The proof integrates by parts `N` times along the vector fields `x ↦ v i x • w i`. -/
+/-- *Nonstationary phase bound from directional coefficients.* Let {lean}`φ` be a real $`C^1` phase
+and {lean}`K` compact, and suppose the directions $`w(i)` (of norm at most $`1`) and coefficients
+$`v(i)` satisfy $`\sum_i v(i)(x) \, D\varphi(x)(w(i)) = 1` on {lean}`K`, with the derivatives of
+each $`v(i)` of order at most {lean}`N` bounded by {lean}`B` on {lean}`K`. If the amplitude
+{lean}`a` vanishes off {lean}`K` and its derivatives of order at most {lean}`N` are bounded by
+{lean}`S` on {lean}`K`, then for $`s \ne 0`
+$`\left\| \int \exp(i \varphi(x) / s) \cdot a(x) \, \partial\mu \right\| \le (\operatorname{card}(\iota) \cdot 2^N \cdot B)^N \cdot \mu(K) \cdot S \cdot |s|^N`.
+The proof integrates by parts {lean}`N` times along the vector fields $`x \mapsto v i x \cdot w i`.
+-/
 theorem norm_integral_oscillation_le_of_directional_coefficients
     {φ : E → ℝ} (hφ : ContDiff ℝ 1 φ) {K : Set E} (hK : IsCompact K)
     {w : ι → E} (hw : ∀ i, ‖w i‖ ≤ 1) {v : ι → E → ℝ}
@@ -308,8 +314,8 @@ private theorem exists_directional_coefficients {δ : ℝ} (hδ : 0 < δ) :
 
 variable [MeasurableSpace H] [BorelSpace H] {ν : Measure H} [ν.IsAddHaarMeasure]
 
-/-- A `C^(N+1)` phase with gradient bounded away from zero on a fixed compact set gives an
-`O(|s| ^ N)` bound for `C^N` complex Banach-valued amplitudes supported there. The constant is
+/-- A $`C^{N+1}` phase with gradient bounded away from zero on a fixed compact set gives an
+$`O(|s|^N)` bound for $`C^N` complex Banach-valued amplitudes supported there. The constant is
 uniform under bounds on the derivatives of the phase and is independent of the amplitude. -/
 theorem exists_norm_integral_oscillation_le_of_fderiv_lower (K : Set H) (hK : IsCompact K)
     (N : ℕ) {δ : ℝ} (hδ : 0 < δ) (M : ℝ) :

@@ -11,14 +11,16 @@ public import Mathlib.MeasureTheory.Group.Circle
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 
+set_option doc.verso true
+
 /-!
 # Dominated limits of operator-valued Fourier symbols
 
-Let `M n` be operator-valued symbols with a common essential operator-norm bound, whose
-fixed-vector orbits are strongly measurable. If they converge strongly almost everywhere to
-`m`, then for every integrable frequency datum `g`, the inverse transforms of `M n · (g ·)`
-converge pointwise to the inverse transform of `m · (g ·)`. Fatou's lemma passes every common
-full-core multiplier estimate to this limit, for arbitrary complex normed targets.
+Let $`M n` be operator-valued symbols with a common essential operator-norm bound, whose
+fixed-vector orbits are strongly measurable. If they converge strongly almost everywhere to $`m`,
+then for every integrable frequency datum $`g`, the inverse transforms of $`M n \cdot (g \cdot)`
+converge pointwise to the inverse transform of $`m \cdot (g \cdot)`. Fatou's lemma passes every
+common full-core multiplier estimate to this limit, for arbitrary complex normed targets.
 
 The common essential symbol bound is an explicit hypothesis. These results supply the
 dominated-limit passage used in multiplier lower semicontinuity and in limits of regularized
@@ -28,7 +30,7 @@ The same limit passage holds for finite randomized sums, with an arbitrary joint
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Sections 5.2–5.3.
 -/
 

@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Fredholm.ClosedRange
 public import TauCeti.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints of Fredholm operators
@@ -16,37 +19,37 @@ import TauCeti.Analysis.InnerProductSpace.Projection.LinearMap
 This file proves the closed-range theorem for adjoints on Hilbert spaces and applies it to
 Fredholm operators. If a continuous linear map has closed range, then its adjoint has range
 equal to the orthogonal complement of the original kernel. Consequently, an operator and its
-adjoint have rank at most `n` together, and taking adjoints preserves Fredholm operators and
+adjoint have rank at most $`n` together, and taking adjoints preserves Fredholm operators and
 negates their index.
 
 The proof restricts an operator with closed range to a continuous linear equivalence from the
 orthogonal complement of its kernel onto its range. The adjoint of this equivalence is
 surjective, which removes the closure from Mathlib's general identity
-`T.orthogonal_ker : T.kerᗮ = T†.range.topologicalClosure`.
+$`(\ker T)^\perp = \overline{\operatorname{range}(T^\dagger)}`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.orthogonalKerEquivRange`: the restriction of a closed-range
+* {forward}`ContinuousLinearMap.orthogonalKerEquivRange`: the restriction of a closed-range
   operator to the orthogonal complement of its kernel.
-* `ContinuousLinearMap.range_adjoint_eq_orthogonal_ker_of_isClosed_range`: the
+* {forward}`ContinuousLinearMap.range_adjoint_eq_orthogonal_ker_of_isClosed_range`: the
   closed-range theorem for adjoints.
-* `ContinuousLinearMap.range_eq_orthogonal_ker_adjoint_of_isClosed_range`: a closed range is the
-  orthogonal complement of the adjoint kernel.
-* `ContinuousLinearMap.exists_comp_eq_starProjection_orthogonal_ker`: a closed-range operator has
-  a bounded left inverse on the orthogonal complement of its kernel.
-* `ContinuousLinearMap.isClosed_range_of_forall_exists_mem_ker_norm_sub_le`: an operator has
-  closed range if every vector lies within `C ‖T x‖` of its kernel.
-* `ContinuousLinearMap.isClosed_range_adjoint_iff`: an operator has closed range if and
+* {forward}`ContinuousLinearMap.range_eq_orthogonal_ker_adjoint_of_isClosed_range`: a closed range
+  is the orthogonal complement of the adjoint kernel.
+* {forward}`ContinuousLinearMap.exists_comp_eq_starProjection_orthogonal_ker`: a closed-range
+  operator has a bounded left inverse on the orthogonal complement of its kernel.
+* {forward}`ContinuousLinearMap.isClosed_range_of_forall_exists_mem_ker_norm_sub_le`: an operator
+  has closed range if every vector lies within $`C \|T x\|` of its kernel.
+* {forward}`ContinuousLinearMap.isClosed_range_adjoint_iff`: an operator has closed range if and
   only if its adjoint does.
-* `ContinuousLinearMap.rank_adjoint_le_iff`: an operator has rank at most `n` if and only if
-  its adjoint does.
-* `ContinuousLinearMap.IsFredholm.adjoint`: the adjoint of a Fredholm operator is Fredholm.
-* `ContinuousLinearMap.index_adjoint`: taking the adjoint negates the Fredholm index.
-* `ContinuousLinearMap.IsFredholm.isInvertible_of_index_eq_zero`: a Fredholm operator of index
-  zero is invertible as soon as it or its adjoint has trivial kernel.
+* {forward}`ContinuousLinearMap.rank_adjoint_le_iff`: an operator has rank at most $`n` if and only
+  if its adjoint does.
+* {forward}`ContinuousLinearMap.IsFredholm.adjoint`: the adjoint of a Fredholm operator is Fredholm.
+* {forward}`ContinuousLinearMap.index_adjoint`: taking the adjoint negates the Fredholm index.
+* {forward}`ContinuousLinearMap.IsFredholm.isInvertible_of_index_eq_zero`: a Fredholm operator of
+  index zero is invertible as soon as it or its adjoint has trivial kernel.
 
 The argument and index convention follow McDuff--Salamon,
-*J-holomorphic Curves and Symplectic Topology*, Appendix A.1.
+_J-holomorphic Curves and Symplectic Topology_, Appendix A.1.
 -/
 
 public section
@@ -112,7 +115,7 @@ theorem _root_.ContinuousLinearMap.orthogonalKerEquivRange_symm_apply (T : E →
 
 omit [CompleteSpace F] in
 /-- A continuous linear map out of a Hilbert space has closed range as soon as every vector lies
-within `C ‖T x‖` of the kernel. -/
+within $`C \|T x\|` of the kernel. -/
 theorem _root_.ContinuousLinearMap.isClosed_range_of_forall_exists_mem_ker_norm_sub_le
     (T : E →L[𝕜] F) {C : ℝ}
     (h : ∀ x, ∃ k ∈ LinearMap.ker (T : E →ₗ[𝕜] F), ‖x - k‖ ≤ C * ‖T x‖) :
@@ -147,9 +150,10 @@ variable [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
 
 
-/-- The adjoint of `T`, restricted to the range of `T` and corestricted to `(ker T)ᗮ`, is
-surjective: it *is* the adjoint of the isomorphism `(ker T)ᗮ ≃L range T`, and the adjoint of an
-isomorphism is bijective. -/
+/-- The adjoint of {lean}`T`, restricted to the range of {lean}`T` and corestricted to
+{lean}`(LinearMap.ker (T : E →ₗ[𝕜] F))ᗮ`, is surjective: it _is_ the adjoint of the isomorphism
+{lean}`(LinearMap.ker (T : E →ₗ[𝕜] F))ᗮ ≃L[𝕜] LinearMap.range (T : E →ₗ[𝕜] F)`, and the adjoint of
+an isomorphism is bijective. -/
 private theorem _root_.ContinuousLinearMap.codRestrict_domRestrict_adjoint_surjective
     (T : E →L[𝕜] F)
     (hT : IsClosed (LinearMap.range (T : E →ₗ[𝕜] F) : Set F)) :
@@ -216,8 +220,9 @@ theorem _root_.ContinuousLinearMap.isClosed_range_adjoint_iff (T : E →L[𝕜] 
     simpa using ContinuousLinearMap.isClosed_range_adjoint_of_isClosed_range (T†) hT
   · exact ContinuousLinearMap.isClosed_range_adjoint_of_isClosed_range T
 
-/-- An operator of rank at most `n` has an adjoint of rank at most `n`: its range is closed, so
-the range of `T†` is `(ker T)ᗮ`, which `T` maps isomorphically onto the range of `T`. -/
+/-- An operator of rank at most {lean}`n` has an adjoint of rank at most {lean}`n`: its range is
+closed, so the range of {lean}`T†` is {lean}`(LinearMap.ker (T : E →ₗ[𝕜] F))ᗮ`, which {lean}`T` maps
+isomorphically onto the range of {lean}`T`. -/
 private theorem _root_.ContinuousLinearMap.rank_adjoint_le_of_rank_le {T : E →L[𝕜] F} {n : ℕ}
     (hT : (T : E →ₗ[𝕜] F).rank ≤ n) : (T† : F →ₗ[𝕜] E).rank ≤ n := by
   have : FiniteDimensional 𝕜 (LinearMap.range (T : E →ₗ[𝕜] F)) :=
@@ -228,7 +233,7 @@ private theorem _root_.ContinuousLinearMap.rank_adjoint_le_of_rank_le {T : E →
     Cardinal.lift_le_natCast_iff]
   exact hT
 
-/-- A continuous linear map between Hilbert spaces has rank at most `n` if and only if its
+/-- A continuous linear map between Hilbert spaces has rank at most {lean}`n` if and only if its
 adjoint does. -/
 @[simp]
 theorem _root_.ContinuousLinearMap.rank_adjoint_le_iff (T : E →L[𝕜] F) {n : ℕ} :
@@ -239,7 +244,8 @@ theorem _root_.ContinuousLinearMap.rank_adjoint_le_iff (T : E →L[𝕜] F) {n :
 
 
 /-- A closed-range operator has a bounded left inverse on the orthogonal complement of its kernel:
-some `R` satisfies `R ∘ T = Πᗮ`, the orthogonal projection onto `(ker T)ᗮ`. -/
+some $`R` satisfies $`R \circ T = \Pi^\perp`, the orthogonal projection onto
+{lean}`(LinearMap.ker (T : E →ₗ[𝕜] F))ᗮ`. -/
 theorem _root_.ContinuousLinearMap.exists_comp_eq_starProjection_orthogonal_ker (T : E →L[𝕜] F)
     (hT : IsClosed (LinearMap.range (T : E →ₗ[𝕜] F) : Set F)) :
     ∃ R : F →L[𝕜] E, R ∘L T = (LinearMap.ker (T : E →ₗ[𝕜] F))ᗮ.starProjection := by

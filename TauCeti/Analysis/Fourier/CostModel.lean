@@ -8,17 +8,20 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.RingTheory.RootsOfUnity.Complex.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic cost model for Fourier transforms
 
-`Matrix.mulVecCost` counts real multiplications and additions, in that order.
-`List.factorizationCost` adds these counts for a list of factors, so that one
+{forward}`Matrix.mulVecCost` counts real multiplications and additions, in that order.
+{forward}`List.factorizationCost` adds these counts for a list of factors, so that one
 can compare different factorizations of the same transform.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, Birkhäuser,
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, Birkhäuser,
   2018, §5.2.5, Remark 5.10 and Example 5.11, pp. 250–253.
 -/
 
@@ -80,7 +83,7 @@ namespace Matrix
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-- Real multiplication and addition counts for a sparse matrix-vector product.
-A row with `k` nonzero entries requires `k - 1` complex additions. -/
+A row with $`k` nonzero entries requires $`k - 1` complex additions. -/
 def mulVecCost (A : Matrix ι κ ℂ) : ℕ × ℕ :=
   ∑ i, ((0, 2 * (#{j | A i j ≠ 0} - 1)) + ∑ j with A i j ≠ 0, (A i j).constMulCost)
 

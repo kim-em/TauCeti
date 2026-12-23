@@ -13,6 +13,8 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Topology.Order.IsLUB
 
+set_option doc.verso true
+
 /-!
 # Interval localization of operator-valued Fourier symbols
 
@@ -23,7 +25,7 @@ bounds on either space give a multiplier bound, and having both bounds gives the
 The cost of the symbol is its endpoint norm plus the integral of its derivative norm.
 
 These are full inverse-Fourier-core estimates for arbitrary complex Banach fibres and
-`1 ≤ p ≤ ∞`. The symbol need only be continuous on the closed interval, differentiable
+$`1 \le p \le \infty`. The symbol need only be continuous on the closed interval, differentiable
 in its interior outside a countable set, and have integrable operator-norm derivative.
 No regularity or bound outside the interval is needed. This is the operator-valued localization
 used when expressing piecewise smooth frequency cutoffs through sharp interval projections.
@@ -36,7 +38,7 @@ Thus values and jumps at the band endpoints do not affect the estimate.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Chapter 5, localization argument in the proof of Theorem 5.3.18.
 -/
 
@@ -241,8 +243,8 @@ private theorem localized_operator_open_aux {M : ℝ≥0}
         (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0 : X →L[ℂ] Y) x) atTop
           (𝓝 ((0 : X →L[ℂ] Y) x)))
 
-/-- Interval projections on the input fibre bound a symbol continuous and bounded by `M`
-on the open band by `(M + ∫_(a,b) ‖m′‖) * C`. No endpoint values or regularity are assumed.
+/-- Interval projections on the input fibre bound a symbol continuous and bounded by {lean}`M` on
+the open band by $`(M + \int_{a,b} \|m'\|) \cdot C`. No endpoint values or regularity are assumed.
 The derivative may fail to exist on a countable set and need only be integrable on the band. -/
 theorem FourierMultiplierBound.localized_operator_open {M : ℝ≥0}
     (hI : ∀ u ∈ Ioo a b, ∀ t ∈ Ioo a b,
@@ -257,8 +259,8 @@ theorem FourierMultiplierBound.localized_operator_open {M : ℝ≥0}
     (fun u hu t ht A ↦ (hI u hu t ht).indicator_Ioo_const A) hp hs hm hd hi hM
 
 /-- Interval projections on the output fibre give the open-band estimate
-`(M + ∫_(a,b) ‖m′‖) * C` for a symbol bounded by `M`. No projection bound on the input fibre
-is needed, and no values or regularity at the endpoints are assumed. -/
+$`(M + \int_{a,b} \|m'\|) \cdot C` for a symbol bounded by {lean}`M`. No projection bound on the
+input fibre is needed, and no values or regularity at the endpoints are assumed. -/
 theorem FourierMultiplierBound.localized_operator_open_of_codomain {M : ℝ≥0}
     (hI : ∀ u ∈ Ioo a b, ∀ t ∈ Ioo a b,
       FourierMultiplierBound p (intervalProjectionSymbol Y u t) C)
@@ -272,7 +274,7 @@ theorem FourierMultiplierBound.localized_operator_open_of_codomain {M : ℝ≥0}
     (fun u hu t ht A ↦ (hI u hu t ht).indicator_Ioo_const_of_codomain A) hp hs hm hd hi hM
 
 /-- Bounds on both fibres give the open-band localization bound
-`(M + ∫_(a,b) ‖m′‖) * min CX CY` for a symbol bounded by `M`.
+$`(M + \int_{(a,b)} \|m'\|) \cdot \min(CX, CY)` for a symbol bounded by {lean}`M`.
 No endpoint values or regularity are assumed. -/
 theorem FourierMultiplierBound.localized_operator_open_min {CX CY M : ℝ≥0}
     (hX : ∀ u ∈ Ioo a b, ∀ t ∈ Ioo a b,
@@ -291,9 +293,9 @@ theorem FourierMultiplierBound.localized_operator_open_min {CX CY M : ℝ≥0}
   · rw [min_eq_right h]
     exact FourierMultiplierBound.localized_operator_open_of_codomain hY hp hs hm hd hi hM
 
-/-- Interval projections on the input fibre give the open-band bound
-`(M + (b - a) K) * C` for a symbol bounded by `M` with derivative essentially bounded by `K`.
-No endpoint regularity is assumed; countably many derivative exceptions and `p = ∞` are allowed. -/
+/-- Interval projections on the input fibre give the open-band bound $`(M + (b - a)(K)) \cdot C` for
+a symbol bounded by {lean}`M` with derivative essentially bounded by {lean}`K`. No endpoint
+regularity is assumed; countably many derivative exceptions and $`p = \infty` are allowed. -/
 theorem FourierMultiplierBound.localized_operator_open_of_deriv_le {M K : ℝ≥0}
     (hI : ∀ u ∈ Ioo a b, ∀ t ∈ Ioo a b,
       FourierMultiplierBound p (intervalProjectionSymbol X u t) C)
@@ -306,9 +308,9 @@ theorem FourierMultiplierBound.localized_operator_open_of_deriv_le {M K : ℝ≥
   exact localized_operator_deriv_le_aux
     (fun hi ↦ FourierMultiplierBound.localized_operator_open hI hp hs hm hd hi hM) hab hK
 
-/-- Interval projections on the output fibre give the open-band bound
-`(M + (b - a) K) * C` for a symbol bounded by `M` with derivative essentially bounded by `K`.
-No endpoint regularity is assumed; countably many derivative exceptions and `p = ∞` are allowed. -/
+/-- Interval projections on the output fibre give the open-band bound $`(M + (b - a)(K)) \cdot C`
+for a symbol bounded by {lean}`M` with derivative essentially bounded by {lean}`K`. No endpoint
+regularity is assumed; countably many derivative exceptions and $`p = \infty` are allowed. -/
 theorem FourierMultiplierBound.localized_operator_open_of_deriv_le_of_codomain {M K : ℝ≥0}
     (hI : ∀ u ∈ Ioo a b, ∀ t ∈ Ioo a b,
       FourierMultiplierBound p (intervalProjectionSymbol Y u t) C)
@@ -322,9 +324,9 @@ theorem FourierMultiplierBound.localized_operator_open_of_deriv_le_of_codomain {
     (fun hi ↦ FourierMultiplierBound.localized_operator_open_of_codomain hI hp hs hm hd hi hM)
     hab hK
 
-/-- Projection bounds on both fibres give the open-band bound
-`(M + (b - a) K) * min CX CY` for a symbol bounded by `M` with derivative essentially bounded
-by `K`. No endpoint regularity is assumed. -/
+/-- Projection bounds on both fibres give the open-band bound {lean}`(M + (b - a) * K) * min CX CY`
+for a symbol bounded by {lean}`M` with derivative essentially bounded by {lean}`K`. No endpoint
+regularity is assumed. -/
 theorem FourierMultiplierBound.localized_operator_open_min_of_deriv_le {CX CY M K : ℝ≥0}
     (hX : ∀ u ∈ Ioo a b, ∀ t ∈ Ioo a b,
       FourierMultiplierBound p (intervalProjectionSymbol X u t) CX)
@@ -340,8 +342,8 @@ theorem FourierMultiplierBound.localized_operator_open_min_of_deriv_le {CX CY M 
     (fun hi ↦ FourierMultiplierBound.localized_operator_open_min hX hY hp hs hm hd hi hM) hab hK
 
 /-- A Hilbert multiplier bound on the input fibre gives the open-band bound
-`(M + (b - a) K) * C` for a symbol bounded by `M` with derivative essentially bounded by `K`.
-Only interior continuity and differentiability outside a countable set are required. -/
+$`(M + (b - a)(K)) \cdot C` for a symbol bounded by {lean}`M` with derivative essentially bounded by
+{lean}`K`. Only interior continuity and differentiability outside a countable set are required. -/
 theorem FourierMultiplierBound.localized_operator_open_of_hilbert {M K : ℝ≥0}
     (hI : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)
@@ -355,8 +357,8 @@ theorem FourierMultiplierBound.localized_operator_open_of_hilbert {M K : ℝ≥0
     (fun u _ t _ ↦ hI.intervalProjection_of_hilbert hp u t) hp hab hs hm hd hM hK
 
 /-- A Hilbert multiplier bound on the output fibre gives the open-band bound
-`(M + (b - a) K) * C` for a symbol bounded by `M` with derivative essentially bounded by `K`.
-Only interior continuity and differentiability outside a countable set are required. -/
+$`(M + (b - a)(K)) \cdot C` for a symbol bounded by {lean}`M` with derivative essentially bounded by
+{lean}`K`. Only interior continuity and differentiability outside a countable set are required. -/
 theorem FourierMultiplierBound.localized_operator_open_of_hilbert_of_codomain {M K : ℝ≥0}
     (hI : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ Y) C)
@@ -370,9 +372,9 @@ theorem FourierMultiplierBound.localized_operator_open_of_hilbert_of_codomain {M
     (fun u _ t _ ↦ hI.intervalProjection_of_hilbert hp u t) hp hab hs hm hd hM hK
 
 /-- Hilbert multiplier bounds on the two fibres give the open-band localization bound
-`(M + (b - a) K) * min CX CY` for a symbol bounded by `M` with derivative essentially bounded
-by `K`. Continuity and derivative bounds are needed only inside the band, with countably many
-interior derivative exceptions allowed. -/
+{lean}`(M + (b - a) * K) * min CX CY` for a symbol bounded by {lean}`M` with derivative essentially
+bounded by {lean}`K`. Continuity and derivative bounds are needed only inside the band, with
+countably many interior derivative exceptions allowed. -/
 theorem FourierMultiplierBound.localized_operator_open_min_of_hilbert {CX CY M K : ℝ≥0}
     (hX : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) CX)

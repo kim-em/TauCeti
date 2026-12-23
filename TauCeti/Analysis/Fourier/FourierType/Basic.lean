@@ -16,61 +16,68 @@ import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier type of a Banach space
 
-Let `V` be a finite-dimensional real inner product space with its Lebesgue measure, `X` a complex
-Banach space and `1 ≤ p, q ≤ ∞`. The Fourier integral `𝓕 f ξ = ∫ 𝐞(-⟪x, ξ⟫) • f x` of an
-integrable `f : V → X` is defined pointwise. We say that a constant `A` is a *Fourier bound* for
-`X` at the exponents `(p, q)` (`TauCeti.FourierBound X V p q A`) if some bounded operator
-`U : Lᵖ(V; X) → L^q(V; X)` of norm at most `A` agrees almost everywhere with the Fourier integral
-on every function of `L¹ ∩ Lᵖ`. With `q = p'` the conjugate exponent and `1 ≤ p ≤ 2`, this says
-that `X` has *Fourier type* `p` with constant at most `A`. The definition is phrased with the
-operator, rather than with the inequality on `L¹ ∩ Lᵖ`, so that it can be used directly on all of
-`Lᵖ(V; X)`.
+Let $`V` be a finite-dimensional real inner product space with its Lebesgue measure, $`X` a complex
+Banach space and $`1 \le p, q \le \infty`. The Fourier integral
+$`\mathcal{F} f(\xi) = \int \mathbf{e}(-\langle x, \xi \rangle) \cdot f(x)` of an integrable
+$`f : V \to X` is defined pointwise. We say that a constant $`A` is a _Fourier bound_ for $`X` at
+the exponents $`(p, q)` ({forward}`TauCeti.FourierBound` applied to $`X`, $`V`, $`p`, $`q`, $`A`) if
+some bounded operator $`U : L^p(V; X) \to L^q(V; X)` of norm at most $`A` agrees almost everywhere
+with the Fourier integral on every function of $`L^1 \cap L^p`. With $`q = p'` the conjugate
+exponent and $`1 \le p \le 2`, this says that $`X` has _Fourier type_ $`p` with constant at most
+$`A`. The definition is phrased with the operator, rather than with the inequality on
+$`L^1 \cap L^p`, so that it can be used directly on all of $`L^p(V; X)`.
 
-For `p < ∞` the two phrasings agree: a bound `‖𝓕 f‖_q ≤ A ‖f‖_p` on `L¹ ∩ Lᵖ` extends by density
-to an operator (`TauCeti.fourierBound_iff_forall_eLpNorm_fourier_le`), and this operator is unique
-(`TauCeti.eq_of_forall_ae_eq_fourier`), because `L¹ ∩ Lᵖ` is dense in `Lᵖ`. In the inequality
-form a Fourier bound for `Y` passes to every space that embeds into `Y` by a linear isometry
-(`TauCeti.FourierBound.of_linearIsometry`), since the Fourier integral commutes with it. The
-Fourier integral also commutes with linear isometries of the domain, so a Fourier bound only
-depends on `V` up to linear isometry (`LinearIsometryEquiv.fourierBound_domain_iff`), that is, only
-on the dimension of `V` (`TauCeti.fourierBound_congr_of_finrank_eq`).
+For $`p < \infty` the two phrasings agree: a bound $`\|\mathcal{F} f\|_q \le A \|f\|_p` on
+$`L^1 \cap L^p` extends by density to an operator
+({forward}`TauCeti.fourierBound_iff_forall_eLpNorm_fourier_le`), and this operator is unique
+({forward}`TauCeti.eq_of_forall_ae_eq_fourier`), because $`L^1 \cap L^p` is dense in $`L^p`. In the
+inequality form a Fourier bound for $`Y` passes to every space that embeds into $`Y` by a linear
+isometry ({forward}`TauCeti.FourierBound.of_linearIsometry`), since the Fourier integral commutes
+with it. The Fourier integral also commutes with linear isometries of the domain, so a Fourier bound
+only depends on $`V` up to linear isometry ({forward}`LinearIsometryEquiv.fourierBound_domain_iff`),
+that is, only on the dimension of $`V` ({forward}`TauCeti.fourierBound_congr_of_finrank_eq`).
 
 The basic examples are:
 
-* every complex Banach space at `(1, ∞)` with constant `1`, from `‖𝓕 f‖_∞ ≤ ‖f‖₁`
-  (`TauCeti.fourierBound_one_top`);
-* every complex Hilbert space at `(2, 2)` with constant `1`, by Plancherel's theorem
-  (`TauCeti.fourierBound_two_two`);
-* the scalar field at `(p, p')` for `1 ≤ p ≤ 2` with constant `1`, by the Hausdorff–Young
-  inequality (`TauCeti.fourierBound_complex`);
-* every complex Banach space on a zero-dimensional space at all exponents `(p, q)` with
-  constant `1`, where the Fourier integral is the identity
-  (`TauCeti.fourierBound_of_finrank_eq_zero`).
+* every complex Banach space at $`(1, \infty)` with constant $`1`, from
+  $`\|\mathcal{F} f\|_\infty \le \|f\|_1` ({forward}`TauCeti.fourierBound_one_top`);
+* every complex Hilbert space at $`(2, 2)` with constant $`1`, by Plancherel's theorem
+  ({forward}`TauCeti.fourierBound_two_two`);
+* the scalar field at $`(p, p')` for $`1 \le p \le 2` with constant $`1`, by the Hausdorff–Young
+  inequality ({forward}`TauCeti.fourierBound_complex`);
+* every complex Banach space on a zero-dimensional space at all exponents $`(p, q)` with
+  constant $`1`, where the Fourier integral is the identity
+  ({forward}`TauCeti.fourierBound_of_finrank_eq_zero`).
 
-A Fourier bound for a nonzero `X` restricts to scalar functions `φ ⊗ x`, `‖x‖ = 1`, so it is a
-Fourier bound for the scalar field (`TauCeti.FourierBound.complex`). By the failure of the
-Hausdorff–Young inequality for `p > 2`, a nonzero space can therefore have a Fourier bound at the
-conjugate exponents `(p, p')` only for `p ≤ 2` (`TauCeti.FourierBound.le_two`), which is why
-Fourier type is only considered for `1 ≤ p ≤ 2`. Hence a nonzero space with no Fourier bound at
-finite conjugate exponents has a Fourier bound at `(p, p')` exactly when `p = 1`
-(`TauCeti.exists_fourierBound_iff_eq_top_of_forall_not_fourierBound`).
+A Fourier bound for a nonzero $`X` restricts to scalar functions $`\varphi \otimes x`, $`\|x\| = 1`,
+so it is a Fourier bound for the scalar field ({forward}`TauCeti.FourierBound.complex`). By the
+failure of the Hausdorff–Young inequality for $`p > 2`, a nonzero space can therefore have a Fourier
+bound at the conjugate exponents $`(p, p')` only for $`p \le 2`
+({forward}`TauCeti.FourierBound.le_two`), which is why Fourier type is only considered for
+$`1 \le p \le 2`. Hence a nonzero space with no Fourier bound at finite conjugate exponents has a
+Fourier bound at $`(p, p')` exactly when $`p = 1`
+({forward}`TauCeti.exists_fourierBound_iff_eq_top_of_forall_not_fourierBound`).
 
-Fourier type is a property of the scalar Fourier operator `T : Lᵖ(V) → L^q(V)` acting on the
-fibre. A bounded operator on `Lᵖ(V; X)` which sends each elementary tensor `φ ⊗ x` to `T φ ⊗ x`
-agrees with the Fourier integral on all of `L¹ ∩ Lᵖ(V; X)`
-(`TauCeti.apply_ae_eq_fourier_of_forall_toSpanSingleton_compLp`): approximate in `L¹` and in
-`Lᵖ` at once by simple functions. Hence `A` is a Fourier bound for `X` exactly when `T` has a
-tensor extension to `X` of norm at most `A` (`TauCeti.fourierBound_iff_hasTensorExtension`).
+Fourier type is a property of the scalar Fourier operator $`T : L^p(V) \to L^q(V)` acting on the
+fibre. A bounded operator on $`L^p(V; X)` which sends each elementary tensor $`\varphi \otimes x` to
+$`T \varphi \otimes x` agrees with the Fourier integral on all of $`L^1 \cap L^p(V; X)`
+({forward}`TauCeti.apply_ae_eq_fourier_of_forall_toSpanSingleton_compLp`): approximate in $`L^1` and
+in $`L^p` at once by simple functions. Hence $`A` is a Fourier bound for $`X` exactly when $`T` has
+a tensor extension to $`X` of norm at most $`A`
+({forward}`TauCeti.fourierBound_iff_hasTensorExtension`).
 
 ## References
 
 * T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I:
   Martingales and Littlewood–Paley Theory*, Section 2.4, on Fourier type.
-* J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend. Sem.
+* J. Peetre, _Sur la transformation de Fourier des fonctions à valeurs vectorielles_, Rend. Sem.
   Mat. Univ. Padova 42 (1969).
 -/
 
@@ -83,15 +90,16 @@ open scoped ENNReal NNReal FourierTransform
 
 namespace TauCeti
 
-/-- `A` is a *Fourier bound* for the complex normed space `X` at the exponents `(p, q)` on `V`:
-some bounded operator `U : Lᵖ(V; X) → L^q(V; X)` with `‖U‖ ≤ A` agrees almost everywhere with the
-Fourier integral `𝓕 f` on every integrable `f ∈ Lᵖ(V; X)`. For `q = p'` the conjugate exponent this
-says that `X` has Fourier type `p` with constant at most `A`.
+/-- {lean}`A` is a _Fourier bound_ for the complex normed space {lean}`X` at the exponents $`(p, q)`
+on {lean}`V`: some bounded operator $`U : L^p(V; X) \to L^q(V; X)` with $`\|U\| \le A` agrees almost
+everywhere with the Fourier integral $`\mathcal{F} f` on every integrable $`f \in L^p(V; X)`. For
+$`q = p'` the conjugate exponent this says that {lean}`X` has Fourier type {lean}`p` with constant
+at most {lean}`A`.
 
-The notion is meant for Banach spaces. For an incomplete `X` the Bochner integral vanishes, so
-`𝓕 f = 0` and every `A` (even `0`) is a Fourier bound. The predicate itself does not assume
-`[CompleteSpace X]` because its body does not use it; the results below that need the Fourier
-integral to be meaningful assume it. -/
+The notion is meant for Banach spaces. For an incomplete {lean}`X` the Bochner integral vanishes, so
+$`\mathcal{F} f = 0` and every {lean}`A` (even $`0`) is a Fourier bound. The predicate itself does
+not assume {lean}`[CompleteSpace X]` because its body does not use it; the results below that need
+the Fourier integral to be meaningful assume it. -/
 def FourierBound (X V : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] (A : ℝ≥0) : Prop :=
@@ -103,8 +111,8 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup X] [NormedSpace ℂ X]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)] {A B : ℝ≥0}
 
-/-- A bounded operator of norm at most `A` agreeing with the Fourier integral on `L¹ ∩ Lᵖ`
-witnesses the Fourier bound `A`. -/
+/-- A bounded operator of norm at most {lean}`A` agreeing with the Fourier integral on
+$`L^1 \cap L^p` witnesses the Fourier bound {lean}`A`. -/
 theorem FourierBound.intro (U : Lp X p (volume : Measure V) →L[ℂ] Lp X q (volume : Measure V))
     (hUA : ‖U‖ ≤ A)
     (hU : ∀ f : Lp X p (volume : Measure V), Integrable (f : V → X) →
@@ -112,8 +120,8 @@ theorem FourierBound.intro (U : Lp X p (volume : Measure V) →L[ℂ] Lp X q (vo
     FourierBound X V p q A :=
   ⟨U, hUA, hU⟩
 
-/-- Unfolding `FourierBound`: `A` is a Fourier bound exactly when some bounded operator of norm at
-most `A` agrees with the Fourier integral on `L¹ ∩ Lᵖ`. -/
+/-- Unfolding {name}`FourierBound`: {lean}`A` is a Fourier bound exactly when some bounded operator
+of norm at most {lean}`A` agrees with the Fourier integral on $`L^1 \cap L^p`. -/
 theorem fourierBound_iff : FourierBound X V p q A ↔
     ∃ U : Lp X p (volume : Measure V) →L[ℂ] Lp X q (volume : Measure V), ‖U‖ ≤ A ∧
       ∀ f : Lp X p (volume : Measure V), Integrable (f : V → X) →
@@ -125,7 +133,8 @@ theorem FourierBound.mono (h : FourierBound X V p q A) (hAB : A ≤ B) : Fourier
   let ⟨U, hUA, hU⟩ := h
   ⟨U, hUA.trans hAB, hU⟩
 
-/-- A Fourier bound bounds the Fourier integral on `L¹ ∩ Lᵖ`: `‖𝓕 f‖_q ≤ A ‖f‖_p`. -/
+/-- A Fourier bound bounds the Fourier integral on $`L^1 \cap L^p`:
+$`\|\mathcal{F} f\|_q \le A \|f\|_p`. -/
 theorem FourierBound.eLpNorm_fourier_le (h : FourierBound X V p q A) {f : V → X}
     (hf : Integrable f) (hfp : MemLp f p) :
     eLpNorm (𝓕 f) q volume ≤ A * eLpNorm f p volume := by
@@ -137,8 +146,8 @@ theorem FourierBound.eLpNorm_fourier_le (h : FourierBound X V p q A) {f : V → 
     _ ≤ A * eLpNorm (hfp.toLp f) p volume := U.eLpNorm_apply_le_of_norm_le hUA _
     _ = A * eLpNorm f p volume := by rw [eLpNorm_congr_ae hfp.coeFn_toLp]
 
-/-- **Uniqueness on the dense core.** For `p < ∞`, two bounded operators `Lᵖ(V; X) → L^q(V; X)`
-which agree with the Fourier integral on `L¹ ∩ Lᵖ` are equal. -/
+/-- *Uniqueness on the dense core.* For $`p < \infty`, two bounded operators
+$`L^p(V; X) \to L^q(V; X)` which agree with the Fourier integral on $`L^1 \cap L^p` are equal. -/
 theorem eq_of_forall_ae_eq_fourier (hp : p ≠ ∞)
     {U U' : Lp X p (volume : Measure V) →L[ℂ] Lp X q (volume : Measure V)}
     (hU : ∀ f : Lp X p (volume : Measure V), Integrable (f : V → X) →
@@ -150,8 +159,8 @@ theorem eq_of_forall_ae_eq_fourier (hp : p ≠ ∞)
     Lp.ext ((hU f (memLp_one_iff_integrable.1 hf)).trans
       (hU' f (memLp_one_iff_integrable.1 hf)).symm)
 
-/-- For `p < ∞`, a bound `‖𝓕 f‖_q ≤ A ‖f‖_p` on `L¹ ∩ Lᵖ(V; X)` extends to a bounded operator, so
-it is a Fourier bound. -/
+/-- For $`p < \infty`, a bound $`\|\mathcal{F} f\|_q \le A \|f\|_p` on $`L^1 \cap L^p(V; X)` extends
+to a bounded operator, so it is a Fourier bound. -/
 theorem fourierBound_of_forall_eLpNorm_fourier_le [CompleteSpace X] (hp : p ≠ ∞)
     (h : ∀ f : V → X, Integrable f → MemLp f p →
       eLpNorm (𝓕 f) q volume ≤ A * eLpNorm f p volume) :
@@ -175,16 +184,17 @@ theorem fourierBound_of_forall_eLpNorm_fourier_le [CompleteSpace X] (hp : p ≠ 
   rw [hgg] at hext
   exact hFg ▸ hext.trans (hT _)
 
-/-- **Fourier bounds as inequalities.** For `p < ∞`, `A` is a Fourier bound for `X` at `(p, q)`
-exactly when `‖𝓕 f‖_q ≤ A ‖f‖_p` for every `f ∈ L¹ ∩ Lᵖ(V; X)`. -/
+/-- *Fourier bounds as inequalities.* For $`p < \infty`, {lean}`A` is a Fourier bound for {lean}`X`
+at $`(p, q)` exactly when $`\|\mathcal{F} f\|_q \le A \|f\|_p` for every
+$`f \in L^1 \cap L^p(V; X)`. -/
 theorem fourierBound_iff_forall_eLpNorm_fourier_le [CompleteSpace X] (hp : p ≠ ∞) :
     FourierBound X V p q A ↔ ∀ f : V → X, Integrable f → MemLp f p →
       eLpNorm (𝓕 f) q volume ≤ A * eLpNorm f p volume :=
   ⟨fun h _ hf hfp => h.eLpNorm_fourier_le hf hfp, fourierBound_of_forall_eLpNorm_fourier_le hp⟩
 
-/-- **Fourier bounds pass to subspaces.** For `p < ∞`, a Fourier bound for a complex Banach space
-`Y` is a Fourier bound for every complex Banach space `X` that embeds into `Y` by a linear
-isometry `J : X →ₗᵢ[ℂ] Y`. -/
+/-- *Fourier bounds pass to subspaces.* For $`p < \infty`, a Fourier bound for a complex Banach
+space {lean}`Y` is a Fourier bound for every complex Banach space {lean}`X` that embeds into
+{lean}`Y` by a linear isometry {lean}`J : X →ₗᵢ[ℂ] Y`. -/
 theorem FourierBound.of_linearIsometry [CompleteSpace X] {Y : Type*} [NormedAddCommGroup Y]
     [NormedSpace ℂ Y] [CompleteSpace Y] (J : X →ₗᵢ[ℂ] Y) (hp : p ≠ ∞)
     (h : FourierBound Y V p q A) : FourierBound X V p q A := by
@@ -199,8 +209,8 @@ theorem FourierBound.of_linearIsometry [CompleteSpace X] {Y : Type*} [NormedAddC
 
 /-! ### Invariance under isometries of the domain -/
 
-/-- A Fourier bound on `V` is a Fourier bound on every space `W` linearly isometric to `V`: the
-Fourier integral commutes with the isometry. -/
+/-- A Fourier bound on {lean}`V` is a Fourier bound on every space {lean}`W` linearly isometric to
+{lean}`V`: the Fourier integral commutes with the isometry. -/
 theorem _root_.LinearIsometryEquiv.fourierBound_domain {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W]
     (L : V ≃ₗᵢ[ℝ] W) (h : FourierBound X V p q A) : FourierBound X W p q A := by
@@ -228,13 +238,13 @@ theorem _root_.LinearIsometryEquiv.fourierBound_domain {W : Type*} [NormedAddCom
   simp only [Function.comp_apply] at h₁ h₂
   exact h₁.trans (h₂.trans (by rw [hF, LinearIsometryEquiv.apply_symm_apply]))
 
-/-- **Fourier bounds are invariant under linear isometries** of the underlying space `V`. -/
+/-- *Fourier bounds are invariant under linear isometries* of the underlying space {lean}`V`. -/
 theorem _root_.LinearIsometryEquiv.fourierBound_domain_iff {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W]
     (L : V ≃ₗᵢ[ℝ] W) : FourierBound X V p q A ↔ FourierBound X W p q A :=
   ⟨L.fourierBound_domain, L.symm.fourierBound_domain⟩
 
-/-- **Fourier bounds only depend on the dimension.** Two finite-dimensional real inner product
+/-- *Fourier bounds only depend on the dimension.* Two finite-dimensional real inner product
 spaces of the same dimension have the same Fourier bounds. -/
 theorem fourierBound_congr_of_finrank_eq {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [MeasurableSpace W] [BorelSpace W]
@@ -244,13 +254,14 @@ theorem fourierBound_congr_of_finrank_eq {W : Type*} [NormedAddCommGroup W]
 
 /-! ### Examples -/
 
-/-- Every complex Banach space has the Fourier bound `1` at `(1, ∞)`: `‖𝓕 f‖_∞ ≤ ‖f‖₁`. -/
+/-- Every complex Banach space has the Fourier bound $`1` at $`(1, \infty)`:
+$`\|\mathcal{F} f\|_\infty \le \|f\|_1`. -/
 theorem fourierBound_one_top [CompleteSpace X] : FourierBound X V 1 ∞ 1 :=
   fourierBound_of_forall_eLpNorm_fourier_le ENNReal.one_ne_top fun f _ _ => by
     simpa using eLpNorm_fourier_top_le f
 
 /-- On a zero-dimensional space the Fourier integral is the identity, so every complex Banach space
-has the Fourier bound `1` there at all exponents `(p, q)`. -/
+has the Fourier bound $`1` there at all exponents $`(p, q)`. -/
 theorem fourierBound_of_finrank_eq_zero [CompleteSpace X] (hV : Module.finrank ℝ V = 0) :
     FourierBound X V p q 1 := by
   refine (fourierBound_congr_of_finrank_eq (V := EuclideanSpace ℝ (Fin 0)) (by simp [hV])).1 ?_
@@ -284,15 +295,15 @@ theorem fourierBound_of_finrank_eq_zero [CompleteSpace X] (hV : Module.finrank �
   rw [hF, LinearMap.mkContinuous_apply]
   exact (hmem f).coeFn_toLp
 
-/-- Every complex Hilbert space has the Fourier bound `1` at `(2, 2)`, by Plancherel's theorem
-`‖𝓕 f‖₂ = ‖f‖₂` on `L¹ ∩ L²`. -/
+/-- Every complex Hilbert space has the Fourier bound $`1` at $`(2, 2)`, by Plancherel's theorem
+$`\|\mathcal{F} f\|_2 = \|f\|_2` on $`L^1 \cap L^2`. -/
 theorem fourierBound_two_two {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] : FourierBound H V 2 2 1 :=
   fourierBound_of_forall_eLpNorm_fourier_le ENNReal.ofNat_ne_top fun _ hf hf₂ => by
     simp [hf.eLpNorm_fourier_two_eq hf₂]
 
-/-- The scalar field has the Fourier bound `1` at `(p, p')` for `1 ≤ p ≤ 2`: this is the
-Hausdorff–Young inequality `‖𝓕 f‖_{p'} ≤ ‖f‖_p`. -/
+/-- The scalar field has the Fourier bound $`1` at $`(p, p')` for $`1 \le p \le 2`: this is the
+Hausdorff–Young inequality $`\|\mathcal{F} f\|_{p'} \le \|f\|_p`. -/
 theorem fourierBound_complex (hp₂ : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) : FourierBound ℂ V p q 1 := by
   have : p.HolderConjugate q := ENNReal.holderTriple_iff p q 1 |>.2 (by rwa [inv_one])
   refine fourierBound_of_forall_eLpNorm_fourier_le (hp₂.trans_lt ENNReal.ofNat_lt_top).ne
@@ -301,10 +312,10 @@ theorem fourierBound_complex (hp₂ : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) : Fou
   rw [ENNReal.HolderConjugate.conjExponent_eq (p := p) (q := q)] at h
   simpa using h
 
-/-! ### Necessity of `p ≤ 2` -/
+/-! ### Necessity of $`p \le 2` -/
 
-/-- A Fourier bound for a nonzero space bounds the scalar Fourier integral: test on `φ ⊗ x` for a
-unit vector `x`. -/
+/-- A Fourier bound for a nonzero space bounds the scalar Fourier integral: test on
+$`\varphi \otimes x` for a unit vector $`x`. -/
 theorem FourierBound.eLpNorm_fourier_complex_le [CompleteSpace X] [Nontrivial X]
     (h : FourierBound X V p q A) {φ : V → ℂ} (hφ : Integrable φ) (hφp : MemLp φ p) :
     eLpNorm (𝓕 φ) q volume ≤ A * eLpNorm φ p volume := by
@@ -317,13 +328,14 @@ theorem FourierBound.eLpNorm_fourier_complex_le [CompleteSpace X] [Nontrivial X]
       (hnorm.trans_lt hφp.eLpNorm_lt_top))
   rwa [hnorm, funext (fourier_smul_const φ x), hnorm] at h'
 
-/-- For `p < ∞`, a Fourier bound for a nonzero space is a Fourier bound for the scalar field. -/
+/-- For $`p < \infty`, a Fourier bound for a nonzero space is a Fourier bound for the scalar field.
+-/
 theorem FourierBound.complex [CompleteSpace X] [Nontrivial X] (hp : p ≠ ∞)
     (h : FourierBound X V p q A) : FourierBound ℂ V p q A :=
   fourierBound_of_forall_eLpNorm_fourier_le hp fun _ hφ hφp => h.eLpNorm_fourier_complex_le hφ hφp
 
-/-- **Fourier type needs `p ≤ 2`.** On a nontrivial space `V`, a nonzero complex Banach space with
-a Fourier bound at the conjugate exponents `(p, p')` has `p ≤ 2`. -/
+/-- *Fourier type needs $`p \le 2`.* On a nontrivial space {lean}`V`, a nonzero complex Banach space
+with a Fourier bound at the conjugate exponents $`(p, p')` has $`p \le 2`. -/
 theorem FourierBound.le_two [CompleteSpace X] [Nontrivial X] [Nontrivial V] (hpq : p⁻¹ + q⁻¹ = 1)
     (h : FourierBound X V p q A) : p ≤ 2 := by
   have : p.HolderConjugate q := ENNReal.holderTriple_iff p q 1 |>.2 (by rwa [inv_one])
@@ -336,9 +348,9 @@ theorem FourierBound.le_two [CompleteSpace X] [Nontrivial X] [Nontrivial V] (hpq
       top_le_iff] at hφp
     simp [hφp]
 
-/-- **Fourier type `1` only.** Let `p, q` be conjugate exponents and `V` a nonzero space. If a
-nonzero complex Banach space `X` has no Fourier bound at `(p, q)` whenever `p, q < ∞`, then it has a
-Fourier bound at `(p, q)` if and only if `q = ∞`, that is, `p = 1`. -/
+/-- *Fourier type $`1` only.* Let $`p, q` be conjugate exponents and {lean}`V` a nonzero space. If a
+nonzero complex Banach space {lean}`X` has no Fourier bound at $`(p, q)` whenever $`p, q < \infty`,
+then it has a Fourier bound at $`(p, q)` if and only if $`q = \infty`, that is, $`p = 1`. -/
 theorem exists_fourierBound_iff_eq_top_of_forall_not_fourierBound [CompleteSpace X]
     [Nontrivial X] [Nontrivial V] (hpq : p⁻¹ + q⁻¹ = 1)
     (h : ∀ A, p ≠ ∞ → q ≠ ∞ → ¬ FourierBound X V p q A) :
@@ -356,8 +368,9 @@ section Tensor
 variable [CompleteSpace X] {T : Lp ℂ p (volume : Measure V) →L[ℂ] Lp ℂ q (volume : Measure V)}
   {U : Lp X p (volume : Measure V) →L[ℂ] Lp X q (volume : Measure V)}
 
-/-- If `T` agrees with the scalar Fourier integral on `L¹ ∩ Lᵖ`, then for integrable `φ` the
-elementary tensor `T φ ⊗ x` is the `X`-valued Fourier integral of `φ ⊗ x` almost everywhere. -/
+/-- If {lean}`T` agrees with the scalar Fourier integral on $`L^1 \cap L^p`, then for integrable
+{lean}`φ` the elementary tensor $`T \varphi \otimes x` is the {lean}`X`-valued Fourier integral of
+$`\varphi \otimes x` almost everywhere. -/
 theorem toSpanSingleton_compLp_ae_eq_fourier
     (hT : ∀ φ : Lp ℂ p (volume : Measure V), Integrable (φ : V → ℂ) →
       (T φ : V → ℂ) =ᵐ[volume] 𝓕 (φ : V → ℂ))
@@ -369,8 +382,8 @@ theorem toSpanSingleton_compLp_ae_eq_fourier
     ← fourier_smul_const]
   simp only [toSpanSingleton_apply]
 
-/-- On the simple functions of `Lᵖ(V; X)`, an operator acting on elementary tensors through an
-extension `T` of the scalar Fourier integral is the `X`-valued Fourier integral. -/
+/-- On the simple functions of $`L^p(V; X)`, an operator acting on elementary tensors through an
+extension {lean}`T` of the scalar Fourier integral is the {lean}`X`-valued Fourier integral. -/
 private theorem apply_ae_eq_fourier_simpleFunc (hp : p ≠ ∞)
     (hT : ∀ φ : Lp ℂ p (volume : Measure V), Integrable (φ : V → ℂ) →
       (T φ : V → ℂ) =ᵐ[volume] 𝓕 (φ : V → ℂ))
@@ -396,10 +409,11 @@ private theorem apply_ae_eq_fourier_simpleFunc (hp : p ≠ ∞)
     rw [h₁, Pi.add_apply, h₂, h₃, ← Pi.add_apply (𝓕 _), ← hi₁.fourier_add hi₂]
     exact (Real.fourier_congr_ae (Lp.coeFn_add _ _) ξ).symm
 
-/-- **Tensor extensions of the Fourier integral.** Let `p < ∞` and let `T : Lᵖ(V) → L^q(V)` agree
-with the scalar Fourier integral on `L¹ ∩ Lᵖ`. A bounded operator `U : Lᵖ(V; X) → L^q(V; X)` sending
-each elementary tensor `φ ⊗ x` to `T φ ⊗ x` agrees with the `X`-valued Fourier integral on every
-integrable `f ∈ Lᵖ(V; X)`. -/
+/-- *Tensor extensions of the Fourier integral.* Let $`p < \infty` and let $`T : L^p(V) \to L^q(V)`
+agree with the scalar Fourier integral on $`L^1 \cap L^p`. A bounded operator
+$`U : L^p(V; X) \to L^q(V; X)` sending each elementary tensor $`\varphi \otimes x` to
+$`T \varphi \otimes x` agrees with the {lean}`X`-valued Fourier integral on every integrable
+$`f \in L^p(V; X)`. -/
 theorem apply_ae_eq_fourier_of_forall_toSpanSingleton_compLp (hp : p ≠ ∞)
     (hT : ∀ φ : Lp ℂ p (volume : Measure V), Integrable (φ : V → ℂ) →
       (T φ : V → ℂ) =ᵐ[volume] 𝓕 (φ : V → ℂ))
@@ -435,9 +449,10 @@ theorem apply_ae_eq_fourier_of_forall_toSpanSingleton_compLp (hp : p ≠ ∞)
   exact tendsto_nhds_unique (Tendsto.congr (fun i => h₂ (ns i)) h₁)
     ((hunif.tendsto_at ξ).comp hns.tendsto_atTop)
 
-/-- **Fourier bounds are tensor extensions of the scalar Fourier operator.** Let `p < ∞` and let
-`T : Lᵖ(V) → L^q(V)` agree with the scalar Fourier integral on `L¹ ∩ Lᵖ`. Then `A` is a Fourier
-bound for `X` at `(p, q)` exactly when `T` has a tensor extension `T_X` to `X` with `‖T_X‖ ≤ A`. -/
+/-- *Fourier bounds are tensor extensions of the scalar Fourier operator.* Let $`p < \infty` and let
+$`T : L^p(V) \to L^q(V)` agree with the scalar Fourier integral on $`L^1 \cap L^p`. Then {lean}`A`
+is a Fourier bound for {lean}`X` at $`(p, q)` exactly when {lean}`T` has a tensor extension $`T_X`
+to {lean}`X` with $`\|T_X\| \le A`. -/
 theorem fourierBound_iff_hasTensorExtension (hp : p ≠ ∞)
     (hT : ∀ φ : Lp ℂ p (volume : Measure V), Integrable (φ : V → ℂ) →
       (T φ : V → ℂ) =ᵐ[volume] 𝓕 (φ : V → ℂ)) :

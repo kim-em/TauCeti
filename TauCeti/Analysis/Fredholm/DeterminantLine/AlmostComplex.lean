@@ -13,128 +13,136 @@ public import TauCeti.Geometry.Symplectic.AlmostComplex.Pi
 public import TauCeti.Geometry.Symplectic.Complex.Module.DetLine
 public import TauCeti.LinearAlgebra.Determinant.Sign
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical orientations for complex structures without complex norms
 
-A real Cauchy–Riemann operator `D = D₀ + K` on Sobolev sections of a complex vector bundle is the
-sum of an operator `D₀` commuting with multiplication by `i` and a compact operator `K`. The
-canonical orientation of its determinant line `det (ker D) ⊗ (det (coker D))^*` is the complex
-orientation of `D₀` transported along the segment `D₀ + t K`, `0 ≤ t ≤ 1`, of Fredholm operators.
-For complex Banach spaces this is `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`.
-On Sobolev spaces the natural complex structures are pointwise multiplication by `i`, which are
-continuous almost complex structures of the real Banach spaces but need not be isometries of the
-chosen norms, so the spaces carry no complex norm. This file constructs the canonical orientation
-in that setting, for an operator `A` intertwining almost complex structures `J` and `J'`
-(`TauCeti.IsComplexLinearMap`), whose determinant line carries the complex orientation
-`TauCeti.IsComplexLinearMap.complexDetLineOrientation`.
+A real Cauchy–Riemann operator $`D = D_0 + K` on Sobolev sections of a complex vector bundle is the
+sum of an operator $`D_0` commuting with multiplication by $`i` and a compact operator $`K`. The
+canonical orientation of its determinant line
+$`\det(\ker D) \otimes (\det(\operatorname{coker} D))^*` is the complex orientation of $`D_0`
+transported along the segment $`D_0 + t K`, $`0 \le t \le 1`, of Fredholm operators. For complex
+Banach spaces this is {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`. On Sobolev
+spaces the natural complex structures are pointwise multiplication by $`i`, which are continuous
+almost complex structures of the real Banach spaces but need not be isometries of the chosen norms,
+so the spaces carry no complex norm. This file constructs the canonical orientation in that setting,
+for an operator $`A` intertwining almost complex structures $`J` and $`J'`
+({name}`TauCeti.IsComplexLinearMap`), whose determinant line carries the complex orientation
+{name}`TauCeti.IsComplexLinearMap.complexDetLineOrientation`.
 
-* **The canonical orientation.** For a Fredholm operator `A` intertwining `J` and `J'` and an
-  operator `B` with `B - A` compact, the operators `A + t (B - A)` are Fredholm, and
-  `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation` is the complex orientation of `A`
-  transported along them (`TauCeti.detLineOrientationTransport`) to the determinant line of `B`.
-* **The sign along invertible segments.** If every `A + t (B - A)`, `0 ≤ t ≤ 1`, is bijective,
+* *The canonical orientation.* For a Fredholm operator $`A` intertwining $`J` and $`J'` and an
+  operator $`B` with $`B - A` compact, the operators $`A + t(B - A)` are Fredholm, and
+  {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation` is the complex orientation of
+  $`A` transported along them ({name}`TauCeti.detLineOrientationTransport`) to the determinant line
+  of $`B`.
+* *The sign along invertible segments.* If every $`A + t(B - A)`, $`0 \le t \le 1`, is bijective,
   then the canonical orientation is the orientation given by bijectivity, so its sign
-  (`Module.Ray.detLineSign`) is `1`
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`):
+  ({name}`Module.Ray.detLineSign`) is $`1`
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`):
   transport along invertible operators from a complex-linear operator carries its complex
   orientation to the orientation given by invertibility
-  (`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`).
-* **Families and independence of the reference.** When `J` is continuous, as multiplication by
-  `i` on Sobolev sections is, the complex module structures of `J` and `J'` make the operators
-  intertwining them complex linear, and the canonical orientation of `B` built from `A` is
-  `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation` of the splitting
-  `B = A + (B - A)`. So the complex-module results apply: orientation transport along a path of
-  operators intertwining `J` and `J'` carries complex orientations to complex orientations
-  (`TauCeti.IsComplexLinearMap.detLineOrientationTransport_complexDetLineOrientation`, from
-  `TauCeti.detLineOrientationTransport_complexDetLineOrientation`), orientation transport along a
-  path `B` of compact perturbations of such operators `A` carries canonical orientations to
-  canonical orientations
-  (`TauCeti.IsComplexLinearMap.detLineOrientationTransport_canonicalDetLineOrientation`, from
-  `TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`), and the canonical
-  orientation of `B` does not depend on the choice of the reference `A`
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`, from
-  `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`). So the determinant sign of
-  a real Cauchy–Riemann operator, read from any complex-linear operator differing from it by a
+  ({name}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`).
+* *Families and independence of the reference.* When $`J` is continuous, as multiplication by $`i`
+  on Sobolev sections is, the complex module structures of $`J` and $`J'` make the operators
+  intertwining them complex linear, and the canonical orientation of $`B` built from $`A` is
+  {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation` of the splitting
+  $`B = A + (B - A)`. So the complex-module results apply: orientation transport along a path of
+  operators intertwining $`J` and $`J'` carries complex orientations to complex orientations
+  ({forward}`TauCeti.IsComplexLinearMap.detLineOrientationTransport_complexDetLineOrientation`, from
+  {name}`TauCeti.detLineOrientationTransport_complexDetLineOrientation`), orientation transport
+  along a path $`B` of compact perturbations of such operators $`A` carries canonical orientations
+  to canonical orientations
+  ({forward}`TauCeti.IsComplexLinearMap.detLineOrientationTransport_canonicalDetLineOrientation`,
+  from {name}`TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`), and the canonical
+  orientation of $`B` does not depend on the choice of the reference $`A`
+  ({forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`, from
+  {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`). So the determinant sign
+  of a real Cauchy–Riemann operator, read from any complex-linear operator differing from it by a
   compact operator, and along any path of such compact perturbations, is the same.
-* **Naturality.** Isomorphisms intertwining the almost complex structures which conjugate `A` to
-  `A'` and `B` to `B'` carry the canonical orientation of `B` to that of `B'`
-  (`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`), since they carry the
-  complex orientation of `A` to that of `A'`
-  (`TauCeti.IsComplexLinearMap.map_detLineCongr_complexDetLineOrientation`) and orientation
-  transport is natural (`TauCeti.detLineOrientationTransport_map_detLineCongr`). So the canonical
-  orientation of a Cauchy–Riemann operator does not depend on the trivialization in which it is
-  written, and neither does its determinant sign
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_congr`).
-* **Direct sums.** For compact perturbations `B` of `A` and `B'` of `A'`, the canonical
-  orientation of `B ⊕ B'`, built from `A ⊕ A'` with the product almost complex structures
-  (`TauCeti.AlmostComplexStructure.prod`), is the direct sum of the canonical orientations of `B`
-  and `B'` (`LinearMap.detLineProdMapEquiv`), normalized by the sign
-  `(-1) ^ (dim coker B * dim coker B')`
-  (`TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`). The
-  complex orientation of `A ⊕ A'` is the direct sum of those of `A` and `A'`
-  (`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.detLineProdMapEquiv_symm_tmul`), and
+* *Naturality.* Isomorphisms intertwining the almost complex structures which conjugate $`A` to
+  $`A'` and $`B` to $`B'` carry the canonical orientation of $`B` to that of $`B'`
+  ({forward}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`), since they
+  carry the complex orientation of $`A` to that of $`A'`
+  ({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_complexDetLineOrientation`) and orientation
+  transport is natural ({name}`TauCeti.detLineOrientationTransport_map_detLineCongr`). So the
+  canonical orientation of a Cauchy–Riemann operator does not depend on the trivialization in which
+  it is written, and neither does its determinant sign
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_congr`).
+* *Direct sums.* For compact perturbations $`B` of $`A` and $`B'` of $`A'`, the canonical
+  orientation of $`B \oplus B'`, built from $`A \oplus A'` with the product almost complex
+  structures ({name}`TauCeti.AlmostComplexStructure.prod`), is the direct sum of the canonical
+  orientations of $`B` and $`B'` ({name}`LinearMap.detLineProdMapEquiv`), normalized by the sign
+  $`(-1)^{\dim \operatorname{coker} B \cdot \dim \operatorname{coker} B'}`
+  ({forward}`TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`).
+  The complex orientation of $`A \oplus A'` is the direct sum of those of $`A` and $`A'`
+  ({name}`TauCeti.IsComplexLinearMap.IsComplexPositiveDetLine.detLineProdMapEquiv_symm_tmul`), and
   orientation transport commutes with direct sums
-  (`TauCeti.detLineOrientationTransport_prodMap`). So determinant signs multiply
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_prodMap`): the determinant
-  sign of the normal operator of a disjoint union of curves, which is the direct sum of the normal
-  operators of its components, is the product of their signs.
-* **Finite families.** For finitely many compact perturbations `B i` of operators `A i`
+  ({name}`TauCeti.detLineOrientationTransport_prodMap`). So determinant signs multiply
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_prodMap`): the
+  determinant sign of the normal operator of a disjoint union of curves, which is the direct sum of
+  the normal operators of its components, is the product of their signs.
+* *Finite families.* For finitely many compact perturbations $`B(i)` of operators $`A(i)`
   intertwining almost complex structures, the determinant sign of the canonical orientation of the
-  coordinatewise operator `piMap B`, built from `piMap A` with the product almost complex
-  structures (`TauCeti.AlmostComplexStructure.pi`), is the product of the determinant signs of the
-  canonical orientations of the `B i`
-  (`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap`). Splitting off the
-  first coordinate (`Fin.consEquivL`) conjugates the coordinatewise operator to a direct sum, and
-  the canonical orientation is natural under such conjugations, so this follows from the case of
-  direct sums by induction, after reindexing the family by some `Fin n`.
-* **Complex modules.** On real Banach spaces with compatible complex module structures, with the
-  almost complex structures of multiplication by `i`, the construction is
-  `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_ofComplexModule`).
+  coordinatewise operator $`\operatorname{piMap}(B)`, built from $`\operatorname{piMap}(A)` with the
+  product almost complex structures ({name}`TauCeti.AlmostComplexStructure.pi`), is the product of
+  the determinant signs of the canonical orientations of the $`B(i)`
+  ({forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap`). Splitting
+  off the first coordinate ({name}`Fin.consEquivL`) conjugates the coordinatewise operator to a
+  direct sum, and the canonical orientation is natural under such conjugations, so this follows from
+  the case of direct sums by induction, after reindexing the family by some {forward_lean}`Fin n`.
+* *Complex modules.* On real Banach spaces with compatible complex module structures, with the
+  almost complex structures of multiplication by $`i`, the construction is
+  {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`
+  ({forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_ofComplexModule`).
 
 ## Main definitions
 
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`: the canonical orientation of the
-  determinant line of a compact perturbation `B` of `A`.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`: the canonical orientation of
+  the determinant line of a compact perturbation $`B` of $`A`.
 
 ## Main results
 
-* `TauCeti.IsComplexLinearMap.detLineOrientationTransport_eq_of_canonicalDetLineOrientation`: the
-  canonical orientation as transport along any path equal to the segment.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_eq_units_smul`: scaling the complex
-  orientation of `A` scales the canonical orientation.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_self`: with no compact part, the
+* {forward}`TauCeti.IsComplexLinearMap.detLineOrientationTransport_eq_of_canonicalDetLineOrientation`:
+  the canonical orientation as transport along any path equal to the segment.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_eq_units_smul`: scaling the
+  complex orientation of $`A` scales the canonical orientation.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_self`: with no compact part, the
   canonical orientation is the complex orientation.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`: the
-  canonical orientation has sign `1` along an invertible segment.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_one_of_subsingleton`: in
-  particular it has sign `1` on zero spaces.
-* `TauCeti.IsComplexLinearMap.detLineOrientationTransport_complexDetLineOrientation`:
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`:
+  the canonical orientation has sign $`1` along an invertible segment.
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_one_of_subsingleton`:
+  in particular it has sign $`1` on zero spaces.
+* {forward}`TauCeti.IsComplexLinearMap.detLineOrientationTransport_complexDetLineOrientation`:
   transport along operators intertwining continuous almost complex structures preserves complex
   orientations.
-* `TauCeti.IsComplexLinearMap.detLineOrientationTransport_canonicalDetLineOrientation`: transport
-  along compact perturbations of such operators preserves canonical orientations.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`: the canonical orientation does
-  not depend on the complex-linear reference.
-* `TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`: the canonical
+* {forward}`TauCeti.IsComplexLinearMap.detLineOrientationTransport_canonicalDetLineOrientation`:
+  transport along compact perturbations of such operators preserves canonical orientations.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_congr`: the canonical orientation
+  does not depend on the complex-linear reference.
+* {forward}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`: the canonical
   orientation is natural under isomorphisms intertwining the almost complex structures.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_congr`: so is its
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_congr`: so is its
   determinant sign.
-* `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_ofComplexModule`: for complex module
-  structures the construction is `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`.
-* `TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`: the
-  canonical orientation of a direct sum is the normalized direct sum of the canonical orientations.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_prodMap`: the determinant
-  sign of the canonical orientation of a direct sum is the product of the determinant signs.
-* `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap`: the determinant
-  sign of the canonical orientation of a finite coordinatewise operator is the product of the
-  determinant signs.
+* {forward}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation_ofComplexModule`: for complex
+  module structures the construction is
+  {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`.
+* {forward}`TauCeti.IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap`:
+  the canonical orientation of a direct sum is the normalized direct sum of the canonical
+  orientations.
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_prodMap`: the
+  determinant sign of the canonical orientation of a direct sum is the product of the determinant
+  signs.
+* {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap`: the
+  determinant sign of the canonical orientation of a finite coordinatewise operator is the product
+  of the determinant signs.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 3.1 and Appendix A.2 (orientations of determinant
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 3.1 and Appendix A.2 (orientations of determinant
   lines through the complex-linear part).
 -/
 
@@ -152,13 +160,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 namespace IsComplexLinearMap
 
-/-- **Transport from a map intertwining almost complex structures along invertible
-operators.** Let `T` be a path of invertible operators, continuous between `a` and `b`, whose
-operator `T a` is a map `G` intertwining `J` and `J'`. Orientation transport carries the complex
-orientation of `G`, that of any nonzero complex positive element `z` of its determinant line, to
-the orientation of the determinant line of `T b` given by invertibility. This is
-`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine` for
-the complex-linear map `TauCeti.IsComplexLinearMap.toComplexLinearMap` underlying `G`. -/
+/-- *Transport from a map intertwining almost complex structures along invertible operators.* Let
+{lean}`T` be a path of invertible operators, continuous between {lean}`a` and {lean}`b`, whose
+operator {lean}`T a` is a map {lean}`G` intertwining {lean}`J` and {lean}`J'`. Orientation transport
+carries the complex orientation of {lean}`G`, that of any nonzero complex positive element {lean}`z`
+of its determinant line, to the orientation of the determinant line of {lean}`T b` given by
+invertibility. This is
+{name}`TauCeti.detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine`
+for the complex-linear map {name}`TauCeti.IsComplexLinearMap.toComplexLinearMap` underlying
+{lean}`G`. -/
 theorem detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPositiveDetLine
     {T : ℝ → E →L[ℝ] F} {a b : ℝ} (hT : ContinuousOn T (uIcc a b))
     (hinv : ∀ t ∈ uIcc a b, (T t).IsInvertible) {G : E →ₗ[ℝ] F} {hG : IsComplexLinearMap J J' G}
@@ -178,12 +188,13 @@ theorem detLineOrientationTransport_rayOfNeZero_detLineCongrOfEq_of_isComplexPos
 
 end IsComplexLinearMap
 
-/-- The **canonical orientation** of the determinant line of an operator `B` which differs by a
-compact operator from a Fredholm operator `A` intertwining almost complex structures `J` and `J'`:
-the complex orientation of `A` (`TauCeti.IsComplexLinearMap.complexDetLineOrientation`)
-transported along the segment of Fredholm operators `A + t (B - A)`, `0 ≤ t ≤ 1`
-(`TauCeti.detLineOrientationTransport`). For complex Banach spaces this is the construction of
-`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`. -/
+/-- The *canonical orientation* of the determinant line of an operator {lean}`B` which differs by a
+compact operator from a Fredholm operator {lean}`A` intertwining almost complex structures {lean}`J`
+and {lean}`J'`: the complex orientation of {lean}`A`
+({name}`TauCeti.IsComplexLinearMap.complexDetLineOrientation`) transported along the segment of
+Fredholm operators $`A + t(B - A)`, $`0 \le t \le 1` ({name}`TauCeti.detLineOrientationTransport`).
+For complex Banach spaces this is the construction of
+{name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`. -/
 def IsComplexLinearMap.canonicalDetLineOrientation (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F))
     (hAF : A.IsFredholm) (hK : IsCompactOperator ⇑(B - A)) :
     Module.Ray ℝ (B : E →ₗ[ℝ] F).detLine :=
@@ -196,9 +207,11 @@ def IsComplexLinearMap.canonicalDetLineOrientation (hA : IsComplexLinearMap J J'
       (Module.Ray.map (LinearMap.detLineCongrOfEq (by rw [zero_smul, add_zero]))
         hA.complexDetLineOrientation))
 
-/-- The defining formula of `TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`: the complex
-orientation of `A`, carried to the determinant line of `A + 0 (B - A)`, transported along
-`t ↦ A + t (B - A)` from `0` to `1`, and carried from `A + 1 (B - A)` to `B`. -/
+/-- The defining formula of {name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`: the
+complex orientation of {lean}`A`, carried to the determinant line of {lean}`A + (0 : ℝ) • (B - A)`,
+transported along $`t \mapsto A + t (B - A)` from $`0` to $`1`, and carried from
+{lean}`A + (1 : ℝ) • (B - A)` to {lean}`B`.
+-/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_def
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) [FiniteDimensional ℝ (LinearMap.ker (A : E →ₗ[ℝ] F))]
@@ -212,10 +225,11 @@ theorem IsComplexLinearMap.canonicalDetLineOrientation_def
             hA.complexDetLineOrientation)) := by
   rw [canonicalDetLineOrientation]
 
-/-- **Scaling the complex orientation scales the canonical orientation.** If the complex
-orientation of `A` for `J`, `J'` is `u` times its complex orientation for other almost complex
-structures `K`, `K'`, then the canonical orientation of `B` built from the first is `u` times that
-built from the second: transport along the segment from `A` to `B` commutes with scaling. -/
+/-- *Scaling the complex orientation scales the canonical orientation.* If the complex orientation
+of {lean}`A` for {lean}`J`, {lean}`J'` is {lean}`u` times its complex orientation for other almost
+complex structures {lean}`K`, {lean}`K'`, then the canonical orientation of {lean}`B` built from the
+first is {lean}`u` times that built from the second: transport along the segment from {lean}`A` to
+{lean}`B` commutes with scaling. -/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_units_smul
     {K : AlmostComplexStructure E} {K' : AlmostComplexStructure F}
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAK : IsComplexLinearMap K K' (A : E →ₗ[ℝ] F))
@@ -227,8 +241,8 @@ theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_units_smul
   rw [canonicalDetLineOrientation_def, canonicalDetLineOrientation_def, h,
     Module.Ray.map_units_smul, detLineOrientationTransport_units_smul, Module.Ray.map_units_smul]
 
-/-- The canonical orientation of `B` is the complex orientation of `A` transported along any path
-`P` which is pointwise equal to the segment `t ↦ A + t (B - A)`. -/
+/-- The canonical orientation of {lean}`B` is the complex orientation of {lean}`A` transported along
+any path {lean}`P` which is pointwise equal to the segment $`t \mapsto A + t (B - A)`. -/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_map
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) [FiniteDimensional ℝ (LinearMap.ker (A : E →ₗ[ℝ] F))]
@@ -243,10 +257,11 @@ theorem IsComplexLinearMap.canonicalDetLineOrientation_eq_map
   obtain rfl : P = fun t ↦ A + t • (B - A) := funext hP
   exact hA.canonicalDetLineOrientation_def hAF hK
 
-/-- **The canonical orientation as a transport.** Let `P` be a path pointwise equal to the segment
-`A + t (B - A)`, and `x` a vector of the canonical orientation of the determinant line of `B`.
-Transport along `P` carries the orientation of a complex positive element `y` of the determinant
-line of `A`, read at `P 0`, to that of `x`, read at `P 1`. -/
+/-- *The canonical orientation as a transport.* Let {lean}`P` be a path pointwise equal to the
+segment $`A + t(B - A)`, and {lean}`x` a vector of the canonical orientation of the determinant line
+of {lean}`B`. Transport along {lean}`P` carries the orientation of a complex positive element
+{lean}`y` of the determinant line of {lean}`A`, read at {lean}`P 0`, to that of {lean}`x`, read at
+{lean}`P 1`. -/
 theorem IsComplexLinearMap.detLineOrientationTransport_eq_of_canonicalDetLineOrientation
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) {P : ℝ → E →L[ℝ] F} (hP : ∀ t, P t = A + t • (B - A))
@@ -267,7 +282,8 @@ theorem IsComplexLinearMap.detLineOrientationTransport_eq_of_canonicalDetLineOri
   rw [← hox, Module.Ray.map_apply]
   simp only [LinearMap.detLineCongrOfEq_apply_detLineCongrOfEq]
 
-/-- The canonical orientation of `A` itself, with no compact part, is its complex orientation. -/
+/-- The canonical orientation of {lean}`A` itself, with no compact part, is its complex orientation.
+-/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_self
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(A - A)) [FiniteDimensional ℝ (LinearMap.ker (A : E →ₗ[ℝ] F))]
@@ -280,10 +296,10 @@ theorem IsComplexLinearMap.canonicalDetLineOrientation_self
     _ = _ := LinearMap.map_detLineCongrOfEq_map_detLineCongrOfEq _ _ _
     _ = _ := by simp only [LinearMap.detLineCongrOfEq_rfl, Module.Ray.map_refl, Equiv.refl_apply]
 
-/-- **The canonical orientation along an invertible segment.** If every operator
-`A + t (B - A)`, `0 ≤ t ≤ 1`, is bijective, the canonical orientation of the determinant line of
-`B` is the orientation given by bijectivity, so its sign is `1`: transport along invertible
-operators carries the complex orientation of `A` to the orientation given by invertibility. -/
+/-- *The canonical orientation along an invertible segment.* If every operator $`A + t(B - A)`,
+$`0 \le t \le 1`, is bijective, the canonical orientation of the determinant line of {lean}`B` is
+the orientation given by bijectivity, so its sign is $`1`: transport along invertible operators
+carries the complex orientation of {lean}`A` to the orientation given by invertibility. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A))
@@ -306,10 +322,10 @@ theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bij
     Module.Ray.map_apply, Module.Ray.detLineSign_rayOfNeZero hb₁,
     LinearMap.detLineEquivOfBijective_detLineCongrOfEq, LinearEquiv.apply_symm_apply, sign_one]
 
-/-- **On zero spaces the canonical orientation has determinant sign `1`.** Every operator between
+/-- *On zero spaces the canonical orientation has determinant sign $`1`.* Every operator between
 zero spaces is bijective, so this is
-`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`. This is
-the sign of the coordinatewise operator of an empty family. -/
+{name}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_of_forall_bijective`. This
+is the sign of the coordinatewise operator of an empty family. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_one_of_subsingleton
     [Subsingleton E] [Subsingleton F] (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F))
     (hAF : A.IsFredholm) (hK : IsCompactOperator ⇑(B - A)) :
@@ -322,9 +338,10 @@ theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_eq_one_of_sub
 namespace IsComplexLinearMap
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- In the complex module structures of `J` and `J'`, the complex orientation of an operator `A`
-intertwining `J` and `J'` is `ContinuousLinearMap.IsFredholm.complexDetLineOrientation` of a
-complex-linear operator `S` with underlying real operator `A`, Fredholm as a real operator. -/
+/-- In the complex module structures of {lean}`J` and {lean}`J'`, the complex orientation of an
+operator {lean}`A` intertwining {lean}`J` and {lean}`J'` is
+{name}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation` of a complex-linear operator
+{lean}`S` with underlying real operator {lean}`A`, Fredholm as a real operator. -/
 private theorem complexDetLineOrientation_eq_complexModule
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F))
     [FiniteDimensional ℝ (LinearMap.ker (A : E →ₗ[ℝ] F))]
@@ -349,10 +366,10 @@ private theorem complexDetLineOrientation_eq_complexModule
   -- The complex-linear map `hA.toComplexLinearMap` is `S` by definition.
   exact (hSF.complexDetLineOrientation_eq ((hA.isComplexPositiveDetLine_iff z).1 hz) hz0).symm
 
-/-- In the complex module structures of `J` and `J'`, the canonical orientation of `B` built from
-`A` is `ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation` of the splitting of `B` into
-a complex-linear operator `S` with underlying real operator `A` and the compact operator
-`B - A`. -/
+/-- In the complex module structures of {lean}`J` and {lean}`J'`, the canonical orientation of
+{lean}`B` built from {lean}`A` is {name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`
+of the splitting of {lean}`B` into a complex-linear operator {lean}`S` with underlying real operator
+{lean}`A` and the compact operator $`B - A`. -/
 private theorem canonicalDetLineOrientation_eq_complexModule
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) :
@@ -379,12 +396,11 @@ private theorem canonicalDetLineOrientation_eq_complexModule
     complexDetLineOrientation_eq_complexModule hA rfl hSF, LinearMap.detLineCongrOfEq_rfl,
     Module.Ray.map_refl, Equiv.refl_apply]
 
-/-- **Transport preserves complex orientations.** Let `J` be continuous, and let `T` be a path which
-is continuous between `a` and `b` and there consists of Fredholm operators intertwining `J` and
-`J'`. Orientation
-transport along `T` carries the complex orientation of `T a` to the complex orientation of `T b`.
-This is the almost complex counterpart of
-`TauCeti.detLineOrientationTransport_complexDetLineOrientation`. -/
+/-- *Transport preserves complex orientations.* Let {lean}`J` be continuous, and let {lean}`T` be a
+path which is continuous between {lean}`a` and {lean}`b` and there consists of Fredholm operators
+intertwining {lean}`J` and {lean}`J'`. Orientation transport along {lean}`T` carries the complex
+orientation of {lean}`T a` to the complex orientation of {lean}`T b`. This is the almost complex
+counterpart of {name}`TauCeti.detLineOrientationTransport_complexDetLineOrientation`. -/
 theorem detLineOrientationTransport_complexDetLineOrientation
     (hJ : Continuous J) {T : ℝ → E →L[ℝ] F} {a b : ℝ} (hT : ContinuousOn T (uIcc a b))
     (hF : ∀ t ∈ uIcc a b, (T t).IsFredholm)
@@ -414,15 +430,15 @@ theorem detLineOrientationTransport_complexDetLineOrientation
     detLineOrientationTransport_map_detLineCongrOfEq_of_eqOn hS hSc hSF,
     TauCeti.detLineOrientationTransport_complexDetLineOrientation hSc hSF]
 
-/-- **Transport preserves canonical orientations.** Let `J` be continuous, let `A` be a path which
-is continuous between `a` and `b` and there consists of Fredholm operators intertwining `J` and
-`J'`, and let `B` be a
-path, continuous between `a` and `b`, with `B x - A x` compact. Orientation transport along `B`
-carries the canonical orientation of `B a`, built from `A a`, to the canonical orientation of
-`B b`, built from `A b`. So the complex orientation of a complex-linear operator, transported to
-`B b` along any path of compact perturbations of complex-linear Fredholm operators, is the
-canonical orientation of `B b`. This is the almost complex counterpart of
-`TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`. -/
+/-- *Transport preserves canonical orientations.* Let {lean}`J` be continuous, let {lean}`A` be a
+path which is continuous between {lean}`a` and {lean}`b` and there consists of Fredholm operators
+intertwining {lean}`J` and {lean}`J'`, and let {lean}`B` be a path, continuous between {lean}`a` and
+{lean}`b`, with $`B(x) - A(x)` compact. Orientation transport along {lean}`B` carries the canonical
+orientation of {lean}`B a`, built from {lean}`A a`, to the canonical orientation of {lean}`B b`,
+built from {lean}`A b`. So the complex orientation of a complex-linear operator, transported to
+{lean}`B b` along any path of compact perturbations of complex-linear Fredholm operators, is the
+canonical orientation of {lean}`B b`. This is the almost complex counterpart of
+{name}`TauCeti.detLineOrientationTransport_canonicalDetLineOrientation`. -/
 theorem detLineOrientationTransport_canonicalDetLineOrientation
     (hJ : Continuous J) {A B : ℝ → E →L[ℝ] F} {a b : ℝ} (hA : ContinuousOn A (uIcc a b))
     (hB : ContinuousOn B (uIcc a b))
@@ -465,11 +481,11 @@ theorem detLineOrientationTransport_canonicalDetLineOrientation
     canonicalDetLineOrientation_eq_complexModule _ _ _ (hS b right_mem_uIcc)
       (hSF b right_mem_uIcc), h2, h]
 
-/-- **The canonical orientation does not depend on the complex-linear reference.** Let `J` be
-continuous. If `A` and `A'` are Fredholm operators intertwining `J` and `J'` and `B - A`,
-`B - A'` are compact, the canonical orientations of the determinant line of `B` built from `A` and
-from `A'` agree. This is the almost complex counterpart of
-`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`. -/
+/-- *The canonical orientation does not depend on the complex-linear reference.* Let {lean}`J` be
+continuous. If {lean}`A` and {lean}`A'` are Fredholm operators intertwining {lean}`J` and {lean}`J'`
+and $`B - A`, $`B - A'` are compact, the canonical orientations of the determinant line of {lean}`B`
+built from {lean}`A` and from {lean}`A'` agree. This is the almost complex counterpart of
+{name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`. -/
 theorem canonicalDetLineOrientation_congr (hJ : Continuous J)
     {A' : E →L[ℝ] F} (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA' : IsComplexLinearMap J J' (A' : E →ₗ[ℝ] F))
@@ -506,14 +522,16 @@ variable {E' F' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteS
   [NormedAddCommGroup F'] [NormedSpace ℝ F'] [CompleteSpace F']
   {J₁ : AlmostComplexStructure E'} {J₁' : AlmostComplexStructure F'} {A' B' : E' →L[ℝ] F'}
 
-/-- **The canonical orientation is natural.** Let `e₁` and `e₂` be isomorphisms intertwining the
-almost complex structures, which conjugate a complex-linear Fredholm operator `A` to `A'` and its
-compact perturbation `B` to `B'`: `A' ∘ e₁ = e₂ ∘ A` and `B' ∘ e₁ = e₂ ∘ B`. Then the transport of
-determinant lines along `B' ∘ e₁ = e₂ ∘ B` (`LinearMap.detLineCongr`) carries the canonical
-orientation of `B` to that of `B'`. The isomorphisms carry the complex orientation of `A` to that
-of `A'` (`TauCeti.IsComplexLinearMap.map_detLineCongr_complexDetLineOrientation`) and conjugate
-the two segments of Fredholm operators, along which orientation transport is natural
-(`TauCeti.detLineOrientationTransport_map_detLineCongr`). -/
+/-- *The canonical orientation is natural.* Let {lean}`e₁` and {lean}`e₂` be isomorphisms
+intertwining the almost complex structures, which conjugate a complex-linear Fredholm operator
+{lean}`A` to {lean}`A'` and its compact perturbation {lean}`B` to {lean}`B'`:
+$`A' \circ e_1 = e_2 \circ A` and $`B' \circ e_1 = e_2 \circ B`. Then the transport of determinant
+lines along $`B' \circ e_1 = e_2 \circ B` ({name}`LinearMap.detLineCongr`) carries the canonical
+orientation of {lean}`B` to that of {lean}`B'`. The isomorphisms carry the complex orientation of
+{lean}`A` to that of {lean}`A'`
+({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_complexDetLineOrientation`) and conjugate the
+two segments of Fredholm operators, along which orientation transport is natural
+({name}`TauCeti.detLineOrientationTransport_map_detLineCongr`). -/
 theorem IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA' : IsComplexLinearMap J₁ J₁' (A' : E' →ₗ[ℝ] F'))
@@ -555,12 +573,12 @@ theorem IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation
       continuousOn_const continuousOn_const hS]
   exact (LinearMap.map_detLineCongrOfEq_map_detLineCongr _ _ _ _ _ _ _).symm
 
-/-- **The determinant sign of the canonical orientation is natural.** Isomorphisms `e₁` and `e₂`
-intertwining the almost complex structures, which conjugate a complex-linear Fredholm operator `A`
-to `A'` and its compact perturbation `B` to `B'`, leave the determinant sign
-(`Module.Ray.detLineSign`) of the canonical orientation unchanged, since they carry one canonical
-orientation to the other
-(`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`). -/
+/-- *The determinant sign of the canonical orientation is natural.* Isomorphisms {lean}`e₁` and
+{lean}`e₂` intertwining the almost complex structures, which conjugate a complex-linear Fredholm
+operator {lean}`A` to {lean}`A'` and its compact perturbation {lean}`B` to {lean}`B'`, leave the
+determinant sign ({name}`Module.Ray.detLineSign`) of the canonical orientation unchanged, since they
+carry one canonical orientation to the other
+({name}`TauCeti.IsComplexLinearMap.map_detLineCongr_canonicalDetLineOrientation`). -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_congr
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA' : IsComplexLinearMap J₁ J₁' (A' : E' →ₗ[ℝ] F'))
@@ -584,9 +602,9 @@ variable {E' F' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteS
   {J₁ : AlmostComplexStructure E'} {J₁' : AlmostComplexStructure F'} {A' B' : E' →L[ℝ] F'}
 
 omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace E'] [CompleteSpace F'] in
-/-- For `T = T₁` and `S = S₁`, the identification of the determinant lines of `T ⊕ S` and
-`T₁ ⊕ S₁` carries the orientation of the normalized direct sum of `x` and `y` to that of the
-normalized direct sum of their identifications. -/
+/-- For $`T = T_1` and $`S = S_1`, the identification of the determinant lines of $`T \oplus S` and
+$`T_1 \oplus S_1` carries the orientation of the normalized direct sum of {lean}`x` and {lean}`y` to
+that of the normalized direct sum of their identifications. -/
 private theorem map_detLineCongrOfEq_rayOfNeZero_prodMap {T T₁ : E →L[ℝ] F} {S S₁ : E' →L[ℝ] F'}
     [FiniteDimensional ℝ (LinearMap.ker (T : E →ₗ[ℝ] F))]
     [FiniteDimensional ℝ (F ⧸ LinearMap.range (T : E →ₗ[ℝ] F))]
@@ -618,10 +636,10 @@ private theorem map_detLineCongrOfEq_rayOfNeZero_prodMap {T T₁ : E →L[ℝ] F
   exact LinearMap.detLineCongrOfEq_neg_one_pow_smul_detLineProdMapEquiv_symm_tmul h h' x y
 
 omit [CompleteSpace E] [CompleteSpace F] [CompleteSpace E'] [CompleteSpace F'] in
-/-- For `T₁ = T` and `S₁ = S`, the identification of the determinant lines of `T ⊕ S` and
-`T₁ ⊕ S₁`, read on the determinant line of `(T₁ : E →ₗ[ℝ] F).prodMap S₁`, carries the orientation
-of the normalized direct sum of the identifications of `x` and `y` to that of the normalized
-direct sum of `x` and `y`. -/
+/-- For $`T_1 = T` and $`S_1 = S`, the identification of the determinant lines of $`T \oplus S` and
+$`T_1 \oplus S_1`, read on the determinant line of `(T₁ : E →ₗ[ℝ] F).prodMap S₁`, carries the
+orientation of the normalized direct sum of the identifications of {lean}`x` and {lean}`y` to that
+of the normalized direct sum of {lean}`x` and {lean}`y`. -/
 private theorem map_detLineCongrOfEq_rayOfNeZero_prodMap_coe {T T₁ : E →L[ℝ] F}
     {S S₁ : E' →L[ℝ] F'} [FiniteDimensional ℝ (LinearMap.ker (T : E →ₗ[ℝ] F))]
     [FiniteDimensional ℝ (F ⧸ LinearMap.range (T : E →ₗ[ℝ] F))]
@@ -656,23 +674,24 @@ private theorem map_detLineCongrOfEq_rayOfNeZero_prodMap_coe {T T₁ : E →L[�
   -- `LinearMap.detLineCongrOfEq` agree by proof irrelevance.
   exact e
 
-/-- The segment `t ↦ A + t (B - A)` of Fredholm operators, as a function given only through its
-values. Keeping it opaque avoids unfolding it when determinant lines of its values are compared. -/
+/-- The segment $`t \mapsto A + t (B - A)` of Fredholm operators, as a function given only through
+its values. Keeping it opaque avoids unfolding it when determinant lines of its values are compared.
+-/
 private theorem exists_segment (hAF : A.IsFredholm) (hK : IsCompactOperator ⇑(B - A)) :
     ∃ P : ℝ → E →L[ℝ] F, (∀ t, P t = A + t • (B - A)) ∧ ContinuousOn P (uIcc 0 1) ∧
       ∀ t ∈ uIcc (0 : ℝ) 1, (P t).IsFredholm :=
   ⟨_, fun _ ↦ rfl, (by fun_prop : Continuous fun t : ℝ ↦ A + t • (B - A)).continuousOn,
     fun t _ ↦ hAF.add_of_isCompactOperator (by simpa using hK.smul t)⟩
 
-/-- **Canonical orientations of direct sums.** Let `A` and `A'` be Fredholm operators intertwining
-almost complex structures, and `B`, `B'` operators with `B - A` and `B' - A'` compact. If `u` and
-`u'` lie in the canonical orientations of the determinant lines of `B` and `B'`, built from `A` and
-`A'`, then the canonical orientation of `B ⊕ B'`, built from `A ⊕ A'` with the product almost
-complex structures, is that of the direct sum of `u` and `u'`
-(`LinearMap.detLineProdMapEquiv`), normalized by the sign
-`(-1) ^ (dim coker B * dim coker B')` of `TauCeti.detLineOrientationTransport_prodMap`. It is
-read on the determinant line of `(B : E →ₗ[ℝ] F).prodMap B'` through
-`ContinuousLinearMap.coe_prodMap`. -/
+/-- *Canonical orientations of direct sums.* Let {lean}`A` and {lean}`A'` be Fredholm operators
+intertwining almost complex structures, and {lean}`B`, {lean}`B'` operators with $`B - A` and
+$`B' - A'` compact. If {lean}`u` and {lean}`u'` lie in the canonical orientations of the determinant
+lines of {lean}`B` and {lean}`B'`, built from {lean}`A` and {lean}`A'`, then the canonical
+orientation of $`B \oplus B'`, built from $`A \oplus A'` with the product almost complex structures,
+is that of the direct sum of {lean}`u` and {lean}`u'` ({name}`LinearMap.detLineProdMapEquiv`),
+normalized by the sign $`(-1)^{\dim \operatorname{coker} B \cdot \dim \operatorname{coker} B'}` of
+{name}`TauCeti.detLineOrientationTransport_prodMap`. It is read on the determinant line of
+`(B : E →ₗ[ℝ] F).prodMap B'` through {name}`ContinuousLinearMap.coe_prodMap`. -/
 theorem IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prodMap
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA' : IsComplexLinearMap J₁ J₁' (A' : E' →ₗ[ℝ] F'))
@@ -742,11 +761,12 @@ theorem IsComplexLinearMap.map_detLineCongrOfEq_canonicalDetLineOrientation_prod
     LinearMap.map_detLineCongrOfEq_map_detLineCongrOfEq, ← hend]
   exact congrArg _ hsplit
 
-/-- **Determinant signs multiply over direct sums.** Let `A` and `A'` be Fredholm operators
-intertwining almost complex structures, and `B`, `B'` operators with `B - A` and `B' - A'`
-compact. The determinant sign (`Module.Ray.detLineSign`) of the canonical orientation of
-`B ⊕ B'`, built from `A ⊕ A'` with the product almost complex structures, is the product of the
-determinant signs of the canonical orientations of `B` and `B'`. -/
+/-- *Determinant signs multiply over direct sums.* Let {lean}`A` and {lean}`A'` be Fredholm
+operators intertwining almost complex structures, and {lean}`B`, {lean}`B'` operators with $`B - A`
+and $`B' - A'` compact. The determinant sign ({name}`Module.Ray.detLineSign`) of the canonical
+orientation of $`B \oplus B'`, built from $`A \oplus A'` with the product almost complex structures,
+is the product of the determinant signs of the canonical orientations of {lean}`B` and {lean}`B'`.
+-/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_prodMap
     (hA : IsComplexLinearMap J J' (A : E →ₗ[ℝ] F)) (hAF : A.IsFredholm)
     (hK : IsCompactOperator ⇑(B - A)) (hA' : IsComplexLinearMap J₁ J₁' (A' : E' →ₗ[ℝ] F'))
@@ -776,10 +796,10 @@ end DirectSum
 
 section Pi
 
-/-- `TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap` for families
-indexed by `Fin n`, by induction on `n`: splitting off the first coordinate (`Fin.consEquivL`)
-turns the coordinatewise operators into the direct sum of the first operator and the
-coordinatewise operators of the others. -/
+/-- {forward}`TauCeti.IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap` for families
+indexed by {lean}`Fin n`, by induction on {lean}`n`: splitting off the first coordinate
+({name}`Fin.consEquivL`) turns the coordinatewise operators into the direct sum of the first
+operator and the coordinatewise operators of the others. -/
 private theorem detLineSign_canonicalDetLineOrientation_piMap_fin (n : ℕ) {E F : Fin n → Type*}
     [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)] [∀ i, CompleteSpace (E i)]
     [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)] [∀ i, CompleteSpace (F i)]
@@ -823,12 +843,13 @@ variable {ι : Type*} [Fintype ι] {E F : ι → Type*} [∀ i, NormedAddCommGro
   [∀ i, NormedSpace ℝ (F i)] [∀ i, CompleteSpace (F i)] {J : ∀ i, AlmostComplexStructure (E i)}
   {J' : ∀ i, AlmostComplexStructure (F i)} {A B : ∀ i, E i →L[ℝ] F i}
 
-/-- **Determinant signs multiply over finite families.** Let `A i` be Fredholm operators
-intertwining almost complex structures `J i` and `J' i`, and `B i` operators with `B i - A i`
-compact, for `i` in a finite type. The determinant sign (`Module.Ray.detLineSign`) of the
-canonical orientation of the coordinatewise operator `piMap B`, built from `piMap A` with the
-product almost complex structures (`TauCeti.AlmostComplexStructure.pi`), is the product of the
-determinant signs of the canonical orientations of the `B i`. -/
+/-- *Determinant signs multiply over finite families.* Let $`A(i)` be Fredholm operators
+intertwining almost complex structures $`J(i)` and $`J'(i)`, and $`B(i)` operators with
+$`B(i) - A(i)` compact, for $`i` in a finite type. The determinant sign
+({name}`Module.Ray.detLineSign`) of the canonical orientation of the coordinatewise operator
+$`\operatorname{piMap}(B)`, built from $`\operatorname{piMap}(A)` with the product almost complex
+structures ({name}`TauCeti.AlmostComplexStructure.pi`), is the product of the determinant signs of
+the canonical orientations of the $`B(i)`. -/
 theorem IsComplexLinearMap.detLineSign_canonicalDetLineOrientation_piMap
     (hA : ∀ i, IsComplexLinearMap (J i) (J' i) (A i : E i →ₗ[ℝ] F i))
     (hAF : ∀ i, (A i).IsFredholm) (hK : ∀ i, IsCompactOperator ⇑(B i - A i)) :
@@ -868,8 +889,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
 
 omit [CompleteSpace E] [CompleteSpace F] in
 /-- On real Banach spaces with compatible complex module structures, with the almost complex
-structures of multiplication by `i`, the complex orientation of a complex-linear operator `A`
-which is Fredholm as a real operator is `ContinuousLinearMap.IsFredholm.complexDetLineOrientation`.
+structures of multiplication by $`i`, the complex orientation of a complex-linear operator {lean}`A`
+which is Fredholm as a real operator is
+{name}`ContinuousLinearMap.IsFredholm.complexDetLineOrientation`.
 -/
 theorem IsComplexLinearMap.complexDetLineOrientation_ofComplexModule
     (hJ : IsComplexLinearMap (AlmostComplexStructure.ofComplexModule E)
@@ -883,11 +905,12 @@ theorem IsComplexLinearMap.complexDetLineOrientation_ofComplexModule
     ((hJ.isComplexPositiveDetLine_ofComplexModule_iff z).1 hz) hz0]
 
 /-- On real Banach spaces with compatible complex module structures, with the almost complex
-structures of multiplication by `i`, the canonical orientation of a compact perturbation `A + K`
-of a complex-linear operator `A` which is Fredholm as a real operator is
-`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`. So the latter is the special case of
-the construction for almost complex structures, and its results, such as the independence of the
-splitting (`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`), apply to it. -/
+structures of multiplication by $`i`, the canonical orientation of a compact perturbation $`A + K`
+of a complex-linear operator {lean}`A` which is Fredholm as a real operator is
+{name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation`. So the latter is the special
+case of the construction for almost complex structures, and its results, such as the independence of
+the splitting ({name}`ContinuousLinearMap.IsFredholm.canonicalDetLineOrientation_congr`), apply to
+it. -/
 theorem IsComplexLinearMap.canonicalDetLineOrientation_ofComplexModule
     (hJ : IsComplexLinearMap (AlmostComplexStructure.ofComplexModule E)
       (AlmostComplexStructure.ofComplexModule F) (A.restrictScalars ℝ : E →ₗ[ℝ] F))

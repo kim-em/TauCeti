@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Fourier.Pontryagin.Measure
 public import TauCeti.MeasureTheory.Measure.FiniteMeasure.Ext
 import Mathlib.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Fourier--Stieltjes measures on a Pontryagin dual
@@ -22,32 +25,40 @@ The proof packages finite linear combinations of evaluation characters as a star
 bounded continuous functions.  Evaluation characters separate points of the dual simply because
 two continuous homomorphisms that agree at every group element are equal.  Mathlib's extension
 theorem for finite measures on Polish spaces, or its inner regular counterpart
-`TauCeti.MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_innerRegular` on locally
+{name}`TauCeti.MeasureTheory.ext_of_forall_mem_subalgebra_integral_eq_of_innerRegular` on locally
 compact Hausdorff spaces, then promotes equality of the character integrals to equality of the
 measures.
 
-The construction of `evalMonoidHom`, `evalAlgHom` and `evalPoly`, together with the proofs that
-`evalPoly` is closed under `star` and separates points, is adapted from Jakob Stiefel's
-`charMonoidHom`, `charAlgHom`, `charPoly`, `star_mem_range_charAlgHom` and
-`separatesPoints_charPoly` in `Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar`, which
-treats characters of the form `v ↦ e (L v w)` on a real vector space.
+The construction of {forward (full := PontryaginDual.evalMonoidHom)}`evalMonoidHom`,
+{forward (full := PontryaginDual.evalAlgHom)}`evalAlgHom` and
+{forward (full := PontryaginDual.evalPoly)}`evalPoly`, together with the proofs that
+{forward (full := PontryaginDual.evalPoly)}`evalPoly` is closed under {name}`star` and separates
+points, is adapted from Jakob Stiefel's
+{name (scope := "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar")}`BoundedContinuousFunction.charMonoidHom`,
+{name (scope := "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar")}`BoundedContinuousFunction.charAlgHom`,
+{name (scope := "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar")}`BoundedContinuousFunction.charPoly`,
+{name (scope := "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar")}`BoundedContinuousFunction.star_mem_range_charAlgHom`
+and
+{name (scope := "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar")}`BoundedContinuousFunction.separatesPoints_charPoly`
+in {module -checked}`Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar`, which treats
+characters of the form $`v \mapsto e(L(v, w))` on a real vector space.
 
 ## Main declarations
 
-* `PontryaginDual.evalBoundedContinuous`: evaluation at a group element, bundled as a
+* {forward}`PontryaginDual.evalBoundedContinuous`: evaluation at a group element, bundled as a
   bounded continuous function on the dual.
-* `PontryaginDual.evalPoly`: the star subalgebra of finite linear combinations of
+* {forward}`PontryaginDual.evalPoly`: the star subalgebra of finite linear combinations of
   evaluation characters.
-* `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq`: finite measures on a
-  Polish dual with the same Fourier--Stieltjes transform are equal.
-* `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`:
+* {forward}`MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq`: finite
+  measures on a Polish dual with the same Fourier--Stieltjes transform are equal.
+* {forward}`MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`:
   finite inner regular measures on the dual of a locally compact abelian group with the same
   Fourier--Stieltjes transform are equal.
 
 ## References
 
-* W. Rudin, *Fourier Analysis on Groups*, Chapter 1.
-* J. Stiefel, `Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar`, Mathlib.
+* W. Rudin, _Fourier Analysis on Groups_, Chapter 1.
+* J. Stiefel, {module -checked}`Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar`, Mathlib.
 -/
 
 public section
@@ -60,7 +71,7 @@ namespace PontryaginDual
 
 variable {G : Type*} [AddCommGroup G] [TopologicalSpace G]
 
-/-- Evaluation at `g`, as a bounded continuous complex-valued function on the Pontryagin dual.
+/-- Evaluation at {lean}`g`, as a bounded continuous complex-valued function on the Pontryagin dual.
 Its values lie on the unit circle, so its norm is bounded by one. -/
 def evalBoundedContinuous (g : G) :
     _root_.PontryaginDual (Multiplicative G) →ᵇ ℂ :=
@@ -68,7 +79,7 @@ def evalBoundedContinuous (g : G) :
     (fun χ => (χ (Multiplicative.ofAdd g) : ℂ))
     (TauCeti.PontryaginDual.continuous_coe_eval_const (Multiplicative.ofAdd g)) 1 fun χ => by simp
 
-/-- Evaluation of `evalBoundedContinuous` at a character. -/
+/-- Evaluation of {name}`evalBoundedContinuous` at a character. -/
 @[simp]
 theorem evalBoundedContinuous_apply (g : G)
     (χ : _root_.PontryaginDual (Multiplicative G)) :
@@ -107,7 +118,7 @@ def evalMonoidHom : Multiplicative G →*
   map_mul' g h := by
     rw [toAdd_mul, evalBoundedContinuous_add]
 
-/-- Evaluation of `evalMonoidHom` at a character. -/
+/-- Evaluation of {name}`evalMonoidHom` at a character. -/
 @[simp]
 theorem evalMonoidHom_apply (g : Multiplicative G)
     (χ : _root_.PontryaginDual (Multiplicative G)) :
@@ -120,7 +131,8 @@ def evalAlgHom : AddMonoidAlgebra ℂ G →ₐ[ℂ]
     (_root_.PontryaginDual (Multiplicative G) →ᵇ ℂ) :=
   AddMonoidAlgebra.lift ℂ _ G evalMonoidHom
 
-/-- Evaluation of `evalAlgHom` is the corresponding finite linear combination of characters. -/
+/-- Evaluation of {name}`evalAlgHom` is the corresponding finite linear combination of characters.
+-/
 @[simp]
 theorem evalAlgHom_apply (a : AddMonoidAlgebra ℂ G)
     (χ : _root_.PontryaginDual (Multiplicative G)) :
@@ -129,7 +141,7 @@ theorem evalAlgHom_apply (a : AddMonoidAlgebra ℂ G)
   simp only [Finsupp.sum, FunLike.coe_sum, Finset.sum_apply,
     FunLike.coe_smul, Pi.smul_apply, evalMonoidHom_apply, smul_eq_mul]
 
-/-- The range of `evalAlgHom` is closed under pointwise complex conjugation. -/
+/-- The range of {name}`evalAlgHom` is closed under pointwise complex conjugation. -/
 theorem star_mem_range_evalAlgHom
     {f : _root_.PontryaginDual (Multiplicative G) →ᵇ ℂ}
     (hf : f ∈ evalAlgHom.range) : star f ∈ evalAlgHom.range := by
@@ -148,12 +160,12 @@ def evalPoly : StarSubalgebra ℂ
   toSubalgebra := evalAlgHom.range
   star_mem' := star_mem_range_evalAlgHom
 
-/-- The underlying subalgebra of `evalPoly` is the range of `evalAlgHom`. -/
+/-- The underlying subalgebra of {name}`evalPoly` is the range of {name}`evalAlgHom`. -/
 theorem evalPoly_toSubalgebra :
     (evalPoly (G := G)).toSubalgebra = evalAlgHom.range := by
   rw [evalPoly]
 
-/-- Membership in `evalPoly` means being a finite linear combination of evaluation
+/-- Membership in {name}`evalPoly` means being a finite linear combination of evaluation
 characters. -/
 theorem mem_evalPoly (f : _root_.PontryaginDual (Multiplicative G) →ᵇ ℂ) :
     f ∈ evalPoly ↔
@@ -168,7 +180,7 @@ theorem mem_evalPoly (f : _root_.PontryaginDual (Multiplicative G) →ᵇ ℂ) :
   rw [← StarSubalgebra.mem_toSubalgebra, evalPoly_toSubalgebra, AlgHom.mem_range]
   simp only [hsum, eq_comm]
 
-/-- Every evaluation character belongs to `evalPoly`. -/
+/-- Every evaluation character belongs to {name}`evalPoly`. -/
 theorem evalBoundedContinuous_mem_evalPoly (g : G) :
     evalBoundedContinuous g ∈ evalPoly :=
   (mem_evalPoly _).mpr ⟨AddMonoidAlgebra.single g 1, by simp⟩
@@ -228,7 +240,7 @@ variable {G : Type*} [AddCommGroup G] [TopologicalSpace G]
   [PolishSpace (_root_.PontryaginDual (Multiplicative G))]
   [BorelSpace (_root_.PontryaginDual (Multiplicative G))]
 
-/-- **Uniqueness of Fourier--Stieltjes measures on a Polish Pontryagin dual.** Two finite measures
+/-- *Uniqueness of Fourier--Stieltjes measures on a Polish Pontryagin dual.* Two finite measures
 on the dual are equal when their transforms agree on every element of the original group. -/
 theorem _root_.MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq
     {P Q : FiniteMeasure (_root_.PontryaginDual (Multiplicative G))}
@@ -256,7 +268,7 @@ variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGrou
   [MeasurableSpace (_root_.PontryaginDual (Multiplicative G))]
   [BorelSpace (_root_.PontryaginDual (Multiplicative G))]
 
-/-- **Uniqueness of inner regular Fourier--Stieltjes measures.** On the Pontryagin dual of a
+/-- *Uniqueness of inner regular Fourier--Stieltjes measures.* On the Pontryagin dual of a
 locally compact abelian group, two finite inner regular measures are equal when their transforms
 agree on every element of the group. No countability or metrizability is assumed. -/
 theorem

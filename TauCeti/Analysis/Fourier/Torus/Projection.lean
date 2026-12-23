@@ -14,74 +14,85 @@ import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.UnitCube
 import TauCeti.Analysis.Normed.Lp.MeasurableSpace
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection from Euclidean space onto the torus
 
-The projection `π : ℝᵈ → 𝕋ᵈ` (`TauCeti.UnitAddTorus.proj`) reduces each coordinate of a point of
-`EuclideanSpace ℝ d` modulo one. It is the map `x ↦ fun i ↦ (x i : UnitAddCircle)` on `d → ℝ` of
-`TauCeti.UnitAddTorus.isOpenQuotientMap_coe`, read on the Euclidean space, whose inner product
-turns the Fourier modes of the torus into plane waves: `eₙ (π y) = 𝐞 ⟪y, n⟫` for the lattice point
-`n ∈ ℤᵈ` (`TauCeti.UnitAddTorus.mFourier_proj`). This is how Fourier multipliers on `ℝᵈ` with
-Schwartz kernels are transferred to the torus.
+The projection $`\pi : \mathbb{R}^d \to \mathbb{T}^d` ({forward}`TauCeti.UnitAddTorus.proj`) reduces
+each coordinate of a point of {forward_lean}`EuclideanSpace ℝ d` modulo one. It is the map
+$`x \mapsto (i \mapsto (x(i) : \operatorname{UnitAddCircle}))` on $`d \to \mathbb{R}` of
+{name (scope := "TauCeti.Topology.Instances.AddCircle.UnitAddTorus")}`TauCeti.UnitAddTorus.isOpenQuotientMap_coe`,
+read on the Euclidean space, whose inner product turns the Fourier modes of the torus into plane
+waves: $`e_n(\pi(y)) = \mathbf{e}(\langle y, n\rangle)` for the lattice point $`n \in \mathbb{Z}^d`
+({forward}`TauCeti.UnitAddTorus.mFourier_proj`). This is how Fourier multipliers on $`\mathbb{R}^d`
+with Schwartz kernels are transferred to the torus.
 
-The projection is a continuous additive homomorphism whose kernel is the lattice `ℤᵈ`
-(`TauCeti.UnitAddTorus.proj_eq_zero_iff`). It has the right inverse
-`UnitAddTorus.toEuclideanSpaceIoc : 𝕋ᵈ → (0, 1]ᵈ ⊆ ℝᵈ`, choosing the representative of each point
-in the fundamental domain `(0, 1]ᵈ`, which carries the measure of the torus onto the closed unit
-cube `[0, 1]ᵈ` (`UnitAddTorus.measurePreserving_toEuclideanSpaceIoc`), so integrals over the torus
-are integrals of periodic functions over the unit cube
-(`TauCeti.UnitAddTorus.setLIntegral_cube_comp_proj_add`), or over any of its translates. This
-representative map takes a point of the torus, so it and its lemmas live in Mathlib's
-`UnitAddTorus` namespace, where dot notation finds them.
+The projection is a continuous additive homomorphism whose kernel is the lattice $`\mathbb{Z}^d`
+({forward}`TauCeti.UnitAddTorus.proj_eq_zero_iff`). It has the right inverse
+{forward}`UnitAddTorus.toEuclideanSpaceIoc`, $`\mathbb{T}^d \to (0, 1]^d \subseteq \mathbb{R}^d`,
+choosing the representative of each point in the fundamental domain $`(0, 1]^d`, which carries
+the measure of the torus onto the closed unit cube $`[0, 1]^d`
+({forward}`UnitAddTorus.measurePreserving_toEuclideanSpaceIoc`), so integrals over the torus are
+integrals of periodic functions over the unit cube
+({forward}`TauCeti.UnitAddTorus.setLIntegral_cube_comp_proj_add`), or over any of its translates.
+This representative map takes a point of the torus, so it and its lemmas live in Mathlib's
+{name}`UnitAddTorus` namespace, where dot notation finds them.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.proj`: the projection `ℝᵈ → 𝕋ᵈ`, as a continuous additive homomorphism.
-* `TauCeti.UnitAddTorus.proj_eq_zero_iff`, `TauCeti.UnitAddTorus.proj_eq_proj_iff`: its kernel
-  is the lattice `ℤᵈ`.
-* `TauCeti.UnitAddTorus.quasiMeasurePreserving_proj`: preimages of null sets are null, so
-  almost-everywhere representatives of torus functions lift to `ℝᵈ`.
-* `TauCeti.UnitAddTorus.mFourier_proj`: the Fourier modes read on `ℝᵈ` are plane waves.
-* `UnitAddTorus.toEuclideanSpaceIoc`, `UnitAddTorus.proj_toEuclideanSpaceIoc`,
-  `UnitAddTorus.toEuclideanSpaceIoc_proj`, `TauCeti.UnitAddTorus.proj_surjective`: the
-  representative map `𝕋ᵈ → (0, 1]ᵈ`, a right inverse of the projection and its inverse on
-  `(0, 1]ᵈ`.
-* `UnitAddTorus.measurableEmbedding_toEuclideanSpaceIoc`,
-  `UnitAddTorus.measurePreserving_toEuclideanSpaceIoc`: the representative map is a measurable
-  embedding carrying the measure of the torus onto the unit cube.
-* `UnitAddTorus.measurable_smul_toEuclideanSpaceIoc_sub`: so its centred and scaled versions are
-  measurable.
-* `UnitAddTorus.map_volume_smul_toEuclideanSpaceIoc_sub`: centred and scaled by `R > 0`, the
-  representative map carries the volume of the torus to `R⁻ᵈ` times Lebesgue measure on the cube
-  `[-R/2, R/2]ᵈ`.
-* `TauCeti.UnitAddTorus.mFourierCoeff_comp_smul_toEuclideanSpaceIoc_sub`: read through these
-  scaled centred representatives, a function on `ℝᵈ` has as Fourier coefficients `R⁻ᵈ` times a
-  phase times the samples at `R⁻¹ n` of the Fourier transform of its cut-off to that cube.
-* `TauCeti.UnitAddTorus.eLpNorm_comp_smul_toEuclideanSpaceIoc_sub`: read through the same
-  representatives, a function on `ℝᵈ` has `Lᵖ` norm `R^(-d/p)` times its `Lᵖ` norm on that cube.
-* `TauCeti.UnitAddTorus.setLIntegral_cube_comp_proj_add`,
-  `TauCeti.UnitAddTorus.setLIntegral_box_comp_proj_le`: a periodic function integrates over every
-  translate of the unit cube to its integral over the torus. Over the half-open cube `(a, b]ᵈ`
-  with integers `a, b`, the integral is at most the number of unit cells times it.
-* `TauCeti.UnitAddTorus.lintegral_eq_setLIntegral_tsum_add_latticePoint`: unfolding, the integral
-  over `ℝᵈ` is the integral over the half-open unit cube `(0, 1]ᵈ` of the sum over the lattice
-  translates, since these translates of the cube tile `ℝᵈ`.
-* `TauCeti.UnitAddTorus.setOf_forall_mem_Ioc_ae_eq_Icc`,
-  `TauCeti.UnitAddTorus.volume_setOf_forall_mem_Ioc`: the half-open unit cube `(0, 1]ᵈ` agrees
-  almost everywhere with the closed unit cube `[0, 1]ᵈ` and has volume one.
-* `TauCeti.UnitAddTorus.lintegral_eq_setLIntegral_comp_proj`: integrals over the torus are
-  integrals of lifts over `(0, 1]ᵈ`.
-* `UnitAddTorus.measurePreserving_toEuclideanSpaceIoc_volume`,
-  `TauCeti.UnitAddTorus.integral_comp_toEuclideanSpaceIoc`,
-  `TauCeti.UnitAddTorus.eLpNorm_comp_toEuclideanSpaceIoc`: a function `f` on `ℝᵈ` vanishing
-  outside `(0, 1]ᵈ` is carried to the function `f ∘ toEuclideanSpaceIoc` on the torus with the
-  same integral and the same `Lᵖ` seminorms.
-* `TauCeti.UnitAddTorus.mFourierCoeff_comp_toEuclideanSpaceIoc`: the Fourier coefficients of that
-  function on the torus are the values `𝓕 f n` of the Fourier transform of `f` at the lattice
-  points.
-* `TauCeti.UnitAddTorus.forall_notMem_cube_comp_smul_sub`: a function vanishing outside a closed
-  ball becomes, after a translation and a dilation, a function vanishing outside `(0, 1]ᵈ`.
+* {forward}`TauCeti.UnitAddTorus.proj`: the projection $`\mathbb{R}^d \to \mathbb{T}^d`, as a
+  continuous additive homomorphism.
+* {forward}`TauCeti.UnitAddTorus.proj_eq_zero_iff`,
+  {forward}`TauCeti.UnitAddTorus.proj_eq_proj_iff`: its kernel is the lattice $`\mathbb{Z}^d`.
+* {forward}`TauCeti.UnitAddTorus.quasiMeasurePreserving_proj`: preimages of null sets are null, so
+  almost-everywhere representatives of torus functions lift to $`\mathbb{R}^d`.
+* {forward}`TauCeti.UnitAddTorus.mFourier_proj`: the Fourier modes read on $`\mathbb{R}^d` are plane
+  waves.
+* {forward}`UnitAddTorus.toEuclideanSpaceIoc`, {forward}`UnitAddTorus.proj_toEuclideanSpaceIoc`,
+  {forward}`UnitAddTorus.toEuclideanSpaceIoc_proj`, {forward}`TauCeti.UnitAddTorus.proj_surjective`:
+  the representative map $`\mathbb{T}^d \to (0, 1]^d`, a right inverse of the projection and its
+  inverse on $`(0, 1]^d`.
+* {forward}`UnitAddTorus.measurableEmbedding_toEuclideanSpaceIoc`,
+  {forward}`UnitAddTorus.measurePreserving_toEuclideanSpaceIoc`: the representative map is a
+  measurable embedding carrying the measure of the torus onto the unit cube.
+* {forward}`UnitAddTorus.measurable_smul_toEuclideanSpaceIoc_sub`: so its centred and scaled
+  versions are measurable.
+* {forward}`UnitAddTorus.map_volume_smul_toEuclideanSpaceIoc_sub`: centred and scaled by $`R > 0`,
+  the representative map carries the volume of the torus to $`R^{-d}` times Lebesgue measure on the
+  cube $`[-R/2, R/2]^d`.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_comp_smul_toEuclideanSpaceIoc_sub`: read through
+  these scaled centred representatives, a function on $`\mathbb{R}^d` has as Fourier coefficients
+  $`R^{-d}` times a phase times the samples at $`R^{-1} n` of the Fourier transform of its cut-off
+  to that cube.
+* {forward}`TauCeti.UnitAddTorus.eLpNorm_comp_smul_toEuclideanSpaceIoc_sub`: read through the same
+  representatives, a function on $`\mathbb{R}^d` has $`L^p` norm $`R^{-d/p}` times its $`L^p` norm
+  on that cube.
+* {forward}`TauCeti.UnitAddTorus.setLIntegral_cube_comp_proj_add`,
+  {forward}`TauCeti.UnitAddTorus.setLIntegral_box_comp_proj_le`: a periodic function integrates over
+  every translate of the unit cube to its integral over the torus. Over the half-open cube
+  $`(a, b]^d` with integers $`a, b`, the integral is at most the number of unit cells times it.
+* {forward}`TauCeti.UnitAddTorus.lintegral_eq_setLIntegral_tsum_add_latticePoint`: unfolding, the
+  integral over $`\mathbb{R}^d` is the integral over the half-open unit cube $`(0, 1]^d` of the sum
+  over the lattice translates, since these translates of the cube tile $`\mathbb{R}^d`.
+* {forward}`TauCeti.UnitAddTorus.setOf_forall_mem_Ioc_ae_eq_Icc`,
+  {forward}`TauCeti.UnitAddTorus.volume_setOf_forall_mem_Ioc`: the half-open unit cube $`(0, 1]^d`
+  agrees almost everywhere with the closed unit cube $`[0, 1]^d` and has volume one.
+* {forward}`TauCeti.UnitAddTorus.lintegral_eq_setLIntegral_comp_proj`: integrals over the torus are
+  integrals of lifts over $`(0, 1]^d`.
+* {forward}`UnitAddTorus.measurePreserving_toEuclideanSpaceIoc_volume`,
+  {forward}`TauCeti.UnitAddTorus.integral_comp_toEuclideanSpaceIoc`,
+  {forward}`TauCeti.UnitAddTorus.eLpNorm_comp_toEuclideanSpaceIoc`: a function $`f` on
+  $`\mathbb{R}^d` vanishing outside $`(0, 1]^d` is carried to the function
+  {forward_lean (ns := UnitAddTorus)}`f ∘ toEuclideanSpaceIoc` on the torus with the same integral
+  and the same $`L^p` seminorms.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_comp_toEuclideanSpaceIoc`: the Fourier coefficients
+  of that function on the torus are the values $`\mathcal{F} f n` of the Fourier transform of $`f`
+  at the lattice points.
+* {forward}`TauCeti.UnitAddTorus.forall_notMem_cube_comp_smul_sub`: a function vanishing outside a
+  closed ball becomes, after a translation and a dilation, a function vanishing outside $`(0, 1]^d`.
 -/
 
 public section
@@ -99,7 +110,7 @@ variable {d : Type*}
 
 /-! ### The projection -/
 
-/-- The projection `π : ℝᵈ → 𝕋ᵈ`, reducing each coordinate modulo one. -/
+/-- The projection $`\pi : \mathbb{R}^d \to \mathbb{T}^d`, reducing each coordinate modulo one. -/
 def proj : EuclideanSpace ℝ d →ₜ+ UnitAddTorus d where
   toFun v i := (v i : UnitAddCircle)
   map_zero' := by
@@ -120,7 +131,7 @@ theorem proj_eq_coe (x : EuclideanSpace ℝ d) :
     proj x = fun i ↦ (x i : UnitAddCircle) :=
   funext (proj_apply x)
 
-/-- The kernel of the projection is the lattice `ℤᵈ`. -/
+/-- The kernel of the projection is the lattice $`\mathbb{Z}^d`. -/
 theorem proj_eq_zero_iff {v : EuclideanSpace ℝ d} :
     proj v = 0 ↔ ∃ n : d → ℤ, latticePoint n = v := by
   simp only [funext_iff, proj_apply, Pi.zero_apply, AddCircle.coe_eq_zero_iff, zsmul_eq_mul,
@@ -134,12 +145,14 @@ theorem proj_eq_zero_iff {v : EuclideanSpace ℝ d} :
 theorem proj_latticePoint (n : d → ℤ) : proj (latticePoint n) = 0 :=
   proj_eq_zero_iff.2 ⟨n, rfl⟩
 
-/-- Two points of `ℝᵈ` have the same projection exactly when they differ by a lattice point. -/
+/-- Two points of $`\mathbb{R}^d` have the same projection exactly when they differ by a lattice
+point. -/
 theorem proj_eq_proj_iff {v w : EuclideanSpace ℝ d} :
     proj v = proj w ↔ ∃ n : d → ℤ, latticePoint n = v - w := by
   rw [← sub_eq_zero, ← map_sub, proj_eq_zero_iff]
 
-/-- The Fourier mode `eₙ`, read on `ℝᵈ`, is the plane wave `y ↦ 𝐞 ⟪y, n⟫`. -/
+/-- The Fourier mode $`e_n`, read on $`\mathbb{R}^d`, is the plane wave
+$`y \mapsto \mathbf{e}(\langle y, n\rangle)`. -/
 theorem mFourier_proj [Fintype d] (n : d → ℤ) (y : EuclideanSpace ℝ d) :
     mFourier n (proj y) = (𝐞 ⟪y, latticePoint n⟫ : ℂ) := by
   rw [proj_eq_coe, mFourier_coe_apply, Real.fourierChar_apply]
@@ -152,8 +165,9 @@ theorem mFourier_proj [Fintype d] (n : d → ℤ) (y : EuclideanSpace ℝ d) :
 
 /-! ### Representatives in the unit cube -/
 
-/-- The representative map `𝕋ᵈ → (0, 1]ᵈ ⊆ ℝᵈ`, sending each point of the torus to its
-representative in the fundamental domain `(0, 1]ᵈ`; a right inverse of the projection. -/
+/-- The representative map $`\mathbb{T}^d \to (0, 1]^d \subseteq \mathbb{R}^d`, sending each point
+of the torus to its representative in the fundamental domain $`(0, 1]^d`; a right inverse of the
+projection. -/
 def _root_.UnitAddTorus.toEuclideanSpaceIoc (t : UnitAddTorus d) : EuclideanSpace ℝ d :=
   WithLp.toLp 2 ((measurableEquivPiIoc 0 t : _) : d → ℝ)
 
@@ -161,7 +175,7 @@ theorem _root_.UnitAddTorus.toEuclideanSpaceIoc_apply (t : UnitAddTorus d) (i : 
     toEuclideanSpaceIoc t i = ((measurableEquivPiIoc 0 t : _) : d → ℝ) i :=
   (rfl)
 
-/-- The coordinates of the representative lie in `(0, 1]`. -/
+/-- The coordinates of the representative lie in $`(0, 1]`. -/
 theorem _root_.UnitAddTorus.toEuclideanSpaceIoc_apply_mem_Ioc (t : UnitAddTorus d) (i : d) :
     toEuclideanSpaceIoc t i ∈ Ioc (0 : ℝ) 1 := by
   have h := (measurableEquivPiIoc 0 t).property i
@@ -174,7 +188,7 @@ theorem _root_.UnitAddTorus.proj_toEuclideanSpaceIoc (t : UnitAddTorus d) :
   ext i
   simp [toEuclideanSpaceIoc_apply]
 
-/-- A point of the fundamental domain `(0, 1]ᵈ` is the representative of its projection. -/
+/-- A point of the fundamental domain $`(0, 1]^d` is the representative of its projection. -/
 theorem _root_.UnitAddTorus.toEuclideanSpaceIoc_proj {v : EuclideanSpace ℝ d}
     (hv : ∀ i, v i ∈ Ioc (0 : ℝ) 1) : toEuclideanSpaceIoc (proj v) = v := by
   ext i
@@ -189,8 +203,9 @@ theorem _root_.UnitAddTorus.measurableEmbedding_toEuclideanSpaceIoc [Countable d
   (MeasurableEquiv.toLp 2 (d → ℝ)).measurableEmbedding.comp
     measurableEmbedding_coe_measurableEquivPiIoc
 
-/-- The representative map, centred and scaled to `t ↦ R • (toEuclideanSpaceIoc t - (1/2, …, 1/2))`,
-is measurable. -/
+/-- The representative map, centred and scaled to
+{lean}`fun t : UnitAddTorus d ↦ R • (toEuclideanSpaceIoc t - WithLp.toLp 2 fun _ ↦ (1 / 2 : ℝ))`, is
+measurable. -/
 theorem _root_.UnitAddTorus.measurable_smul_toEuclideanSpaceIoc_sub [Finite d] (R : ℝ) :
     Measurable fun t : UnitAddTorus d ↦
       R • (toEuclideanSpaceIoc t - WithLp.toLp 2 fun _ ↦ (1 / 2 : ℝ)) := by
@@ -202,7 +217,7 @@ theorem _root_.UnitAddTorus.measurable_smul_toEuclideanSpaceIoc_sub [Finite d] (
 -- measure on which Mathlib's `mFourierBasis` is defined.
 attribute [local instance 2000] instMeasureSpaceUnitAddCircle in
 /-- The representative map carries the product of the Haar probability measures on the circle
-factors of the torus onto Lebesgue measure on the closed unit cube `[0, 1]ᵈ`. -/
+factors of the torus onto Lebesgue measure on the closed unit cube $`[0, 1]^d`. -/
 theorem _root_.UnitAddTorus.measurePreserving_toEuclideanSpaceIoc [Fintype d] :
     MeasurePreserving (toEuclideanSpaceIoc (d := d)) volume
       (volume.restrict {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Icc (0 : ℝ) 1}) := by
@@ -216,9 +231,10 @@ theorem _root_.UnitAddTorus.measurePreserving_toEuclideanSpaceIoc [Fintype d] :
   rw [hpre] at h
   exact h.comp measurePreserving_coe_measurableEquivPiIoc
 
-/-- **The torus as a cube of side `R`.** For `R > 0`, the representative map, centred and scaled
-to `t ↦ R • (toEuclideanSpaceIoc t - (1/2, …, 1/2))`, carries the volume of the torus to `R⁻ᵈ`
-times Lebesgue measure on the cube `[-R/2, R/2]ᵈ`. -/
+/-- *The torus as a cube of side {lean}`R`.* For $`R > 0`, the representative map, centred and
+scaled to
+{lean}`fun t : UnitAddTorus d ↦ R • (toEuclideanSpaceIoc t - WithLp.toLp 2 fun _ ↦ (1 / 2 : ℝ))`,
+carries the volume of the torus to $`R^{-d}` times Lebesgue measure on the cube $`[-R/2, R/2]^d`. -/
 theorem _root_.UnitAddTorus.map_volume_smul_toEuclideanSpaceIoc_sub [Fintype d] {R : ℝ}
     (hR : 0 < R) :
     (volume : Measure (UnitAddTorus d)).map
@@ -250,10 +266,11 @@ theorem _root_.UnitAddTorus.map_volume_smul_toEuclideanSpaceIoc_sub [Fintype d] 
     ← Measure.restrict_map hψ (PiLp.measurableSet_setOf_forall_mem fun _ ↦ measurableSet_Icc),
     hmap, Measure.restrict_smul]
 
-/-- **Fourier coefficients on the torus as a cube of side `R`.** For `R > 0`, read a function `f` on
-`ℝᵈ` on the torus through the centred representatives scaled by `R`. Its `n`-th Fourier coefficient
-is `R⁻ᵈ` times the phase `𝐞 (-⟪(1/2, …, 1/2), n⟫)` times the Fourier transform of `f` cut off to
-the cube `[-R/2, R/2]ᵈ`, sampled at the point `R⁻¹ n` of the dilated lattice. -/
+/-- *Fourier coefficients on the torus as a cube of side {lean}`R`.* For $`R > 0`, read a function
+{lean}`f` on $`\mathbb{R}^d` on the torus through the centred representatives scaled by {lean}`R`.
+Its {lean}`n`-th Fourier coefficient is $`R^{-d}` times the phase
+$`\mathbf{e}(-\langle (1/2, \ldots, 1/2), n\rangle)` times the Fourier transform of {lean}`f` cut
+off to the cube $`[-R/2, R/2]^d`, sampled at the point $`R^{-1} n` of the dilated lattice. -/
 theorem mFourierCoeff_comp_smul_toEuclideanSpaceIoc_sub [Fintype d] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] {f : EuclideanSpace ℝ d → E}
     (hf : AEStronglyMeasurable f volume) {R : ℝ} (hR : 0 < R) (n : d → ℤ) :
@@ -293,9 +310,9 @@ theorem mFourierCoeff_comp_smul_toEuclideanSpaceIoc_sub [Fintype d] {E : Type*}
   simp_rw [indicator_smul_apply]
   rw [ENNReal.toReal_ofReal (by positivity)]
 
-/-- **`Lᵖ` norms on the torus as a cube of side `R`.** For `R > 0`, read a function `f` on `ℝᵈ` on
-the torus through the centred representatives scaled by `R`. Its `Lᵖ` norm is `R^(-d/p)` times the
-`Lᵖ` norm of `f` on the cube `[-R/2, R/2]ᵈ`. -/
+/-- *$`L^p` norms on the torus as a cube of side {lean}`R`.* For $`R > 0`, read a function {lean}`f`
+on $`\mathbb{R}^d` on the torus through the centred representatives scaled by {lean}`R`. Its $`L^p`
+norm is $`R^{-d/p}` times the $`L^p` norm of {lean}`f` on the cube $`[-R/2, R/2]^d`. -/
 theorem eLpNorm_comp_smul_toEuclideanSpaceIoc_sub [Fintype d] {E : Type*} [NormedAddCommGroup E]
     {f : EuclideanSpace ℝ d → E} (hf : AEStronglyMeasurable f volume) {R : ℝ} (hR : 0 < R)
     (p : ℝ≥0∞) :
@@ -326,7 +343,7 @@ open scoped TauCeti.UnitAddTorus.Haar
 
 variable [Fintype d]
 
-/-- A periodic function integrates over every translate of the closed unit cube `[0, 1]ᵈ` to its
+/-- A periodic function integrates over every translate of the closed unit cube $`[0, 1]^d` to its
 integral over the torus. -/
 theorem setLIntegral_cube_comp_proj_add (H : UnitAddTorus d → ℝ≥0∞) (z : EuclideanSpace ℝ d) :
     ∫⁻ w in {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Icc (0 : ℝ) 1}, H (proj (w + z)) =
@@ -338,8 +355,8 @@ theorem setLIntegral_cube_comp_proj_add (H : UnitAddTorus d → ℝ≥0∞) (z :
 
 end Integral
 
-/-- A point lies in the translate of the half-open unit cube `(0, 1]ᵈ` by the lattice point `n`
-exactly when each `nᵢ` is the ceiling of its `i`-th coordinate minus one. -/
+/-- A point lies in the translate of the half-open unit cube $`(0, 1]^d` by the lattice point
+{lean}`n` exactly when each $`n_i` is the ceiling of its $`i`-th coordinate minus one. -/
 private theorem forall_sub_latticePoint_mem_Ioc_iff {y : EuclideanSpace ℝ d} {n : d → ℤ} :
     (∀ i, (y - latticePoint n) i ∈ Ioc (0 : ℝ) 1) ↔ n = fun i ↦ ⌈y i⌉ - 1 := by
   simp only [funext_iff]
@@ -352,8 +369,8 @@ section IntegralBox
 
 variable [Fintype d]
 
-/-- The integral of a periodic nonnegative function over the half-open cube `(a, b]ᵈ`,
-with integers `a, b`, is bounded by the number of unit cells times its Haar integral. -/
+/-- The integral of a periodic nonnegative function over the half-open cube $`(a, b]^d`,
+with integers $`a, b`, is bounded by the number of unit cells times its Haar integral. -/
 theorem setLIntegral_box_comp_proj_le (H : UnitAddTorus d → ℝ≥0∞) (a b : ℤ) :
     ∫⁻ y in {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (a : ℝ) b}, H (proj y) ≤
       ((b - a).toNat : ℝ≥0∞) ^ Fintype.card d * ∫⁻ t, H t := by
@@ -391,15 +408,15 @@ theorem setLIntegral_box_comp_proj_le (H : UnitAddTorus d → ℝ≥0∞) (a b :
 
 end IntegralBox
 
-/-! ### Unfolding integrals over `ℝᵈ` to the torus -/
+/-! ### Unfolding integrals over $`\mathbb{R}^d` to the torus -/
 
 section Unfolding
 
 variable [Fintype d]
 
-/-- **Unfolding**: the integral of `F` over `ℝᵈ` is the integral over the half-open unit cube
-`(0, 1]ᵈ` of the sum of `F` over the lattice translates, since these translates of the cube tile
-`ℝᵈ`. -/
+/-- *Unfolding*: the integral of {lean}`F` over $`\mathbb{R}^d` is the integral over the half-open
+unit cube $`(0, 1]^d` of the sum of {lean}`F` over the lattice translates, since these translates of
+the cube tile $`\mathbb{R}^d`. -/
 theorem lintegral_eq_setLIntegral_tsum_add_latticePoint {F : EuclideanSpace ℝ d → ℝ≥0∞}
     (hF : AEMeasurable F) :
     ∫⁻ v, F v = ∫⁻ v in {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1},
@@ -425,8 +442,8 @@ theorem lintegral_eq_setLIntegral_tsum_add_latticePoint {F : EuclideanSpace ℝ 
     (hF.comp_quasiMeasurePreserving
       (measurePreserving_add_right volume (latticePoint n)).quasiMeasurePreserving).restrict).symm
 
-/-- The half-open unit cube `(0, 1]ᵈ` agrees almost everywhere with the closed unit cube
-`[0, 1]ᵈ`. -/
+/-- The half-open unit cube $`(0, 1]^d` agrees almost everywhere with the closed unit cube
+$`[0, 1]^d`. -/
 theorem setOf_forall_mem_Ioc_ae_eq_Icc :
     {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} =ᵐ[volume]
       {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Icc (0 : ℝ) 1} := by
@@ -434,7 +451,7 @@ theorem setOf_forall_mem_Ioc_ae_eq_Icc :
     (Measure.pi_Ioc_ae_eq_pi_Icc (s := univ) (f := fun _ ↦ (0 : ℝ)) (g := fun _ ↦ 1))
   convert h using 1 <;> ext v <;> simp only [mem_ofPred_eq, mem_preimage, mem_univ_pi]
 
-/-- The half-open unit cube `(0, 1]ᵈ` has volume one. -/
+/-- The half-open unit cube $`(0, 1]^d` has volume one. -/
 theorem volume_setOf_forall_mem_Ioc :
     volume {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} = 1 := by
   have h := (PiLp.volume_preserving_ofLp d).measure_preimage
@@ -443,7 +460,7 @@ theorem volume_setOf_forall_mem_Ioc :
   simpa [preimage, mem_univ_pi] using h
 
 /-- The integral of a function over the torus is the integral of its lift over the half-open unit
-cube `(0, 1]ᵈ`. -/
+cube $`(0, 1]^d`. -/
 theorem lintegral_eq_setLIntegral_comp_proj (H : UnitAddTorus d → ℝ≥0∞) :
     ∫⁻ t, H t = ∫⁻ v in {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1}, H (proj v) := by
   have h := setLIntegral_cube_comp_proj_add H 0
@@ -473,7 +490,7 @@ section Cube
 variable [Fintype d]
 
 /-- The representative map carries the volume of the torus onto Lebesgue measure on the half-open
-unit cube `(0, 1]ᵈ`. -/
+unit cube $`(0, 1]^d`. -/
 theorem _root_.UnitAddTorus.measurePreserving_toEuclideanSpaceIoc_volume :
     MeasurePreserving (toEuclideanSpaceIoc (d := d)) volume
       (volume.restrict {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1}) := by
@@ -483,9 +500,9 @@ theorem _root_.UnitAddTorus.measurePreserving_toEuclideanSpaceIoc_volume :
   -- on `UnitAddCircle`, whose product measure is by definition the measure above.
   exact measurePreserving_toEuclideanSpaceIoc
 
-/-- A function on `ℝᵈ` vanishing outside the half-open unit cube `(0, 1]ᵈ` has the same integral
-as its restriction to the representatives `UnitAddTorus.toEuclideanSpaceIoc`, read on the
-torus. -/
+/-- A function on $`\mathbb{R}^d` vanishing outside the half-open unit cube $`(0, 1]^d` has the same
+integral as its restriction to the representatives {name}`UnitAddTorus.toEuclideanSpaceIoc`, read on
+the torus. -/
 theorem integral_comp_toEuclideanSpaceIoc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : EuclideanSpace ℝ d → E}
     (hf : ∀ v, v ∉ {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} → f v = 0) :
@@ -493,9 +510,9 @@ theorem integral_comp_toEuclideanSpaceIoc {E : Type*} [NormedAddCommGroup E] [No
   rw [measurePreserving_toEuclideanSpaceIoc_volume.integral_comp
     measurableEmbedding_toEuclideanSpaceIoc, setIntegral_eq_integral_of_forall_compl_eq_zero hf]
 
-/-- A function on `ℝᵈ` vanishing outside the half-open unit cube `(0, 1]ᵈ` has the same `Lᵖ`
-seminorm as its restriction to the representatives `UnitAddTorus.toEuclideanSpaceIoc`, read on
-the torus. -/
+/-- A function on $`\mathbb{R}^d` vanishing outside the half-open unit cube $`(0, 1]^d` has the same
+$`L^p` seminorm as its restriction to the representatives {name}`UnitAddTorus.toEuclideanSpaceIoc`,
+read on the torus. -/
 theorem eLpNorm_comp_toEuclideanSpaceIoc {ε : Type*} [TopologicalSpace ε] [ENormedAddMonoid ε]
     {f : EuclideanSpace ℝ d → ε} (p : ℝ≥0∞) (hfm : AEStronglyMeasurable f volume)
     (hf : ∀ v, v ∉ {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} → f v = 0) :
@@ -507,10 +524,10 @@ theorem eLpNorm_comp_toEuclideanSpaceIoc {ε : Type*} [TopologicalSpace ε] [ENo
   rw [← h]
   exact eLpNorm_restrict_eq_of_support_subset hfm fun v hv ↦ by_contra fun h ↦ hv (hf v h)
 
-/-- **Fourier coefficients of a function supported in the unit cube.** If `f` vanishes outside the
-half-open unit cube `(0, 1]ᵈ`, the Fourier coefficients of its restriction to the
-representatives `UnitAddTorus.toEuclideanSpaceIoc`, read on the torus, are the values of the
-Fourier transform `𝓕 f` at the lattice points. -/
+/-- *Fourier coefficients of a function supported in the unit cube.* If {lean}`f` vanishes outside
+the half-open unit cube $`(0, 1]^d`, the Fourier coefficients of its restriction to the
+representatives {name}`UnitAddTorus.toEuclideanSpaceIoc`, read on the torus, are the values of the
+Fourier transform {lean}`𝓕 f` at the lattice points. -/
 theorem mFourierCoeff_comp_toEuclideanSpaceIoc {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : EuclideanSpace ℝ d → E}
     (hf : ∀ v, v ∉ {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} → f v = 0)
@@ -526,8 +543,9 @@ theorem mFourierCoeff_comp_toEuclideanSpaceIoc {E : Type*} [NormedAddCommGroup E
   rw [integral_comp_toEuclideanSpaceIoc (f := fun v ↦ 𝐞 (-⟪v, latticePoint n⟫) • f v)
     fun v hv ↦ by simp [hf v hv], Real.fourier_eq]
 
-/-- If `f` vanishes outside the closed ball of radius `R ≥ 0`, then `y ↦ f (c • y - a)` vanishes
-outside the half-open unit cube `(0, 1]ᵈ`, for `c = 2 R + 2` and `a = (R + 1, …, R + 1)`. -/
+/-- If {lean}`f` vanishes outside the closed ball of radius $`R \ge 0`, then
+$`y \mapsto f (c \cdot y - a)` vanishes outside the half-open unit cube $`(0, 1]^d`, for
+$`c = 2 R + 2` and $`a = (R + 1, \ldots, R + 1)`. -/
 theorem forall_notMem_cube_comp_smul_sub {Y : Type*} [Zero Y] {f : EuclideanSpace ℝ d → Y} {R : ℝ}
     (hR : 0 ≤ R) (hsupp : ∀ v, R < ‖v‖ → f v = 0) :
     ∀ v, v ∉ {v : EuclideanSpace ℝ d | ∀ i, v i ∈ Ioc (0 : ℝ) 1} →

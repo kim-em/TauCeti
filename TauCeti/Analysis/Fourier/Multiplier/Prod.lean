@@ -13,6 +13,8 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import Mathlib.Analysis.Normed.Module.Span
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
+set_option doc.verso true
+
 /-!
 # Fourier multipliers independent of an extra variable
 
@@ -29,7 +31,7 @@ the inner product against a unit vector with those of the original line symbol.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (dimension reduction for regularized Riesz transforms).
 -/
 

@@ -8,60 +8,75 @@ module
 public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.SmoothMap
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Pushforward
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pushforward along a map proper on a fixed support
 
-Let `Φ` be smooth on an open set `Ω` of a finite-dimensional real inner product space `E`, with
-values in `E'`, and let `C ⊆ E` be a set on which `Φ` is proper relative to an open set `Ω' ⊆ E'`:
-the part `Ω ∩ C ∩ Φ⁻¹(K)` of `C` over every compact `K ⊆ Ω'` is compact. Every distribution `T`
-on `Ω` supported in `C` then has a pushforward `Φ_* T` to `Ω'` (`Distribution.pushforward`),
-`⟨Φ_* T, f⟩ = ⟨T, χ (f ∘ Φ)⟩` with a cutoff `χ` equal to one near `Ω ∩ C ∩ Φ⁻¹(supp f)`. Let `Γ`
-be a cone of nonzero covectors over `Ω`, closed in `Ω × (E \ {0})`, whose base points lie in `C`.
-If the wave front set of `T` lies in `Γ`, the wave front set of `Φ_* T` lies in the fixed set
+Let $`\Phi` be smooth on an open set $`\Omega` of a finite-dimensional real inner product space
+$`E`, with values in $`E'`, and let $`C \subseteq E` be a set on which $`\Phi` is proper relative to
+an open set $`\Omega' \subseteq E'`: the part $`\Omega \cap C \cap \Phi^{-1}(K)` of $`C` over every
+compact $`K \subseteq \Omega'` is compact. Every distribution $`T` on $`\Omega` supported in $`C`
+then has a pushforward $`\Phi_* T` to $`\Omega'` ({name}`Distribution.pushforward`),
+$`\langle \Phi_* T, f\rangle = \langle T, \chi (f \circ \Phi)\rangle` with a cutoff $`\chi` equal to
+one near $`\Omega \cap C \cap \Phi^{-1}(\operatorname{supp}(f))`. Let $`\Gamma` be a cone of nonzero
+covectors over $`\Omega`, closed in $`\Omega \times (E \setminus \{0\})`, whose base points lie in
+$`C`. If the wave front set of $`T` lies in $`\Gamma`, the wave front set of $`\Phi_* T` lies in the
+fixed set
 
-`Φ_* Γ = {(Φ x, η) | x ∈ Ω ∩ C, η ≠ 0, (x, DΦ(x)ᵀ η) ∈ Γ ∪ ((Ω ∩ C) × {0})}`
-(`TauCeti.covectorPushforward`),
+$`\Phi_* \Gamma = \{(\Phi x, \eta) \mid x \in \Omega \cap C,\ \eta \ne 0,\ (x, D\Phi(x)^{\mathsf{T}} \eta) \in \Gamma \cup ((\Omega \cap C) \times \{0\})\}`
+({name}`TauCeti.covectorPushforward`),
 
-which depends on `Γ` and `C` but not on `T`
-(`Distribution.waveFrontSet_pushforward_subset_covectorPushforward`). This file proves that the
-pushforward is continuous for the normal topologies on this carrier
-(`TauCeti.WaveFrontSpace.pushforwardCLM`):
+which depends on $`\Gamma` and $`C` but not on $`T`
+({name}`Distribution.waveFrontSet_pushforward_subset_covectorPushforward`). This file proves that
+the pushforward is continuous for the normal topologies on this carrier
+({forward}`TauCeti.WaveFrontSpace.pushforwardCLM`):
 
-`Φ_* : {u ∈ 𝓓'_Γ(Ω) | supp u ⊆ C} →L[ℂ] 𝓓'_{Φ_* Γ}(Ω')`,
+the continuous $`\mathbb{C}`-linear map $`\Phi_*` from
+$`\{u \in \mathcal{D}'_{\Gamma}(\Omega) \mid \operatorname{supp}(u) \subseteq C\}` to
+$`\mathcal{D}'_{\Phi_* \Gamma}(\Omega')`,
 
-where the source is the subspace `TauCeti.WaveFrontSpace.supportedIn Ω Γ C` of `𝓓'_Γ(Ω)`. The
-target cone is fixed in advance; it does not vary with the distribution. Unlike the pushforward
-`Φ_* (χ ·)` with one fixed cutoff (`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`), the support of
-`T` need not be compact.
+where the source is the subspace $`\operatorname{supportedIn}(\Omega, \Gamma, C)` of
+$`\mathcal{D}'_{\Gamma}(\Omega)`. The target cone is fixed in advance; it does not vary with the
+distribution. Unlike the pushforward $`\Phi_* (\chi\,\cdot)` with one fixed cutoff
+({name}`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`), the support of $`T` need not be compact.
 
 ## The argument
 
-Continuity into `𝓓'_{Φ_* Γ}(Ω')` is a family of estimates, each involving the values of `Φ_* T`
-on test functions supported in one compact set `K ⊆ Ω'`. On those test functions `Φ_* T` agrees
-with `Φ_* (χ T)` for any cutoff `χ` equal to one near the compact set `Ω ∩ C ∩ Φ⁻¹(K)`
-(`Distribution.localFourier_pushforward`), and `Φ_* (χ ·)` is continuous into
-`𝓓'_{Φ_* (Γ, supp χ)}(Ω')`, where `Φ_* (Γ, supp χ) = covectorPushforward (supp χ) Φ Γ`.
+Continuity into $`\mathcal{D}'_{\Phi_* \Gamma}(\Omega')` is a family of estimates, each involving
+the values of $`\Phi_* T` on test functions supported in one compact set $`K \subseteq \Omega'`. On
+those test functions $`\Phi_* T` agrees with $`\Phi_* (\chi T)` for any cutoff $`\chi` equal to one
+near the compact set $`\Omega \cap C \cap \Phi^{-1}(K)`
+({name}`Distribution.localFourier_pushforward`), and $`\Phi_* (\chi\,\cdot)` is continuous into
+$`\mathcal{D}'_{\Phi_* (\Gamma, \operatorname{supp}(\chi))}(\Omega')`, where
+$`\Phi_* (\Gamma, \operatorname{supp}(\chi)) = \operatorname{covectorPushforward}(\operatorname{supp}(\chi), \Phi, \Gamma)`.
 
-The cone `Φ_* (Γ, supp χ)` is larger than `Φ_* Γ`: it also contains the covectors `(Φ x, η)`
-with `DΦ(x)ᵀ η = 0` at the points `x ∈ supp χ` outside `C`. So a seminorm `‖·‖_{φ,V,N}` of the
-target, whose data avoid `Φ_* Γ` over `K = supp φ`, need not be a seminorm of
-`𝓓'_{Φ_* (Γ, supp χ)}(Ω')`. It is one if `χ` is supported in the open set of points `x ∈ Ω`
-with `Φ x ∉ K` or `DΦ(x)ᵀ η ≠ 0` for every nonzero `η ∈ V`: this set is open since `V` is a
-closed cone and `DΦ` is continuous on `Ω`, and it contains `Ω ∩ C ∩ Φ⁻¹(K)` because the data of
-the seminorm avoid `Φ_* Γ`. The covectors of `Γ` itself lie over `C`, so they contribute only
-covectors of `Φ_* Γ`.
+The cone $`\Phi_* (\Gamma, \operatorname{supp}(\chi))` is larger than $`\Phi_* \Gamma`: it also
+contains the covectors $`(\Phi x, \eta)` with $`D\Phi(x)^{\mathsf{T}} \eta = 0` at the points
+$`x \in \operatorname{supp}(\chi)` outside $`C`. So a seminorm $`\|\cdot\|_{\varphi,V,N}` of the
+target, whose data avoid $`\Phi_* \Gamma` over $`K = \operatorname{supp}(\varphi)`, need not be a
+seminorm of $`\mathcal{D}'_{\Phi_* (\Gamma, \operatorname{supp}(\chi))}(\Omega')`. It is one if
+$`\chi` is supported in the open set of points $`x \in \Omega` with $`\Phi x \notin K` or
+$`D\Phi(x)^{\mathsf{T}} \eta \ne 0` for every nonzero $`\eta \in V`: this set is open since $`V` is
+a closed cone and $`D\Phi` is continuous on $`\Omega`, and it contains
+$`\Omega \cap C \cap \Phi^{-1}(K)` because the data of the seminorm avoid $`\Phi_* \Gamma`. The
+covectors of $`\Gamma` itself lie over $`C`, so they contribute only covectors of $`\Phi_* \Gamma`.
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.supportedIn Ω Γ C`: the members of `𝓓'_Γ(Ω)` supported in `C`.
-* `TauCeti.WaveFrontSpace.pushforwardCLM`: the pushforward
-  `Φ_* : supportedIn Ω Γ C →L[ℂ] 𝓓'_{Φ_* Γ}(Ω')`.
-* `TauCeti.WaveFrontSpace.toDistribution_pushforwardCLM`: it is `Distribution.pushforward`.
+* {forward}`TauCeti.WaveFrontSpace.supportedIn` of Ω, Γ and C: the members of
+  $`\mathcal{D}'_{\Gamma}(\Omega)` supported in $`C`.
+* {forward}`TauCeti.WaveFrontSpace.pushforwardCLM`: the pushforward a continuous
+  $`\mathbb{C}`-linear map $`\Phi_*` from $`\operatorname{supportedIn}(\Omega, \Gamma, C)` to
+  $`\mathcal{D}'_{\Phi_* \Gamma}(\Omega')`.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_pushforwardCLM`: it is
+  {name}`Distribution.pushforward`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.2, Theorem 8.2.13 (the wave front set of a pushforward along a map proper on
   the support).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -85,8 +100,9 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
 namespace WaveFrontSpace
 
 variable (Ω Γ C) in
-/-- The members of `𝓓'_Γ(Ω)` supported in `C`, with the topology induced by the normal topology:
-the carrier of the pushforward along a map proper on `C` (`TauCeti.WaveFrontSpace.pushforwardCLM`).
+/-- The members of $`\mathcal{D}'_{\Gamma}(\Omega)` supported in {lean}`C`, with the topology
+induced by the normal topology: the carrier of the pushforward along a map proper on {lean}`C`
+({forward}`TauCeti.WaveFrontSpace.pushforwardCLM`).
 -/
 def supportedIn : Submodule ℂ (WaveFrontSpace Ω Γ) where
   carrier := {u | dsupport u.toDistribution ⊆ C}
@@ -104,9 +120,10 @@ theorem mem_supportedIn {u : WaveFrontSpace Ω Γ} :
   Iff.rfl
 
 omit [FiniteDimensional ℝ E'] in
-/-- On the members of `𝓓'_Γ(Ω)` supported in `C`, the pushforward `Φ_* u` along a map proper on `C`
-agrees, on the test functions supported in a compact `K ⊆ Ω'`, with the pushforward `Φ_* (χ u)`
-for any cutoff `χ` equal to one near `Ω ∩ C ∩ Φ⁻¹(K)`. -/
+/-- On the members of $`\mathcal{D}'_{\Gamma}(\Omega)` supported in {lean}`C`, the pushforward
+$`\Phi_* u` along a map proper on {lean}`C` agrees, on the test functions supported in a compact
+$`K \subseteq \Omega'`, with the pushforward $`\Phi_* (\chi u)` for any cutoff {lean}`χ` equal to
+one near $`\Omega \cap C \cap \Phi^{-1}(K)`. -/
 private theorem localFourier_pushforward_eq (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (hC : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K))
     {K : Set E'} {χ : 𝓓(Ω, ℝ)} (hχ : ∀ᶠ x in 𝓝ˢ ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K), χ x = 1)
@@ -119,9 +136,9 @@ private theorem localFourier_pushforward_eq (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (inter_subset_inter (inter_subset_inter_right _ (mem_supportedIn.1 u.property))
       (preimage_mono hφK)))) η
 
-/-- On a compact set of test functions supported in a compact `K ⊆ Ω'`, the values of the
-pushforwards `Φ_* u` of the members of `𝓓'_Γ(Ω)` supported in `C` are bounded by a continuous
-seminorm of `u`. -/
+/-- On a compact set of test functions supported in a compact $`K \subseteq \Omega'`, the values of
+the pushforwards $`\Phi_* u` of the members of $`\mathcal{D}'_{\Gamma}(\Omega)` supported in
+{lean}`C` are bounded by a continuous seminorm of $`u`. -/
 private theorem exists_continuous_seminorm_norm_localFourier_zero_le (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (hC : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K))
     (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
@@ -142,9 +159,10 @@ private theorem exists_continuous_seminorm_norm_localFourier_zero_le (hΦ : Cont
   rw [localFourier_pushforward_eq hΦ hC hχ u (hSK φ hφ), localFourier_at_zero]
   simpa [B] using hqS (B u) φ hφ
 
-/-- The decay estimates of the pushforwards `Φ_* u` of the members of `𝓓'_Γ(Ω)` supported in `C`,
-for the data `(φ, V, N)` of a seminorm of `𝓓'_{Φ_* Γ}(Ω')`, are bounded by a continuous seminorm
-of `u`. -/
+/-- The decay estimates of the pushforwards $`\Phi_* u` of the members of
+$`\mathcal{D}'_{\Gamma}(\Omega)` supported in {lean}`C`, for the data $`(\varphi, V, N)` of a
+seminorm of $`\mathcal{D}'_{\Phi_* \Gamma}(\Omega')`, are bounded by a continuous seminorm of $`u`.
+-/
 private theorem exists_continuous_seminorm_decay_le (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (hC : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K))
     (hΓC : ∀ p ∈ Γ, p.1 ∈ C) (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
@@ -195,14 +213,17 @@ private theorem exists_continuous_seminorm_decay_le (hΦ : ContDiffOn ℝ ∞ Φ
   rw [localFourier_pushforward_eq hΦ hC hχ u subset_rfl]
   simpa [B] using le_seminorm i' (B u) hη
 
-/-- **Continuity of the pushforward along a map proper on a fixed support.** Let `Φ` be smooth on
-`Ω` and proper on `C` relative to `Ω'`: the part `Ω ∩ C ∩ Φ⁻¹(K)` of `C` over every compact
-`K ⊆ Ω'` is compact. Let `Γ` be a cone of nonzero covectors over `Ω`, closed in
-`Ω × (E \ {0})`, whose base points lie in `C`. Then the pushforward `T ↦ Φ_* T`
-(`Distribution.pushforward`) is a continuous linear map from the members of `𝓓'_Γ(Ω)` supported
-in `C` to `𝓓'_{Γ'}(Ω')`, for the fixed cone `Γ' = covectorPushforward (Ω ∩ C) Φ Γ` of the nonzero
-covectors `(Φ x, η)`, `x ∈ Ω ∩ C`, with `(x, DΦ(x)ᵀ η) ∈ Γ ∪ ((Ω ∩ C) × {0})`, which contains the
-wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
+/-- *Continuity of the pushforward along a map proper on a fixed support.* Let {lean}`Φ` be smooth
+on {lean}`Ω` and proper on {lean}`C` relative to {lean}`Ω'`: the part
+$`\Omega \cap C \cap \Phi^{-1}(K)` of {lean}`C` over every compact $`K \subseteq \Omega'` is
+compact. Let {lean}`Γ` be a cone of nonzero covectors over {lean}`Ω`, closed in
+$`\Omega \times (E \setminus \{0\})`, whose base points lie in {lean}`C`. Then the pushforward
+$`T \mapsto \Phi_* T` ({name}`Distribution.pushforward`) is a continuous linear map from the members
+of $`\mathcal{D}'_{\Gamma}(\Omega)` supported in {lean}`C` to $`\mathcal{D}'_{\Gamma'}(\Omega')`,
+for the fixed cone $`\Gamma' = \operatorname{covectorPushforward}(\Omega \cap C, \Phi, \Gamma)` of
+the nonzero covectors $`(\Phi x, \eta)`, $`x \in \Omega \cap C`, with
+$`(x, D\Phi(x)^{\mathsf{T}} \eta) \in \Gamma \cup ((\Omega \cap C) \times \{0\})`, which contains
+the wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). -/
 def pushforwardCLM (Φ : E → E') (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (hC : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K))
     (hΓC : ∀ p ∈ Γ, p.1 ∈ C) (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
@@ -233,7 +254,8 @@ def pushforwardCLM (Φ : E → E') (hΦ : ContDiffOn ℝ ∞ Φ Ω)
         K.isCompact hKΩ' hS hSK)
     (fun i ↦ by simpa [A] using exists_continuous_seminorm_decay_le hΦ hC hΓC hΓ hcone hΓ0 i)⟩
 
-/-- The pushforward `TauCeti.WaveFrontSpace.pushforwardCLM` is `Distribution.pushforward`. -/
+/-- The pushforward {name}`TauCeti.WaveFrontSpace.pushforwardCLM` is
+{name}`Distribution.pushforward`. -/
 @[simp]
 theorem toDistribution_pushforwardCLM (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (hC : ∀ K : Set E', IsCompact K → K ⊆ Ω' → IsCompact ((Ω : Set E) ∩ C ∩ Φ ⁻¹' K))

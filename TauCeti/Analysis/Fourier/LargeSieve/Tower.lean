@@ -10,19 +10,24 @@ import TauCeti.Algebra.Order.BigOperators.Sum.Majorant
 import TauCeti.Algebra.Order.Field.GeomSum
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Geometry.Convex.ConvexSpace.WeightedSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abstract large sieve for a tower
 
-`TauCeti.LargeSieve.tower_inequality` is the abstract large-sieve inequality for a tower. Given
-`1 ≤ C₁` and `1 ≤ C₄`, it provides constants `C` and `C'`, depending only on `C₁` and `C₄`, with the
-following property. Let `D` be tower data of height `L + 1` satisfying `TowerBounds D C₁ C₄ jmath`,
-with `1 ≤ f`, `C' ≤ D.separation` and `L * (C / D.separation) ^ f ≤ 1`. Let `V p` be vectors at
-the points of the top level and `c ρ` coefficient families dominated by the top-level kernel, such
-that each series `∑' p, c ρ p • V p` is summable and, on every finite set of top-level points, the
-top-level Gram kernel at the empty string agrees with `⟪V q, V p⟫` on the support of the kernel
-for all small enough `ε > 0`. Then `∑ ρ ∈ R, ‖∑' p, c ρ p • V p‖ ^ 2` is at most
-`(1 + C * (L + 1) * (C / D.separation) ^ f) * ∏ i < L + 1, (1 + D.error (i + 1)) * jmath`.
+{forward}`TauCeti.LargeSieve.tower_inequality` is the abstract large-sieve inequality for a tower.
+Given $`1 \le C_1` and $`1 \le C_4`, it provides constants $`C` and $`C'`, depending only on $`C_1`
+and $`C_4`, with the following property. Let $`D` be tower data of height $`L + 1` satisfying
+$`\operatorname{TowerBounds}(D, C_1, C_4, \mathrm{jmath})`, with $`1 \le f`,
+$`C' \le \operatorname{separation}(D)` and $`L \cdot (C / \operatorname{separation}(D))^f \le 1`.
+Let $`V(p)` be vectors at the points of the top level and $`c \rho` coefficient families dominated
+by the top-level kernel, such that each series $`\sum_{p} c(\rho, p) \cdot V(p)` is summable and, on
+every finite set of top-level points, the top-level Gram kernel at the empty string agrees with
+$`\langle V(q), V(p) \rangle` on the support of the kernel for all small enough $`\varepsilon > 0`.
+Then $`\sum_{\rho \in R} \left\| \sum_{p} c(\rho, p) \cdot V(p) \right\|^2` is at most
+$`\left(1 + C \cdot (L + 1) \cdot (C / \operatorname{separation}(D))^f\right) \cdot \prod_{i < L + 1} \left((1 + \operatorname{error}(D, i + 1)) \cdot \mathrm{jmath}\right)`.
 
 The proof bounds the pairing of each level with its Gram kernel by those of the lower levels. The
 points are lists of positive-size blocks, graded by total size. At each level the positive
@@ -30,14 +35,22 @@ semidefinite kernels are controlled on pivot cosets by a Poisson bound for unit 
 bound for larger blocks. Off-diagonal pivot pairs are controlled by the lift and lattice-sum bounds.
 Iterating over the levels and letting the pivot sets grow gives the inequality.
 
-The tower data and hypotheses are defined in `TauCeti.Analysis.Fourier.LargeSieve.Tower.Defs`.
+The tower data and hypotheses are defined in
+{module}`TauCeti.Analysis.Fourier.LargeSieve.Tower.Defs`.
 
 ## References
 
-* Levent Alpöge's `Formalism.FourierDecayAlt.TC.TheoremAAfter` and
-  `Formalism.FourierDecayAlt.TB.Data` in `src/Formalism/HermitianCurvature/StatementTC.lean`
-  and `src/Formalism/HermitianCurvature/StatementTB.lean` at commit `40e56ba` of
-  <https://github.com/leanprover-community/riemann-hypothesis>.
+* Levent Alpöge's the source's theorem TheoremAAfter (in its namespace Formalism.FourierDecayAlt.TC)
+  and [Formalism.FourierDecayAlt.TB.Data][StatementTB-45] in
+  [src/Formalism/HermitianCurvature/StatementTC.lean][StatementTC] and
+  [src/Formalism/HermitianCurvature/StatementTB.lean][StatementTB] at commit
+  [40e56ba][riemannhypothesis-40e56ba] of
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`.
+
+[StatementTC]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HermitianCurvature/StatementTC.lean
+[StatementTB]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HermitianCurvature/StatementTB.lean
+[StatementTB-45]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/Formalism/HermitianCurvature/StatementTB.lean#L45
+[riemannhypothesis-40e56ba]: https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005
 -/
 
 public section
@@ -839,19 +852,20 @@ private theorem finite_coefficient_bound {E W F α : Type*} [Field E] [Fintype W
         Tendsto (fun η : ℝ => B * (jmath + η)) (𝓝[>] 0) (𝓝 (B * (jmath + 0))))
   exact ge_of_tendsto hlim <| eventually_mem_nhdsWithin.mono hfinite
 
-/-- The abstract tower inequality. Let `D` be tower data of height `L + 1` satisfying
-`TowerBounds D C₁ C₄ jmath`, let `V` assign a vector of a complex inner product space to each
-point of the top level `L + 1`, and let `c ρ` be coefficient families for which
-`fun p => c ρ p • V p` is summable. Assume that for every finite set `R` of indices the
-top-level kernel dominates `∑ ρ ∈ R, c ρ (c ρ)ᴴ` on every finite set of points, and that on every
-finite set of top-level points, for all small enough `ε > 0` (depending on the set), the top-level
-Gram kernel of the empty string agrees with `⟪V q, V p⟫` wherever the top-level kernel is
-nonzero. Then
-`∑ ρ ∈ R, ‖∑' p, c ρ p • V p‖ ^ 2` is at most
-`(1 + C * (L + 1) * (C / D.separation) ^ f) * ∏ i < L + 1, (1 + D.error (i + 1)) * jmath`,
-provided `1 ≤ f`, `C' ≤ D.separation` and `L * (C / D.separation) ^ f ≤ 1`. The constants `C`
-and `C'` depend only on `C₁` and `C₄`, so they are uniform in the height, the number of lattice
-coordinates, the pivot sets and the coefficients. -/
+/-- The abstract tower inequality. Let $`D` be tower data of height $`L + 1` satisfying
+$`\operatorname{TowerBounds}(D, C_1, C_4, \mathrm{jmath})`, let $`V` assign a vector of a complex
+inner product space to each point of the top level $`L + 1`, and let $`c \rho` be coefficient
+families for which $`p \mapsto c(\rho, p) \cdot V(p)` is summable. Assume that for every finite set
+$`R` of indices the top-level kernel dominates $`\sum_{\rho \in R} c(\rho) \, c(\rho)^{\mathsf{H}}`
+on every finite set of points, and that on every finite set of top-level points, for all small
+enough $`\varepsilon > 0` (depending on the set), the top-level Gram kernel of the empty string
+agrees with $`\langle V(q), V(p) \rangle` wherever the top-level kernel is nonzero. Then
+$`\sum_{\rho \in R} \left\| \sum_{p} c(\rho, p) \cdot V(p) \right\|^2` is at most
+$`\left(1 + C \cdot (L + 1) \cdot (C / \operatorname{separation}(D))^f\right) \cdot \prod_{i < L + 1} \left((1 + \operatorname{error}(D, i + 1)) \cdot \mathrm{jmath}\right)`,
+provided $`1 \le f`, $`C' \le \operatorname{separation}(D)` and
+$`L \cdot (C / \operatorname{separation}(D))^f \le 1`. The constants $`C` and $`C'` depend only on
+{lean}`C₁` and {lean}`C₄`, so they are uniform in the height, the number of lattice coordinates, the
+pivot sets and the coefficients. -/
 theorem tower_inequality (C₁ C₄ : ℝ) (h₁ : 1 ≤ C₁) (h₄ : 1 ≤ C₄) :
     ∃ C C' : ℝ, 1 ≤ C ∧ 1 ≤ C' ∧
       ∀ {E W F α : Type*} [Field E] [Fintype W] [SeminormedAddCommGroup F]

@@ -13,37 +13,40 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Lebesgue.AffineLine
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar shifts on dyadic grids of the line
 
-A dyadic grid of the line with top cells `[a + L q, a + L (q + 1))`, `q : ℤ`, refines each top
-cell into its dyadic subcells of lengths `L / 2 ^ ℓ`. On the generation of length `L / 2 ^ ℓ`,
-a Haar shift replaces the Haar coefficient of each cell by a fixed bounded combination of the
-Haar steps `t ↦ haarStep (2 ^ d * t - i)` of depth `d`. After the affine change of variables
-taking a top cell to the unit interval, the first `N` generations of such a shift are a Haar
-block shift of depth `d` in Bochner `Lᵖ([0, 1])`, which is bounded by the product of the lower
-and upper real-sign randomized martingale constants. Since the top cells partition the line,
-the same bound holds on the line, uniformly in the offset, the scale and the number of
-generations.
+A dyadic grid of the line with top cells $`[a + L q, a + L (q + 1))`, $`q : \mathbb{Z}`, refines
+each top cell into its dyadic subcells of lengths $`L / 2^{\mathcal{l}}`. On the generation of
+length $`L / 2^{\mathcal{l}}`, a Haar shift replaces the Haar coefficient of each cell by a fixed
+bounded combination of the Haar steps $`t \mapsto \operatorname{haarStep}(2^d t - i)` of depth $`d`.
+After the affine change of variables taking a top cell to the unit interval, the first $`N`
+generations of such a shift are a Haar block shift of depth $`d` in Bochner $`L^p([0, 1])`, which is
+bounded by the product of the lower and upper real-sign randomized martingale constants. Since the
+top cells partition the line, the same bound holds on the line, uniformly in the offset, the scale
+and the number of generations.
 
-The translated dyadic grids `randomDyadicOffset ω` are nested, so every finite set of their
-generations lies on such a fixed grid. Hence finite sums of random-grid Haar shifts are bounded
-by the same constant for every grid, which is the martingale input for averaging these shifts
-into dyadic convolutions.
+The translated dyadic grids {forward_lean (ns := TauCeti.unitInterval)}`randomDyadicOffset ω` are
+nested, so every finite set of their generations lies on such a fixed grid. Hence finite sums of
+random-grid Haar shifts are bounded by the same constant for every grid, which is the martingale
+input for averaging these shifts into dyadic convolutions.
 
 ## Main results
 
-* `TauCeti.unitInterval.haarFun_two_pow_add_eq_haarStep`: away from `1`, the unit-interval
-  Haar function numbered `2 ^ ℓ + i` is a translated dilate of the Haar step.
-* `TauCeti.eLpNorm_sum_haarShiftGeneration_le`: the bound for finitely many generations of a
-  fixed dyadic grid of the line.
-* `TauCeti.eLpNorm_sum_randomHaarShiftGeneration_le`: the bound for consecutive generations of
-  a random dyadic grid, for every realization of the grid digits.
+* {forward}`TauCeti.unitInterval.haarFun_two_pow_add_eq_haarStep`: away from $`1`, the unit-interval
+  Haar function numbered $`2^{\mathcal{l}} + i` is a translated dilate of the Haar step.
+* {forward}`TauCeti.eLpNorm_sum_haarShiftGeneration_le`: the bound for finitely many generations of
+  a fixed dyadic grid of the line.
+* {forward}`TauCeti.eLpNorm_sum_randomHaarShiftGeneration_le`: the bound for consecutive generations
+  of a random dyadic grid, for every realization of the grid digits.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (dyadic shifts on translated grids of the line).
 -/
 
@@ -56,9 +59,9 @@ namespace TauCeti
 
 namespace unitInterval
 
-/-- Away from the right endpoint, the unit-interval Haar function numbered `2 ^ ℓ + i`,
-`i < 2 ^ ℓ`, is the Haar step translated and dilated to the cell
-`[i / 2 ^ ℓ, (i + 1) / 2 ^ ℓ)`. -/
+/-- Away from the right endpoint, the unit-interval Haar function numbered $`2^{\mathcal{l}} + i`,
+$`i < 2^{\mathcal{l}}`, is the Haar step translated and dilated to the cell
+$`[i / 2^{\mathcal{l}}, (i + 1) / 2^{\mathcal{l}})`. -/
 theorem haarFun_two_pow_add_eq_haarStep {ℓ i : ℕ} (hi : i < 2 ^ ℓ) {t : I}
     (ht : (t : ℝ) < 1) : haarFun (2 ^ ℓ + i) t = haarStep (2 ^ ℓ * t - i) := by
   have e0 : 2 * (2 ^ ℓ + i) = 2 ^ (ℓ + 1) + 2 * i := by ring
@@ -81,8 +84,8 @@ section Generator
 
 variable {d : ℕ} {c : ℕ → ℝ} {k : ℝ → ℝ}
 
-/-- On the cell numbered `2 ^ ℓ + i` of the unit interval, a combination of the Haar steps of
-depth `d` rescaled to that cell is the corresponding Haar block generator, with the
+/-- On the cell numbered $`2^{\mathcal{l}} + i` of the unit interval, a combination of the Haar
+steps of depth {lean}`d` rescaled to that cell is the corresponding Haar block generator, with the
 combination repeated periodically along the descendants. -/
 private theorem eq_haarBlockGenerator
     (hk : ∀ u, k u = ∑ i ∈ Finset.range (2 ^ d), c i * haarStep (2 ^ d * u - i))
@@ -131,9 +134,10 @@ private theorem integral_haarStep_smul_eq_integral_haarFun_smul {ℓ i : ℕ} (h
 
 variable {d : ℕ} {c : ℕ → ℝ} {k : ℝ → ℝ}
 
-/-- On a top cell `[b, b + L)` of the grid, the generation of length `L / 2 ^ ℓ` of a Haar shift
-of depth `d` is, after the affine change of variables to the unit interval, the generation of
-level `ℓ` of the corresponding Haar block shift in the Haar coefficients of the rescaled input. -/
+/-- On a top cell $`[b, b + L)` of the grid, the generation of length $`L / 2^{\mathcal{l}}` of a
+Haar shift of depth {lean}`d` is, after the affine change of variables to the unit interval, the
+generation of level {lean}`ℓ` of the corresponding Haar block shift in the Haar coefficients of the
+rescaled input. -/
 theorem haarShiftGeneration_eq_sum_haarBlockGenerator_smul_haarCoeff
     (hk : ∀ u, k u = ∑ i ∈ Finset.range (2 ^ d), c i * haarStep (2 ^ d * u - i))
     {f : ℝ → X} {b L : ℝ} (hL : 0 < L) (ℓ : ℕ) {t : I} (ht : (t : ℝ) < 1)
@@ -194,12 +198,13 @@ theorem haarShiftGeneration_eq_sum_haarBlockGenerator_smul_haarCoeff
 
 variable [CompleteSpace X] {p : ℝ≥0∞}
 
-/-- **Haar shifts on a fixed dyadic grid of the line.** Let the top cells of the grid be
-`[a + q L, a + (q + 1) L)`, `q : ℤ`. The sum of the first `N` generations, of lengths
-`L / 2 ^ ℓ`, of a Haar shift whose generator is a combination with coefficients of modulus
-at most one of the Haar steps of depth `d` is bounded on Bochner `Lᵖ(ℝ; X)` by the product
-of the lower and upper real-sign randomized martingale constants. The bound is uniform in the
-offset, the scale, the depth and the number of generations. -/
+/-- *Haar shifts on a fixed dyadic grid of the line.* Let the top cells of the grid be
+$`[a + q L, a + (q + 1) L)`, $`q : \mathbb{Z}`. The sum of the first {lean}`N` generations, of
+lengths $`L / 2^{\mathcal{l}}`, of a Haar shift whose generator is a combination with coefficients
+of modulus at most one of the Haar steps of depth {lean}`d` is bounded on Bochner
+$`L^p(\mathbb{R}; X)` by the product of the lower and upper real-sign randomized martingale
+constants. The bound is uniform in the offset, the scale, the depth and the number of generations.
+-/
 theorem eLpNorm_sum_haarShiftGeneration_le
     (hk : ∀ u, k u = ∑ i ∈ Finset.range (2 ^ d), c i * haarStep (2 ^ d * u - i))
     (hc : ∀ i < 2 ^ d, |c i| ≤ 1) {A B : ℝ≥0} (hA : UMD.RandomBound X false p A)
@@ -277,11 +282,11 @@ private theorem randomHaarShiftGeneration_eq_haarShiftGeneration (k : ℝ → �
     field_simp
   rw [randomHaarShiftGeneration_def, hlen, hoff, haarShiftGeneration_add_intCast]
 
-/-- **Haar shifts on random dyadic grids of the line.** For every realization of the grid
-digits and every scale `r > 0`, a finite sum of consecutive generations of a Haar shift whose
-generator is a combination with coefficients of modulus at most one of the Haar steps of
-depth `d` is bounded on Bochner `Lᵖ(ℝ; X)` by the product of the lower and upper real-sign
-randomized martingale constants. -/
+/-- *Haar shifts on random dyadic grids of the line.* For every realization of the grid digits and
+every scale $`r > 0`, a finite sum of consecutive generations of a Haar shift whose generator is a
+combination with coefficients of modulus at most one of the Haar steps of depth {lean}`d` is bounded
+on Bochner $`L^p(\mathbb{R}; X)` by the product of the lower and upper real-sign randomized
+martingale constants. -/
 theorem eLpNorm_sum_randomHaarShiftGeneration_le
     (hk : ∀ u, k u = ∑ i ∈ Finset.range (2 ^ d), c i * haarStep (2 ^ d * u - i))
     (hc : ∀ i < 2 ^ d, |c i| ≤ 1) {A B : ℝ≥0} (hA : UMD.RandomBound X false p A)

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Plancherel
 import TauCeti.Analysis.Fourier.BooleanCube.Convolution
 public import TauCeti.Algebra.BigOperators.Expect
 
+set_option doc.verso true
+
 /-!
 # The Blum–Luby–Rubinfeld linearity test on the Boolean cube
 
@@ -21,7 +23,7 @@ tested function at most as often as the test rejects.
 
 * M. Blum, M. Luby and R. Rubinfeld, *Self-testing/correcting with applications to
   numerical problems*, Journal of Computer and System Sciences 47 (1993), 549–595.
-* R. O'Donnell, *Analysis of Boolean Functions*, Theorem 1.30 and equation (1.10).
+* R. O'Donnell, _Analysis of Boolean Functions_, Theorem 1.30 and equation (1.10).
 -/
 
 public section
@@ -73,7 +75,7 @@ theorem dens_mul_eq_add_eq {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 �
   simp only [NNRat.cast_add, NNRat.cast_one] at he
   linarith [dens_mul_ne_add_eq hf]
 
-/-- **BLR soundness**. Some Walsh character disagrees with a sign-valued function on
+/-- *BLR soundness*. Some Walsh character disagrees with a sign-valued function on
 at most the fraction of pairs rejected by the linearity test. -/
 theorem exists_walsh_dens_ne_le {f : (ι → ZMod 2) → ℝ} (hf : ∀ x, f x = 1 ∨ f x = -1) :
     ∃ S : Finset ι, ({x | f x ≠ walsh S x} : Finset (ι → ZMod 2)).dens ≤

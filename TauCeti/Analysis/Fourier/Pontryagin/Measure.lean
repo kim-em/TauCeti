@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.Pontryagin.DualEval
 public import Mathlib.MeasureTheory.Measure.FiniteMeasure
 
+set_option doc.verso true
+
 /-!
 # Fourier–Stieltjes transform of measures on a Pontryagin dual
 

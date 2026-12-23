@@ -9,41 +9,46 @@ public import Mathlib.Analysis.Fourier.ZMod
 public import Mathlib.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Fourier.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aliasing of equispaced samples
 
-For a function `f : ℝ → ℂ` and `N ≥ 1`, the trapezoidal approximation of the `k`-th Fourier
-coefficient of `f` on `[0, 2π]` from the `N` equispaced samples `f (2πj/N)`, `j < N`, is
-`sampleDFT N f k = N⁻¹ ∑_{j < N} f (2πj/N) w_N^{jk}` with `w_N = exp (-2πi/N)`, written with
-Mathlib's discrete Fourier transform `ZMod.dft`.
+For a function $`f : \mathbb{R} \to \mathbb{C}` and $`N \ge 1`, the trapezoidal approximation of the
+$`k`-th Fourier coefficient of $`f` on $`[0, 2\pi]` from the $`N` equispaced samples $`f(2\pi j/N)`,
+$`j < N`, is $`\operatorname{sampleDFT}(N, f, k) = N^{-1} \sum_{j < N} f(2\pi j/N) w_N^{jk}` with
+$`w_N = \exp(-2\pi i/N)`, written with Mathlib's discrete Fourier transform {name}`ZMod.dft`.
 
-If `f` is continuous on `[0, 2π]` with absolutely summable Fourier coefficients `cₙ`, then
-`sampleDFT N f k` is the sum of the aliases `c_{k + lN}` over `l ∈ ℤ`, and so it differs from
-`c_k` by at most `∑_{l ≠ 0} ‖c_{k + lN}‖`. No periodicity is assumed: such a function is the sum
-of its Fourier series on all of `[0, 2π]`. For band-limited data, with `cₙ = 0` for `2|n| ≥ N`,
-there is no aliasing: `sampleDFT N f k = c_k` for `2|k| < N`.
+If $`f` is continuous on $`[0, 2\pi]` with absolutely summable Fourier coefficients $`c_n`, then
+$`\operatorname{sampleDFT}(N, f, k)` is the sum of the aliases $`c_{k + lN}` over
+$`l \in \mathbb{Z}`, and so it differs from $`c_k` by at most $`\sum_{l \ne 0} \|c_{k + lN}\|`. No
+periodicity is assumed: such a function is the sum of its Fourier series on all of $`[0, 2\pi]`. For
+band-limited data, with $`c_n = 0` for $`2|n| \ge N`, there is no aliasing:
+$`\operatorname{sampleDFT}(N, f, k) = c_k` for $`2|k| < N`.
 
 ## Main definitions
 
-* `TauCeti.sampleDFT N f k`: the trapezoidal value `N⁻¹ ∑_{j < N} f (2πj/N) w_N^{jk}`. It is
-  linear in `f` and `N`-periodic in `k`.
+* {forward}`TauCeti.sampleDFT`: its value at $`N`, $`f` and $`k` is the trapezoidal value
+  $`N^{-1} \sum_{j < N} f(2\pi j/N) w_N^{jk}`. It is linear in $`f` and $`N`-periodic in $`k`.
 
 ## Main results
 
-* `TauCeti.norm_sub_le_tsum_aliases`: the tail estimate shared by sample and translate aliasing.
-* `TauCeti.hasSum_sampleDFT_and_norm_sub_le`: the aliasing formula and its error bound.
-* `TauCeti.sampleDFT_eq_of_band`: no aliasing for band-limited data.
+* {forward}`TauCeti.norm_sub_le_tsum_aliases`: the tail estimate shared by sample and translate
+  aliasing.
+* {forward}`TauCeti.hasSum_sampleDFT_and_norm_sub_le`: the aliasing formula and its error bound.
+* {forward}`TauCeti.sampleDFT_eq_of_band`: no aliasing for band-limited data.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, Birkhäuser, 2018,
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, Birkhäuser, 2018,
   §3.1, Theorem 3.3 and Corollary 3.4, pp. 111–112.
 * C. Canuto, M. Y. Hussaini, A. Quarteroni and T. A. Zang, *Spectral Methods: Fundamentals in
   Single Domains*, Springer, 2006, (2.1.36), p. 50.
-* Adapted from `fourierCoeffOn_aliasing` and its helpers in
-  `NASC/DiscreteFourier/SamplingAndTransforms.lean` of https://github.com/bjbraams/lean-NASC,
-  stated there for periodic `f`.
+* Adapted from the source's aliasing lemma for Fourier coefficients and its helpers in
+  [NASC/DiscreteFourier/SamplingAndTransforms.lean](https://github.com/bjbraams/lean-NASC/blob/main/NASC/DiscreteFourier/SamplingAndTransforms.lean)
+  of https://github.com/bjbraams/lean-NASC, stated there for periodic $`f`.
 -/
 
 public section
@@ -52,12 +57,13 @@ open Complex Real
 
 namespace TauCeti
 
-/-- The **trapezoidal value** `N⁻¹ ∑_{j < N} f (2πj/N) w_N^{jk}`, `w_N = exp (-2πi/N)`, of the
-`k`-th Fourier coefficient of `f` on `[0, 2π]`, written with `ZMod.dft` of the samples. -/
+/-- The *trapezoidal value* $`N^{-1} \sum_{j < N} f(2\pi j/N) w_N^{jk}`, $`w_N = \exp(-2\pi i/N)`,
+of the {lean}`k`-th Fourier coefficient of {lean}`f` on $`[0, 2\pi]`, written with {name}`ZMod.dft`
+of the samples. -/
 noncomputable def sampleDFT (N : ℕ) [NeZero N] (f : ℝ → ℂ) (k : ℤ) : ℂ :=
   (N : ℂ)⁻¹ * ZMod.dft (fun j : ZMod N ↦ f (2 * π * j.val / N)) (k : ZMod N)
 
-/-- The defining formula of `sampleDFT`. -/
+/-- The defining formula of {name}`sampleDFT`. -/
 theorem sampleDFT_def (N : ℕ) [NeZero N] (f : ℝ → ℂ) (k : ℤ) :
     sampleDFT N f k = (N : ℂ)⁻¹ * ZMod.dft (fun j : ZMod N ↦ f (2 * π * j.val / N)) (k : ZMod N) :=
   (rfl)
@@ -83,18 +89,18 @@ theorem sampleDFT_smul (N : ℕ) [NeZero N] (c : ℂ) (f : ℝ → ℂ) (k : ℤ
       c • fun j : ZMod N ↦ f (2 * π * j.val / N) := rfl
   rw [sampleDFT_def, sampleDFT_def, h, map_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm]
 
-/-- The trapezoidal value is `N`-periodic in the frequency. -/
+/-- The trapezoidal value is {lean}`N`-periodic in the frequency. -/
 theorem sampleDFT_add_mul_natCast (N : ℕ) [NeZero N] (f : ℝ → ℂ) (k m : ℤ) :
     sampleDFT N f (k + m * N) = sampleDFT N f k := by
   simp [sampleDFT_def]
 
-/-- With one sample, the trapezoidal value is `f 0` for every `k`. -/
+/-- With one sample, the trapezoidal value is {lean}`f 0` for every {lean}`k`. -/
 @[simp]
 theorem sampleDFT_one (f : ℝ → ℂ) (k : ℤ) : sampleDFT 1 f k = f 0 := by
   rw [sampleDFT_def, ZMod.dft_apply, Fintype.sum_subsingleton _ 0]
   simp
 
-/-- For an alias series whose term norms are `c (k + r * N)`, the distance from its sum to
+/-- For an alias series whose term norms are $`c(k + r \cdot N)`, the distance from its sum to
 its zeroth term is bounded by the sum of the remaining coefficient norms. -/
 theorem norm_sub_le_tsum_aliases {E : Type*} [SeminormedAddCommGroup E] {N : ℕ} [NeZero N]
     (k : ℤ) {c : ℤ → ℝ} (hs : Summable c) {g : ℤ → E} {s : E} (h : HasSum g s)
@@ -106,9 +112,10 @@ theorem norm_sub_le_tsum_aliases {E : Type*} [SeminormedAddCommGroup E] {N : ℕ
   exact (hasSum_ite_sub_hasSum h 0).norm_le_of_bounded ht.hasSum
     (fun r ↦ by split_ifs <;> simp [hnorm])
 
-/-- **Aliasing.** If `f` is continuous on `[0, 2π]` with absolutely summable Fourier coefficients
-`cₙ` on `[0, 2π]`, then the trapezoidal value `sampleDFT N f k` is the sum of the aliases
-`c_{k + lN}` over `l ∈ ℤ`, and its distance to `c_k` is at most `∑_{l ≠ 0} ‖c_{k + lN}‖`. -/
+/-- *Aliasing.* If {lean}`f` is continuous on $`[0, 2\pi]` with absolutely summable Fourier
+coefficients $`c_n` on $`[0, 2\pi]`, then the trapezoidal value {lean}`sampleDFT N f k` is the sum
+of the aliases $`c_{k + lN}` over $`l \in \mathbb{Z}`, and its distance to $`c_k` is at most
+$`\sum_{l \ne 0} \|c_{k + lN}\|`. -/
 theorem hasSum_sampleDFT_and_norm_sub_le {N : ℕ} [NeZero N] (f : ℝ → ℂ)
     (hf : ContinuousOn f (Set.Icc 0 (2 * π)))
     (hs : Summable fun n ↦ ‖AddCircle.fourierCoeffOn Real.two_pi_pos f n‖) (k : ℤ) :
@@ -152,9 +159,9 @@ theorem hasSum_sampleDFT_and_norm_sub_le {N : ℕ} [NeZero N] (f : ℝ → ℂ)
   simpa only [zero_mul, add_zero] using
     norm_sub_le_tsum_aliases (N := N) k hs halias (fun _ ↦ rfl)
 
-/-- **No aliasing for band-limited data.** If `f` is continuous on `[0, 2π]` and its Fourier
-coefficients on `[0, 2π]` vanish for `2|n| ≥ N`, then the trapezoidal value `sampleDFT N f k` is
-the coefficient `c_k` for every `k` with `2|k| < N`. -/
+/-- *No aliasing for band-limited data.* If {lean}`f` is continuous on $`[0, 2\pi]` and its Fourier
+coefficients on $`[0, 2\pi]` vanish for $`2|n| \ge N`, then the trapezoidal value
+{lean}`sampleDFT N f k` is the coefficient $`c_k` for every {lean}`k` with $`2|k| < N`. -/
 theorem sampleDFT_eq_of_band {N : ℕ} [NeZero N] (f : ℝ → ℂ)
     (hf : ContinuousOn f (Set.Icc 0 (2 * π)))
     (hband : ∀ n : ℤ, (N : ℤ) ≤ 2 * |n| → AddCircle.fourierCoeffOn Real.two_pi_pos f n = 0)

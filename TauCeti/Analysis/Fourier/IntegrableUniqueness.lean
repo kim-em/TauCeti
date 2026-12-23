@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Fourier integral on integrable functions
@@ -16,15 +19,16 @@ import TauCeti.Analysis.Fourier.Continuous
 The Fourier integral determines an integrable function almost everywhere. Fourier duality
 reduces this to the uniqueness of a locally integrable function tested against smooth compactly
 supported functions; no pointwise continuity of the input is required. The same holds for the
-inverse Fourier integral, and so the Fourier transform and its inverse are injective on `L¹`.
+inverse Fourier integral, and so the Fourier transform and its inverse are injective on $`L^1`.
 
 ## Main results
 
-* `MeasureTheory.Integrable.ae_eq_of_fourier_eq`,
-  `MeasureTheory.Integrable.ae_eq_of_fourierInv_eq`: integrable functions with the same Fourier
-  transform, or the same inverse Fourier transform, agree almost everywhere.
-* `Real.Lp.fourierTransformCLM_injective`, `Real.Lp.fourierTransformInvCLM_injective`: the Fourier
-  transform and its inverse are injective on `L¹`.
+* {forward}`MeasureTheory.Integrable.ae_eq_of_fourier_eq`,
+  {forward}`MeasureTheory.Integrable.ae_eq_of_fourierInv_eq`: integrable functions with the same
+  Fourier transform, or the same inverse Fourier transform, agree almost everywhere.
+* {forward}`Real.Lp.fourierTransformCLM_injective`,
+  {forward}`Real.Lp.fourierTransformInvCLM_injective`: the Fourier transform and its inverse are
+  injective on $`L^1`.
 -/
 
 public section
@@ -75,15 +79,15 @@ namespace Real.Lp
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- The Fourier transform is injective on `L¹`. -/
+/-- The Fourier transform is injective on $`L^1`. -/
 theorem fourierTransformCLM_injective : Function.Injective (Lp.fourierTransformCLM V E) := by
   intro f g h
   refine Lp.ext ((L1.integrable_coeFn f).ae_eq_of_fourier_eq (L1.integrable_coeFn g) ?_)
   ext ξ
   simpa using DFunLike.congr_fun h ξ
 
-/-- The inverse Fourier transform is injective on `L¹`: a function in the inverse Fourier image
-of `L¹` has a unique integrable datum. -/
+/-- The inverse Fourier transform is injective on $`L^1`: a function in the inverse Fourier image
+of $`L^1` has a unique integrable datum. -/
 theorem fourierTransformInvCLM_injective : Function.Injective (Lp.fourierTransformInvCLM V E) := by
   intro f g h
   refine Lp.ext ((L1.integrable_coeFn f).ae_eq_of_fourierInv_eq (L1.integrable_coeFn g) ?_)

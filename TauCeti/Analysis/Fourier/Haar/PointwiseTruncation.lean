@@ -11,20 +11,22 @@ import TauCeti.Analysis.Convolution.BroadDilation
 import TauCeti.Analysis.Convolution.LebesguePoint
 import TauCeti.MeasureTheory.Covering.DensityTheorem
 
+set_option doc.verso true
+
 /-!
 # Pointwise Petermichl cutoff errors
 
 The integrable error in replacing a continuous Petermichl scale average by a sharp spatial
 Hilbert cutoff vanishes after convolution at both ends of the scale range. At the small end,
 its zero integral gives convergence at every Lebesgue point of the input. At the large end,
-boundedness and compact support give convergence at every spatial point for `Lᵖ` inputs,
-`1 ≤ p < ∞`. Consequently the continuous scale averages and `-1/8` times the spatial
-truncations with kernel `1/t` have the same pointwise limit, whenever either limit exists,
+boundedness and compact support give convergence at every spatial point for $`L^p` inputs,
+$`1 \le p < \infty`. Consequently the continuous scale averages and $`-1/8` times the spatial
+truncations with kernel $`1/t` have the same pointwise limit, whenever either limit exists,
 with the two cutoffs varying independently.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (truncation errors in Petermichl's representation).
 -/
 
@@ -51,7 +53,7 @@ theorem tendsto_convolution_petermichlTruncationError_nhdsGT_zero {x : ℝ}
       hasCompactSupport_petermichlTruncationError (.of_forall norm_petermichlTruncationError_le)
       hf hv
 
-/-- The large-scale cutoff error vanishes at every point for finite-exponent `Lᵖ` inputs. -/
+/-- The large-scale cutoff error vanishes at every point for finite-exponent $`L^p` inputs. -/
 theorem tendsto_convolution_petermichlTruncationError_atTop (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     (hf : MemLp f p volume) (x : ℝ) :
     Tendsto (fun r : ℝ ↦
@@ -106,7 +108,7 @@ theorem tendsto_convolution_integral_dilate_petermichlCorrelation_add
   exact (integral_sub (integrable_dilate_error_smul hp hf hab.1.ne' x)
     (integrable_dilate_error_smul hp hf hab.2.ne' x)).symm
 
-/-- For every finite-exponent Bochner `Lᵖ` input, the convolved continuous and spatial cutoff
+/-- For every finite-exponent Bochner $`L^p` input, the convolved continuous and spatial cutoff
 errors vanish almost everywhere as the two cutoffs tend independently to their endpoints. -/
 theorem ae_tendsto_convolution_integral_dilate_petermichlCorrelation_add
     (hp : 1 ≤ p) (hp_top : p ≠ ∞) (hf : MemLp f p volume) :

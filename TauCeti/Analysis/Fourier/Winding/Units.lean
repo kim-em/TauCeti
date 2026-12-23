@@ -10,41 +10,48 @@ public import Mathlib.Topology.ContinuousMap.Units
 public import TauCeti.Analysis.Fourier.Winding
 import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Topology.ContinuousMap.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The winding number on the units of `C(AddCircle T, ℂ)`
+# The winding number on the units of {forward_lean}`C(AddCircle (T : ℝ), ℂ)`
 
-A unit of the ring `C(AddCircle T, ℂ)` of continuous complex functions on the circle is a
-nowhere-zero function, so it has a winding number about the origin. The winding number of a
-product is the sum of the winding numbers, so this is a group homomorphism
-`ContinuousMap.windingNumberHom T : C(AddCircle T, ℂ)ˣ →* Multiplicative ℤ`. For `0 < T` it is
-onto, since the Fourier monomial `fourier k` winds `k` times around the origin.
+A unit of the ring {forward_lean}`C(AddCircle (T : ℝ), ℂ)` of continuous complex functions on the
+circle is a nowhere-zero function, so it has a winding number about the origin. The winding number
+of a product is the sum of the winding numbers, so this is a group homomorphism
+{forward_lean}`(ContinuousMap.windingNumberHom T : C(AddCircle T, ℂ)ˣ →* Multiplicative ℤ)`. For
+$`0 < T` it is onto, since the Fourier monomial {forward_lean}`fourier k` winds $`k` times around
+the origin.
 
-For `0 < T` the winding number also classifies the connected components of the unit group, whose
+For $`0 < T` the winding number also classifies the connected components of the unit group, whose
 topology is that of uniform convergence: the identity component is exactly the kernel of
-`windingNumberHom T`. A unit uniformly close to `1` keeps the winding number `0` of `1`, by the
-dog-on-a-leash principle `ContinuousMap.windingNumber_eq_of_norm_sub_lt`, so the kernel is a
-subgroup that is a neighbourhood of `1` and hence contains the identity component. Conversely a
-unit of winding number zero has a continuous logarithm `g`
-(`ContinuousMap.windingNumber_eq_zero_iff_exists_exp`), and `s ↦ exp (s g)` joins it to `1`
-through units (`ContinuousMap.mem_connectedComponentOfOne_of_exp`).
+{forward_lean (ns := ContinuousMap)}`windingNumberHom T`. A unit uniformly close to $`1` keeps the
+winding number $`0` of $`1`, by the dog-on-a-leash principle
+{name}`ContinuousMap.windingNumber_eq_of_norm_sub_lt`, so the kernel is a subgroup that is a
+neighbourhood of $`1` and hence contains the identity component. Conversely a unit of winding number
+zero has a continuous logarithm $`g` ({name}`ContinuousMap.windingNumber_eq_zero_iff_exists_exp`),
+and $`s \mapsto \exp(s g)` joins it to $`1` through units
+({name}`ContinuousMap.mem_connectedComponentOfOne_of_exp`).
 
 Composed with the determinant, this invariant detects nontrivial components of the stable general
-linear group over `C(AddCircle T, ℂ)`.
+linear group over {forward_lean}`C(AddCircle (T : ℝ), ℂ)`.
 
 ## Main definitions
 
-* `ContinuousMap.windingNumberHom`: the winding number of a unit of `C(AddCircle T, ℂ)`, as a
-  homomorphism to `Multiplicative ℤ`.
+* {forward}`ContinuousMap.windingNumberHom`: the winding number of a unit of
+  {forward_lean}`C(AddCircle (T : ℝ), ℂ)`, as a homomorphism to {lean}`Multiplicative ℤ`.
 
 ## Main results
 
-* `ContinuousMap.windingNumberHom_of_coe_eq_fourier`: a unit equal to `fourier k` has winding
-  number `k`, so `windingNumberHom T` is surjective (`ContinuousMap.windingNumberHom_surjective`).
-* `ContinuousMap.ker_windingNumberHom`: the kernel of the winding number is the identity component
-  of the unit group.
-* `ContinuousMap.windingNumberHom_eq_one_iff_exists_exp`: a unit has winding number zero exactly
-  when it is the exponential of a continuous function.
+* {forward}`ContinuousMap.windingNumberHom_of_coe_eq_fourier`: a unit equal to
+  {forward_lean}`fourier k` has winding number $`k`, so
+  {forward_lean (ns := ContinuousMap)}`windingNumberHom T` is surjective
+  ({forward}`ContinuousMap.windingNumberHom_surjective`).
+* {forward}`ContinuousMap.ker_windingNumberHom`: the kernel of the winding number is the identity
+  component of the unit group.
+* {forward}`ContinuousMap.windingNumberHom_eq_one_iff_exists_exp`: a unit has winding number zero
+  exactly when it is the exponential of a continuous function.
 -/
 
 public section
@@ -57,8 +64,8 @@ namespace ContinuousMap
 
 variable (T : ℝ)
 
-/-- The **winding number** of a unit of `C(AddCircle T, ℂ)`, a nowhere-zero function, as a
-homomorphism to `Multiplicative ℤ`: the winding number of a product is the sum of the winding
+/-- The *winding number* of a unit of {lean}`C(AddCircle T, ℂ)`, a nowhere-zero function, as a
+homomorphism to {lean}`Multiplicative ℤ`: the winding number of a product is the sum of the winding
 numbers. -/
 def windingNumberHom : C(AddCircle T, ℂ)ˣ →* Multiplicative ℤ where
   toFun u :=
@@ -73,23 +80,23 @@ def windingNumberHom : C(AddCircle T, ℂ)ˣ →* Multiplicative ℤ where
 
 variable {T}
 
-/-- The value of `ContinuousMap.windingNumberHom` is the winding number of the underlying
+/-- The value of {name}`ContinuousMap.windingNumberHom` is the winding number of the underlying
 function. -/
 theorem windingNumberHom_apply (u : C(AddCircle T, ℂ)ˣ) :
     windingNumberHom T u =
       .ofAdd ((u : C(AddCircle T, ℂ)).windingNumber ((isUnit_iff_forall_ne_zero _).1 u.isUnit)) :=
   (rfl)
 
-/-- A unit of `C(AddCircle T, ℂ)` equal to the Fourier monomial `fourier k` has winding
-number `k`. -/
+/-- A unit of {lean}`C(AddCircle T, ℂ)` equal to the Fourier monomial {lean}`AddCircle.fourier k`
+has winding number {lean}`k`. -/
 theorem windingNumberHom_of_coe_eq_fourier [Fact (0 < T)] {u : C(AddCircle T, ℂ)ˣ} {k : ℤ}
     (hu : (u : C(AddCircle T, ℂ)) = AddCircle.fourier k) : windingNumberHom T u = .ofAdd k := by
   rw [windingNumberHom_apply, ← windingNumber_fourier (T := T) k]
   exact congrArg _ (windingNumber_congr _ _ fun x ↦ by rw [hu])
 
 variable (T) in
-/-- Every integer is the winding number of a unit of `C(AddCircle T, ℂ)`, namely of the Fourier
-monomial `fourier k`. -/
+/-- Every integer is the winding number of a unit of {lean}`C(AddCircle T, ℂ)`, namely of the
+Fourier monomial {forward_lean}`fourier k`. -/
 theorem windingNumberHom_surjective [Fact (0 < T)] :
     Function.Surjective (windingNumberHom T) := fun k ↦
   have hk : IsUnit (AddCircle.fourier (T := T) k.toAdd) :=
@@ -99,8 +106,8 @@ theorem windingNumberHom_surjective [Fact (0 < T)] :
 variable [Fact (0 < T)]
 
 variable (T) in
-/-- Units of `C(AddCircle T, ℂ)` uniformly close to `1` have winding number zero: the kernel of
-the winding number is a neighbourhood of `1` in the unit group. -/
+/-- Units of {lean}`C(AddCircle T, ℂ)` uniformly close to $`1` have winding number zero: the kernel
+of the winding number is a neighbourhood of $`1` in the unit group. -/
 private theorem ker_windingNumberHom_mem_nhds_one :
     ((windingNumberHom T).ker : Set C(AddCircle T, ℂ)ˣ) ∈ 𝓝 1 := by
   -- The units at uniform distance less than `1` from `1` form an open neighbourhood of `1`.
@@ -112,8 +119,8 @@ private theorem ker_windingNumberHom_mem_nhds_one :
     fun x ↦ ?_).trans windingNumber_one)
   simpa using (norm_coe_le_norm ((u : C(AddCircle T, ℂ)) - 1) x).trans_lt hu
 
-/-- A unit of `C(AddCircle T, ℂ)` has winding number zero exactly when it is the exponential of a
-continuous function. -/
+/-- A unit of {lean}`C(AddCircle T, ℂ)` has winding number zero exactly when it is the exponential
+of a continuous function. -/
 theorem windingNumberHom_eq_one_iff_exists_exp (u : C(AddCircle T, ℂ)ˣ) :
     windingNumberHom T u = 1 ↔
       ∃ g : C(AddCircle T, ℂ), ∀ x, (u : C(AddCircle T, ℂ)) x = Complex.exp (g x) := by
@@ -121,7 +128,7 @@ theorem windingNumberHom_eq_one_iff_exists_exp (u : C(AddCircle T, ℂ)ˣ) :
   exact windingNumber_eq_zero_iff_exists_exp _ _
 
 variable (T) in
-/-- **The winding number classifies the components of the units of `C(AddCircle T, ℂ)`**: the
+/-- *The winding number classifies the components of the units of {lean}`C(AddCircle T, ℂ)`*: the
 kernel of the winding number is the identity component of the unit group. -/
 theorem ker_windingNumberHom :
     (windingNumberHom T).ker = Subgroup.connectedComponentOfOne C(AddCircle T, ℂ)ˣ := by

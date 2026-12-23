@@ -12,12 +12,14 @@ import TauCeti.Analysis.Fourier.Multiplier.Homogeneous
 import TauCeti.Analysis.Fourier.Multiplier.LinearChangeOfVariables
 import TauCeti.Analysis.Fourier.Torus.TrigonometricSeries
 
+set_option doc.verso true
+
 /-!
 # Equality of line and circle Hilbert bounds
 
 The line Hilbert multiplier, the periodic Hilbert transform on all trigonometric
 polynomials, and its restriction to mean-zero polynomials have the same admissible
-constants for `1 < p < ∞`. Consequently any bounded periodic Hilbert realization has
+constants for $`1 < p < \infty`. Consequently any bounded periodic Hilbert realization has
 operator norm equal to the extended line multiplier norm. No UMD, reflexivity or
 separability assumption is needed on the complex Banach fibre.
 
@@ -26,8 +28,8 @@ symbol off the origin, which allows homogeneous transference despite the jump at
 
 ## References
 
-* K. de Leeuw, *On Lᵖ multipliers*, Ann. of Math. (2) 81 (1965), 364–379.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* K. de Leeuw, _On Lᵖ multipliers_, Ann. of Math. (2) 81 (1965), 364–379.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2 and 5.7.
 -/
 

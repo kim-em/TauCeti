@@ -28,42 +28,48 @@ set_option doc.verso true
 Let $`E` be a finite-dimensional real inner product space and $`D` a differential operator of order
 at most $`m` on the smooth functions on $`E`, in Grothendieck's sense of iterated commutators with
 multiplication operators ({name}`TauCeti.differentialOperators`). For a distribution $`S` on an open
-set $`\Omega \subseteq E`, the functional `φ ↦ S (D φ)` on test functions on $`\Omega` is again a
-distribution, and it is microlocally smooth wherever $`S` is
+set $`\Omega \subseteq E`, the functional $`\varphi \mapsto S(D(\varphi))` on test functions on
+$`\Omega` is again a distribution, and it is microlocally smooth wherever $`S` is
 ({forward}`Distribution.exists_forall_apply_eq_and_isMicrolocallySmoothAt_of_mem_differentialOperators`).
 It costs at most $`m` orders of Sobolev regularity: it is microlocally $`H^{s - m}` wherever $`S` is
-microlocally $`H^s`, so that `WF_(s - m)(S ∘ D) ⊆ WF_s(S)`, and $`H^{s - m}` near every point near
-which $`S` is $`H^s`
+microlocally $`H^s`, so that
+$`\operatorname{WF}_{s - m}(S \circ D) \subseteq \operatorname{WF}_s(S)`, and $`H^{s - m}` near
+every point near which $`S` is $`H^s`
 ({forward}`Distribution.exists_forall_apply_eq_and_isMicrolocallySobolevAt_of_mem_differentialOperators`).
-In coordinates `D = ∑_{|α| ≤ m} c_α ∂^α`
-({name}`Module.Basis.eq_coordinateOperator_coordinateCoeff`), so `φ ↦ S (D φ)` is built from $`S` by
-multiplications by the smooth coefficients $`c_{\alpha}`, which enlarge neither wave front sets nor
-$`H^s` wave front sets, and differentiations, which do not enlarge wave front sets and cost one
-order of Sobolev regularity each.
+In coordinates $`D = \sum_{|\alpha| \le m} c_{\alpha} \partial^{\alpha}`
+({name}`Module.Basis.eq_coordinateOperator_coordinateCoeff`), so $`\varphi \mapsto S(D(\varphi))` is
+built from $`S` by multiplications by the smooth coefficients $`c_{\alpha}`, which enlarge neither
+wave front sets nor $`H^s` wave front sets, and differentiations, which do not enlarge wave front
+sets and cost one order of Sobolev regularity each.
 
-Conversely, $`S` is as regular as `φ ↦ S (D φ)` at the covectors where $`D` is elliptic. If the
-principal symbol `σ(D)(x, ⟪ξ, ·⟫)` ({name}`TauCeti.smoothPrincipalSymbol`, defined by iterated
-commutators) does not vanish and `φ ↦ S (D φ)` is microlocally smooth at $`(x, \xi)`, then so is
-$`S` ({forward}`Distribution.IsMicrolocallySmoothAt.of_mem_differentialOperators`), and
-`WF(S) ⊆ WF(φ ↦ S (D φ)) ∪ Char(D)`
+Conversely, $`S` is as regular as $`\varphi \mapsto S(D(\varphi))` at the covectors where $`D` is
+elliptic. If the principal symbol $`\sigma(D)(x, \langle \xi, \cdot \rangle)`
+({name}`TauCeti.smoothPrincipalSymbol`, defined by iterated commutators) does not vanish and
+$`\varphi \mapsto S(D(\varphi))` is microlocally smooth at $`(x, \xi)`, then so is $`S`
+({forward}`Distribution.IsMicrolocallySmoothAt.of_mem_differentialOperators`), and
+$`\operatorname{WF}(S) \subseteq \operatorname{WF}(\varphi \mapsto S(D(\varphi))) \cup \operatorname{Char}(D)`
 ({forward}`Distribution.waveFrontSet_subset_waveFrontSet_union_of_mem_differentialOperators`). The
-functional `φ ↦ S (D φ)` is $`D^t S` for the formal transpose $`D^t` of $`D`, which is again a
-differential operator of order at most $`m`
+functional $`\varphi \mapsto S(D(\varphi))` is $`D^t S` for the formal transpose $`D^t` of $`D`,
+which is again a differential operator of order at most $`m`
 ({name}`LinearMap.exists_isFormalTranspose_of_mem_differentialOperators`) with principal symbol
 $`(-1)^m \sigma(D)` ({name}`LinearMap.IsFormalTranspose.smoothPrincipalSymbol_eq`). Writing
-`Dᵗ = ∑_{|α| ≤ m} d_α ∂^α` in coordinates, the formal transpose of this expression is
-`φ ↦ ∑_{|α| ≤ m} (-1) ^ |α| ∂^α (d_α φ)` ({name}`LinearMap.isFormalTranspose_coordinateOperator`),
-which is $`D` by uniqueness of formal transposes. So `φ ↦ S (D φ)` is the distribution
-`∑_{|α| ≤ m} d_α ∂^α S`, with principal symbol $`(-1)^m \sigma(D)`
+$`D^t = \sum_{|\alpha| \le m} d_{\alpha} \partial^{\alpha}` in coordinates, the formal transpose of
+this expression is
+$`\varphi \mapsto \sum_{|\alpha| \le m} (-1)^{|\alpha|} \partial^{\alpha}(d_{\alpha} \varphi)`
+({name}`LinearMap.isFormalTranspose_coordinateOperator`), which is $`D` by uniqueness of formal
+transposes. So $`\varphi \mapsto S(D(\varphi))` is the distribution
+$`\sum_{|\alpha| \le m} d_{\alpha} \partial^{\alpha} S`, with principal symbol $`(-1)^m \sigma(D)`
 ({forward}`Distribution.exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_mem_differentialOperators`),
 to which microlocal elliptic regularity for operators with smooth coefficients applies
 ({name}`Distribution.IsMicrolocallySmoothAt.of_sum_smul_smulLeftCLM_iteratedLineDerivOp`).
 
-The same holds for square systems: if `R j` is the transpose `φ ↦ ∑ i, S i (D i j φ)` of
-distributions `S i` by differential operators `D i j`, the matrix of principal symbols
-`σ(D i j)(x, ⟪ξ, ·⟫)` is invertible and every `R j` is microlocally smooth at $`(x, \xi)`, then so
-is every `S i` ({forward}`Distribution.IsMicrolocallySmoothAt.of_forall_mem_differentialOperators`).
-In local frames, a differential operator between vector bundles is such a system.
+The same holds for square systems: if $`R(j)` is the transpose
+$`\varphi \mapsto \sum_{i} S(i)(D(i, j)(\varphi))` of distributions $`S(i)` by differential
+operators $`D(i, j)`, the matrix of principal symbols
+$`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible and every $`R(j)` is microlocally
+smooth at $`(x, \xi)`, then so is every $`S(i)`
+({forward}`Distribution.IsMicrolocallySmoothAt.of_forall_mem_differentialOperators`). In local
+frames, a differential operator between vector bundles is such a system.
 
 ## Main results
 
@@ -76,8 +82,8 @@ In local frames, a differential operator between vector bundles is such a system
 * {forward}`Distribution.eq_of_forall_apply_eq_of_mem_differentialOperators`: this transpose is
   unique.
 * {forward}`Distribution.exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_mem_differentialOperators`:
-  this action in coordinates, as an operator `∑ i, g i ∂^(v i)` with smooth coefficients whose
-  principal symbol is $`(-1)^m \sigma(D)`.
+  this action in coordinates, as an operator $`\sum_{i} g(i) \partial^{v(i)}` with smooth
+  coefficients whose principal symbol is $`(-1)^m \sigma(D)`.
 * {forward}`Distribution.IsMicrolocallySmoothAt.of_mem_differentialOperators`,
   {forward}`Distribution.waveFrontSet_subset_waveFrontSet_union_of_mem_differentialOperators`:
   microlocal elliptic regularity for this action.
@@ -110,9 +116,9 @@ section Transpose
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
 /-- The operator {lean}`D` on $`C^{\infty}(E)` does not enlarge supports and acts on the
-distributions on {lean}`Ω` by transposition: every $`S` has a transpose $`R` with `R φ = S (D φ)`
-for every test function $`\varphi`, microlocally smooth wherever $`S` is and microlocally
-$`H^{s - k}` wherever $`S` is microlocally $`H^s`. -/
+distributions on {lean}`Ω` by transposition: every $`S` has a transpose $`R` with
+$`R(\varphi) = S(D(\varphi))` for every test function $`\varphi`, microlocally smooth wherever $`S`
+is and microlocally $`H^{s - k}` wherever $`S` is microlocally $`H^s`. -/
 private def HasMicrolocalTranspose (Ω : Opens E)
     (D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯) (k : ℕ) : Prop :=
   (∀ f, tsupport (D f) ⊆ tsupport f) ∧
@@ -237,9 +243,10 @@ private theorem hasMicrolocalTranspose_of_mem_differentialOperators
 /-- *Differential operators shift Sobolev regularity by their order.* Let {lean}`D` be a
 differential operator of order at most {lean}`m` on the smooth functions on {lean}`E`, in
 Grothendieck's sense of iterated commutators with multiplication operators. For every distribution
-{lean}`S` on an open set {lean}`Ω`, the functional `φ ↦ S (D φ)` on test functions on {lean}`Ω` is a
-distribution $`R`, which is microlocally $`H^{s - m}` at every point and direction at which
-{lean}`S` is microlocally $`H^s`, and $`H^{s - m}` near every point near which {lean}`S` is $`H^s`.
+{lean}`S` on an open set {lean}`Ω`, the functional $`\varphi \mapsto S(D(\varphi))` on test
+functions on {lean}`Ω` is a distribution $`R`, which is microlocally $`H^{s - m}` at every point and
+direction at which {lean}`S` is microlocally $`H^s`, and $`H^{s - m}` near every point near which
+{lean}`S` is $`H^s`.
 -/
 theorem exists_forall_apply_eq_and_isMicrolocallySobolevAt_of_mem_differentialOperators
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
@@ -263,9 +270,9 @@ variable [FiniteDimensional ℝ E]
 /-- *Differential operators act on distributions without enlarging wave front sets.* Let {lean}`D`
 be a differential operator of order at most {lean}`m` on the smooth functions on {lean}`E`, in
 Grothendieck's sense of iterated commutators with multiplication operators. For every distribution
-{lean}`S` on an open set {lean}`Ω`, the functional `φ ↦ S (D φ)` on test functions on {lean}`Ω` is a
-distribution $`R`, and $`R` is microlocally smooth at every point and direction at which {lean}`S`
-is. -/
+{lean}`S` on an open set {lean}`Ω`, the functional $`\varphi \mapsto S(D(\varphi))` on test
+functions on {lean}`Ω` is a distribution $`R`, and $`R` is microlocally smooth at every point and
+direction at which {lean}`S` is. -/
 theorem exists_forall_apply_eq_and_isMicrolocallySmoothAt_of_mem_differentialOperators
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -293,7 +300,7 @@ theorem _root_.TestFunction.exists_coe_eq_apply_of_mem_differentialOperators
 
 /-- *Uniqueness of transposes by differential operators.* For a differential operator {lean}`D` on
 $`C^{\infty}(E)` and a distribution {lean}`T` on {lean}`Ω`, there is at most one distribution $`P`
-on {lean}`Ω` with `P φ = T (D φ)` for every test function $`\varphi`. -/
+on {lean}`Ω` with $`P(\varphi) = T(D(\varphi))` for every test function $`\varphi`. -/
 theorem eq_of_forall_apply_eq_of_mem_differentialOperators
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -309,14 +316,16 @@ theorem eq_of_forall_apply_eq_of_mem_differentialOperators
 
 /-! ### Microlocal elliptic regularity -/
 
-/-- The multi-indices `α : Fin n → ℕ` of order $`|\alpha| \le m`, each tagged with its order. -/
+/-- The multi-indices $`\alpha : \operatorname{Fin}(n) \to \mathbb{N}` of order $`|\alpha| \le m`,
+each tagged with its order. -/
 private def multiIndicesLE (n m : ℕ) : Finset (Σ _ : ℕ, Fin n → ℕ) :=
   (Finset.range (m + 1)).sigma fun k ↦ Finset.piAntidiag Finset.univ k
 
 omit [FiniteDimensional ℝ E] in
 /-- The transpose of a distribution {lean}`S` by the operator
-`φ ↦ ∑_{|α| ≤ m} (-1) ^ |α| ∂^α (d_α φ)`, for smooth coefficients $`d_{\alpha}` and derivatives
-`∂^α` along directions {lean}`b`, is the distribution `∑_{|α| ≤ m} d_α ∂^α S`: the derivatives of
+$`\varphi \mapsto \sum_{|\alpha| \le m} (-1)^{|\alpha|} \partial^{\alpha}(d_{\alpha} \varphi)`, for
+smooth coefficients $`d_{\alpha}` and derivatives $`\partial^{\alpha}` along directions {lean}`b`,
+is the distribution $`\sum_{|\alpha| \le m} d_{\alpha} \partial^{\alpha} S`: the derivatives of
 {lean}`S` are taken along the reversed word of directions of each multi-index, which gives the same
 distribution as the derivatives commute. -/
 private theorem exists_apply_eq_sum_smulLeftCLM_iteratedLineDerivOp {n : ℕ} (b : Fin n → E)
@@ -350,9 +359,10 @@ private theorem exists_apply_eq_sum_smulLeftCLM_iteratedLineDerivOp {n : ℕ} (b
       Function.comp_id]
 
 omit [FiniteDimensional ℝ E] in
-/-- The principal symbol of order {lean}`m` of `∑_{|α| ≤ m} d_α ∂^α`, with derivatives along the
-reversed words of the multi-indices in the directions of a basis {lean}`b`, is
-`ξ ↦ ∑_{|α| = m} d_α(x) ∏ᵢ ⟪ξ, bᵢ⟫ ^ αᵢ`. -/
+/-- The principal symbol of order {lean}`m` of
+$`\sum_{|\alpha| \le m} d_{\alpha} \partial^{\alpha}`, with derivatives along the reversed words of
+the multi-indices in the directions of a basis {lean}`b`, is
+$`\xi \mapsto \sum_{|\alpha| = m} d_{\alpha}(x) \prod_i \langle \xi, b_i \rangle^{\alpha_i}`. -/
 private theorem principalSymbol_multiIndexWord {n : ℕ} (b : Fin n → E) (m : ℕ)
     (d : (Fin n → ℕ) → C^∞⟮𝓘(ℝ, E), E; ℝ⟯) (x ξ : E) :
     TauCeti.principalSymbol (multiIndicesLE n m) (fun i y ↦ 1 * (d i.2 y : ℂ))
@@ -374,12 +384,13 @@ private theorem principalSymbol_multiIndexWord {n : ℕ} (b : Fin n → E) (m : 
 
 /-- *A differential operator acting on distributions, in coordinates.* Let {lean}`D` be a
 differential operator of order at most {lean}`m` on the smooth functions on {lean}`E`, in
-Grothendieck's sense. There is an expression `∑ i ∈ t, g i ∂^(v i)`, with smooth real coefficients
-`g i` and words of directions `v i` of lengths $`k i \le m`, such that for every distribution $`S`
-on an open set $`\Omega`, the transpose `R : φ ↦ S (D φ)` is the distribution
-`∑ i ∈ t, g i ∂^(v i) S`, and the principal symbol of order {lean}`m` of this expression is
-$`(-1)^m` times that of {lean}`D`. This turns statements about operators `∑ i ∈ t, c i g i ∂^(v i)`
-into statements about the transposes of differential operators. -/
+Grothendieck's sense. There is an expression $`\sum_{i \in t} g(i) \partial^{v(i)}`, with smooth
+real coefficients $`g(i)` and words of directions $`v(i)` of lengths $`k i \le m`, such that for
+every distribution $`S` on an open set $`\Omega`, the transpose $`R : \varphi \mapsto S(D(\varphi))`
+is the distribution $`\sum_{i \in t} g(i) \partial^{v(i)} S`, and the principal symbol of order
+{lean}`m` of this expression is $`(-1)^m` times that of {lean}`D`. This turns statements about
+operators $`\sum_{i \in t} c(i) g(i) \partial^{v(i)}` into statements about the transposes of
+differential operators. -/
 theorem exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_mem_differentialOperators
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -422,12 +433,12 @@ theorem exists_eq_sum_smul_smulLeftCLM_iteratedLineDerivOp_of_mem_differentialOp
     rw [hR φ ψ _ rfl (hDG ▸ hψ), hSψ]
 
 /-- *Microlocal elliptic regularity for systems of differential operators on $`C^{\infty}(E)`*
-(Hörmander I, Theorem 8.3.1). Let `D i j`, for `i j` in a finite type {lean}`ι`, be differential
-operators of order at most {lean}`m` on the smooth functions on {lean}`E`, in Grothendieck's sense,
-and let {lean}`ξ` be noncharacteristic for the system at {lean}`x`: the matrix of the principal
-symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is invertible. If `R j` is the transpose `φ ↦ ∑ i, S i (D i j φ)` of
-distributions {lean}`S i` on {lean}`Ω`, and every `R j` is microlocally smooth at $`(x, \xi)`, then
-so is every {lean}`S i`. -/
+(Hörmander I, Theorem 8.3.1). Let $`D(i, j)`, for $`i, j` in a finite type {lean}`ι`, be
+differential operators of order at most {lean}`m` on the smooth functions on {lean}`E`, in
+Grothendieck's sense, and let {lean}`ξ` be noncharacteristic for the system at {lean}`x`: the matrix
+of the principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is invertible. If $`R(j)`
+is the transpose $`\varphi \mapsto \sum_{i} S(i)(D(i, j)(\varphi))` of distributions {lean}`S i` on
+{lean}`Ω`, and every $`R(j)` is microlocally smooth at $`(x, \xi)`, then so is every {lean}`S i`. -/
 theorem IsMicrolocallySmoothAt.of_forall_mem_differentialOperators {ι : Type*} [Fintype ι]
     [DecidableEq ι] {D : ι → ι → C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
     (hD : ∀ i j, D i j ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -485,10 +496,11 @@ theorem IsMicrolocallySmoothAt.of_forall_mem_differentialOperators {ι : Type*} 
   exact Matrix.det_ne_zero_of_forall_eq_mul_ofReal (pow_ne_zero _ (by norm_num)) hσ hξ
 
 /-- *Microlocal elliptic regularity for systems of differential operators on $`C^{\infty}(E)`*: if
-`R j` is the transpose `φ ↦ ∑ i, S i (D i j φ)` of distributions {lean}`S i` on {lean}`Ω` by
-differential operators `D i j` of order at most {lean}`m`, then `WF(S i) ⊆ (⋃ j, WF(R j)) ∪ Char(D)`
-for every {lean}`i`, where `Char(D)` is the set of $`(x, \xi)` at which the matrix of the principal
-symbols `σ(D i j)(x, ⟪ξ, ·⟫)` is not invertible. -/
+$`R(j)` is the transpose $`\varphi \mapsto \sum_{i} S(i)(D(i, j)(\varphi))` of distributions
+{lean}`S i` on {lean}`Ω` by differential operators $`D(i, j)` of order at most {lean}`m`, then
+$`\operatorname{WF}(S(i)) \subseteq \left(\bigcup_j \operatorname{WF}(R(j))\right) \cup \operatorname{Char}(D)`
+for every {lean}`i`, where $`\operatorname{Char}(D)` is the set of $`(x, \xi)` at which the matrix
+of the principal symbols $`\sigma(D(i, j))(x, \langle \xi, \cdot \rangle)` is not invertible. -/
 theorem waveFrontSet_subset_iUnion_waveFrontSet_union_of_forall_mem_differentialOperators
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     {D : ι → ι → C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
@@ -512,10 +524,10 @@ theorem waveFrontSet_subset_iUnion_waveFrontSet_union_of_forall_mem_differential
 /-- *Microlocal elliptic regularity for differential operators on $`C^{\infty}(E)`* (Hörmander I,
 Theorem 8.3.1). Let {lean}`D` be a differential operator of order at most {lean}`m` on the smooth
 functions on {lean}`E`, in Grothendieck's sense, and let {lean}`ξ` be noncharacteristic for
-{lean}`D` at {lean}`x`: its principal symbol `σ(D)(x, ⟪ξ, ·⟫)` does not vanish. If {lean}`R` is the
-transpose `φ ↦ S (D φ)` of a distribution {lean}`S` on {lean}`Ω`, and {lean}`R` is microlocally
-smooth at $`(x, \xi)`, then so is {lean}`S`. This is the system
-{name}`IsMicrolocallySmoothAt.of_forall_mem_differentialOperators` with one component. -/
+{lean}`D` at {lean}`x`: its principal symbol $`\sigma(D)(x, \langle \xi, \cdot \rangle)` does not
+vanish. If {lean}`R` is the transpose $`\varphi \mapsto S(D(\varphi))` of a distribution {lean}`S`
+on {lean}`Ω`, and {lean}`R` is microlocally smooth at $`(x, \xi)`, then so is {lean}`S`. This is the
+system {name}`IsMicrolocallySmoothAt.of_forall_mem_differentialOperators` with one component. -/
 theorem IsMicrolocallySmoothAt.of_mem_differentialOperators
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯
@@ -531,9 +543,11 @@ theorem IsMicrolocallySmoothAt.of_mem_differentialOperators
     (fun _ ↦ h) ()
 
 /-- *Microlocal elliptic regularity for differential operators on $`C^{\infty}(E)`*: if {lean}`R` is
-the transpose `φ ↦ S (D φ)` of a distribution {lean}`S` on {lean}`Ω` by a differential operator
-{lean}`D` of order at most {lean}`m`, then `WF(S) ⊆ WF(R) ∪ Char(D)`, where `Char(D)` is the set of
-$`(x, \xi)` at which the principal symbol `σ(D)(x, ⟪ξ, ·⟫)` vanishes. -/
+the transpose $`\varphi \mapsto S(D(\varphi))` of a distribution {lean}`S` on {lean}`Ω` by a
+differential operator {lean}`D` of order at most {lean}`m`, then
+$`\operatorname{WF}(S) \subseteq \operatorname{WF}(R) \cup \operatorname{Char}(D)`, where
+$`\operatorname{Char}(D)` is the set of $`(x, \xi)` at which the principal symbol
+$`\sigma(D)(x, \langle \xi, \cdot \rangle)` vanishes. -/
 theorem waveFrontSet_subset_waveFrontSet_union_of_mem_differentialOperators
     {D : C^∞⟮𝓘(ℝ, E), E; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, E), E; ℝ⟯} {m : ℕ}
     (hD : D ∈ TauCeti.differentialOperators ℝ C^∞⟮𝓘(ℝ, E), E; ℝ⟯ C^∞⟮𝓘(ℝ, E), E; ℝ⟯

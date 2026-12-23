@@ -9,39 +9,43 @@ public import TauCeti.Analysis.Fourier.Hardy.Toeplitz
 public import TauCeti.Analysis.Fredholm.Adjoint
 import TauCeti.Analysis.Fourier.Hardy.BoundaryUniqueness
 import TauCeti.Analysis.Fourier.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coburn's alternative for Toeplitz operators
 
-For a nonzero essentially bounded symbol `a` on the unit circle, either the Toeplitz operator
-`T_a` or its adjoint `T_a† = T_ā` is injective. Consequently a Fredholm Toeplitz operator of
-index zero is invertible; this is how invertibility of `T_a` for a continuous symbol `a` reduces
-to the computation of its Fredholm index.
+For a nonzero essentially bounded symbol $`a` on the unit circle, either the Toeplitz operator
+$`T_a` or its adjoint $`T_a^\dagger = T_{\bar a}` is injective. Consequently a Fredholm Toeplitz
+operator of index zero is invertible; this is how invertibility of $`T_a` for a continuous symbol
+$`a` reduces to the computation of its Fredholm index.
 
-The proof is the Hardy product argument. A Hardy function `f` lies in the kernel of `T_a` exactly
-when `a f` has only negative Fourier modes (`TauCeti.toeplitz_apply_eq_zero_iff`). Suppose that
-`T_a f = 0` and `T_ā g = 0`. The conjugate `conj g` of a Hardy function has only nonpositive
-modes, so the integrable product `a f conj g` has only negative modes. Its complex conjugate
-`ā g conj f` has only negative modes for the same reason, so `a f conj g` also has only positive
-modes. Hence all Fourier coefficients of `a f conj g` vanish and `a f conj g = 0` almost
-everywhere. If `f` and `g` are nonzero, then by boundary uniqueness they are nonzero almost
-everywhere, which forces `a = 0`.
+The proof is the Hardy product argument. A Hardy function $`f` lies in the kernel of $`T_a` exactly
+when $`a f` has only negative Fourier modes ({name}`TauCeti.toeplitz_apply_eq_zero_iff`). Suppose
+that $`T_a f = 0` and $`T_{\bar a} g = 0`. The conjugate $`\operatorname{conj}(g)` of a Hardy
+function has only nonpositive modes, so the integrable product $`a f \operatorname{conj}(g)` has
+only negative modes. Its complex conjugate $`\bar a g \operatorname{conj}(f)` has only negative
+modes for the same reason, so $`a f \operatorname{conj}(g)` also has only positive modes. Hence all
+Fourier coefficients of $`a f \operatorname{conj}(g)` vanish and $`a f \operatorname{conj}(g) = 0`
+almost everywhere. If $`f` and $`g` are nonzero, then by boundary uniqueness they are nonzero almost
+everywhere, which forces $`a = 0`.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_toeplitz_apply_eq_zero_of_toeplitz_star_apply_eq_zero`: if `T_a` and
-  `T_ā` both have nonzero kernel vectors, then `a = 0`.
-* `TauCeti.ker_toeplitz_eq_bot_or_ker_adjoint_toeplitz_eq_bot`: **Coburn's alternative**: for
-  `a ≠ 0`, `ker T_a = 0` or `ker T_a† = 0`.
-* `TauCeti.isInvertible_toeplitz_of_isFredholm_of_index_eq_zero`: a Fredholm Toeplitz operator
-  of index zero is invertible.
+* {forward}`TauCeti.eq_zero_of_toeplitz_apply_eq_zero_of_toeplitz_star_apply_eq_zero`: if $`T_a` and
+  $`T_{\bar a}` both have nonzero kernel vectors, then $`a = 0`.
+* {forward}`TauCeti.ker_toeplitz_eq_bot_or_ker_adjoint_toeplitz_eq_bot`: *Coburn's alternative*: for
+  $`a \ne 0`, $`\ker T_a = 0` or $`\ker T_a^\dagger = 0`.
+* {forward}`TauCeti.isInvertible_toeplitz_of_isFredholm_of_index_eq_zero`: a Fredholm Toeplitz
+  operator of index zero is invertible.
 
 ## References
 
-* L. A. Coburn, *Weyl's theorem for nonnormal operators*, Michigan Math. J. **13** (1966),
+* L. A. Coburn, _Weyl's theorem for nonnormal operators_, Michigan Math. J. *13* (1966),
   285–288.
-* E. Park, *Toeplitz operators*, for the Hardy product argument.
-* A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators*, second edition, Springer
+* E. Park, _Toeplitz operators_, for the Hardy product argument.
+* A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_, second edition, Springer
   (2006), Chapter 2.
 -/
 
@@ -54,8 +58,9 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- If `T_a f = 0`, then for every Hardy function `g` the product `a f conj g` has no Fourier modes
-`n ≥ 0`: the factor `a f` has only negative modes and `conj g` only nonpositive ones. -/
+/-- If $`T_a f = 0`, then for every Hardy function {lean}`g` the product
+$`a f \operatorname{conj}(g)` has no Fourier modes $`n \ge 0`: the factor $`a f` has only negative
+modes and $`\operatorname{conj}(g)` only nonpositive ones. -/
 private theorem fourierCoeff_mul_star_eq_zero {a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))}
     {f : HardySpace} (hf : toeplitz a f = 0) (g : HardySpace) {n : ℤ} (hn : 0 ≤ n) :
     AddCircle.fourierCoeff (⇑(a • (f : Lp ℂ 2 (AddCircle.haarAddCircle (T := 1)))) *
@@ -67,8 +72,8 @@ private theorem fourierCoeff_mul_star_eq_zero {a : Lp ℂ ∞ (AddCircle.haarAdd
     exact hmem m
   · rw [Lp.fourierCoeff_star, HardySpace.fourierCoeff_eq_zero g (by omega), star_zero]
 
-/-- **The Hardy product argument.** If the Toeplitz operators `T_a` and `T_ā = T_a†` have nonzero
-kernel vectors `f` and `g`, then the symbol `a` is zero. -/
+/-- *The Hardy product argument.* If the Toeplitz operators $`T_a` and $`T_{\bar a} = T_a^\dagger`
+have nonzero kernel vectors {lean}`f` and {lean}`g`, then the symbol {lean}`a` is zero. -/
 theorem eq_zero_of_toeplitz_apply_eq_zero_of_toeplitz_star_apply_eq_zero
     {a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))} {f g : HardySpace} (hf₀ : f ≠ 0)
     (hg₀ : g ≠ 0) (hf : toeplitz a f = 0) (hg : toeplitz (star a) g = 0) : a = 0 := by
@@ -103,8 +108,8 @@ theorem eq_zero_of_toeplitz_apply_eq_zero_of_toeplitz_star_apply_eq_zero
   rcases h₀ with (h₀ | h₀) | h₀
   exacts [h₀, absurd h₀ hft, absurd h₀ hgt]
 
-/-- **Coburn's alternative.** For a nonzero essentially bounded symbol `a`, either the Toeplitz
-operator `T_a` or its adjoint has trivial kernel. -/
+/-- *Coburn's alternative.* For a nonzero essentially bounded symbol {lean}`a`, either the Toeplitz
+operator $`T_a` or its adjoint has trivial kernel. -/
 theorem ker_toeplitz_eq_bot_or_ker_adjoint_toeplitz_eq_bot
     {a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))} (ha : a ≠ 0) :
     LinearMap.ker (toeplitz a : HardySpace →ₗ[ℂ] HardySpace) = ⊥ ∨

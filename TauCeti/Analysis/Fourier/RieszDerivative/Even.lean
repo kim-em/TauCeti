@@ -8,13 +8,16 @@ module
 public import TauCeti.Analysis.Fourier.RieszDerivative.Basic
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 
+set_option doc.verso true
+
 /-!
 # Even-order Riesz derivatives
 
-At every nonnegative even order, the Riesz derivative is an iterated negative Laplacian.
-In particular it is a Schwartz function, although Riesz derivatives at other orders need
-not be Schwartz. The identity fixes the normalization `D² = -Δ` for the Fourier symbol
-`(2π‖ξ‖)^s` and identifies the differential operators occurring in fractional product estimates.
+At every nonnegative even order, the Riesz derivative is an iterated negative Laplacian. In
+particular it is a Schwartz function, although Riesz derivatives at other orders need not be
+Schwartz. The identity fixes the normalization $`D^2 = -\Delta` for the Fourier symbol
+$`(2\pi\|\xi\|)^s` and identifies the differential operators occurring in fractional product
+estimates.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace SchwartzMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- At order `2n`, Riesz differentiation is the `n`-fold negative Laplacian.
+/-- At order $`2n`, Riesz differentiation is the {lean}`n`-fold negative Laplacian.
 This includes order zero and spaces of dimension zero. -/
 theorem rieszDeriv_even (f : 𝓢(E, ℂ)) (n : ℕ) :
     f.rieszDeriv (2 * (n : ℝ)) =

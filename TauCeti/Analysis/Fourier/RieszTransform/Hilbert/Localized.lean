@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Indicator
 
+set_option doc.verso true
+
 /-!
 # Frequency localization of scalar symbols differentiable off a countable set
 
@@ -27,7 +29,7 @@ is prescribed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 
@@ -85,7 +87,7 @@ variable {p : ℝ≥0∞} {C : ℝ≥0}
 
 /-- Uniform interval-projection bounds control an interval-localized scalar symbol by its
 right endpoint norm plus the integral of its derivative norm, allowing countably many
-nondifferentiability points. The estimate includes `p = ∞`. -/
+nondifferentiability points. The estimate includes $`p = \infty`. -/
 theorem FourierMultiplierBound.localized
     (hI : ∀ t, FourierMultiplierBound p (intervalProjectionSymbol X a t) C)
     (hp : 1 ≤ p) (hs : s.Countable) (hφ : ContinuousOn φ (Icc a b))

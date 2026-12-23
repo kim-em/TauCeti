@@ -16,61 +16,72 @@ import TauCeti.Analysis.Normed.Lp.MeasurableSpace
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms of functions constant on lattice cubes
 
-Fix `a > 0` and a finitely supported family `c : ℤᵈ →₀ X` of vectors. The function on `ℝᵈ` equal
-to `c k` on the cube `a ([0, 1]ᵈ - k)` (up to the cube boundaries) has Fourier transform
+Fix $`a > 0` and a finitely supported family $`c \colon \mathbb{Z}^d \to X` of vectors. The function
+on $`\mathbb{R}^d` equal to $`c(k)` on the cube $`a ([0, 1]^d - k)` (up to the cube boundaries) has
+Fourier transform
 
-`𝓕 f (ξ) = aᵈ ∏ⱼ exp (-π i a ξⱼ) sinc (π a ξⱼ) • P (a ξ)`,
+$`\mathcal{F} f(\xi) = a^d \prod_j \exp(-\pi i a \xi_j) \operatorname{sinc}(\pi a \xi_j) \cdot P(a \xi)`,
 
-where `P (t) = ∑ₖ exp (2π i ⟨k, t⟩) c k` is the trigonometric polynomial on the torus `𝕋ᵈ` with
-coefficients `c` (`TauCeti.fourier_sum_indicator_cube`). Integrating the `q`-th power of its norm
-and folding `ℝᵈ` onto the unit cube by periodicity of `P` gives, for every `q > 1`,
+where $`P(t) = \sum_k \exp(2\pi i \langle k, t \rangle)\, c(k)` is the trigonometric polynomial on
+the torus $`\mathbb{T}^d` with coefficients $`c` ({forward}`TauCeti.fourier_sum_indicator_cube`).
+Integrating the $`q`-th power of its norm and folding $`\mathbb{R}^d` onto the unit cube by
+periodicity of $`P` gives, for every $`q > 1`,
 
-`∫ ‖𝓕 f‖^q = a^((q - 1) d) ∫_{(0, 1]ᵈ} ∏ⱼ H_q(tⱼ) ‖P (t)‖^q dt`,
+$`\int \|\mathcal{F} f\|^q = a^{(q - 1) d} \int_{(0, 1]^d} \prod_j H_q(t_j) \|P(t)\|^q \, dt`,
 
-with the periodized sinc powers `H_q(t) = ∑_{m ∈ ℤ} |sinc (π (t + m))|^q` of
-`TauCeti.sincPeriodicSum` (`TauCeti.lintegral_rpow_eNorm_fourier_sum_indicator_cube`).
+with the periodized sinc powers
+$`H_q(t) = \sum_{m \in \mathbb{Z}} |\operatorname{sinc}(\pi (t + m))|^q` of
+{name}`TauCeti.sincPeriodicSum`
+({forward}`TauCeti.lintegral_rpow_eNorm_fourier_sum_indicator_cube`).
 
-With the normalization `a^(-d/p)` of the values, where `1/p + 1/q = 1`, the factor `a^((q - 1) d)`
-disappears. The bounds `C_q ≤ H_q ≤ 1` for `q ≥ 2`, where `C_q` is the infimum
-`TauCeti.sincLower`, then compare the `L^q` norm of the Fourier transform on `ℝᵈ` with the `L^q`
-norm of `P` on the torus:
+With the normalization $`a^{-d/p}` of the values, where $`1/p + 1/q = 1`, the factor
+$`a^{(q - 1) d}` disappears. The bounds $`C_q \le H_q \le 1` for $`q \ge 2`, where $`C_q` is the
+infimum {name}`TauCeti.sincLower`, then compare the $`L^q` norm of the Fourier transform on
+$`\mathbb{R}^d` with the $`L^q` norm of $`P` on the torus:
 
-`C_q^(d/q) ‖P‖_{L^q(𝕋ᵈ)} ≤ ‖𝓕 f‖_{L^q(ℝᵈ)} ≤ ‖P‖_{L^q(𝕋ᵈ)}`
+$`C_q^{d/q} \|P\|_{L^q(\mathbb{T}^d)} \le \|\mathcal{F} f\|_{L^q(\mathbb{R}^d)} \le \|P\|_{L^q(\mathbb{T}^d)}`
 
-(`TauCeti.sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube` and
-`TauCeti.eLpNorm_fourier_sum_indicator_cube_le`). The upper bound also holds at the endpoint
-`q = ∞`, `p = 1`, where it follows pointwise from `|sinc| ≤ 1`. These inequalities pass bounds
-for the Fourier transform between `ℝᵈ` and the lattice `ℤᵈ`, the step in comparing Fourier type on
-Euclidean space with Fourier type on the torus.
+({forward}`TauCeti.sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube` and
+{forward}`TauCeti.eLpNorm_fourier_sum_indicator_cube_le`). The upper bound also holds at the
+endpoint $`q = \infty`, $`p = 1`, where it follows pointwise from $`|\operatorname{sinc}| \le 1`.
+These inequalities pass bounds for the Fourier transform between $`\mathbb{R}^d` and the lattice
+$`\mathbb{Z}^d`, the step in comparing Fourier type on Euclidean space with Fourier type on the
+torus.
 
-At the scale `a = 1` the lattice translates of the unit cube tile `ℝᵈ`, so the function equal to
-`c k` on the cube `[0, 1]ᵈ - k` has `Lᵖ` norm `‖c‖_{ℓᵖ(ℤᵈ)}` for `0 < p < ∞`.
+At the scale $`a = 1` the lattice translates of the unit cube tile $`\mathbb{R}^d`, so the function
+equal to $`c(k)` on the cube $`[0, 1]^d - k` has $`L^p` norm $`\|c\|_{\mathcal{l}^p(\mathbb{Z}^d)}`
+for $`0 < p < \infty`.
 
 ## Main results
 
-* `TauCeti.eLpNorm_finsupp_sum_indicator_Ioc`: the function equal to `c k` on the half-open cube
-  `(0, 1]ᵈ - k` has the `Lᵖ` norm of `c` in `ℓᵖ(ℤᵈ)`, for `0 < p < ∞`.
-* `TauCeti.finsupp_sum_indicator_Icc_ae_eq`, `TauCeti.memLp_finsupp_sum_indicator_Icc`: the
-  function equal to `c k` on the closed cube `[0, 1]ᵈ - k` agrees almost everywhere with it, and
-  lies in every `Lʳ`.
-* `TauCeti.fourier_indicator_cube`: the Fourier transform of a vector times the indicator of the
-  cube `a ([0, 1]ᵈ - k)`.
-* `TauCeti.fourier_sum_indicator_cube`, `TauCeti.norm_fourier_sum_indicator_cube`: the Fourier
-  transform of a function constant on the cubes `a ([0, 1]ᵈ - k)`, and its norm.
-* `TauCeti.lintegral_rpow_eNorm_fourier_sum_indicator_cube`: the integral of the `q`-th power of
-  its norm, for `q > 1`, as an integral over the unit cube weighted by the periodized sinc powers.
-* `TauCeti.sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube`,
-  `TauCeti.eLpNorm_fourier_sum_indicator_cube_le`: the two-sided comparison with the trigonometric
-  polynomial on the torus.
+* {forward}`TauCeti.eLpNorm_finsupp_sum_indicator_Ioc`: the function equal to $`c(k)` on the
+  half-open cube $`(0, 1]^d - k` has the $`L^p` norm of $`c` in $`\mathcal{l}^p(\mathbb{Z}^d)`, for
+  $`0 < p < \infty`.
+* {forward}`TauCeti.finsupp_sum_indicator_Icc_ae_eq`,
+  {forward}`TauCeti.memLp_finsupp_sum_indicator_Icc`: the function equal to $`c(k)` on the closed
+  cube $`[0, 1]^d - k` agrees almost everywhere with it, and lies in every $`L^r`.
+* {forward}`TauCeti.fourier_indicator_cube`: the Fourier transform of a vector times the indicator
+  of the cube $`a ([0, 1]^d - k)`.
+* {forward}`TauCeti.fourier_sum_indicator_cube`, {forward}`TauCeti.norm_fourier_sum_indicator_cube`:
+  the Fourier transform of a function constant on the cubes $`a ([0, 1]^d - k)`, and its norm.
+* {forward}`TauCeti.lintegral_rpow_eNorm_fourier_sum_indicator_cube`: the integral of the $`q`-th
+  power of its norm, for $`q > 1`, as an integral over the unit cube weighted by the periodized sinc
+  powers.
+* {forward}`TauCeti.sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube`,
+  {forward}`TauCeti.eLpNorm_fourier_sum_indicator_cube_le`: the two-sided comparison with the
+  trigonometric polynomial on the torus.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
-  Chapter 2, on Fourier type and the passage between `ℝᵈ` and the torus.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
+  Chapter 2, on Fourier type and the passage between $`\mathbb{R}^d` and the torus.
 -/
 
 public section
@@ -89,8 +100,8 @@ section UnitCubes
 
 variable {d X : Type*} [NormedAddCommGroup X]
 
-/-- A point of the half-open unit cube `(0, 1]ᵈ`, translated by the lattice point `n`, lies in
-the half-open cube `(0, 1]ᵈ - k` exactly when `k = -n`. -/
+/-- A point of the half-open unit cube $`(0, 1]^d`, translated by the lattice point {lean}`n`, lies
+in the half-open cube $`(0, 1]^d - k` exactly when $`k = -n`. -/
 private theorem forall_add_latticePoint_add_mem_Ioc_iff {v : EuclideanSpace ℝ d}
     (hv : ∀ j, v j ∈ Ioc (0 : ℝ) 1) (n k : d → ℤ) :
     (∀ j, (v + latticePoint n) j + k j ∈ Ioc (0 : ℝ) 1) ↔ k = -n := by
@@ -109,14 +120,14 @@ private theorem forall_add_latticePoint_add_mem_Ioc_iff {v : EuclideanSpace ℝ 
     have h' : ((n j : ℤ) : ℝ) + k j = 0 := by exact_mod_cast (by omega : n j + k j = 0)
     constructor <;> linarith
 
-/-- The half-open lattice cube `(0, 1]ᵈ - k` is measurable. -/
+/-- The half-open lattice cube $`(0, 1]^d - k` is measurable. -/
 theorem measurableSet_setOf_forall_add_mem_Ioc [Countable d] (k : d → ℤ) :
     MeasurableSet {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Ioc (0 : ℝ) 1} :=
   PiLp.measurableSet_setOf_forall_mem (s := fun j ↦ (· + (k j : ℝ)) ⁻¹' Ioc 0 1) fun _ ↦
     measurable_add_const _ measurableSet_Ioc
 
-/-- The function equal to `c k` on the half-open cube `(0, 1]ᵈ - k` takes the value `c (-n)` on
-`(0, 1]ᵈ + n`. -/
+/-- The function equal to $`c(k)` on the half-open cube $`(0, 1]^d - k` takes the value
+{lean}`c (-n)` on $`(0, 1]^d + n`. -/
 private theorem finsupp_sum_indicator_Ioc_add_latticePoint (c : (d → ℤ) →₀ X)
     {v : EuclideanSpace ℝ d} (hv : ∀ j, v j ∈ Ioc (0 : ℝ) 1) (n : d → ℤ) :
     (c.sum fun k y ↦ {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Ioc (0 : ℝ) 1}.indicator
@@ -129,8 +140,8 @@ private theorem finsupp_sum_indicator_Ioc_add_latticePoint (c : (d → ℤ) →�
 
 variable [Fintype d]
 
-/-- The closed lattice cube `[0, 1]ᵈ - k` agrees almost everywhere with the half-open cube
-`(0, 1]ᵈ - k`. -/
+/-- The closed lattice cube $`[0, 1]^d - k` agrees almost everywhere with the half-open cube
+$`(0, 1]^d - k`. -/
 theorem setOf_forall_add_mem_Icc_ae_eq (k : d → ℤ) :
     {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Icc (0 : ℝ) 1} =ᵐ[volume]
       {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Ioc (0 : ℝ) 1} := by
@@ -138,15 +149,15 @@ theorem setOf_forall_add_mem_Icc_ae_eq (k : d → ℤ) :
     |>.preimage_ae_eq TauCeti.UnitAddTorus.setOf_forall_mem_Ioc_ae_eq_Icc.symm using 1 <;>
     ext u <;> simp only [mem_ofPred_eq, mem_preimage, PiLp.add_apply, latticePoint_apply]
 
-/-- The half-open lattice cube `(0, 1]ᵈ - k` has volume one. -/
+/-- The half-open lattice cube $`(0, 1]^d - k` has volume one. -/
 theorem volume_setOf_forall_add_mem_Ioc (k : d → ℤ) :
     volume {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Ioc (0 : ℝ) 1} = 1 := by
   simpa only [preimage_ofPred_eq, PiLp.add_apply, latticePoint_apply] using
     (measure_preimage_add_right volume (latticePoint k) _).trans
       TauCeti.UnitAddTorus.volume_setOf_forall_mem_Ioc
 
-/-- The function equal to `c k` on the half-open cube `(0, 1]ᵈ - k` has the `Lᵖ` norm of `c` in
-`ℓᵖ(ℤᵈ)`, for `0 < p < ∞`. -/
+/-- The function equal to $`c(k)` on the half-open cube $`(0, 1]^d - k` has the $`L^p` norm of
+{lean}`c` in $`\mathcal{l}^p(\mathbb{Z}^d)`, for $`0 < p < \infty`. -/
 theorem eLpNorm_finsupp_sum_indicator_Ioc {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (c : (d → ℤ) →₀ X) :
     eLpNorm (fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦
@@ -170,8 +181,8 @@ theorem eLpNorm_finsupp_sum_indicator_Ioc {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp :
   rw [setLIntegral_const, TauCeti.UnitAddTorus.volume_setOf_forall_mem_Ioc, mul_one]
   exact (Equiv.neg (d → ℤ)).tsum_eq fun n ↦ ‖c n‖ₑ ^ p.toReal
 
-/-- The function equal to `c k` on the closed cube `[0, 1]ᵈ - k` agrees almost everywhere with the
-function equal to `c k` on the half-open cube `(0, 1]ᵈ - k`. -/
+/-- The function equal to $`c(k)` on the closed cube $`[0, 1]^d - k` agrees almost everywhere with
+the function equal to $`c(k)` on the half-open cube $`(0, 1]^d - k`. -/
 theorem finsupp_sum_indicator_Icc_ae_eq (c : (d → ℤ) →₀ X) :
     (fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦
       {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Icc (0 : ℝ) 1}.indicator (fun _ ↦ y) u) =ᵐ[volume]
@@ -182,7 +193,7 @@ theorem finsupp_sum_indicator_Icc_ae_eq (c : (d → ℤ) →₀ X) :
   filter_upwards [h] with u hu
   exact Finset.sum_congr rfl hu
 
-/-- The function equal to `c k` on the closed cube `[0, 1]ᵈ - k` lies in every `Lʳ`. -/
+/-- The function equal to $`c(k)` on the closed cube $`[0, 1]^d - k` lies in every $`L^r`. -/
 theorem memLp_finsupp_sum_indicator_Icc (r : ℝ≥0∞) (c : (d → ℤ) →₀ X) :
     MemLp (fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦
       {u : EuclideanSpace ℝ d | ∀ j, u j + k j ∈ Icc (0 : ℝ) 1}.indicator (fun _ ↦ y) u)
@@ -197,8 +208,8 @@ end UnitCubes
 
 /-! ### Cubes -/
 
-/-- The integrand of the Fourier transform of `y` times the indicator of the cube
-`a ([0, 1]ᵈ - k)` is a product of one-dimensional factors. -/
+/-- The integrand of the Fourier transform of {lean}`y` times the indicator of the cube
+$`a ([0, 1]^d - k)` is a product of one-dimensional factors. -/
 private theorem fourierChar_smul_indicator_cube_eq {d X : Type*} [Fintype d]
     [NormedAddCommGroup X] [NormedSpace ℂ X] (a : ℝ) (k : d → ℤ) (y : X)
     (ξ v : EuclideanSpace ℝ d) :
@@ -221,8 +232,8 @@ private theorem fourierChar_smul_indicator_cube_eq {d X : Type*} [Fintype d]
       (indicator_of_notMem (s := {x : ℝ | x / a + k j ∈ Icc (0 : ℝ) 1}) hj _), smul_zero,
       zero_smul]
 
-/-- The one-dimensional factors of the cube `a ([0, 1]ᵈ - k)` are indicators of intervals of
-length `a`. -/
+/-- The one-dimensional factors of the cube $`a ([0, 1]^d - k)` are indicators of intervals of
+length {lean}`a`. -/
 private theorem setOf_div_add_mem_Icc_eq {a : ℝ} (ha : 0 < a) (k : ℤ) :
     {x : ℝ | x / a + k ∈ Icc (0 : ℝ) 1} = Icc (a * -k) (a * -k + a) := by
   ext x
@@ -232,8 +243,8 @@ private theorem setOf_div_add_mem_Icc_eq {a : ℝ} (ha : 0 < a) (k : ℤ) :
 
 variable {d X : Type*} [Fintype d] [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- The one-dimensional factor of the cube `a ([0, 1]ᵈ - k)` in the direction `j`, against the
-Fourier kernel at frequency `w`. -/
+/-- The one-dimensional factor of the cube $`a ([0, 1]^d - k)` in the direction $`j`, against the
+Fourier kernel at frequency {lean}`w`. -/
 private theorem integral_indicator_div_add_mem_Icc {a : ℝ} (ha : 0 < a) (k : ℤ) (w : ℝ) :
     ∫ x, {x : ℝ | x / a + k ∈ Icc (0 : ℝ) 1}.indicator (fun x ↦ cexp (↑(-2 * π * x * w) * I)) x =
       a * cexp (-(2 * π * (a * -k) * w : ℝ) * I) *
@@ -256,7 +267,7 @@ private theorem integral_indicator_div_add_mem_Icc {a : ℝ} (ha : 0 < a) (k : �
   simp only [indicator_apply, Pi.one_apply, smul_eq_mul]
   split_ifs <;> simp
 
-/-- The product of the one-dimensional factors of the cube `a ([0, 1]ᵈ - k)` is integrable. -/
+/-- The product of the one-dimensional factors of the cube $`a ([0, 1]^d - k)` is integrable. -/
 private theorem integrable_prod_indicator_div_add_mem_Icc {a : ℝ} (ha : 0 < a) (k : d → ℤ)
     (ξ : EuclideanSpace ℝ d) :
     Integrable fun v : EuclideanSpace ℝ d ↦ ∏ j, {x : ℝ | x / a + k j ∈ Icc (0 : ℝ) 1}.indicator
@@ -269,8 +280,8 @@ private theorem integrable_prod_indicator_div_add_mem_Icc {a : ℝ} (ha : 0 < a)
   rw [setOf_div_add_mem_Icc_eq ha]
   exact (Continuous.integrableOn_Icc (by fun_prop)).integrable_indicator measurableSet_Icc
 
-/-- The integrand of the Fourier transform of `y` times the indicator of the cube
-`a ([0, 1]ᵈ - k)` is integrable. -/
+/-- The integrand of the Fourier transform of {lean}`y` times the indicator of the cube
+$`a ([0, 1]^d - k)` is integrable. -/
 private theorem integrable_fourierChar_smul_indicator_cube {a : ℝ} (ha : 0 < a) (k : d → ℤ)
     (y : X) (ξ : EuclideanSpace ℝ d) :
     Integrable fun v : EuclideanSpace ℝ d ↦ 𝐞 (-⟪v, ξ⟫) •
@@ -278,9 +289,10 @@ private theorem integrable_fourierChar_smul_indicator_cube {a : ℝ} (ha : 0 < a
   simp_rw [fourierChar_smul_indicator_cube_eq a k y ξ]
   exact (integrable_prod_indicator_div_add_mem_Icc ha k ξ).smul_const y
 
-/-- **The Fourier transform of a vector on a lattice cube.** For `a > 0`, the Fourier transform of
-`y` times the indicator of the cube `a ([0, 1]ᵈ - k)` is
-`aᵈ ∏ⱼ exp (-π i a ξⱼ) sinc (π a ξⱼ) eₖ (a ξ) y`, where `eₖ` is the Fourier mode of the torus. -/
+/-- *The Fourier transform of a vector on a lattice cube.* For $`a > 0`, the Fourier transform of
+{lean}`y` times the indicator of the cube $`a ([0, 1]^d - k)` is
+$`a^d \prod_j \exp(-\pi i a \xi_j) \operatorname{sinc}(\pi a \xi_j) e_k(a \xi) y`, where $`e_k` is
+the Fourier mode of the torus. -/
 theorem fourier_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a) (k : d → ℤ) (y : X)
     (ξ : EuclideanSpace ℝ d) :
     𝓕 ({u : EuclideanSpace ℝ d | ∀ j, u j / a + k j ∈ Icc (0 : ℝ) 1}.indicator fun _ ↦ y) ξ =
@@ -309,10 +321,12 @@ theorem fourier_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a) (k : d �
   push_cast
   ring
 
-/-- **The Fourier transform of a function constant on lattice cubes.** For `a > 0` and a finitely
-supported family `c : ℤᵈ →₀ X`, the function equal to `c k` on the cube `a ([0, 1]ᵈ - k)` has
-Fourier transform `aᵈ ∏ⱼ exp (-π i a ξⱼ) sinc (π a ξⱼ) P (a ξ)`, where
-`P = ∑ₖ eₖ • c k` is the trigonometric polynomial on the torus with coefficients `c`. -/
+/-- *The Fourier transform of a function constant on lattice cubes.* For $`a > 0` and a finitely
+supported family $`c \colon \mathbb{Z}^d \to X`, the function equal to $`c(k)` on the cube
+$`a ([0, 1]^d - k)` has Fourier transform
+$`a^d \prod_j \exp(-\pi i a \xi_j) \operatorname{sinc}(\pi a \xi_j) P(a \xi)`, where
+$`P = \sum_k e_k \cdot c(k)` is the trigonometric polynomial on the torus with coefficients
+{lean}`c`. -/
 theorem fourier_sum_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a) (c : (d → ℤ) →₀ X)
     (ξ : EuclideanSpace ℝ d) :
     𝓕 (fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦
@@ -330,7 +344,8 @@ theorem fourier_sum_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a) (c :
   simp_rw [hk]
 
 /-- The norm of the Fourier transform of a function constant on the lattice cubes
-`a ([0, 1]ᵈ - k)`: `‖𝓕 f (ξ)‖ = aᵈ ∏ⱼ |sinc (π a ξⱼ)| ‖P (a ξ)‖`. -/
+$`a ([0, 1]^d - k)`:
+$`\|\mathcal{F} f(\xi)\| = a^d \prod_j |\operatorname{sinc}(\pi a \xi_j)| \, \|P(a \xi)\|`. -/
 theorem norm_fourier_sum_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a)
     (c : (d → ℤ) →₀ X) (ξ : EuclideanSpace ℝ d) :
     ‖𝓕 (fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦
@@ -356,13 +371,13 @@ private theorem fourier_sum_indicator_cube_smul (a r : ℝ) (c : (d → ℤ) →
   ext u
   simp only [indicator_const_smul_apply, ← Finsupp.smul_sum, Pi.smul_apply]
 
-/-- The trigonometric polynomial `∑ₖ eₖ • c k` on the torus is continuous. -/
+/-- The trigonometric polynomial $`\sum_k e_k \cdot c(k)` on the torus is continuous. -/
 private theorem continuous_finsupp_sum_mFourier_smul (c : (d → ℤ) →₀ X) :
     Continuous fun t : UnitAddTorus d ↦ c.sum fun k y ↦ mFourier k t • y := by
   simp only [Finsupp.sum]
   fun_prop
 
-/-- The Fourier transform of a function constant on the lattice cubes `a ([0, 1]ᵈ - k)` is
+/-- The Fourier transform of a function constant on the lattice cubes $`a ([0, 1]^d - k)` is
 continuous. -/
 private theorem continuous_fourier_sum_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a)
     (r : ℝ) (c : (d → ℤ) →₀ X) :
@@ -375,11 +390,12 @@ private theorem continuous_fourier_sum_indicator_cube [CompleteSpace X] {a : ℝ
     (proj.continuous.comp (continuous_const_smul a))
   exact Continuous.const_smul (by fun_prop) r
 
-/-- **The `L^q` norm of the Fourier transform of a function constant on lattice cubes.** For
-`a > 0` and `q > 1`, the integral of `‖𝓕 f‖^q` for the function `f` equal to `c k` on the cube
-`a ([0, 1]ᵈ - k)` is `a^((q - 1) d)` times the integral over the unit cube `(0, 1]ᵈ` of
-`∏ⱼ H_q(tⱼ) ‖P (t)‖^q`, where `H_q` is the periodized sinc power `TauCeti.sincPeriodicSum q` and
-`P = ∑ₖ eₖ • c k` is the trigonometric polynomial on the torus with coefficients `c`. -/
+/-- *The $`L^q` norm of the Fourier transform of a function constant on lattice cubes.* For $`a > 0`
+and $`q > 1`, the integral of $`\|\mathcal{F} f\|^q` for the function $`f` equal to $`c(k)` on the
+cube $`a ([0, 1]^d - k)` is $`a^{(q - 1) d}` times the integral over the unit cube $`(0, 1]^d` of
+$`\prod_j H_q(t_j) \|P(t)\|^q`, where $`H_q` is the periodized sinc power
+{lean}`TauCeti.sincPeriodicSum q` and $`P = \sum_k e_k \cdot c(k)` is the trigonometric polynomial
+on the torus with coefficients {lean}`c`. -/
 theorem lintegral_rpow_eNorm_fourier_sum_indicator_cube [CompleteSpace X] {a : ℝ} (ha : 0 < a)
     {q : ℝ} (hq : 1 < q) (c : (d → ℤ) →₀ X) :
     ∫⁻ ξ, ‖𝓕 (fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦
@@ -441,8 +457,8 @@ theorem lintegral_rpow_eNorm_fourier_sum_indicator_cube [CompleteSpace X] {a : �
 
 /-! ### Comparison with the torus -/
 
-/-- The `L^q` norm of the trigonometric polynomial `∑ₖ eₖ • c k` on the torus, as the `1/q`-th
-power of an integral over the unit cube `(0, 1]ᵈ`. -/
+/-- The $`L^q` norm of the trigonometric polynomial $`\sum_k e_k \cdot c(k)` on the torus, as the
+$`1/q`-th power of an integral over the unit cube $`(0, 1]^d`. -/
 private theorem eLpNorm_finsupp_sum_mFourier_smul_eq {q : ℝ≥0∞} (hq0 : q ≠ 0) (hq_top : q ≠ ∞)
     (c : (d → ℤ) →₀ X) :
     eLpNorm (fun t : UnitAddTorus d ↦ c.sum fun k y ↦ mFourier k t • y) q volume =
@@ -453,8 +469,8 @@ private theorem eLpNorm_finsupp_sum_mFourier_smul_eq {q : ℝ≥0∞} (hq0 : q �
     TauCeti.UnitAddTorus.lintegral_eq_setLIntegral_comp_proj fun t ↦
       ‖c.sum fun k y ↦ mFourier k t • y‖ₑ ^ q.toReal]
 
-/-- With values normalized by `a^(-d/p)`, where `1 / p + 1 / q = 1`, the `L^q` norm of the Fourier
-transform is the `1/q`-th power of the weighted integral over the unit cube `(0, 1]ᵈ`. -/
+/-- With values normalized by $`a^{-d/p}`, where $`1 / p + 1 / q = 1`, the $`L^q` norm of the
+Fourier transform is the $`1/q`-th power of the weighted integral over the unit cube $`(0, 1]^d`. -/
 private theorem eLpNorm_fourier_sum_indicator_cube_eq [CompleteSpace X]
     {p q : ℝ≥0∞} {a : ℝ} (ha : 0 < a) (hpq : p⁻¹ + q⁻¹ = 1) (hq : 1 < q) (hq_top : q ≠ ∞)
     (c : (d → ℤ) →₀ X) :
@@ -493,10 +509,12 @@ private theorem eLpNorm_fourier_sum_indicator_cube_eq [CompleteSpace X]
 
 variable [CompleteSpace X] {p q : ℝ≥0∞}
 
-/-- **Lower bound in the transference between `ℝᵈ` and the torus.** Let `1 / p + 1 / q = 1` with
-`1 < q < ∞`, `a > 0`, and let `f` equal `a^(-d/p) c k` on the cube `a ([0, 1]ᵈ - k)`. Then
-`C_q^(d/q) ‖P‖_{L^q(𝕋ᵈ)} ≤ ‖𝓕 f‖_{L^q(ℝᵈ)}`, where `P = ∑ₖ eₖ • c k` is the trigonometric
-polynomial on the torus with coefficients `c` and `C_q` is `TauCeti.sincLower q`. -/
+/-- *Lower bound in the transference between $`\mathbb{R}^d` and the torus.* Let
+$`1 / p + 1 / q = 1` with $`1 < q < \infty`, $`a > 0`, and let $`f` equal $`a^{-d/p} c k` on the
+cube $`a ([0, 1]^d - k)`. Then
+$`C_q^{d/q} \|P\|_{L^q(\mathbb{T}^d)} \le \|\mathcal{F} f\|_{L^q(\mathbb{R}^d)}`, where
+$`P = \sum_k e_k \cdot c(k)` is the trigonometric polynomial on the torus with coefficients
+{lean}`c` and $`C_q` is {forward_lean}`TauCeti.sincLower q`. -/
 theorem sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube {a : ℝ} (ha : 0 < a)
     (hpq : p⁻¹ + q⁻¹ = 1) (hq : 1 < q) (hq_top : q ≠ ∞) (c : (d → ℤ) →₀ X) :
     ENNReal.ofReal (sincLower q.toReal ^ ((Fintype.card d : ℝ) / q.toReal)) *
@@ -519,10 +537,12 @@ theorem sincLower_rpow_mul_eLpNorm_le_eLpNorm_fourier_sum_indicator_cube {a : �
     rw [← Finset.card_univ, ← Finset.prod_const]
     exact Finset.prod_le_prod₀ (fun _ _ ↦ hC.le) fun j _ ↦ sincLower_le_sincPeriodicSum _ _
 
-/-- **Upper bound in the transference between `ℝᵈ` and the torus.** Let `1 / p + 1 / q = 1` with
-`2 ≤ q ≤ ∞`, `a > 0`, and let `f` equal `a^(-d/p) c k` on the cube `a ([0, 1]ᵈ - k)`. Then
-`‖𝓕 f‖_{L^q(ℝᵈ)} ≤ ‖P‖_{L^q(𝕋ᵈ)}`, where `P = ∑ₖ eₖ • c k` is the trigonometric polynomial on the
-torus with coefficients `c`. -/
+/-- *Upper bound in the transference between $`\mathbb{R}^d` and the torus.* Let
+$`1 / p + 1 / q = 1` with $`2 \le q \le \infty`, $`a > 0`, and let $`f` equal $`a^{-d/p} c k` on the
+cube $`a ([0, 1]^d - k)`. Then
+$`\|\mathcal{F} f\|_{L^q(\mathbb{R}^d)} \le \|P\|_{L^q(\mathbb{T}^d)}`, where
+$`P = \sum_k e_k \cdot c(k)` is the trigonometric polynomial on the torus with coefficients
+{lean}`c`. -/
 theorem eLpNorm_fourier_sum_indicator_cube_le {a : ℝ} (ha : 0 < a) (hpq : p⁻¹ + q⁻¹ = 1)
     (hq : 2 ≤ q) (c : (d → ℤ) →₀ X) :
     eLpNorm (𝓕 fun u : EuclideanSpace ℝ d ↦ c.sum fun k y ↦

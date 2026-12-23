@@ -10,40 +10,45 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Fourier.TwistedWirtinger
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré inequalities on an interval with mixed boundary conditions
 
-Let `f : ℝ → V` be `C¹` on `[a, b]`, valued in a finite-dimensional real inner product space. The
-sharp Poincaré inequality
+Let $`f : \mathbb{R} \to V` be $`C^1` on $`[a, b]`, valued in a finite-dimensional real inner
+product space. The sharp Poincaré inequality
 
-`(π / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`
+$`\left(\frac{\pi}{b - a}\right)^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`
 
-holds on `[a, b]` under each of the following conditions.
+holds on $`[a, b]` under each of the following conditions.
 
-* **Neumann.** `f` has mean zero on `[a, b]`, with no condition at the endpoints
-  (`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_integral_eq_zero`).
-* **Mixed.** For a subspace `K`, both endpoint values `f a` and `f b` lie in `K` and the integral
-  `∫ₐᵇ f` lies in the orthogonal complement `Kᗮ`
-  (`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_mem_of_integral_mem_orthogonal`). The
-  component of `f` in `Kᗮ` then satisfies the Dirichlet condition and the component in `K` the
-  Neumann condition. For `K = ⊤` this is the Neumann case, and for `K = ⊥` it is the Dirichlet case
-  `f a = f b = 0`, a special case of the antiperiodic inequality
-  `TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_neg`.
+* *Neumann.* $`f` has mean zero on $`[a, b]`, with no condition at the endpoints
+  ({forward}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_integral_eq_zero`).
+* *Mixed.* For a subspace $`K`, both endpoint values $`f(a)` and $`f(b)` lie in $`K` and the
+  integral $`\int_a^b f` lies in the orthogonal complement $`K^\perp`
+  ({forward}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_mem_of_integral_mem_orthogonal`).
+  The component of $`f` in $`K^\perp` then satisfies the Dirichlet condition and the component in
+  $`K` the Neumann condition. For $`K = \top` this is the Neumann case, and for $`K = \bot` it is
+  the Dirichlet case $`f(a) = f(b) = 0`, a special case of the antiperiodic inequality
+  {name}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_neg`.
 
-The constant `π / (b - a)` is half the one of Wirtinger's inequality for loops
-(`TauCeti.integral_norm_sq_le_of_integral_eq_zero`), in which the function is periodic. The mixed
-condition is the one satisfied by the `t`-derivative `ξ = ∂t u` of a map `u` of the strip
-`ℝ × [0, 1]` with boundary on a Lagrangian subspace `L`: the integral of each slice of `ξ` is
-`u(s, 1) - u(s, 0) ∈ L`, while the Floer equation puts the boundary values of `ξ` in `J L`.
+The constant $`\pi / (b - a)` is half the one of Wirtinger's inequality for loops
+({name (scope := "TauCeti.Analysis.Fourier.Wirtinger")}`TauCeti.integral_norm_sq_le_of_integral_eq_zero`),
+in which the function is periodic. The mixed condition is the one satisfied by the $`t`-derivative
+$`\xi = \partial t u` of a map $`u` of the strip $`\mathbb{R} \times [0, 1]` with boundary on a
+Lagrangian subspace $`L`: the integral of each slice of $`\xi` is $`u(s, 1) - u(s, 0) \in L`, while
+the Floer equation puts the boundary values of $`\xi` in $`J(L)`.
 
-The Neumann case is reduced to the Dirichlet case by duality: for `F(t) = ∫ₐᵗ f`, which vanishes
-at both endpoints, an integration by parts gives `∫ ‖f‖ ^ 2 = -∫ ⟪f', F⟫`, and the Dirichlet
-inequality for `F` bounds the right-hand side.
+The Neumann case is reduced to the Dirichlet case by duality: for $`F(t) = \int_a^t f`, which
+vanishes at both endpoints, an integration by parts gives
+$`\int \|f\|^2 = -\int \langle f', F \rangle`, and the Dirichlet inequality for $`F` bounds the
+right-hand side.
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 257 and Theorem 258.
 -/
 
@@ -57,8 +62,9 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {a b : ℝ} {f f' : ℝ → V}
 
-/-- **The Dirichlet inequality for `C¹` functions.** If `f` has a continuous derivative on
-`[a, b]` and vanishes at both endpoints, then `(π / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`. -/
+/-- *The Dirichlet inequality for $`C^1` functions.* If {lean}`f` has a continuous derivative on
+$`[a, b]` and vanishes at both endpoints, then
+$`\left(\frac{\pi}{b - a}\right)^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`. -/
 private theorem mul_integral_norm_sq_le_of_eq_zero_of_eq_zero (hab : a < b)
     (hff' : ∀ t ∈ Icc a b, HasDerivWithinAt f (f' t) (Icc a b) t)
     (hf' : ContinuousOn f' (Icc a b)) (ha : f a = 0) (hb : f b = 0) :
@@ -77,10 +83,11 @@ private theorem mul_integral_norm_sq_le_of_eq_zero_of_eq_zero (hab : a < b)
   rw [uIoc_of_le hab.le] at ht
   exact (hff' t (Ioc_subset_Icc_self ht)).hasDerivAt (Icc_mem_nhds ht.1 (lt_of_le_of_ne ht.2 htb))
 
-/-- **The Poincaré inequality for mean-zero functions on an interval.** If `f` has a continuous
-derivative `f'` on `[a, b]` and mean zero on `[a, b]`, then
-`(π / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`. No condition is imposed at the endpoints. The
-constant is sharp: equality holds for `f t = cos (π (t - a) / (b - a)) • v`. -/
+/-- *The Poincaré inequality for mean-zero functions on an interval.* If {lean}`f` has a continuous
+derivative {lean}`f'` on $`[a, b]` and mean zero on $`[a, b]`, then
+$`\left(\frac{\pi}{b - a}\right)^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`. No condition is imposed
+at the endpoints. The constant is sharp: equality holds for
+$`f t = \cos (\pi (t - a) / (b - a)) \cdot v`. -/
 theorem mul_integral_norm_sq_le_integral_norm_sq_of_integral_eq_zero (hab : a < b)
     (hff' : ∀ t ∈ Icc a b, HasDerivWithinAt f (f' t) (Icc a b) t)
     (hf' : ContinuousOn f' (Icc a b)) (hmean : ∫ t in a..b, f t = 0) :
@@ -131,10 +138,10 @@ theorem mul_integral_norm_sq_le_integral_norm_sq_of_integral_eq_zero (hab : a < 
       ≤ l * (2 * ((∫ t in a..b, ‖f' t‖ ^ 2) / (2 * l))) := mul_le_mul_of_nonneg_left h1 hl.le
     _ = ∫ t in a..b, ‖f' t‖ ^ 2 := by field_simp
 
-/-- **The Poincaré inequality with mixed boundary conditions.** Let `K` be a subspace and `f` a
-function with continuous derivative `f'` on `[a, b]` whose endpoint values `f a` and `f b` lie in
-`K` and whose integral over `[a, b]` lies in `Kᗮ`. Then
-`(π / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`. -/
+/-- *The Poincaré inequality with mixed boundary conditions.* Let {lean}`K` be a subspace and
+{lean}`f` a function with continuous derivative {lean}`f'` on $`[a, b]` whose endpoint values
+{lean}`f a` and {lean}`f b` lie in {lean}`K` and whose integral over $`[a, b]` lies in {lean}`Kᗮ`.
+Then $`\left(\frac{\pi}{b - a}\right)^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`. -/
 theorem mul_integral_norm_sq_le_integral_norm_sq_of_mem_of_integral_mem_orthogonal (hab : a < b)
     (hff' : ∀ t ∈ Icc a b, HasDerivWithinAt f (f' t) (Icc a b) t)
     (hf' : ContinuousOn f' (Icc a b)) {K : Submodule ℝ V}

@@ -8,37 +8,42 @@ module
 public import TauCeti.Analysis.Fourier.HaagerupZsido.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.HalfLineRational
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.TanhSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haagerup–Zsidó weight against adjacent Cauchy resolvents
 
-For `a ≥ 0`, the weight `w(y) = tanh (π y / 2)` of the Haagerup–Zsidó kernel satisfies
+For $`a \ge 0`, the weight $`w(y) = \operatorname{tanh}(\pi(y) / 2)` of the Haagerup–Zsidó kernel
+satisfies
 
-`∫_{y > 0} w(y) y ((y² + a²)⁻¹ - (y² + (a + 2)²)⁻¹) dy = 2 / (a + 1)`.
+$`\int_{y > 0} w(y) y ((y^2 + a^2)^{-1} - (y^2 + (a + 2)^2)^{-1}) dy = 2 / (a + 1)`.
 
-This is the `y`-integral to which the Fourier integral `∫ k(t) e^{itx} dt` of the kernel reduces
-by Fubini at `x = a + 1 ≥ 1`: pairing the oscillation `sin t e^{itx}` with the damped exponential
-`e^{-|t| y}` produces the two Lorentzians `y / (y² + (x ∓ 1)²)`, whose centres differ by `2`.
-Evaluating it is the analytic core of the exterior reciprocal identity
-`∫ k(t) e^{itx} dt = 1 / x` for `|x| ≥ 1`.
+This is the $`y`-integral to which the Fourier integral $`\int k(t) e^{itx} \, dt` of the kernel
+reduces by Fubini at $`x = a + 1 \ge 1`: pairing the oscillation $`\sin t \, e^{itx}` with the
+damped exponential $`e^{-|t| y}` produces the two Lorentzians $`y / (y^2 + (x \mp 1)^2)`, whose
+centres differ by $`2`. Evaluating it is the analytic core of the exterior reciprocal identity
+$`\int k(t) e^{itx} \, dt = 1 / x` for $`|x| \ge 1`.
 
-The proof expands the weight into its odd poles, `w(y) y = (4 / π) ∑_{n ≥ 0} y² / (y² + (2 n + 1)²)`
-(`TauCeti.hasSum_pi_div_two_mul_tanh`). Each term integrates against the two resolvents by
-`TauCeti.integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq`, to
-`2 (1 / (a + 2 n + 1) - 1 / (a + 2 n + 3))`. These terms are nonnegative, so the sum and the
-integral commute, and the series telescopes to `2 / (a + 1)`.
+The proof expands the weight into its odd poles,
+$`w(y) y = (4 / \pi) \sum_{n \ge 0} y^2 / (y^2 + (2 n + 1)^2)`
+({name}`TauCeti.hasSum_pi_div_two_mul_tanh`). Each term integrates against the two resolvents by
+{name}`TauCeti.integral_Ioi_sq_div_sq_add_sq_mul_sq_add_sq`, to
+$`2 (1 / (a + 2 n + 1) - 1 / (a + 2 n + 3))`. These terms are nonnegative, so the sum and the
+integral commute, and the series telescopes to $`2 / (a + 1)`.
 
 ## Main results
 
-* `TauCeti.HaagerupZsido.integral_weight_mul_mul_inv_sub_inv`: the value `2 / (a + 1)`;
-* `TauCeti.HaagerupZsido.integrableOn_weight_mul_mul_inv_sub_inv`: the integrand is integrable on
-  `(0, ∞)`.
+* {forward}`TauCeti.HaagerupZsido.integral_weight_mul_mul_inv_sub_inv`: the value $`2 / (a + 1)`;
+* {forward}`TauCeti.HaagerupZsido.integrableOn_weight_mul_mul_inv_sub_inv`: the integrand is
+  integrable on $`(0, \infty)`.
 
 ## References
 
-* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant `π / 2`; see the account in
-  S. Albeverio, K. A. Makarov, A. K. Motovilov, *Graph subspaces and the spectral shift function*,
-  Canad. J. Math. **55** (2003), 449–503.
+* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant $`\pi / 2`; see the account in
+  S. Albeverio, K. A. Makarov, A. K. Motovilov, _Graph subspaces and the spectral shift function_,
+  Canad. J. Math. *55* (2003), 449–503.
 -/
 
 public section
@@ -48,7 +53,7 @@ open scoped Real Topology
 
 namespace TauCeti.HaagerupZsido
 
-/-- The `n`-th odd-pole term of `w(y) y ((y² + a²)⁻¹ - (y² + (a + 2)²)⁻¹)`. -/
+/-- The {lean}`n`-th odd-pole term of $`w(y) y ((y^2 + a^2)^{-1} - (y^2 + (a + 2)^2)^{-1})`. -/
 private noncomputable def oddPoleTerm (a : ℝ) (n : ℕ) (y : ℝ) : ℝ :=
   4 / π * (y ^ 2 / ((y ^ 2 + a ^ 2) * (y ^ 2 + (2 * n + 1) ^ 2)) -
     y ^ 2 / ((y ^ 2 + (a + 2) ^ 2) * (y ^ 2 + (2 * n + 1) ^ 2)))
@@ -89,7 +94,8 @@ private theorem integral_oddPoleTerm {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
   field_simp
   ring
 
-/-- The telescoping series `∑_{n ≥ 0} 2 (1 / (a + 2 n + 1) - 1 / (a + 2 n + 3)) = 2 / (a + 1)`. -/
+/-- The telescoping series
+$`\sum_{n \ge 0} 2 (1 / (a + 2 n + 1) - 1 / (a + 2 n + 3)) = 2 / (a + 1)`. -/
 private theorem hasSum_integral_oddPoleTerm {a : ℝ} (ha : 0 ≤ a) :
     HasSum (fun n : ℕ ↦ ∫ y in Ioi 0, oddPoleTerm a n y) (2 / (a + 1)) := by
   simp only [integral_oddPoleTerm ha]
@@ -111,9 +117,9 @@ private theorem hasSum_integral_oddPoleTerm {a : ℝ} (ha : 0 ≤ a) :
   · simp only [g, Nat.cast_zero, mul_zero, add_zero]
     ring
 
-/-- **The weight against adjacent Cauchy resolvents.** For `a ≥ 0`,
-`∫_{y > 0} w(y) y ((y² + a²)⁻¹ - (y² + (a + 2)²)⁻¹) dy = 2 / (a + 1)`, where
-`w(y) = tanh (π y / 2)` is the Haagerup–Zsidó weight. -/
+/-- *The weight against adjacent Cauchy resolvents.* For $`a \ge 0`,
+$`\int_{y > 0} w(y) y ((y^2 + a^2)^{-1} - (y^2 + (a + 2)^2)^{-1}) dy = 2 / (a + 1)`, where
+$`w(y) = \operatorname{tanh}(\pi(y) / 2)` is the Haagerup–Zsidó weight. -/
 theorem integral_weight_mul_mul_inv_sub_inv {a : ℝ} (ha : 0 ≤ a) :
     ∫ y in Ioi 0, weight y * y * ((y ^ 2 + a ^ 2)⁻¹ - (y ^ 2 + (a + 2) ^ 2)⁻¹) = 2 / (a + 1) := by
   have hnorm : (fun n : ℕ ↦ ∫ y in Ioi 0, ‖oddPoleTerm a n y‖) =
@@ -126,8 +132,8 @@ theorem integral_weight_mul_mul_inv_sub_inv {a : ℝ} (ha : 0 ≤ a) :
   rw [(hasSum_integral_oddPoleTerm ha).unique h]
   exact integral_congr_ae (ae_of_all _ fun y ↦ (hasSum_oddPoleTerm a y).tsum_eq.symm)
 
-/-- For `a ≥ 0`, the function `w(y) y ((y² + a²)⁻¹ - (y² + (a + 2)²)⁻¹)` is integrable on
-`(0, ∞)`. -/
+/-- For $`a \ge 0`, the function $`w(y) y ((y^2 + a^2)^{-1} - (y^2 + (a + 2)^2)^{-1})` is integrable
+on $`(0, \infty)`. -/
 theorem integrableOn_weight_mul_mul_inv_sub_inv {a : ℝ} (ha : 0 ≤ a) :
     IntegrableOn (fun y ↦ weight y * y * ((y ^ 2 + a ^ 2)⁻¹ - (y ^ 2 + (a + 2) ^ 2)⁻¹))
       (Ioi 0) :=

@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵠ` bounds of Fourier multipliers pass to limits and dilation limits of their symbols
+# $`L^q` bounds of Fourier multipliers pass to limits and dilation limits of their symbols
 
-Let `T_m` be the Fourier multiplier on `L²(E, F)` with symbol `m ∈ L^∞(E)`
-(`MeasureTheory.Lp.fourierMultiplierCLM`). Conjugating `T_m` by the normalized dilation of `L²`
-dilates its symbol (`MeasureTheory.Lp.fourierMultiplierCLM_dilateLp`), and a normalized dilation
-multiplies every `Lᵠ` seminorm by the same factor. So a bound `‖T_m f‖_q ≤ C ‖f‖_q` for all
-`f ∈ L²` holds with the same constant for every dilated symbol `m (c • ·)`, `c > 0`
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_dilateLp_le`).
+Let $`T_m` be the Fourier multiplier on $`L^2(E, F)` with symbol $`m \in L^{\infty}(E)`
+({name}`MeasureTheory.Lp.fourierMultiplierCLM`). Conjugating $`T_m` by the normalized dilation of
+$`L^2` dilates its symbol ({name}`MeasureTheory.Lp.fourierMultiplierCLM_dilateLp`), and a normalized
+dilation multiplies every $`L^q` seminorm by the same factor. So a bound
+$`\|T_m f\|_q \le C \|f\|_q` for all $`f \in L^2` holds with the same constant for every dilated
+symbol $`m (c \cdot \cdot)`, $`c > 0`
+({forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_dilateLp_le`).
 
-If uniformly bounded symbols converge almost everywhere, the multipliers converge strongly on `L²`
-(`MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply`), and Fatou's lemma along an almost
-everywhere convergent subsequence passes a common `Lᵠ` bound to the limit
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto`). In particular, if the dilated
-symbols `m (c n • ·)` converge almost everywhere to a symbol `m₀`, the bound for `m` holds for `m₀`
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul`). As `c → ∞` the limit
-symbol records the behaviour of `m` at high frequencies, and as `c → 0` at low frequencies. So an
-`Lᵠ`-bounded multiplier has `Lᵠ`-bounded multipliers as its symbol's limits at high and at low
-frequencies; conversely, a multiplier whose symbol is asymptotic at infinity to that of an
-unbounded operator is unbounded itself, whatever its symbol does on bounded sets.
+If uniformly bounded symbols converge almost everywhere, the multipliers converge strongly on $`L^2`
+({name}`MeasureTheory.Lp.tendsto_fourierMultiplierCLM_apply`), and Fatou's lemma along an almost
+everywhere convergent subsequence passes a common $`L^q` bound to the limit
+({forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto`). In particular, if the
+dilated symbols $`m(c(n) \cdot \cdot)` converge almost everywhere to a symbol $`m_0`, the bound for
+$`m` holds for $`m_0`
+({forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul`). As
+$`c \to \infty` the limit symbol records the behaviour of $`m` at high frequencies, and as
+$`c \to 0` at low frequencies. So an $`L^q`-bounded multiplier has $`L^q`-bounded multipliers as its
+symbol's limits at high and at low frequencies; conversely, a multiplier whose symbol is asymptotic
+at infinity to that of an unbounded operator is unbounded itself, whatever its symbol does on
+bounded sets.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_dilateLp_le`: `Lᵠ` bounds are invariant under
-  dilating the symbol.
-* `MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto`: `Lᵠ` bounds pass to almost
-  everywhere limits of uniformly bounded symbols.
-* `MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul`: `Lᵠ` bounds pass to
-  almost everywhere limits of dilated symbols.
+* {forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_dilateLp_le`: $`L^q` bounds are invariant
+  under dilating the symbol.
+* {forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto`: $`L^q` bounds pass to
+  almost everywhere limits of uniformly bounded symbols.
+* {forward}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul`: $`L^q` bounds
+  pass to almost everywhere limits of dilated symbols.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 2.5 (dilations of multipliers).
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 2.5 (dilations of multipliers).
 -/
 
 public section
@@ -56,9 +62,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- **Dilating the symbol preserves `Lᵠ` bounds.** If the multiplier with symbol `m` satisfies
-`‖T_m f‖_q ≤ C ‖f‖_q` for every `f ∈ L²`, then so does the multiplier with the dilated symbol
-`m (r⁻¹ • ·)` (the dilation by `r` on `L^∞`), for every `r > 0`, with the same constant. -/
+/-- *Dilating the symbol preserves $`L^q` bounds.* If the multiplier with symbol {lean}`m` satisfies
+$`\|T_m f\|_q \le C \|f\|_q` for every $`f \in L^2`, then so does the multiplier with the dilated
+symbol $`m (r^{-1} \cdot \cdot)` (the dilation by {lean}`r` on $`L^{\infty}`), for every $`r > 0`,
+with the same constant. -/
 theorem eLpNorm_fourierMultiplierCLM_dilateLp_le {m : Lp ℂ ∞ (volume : Measure E)}
     {q : ℝ≥0∞} {C : ℝ≥0∞}
     (hC : ∀ f : Lp F 2 (volume : Measure E),
@@ -73,11 +80,11 @@ theorem eLpNorm_fourierMultiplierCLM_dilateLp_le {m : Lp ℂ ∞ (volume : Measu
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.2 (Real.rpow_pos_of_pos hr _)).ne'
     ENNReal.ofReal_ne_top).1 h
 
-/-- **`Lᵠ` bounds pass to almost everywhere limits of symbols.** Let the symbols `M n` be
-eventually bounded in `L^∞` and converge almost everywhere to `m₀`. If the multipliers with
-symbols `M n` satisfy `‖T_{M n} f‖_q ≤ C ‖f‖_q`, then so does the multiplier with symbol `m₀`, with
-the same constant: the multipliers converge strongly on `L²`, and Fatou's lemma applies along an
-almost everywhere convergent subsequence. -/
+/-- *$`L^q` bounds pass to almost everywhere limits of symbols.* Let the symbols $`M(n)` be
+eventually bounded in $`L^{\infty}` and converge almost everywhere to {lean}`m₀`. If the multipliers
+with symbols $`M(n)` satisfy $`\|T_{M n} f\|_q \le C \|f\|_q`, then so does the multiplier with
+symbol {lean}`m₀`, with the same constant: the multipliers converge strongly on $`L^2`, and Fatou's
+lemma applies along an almost everywhere convergent subsequence. -/
 theorem eLpNorm_fourierMultiplierCLM_le_of_tendsto {M : ℕ → Lp ℂ ∞ (volume : Measure E)}
     {m₀ : Lp ℂ ∞ (volume : Measure E)} {B : ℝ} (hB : ∀ᶠ n in atTop, ‖M n‖ ≤ B)
     (hlim : ∀ᵐ ξ ∂volume, Tendsto (fun n ↦ M n ξ) atTop (𝓝 (m₀ ξ)))
@@ -90,10 +97,10 @@ theorem eLpNorm_fourierMultiplierCLM_le_of_tendsto {M : ℕ → Lp ℂ ∞ (volu
     (Lp.aestronglyMeasurable _) hae).trans ?_
   exact liminf_le_of_frequently_le' (.of_forall fun n ↦ hC (ns n))
 
-/-- **`Lᵠ` bounds pass to dilation limits of the symbol.** Let `m = ψ` almost everywhere, and let
-the dilated symbols `ψ (c n • ·)`, `c n > 0`, converge almost everywhere to `m₀`. If the
-multiplier with symbol `m` satisfies `‖T_m f‖_q ≤ C ‖f‖_q` for every `f ∈ L²`, then so does the
-multiplier with symbol `m₀`, with the same constant. -/
+/-- *$`L^q` bounds pass to dilation limits of the symbol.* Let $`m = \psi` almost everywhere, and
+let the dilated symbols $`\psi(c(n) \cdot \cdot)`, $`c(n) > 0`, converge almost everywhere to
+{lean}`m₀`. If the multiplier with symbol {lean}`m` satisfies $`\|T_m f\|_q \le C \|f\|_q` for every
+$`f \in L^2`, then so does the multiplier with symbol {lean}`m₀`, with the same constant. -/
 theorem eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul
     {m m₀ : Lp ℂ ∞ (volume : Measure E)} {ψ : E → ℂ} (hψ : m =ᵐ[volume] ψ) {c : ℕ → ℝ}
     (hc : ∀ n, 0 < c n) (hlim : ∀ᵐ ξ ∂volume, Tendsto (fun n ↦ ψ (c n • ξ)) atTop (𝓝 (m₀ ξ)))

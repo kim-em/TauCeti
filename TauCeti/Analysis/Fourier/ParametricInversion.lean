@@ -10,52 +10,59 @@ public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.Distribution.SchwartzSpace.ContinuousFamily
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse Fourier integrals of parameter-dependent symbols
 
-On a finite-dimensional real inner product space `V`, let `Φ s` be a family of functions on `V`
-with values in a complex normed space, depending on a parameter `s`. This file studies the
+On a finite-dimensional real inner product space $`V`, let $`\Phi s` be a family of functions on
+$`V` with values in a complex normed space, depending on a parameter $`s`. This file studies the
 function of two variables
 
-`(s, x) ↦ 𝓕⁻ (Φ s) x = ∫ 𝐞 ⟪ξ, x⟫ • Φ s ξ dξ`,
+$`(s, x) \mapsto \mathcal{F}^- (\Phi s) x = \int \mathbf{e} \langle \xi, x \rangle \cdot \Phi s \xi \, d\xi`,
 
-as it arises when a solution of an evolution equation is written on the Fourier side, `Φ t` being
-the Fourier transform of the solution at time `t`.
+as it arises when a solution of an evolution equation is written on the Fourier side, $`\Phi t`
+being the Fourier transform of the solution at time $`t`.
 
-* **Joint continuity** (`Real.continuousAt_fourierInv_uncurry_of_dominated`,
-  `Real.continuous_fourierInv_uncurry_of_dominated`). If `Φ s ξ` is continuous in `s` for almost
-  every `ξ` and dominated near each parameter by an integrable function of `ξ`, then
-  `(s, x) ↦ 𝓕⁻ (Φ s) x` is continuous. The phase `𝐞 ⟪ξ, x⟫` has modulus one, so no moment of
-  `Φ` is needed.
-* **Joint differentiability** (`Real.hasFDerivAt_fourierInv_uncurry_of_dominated`). For a real
-  parameter `t`, if `Φ s ξ` has derivative `Φ' s ξ` in `s`, and `‖Φ' s ξ‖` and `‖ξ‖ ‖Φ s ξ‖` are
-  dominated near `t` by an integrable function, then `(t, x) ↦ 𝓕⁻ (Φ t) x` is differentiable at
-  `(t, x)`, and its derivative is the inverse Fourier integral of the derivative of the symbol in
-  the two variables. In the direction `(a, v)` it is `𝓕⁻ (ξ ↦ a • Φ' t ξ + 2πi ⟪ξ, v⟫ • Φ t ξ) x`
-  (`Real.fderiv_fourierInv_uncurry_apply_of_dominated`).
-* **Rapidly decreasing families** (`TauCeti.IsRapidlyDecreasingFamily`). A jointly continuous
+* *Joint continuity* ({forward}`Real.continuousAt_fourierInv_uncurry_of_dominated`,
+  {forward}`Real.continuous_fourierInv_uncurry_of_dominated`). If $`\Phi s \xi` is continuous in
+  $`s` for almost every $`\xi` and dominated near each parameter by an integrable function of
+  $`\xi`, then $`(s, x) \mapsto \mathcal{F}^- (\Phi s) x` is continuous. The phase
+  $`\mathbf{e} \langle \xi, x \rangle` has modulus one, so no moment of $`\Phi` is needed.
+* *Joint differentiability* ({forward}`Real.hasFDerivAt_fourierInv_uncurry_of_dominated`). For a
+  real parameter $`t`, if $`\Phi s \xi` has derivative $`\Phi' s \xi` in $`s`, and
+  $`\|\Phi' s \xi\|` and $`\|\xi\| \|\Phi s \xi\|` are dominated near $`t` by an integrable
+  function, then $`(t, x) \mapsto \mathcal{F}^- (\Phi t) x` is differentiable at $`(t, x)`, and its
+  derivative is the inverse Fourier integral of the derivative of the symbol in the two variables.
+  In the direction $`(a, v)` it is
+  $`\mathcal{F}^- (\xi \mapsto a \cdot \Phi' t \xi + 2\pi i \langle \xi, v \rangle \cdot \Phi t \xi) x`
+  ({forward}`Real.fderiv_fourierInv_uncurry_apply_of_dominated`).
+* *Rapidly decreasing families* ({forward}`TauCeti.IsRapidlyDecreasingFamily`). A jointly continuous
   family of symbols whose moments of every order are dominated, near every time, by integrable
   functions. Their inverse Fourier integrals are jointly continuous
-  (`TauCeti.IsRapidlyDecreasingFamily.continuous_fourierInv`); when the time derivative is again
-  such a family they are differentiable
-  (`TauCeti.IsRapidlyDecreasingFamily.differentiable_fourierInv`), and the symbols of the
+  ({forward}`TauCeti.IsRapidlyDecreasingFamily.continuous_fourierInv`); when the time derivative is
+  again such a family they are differentiable
+  ({forward}`TauCeti.IsRapidlyDecreasingFamily.differentiable_fourierInv`), and the symbols of the
   directional derivatives form such a family too
-  (`TauCeti.IsRapidlyDecreasingFamily.directional`). The class is closed under sums and under
-  multiplication by continuous symbols of polynomial growth, and contains every continuous family
-  of Schwartz functions (`TauCeti.isRapidlyDecreasingFamily_schwartzMap`).
+  ({forward}`TauCeti.IsRapidlyDecreasingFamily.directional`). The class is closed under sums and
+  under multiplication by continuous symbols of polynomial growth, and contains every continuous
+  family of Schwartz functions ({forward}`TauCeti.isRapidlyDecreasingFamily_schwartzMap`).
 
-The derivative in a direction is again an inverse Fourier integral of a parameter-dependent
-symbol, so the two statements can be applied again to it: higher joint regularity of
-`(t, x) ↦ 𝓕⁻ (Φ t) x` reduces to bounds on the symbols `a • Φ' + 2πi ⟪·, v⟫ • Φ` and their time
-derivatives. If `Φ` and its time derivatives up to the required order are rapidly decreasing
-families, these bounds hold (`TauCeti.IsRapidlyDecreasingFamily.directional`).
+The derivative in a direction is again an inverse Fourier integral of a parameter-dependent symbol,
+so the two statements can be applied again to it: higher joint regularity of
+$`(t, x) \mapsto \mathcal{F}^- (\Phi t) x` reduces to bounds on the symbols
+$`a \cdot \Phi' + 2\pi i \langle \cdot, v \rangle \cdot \Phi` and their time derivatives. If $`\Phi`
+and its time derivatives up to the required order are rapidly decreasing families, these bounds hold
+({forward}`TauCeti.IsRapidlyDecreasingFamily.directional`).
 
-Both statements are dominated convergence (`MeasureTheory.continuousAt_of_dominated`) and
-differentiation under the integral sign (`hasFDerivAt_integral_of_dominated_of_fderiv_le`) for the
-integrand `𝐞 ⟪ξ, x⟫ • Φ t ξ`, whose derivative in `x` is `2πi ⟪ξ, ·⟫ 𝐞 ⟪ξ, x⟫ • Φ t ξ`
-(`Real.hasDerivAt_fourierChar`). The directional derivatives are read off from the integral of
-these derivatives with `ContinuousLinearMap.integral_apply`.
+Both statements are dominated convergence ({name}`MeasureTheory.continuousAt_of_dominated`) and
+differentiation under the integral sign ({name}`hasFDerivAt_integral_of_dominated_of_fderiv_le`) for
+the integrand $`\mathbf{e} \langle \xi, x \rangle \cdot \Phi t \xi`, whose derivative in $`x` is
+$`2\pi i \langle \xi, \cdot \rangle \, \mathbf{e} \langle \xi, x \rangle \cdot \Phi t \xi`
+({name}`Real.hasDerivAt_fourierChar`). The directional derivatives are read off from the integral of
+these derivatives with {name}`ContinuousLinearMap.integral_apply`.
 -/
 
 public section
@@ -68,16 +75,16 @@ namespace Real
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-! ### Joint continuity -/
+/-! ## Joint continuity -/
 
 section Continuity
 
 variable {X : Type*} [TopologicalSpace X] [FirstCountableTopology X]
 
-/-- **Joint continuity of a parameter-dependent inverse Fourier integral at a point.** If `Φ s`
-is a.e. strongly measurable for `s` near `s₀`, dominated there by an integrable function, and
-`Φ s ξ` is continuous in `s` at `s₀` for almost every `ξ`, then `(s, x) ↦ 𝓕⁻ (Φ s) x` is
-continuous at `(s₀, x₀)` for every `x₀`. -/
+/-- *Joint continuity of a parameter-dependent inverse Fourier integral at a point.* If $`\Phi s` is
+a.e. strongly measurable for $`s` near {lean}`s₀`, dominated there by an integrable function, and
+$`\Phi s \xi` is continuous in $`s` at {lean}`s₀` for almost every $`\xi`, then
+$`(s, x) \mapsto \mathcal{F}^- (\Phi s) x` is continuous at $`(s_0, x_0)` for every {lean}`x₀`. -/
 theorem continuousAt_fourierInv_uncurry_of_dominated {Φ : X → V → E} {b : V → ℝ} {s₀ : X}
     (hΦ : ∀ᶠ s in 𝓝 s₀, AEStronglyMeasurable (Φ s)) (hbd : ∀ᶠ s in 𝓝 s₀, ∀ᵐ ξ, ‖Φ s ξ‖ ≤ b ξ)
     (hb : Integrable b) (hc : ∀ᵐ ξ, ContinuousAt (Φ · ξ) s₀) (x₀ : V) :
@@ -96,10 +103,10 @@ theorem continuousAt_fourierInv_uncurry_of_dominated {Φ : X → V → E} {b : V
     exact ((continuous_fourierChar.comp
       (continuous_const.inner continuous_snd)).continuousAt).smul h
 
-/-- **Joint continuity of a parameter-dependent inverse Fourier integral.** If every `Φ s` is
-a.e. strongly measurable, `Φ s ξ` is continuous in `s` for almost every `ξ`, and near every
-parameter the `Φ s` are dominated by an integrable function, then `(s, x) ↦ 𝓕⁻ (Φ s) x` is
-continuous. -/
+/-- *Joint continuity of a parameter-dependent inverse Fourier integral.* If every $`\Phi s` is a.e.
+strongly measurable, $`\Phi s \xi` is continuous in $`s` for almost every $`\xi`, and near every
+parameter the $`\Phi s` are dominated by an integrable function, then
+$`(s, x) \mapsto \mathcal{F}^- (\Phi s) x` is continuous. -/
 theorem continuous_fourierInv_uncurry_of_dominated {Φ : X → V → E}
     (hΦ : ∀ s, AEStronglyMeasurable (Φ s))
     (hbd : ∀ s₀, ∃ b : V → ℝ, Integrable b ∧ ∀ᶠ s in 𝓝 s₀, ∀ᵐ ξ, ‖Φ s ξ‖ ≤ b ξ)
@@ -118,16 +125,18 @@ section Differentiability
 
 open VectorFourier
 
-/-- The derivative in `(t, x)` of the inverse Fourier integrand `𝐞 ⟪ξ, x⟫ • Φ t ξ`, without the
-phase: `(a, v) ↦ a • Φ' ξ + 2πi ⟪ξ, v⟫ • Φ ξ` for the value `Φ ξ` of the symbol and its time
-derivative `Φ' ξ`. The spatial part is minus Mathlib's `VectorFourier.fourierSMulRight`, which is
-the spatial derivative of the Fourier integrand, whose phase has the opposite sign. -/
+/-- The derivative in $`(t, x)` of the inverse Fourier integrand
+$`\mathbf{e} \langle \xi, x \rangle \cdot \Phi t \xi`, without the phase:
+$`(a, v) \mapsto a \cdot \Phi' \xi + 2\pi i \langle \xi, v \rangle \cdot \Phi \xi` for the value
+{lean}`Φ ξ` of the symbol and its time derivative {lean}`Φ' ξ`. The spatial part is minus Mathlib's
+{name}`VectorFourier.fourierSMulRight`, which is the spatial derivative of the Fourier integrand,
+whose phase has the opposite sign. -/
 private noncomputable def symbolFDeriv (Φ Φ' : V → E) (ξ : V) : ℝ × V →L[ℝ] E :=
   (ContinuousLinearMap.fst ℝ ℝ V).smulRight (Φ' ξ) -
     (fourierSMulRight (innerSL ℝ) Φ ξ).comp (ContinuousLinearMap.snd ℝ ℝ V)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The unfolding of `symbolFDeriv`, in the form in which the derivatives below are stated. -/
+/-- The unfolding of {name}`symbolFDeriv`, in the form in which the derivatives below are stated. -/
 private theorem symbolFDeriv_def (Φ Φ' : V → E) :
     symbolFDeriv Φ Φ' = fun ξ ↦ (ContinuousLinearMap.fst ℝ ℝ V).smulRight (Φ' ξ) -
       (fourierSMulRight (innerSL ℝ) Φ ξ).comp (ContinuousLinearMap.snd ℝ ℝ V) :=
@@ -161,8 +170,8 @@ private theorem norm_symbolFDeriv_le (Φ Φ' : V → E) (ξ : V) :
       _ = 2 * π * (‖ξ‖ * ‖Φ ξ‖) := by ring
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The domination of `‖Φ'‖` and `‖ξ‖ ‖Φ‖` by `b` gives the domination of the derivative symbol by
-`(1 + 2π) b`. -/
+/-- The domination of $`\|\Phi'\|` and $`\|\xi\| \|\Phi\|` by {lean}`b` gives the domination of the
+derivative symbol by $`(1 + 2\pi) b`. -/
 private theorem norm_symbolFDeriv_le_of_le {Φ Φ' : V → E} {ξ : V} {b : ℝ} (h₁ : ‖Φ' ξ‖ ≤ b)
     (h₂ : ‖ξ‖ * ‖Φ ξ‖ ≤ b) : ‖symbolFDeriv Φ Φ' ξ‖ ≤ (1 + 2 * π) * b := by
   refine (norm_symbolFDeriv_le Φ Φ' ξ).trans ?_
@@ -186,16 +195,18 @@ private theorem aestronglyMeasurable_symbolFDeriv {Φ Φ' : V → E} (hΦ : AESt
       (ContinuousLinearMap.snd ℝ ℝ V)).continuous.comp_aestronglyMeasurable
         hΦ.fourierSMulRight)
 
-/-- `ContinuousLinearMap.integral_apply` for a family dominated by an integrable function. It is
-stated over an abstract domain `H`: for `H = ℝ × V`, elaborating `Integrable` directly at the type
-`ℝ × V →L[ℝ] E` fails to find its `ContinuousENorm` instance. -/
+/-- {name}`ContinuousLinearMap.integral_apply` for a family dominated by an integrable function. It
+is stated over an abstract domain {lean}`H`: for $`H = \mathbb{R} \times V`, elaborating
+{name}`Integrable` directly at the type {lean}`ℝ × V →L[ℝ] E` fails to find its
+{name}`ContinuousENorm` instance. -/
 private theorem integral_apply_of_norm_le {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {φ : V → H →L[ℝ] E} {b : V → ℝ} (hb : Integrable b) (hφ : AEStronglyMeasurable φ)
     (h : ∀ᵐ ξ, ‖φ ξ‖ ≤ b ξ) (y : H) : (∫ ξ, φ ξ) y = ∫ ξ, φ ξ y :=
   ContinuousLinearMap.integral_apply (hb.mono' hφ h) y
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The derivative in `(t, x)` of the inverse Fourier integrand `𝐞 ⟪ξ, x⟫ • Φ t ξ`. -/
+/-- The derivative in $`(t, x)` of the inverse Fourier integrand
+$`\mathbf{e} \langle \xi, x \rangle \cdot \Phi t \xi`. -/
 private theorem hasFDerivAt_fourierChar_smul_uncurry {Φ Φ' : ℝ → V → E} {ξ : V} {t : ℝ}
     (hd : HasDerivAt (Φ · ξ) (Φ' t ξ) t) (x : V) :
     HasFDerivAt (fun p : ℝ × V ↦ 𝐞 (inner ℝ ξ p.2) • Φ p.1 ξ)
@@ -222,13 +233,15 @@ private theorem hasFDerivAt_fourierChar_smul_uncurry {Φ Φ' : ℝ → V → E} 
   congr 2
   ring
 
-/-- **Joint differentiability of a parameter-dependent inverse Fourier integral.** Let `Φ s` be
-a.e. strongly measurable for `s` near `t`, with `Φ t` integrable, and let `Φ s ξ` have derivative
-`Φ' s ξ` in `s`, with `Φ' t` a.e. strongly measurable. If for `s` in a neighbourhood `S` of `t`
-both `‖Φ' s ξ‖` and `‖ξ‖ ‖Φ s ξ‖` are dominated by an integrable function, then
-`(s, x) ↦ 𝓕⁻ (Φ s) x` has at `(t, x)` the derivative `(a, v) ↦ 𝓕⁻ (a • Φ' t - L v) x`, where
-`L v ξ = -2πi ⟪ξ, v⟫ • Φ t ξ` is Mathlib's `VectorFourier.fourierSMulRight`. In a direction this is
-`Real.fderiv_fourierInv_uncurry_apply_of_dominated`. -/
+/-- *Joint differentiability of a parameter-dependent inverse Fourier integral.* Let $`\Phi s` be
+a.e. strongly measurable for $`s` near {lean}`t`, with {lean}`Φ t` integrable, and let $`\Phi s \xi`
+have derivative $`\Phi' s \xi` in $`s`, with {lean}`Φ' t` a.e. strongly measurable. If for $`s` in a
+neighbourhood {lean}`S` of {lean}`t` both $`\|\Phi' s \xi\|` and $`\|\xi\| \|\Phi s \xi\|` are
+dominated by an integrable function, then $`(s, x) \mapsto \mathcal{F}^- (\Phi s) x` has at
+$`(t, x)` the derivative $`(a, v) \mapsto \mathcal{F}^- (a \cdot \Phi' t - L v) x`, where
+$`L v \xi = -2\pi i \langle \xi, v \rangle \cdot \Phi t \xi` is Mathlib's
+{name}`VectorFourier.fourierSMulRight`. In a direction this is
+{forward}`Real.fderiv_fourierInv_uncurry_apply_of_dominated`. -/
 theorem hasFDerivAt_fourierInv_uncurry_of_dominated {Φ Φ' : ℝ → V → E} {b : V → ℝ} {t : ℝ}
     {S : Set ℝ} (hS : S ∈ 𝓝 t) (hΦ : ∀ᶠ s in 𝓝 t, AEStronglyMeasurable (Φ s))
     (hΦt : Integrable (Φ t)) (hΦ' : AEStronglyMeasurable (Φ' t))
@@ -259,9 +272,9 @@ theorem hasFDerivAt_fourierInv_uncurry_of_dominated {Φ Φ' : ℝ → V → E} {
   · filter_upwards [hd] with ξ hξ p hp
     exact hasFDerivAt_fourierChar_smul_uncurry (hξ p.1 hp.1) p.2
 
-/-- **Joint differentiability of a parameter-dependent inverse Fourier integral.** Under the
-hypotheses of `Real.hasFDerivAt_fourierInv_uncurry_of_dominated`, `(s, x) ↦ 𝓕⁻ (Φ s) x` is
-differentiable at `(t, x)`. -/
+/-- *Joint differentiability of a parameter-dependent inverse Fourier integral.* Under the
+hypotheses of {name}`Real.hasFDerivAt_fourierInv_uncurry_of_dominated`,
+$`(s, x) \mapsto \mathcal{F}^- (\Phi s) x` is differentiable at $`(t, x)`. -/
 theorem differentiableAt_fourierInv_uncurry_of_dominated {Φ Φ' : ℝ → V → E} {b : V → ℝ} {t : ℝ}
     {S : Set ℝ} (hS : S ∈ 𝓝 t) (hΦ : ∀ᶠ s in 𝓝 t, AEStronglyMeasurable (Φ s))
     (hΦt : Integrable (Φ t)) (hΦ' : AEStronglyMeasurable (Φ' t))
@@ -270,10 +283,12 @@ theorem differentiableAt_fourierInv_uncurry_of_dominated {Φ Φ' : ℝ → V →
     DifferentiableAt ℝ (fun p : ℝ × V ↦ 𝓕⁻ (Φ p.1) p.2) (t, x) :=
   (hasFDerivAt_fourierInv_uncurry_of_dominated hS hΦ hΦt hΦ' hbd' hbd hb hd x).differentiableAt
 
-/-- **The directional derivatives of a parameter-dependent inverse Fourier integral.** Under the
-hypotheses of `Real.hasFDerivAt_fourierInv_uncurry_of_dominated`, the derivative of
-`(s, x) ↦ 𝓕⁻ (Φ s) x` at `(t, x)` in the direction `(a, v)` is the inverse Fourier integral
-`𝓕⁻ (ξ ↦ a • Φ' t ξ + 2πi ⟪ξ, v⟫ • Φ t ξ) x`. -/
+/-- *The directional derivatives of a parameter-dependent inverse Fourier integral.* Under the
+hypotheses of {name}`Real.hasFDerivAt_fourierInv_uncurry_of_dominated`, the derivative of
+$`(s, x) \mapsto \mathcal{F}^- (\Phi s) x` at $`(t, x)` in the direction $`(a, v)` is the inverse
+Fourier integral
+$`\mathcal{F}^- (\xi \mapsto a \cdot \Phi' t \xi + 2\pi i \langle \xi, v \rangle \cdot \Phi t \xi) x`.
+-/
 theorem fderiv_fourierInv_uncurry_apply_of_dominated {Φ Φ' : ℝ → V → E} {b : V → ℝ} {t : ℝ}
     {S : Set ℝ} (hS : S ∈ 𝓝 t) (hΦ : ∀ᶠ s in 𝓝 t, AEStronglyMeasurable (Φ s))
     (hΦt : Integrable (Φ t)) (hΦ' : AEStronglyMeasurable (Φ' t))
@@ -307,9 +322,9 @@ open Real
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- A family of symbols `Φ t` on `V`, depending on a real time `t`, is *rapidly decreasing* if it
-is jointly continuous in `(t, ξ)` and, near every time, its moments `‖ξ‖ⁿ ‖Φ s ξ‖` of every order
-are dominated by an integrable function of `ξ`. -/
+/-- A family of symbols $`\Phi t` on {lean}`V`, depending on a real time $`t`, is _rapidly
+decreasing_ if it is jointly continuous in $`(t, \xi)` and, near every time, its moments
+$`\|\xi\|^n \|\Phi s \xi\|` of every order are dominated by an integrable function of $`\xi`. -/
 structure IsRapidlyDecreasingFamily (Φ : ℝ → V → E) : Prop where
   /-- The family is jointly continuous in time and frequency. -/
   continuous : Continuous (Function.uncurry Φ)
@@ -327,7 +342,7 @@ theorem aestronglyMeasurable (hΦ : IsRapidlyDecreasingFamily Φ) (t : ℝ) :
   (hΦ.continuous.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable
 
 omit [NormedSpace ℂ E] in
-/-- The bound of order `0`: near every time, the family itself is dominated by an integrable
+/-- The bound of order $`0`: near every time, the family itself is dominated by an integrable
 function. -/
 theorem exists_integrable_bound_norm (hΦ : IsRapidlyDecreasingFamily Φ) (t : ℝ) :
     ∃ b : V → ℝ, Integrable b ∧ ∀ᶠ s in 𝓝 t, ∀ ξ, ‖Φ s ξ‖ ≤ b ξ := by
@@ -351,8 +366,8 @@ theorem add (hΦ : IsRapidlyDecreasingFamily Φ) (hΨ : IsRapidlyDecreasingFamil
         exact mul_le_mul_of_nonneg_left (norm_add_le _ _) (by positivity)
     _ ≤ b₁ ξ + b₂ ξ := add_le_add (hs₁ ξ) (hs₂ ξ)
 
-/-- Multiplication by a continuous symbol of polynomial growth `‖m ξ‖ ≤ K (1 + ‖ξ‖)ᵏ` keeps a
-family rapidly decreasing. -/
+/-- Multiplication by a continuous symbol of polynomial growth $`\|m \xi\| \le K (1 + \|\xi\|)^k`
+keeps a family rapidly decreasing. -/
 theorem smul_left (hΦ : IsRapidlyDecreasingFamily Φ) {m : V → ℂ} (hm : Continuous m) {K : ℝ}
     {k : ℕ} (hmK : ∀ ξ, ‖m ξ‖ ≤ K * (1 + ‖ξ‖) ^ k) :
     IsRapidlyDecreasingFamily fun t ξ ↦ m ξ • Φ t ξ := by
@@ -374,9 +389,9 @@ theorem smul_left (hΦ : IsRapidlyDecreasingFamily Φ) {m : V → ℂ} (hm : Con
     _ = C * (‖ξ‖ ^ n * ‖Φ s ξ‖ + ‖ξ‖ ^ (n + k) * ‖Φ s ξ‖) := by ring
     _ ≤ C * (b₁ ξ + b₂ ξ) := mul_le_mul_of_nonneg_left (add_le_add (hs₁ ξ) (hs₂ ξ)) hC
 
-/-- The symbols `y.1 • Φ' + 2πi ⟪ξ, y.2⟫ • Φ` of the directional derivatives of
-`(t, x) ↦ 𝓕⁻ (Φ t) x`, for a family `Φ` with time derivative `Φ'`, form a rapidly decreasing
-family. -/
+/-- The symbols $`y_1 \cdot \Phi' + 2\pi i \langle \xi, y_2 \rangle \cdot \Phi`, where
+$`y = (y_1, y_2)` of the directional derivatives of $`(t, x) \mapsto \mathcal{F}^- (\Phi t) x`, for
+a family {lean}`Φ` with time derivative {lean}`Φ'`, form a rapidly decreasing family. -/
 theorem directional (hΦ : IsRapidlyDecreasingFamily Φ) (hΦ' : IsRapidlyDecreasingFamily Φ')
     (y : ℝ × V) : IsRapidlyDecreasingFamily
       fun t ξ ↦ y.1 • Φ' t ξ + (2 * π * I * inner ℝ ξ y.2 : ℂ) • Φ t ξ := by
@@ -388,8 +403,8 @@ theorem directional (hΦ : IsRapidlyDecreasingFamily Φ) (hΦ' : IsRapidlyDecrea
   nlinarith [norm_nonneg ξ, norm_nonneg y.2]
 
 omit [NormedSpace ℂ E] in
-/-- At every time, the bounds of order `0` for the time derivative `Φ'` and of order `1` for `Φ`
-dominate the hypotheses of `Real.hasFDerivAt_fourierInv_uncurry_of_dominated`. -/
+/-- At every time, the bounds of order $`0` for the time derivative {lean}`Φ'` and of order $`1` for
+{lean}`Φ` dominate the hypotheses of {name}`Real.hasFDerivAt_fourierInv_uncurry_of_dominated`. -/
 private theorem exists_dominated (hΦ : IsRapidlyDecreasingFamily Φ)
     (hΦ' : IsRapidlyDecreasingFamily Φ') (t : ℝ) :
     ∃ S ∈ 𝓝 t, ∃ b : V → ℝ, Integrable b ∧ (∀ ξ, ∀ s ∈ S, ‖Φ' s ξ‖ ≤ b ξ) ∧
@@ -405,8 +420,8 @@ private theorem exists_dominated (hΦ : IsRapidlyDecreasingFamily Φ)
     simp only [Pi.add_apply]
     linarith
 
-/-- **Joint continuity.** The inverse Fourier integrals `(t, x) ↦ 𝓕⁻ (Φ t) x` of a rapidly
-decreasing family are jointly continuous. -/
+/-- *Joint continuity.* The inverse Fourier integrals $`(t, x) \mapsto \mathcal{F}^- (\Phi t) x` of
+a rapidly decreasing family are jointly continuous. -/
 theorem continuous_fourierInv (hΦ : IsRapidlyDecreasingFamily Φ) :
     Continuous fun p : ℝ × V ↦ 𝓕⁻ (Φ p.1) p.2 :=
   continuous_fourierInv_uncurry_of_dominated hΦ.aestronglyMeasurable
@@ -414,8 +429,9 @@ theorem continuous_fourierInv (hΦ : IsRapidlyDecreasingFamily Φ) :
       ⟨hb, hbd.mono fun _ hs ↦ ae_of_all _ hs⟩)
     (ae_of_all _ fun _ ↦ hΦ.continuous.comp (continuous_id.prodMk continuous_const))
 
-/-- **Joint differentiability.** If a rapidly decreasing family has a rapidly decreasing time
-derivative, its inverse Fourier integrals `(t, x) ↦ 𝓕⁻ (Φ t) x` are differentiable. -/
+/-- *Joint differentiability.* If a rapidly decreasing family has a rapidly decreasing time
+derivative, its inverse Fourier integrals $`(t, x) \mapsto \mathcal{F}^- (\Phi t) x` are
+differentiable. -/
 theorem differentiable_fourierInv (hΦ : IsRapidlyDecreasingFamily Φ)
     (hΦ' : IsRapidlyDecreasingFamily Φ') (hd : ∀ t ξ, HasDerivAt (Φ · ξ) (Φ' t ξ) t) :
     Differentiable ℝ fun p : ℝ × V ↦ 𝓕⁻ (Φ p.1) p.2 := by
@@ -425,10 +441,11 @@ theorem differentiable_fourierInv (hΦ : IsRapidlyDecreasingFamily Φ)
     (Eventually.of_forall hΦ.aestronglyMeasurable) (hΦ.integrable t) (hΦ'.aestronglyMeasurable t)
     (ae_of_all _ hb') (ae_of_all _ hbd) hb (ae_of_all _ fun ξ s _ ↦ hd s ξ) x
 
-/-- **The directional derivatives.** If a rapidly decreasing family has a rapidly decreasing time
-derivative `Φ'`, the derivative of `(t, x) ↦ 𝓕⁻ (Φ t) x` at `p` in the direction `y` is the
-inverse Fourier integral of the symbol `y.1 • Φ' + 2πi ⟪ξ, y.2⟫ • Φ` of
-`TauCeti.IsRapidlyDecreasingFamily.directional`. -/
+/-- *The directional derivatives.* If a rapidly decreasing family has a rapidly decreasing time
+derivative {lean}`Φ'`, the derivative of $`(t, x) \mapsto \mathcal{F}^- (\Phi t) x` at {lean}`p` in
+the direction {lean}`y` is the inverse Fourier integral of the symbol
+$`y_1 \cdot \Phi' + 2\pi i \langle \xi, y_2 \rangle \cdot \Phi`, where $`y = (y_1, y_2)` of
+{name}`TauCeti.IsRapidlyDecreasingFamily.directional`. -/
 theorem fderiv_fourierInv_apply (hΦ : IsRapidlyDecreasingFamily Φ)
     (hΦ' : IsRapidlyDecreasingFamily Φ') (hd : ∀ t ξ, HasDerivAt (Φ · ξ) (Φ' t ξ) t)
     (p y : ℝ × V) :

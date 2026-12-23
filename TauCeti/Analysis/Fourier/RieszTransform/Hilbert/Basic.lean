@@ -12,93 +12,100 @@ import Mathlib.Analysis.SpecialFunctions.NonIntegrable
 import TauCeti.Analysis.SpecialFunctions.Log.DivSub
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
 public import Mathlib.Basic.Real.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert transform
 
-On the real line the Riesz transform in the direction `v`, `R_v = rieszTransform F v`, is `v`
-times the **Hilbert transform** `H = R_1`. Its symbol is `ξ ↦ -i v sign ξ`
-(`TauCeti.rieszSymbol_real`) and its kernel is `v / (π z)` (`TauCeti.rieszKernel_real`), so off
-the support of its argument
+On the real line the Riesz transform in the direction $`v`,
+$`R_v = \operatorname{rieszTransform}(F, v)`, is $`v` times the *Hilbert transform* $`H = R_1`. Its
+symbol is $`\xi \mapsto -i v \operatorname{sign}(\xi)` ({forward}`TauCeti.rieszSymbol_real`) and its
+kernel is $`v / (\pi z)` ({forward}`TauCeti.rieszKernel_real`), so off the support of its argument
 
-`R_v f (x) = (v / π) ∫ f(y) / (x - y) dy`.
+$`R_v f(x) = (v / \pi) \int f(y) / (x - y) \, dy`.
 
-The Hilbert transform is the model Calderón–Zygmund operator. This file computes its exact `L²`
-norm and its best kernel constant, shows on explicit examples that it is not bounded on `L¹` or on
-`L^∞` and that its commutator with `x` is unbounded, and shows that its products with
+The Hilbert transform is the model Calderón–Zygmund operator. This file computes its exact $`L^2`
+norm and its best kernel constant, shows on explicit examples that it is not bounded on $`L^1` or on
+$`L^{\infty}` and that its commutator with $`x` is unbounded, and shows that its products with
 multiplication operators are not Calderón–Zygmund operators:
 
-* The symbol `-i v sign ξ` is locally constant away from the origin
-  (`TauCeti.rieszSymbol_real_eventuallyEq`), so it satisfies Mihlin's condition of every order
-  with constant `|v|` (`TauCeti.norm_iteratedFDeriv_rieszSymbol_real_le`); indeed all its
-  derivatives of positive order vanish (`TauCeti.iteratedFDeriv_rieszSymbol_real`). On the line the
-  Mihlin–Hörmander theorem asks for one derivative, so it applies to `H` directly.
-* `H` is an isometry of `L²(ℝ)`, and more generally `‖R_v f‖ = |v| ‖f‖`
-  (`TauCeti.norm_rieszTransform_real_apply`). In higher dimensions a single Riesz transform is
-  not a multiple of an isometry: only the operator norm `‖R_v‖ = ‖v‖`
-  (`TauCeti.norm_rieszTransform`) and the sum `∑ⱼ ‖Rⱼ f‖² = ‖f‖²` survive.
-* Two Riesz transforms on the line compose to a scalar, `R_v R_w = -v w`
-  (`TauCeti.rieszTransform_real_compL_rieszTransform`), since `R_v = v H`
-  (`TauCeti.rieszTransform_real_eq_smul`). In particular `H² = -I`
-  (`TauCeti.rieszTransform_one_rieszTransform_one_apply`), which is the one-dimensional case of
-  `∑ⱼ Rⱼ² = -I`. It checks the sign conventions: on `ℝ` the identity `∂_v ∂_w u = -R_v R_w Δu`
-  of `SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_neg_rieszTransform` reads
-  `u'' = -H² u'' = u''`, as it must.
-* With smoothness exponent `1`, the kernel `v / (π (x - y))` is a standard kernel with constant `C`
-  exactly when `4 |v| / π ≤ C` (`TauCeti.hasStandardKernel_rieszTransform_real_iff`), so the best
-  Calderón–Zygmund constant of `H` is `4 / π`
-  (`TauCeti.isLeast_hasStandardKernel_rieszTransform_real`). The size estimate alone holds with
-  `1 / π`; the smoothness estimate, which bounds the sum of the differences in both variables
-  whenever `2 |y - y'| < |x - y|`, forces `4 / π`, approached as `y'` moves towards `x` up to
-  distance `|x - y| / 2` from `y`.
-* The Hilbert transform of the indicator of an interval `[a, b]` is
-  `H 1_{[a, b]} (x) = π⁻¹ log |(x - a) / (x - b)|` off `[a, b]`
-  (`TauCeti.ae_rieszTransform_indicatorConstLp_eq_log_smul`). This decays like
-  `(b - a) / (π |x|)` at infinity, so it is not integrable
-  (`TauCeti.not_integrable_rieszTransform_indicatorConstLp`).
-* Hence `R_v` is not bounded on `L¹` for `v ≠ 0`: no estimate `‖R_v f‖₁ ≤ C ‖f‖₁` holds on
-  `L² ∩ L¹` (`TauCeti.not_exists_eLpNorm_one_rieszTransform_real_le`). At `p = 1` the weak type
-  `(1, 1)` bound, `TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le` applied to
-  `TauCeti.hasStandardKernel_rieszTransform`, cannot be upgraded to a strong type bound.
-  Since `L¹` bounds of multipliers pass to dilation limits of their symbols, neither is any
-  multiplier on the line whose symbol tends to `sign ξ` under dilation, for instance the smooth
-  symbol `ξ (1 + ξ²)^{-1/2}`
-  (`TauCeti.not_exists_eLpNorm_one_fourierMultiplierCLM_le_of_tendsto_sign`).
-* Near the endpoint `b` the same logarithm blows up, so `R_v (c 1_{[a, b]})` is not essentially
-  bounded for `v ≠ 0`, `a < b` and `c ≠ 0`
-  (`TauCeti.eLpNorm_top_rieszTransform_indicatorConstLp_eq_top`), and `R_v` is not bounded on
-  `L^∞`: no estimate `‖R_v f‖_∞ ≤ C ‖f‖_∞` holds on `L² ∩ L^∞`
-  (`TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le`). At `p = ∞` the substitute is the
-  bound into the functions of bounded mean oscillation, `TauCeti.HasStandardKernel.bmoSeminorm_le`
-  applied to `TauCeti.hasStandardKernel_rieszTransform`.
-* The commutator of `R_v` with multiplication by `x` is constant off the support of its argument:
-  if `f` vanishes off a compact set `s`, then `x • R_v f (x) - R_v (x • f) (x) = (v / π) • ∫ f`
-  for almost every `x ∉ s`
-  (`TauCeti.ae_smul_rieszTransform_sub_rieszTransform_eq_smul_integral`). Hence this commutator
-  is not bounded on any `Lᵖ`, `0 < p < ∞`
-  (`TauCeti.not_exists_eLpNorm_smul_rieszTransform_sub_rieszTransform_le`). The
-  Coifman–Rochberg–Weiss theorem bounds the commutator `[b, R_v]` for `b` of bounded mean
-  oscillation, and `x` is not of bounded mean oscillation
-  (`ContinuousLinearMap.bmoSeminorm_eq_top`), so the hypothesis on `b` cannot be dropped.
+* The symbol $`-i v \operatorname{sign}(\xi)` is locally constant away from the origin
+  ({forward}`TauCeti.rieszSymbol_real_eventuallyEq`), so it satisfies Mihlin's condition of every
+  order with constant $`|v|` ({forward}`TauCeti.norm_iteratedFDeriv_rieszSymbol_real_le`); indeed
+  all its derivatives of positive order vanish ({forward}`TauCeti.iteratedFDeriv_rieszSymbol_real`).
+  On the line the Mihlin–Hörmander theorem asks for one derivative, so it applies to $`H` directly.
+* $`H` is an isometry of $`L^2(\mathbb{R})`, and more generally $`\|R_v f\| = |v| \|f\|`
+  ({forward}`TauCeti.norm_rieszTransform_real_apply`). In higher dimensions a single Riesz transform
+  is not a multiple of an isometry: only the operator norm $`\|R_v\| = \|v\|`
+  ({name}`TauCeti.norm_rieszTransform`) and the sum $`\sum_j \|R_j f\|^2 = \|f\|^2` survive.
+* Two Riesz transforms on the line compose to a scalar, $`R_v R_w = -v w`
+  ({forward}`TauCeti.rieszTransform_real_compL_rieszTransform`), since $`R_v = v H`
+  ({forward}`TauCeti.rieszTransform_real_eq_smul`). In particular $`H^2 = -I`
+  ({forward}`TauCeti.rieszTransform_one_rieszTransform_one_apply`), which is the one-dimensional
+  case of $`\sum_j R_j^2 = -I`. It checks the sign conventions: on $`\mathbb{R}` the identity
+  $`\partial_v \partial_w u = -R_v R_w \Delta u` of
+  {name}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_neg_rieszTransform` reads
+  $`u'' = -H^2 u'' = u''`, as it must.
+* With smoothness exponent $`1`, the kernel $`v / (\pi (x - y))` is a standard kernel with constant
+  $`C` exactly when $`4 |v| / \pi \le C`
+  ({forward}`TauCeti.hasStandardKernel_rieszTransform_real_iff`), so the best Calderón–Zygmund
+  constant of $`H` is $`4 / \pi` ({forward}`TauCeti.isLeast_hasStandardKernel_rieszTransform_real`).
+  The size estimate alone holds with $`1 / \pi`; the smoothness estimate, which bounds the sum of
+  the differences in both variables whenever $`2 |y - y'| < |x - y|`, forces $`4 / \pi`, approached
+  as $`y'` moves towards $`x` up to distance $`|x - y| / 2` from $`y`.
+* The Hilbert transform of the indicator of an interval $`[a, b]` is
+  $`H 1_{[a, b]} (x) = \pi^{-1} \log |(x - a) / (x - b)|` off $`[a, b]`
+  ({forward}`TauCeti.ae_rieszTransform_indicatorConstLp_eq_log_smul`). This decays like
+  $`(b - a) / (\pi |x|)` at infinity, so it is not integrable
+  ({forward}`TauCeti.not_integrable_rieszTransform_indicatorConstLp`).
+* Hence $`R_v` is not bounded on $`L^1` for $`v \ne 0`: no estimate $`\|R_v f\|_1 \le C \|f\|_1`
+  holds on $`L^2 \cap L^1` ({forward}`TauCeti.not_exists_eLpNorm_one_rieszTransform_real_le`). At
+  $`p = 1` the weak type $`(1, 1)` bound,
+  {name}`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le` applied to
+  {name}`TauCeti.hasStandardKernel_rieszTransform`, cannot be upgraded to a strong type bound. Since
+  $`L^1` bounds of multipliers pass to dilation limits of their symbols, neither is any multiplier
+  on the line whose symbol tends to $`\operatorname{sign}(\xi)` under dilation, for instance the
+  smooth symbol $`\xi (1 + \xi^2)^{-1/2}`
+  ({forward}`TauCeti.not_exists_eLpNorm_one_fourierMultiplierCLM_le_of_tendsto_sign`).
+* Near the endpoint $`b` the same logarithm blows up, so $`R_v (c 1_{[a, b]})` is not essentially
+  bounded for $`v \ne 0`, $`a < b` and $`c \ne 0`
+  ({forward}`TauCeti.eLpNorm_top_rieszTransform_indicatorConstLp_eq_top`), and $`R_v` is not bounded
+  on $`L^{\infty}`: no estimate $`\|R_v f\|_{\infty} \le C \|f\|_{\infty}` holds on
+  $`L^2 \cap L^{\infty}` ({forward}`TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le`). At
+  $`p = \infty` the substitute is the bound into the functions of bounded mean oscillation,
+  {name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.EssentiallyBounded")}`TauCeti.HasStandardKernel.bmoSeminorm_le`
+  applied to {name}`TauCeti.hasStandardKernel_rieszTransform`.
+* The commutator of $`R_v` with multiplication by $`x` is constant off the support of its argument:
+  if $`f` vanishes off a compact set $`s`, then
+  $`x \cdot R_v f(x) - R_v(x \cdot f)(x) = (v / \pi) \cdot \int f` for almost every $`x \notin s`
+  ({forward}`TauCeti.ae_smul_rieszTransform_sub_rieszTransform_eq_smul_integral`). Hence this
+  commutator is not bounded on any $`L^p`, $`0 < p < \infty`
+  ({forward}`TauCeti.not_exists_eLpNorm_smul_rieszTransform_sub_rieszTransform_le`). The
+  Coifman–Rochberg–Weiss theorem bounds the commutator $`[b, R_v]` for $`b` of bounded mean
+  oscillation, and $`x` is not of bounded mean oscillation
+  ({name}`ContinuousLinearMap.bmoSeminorm_eq_top`), so the hypothesis on $`b` cannot be dropped.
 
 * Multiplying the Hilbert transform by a bounded function leaves the Calderón–Zygmund operators
-  unless the function is constant: for `v ≠ 0` and `a ∈ L^∞(ℝ)`, the operator `M_a R_v`,
-  `f ↦ a · R_v f`, has a standard kernel if and only if `a` is almost everywhere constant
-  (`TauCeti.exists_hasStandardKernel_multiplicationOperator_comp_rieszTransform_iff`), and so has
-  `R_v M_a`, `f ↦ R_v (a · f)`, the adjoint of `-M_{conj a} R_v`
-  (`TauCeti.exists_hasStandardKernel_rieszTransform_comp_multiplicationOperator_iff`). The kernel
-  `a(x) v / (π (x - y))` that `M_a R_v` would have off the diagonal fails the smoothness estimate
-  in `x` at large distances unless `a` is constant. So the Calderón–Zygmund operators are closed
-  under adjoints and linear combinations, but not under composition with multiplication
+  unless the function is constant: for $`v \ne 0` and $`a \in L^{\infty}(\mathbb{R})`, the operator
+  $`M_a R_v`, $`f \mapsto a \cdot R_v f`, has a standard kernel if and only if $`a` is almost
+  everywhere constant
+  ({forward}`TauCeti.exists_hasStandardKernel_multiplicationOperator_comp_rieszTransform_iff`), and
+  so has $`R_v M_a`, $`f \mapsto R_v (a \cdot f)`, the adjoint of $`-M_{\operatorname{conj}(a)} R_v`
+  ({forward}`TauCeti.exists_hasStandardKernel_rieszTransform_comp_multiplicationOperator_iff`). The
+  kernel $`a(x) v / (\pi (x - y))` that $`M_a R_v` would have off the diagonal fails the smoothness
+  estimate in $`x` at large distances unless $`a` is constant. So the Calderón–Zygmund operators are
+  closed under adjoints and linear combinations, but not under composition with multiplication
   operators.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II,
   §1 and Chapter III, §1.
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 5.1.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 5.1.
 * R. R. Coifman, R. Rochberg and G. Weiss, *Factorization theorems for Hardy spaces in several
-  variables*, Ann. of Math. **103** (1976), 611–635 (the commutator theorem).
+  variables*, Ann. of Math. *103* (1976), 611–635 (the commutator theorem).
 -/
 
 public section
@@ -112,13 +119,14 @@ namespace TauCeti
 
 /-! ### The symbol and the kernel on the real line -/
 
-/-- On the real line the constant of the Riesz kernel is `c₁ = Γ(1) / π = π⁻¹`. -/
+/-- On the real line the constant of the Riesz kernel is $`c_1 = \Gamma(1) / \pi = \pi^{-1}`. -/
 @[simp]
 theorem rieszConst_real : rieszConst ℝ = π⁻¹ := by
   simp [rieszConst_def]
 
-/-- On the real line the Riesz symbol in the direction `v` is `ξ ↦ -i v sign ξ`. For `v = 1` this
-is the symbol of the Hilbert transform. -/
+/-- On the real line the Riesz symbol in the direction {lean}`v` is
+$`\xi \mapsto -i v \operatorname{sign}(\xi)`. For $`v = 1` this is the symbol of the Hilbert
+transform. -/
 @[simp]
 theorem rieszSymbol_real (v ξ : ℝ) :
     rieszSymbol v ξ = -Complex.I * ((v * Real.sign ξ : ℝ) : ℂ) := by
@@ -131,8 +139,8 @@ theorem rieszSymbol_real (v ξ : ℝ) :
   · simp [Real.sign_of_pos h, abs_of_pos h]
     field_simp [h.ne']
 
-/-- On the real line the Riesz kernel in the direction `v` is `z ↦ v / (π z)`. For `v = 1` this is
-the kernel of the Hilbert transform. -/
+/-- On the real line the Riesz kernel in the direction {lean}`v` is $`z \mapsto v / (\pi z)`. For
+$`v = 1` this is the kernel of the Hilbert transform. -/
 @[simp]
 theorem rieszKernel_real (v z : ℝ) : rieszKernel v z = v / (π * z) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -142,8 +150,8 @@ theorem rieszKernel_real (v z : ℝ) : rieszKernel v z = v / (π * z) := by
   field_simp
 
 open Filter Topology in
-/-- Away from the origin the Riesz symbol on the real line, `ξ ↦ -i v sign ξ`, is locally
-constant. -/
+/-- Away from the origin the Riesz symbol on the real line,
+$`\xi \mapsto -i v \operatorname{sign}(\xi)`, is locally constant. -/
 theorem rieszSymbol_real_eventuallyEq (v : ℝ) {ξ : ℝ} (hξ : ξ ≠ 0) :
     rieszSymbol v =ᶠ[𝓝 ξ] fun _ ↦ rieszSymbol v ξ := by
   rcases hξ.lt_or_gt with h | h
@@ -154,8 +162,8 @@ theorem rieszSymbol_real_eventuallyEq (v : ℝ) {ξ : ℝ} (hξ : ξ ≠ 0) :
 
 open Filter Topology in
 /-- The Riesz symbol on the real line has derivative zero everywhere: away from the origin it is
-locally constant, and at the origin it is not differentiable unless `v = 0`, since it jumps from
-`i v` to `-i v`. -/
+locally constant, and at the origin it is not differentiable unless $`v = 0`, since it jumps from
+$`i v` to $`-i v`. -/
 theorem fderiv_rieszSymbol_real (v ξ : ℝ) : fderiv ℝ (rieszSymbol v) ξ = 0 := by
   rcases eq_or_ne ξ 0 with rfl | hξ
   · rcases eq_or_ne v 0 with rfl | hv
@@ -179,13 +187,16 @@ theorem iteratedFDeriv_rieszSymbol_real (v : ℝ) {k : ℕ} (hk : k ≠ 0) :
     Function.comp_apply]
   simpa using (continuousMultilinearCurryRightEquiv' ℝ j ℝ ℂ).symm.map_zero
 
-/-- **Mihlin's condition for the Hilbert transform.** The symbol `ξ ↦ -i v sign ξ` of `R_v` on the
-real line satisfies Mihlin's condition of every order with constant `|v|`:
-`‖D^k m ξ‖ ≤ |v| / |ξ| ^ k` for every `k` and every `ξ`. On the line the Mihlin–Hörmander theorem
-`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le` needs these bounds only
-up to order `⌊1/2⌋ + 1 = 1`, and the symbol `sign ξ` meets them because it is locally constant
-away from the origin. The symbol `ξ` fails them already at order `0`, being unbounded, matching
-that `d/dx` is bounded on no `Lᵖ` (`TauCeti.not_exists_eLpNorm_deriv_le_const_mul_eLpNorm`). -/
+/-- *Mihlin's condition for the Hilbert transform.* The symbol
+$`\xi \mapsto -i v \operatorname{sign}(\xi)` of $`R_v` on the real line satisfies Mihlin's condition
+of every order with constant $`|v|`: $`\|D^k m \xi\| \le |v| / |\xi|^k` for every {lean}`k` and
+every {lean}`ξ`. On the line the Mihlin–Hörmander theorem
+{name}`TauCeti.exists_eLpNorm_fourierMultiplierCLM_le_of_norm_iteratedFDeriv_le` needs these bounds
+only up to order $`\lfloor1/2\rfloor + 1 = 1`, and the symbol $`\operatorname{sign}(\xi)` meets them
+because it is locally constant away from the origin. The symbol {lean}`ξ` fails them already at
+order $`0`, being unbounded, matching that $`d/dx` is bounded on no $`L^p`
+({name (scope := "TauCeti.Analysis.Sobolev.DerivativeUnbounded")}`TauCeti.not_exists_eLpNorm_deriv_le_const_mul_eLpNorm`).
+-/
 theorem norm_iteratedFDeriv_rieszSymbol_real_le (v : ℝ) (k : ℕ) (ξ : ℝ) :
     ‖iteratedFDeriv ℝ k (rieszSymbol v) ξ‖ ≤ ‖v‖ / ‖ξ‖ ^ k := by
   rcases eq_or_ne k 0 with rfl | hk
@@ -194,18 +205,19 @@ theorem norm_iteratedFDeriv_rieszSymbol_real_le (v : ℝ) (k : ℕ) (ξ : ℝ) :
   · rw [iteratedFDeriv_rieszSymbol_real v hk, Pi.zero_apply, norm_zero]
     positivity
 
-/-! ### The Hilbert transform is an isometry of `L²` -/
+/-! ### The Hilbert transform is an isometry of $`L^2` -/
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- On the real line the direction `v` is the scalar multiple `v • 1` of the unit direction, so
-`R_v = v H` with `H = R_1` the Hilbert transform. -/
+/-- On the real line the direction {lean}`v` is the scalar multiple $`v \cdot 1` of the unit
+direction, so $`R_v = v H` with $`H = R_1` the Hilbert transform. -/
 theorem rieszTransform_real_eq_smul (v : ℝ) :
     rieszTransform F v = (v : ℂ) • rieszTransform F (1 : ℝ) := by
   simpa using rieszTransform_smul (F := F) v (1 : ℝ)
 
-/-- On the real line the Riesz transform in the direction `v` scales the `L²` norm by `|v|`:
-`‖R_v f‖ = |v| ‖f‖`. In particular the Hilbert transform `R_1` is an isometry of `L²(ℝ)`. -/
+/-- On the real line the Riesz transform in the direction {lean}`v` scales the $`L^2` norm by
+$`|v|`: $`\|R_v f\| = |v| \|f\|`. In particular the Hilbert transform $`R_1` is an isometry of
+$`L^2(\mathbb{R})`. -/
 @[simp]
 theorem norm_rieszTransform_real_apply (v : ℝ) (f : Lp F 2 (volume : Measure ℝ)) :
     ‖rieszTransform F v f‖ = |v| * ‖f‖ := by
@@ -218,10 +230,10 @@ theorem norm_rieszTransform_real_apply (v : ℝ) (f : Lp F 2 (volume : Measure �
 
 /-! ### The square of the Hilbert transform -/
 
-/-- **Riesz transforms on the line compose to a scalar.** On the real line
-`R_v R_w = -v w`, the one-dimensional case of `R_v R_w = -∂_v ∂_w Δ⁻¹`
-(`TauCeti.rieszTransform_compL_rieszTransform`), where `∂_v ∂_w Δ⁻¹` has symbol
-`v w ξ² / ξ² = v w` for `ξ ≠ 0`. -/
+/-- *Riesz transforms on the line compose to a scalar.* On the real line $`R_v R_w = -v w`, the
+one-dimensional case of $`R_v R_w = -\partial_v \partial_w \Delta^{-1}`
+({name}`TauCeti.rieszTransform_compL_rieszTransform`), where $`\partial_v \partial_w \Delta^{-1}`
+has symbol $`v w \xi^2 / \xi^2 = v w` for $`\xi \ne 0`. -/
 @[simp]
 theorem rieszTransform_real_compL_rieszTransform (v w : ℝ) :
     rieszTransform F v ∘L rieszTransform F w =
@@ -234,23 +246,23 @@ theorem rieszTransform_real_compL_rieszTransform (v w : ℝ) :
     ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, h1, smul_neg]
   module
 
-/-- On the real line `R_v (R_w f) = -v w f`. -/
+/-- On the real line $`R_v(R_w f) = -v w f`. -/
 @[simp]
 theorem rieszTransform_real_rieszTransform_apply (v w : ℝ) (f : Lp F 2 (volume : Measure ℝ)) :
     rieszTransform F v (rieszTransform F w f) = -((v * w) • f) := by
   rw [← ContinuousLinearMap.comp_apply, rieszTransform_real_compL_rieszTransform]
   simp
 
-/-- **The square of the Hilbert transform is `-I`.** On the real line the Hilbert transform
-`H = R_1` satisfies `H (H f) = -f` for every `f ∈ L²(ℝ)`. -/
+/-- *The square of the Hilbert transform is $`-I`.* On the real line the Hilbert transform
+$`H = R_1` satisfies $`H(H f) = -f` for every $`f \in L^2(\mathbb{R})`. -/
 theorem rieszTransform_one_rieszTransform_one_apply (f : Lp F 2 (volume : Measure ℝ)) :
     rieszTransform F (1 : ℝ) (rieszTransform F (1 : ℝ) f) = -f := by
   simp
 
 /-! ### The sharp kernel constant -/
 
-/-- The two smoothness differences of the kernel `v / (π (x - y))` of `R_v` have the same size, and
-their sum is `2 |v| |y - y'| / (π |x - y| |x - y'|)`. -/
+/-- The two smoothness differences of the kernel $`v / (\pi (x - y))` of $`R_v` have the same size,
+and their sum is $`2 |v| |y - y'| / (\pi |x - y| |x - y'|)`. -/
 private theorem norm_rieszKernel_real_sub_add_norm_rieszKernel_real_sub (v : ℝ) {x y y' : ℝ}
     (hy : x ≠ y) (hy' : x ≠ y') :
     ‖(rieszKernel v (x - y) : ℂ) - (rieszKernel v (x - y') : ℂ)‖ +
@@ -272,8 +284,8 @@ private theorem norm_rieszKernel_real_sub_add_norm_rieszKernel_real_sub (v : ℝ
   simp [abs_div, abs_mul, abs_of_pos Real.pi_pos]
   ring
 
-/-- The smoothness estimate for the kernel `v / (π (x - y))` of `R_v`: the sum of the two
-differences is at most `(4 |v| / π) |y - y'| / |x - y| ^ 2` whenever `2 |y - y'| < |x - y|`. -/
+/-- The smoothness estimate for the kernel $`v / (\pi (x - y))` of $`R_v`: the sum of the two
+differences is at most $`(4 |v| / \pi) |y - y'| / |x - y|^2` whenever $`2 |y - y'| < |x - y|`. -/
 private theorem norm_rieszKernel_real_sub_add_norm_rieszKernel_real_sub_le (v : ℝ) {x y y' : ℝ}
     (hy : 2 * |y - y'| < |x - y|) :
     ‖(rieszKernel v (x - y) : ℂ) - (rieszKernel v (x - y') : ℂ)‖ +
@@ -296,9 +308,9 @@ private theorem norm_rieszKernel_real_sub_add_norm_rieszKernel_real_sub_le (v : 
     _ = 4 * |v| / π * |y - y'| * (π * (|x - y| * |x - y'|)) := by field_simp
 
 open Filter Topology in
-/-- The constant `4 |v| / π` in the smoothness estimate for the kernel `v / (π (x - y))` cannot be
-lowered: at `x = 0`, `y = 1` and `y' = 1 - t` the estimate reads `2 |v| / π ≤ C (1 - t)` for
-`0 < t < 1 / 2`, and `t` can tend to `1 / 2`. -/
+/-- The constant $`4 |v| / \pi` in the smoothness estimate for the kernel $`v / (\pi (x - y))`
+cannot be lowered: at $`x = 0`, $`y = 1` and $`y' = 1 - t` the estimate reads
+$`2 |v| / \pi \le C (1 - t)` for $`0 < t < 1 / 2`, and $`t` can tend to $`1 / 2`. -/
 private theorem le_of_forall_norm_rieszKernel_real_sub_add_norm_rieszKernel_real_sub_le (v : ℝ)
     {C : ℝ} (h : ∀ x y y' : ℝ, 2 * |y - y'| < |x - y| →
       ‖(rieszKernel v (x - y) : ℂ) - (rieszKernel v (x - y') : ℂ)‖ +
@@ -321,15 +333,15 @@ private theorem le_of_forall_norm_rieszKernel_real_sub_add_norm_rieszKernel_real
   have := ge_of_tendsto hlim (eventually_of_mem (Ioo_mem_nhdsLT (by norm_num)) key)
   linarith [show 4 * |v| / π = 2 * (2 * |v| / π) by ring]
 
-/-- **The Calderón–Zygmund constant of the Hilbert transform.** With smoothness exponent `1`, the
-kernel `v / (π (x - y))` of the Riesz transform `R_v` on the real line is a standard kernel with
-constant `C` exactly when `4 |v| / π ≤ C`. For the Hilbert transform `H = R_1` the best constant is
-`4 / π`.
+/-- *The Calderón–Zygmund constant of the Hilbert transform.* With smoothness exponent $`1`, the
+kernel $`v / (\pi (x - y))` of the Riesz transform $`R_v` on the real line is a standard kernel with
+constant {lean}`C` exactly when $`4 |v| / \pi \le C`. For the Hilbert transform $`H = R_1` the best
+constant is $`4 / \pi`.
 
-The size estimate alone, `|v| / (π |x - y|) ≤ C / |x - y|`, only needs `|v| / π ≤ C`. The
-smoothness estimate needs `4 |v| / π`: the sum of the two differences is
-`2 |v| |y - y'| / (π |x - y| |x - y'|)`, and as `y'` approaches the point between `y` and `x` at
-distance `|x - y| / 2` from `y`, the factor `|x - y'|` approaches `|x - y| / 2`. -/
+The size estimate alone, $`|v| / (\pi |x - y|) \le C / |x - y|`, only needs $`|v| / \pi \le C`. The
+smoothness estimate needs $`4 |v| / \pi`: the sum of the two differences is
+$`2 |v| |y - y'| / (\pi |x - y| |x - y'|)`, and as $`y'` approaches the point between $`y` and $`x`
+at distance $`|x - y| / 2` from $`y`, the factor $`|x - y'|` approaches $`|x - y| / 2`. -/
 theorem hasStandardKernel_rieszTransform_real_iff (v : ℝ) {C : ℝ≥0} :
     HasStandardKernel (rieszTransform F v) (fun x y ↦ (rieszKernel v (x - y) : ℂ)) C 1 ↔
       4 * |v| / π ≤ C := by
@@ -354,8 +366,8 @@ theorem hasStandardKernel_rieszTransform_real_iff (v : ℝ) {C : ℝ≥0} :
     refine (norm_rieszKernel_real_sub_add_norm_rieszKernel_real_sub_le v hy).trans ?_
     gcongr
 
-/-- The best Calderón–Zygmund constant of the Riesz transform `R_v` on the real line with
-smoothness exponent `1` is `4 |v| / π`; for the Hilbert transform it is `4 / π`. -/
+/-- The best Calderón–Zygmund constant of the Riesz transform $`R_v` on the real line with
+smoothness exponent $`1` is $`4 |v| / \pi`; for the Hilbert transform it is $`4 / \pi`. -/
 theorem isLeast_hasStandardKernel_rieszTransform_real (v : ℝ) :
     IsLeast {C : ℝ≥0 |
         HasStandardKernel (rieszTransform F v) (fun x y ↦ (rieszKernel v (x - y) : ℂ)) C 1}
@@ -365,12 +377,13 @@ theorem isLeast_hasStandardKernel_rieszTransform_real (v : ℝ) :
 
 /-! ### The Hilbert transform of an interval -/
 
-/-- **The Hilbert transform of an interval.** On the real line, the Riesz transform in the
-direction `v` of `c` times the indicator of `[a, b]` is
+/-- *The Hilbert transform of an interval.* On the real line, the Riesz transform in the
+direction {lean}`v` of {lean}`c` times the indicator of $`[a, b]` is
 
-`R_v (c 1_{[a, b]}) (x) = (v / π) log |(x - a) / (x - b)| · c`
+$`R_v (c 1_{[a, b]}) (x) = (v / \pi) \log |(x - a) / (x - b)| \cdot c`
 
-for almost every `x ∉ [a, b]`. (`Real.log` takes the logarithm of the absolute value.) -/
+for almost every $`x \notin [a, b]`. ({name}`Real.log` takes the logarithm of the absolute value.)
+-/
 theorem ae_rieszTransform_indicatorConstLp_eq_log_smul (v : ℝ) {a b : ℝ} (hab : a ≤ b)
     (c : F) :
     ∀ᵐ x, x ∉ Icc a b →
@@ -396,9 +409,9 @@ theorem ae_rieszTransform_indicatorConstLp_eq_log_smul (v : ℝ) {a b : ℝ} (ha
   rw [uIcc_of_le (by linarith)]
   exact fun h ↦ hxs ⟨by linarith [h.2], by linarith [h.1]⟩
 
-/-- **The Hilbert transform of an interval is not integrable.** On the real line, for `v ≠ 0`,
-`a < b` and `c ≠ 0`, the Riesz transform `R_v (c 1_{[a, b]})` is not integrable: for large `x` its
-norm is at least `|v| (b - a) ‖c‖ / (2 π x)`. -/
+/-- *The Hilbert transform of an interval is not integrable.* On the real line, for $`v \ne 0`,
+$`a < b` and $`c \ne 0`, the Riesz transform $`R_v (c 1_{[a, b]})` is not integrable: for large $`x`
+its norm is at least $`|v| (b - a) \|c\| / (2 \pi x)`. -/
 theorem not_integrable_rieszTransform_indicatorConstLp {v : ℝ} (hv : v ≠ 0) {a b : ℝ}
     (hab : a < b) {c : F} (hc : c ≠ 0) :
     ¬ Integrable (rieszTransform F v
@@ -437,11 +450,11 @@ theorem not_integrable_rieszTransform_indicatorConstLp {v : ℝ} (hv : v ≠ 0) 
         simp only [C]; field_simp
     _ ≤ |v| / π * Real.log ((x - a) / (x - b)) * ‖c‖ := by gcongr
 
-/-- **The Hilbert transform is not bounded on `L¹`.** On the real line, for `v ≠ 0` and nonzero
-`F`, there is no constant `C` with `‖R_v f‖₁ ≤ C ‖f‖₁` for every `f ∈ L²`: the indicator of
-`[0, 1]` is integrable while its Riesz transform is not. The weak type `(1, 1)` bound
-(`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le` applied to
-`TauCeti.hasStandardKernel_rieszTransform`) is the substitute at this endpoint. -/
+/-- *The Hilbert transform is not bounded on $`L^1`.* On the real line, for $`v \ne 0` and nonzero
+{lean}`F`, there is no constant $`C` with $`\|R_v f\|_1 \le C \|f\|_1` for every $`f \in L^2`: the
+indicator of $`[0, 1]` is integrable while its Riesz transform is not. The weak type $`(1, 1)` bound
+({name}`TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le` applied to
+{name}`TauCeti.hasStandardKernel_rieszTransform`) is the substitute at this endpoint. -/
 theorem not_exists_eLpNorm_one_rieszTransform_real_le [Nontrivial F] {v : ℝ} (hv : v ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ f : Lp F 2 (volume : Measure ℝ),
       eLpNorm (rieszTransform F v f) 1 volume ≤ C * eLpNorm f 1 volume := by
@@ -458,13 +471,15 @@ theorem not_exists_eLpNorm_one_rieszTransform_real_le [Nontrivial F] {v : ℝ} (
       ((hC f).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top hf))))
 
 open Filter Topology in
-/-- **Multipliers asymptotic to the Hilbert transform are not bounded on `L¹`.** On the real line
-let `m = ψ` almost everywhere, and let the dilated symbols `ψ (c n • ·)`, `c n > 0`, converge almost
-everywhere to `sign`, the symbol of `i H`. Then there is no constant `C` with
-`‖T_m f‖₁ ≤ C ‖f‖₁` for every `f ∈ L²`, for nonzero `F`: such a bound would pass to the limit
-symbol (`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul`) and bound the
-Hilbert transform on `L¹`. This applies to smooth symbols such as `ξ (1 + ξ²)^{-1/2}`, which agree
-with `sign ξ` only asymptotically as `|ξ| → ∞`. -/
+/-- *Multipliers asymptotic to the Hilbert transform are not bounded on $`L^1`.* On the real line
+let $`m = \psi` almost everywhere, and let the dilated symbols $`\psi(c(n) \cdot \,\cdot\,)`,
+$`c(n) > 0`, converge almost everywhere to
+{name (scope := "Mathlib.Order.Hom.PowersetCard")}`Set.powersetCard.sign`, the symbol of $`i H`.
+Then there is no constant $`C` with $`\|T_m f\|_1 \le C \|f\|_1` for every $`f \in L^2`, for nonzero
+{lean}`F`: such a bound would pass to the limit symbol
+({name}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_le_of_tendsto_comp_smul`) and bound the
+Hilbert transform on $`L^1`. This applies to smooth symbols such as $`\xi (1 + \xi^2)^{-1/2}`, which
+agree with $`\operatorname{sign}(\xi)` only asymptotically as $`|\xi| \to \infty`. -/
 theorem not_exists_eLpNorm_one_fourierMultiplierCLM_le_of_tendsto_sign [Nontrivial F]
     {m : Lp ℂ ∞ (volume : Measure ℝ)} {ψ : ℝ → ℂ} (hψ : m =ᵐ[volume] ψ) {c : ℕ → ℝ}
     (hc : ∀ n, 0 < c n)
@@ -487,9 +502,10 @@ theorem not_exists_eLpNorm_one_fourierMultiplierCLM_le_of_tendsto_sign [Nontrivi
     eLpNorm_congr_ae (Lp.coeFn_smul _ _), eLpNorm_const_smul, eNorm_eq_nnNorm] using h
 
 open Filter Topology in
-/-- **The Hilbert transform of an interval is unbounded.** On the real line, for `v ≠ 0`, `a < b`
-and `c ≠ 0`, the Riesz transform `R_v (c 1_{[a, b]})` is not essentially bounded: just to the
-right of `b` its norm is `(|v| / π) log ((x - a) / (x - b)) ‖c‖`, which tends to `∞` as `x → b`. -/
+/-- *The Hilbert transform of an interval is unbounded.* On the real line, for $`v \ne 0`, $`a < b`
+and $`c \ne 0`, the Riesz transform $`R_v (c 1_{[a, b]})` is not essentially bounded: just to the
+right of {lean}`b` its norm is $`(|v| / \pi) \log ((x - a) / (x - b)) \|c\|`, which tends to
+$`\infty` as $`x \to b`. -/
 theorem eLpNorm_top_rieszTransform_indicatorConstLp_eq_top {v : ℝ} (hv : v ≠ 0) {a b : ℝ}
     (hab : a < b) {c : F} (hc : c ≠ 0) :
     eLpNorm (rieszTransform F v
@@ -513,11 +529,13 @@ theorem eLpNorm_top_rieszTransform_indicatorConstLp_eq_top {v : ℝ} (hv : v ≠
         exact hx fun h ↦ (not_le.2 hxb) h.2
   exact not_lt_top_iff.1 fun h ↦ hg ((memLp_iff_eLpNorm_of_ne_zero ENNReal.top_ne_zero).2 h)
 
-/-- **The Hilbert transform is not bounded on `L^∞`.** On the real line, for `v ≠ 0` and nonzero
-`F`, there is no constant `C` with `‖R_v f‖_∞ ≤ C ‖f‖_∞` for every `f ∈ L²`: the indicator of
-`[0, 1]` is bounded while its Riesz transform is not. The substitute at this endpoint is the bound
-from `L^∞` into the functions of bounded mean oscillation
-(`TauCeti.HasStandardKernel.bmoSeminorm_le` applied to `TauCeti.hasStandardKernel_rieszTransform`).
+/-- *The Hilbert transform is not bounded on $`L^{\infty}`.* On the real line, for $`v \ne 0` and
+nonzero {lean}`F`, there is no constant $`C` with $`\|R_v f\|_{\infty} \le C \|f\|_{\infty}` for
+every $`f \in L^2`: the indicator of $`[0, 1]` is bounded while its Riesz transform is not. The
+substitute at this endpoint is the bound from $`L^{\infty}` into the functions of bounded mean
+oscillation
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.EssentiallyBounded")}`TauCeti.HasStandardKernel.bmoSeminorm_le`
+applied to {name}`TauCeti.hasStandardKernel_rieszTransform`).
 -/
 theorem not_exists_eLpNorm_top_rieszTransform_real_le [Nontrivial F] {v : ℝ} (hv : v ≠ 0) :
     ¬ ∃ C : ℝ≥0, ∀ f : Lp F 2 (volume : Measure ℝ),
@@ -534,15 +552,15 @@ theorem not_exists_eLpNorm_top_rieszTransform_real_le [Nontrivial F] {v : ℝ} (
   rw [eLpNorm_top_rieszTransform_indicatorConstLp_eq_top hv zero_lt_one hc] at h
   exact lt_irrefl _ h
 
-/-! ### The commutator with multiplication by `x` -/
+/-! ### The commutator with multiplication by $`x` -/
 
-/-- **The commutator of the Hilbert transform with `x`.** On the real line let `f ∈ L²` vanish
-almost everywhere off a compact set `s`, and let `g ∈ L²` be `x • f`. Off `s` the commutator of
-the Riesz transform `R_v` with multiplication by `x` is the constant
+/-- *The commutator of the Hilbert transform with $`x`.* On the real line let $`f \in L^2` vanish
+almost everywhere off a compact set {lean}`s`, and let $`g \in L^2` be $`x \cdot f`. Off {lean}`s`
+the commutator of the Riesz transform $`R_v` with multiplication by $`x` is the constant
 
-`x • R_v f (x) - R_v g (x) = (v / π) • ∫ f`
+$`x \cdot R_v f(x) - R_v g(x) = (v / \pi) \cdot \int f`
 
-for almost every `x ∉ s`. -/
+for almost every $`x \notin s`. -/
 theorem ae_smul_rieszTransform_sub_rieszTransform_eq_smul_integral (v : ℝ)
     {f g : Lp F 2 (volume : Measure ℝ)} {s : Set ℝ} (hs : IsCompact s)
     (hf : ∀ᵐ x, x ∉ s → f x = 0) (hg : ∀ᵐ x, g x = x • f x) :
@@ -575,15 +593,16 @@ theorem ae_smul_rieszTransform_sub_rieszTransform_eq_smul_integral (v : ℝ)
   have h₂ : Integrable fun y ↦ (v / π) • f y := hfi.smul (v / π)
   rw [integral_congr_ae hpt, integral_sub h₁ h₂, integral_smul, integral_smul, sub_sub_cancel]
 
-/-- **The commutator of the Hilbert transform with `x` is unbounded.** On the real line, for
-`v ≠ 0`, nonzero `F` and `0 < p < ∞`, there is no constant `C` with
+/-- *The commutator of the Hilbert transform with $`x` is unbounded.* On the real line, for
+$`v \ne 0`, nonzero {lean}`F` and $`0 < p < \infty`, there is no constant $`C` with
 
-`‖x • R_v f - R_v (x • f)‖_p ≤ C ‖f‖_p`
+$`\|x \cdot R_v f - R_v (x \cdot f)\|_p \le C \|f\|_p`
 
-for all `f ∈ L²` with `x • f ∈ L²`. This is consistent with the
-Coifman–Rochberg–Weiss theorem `TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`, which
-bounds `[b, T]` for `b` of bounded mean oscillation, since `x` does not have bounded mean
-oscillation (`ContinuousLinearMap.bmoSeminorm_eq_top`). -/
+for all $`f \in L^2` with $`x \cdot f \in L^2`. This is consistent with the Coifman–Rochberg–Weiss
+theorem
+{name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.Commutator")}`TauCeti.exists_eLpNorm_smul_sub_le_of_norm_sub_le_mul_rpow`,
+which bounds $`[b, T]` for $`b` of bounded mean oscillation, since $`x` does not have bounded mean
+oscillation ({name}`ContinuousLinearMap.bmoSeminorm_eq_top`). -/
 theorem not_exists_eLpNorm_smul_rieszTransform_sub_rieszTransform_le [Nontrivial F] {v : ℝ}
     (hv : v ≠ 0) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) :
     ¬ ∃ C : ℝ≥0, ∀ f g : Lp F 2 (volume : Measure ℝ), (∀ᵐ x, g x = x • f x) →
@@ -637,21 +656,21 @@ theorem not_exists_eLpNorm_smul_rieszTransform_sub_rieszTransform_le [Nontrivial
 /-! ### Multiplying the Hilbert transform by a bounded function
 
 The Calderón–Zygmund operators are closed under adjoints and linear combinations, but not under
-composition with multiplication operators: for `v ≠ 0` and `a ∈ L^∞(ℝ)` the operators `M_a R_v`
-and `R_v M_a` have a standard kernel only when `a` is almost everywhere constant. Off the support
-of `f = 1_{[2N, 3N]} e`, the operator `M_a R_v` takes the value
-`a(x) (v / π) log |(x - 2N) / (x - 3N)| e`, whose logarithm tends to `log (2 / 3)` as `N → ∞`. A
-standard kernel `K` of `M_a R_v` would give the value `(∫_{[2N, 3N]} K x y dy) e`, and by the
-smoothness estimate in the first variable these integrals at two points `x₁` and `x₂` differ by
-`O(N^{-δ})`. So `a(x₁) = a(x₂)`. -/
+composition with multiplication operators: for $`v \ne 0` and $`a \in L^{\infty}(\mathbb{R})` the
+operators $`M_a R_v` and $`R_v M_a` have a standard kernel only when $`a` is almost everywhere
+constant. Off the support of $`f = 1_{[2N, 3N]} e`, the operator $`M_a R_v` takes the value
+$`a(x) (v / \pi) \log |(x - 2N) / (x - 3N)| e`, whose logarithm tends to $`\log (2 / 3)` as
+$`N \to \infty`. A standard kernel $`K` of $`M_a R_v` would give the value
+$`(\int_{[2N, 3N]} K x y dy) e`, and by the smoothness estimate in the first variable these
+integrals at two points $`x_1` and $`x_2` differ by $`O(N^{-\delta})`. So $`a(x_1) = a(x_2)`. -/
 
 section Multiplication
 
 open Filter Topology
 
 omit [CompleteSpace F] in
-/-- Integrals of a standard kernel on the real line over `[2N, 3N]` in the second variable become
-independent of the first variable as `N → ∞`. -/
+/-- Integrals of a standard kernel on the real line over $`[2N, 3N]` in the second variable become
+independent of the first variable as $`N \to \infty`. -/
 private theorem HasStandardKernel.tendsto_setIntegral_Icc_sub_setIntegral_Icc
     {T : Lp F 2 (volume : Measure ℝ) →L[ℂ] Lp F 2 (volume : Measure ℝ)} {K : ℝ → ℝ → ℂ}
     {C : ℝ≥0} {δ : ℝ} (h : HasStandardKernel T K C δ) (x₁ x₂ : ℝ) :
@@ -689,8 +708,8 @@ private theorem HasStandardKernel.tendsto_setIntegral_Icc_sub_setIntegral_Icc
         field_simp
         ring
 
-/-- The ratio `(x - 2N) / (x - 3N)` tends to `2 / 3` as `N → ∞`, and so does its logarithm to
-`log (2 / 3)`. -/
+/-- The ratio $`(x - 2N) / (x - 3N)` tends to $`2 / 3` as $`N \to \infty`, and so does its logarithm
+to $`\log (2 / 3)`. -/
 private theorem tendsto_log_sub_two_mul_div_sub_three_mul (x : ℝ) :
     Tendsto (fun N : ℝ ↦ Real.log ((x - 2 * N) / (x - 3 * N))) atTop (𝓝 (Real.log (2 / 3))) := by
   have h : Tendsto (fun N : ℝ ↦ (x * N⁻¹ - 2) / (x * N⁻¹ - 3)) atTop
@@ -705,8 +724,8 @@ private theorem tendsto_log_sub_two_mul_div_sub_three_mul (x : ℝ) :
   congr 1
   field_simp
 
-/-- Off `[2N, 3N]`, an operator `M_a R_v` with a standard kernel `K` acts on `1_{[2N, 3N]} e` both
-through the Hilbert transform of the interval and through the kernel. -/
+/-- Off $`[2N, 3N]`, an operator $`M_a R_v` with a standard kernel {lean}`K` acts on
+$`1_{[2N, 3N]} e` both through the Hilbert transform of the interval and through the kernel. -/
 private theorem ae_mul_log_eq_setIntegral_of_hasStandardKernel [Nontrivial F] {v : ℝ}
     {a : Lp ℂ ∞ (volume : Measure ℝ)} {K : ℝ → ℝ → ℂ} {C : ℝ≥0} {δ : ℝ}
     (h : HasStandardKernel ((Lp.multiplicationOperator a).comp (rieszTransform F v)) K C δ)
@@ -738,10 +757,10 @@ private theorem ae_mul_log_eq_setIntegral_of_hasStandardKernel [Nontrivial F] {v
     _ = (∫ y in Icc (2 * N) (3 * N), K x y) • e := by
       rw [integral_smul_const, integral_indicator measurableSet_Icc]
 
-/-- **Multiples of the Hilbert transform by bounded functions.** On the real line, for `v ≠ 0` and
-`a ∈ L^∞(ℝ)`, the operator `M_a R_v`, `f ↦ a · R_v f`, has a standard kernel if and only if `a` is
-almost everywhere constant. So the Calderón–Zygmund operators are not closed under composition with
-multiplication operators. -/
+/-- *Multiples of the Hilbert transform by bounded functions.* On the real line, for $`v \ne 0` and
+$`a \in L^{\infty}(\mathbb{R})`, the operator $`M_a R_v`, $`f \mapsto a \cdot R_v f`, has a standard
+kernel if and only if {lean}`a` is almost everywhere constant. So the Calderón–Zygmund operators are
+not closed under composition with multiplication operators. -/
 theorem exists_hasStandardKernel_multiplicationOperator_comp_rieszTransform_iff [Nontrivial F]
     {v : ℝ} (hv : v ≠ 0) (a : Lp ℂ ∞ (volume : Measure ℝ)) :
     (∃ (K : ℝ → ℝ → ℂ) (C : ℝ≥0) (δ : ℝ),
@@ -779,9 +798,10 @@ theorem exists_hasStandardKernel_multiplicationOperator_comp_rieszTransform_iff 
       ContinuousLinearMap.id_comp]
     exact ⟨_, _, _, (hasStandardKernel_rieszTransform v).smul c⟩
 
-/-- **The Hilbert transform of multiples by bounded functions.** On the real line, for `v ≠ 0` and
-`a ∈ L^∞(ℝ)`, the operator `R_v M_a`, `f ↦ R_v (a · f)`, has a standard kernel if and only if `a`
-is almost everywhere constant. Its adjoint is `-M_{conj a} R_v`. -/
+/-- *The Hilbert transform of multiples by bounded functions.* On the real line, for $`v \ne 0` and
+$`a \in L^{\infty}(\mathbb{R})`, the operator $`R_v M_a`, $`f \mapsto R_v (a \cdot f)`, has a
+standard kernel if and only if {lean}`a` is almost everywhere constant. Its adjoint is
+$`-M_{\operatorname{conj}(a)} R_v`. -/
 theorem exists_hasStandardKernel_rieszTransform_comp_multiplicationOperator_iff [Nontrivial F]
     {v : ℝ} (hv : v ≠ 0) (a : Lp ℂ ∞ (volume : Measure ℝ)) :
     (∃ (K : ℝ → ℝ → ℂ) (C : ℝ≥0) (δ : ℝ),

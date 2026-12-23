@@ -13,49 +13,58 @@ public import TauCeti.Analysis.Convex.FiniteMean
 import TauCeti.GroupTheory.FiniteAbelian.CharacterOrthogonality
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walsh characters and the Walsh expansion on the Boolean cube
 
-The *Boolean cube* is the additive group `ι → ZMod 2` of `ι`-indexed bit vectors. For a finite
-set `S` of coordinates, the *Walsh character* `walsh S` sends `x` to `∏ i ∈ S, (-1) ^ x i`; under
-the dictionary sending a bit `a` to the sign `(-1) ^ a`, it is the monomial `∏ i ∈ S, x i` on the
-cube `{±1}^ι`. This file develops vector-valued expansions in these characters. Real-valued
-functions recover the usual Fourier analysis of Boolean functions. The character kernel and
-reconstruction specialize `CommGroup.sum_inv_mul_monoidHom_apply_eq_ite` and
-`CommGroup.sum_inv_smul_sum_smul` via the classification of real cube characters.
+The _Boolean cube_ is the additive group {forward_lean}`ι → ZMod 2` of $`\iota`-indexed bit vectors.
+For a finite set $`S` of coordinates, the _Walsh character_ {forward_lean (ns := TauCeti)}`walsh S`
+sends $`x` to $`\prod_{i \in S} (-1)^{x(i)}`; under the dictionary sending a bit $`a` to the sign
+$`(-1)^a`, it is the monomial $`\prod_{i \in S} x(i)` on the cube $`\{\pm 1\}^\iota`. This file
+develops vector-valued expansions in these characters. Real-valued functions recover the usual
+Fourier analysis of Boolean functions. The character kernel and reconstruction specialize
+{name}`CommGroup.sum_inv_mul_monoidHom_apply_eq_ite` and {name}`CommGroup.sum_inv_smul_sum_smul` via
+the classification of real cube characters.
 
 ## Main definitions
 
-* `TauCeti.walsh S`: the Walsh character of a finite set `S` of coordinates.
-* `TauCeti.walshAddChar S`: `walsh S` bundled as an additive character of the cube.
-* `TauCeti.walshMonoidHomEquiv`: Walsh frequencies enumerate all real multiplicative
+* {forward_lean}`TauCeti.walsh S`: the Walsh character of a finite set $`S` of coordinates.
+* {forward_lean}`TauCeti.walshAddChar S`: {forward_lean (ns := TauCeti)}`walsh S` bundled as an
+  additive character of the cube.
+* {forward}`TauCeti.walshMonoidHomEquiv`: Walsh frequencies enumerate all real multiplicative
   characters of the cube.
-* `TauCeti.walshCoeff f S`: the uniform average of `walsh S x • f x` for a vector-valued
-  function `f` on a finite cube.
+* {forward}`TauCeti.walshCoeff` of $`f` and $`S`: the uniform average of
+  $`\operatorname{walsh}(S, x) \cdot f(x)` for a vector-valued function $`f` on a finite cube.
 
 ## Main results
 
-* `TauCeti.walsh_add`, `TauCeti.walsh_zero`: `walsh S` is an additive character.
-* `TauCeti.walsh_mul_walsh`: `walsh S * walsh T = walsh (S ∆ T)`.
-* `TauCeti.existsUnique_walsh_eq_addChar`: on a finite cube every real additive character is
-  `walsh S` for exactly one `S`.
-* `TauCeti.expect_walsh`, `TauCeti.expect_walsh_mul_walsh`: the average of `walsh S` is `1` or
-  `0` according as `S` is empty or not, and the Walsh characters are orthonormal.
-* `TauCeti.sum_walsh_mul_walsh`: the character kernel is the cube cardinality on the
+* {forward}`TauCeti.walsh_add`, {forward}`TauCeti.walsh_zero`:
+  {forward_lean (ns := TauCeti)}`walsh S` is an additive character.
+* {forward}`TauCeti.walsh_mul_walsh`:
+  $`\operatorname{walsh}(S) \cdot \operatorname{walsh}(T) = \operatorname{walsh}(S \mathbin{\Delta} T)`.
+* {forward}`TauCeti.existsUnique_walsh_eq_addChar`: on a finite cube every real additive character
+  is {forward_lean (ns := TauCeti)}`walsh S` for exactly one $`S`.
+* {forward}`TauCeti.expect_walsh`, {forward}`TauCeti.expect_walsh_mul_walsh`: the average of
+  {forward_lean (ns := TauCeti)}`walsh S` is $`1` or $`0` according as $`S` is empty or not, and the
+  Walsh characters are orthonormal.
+* {forward}`TauCeti.sum_walsh_mul_walsh`: the character kernel is the cube cardinality on the
   diagonal and zero off it.
-* `TauCeti.sum_walsh_smul_walshCoeff`: the Walsh expansion
-  `∑ S, walsh S x • walshCoeff f S = f x`, with the uniqueness of its coefficients
-  `TauCeti.walshCoeff_sum_walsh_smul` and `TauCeti.walshCoeff_injective`.
+* {forward}`TauCeti.sum_walsh_smul_walshCoeff`: the Walsh expansion
+  $`\sum_S \operatorname{walsh}(S, x) \cdot \operatorname{walshCoeff}(f, S) = f(x)`, with the
+  uniqueness of its coefficients {forward}`TauCeti.walshCoeff_sum_walsh_smul` and
+  {forward}`TauCeti.walshCoeff_injective`.
 
 ## References
 
-* Hytönen, van Neerven, Veraar and Weis, *Analysis in Banach Spaces I*, §4.3, pp. 309–311,
+* Hytönen, van Neerven, Veraar and Weis, _Analysis in Banach Spaces I_, §4.3, pp. 309–311,
   for vector-valued Walsh expansions.
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Chapter 1: Definition 1.2, Facts 1.6, 1.7 and 1.12, Theorems 1.1 and 1.5,
   Proposition 1.8.
-* R. de Wolf, *A Brief Introduction to Fourier Analysis on the Boolean Cube*, Theory of
+* R. de Wolf, _A Brief Introduction to Fourier Analysis on the Boolean Cube_, Theory of
   Computing Library, Graduate Surveys 1 (2008), Section 2.
 -/
 
@@ -70,8 +79,8 @@ variable {ι : Type*}
 
 /-! ### Walsh characters -/
 
-/-- The **Walsh character** of a finite set `S` of coordinates: the real function on the cube
-`ι → ZMod 2` sending `x` to `∏ i ∈ S, (-1) ^ x i`. Its values are `±1`. -/
+/-- The *Walsh character* of a finite set {lean}`S` of coordinates: the real function on the cube
+{lean}`ι → ZMod 2` sending {lean}`x` to $`\prod_{i \in S} (-1)^{x(i)}`. Its values are $`\pm1`. -/
 noncomputable def walsh (S : Finset ι) (x : ι → ZMod 2) : ℝ :=
   ∏ i ∈ S, (-1 : ℝ) ^ (x i).val
 
@@ -151,8 +160,8 @@ lemma walsh_mul_walsh [DecidableEq ι] (S T : Finset ι) (x : ι → ZMod 2) :
   linear_combination (∏ i ∈ S \ T, (-1 : ℝ) ^ (x i).val) *
     (∏ i ∈ T \ S, (-1 : ℝ) ^ (x i).val) * hST
 
-/-- The value of a Walsh character at the point with a single nonzero entry, at `i`: it is `-1`
-if `i ∈ S` and `1` otherwise. -/
+/-- The value of a Walsh character at the point with a single nonzero entry, at {lean}`i`: it is
+$`-1` if $`i \in S` and $`1` otherwise. -/
 lemma walsh_single_one [DecidableEq ι] (S : Finset ι) (i : ι) :
     walsh S (Pi.single i 1) = if i ∈ S then -1 else 1 := by
   rw [walsh_def, ← prod_ite_eq' S i fun _ ↦ (-1 : ℝ)]
@@ -174,7 +183,7 @@ lemma walsh_injective : Function.Injective (walsh : Finset ι → (ι → ZMod 2
 @[simp] lemma walsh_inj {S T : Finset ι} : walsh S = walsh T ↔ S = T :=
   walsh_injective.eq_iff
 
-/-- The Walsh character `walsh S` as an additive character of the cube `ι → ZMod 2`. -/
+/-- The Walsh character {lean}`walsh S` as an additive character of the cube {lean}`ι → ZMod 2`. -/
 noncomputable def walshAddChar (S : Finset ι) : AddChar (ι → ZMod 2) ℝ where
   toFun := walsh S
   map_zero_eq_one' := walsh_zero S
@@ -185,7 +194,7 @@ noncomputable def walshAddChar (S : Finset ι) : AddChar (ι → ZMod 2) ℝ whe
 @[simp] lemma walshAddChar_eq_zero_iff {S : Finset ι} : walshAddChar S = 0 ↔ S = ∅ := by
   rw [← AddChar.coe_eq_one, coe_walshAddChar, ← walsh_empty, walsh_inj]
 
-/-- **Classification of the real characters of the cube.** On a finite cube, every additive
+/-- *Classification of the real characters of the cube.* On a finite cube, every additive
 character with real values is the Walsh character of exactly one set of coordinates. -/
 theorem existsUnique_walsh_eq_addChar [Finite ι] (ψ : AddChar (ι → ZMod 2) ℝ) :
     ∃! S : Finset ι, ⇑ψ = walsh S := by
@@ -215,18 +224,18 @@ section Fintype
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The average of a Walsh character over the cube is `1` for the empty set and `0` otherwise. -/
+/-- The average of a Walsh character over the cube is $`1` for the empty set and $`0` otherwise. -/
 lemma expect_walsh (S : Finset ι) : 𝔼 x, walsh S x = if S = ∅ then 1 else 0 := by
   simp_rw [← coe_walshAddChar, AddChar.expect_eq_ite, walshAddChar_eq_zero_iff]
 
-/-- **Orthonormality of the Walsh characters.** -/
+/-- *Orthonormality of the Walsh characters.* -/
 lemma expect_walsh_mul_walsh (S T : Finset ι) :
     𝔼 x, walsh S x * walsh T x = if S = T then 1 else 0 := by
   simp_rw [walsh_mul_walsh, expect_walsh, symmDiff_eq_empty]
 
 omit [DecidableEq ι] in
-/-- The sum of all Walsh characters at `x` is `2 ^ n` at `x = 0` and vanishes elsewhere, where
-`n` is the number of coordinates. -/
+/-- The sum of all Walsh characters at {lean}`x` is $`2^n` at $`x = 0` and vanishes elsewhere, where
+$`n` is the number of coordinates. -/
 lemma sum_walsh (x : ι → ZMod 2) :
     ∑ S, walsh S x = if x = 0 then 2 ^ Fintype.card ι else 0 := by
   have h : ∑ S, walsh S x = ∏ i, (1 + (-1 : ℝ) ^ (x i).val) := by
@@ -284,8 +293,8 @@ variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
 private noncomputable local instance (priority := low) walshCoeffNNRatModule : Module ℚ≥0 E :=
   Module.compHom E (algebraMap ℚ≥0 ℝ)
 
-/-- The **Walsh coefficient** of a vector-valued function on the cube: the uniform average
-against `walsh S`. The real scalar action also covers complex spaces by restriction of scalars. -/
+/-- The *Walsh coefficient* of a vector-valued function on the cube: the uniform average against
+{lean}`walsh S`. The real scalar action also covers complex spaces by restriction of scalars. -/
 noncomputable def walshCoeff
     (f : (ι → ZMod 2) → E) (S : Finset ι) : E :=
   𝔼 x, walsh S x • f x
@@ -304,7 +313,7 @@ lemma walshCoeff_eq_finiteMean {G : Type*} [AddCommGroup G] [Module ℝ G]
   rw [walshCoeff_eq_inv_card_smul_sum, finiteMean_eq_inv_smul_sum]
 
 /-- For real-valued functions, the Walsh coefficient is the uniform average of the pointwise
-product `f x * walsh S x`. -/
+product $`f(x) \cdot \operatorname{walsh}(S, x)`. -/
 lemma walshCoeff_eq_expect_mul_walsh (f : (ι → ZMod 2) → ℝ) (S : Finset ι) :
     walshCoeff f S = 𝔼 x, f x * walsh S x := by
   simp [walshCoeff_eq_inv_card_smul_sum, Fintype.expect_eq_sum_div_card, div_eq_inv_mul, mul_comm]
@@ -343,9 +352,9 @@ lemma walshCoeff_add_right (f : (ι → ZMod 2) → E) (a : ι → ZMod 2) (S : 
   simp only [Equiv.coe_addRight, walsh_add, smul_smul, mul_left_comm (walsh S a),
     walsh_mul_self, mul_one]
 
-/-- The Walsh coefficient at `S` of the directional Laplacian
-`x ↦ (2 : ℝ)⁻¹ • (f x - f (x + Pi.single i 1))` is `walshCoeff f S` if `i ∈ S` and
-`0` otherwise. -/
+/-- The Walsh coefficient at {lean}`S` of the directional Laplacian
+{lean}`fun x ↦ (2 : ℝ)⁻¹ • (f x - f (x + Pi.single i 1))` is {lean}`walshCoeff f S` if $`i \in S`
+and $`0` otherwise. -/
 @[simp] theorem walshCoeff_half_smul_sub_add_single {G : Type*} [AddCommGroup G] [Module ℝ G]
     (i : ι) (f : (ι → ZMod 2) → G) (S : Finset ι) :
     walshCoeff (fun x ↦ (2 : ℝ)⁻¹ • (f x - f (x + Pi.single i 1))) S =
@@ -397,7 +406,8 @@ theorem walshCoeff_sum_walsh_smul_finset {κ : Type*} (s : Finset κ)
   rw [← Finset.sum_fn, walshCoeff_sum]
   simp only [walshCoeff_walsh_smul]
 
-/-- Taking the coefficient at `S` of the synthesized function returns the prescribed `c S`. -/
+/-- Taking the coefficient at {lean}`S` of the synthesized function returns the prescribed
+{lean}`c S`. -/
 @[simp] theorem walshCoeff_sum_walsh_smul (c : Finset ι → E) (S : Finset ι) :
     walshCoeff (fun x ↦ ∑ T, walsh T x • c T) S = c S := by
   simp [walshCoeff_sum_walsh_smul_finset]

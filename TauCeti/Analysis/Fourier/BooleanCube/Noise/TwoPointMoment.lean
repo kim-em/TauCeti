@@ -9,43 +9,50 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import TauCeti.Analysis.Fourier.BooleanCube.TwoPoint
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import TauCeti.Analysis.Normed.Module.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vector-valued two-point inequality
 
-For vectors `x` and `y` in a real normed space and a uniform random sign `r ∈ {1, -1}`, the
-two-point moment `twoPointMoment p x y = ((‖x + y‖ ^ p + ‖x - y‖ ^ p) / 2) ^ p⁻¹` is, for `1 ≤ p`,
-the `L^p` norm of the random vector `x + r y`, and for `0 < p < 1` its `L^p` quasinorm; for other
-exponents it is only this formula. The noise operator with parameter `ρ` on the cube of dimension
-one sends `x + r y` to `x + ρ r y`.
+For vectors $`x` and $`y` in a real normed space and a uniform random sign $`r \in \{1, -1\}`, the
+two-point moment
+$`\operatorname{twoPointMoment}(p, x, y) = ((\|x + y\|^p + \|x - y\|^p) / 2)^{p^{-1}}` is, for
+$`1 \le p`, the $`L^p` norm of the random vector $`x + r y`, and for $`0 < p < 1` its $`L^p`
+quasinorm; for other exponents it is only this formula. The noise operator with parameter $`\rho` on
+the cube of dimension one sends $`x + r y` to $`x + \rho r y`.
 
-The norms of `x + ρ r y` are dominated by the scalar noise operator applied to the norms of
-`x ± y` (`twoPointMoment_smul_le_twoPointNorm`), so the scalar two-point inequality transfers to
-every normed space. Conversely, a line spanned by a unit vector carries the scalar inequality, so
-the exact scalar conditions on `ρ` are also necessary on every nonzero space. This is the
-one-coordinate case of hypercontractivity of vector-valued noise on the Boolean cube.
+The norms of $`x + \rho r y` are dominated by the scalar noise operator applied to the norms of
+$`x \pm y`
+({forward (full := TauCeti.twoPointMoment_smul_le_twoPointNorm)}`twoPointMoment_smul_le_twoPointNorm`),
+so the scalar two-point inequality transfers to every normed space. Conversely, a line spanned by a
+unit vector carries the scalar inequality, so the exact scalar conditions on $`\rho` are also
+necessary on every nonzero space. This is the one-coordinate case of hypercontractivity of
+vector-valued noise on the Boolean cube.
 
 ## Main definitions
 
-* `TauCeti.twoPointMoment p x y`: the two-point moment of `x + r y` for a uniform random sign `r`,
-  its `L^p` norm when `1 ≤ p`.
+* {forward}`TauCeti.twoPointMoment` applied to $`p`, $`x`, $`y`: the two-point moment of $`x + r y`
+  for a uniform random sign $`r`, its $`L^p` norm when $`1 \le p`.
 
 ## Main results
 
-* `TauCeti.cubeNorm_norm_add_walsh_singleton_smul`: the moment on the whole cube of a function
-  of a single sign `x + walsh {i} • y` is `twoPointMoment p x y`.
-* `TauCeti.twoPointMoment_smul_le_twoPointNorm`: pointwise domination of vector-valued noise by
-  scalar noise of the norms.
-* `TauCeti.twoPointMoment_smul_le_iff`: for `1 ≤ p ≤ q`, `0 ≤ ρ` and a nonzero real normed space
-  (more generally, a seminormed space with a vector of nonzero norm),
-  `twoPointMoment q x (ρ • y) ≤ twoPointMoment p x y` holds for all `x`, `y` exactly when `ρ ≤ 1`
-  and `ρ ^ 2 * (q - 1) ≤ p - 1`.
+* {forward}`TauCeti.cubeNorm_norm_add_walsh_singleton_smul`: the moment on the whole cube of a
+  function of a single sign $`x + \operatorname{walsh}(\{i\}) \cdot y` is
+  $`\operatorname{twoPointMoment}(p, x, y)`.
+* {forward}`TauCeti.twoPointMoment_smul_le_twoPointNorm`: pointwise domination of vector-valued
+  noise by scalar noise of the norms.
+* {forward}`TauCeti.twoPointMoment_smul_le_iff`: for $`1 \le p \le q`, $`0 \le \rho` and a nonzero
+  real normed space (more generally, a seminormed space with a vector of nonzero norm),
+  $`\operatorname{twoPointMoment}(q, x, \rho \cdot y) \le \operatorname{twoPointMoment}(p, x, y)`
+  holds for all $`x`, $`y` exactly when $`\rho \le 1` and $`\rho^2 \cdot (q - 1) \le p - 1`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Lemma 6.2.2 and Theorem 6.2.3, pp. 18–21.
-* A. Bonami, *Étude des coefficients de Fourier des fonctions de `L^p(G)`*, Annales de
+* A. Bonami, _Étude des coefficients de Fourier des fonctions de $`L^p(G)`_, Annales de
   l'Institut Fourier 20 (1970).
 -/
 
@@ -57,9 +64,10 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- The two-point moment `((‖x + y‖ ^ p + ‖x - y‖ ^ p) / 2) ^ p⁻¹` of the random vector `x + r y`
-for a uniform random sign `r ∈ {1, -1}`. For `1 ≤ p` it is the `L^p` norm of `x + r y`, and for
-`0 < p < 1` its `L^p` quasinorm; for other exponents it is only this formula. -/
+/-- The two-point moment {lean}`((‖x + y‖ ^ p + ‖x - y‖ ^ p) / 2) ^ p⁻¹` of the random vector
+$`x + r y` for a uniform random sign $`r \in \{1, -1\}`. For $`1 \le p` it is the $`L^p` norm of
+$`x + r y`, and for $`0 < p < 1` its $`L^p` quasinorm; for other exponents it is only this formula.
+-/
 noncomputable def twoPointMoment (p : ℝ) (x y : E) : ℝ :=
   ((‖x + y‖ ^ p + ‖x - y‖ ^ p) / 2) ^ p⁻¹
 
@@ -70,7 +78,7 @@ lemma twoPointMoment_nonneg (p : ℝ) (x y : E) : 0 ≤ twoPointMoment p x y := 
   rw [twoPointMoment_def]
   positivity
 
-/-- The two-point moment is symmetric in `x` and `y`. -/
+/-- The two-point moment is symmetric in {lean}`x` and {lean}`y`. -/
 lemma twoPointMoment_comm (p : ℝ) (x y : E) : twoPointMoment p x y = twoPointMoment p y x := by
   rw [twoPointMoment_def, twoPointMoment_def, add_comm y, norm_sub_rev y]
 
@@ -97,7 +105,7 @@ lemma twoPointMoment_comm (p : ℝ) (x y : E) : twoPointMoment p x y = twoPointM
 @[simp] lemma twoPointMoment_real (p a b : ℝ) : twoPointMoment p a b = twoPointNorm p a b := by
   simp [twoPointMoment_def, twoPointNorm_def]
 
-/-- The two-point moment only sees the norms of `x + y` and `x - y`: it is the scalar two-point
+/-- The two-point moment only sees the norms of $`x + y` and $`x - y`: it is the scalar two-point
 norm of the function taking these two values. -/
 lemma twoPointMoment_eq_twoPointNorm (p : ℝ) (x y : E) :
     twoPointMoment p x y =
@@ -127,17 +135,17 @@ lemma twoPointMoment_smul {𝕜 : Type*} [NormedField 𝕜] [NormedSpace 𝕜 E]
 
 variable [NormedSpace ℝ E]
 
-/-- On the line through `x`, the two-point moment of `a • x + r (b • x)` is `‖x‖` times the
-scalar two-point norm of `a + r b`. -/
+/-- On the line through {lean}`x`, the two-point moment of $`a \cdot x + r (b \cdot x)` is $`\|x\|`
+times the scalar two-point norm of $`a + r b`. -/
 lemma twoPointMoment_smul_smul {p : ℝ} (hp : p ≠ 0) (x : E) (a b : ℝ) :
     twoPointMoment p (a • x) (b • x) = ‖x‖ * twoPointNorm p a b := by
   rw [← abs_norm x, ← twoPointNorm_mul_mul hp]
   simp only [twoPointMoment_def, twoPointNorm_def, ← add_smul, ← sub_smul, norm_smul,
     Real.norm_eq_abs, mul_comm ‖x‖, ← add_mul, ← sub_mul, abs_mul, abs_norm]
 
-/-- **Domination by scalar noise.** For `|ρ| ≤ 1` and `0 ≤ p`, the two-point moment of
-`x + ρ r y` is at most the scalar two-point formula of `a + ρ b r`, where `a ± b` are the norms of
-`x ± y`. For `1 ≤ p` both sides are `L^p` norms. -/
+/-- *Domination by scalar noise.* For $`|\rho| \le 1` and $`0 \le p`, the two-point moment of
+$`x + \rho r y` is at most the scalar two-point formula of $`a + \rho b r`, where $`a \pm b` are the
+norms of $`x \pm y`. For $`1 \le p` both sides are $`L^p` norms. -/
 theorem twoPointMoment_smul_le_twoPointNorm {p ρ : ℝ} (hp : 0 ≤ p) (hρ : |ρ| ≤ 1) (x y : E) :
     twoPointMoment p x (ρ • y) ≤
       twoPointNorm p ((‖x + y‖ + ‖x - y‖) / 2) (ρ * ((‖x + y‖ - ‖x - y‖) / 2)) := by
@@ -150,10 +158,11 @@ theorem twoPointMoment_smul_le_twoPointNorm {p ρ : ℝ} (hp : 0 ≤ p) (hρ : |
   · exact hplus.trans (le_abs.2 (Or.inl (by linarith)))
   · exact hminus.trans (le_abs.2 (Or.inl (by linarith)))
 
-/-- **Bonami's two-point inequality for vectors, with its converse.** Let `1 ≤ p ≤ q`, `0 ≤ ρ`,
-and let `E` be a real seminormed space containing a vector of nonzero norm, for instance any
-nonzero normed space. The noise operator `x + r y ↦ x + ρ r y` is a contraction from `L^p` to
-`L^q` for all `x, y ∈ E` exactly when `ρ ≤ 1` and `ρ ^ 2 * (q - 1) ≤ p - 1`. -/
+/-- *Bonami's two-point inequality for vectors, with its converse.* Let $`1 \le p \le q`,
+$`0 \le \rho`, and let {lean}`E` be a real seminormed space containing a vector of nonzero norm, for
+instance any nonzero normed space. The noise operator $`x + r y \mapsto x + \rho r y` is a
+contraction from $`L^p` to $`L^q` for all $`x, y \in E` exactly when $`\rho \le 1` and
+$`\rho^2 \cdot (q - 1) \le p - 1`. -/
 theorem twoPointMoment_smul_le_iff [NontrivialTopology E] {p q ρ : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q)
     (hρ : 0 ≤ ρ) :
     (∀ x y : E, twoPointMoment q x (ρ • y) ≤ twoPointMoment p x y) ↔

@@ -12,40 +12,44 @@ import TauCeti.MeasureTheory.Measure.Regular
 import TauCeti.RepresentationTheory.Continuous.Integrated.Algebra
 import TauCeti.RepresentationTheory.Continuous.Pontryagin.Continuity
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of strongly continuous unitary representations
 
-Let `π` be a strongly continuous unitary representation of a locally compact abelian group `G`
-on a complex Hilbert space `H`, and let `ξ ∈ H`. The
-diagonal matrix coefficient `g ↦ ⟪ξ, π(g) ξ⟫` is the Fourier–Stieltjes transform of a finite
-inner regular positive measure on the Pontryagin dual of `G`. This is the cyclic form of the
+Let $`\pi` be a strongly continuous unitary representation of a locally compact abelian group $`G`
+on a complex Hilbert space $`H`, and let $`\xi \in H`. The diagonal matrix coefficient
+$`g \mapsto \langle \xi, \pi(g) \xi \rangle` is the Fourier–Stieltjes transform of a finite inner
+regular positive measure on the Pontryagin dual of $`G`. This is the cyclic form of the
 Stone–Naimark–Ambrose–Godement spectral theorem.
 
-The operators `π(g)` are only strongly continuous, so the spectral measure is built from the
-integrated operators `π(f)`, `f ∈ L¹(G)`, taken with respect to a Haar measure. They generate a
-unital commutative C⋆-algebra `A`, and the vector functional `a ↦ ⟪ξ, a ξ⟫` is integration
-against a finite measure `ν` on the character space of `A`. A character `ω` that does not vanish
-on every integrated operator determines a continuous group character `χ_ω` with
-`ω(π(g) π(f)) = χ_ω(g) ω(π(f))`; this assignment is continuous on the open set of such
-characters, and the image of `ν` under it is the required measure. The characters annihilating
-every integrated operator do not contribute: since `π(f) ξ` approximates `ξ`, the identity
-`∫ |ω(π(f)) - 1|² dν = ‖π(f) ξ - ξ‖²` forces their measure to be zero.
-Compact approximation inside the open set of non-annihilating characters then proves that the
-pushforward measure is inner regular.
+The operators $`\pi(g)` are only strongly continuous, so the spectral measure is built from the
+integrated operators $`\pi(f)`, $`f \in L^1(G)`, taken with respect to a Haar measure. They generate
+a unital commutative C⋆-algebra $`A`, and the vector functional
+$`a \mapsto \langle \xi, a \xi \rangle` is integration against a finite measure $`\nu` on the
+character space of $`A`. A character $`\omega` that does not vanish on every integrated operator
+determines a continuous group character $`\chi_{\omega}` with
+$`\omega(\pi(g) \pi(f)) = \chi_{\omega}(g) \omega(\pi(f))`; this assignment is continuous on the
+open set of such characters, and the image of $`\nu` under it is the required measure. The
+characters annihilating every integrated operator do not contribute: since $`\pi(f) \xi`
+approximates $`\xi`, the identity $`\int |\omega(\pi(f)) - 1|^2 \, d\nu = \|\pi(f) \xi - \xi\|^2`
+forces their measure to be zero. Compact approximation inside the open set of non-annihilating
+characters then proves that the pushforward measure is inner regular.
 
-No second countability of `G` and no separability of `H` is needed: the integrated form is defined
+No second countability of $`G` and no separability of $`H` is needed: the integrated form is defined
 for the Haar measure through its inner regularity for compact sets.
 
 ## Main declarations
 
-* `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner`: a diagonal matrix coefficient
-  of a strongly continuous unitary representation of a locally compact abelian group is the
-  Fourier–Stieltjes transform of a finite inner regular measure on the dual group.
+* {forward}`ContRepresentation.exists_pontryaginMeasureTransform_eq_inner`: a diagonal matrix
+  coefficient of a strongly continuous unitary representation of a locally compact abelian group is
+  the Fourier–Stieltjes transform of a finite inner regular measure on the dual group.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §§3.2,
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §§3.2,
   4.4 and Theorem 4.44.
 -/
 
@@ -79,7 +83,7 @@ private noncomputable instance : CommCStarAlgebra (algebra π hcont hπ) where
 private abbrev op (f : G →₁[Measure.addHaar] ℂ) : algebra π hcont hπ :=
   π.integratedOperatorL1ToAlgebra hcont hπ.exists_norm_le Measure.addHaar f
 
-/-- A translated integrated operator `π(g) π(f)`, as an element of the integrated algebra. -/
+/-- A translated integrated operator $`\pi(g) \pi(f)`, as an element of the integrated algebra. -/
 private abbrev translate (f : G →₁[Measure.addHaar] ℂ) (g : G) : algebra π hcont hπ :=
   π.translatedIntegratedOperatorL1 hcont hπ.exists_norm_le Measure.addHaar f g
 
@@ -103,7 +107,7 @@ private abbrev support : Set (characterSpace ℂ (algebra π hcont hπ)) :=
   π.integratedCharacterSet hcont hπ.exists_norm_le (algebra π hcont hπ) (mem_algebra π hcont hπ)
 
 open Classical in
-/-- The continuous group character attached to a character of the integrated algebra, and `1`
+/-- The continuous group character attached to a character of the integrated algebra, and $`1`
 for a character annihilating every integrated operator. -/
 private def dual (ω : characterSpace ℂ (algebra π hcont hπ)) :
     PontryaginDual (Multiplicative G) :=
@@ -112,7 +116,7 @@ private def dual (ω : characterSpace ℂ (algebra π hcont hπ)) :
       (mem_algebra π hcont hπ) hπ ⟨ω, hω⟩
   else 1
 
-/-- **The translation equation.** Every character of the integrated algebra multiplies a
+/-- *The translation equation.* Every character of the integrated algebra multiplies a
 translated integrated operator by its group character. -/
 private lemma apply_translate (ω : characterSpace ℂ (algebra π hcont hπ)) (g : G)
     (f : G →₁[Measure.addHaar] ℂ) :
@@ -133,13 +137,14 @@ private lemma continuousOn_dual : ContinuousOn (dual π hcont hπ) (support π h
   refine (π.continuous_integratedCharacterToPontryaginDual hcont _ _ _ hπ).congr fun ω ↦ ?_
   simp [dual, ω.property]
 
-/-- The integrated operator `π(f) - 1` sends `ξ` to `π(f) ξ - ξ`. -/
+/-- The integrated operator $`\pi(f) - 1` sends {lean}`ξ` to $`\pi(f) \xi - \xi`. -/
 private lemma op_sub_one_apply (f : G →₁[Measure.addHaar] ℂ) (ξ : H) :
     ((op π hcont hπ f - 1 : algebra π hcont hπ) : H →L[ℂ] H) ξ =
       π.integratedOperatorL1 hcont hπ.exists_norm_le Measure.addHaar f ξ - ξ := by
   simp
 
-/-- Some `π(f) - 1` moves `ξ` by at most `δ`, since `π(f) ξ` approximates `ξ`. -/
+/-- Some $`\pi(f) - 1` moves {lean}`ξ` by at most {lean}`δ`, since $`\pi(f) \xi` approximates
+{lean}`ξ`. -/
 private lemma exists_norm_op_sub_one_le (ξ : H) {δ : ℝ} (hδ : 0 < δ) :
     ∃ f : G →₁[Measure.addHaar] ℂ,
       ‖((op π hcont hπ f - 1 : algebra π hcont hπ) : H →L[ℂ] H) ξ‖ ≤ δ := by
@@ -177,9 +182,10 @@ private lemma ae_mem_support [MeasurableSpace (characterSpace ℂ (algebra π hc
     nlinarith [Real.sq_sqrt hεreal.le, norm_nonneg ((a : H →L[ℂ] H) ξ)]
   simpa using hbound.trans (ENNReal.ofReal_le_ofReal hsq)
 
-/-- If `ν` represents the positive vector functional of `ξ`, then integrating `ω ↦ ω a` against
-a weight bounded by `1` costs at most `δ ν(Δ) + ‖a ξ‖² / δ`, for every `δ > 0`. This is the
-bound of an `L¹` norm by an `L²` norm, through `‖z‖ ≤ δ + ‖z‖² / δ`. -/
+/-- If {lean}`ν` represents the positive vector functional of {lean}`ξ`, then integrating
+$`\omega \mapsto \omega a` against a weight bounded by $`1` costs at most
+$`\delta \nu(\Delta) + \|a \xi\|^2 / \delta`, for every $`\delta > 0`. This is the bound of an
+$`L^1` norm by an $`L^2` norm, through $`\|z\| \le \delta + \|z\|^2 / \delta`. -/
 private lemma norm_integral_mul_apply_le [MeasurableSpace (characterSpace ℂ (algebra π hcont hπ))]
     [BorelSpace (characterSpace ℂ (algebra π hcont hπ))]
     {ν : Measure (characterSpace ℂ (algebra π hcont hπ))} [IsFiniteMeasure ν] {ξ : H}
@@ -215,8 +221,10 @@ private lemma measurable_dual [MeasurableSpace (characterSpace ℂ (algebra π h
   exact (continuousOn_dual π hcont hπ).measurable_piecewise continuousOn_const
     (π.isOpen_integratedCharacterSet hcont _ _ _).measurableSet
 
-/-- If `ν` represents the vector functional of `ξ` on the integrated algebra, then for
-`a = π(f) - 1`, `⟪ξ, π(g) ξ⟫ - ∫ χ_ω(g) dν = ∫ χ_ω(g) ω(a) dν - ⟪ξ, π(g) (a ξ)⟫`. -/
+/-- If {lean}`ν` represents the vector functional of {lean}`ξ` on the integrated algebra, then for
+$`a = \pi(f) - 1`,
+$`\langle \xi, \pi(g) \xi \rangle - \int \chi_{\omega}(g) \, d\nu = \int \chi_{\omega}(g) \omega(a) \, d\nu - \langle \xi, \pi(g) (a \xi) \rangle`.
+-/
 private lemma inner_sub_integral_dual_eq [MeasurableSpace (characterSpace ℂ (algebra π hcont hπ))]
     [BorelSpace (characterSpace ℂ (algebra π hcont hπ))]
     {ν : Measure (characterSpace ℂ (algebra π hcont hπ))} [IsFiniteMeasure ν] {ξ : H}
@@ -244,9 +252,9 @@ private lemma inner_sub_integral_dual_eq [MeasurableSpace (characterSpace ℂ (a
     (.of_forall fun ω ↦ by simp)) hχ, ← hf', op_sub_one_apply, map_sub, inner_sub_right]
   ring
 
-/-- **The matrix coefficient is the integral of the group characters.** If `ν` represents the
-positive vector functional of `ξ` on the integrated algebra, then
-`⟪ξ, π(g) ξ⟫ = ∫ χ_ω(g) dν(ω)`. -/
+/-- *The matrix coefficient is the integral of the group characters.* If {lean}`ν` represents the
+positive vector functional of {lean}`ξ` on the integrated algebra, then
+$`\langle \xi, \pi(g) \xi \rangle = \int \chi_{\omega}(g) \, d\nu(\omega)`. -/
 private lemma inner_eq_integral_dual [MeasurableSpace (characterSpace ℂ (algebra π hcont hπ))]
     [BorelSpace (characterSpace ℂ (algebra π hcont hπ))]
     {ν : Measure (characterSpace ℂ (algebra π hcont hπ))} [IsFiniteMeasure ν] {ξ : H}
@@ -289,10 +297,12 @@ variable {G : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGrou
   [BorelSpace (PontryaginDual (Multiplicative G))]
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Spectral theorem for strongly continuous unitary representations**, cyclic form. For a
-strongly continuous unitary representation `π` of a locally compact abelian group `G` on a
-Hilbert space `H` and a vector `ξ`, the matrix coefficient `g ↦ ⟪ξ, π(g) ξ⟫` is the
-Fourier–Stieltjes transform of a finite inner regular measure on the Pontryagin dual of `G`. -/
+/-- *Spectral theorem for strongly continuous unitary representations*, cyclic form. For a strongly
+continuous unitary representation {lean}`π` of a locally compact abelian group {lean}`G` on a
+Hilbert space {lean}`H` and a vector {lean}`ξ`, the matrix coefficient
+$`g \mapsto \langle \xi, \pi(g) \xi \rangle` is the Fourier–Stieltjes transform of a finite inner
+regular measure on the Pontryagin dual of {lean}`G`.
+-/
 theorem ContRepresentation.exists_pontryaginMeasureTransform_eq_inner
     (π : ContRepresentation ℂ (Multiplicative G) H)
     (hcont : ∀ v, Continuous fun g : G ↦ π (.ofAdd g) v)

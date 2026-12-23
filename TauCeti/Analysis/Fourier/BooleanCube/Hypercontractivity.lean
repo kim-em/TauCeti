@@ -9,18 +9,23 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Noise.Basic
 import TauCeti.Algebra.BigOperators.Expect
 import TauCeti.Analysis.Fourier.BooleanCube.TwoPoint
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypercontractive inequality on the Boolean cube
 
-For `p ≤ q` with `1 < q` and a real `ρ` with `ρ ^ 2 * (q - 1) ≤ p - 1`, which forces `1 ≤ p`
-and `|ρ| ≤ 1`, the noise operator `noise ρ` does not increase norms from `L^p` to `L^q` of the
-cube: `cubeNorm q (noise ρ f) ≤ cubeNorm p f` for every real function `f` on `ι → ZMod 2`. As
-`q` may exceed `p`, this is much stronger than the contraction of every `L^p` norm by
-`noise ρ`: smoothing by the noise operator makes a function's large values rarer. Together with
-Hölder's inequality it gives the two-function form
-`𝔼 x, f x * noise ρ g x ≤ cubeNorm (1 + r) f * cubeNorm (1 + s) g` for `r, s ≥ 0` with
-`r * s ≤ 1` and `ρ ^ 2 ≤ r * s`.
+For $`p \le q` with $`1 < q` and a real $`\rho` with $`\rho^2 \cdot (q - 1) \le p - 1`, which forces
+$`1 \le p` and $`|\rho| \le 1`, the noise operator $`\operatorname{noise}(\rho)` does not increase
+norms from $`L^p` to $`L^q` of the cube:
+$`\operatorname{cubeNorm}(q, \operatorname{noise}(\rho, f)) \le \operatorname{cubeNorm}(p, f)` for
+every real function $`f` on {forward_lean}`ι → ZMod 2`. As $`q` may exceed $`p`, this is much
+stronger than the contraction of every $`L^p` norm by $`\operatorname{noise}(\rho)`: smoothing by
+the noise operator makes a function's large values rarer. Together with Hölder's inequality it gives
+the two-function form
+$`\mathbb{E}(x), f(x) \cdot \operatorname{noise}(\rho, g, x) \le \operatorname{cubeNorm}(1 + r, f) \cdot \operatorname{cubeNorm}(1 + s, g)`
+for $`r, s \ge 0` with $`r \cdot s \le 1` and $`\rho^2 \le r \cdot s`.
 
 The inequality bounds the moments of functions of bounded degree, shows that small sets are
 noise sensitive, and through these yields the level inequalities and the theorems of Kahn, Kalai
@@ -28,31 +33,32 @@ and Linial and of Friedgut on coordinates of large influence.
 
 ## Main results
 
-* `TauCeti.cubeNorm_noise_le`: **the hypercontractive inequality**
-  `cubeNorm q (noise ρ f) ≤ cubeNorm p f`.
-* `TauCeti.expect_mul_noise_le_cubeNorm_mul_cubeNorm`: its two-function form.
+* {forward}`TauCeti.cubeNorm_noise_le`: *the hypercontractive inequality*
+  $`\operatorname{cubeNorm}(q, \operatorname{noise}(\rho, f)) \le \operatorname{cubeNorm}(p, f)`.
+* {forward}`TauCeti.expect_mul_noise_le_cubeNorm_mul_cubeNorm`: its two-function form.
 
 ## Implementation notes
 
-The proof is by induction on the number of coordinates, the case of one coordinate being
-Bonami's two-point inequality `TauCeti.twoPointNorm_mul_le`. Split the cube at a coordinate `i`
-into the two faces `x i = 0` and `x i = 1`, and let `U` and `V` be the noise operator on the
-remaining coordinates applied to the restrictions of `f` to these faces. At a point `y` of the
-smaller cube, the values of `noise ρ f` on the two faces above `y` are `a + ρ d` and `a - ρ d`
-with `a = (U y + V y) / 2` and `d = (U y - V y) / 2`, so the two-point inequality bounds their
-mean `q`-th power by `((|U y| ^ p + |V y| ^ p) / 2) ^ (q / p)`. Minkowski's inequality in
-`L^(q / p)` of the smaller cube, applied to the two functions `|U| ^ p` and `|V| ^ p`, followed by
-the inequality on the smaller cube, bounds the mean of this over `y` by `(cubeNorm p f) ^ q`.
-The sign of `ρ` plays no role, as the two-point inequality only involves `ρ ^ 2`.
+The proof is by induction on the number of coordinates, the case of one coordinate being Bonami's
+two-point inequality {name}`TauCeti.twoPointNorm_mul_le`. Split the cube at a coordinate $`i` into
+the two faces $`x(i) = 0` and $`x(i) = 1`, and let $`U` and $`V` be the noise operator on the
+remaining coordinates applied to the restrictions of $`f` to these faces. At a point $`y` of the
+smaller cube, the values of $`\operatorname{noise}(\rho, f)` on the two faces above $`y` are
+$`a + \rho d` and $`a - \rho d` with $`a = (U(y) + V(y)) / 2` and $`d = (U(y) - V(y)) / 2`, so the
+two-point inequality bounds their mean $`q`-th power by $`((|U y|^p + |V y|^p) / 2)^{q / p}`.
+Minkowski's inequality in $`L^{q / p}` of the smaller cube, applied to the two functions $`|U|^p`
+and $`|V|^p`, followed by the inequality on the smaller cube, bounds the mean of this over $`y` by
+$`\operatorname{cubeNorm}(p, f)^q`. The sign of $`\rho` plays no role, as the two-point inequality
+only involves $`\rho^2`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 10.1, the Hypercontractivity Theorem and the Two-Function
   Hypercontractivity Theorem.
-* R. de Wolf, *A Brief Introduction to Fourier Analysis on the Boolean Cube*, Theory of
+* R. de Wolf, _A Brief Introduction to Fourier Analysis on the Boolean Cube_, Theory of
   Computing Library Graduate Surveys 1 (2008), Theorem 4.1.
-* A. Bonami, *Étude des coefficients de Fourier des fonctions de `L^p(G)`*, Annales de
+* A. Bonami, _Étude des coefficients de Fourier des fonctions de $`L^p(G)`_, Annales de
   l'Institut Fourier 20 (1970).
 -/
 
@@ -67,21 +73,22 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Splitting the cube at a coordinate -/
 
-/-- The restriction of `f` to the face `{x | x i = b}` of the cube, as a function on the cube of
-the remaining coordinates. -/
+/-- The restriction of {lean}`f` to the face {lean}`{x : ι → ZMod 2 | x i = b}` of the cube, as a
+function on the cube of the remaining coordinates. -/
 private noncomputable def cubeSlice (i : ι) (f : (ι → ZMod 2) → ℝ) (b : ZMod 2) :
     ({j // j ≠ i} → ZMod 2) → ℝ :=
   fun y ↦ f ((Equiv.funSplitAt i (ZMod 2)).symm (b, y))
 
-/-- The noise kernel is the product of its factor at the coordinate `i` and the noise kernel of
-the remaining coordinates. -/
+/-- The noise kernel is the product of its factor at the coordinate {lean}`i` and the noise kernel
+of the remaining coordinates. -/
 private lemma noiseKernel_eq_mul_noiseKernel_subtype_ne (ρ : ℝ) (i : ι) (x y : ι → ZMod 2) :
     noiseKernel ρ x y = (1 + ρ * (-1) ^ (x i + y i).val) / 2 *
       noiseKernel ρ (fun j : {j // j ≠ i} ↦ x j) (fun j ↦ y j) := by
   rw [noiseKernel_def, noiseKernel_def, Fintype.prod_eq_mul_prod_subtype_ne _ i]
 
-/-- Above a point `y` of the cube of the coordinates other than `i`, the noise operator is a
-combination of the noise operator of the smaller cube applied to the two slices of `f`. -/
+/-- Above a point {lean}`y` of the cube of the coordinates other than {lean}`i`, the noise operator
+is a combination of the noise operator of the smaller cube applied to the two slices of {lean}`f`.
+-/
 private lemma noise_funSplitAt_symm (ρ : ℝ) (i : ι) (f : (ι → ZMod 2) → ℝ) (b : ZMod 2)
     (y : {j // j ≠ i} → ZMod 2) :
     noise ρ f ((Equiv.funSplitAt i (ZMod 2)).symm (b, y)) =
@@ -99,10 +106,10 @@ private lemma noise_funSplitAt_symm (ρ : ℝ) (i : ι) (f : (ι → ZMod 2) →
 
 /-! ### The induction step -/
 
-/-- The step of one coordinate: above each point `y` of the cube of the other coordinates, the
-two-point inequality bounds the mean `q`-th power of `noise ρ f` over the coordinate `i` by a
-power of the mean `p`-th power of the two values of the noise operator of the smaller cube
-applied to the slices of `f`. -/
+/-- The step of one coordinate: above each point {lean}`y` of the cube of the other coordinates, the
+two-point inequality bounds the mean {lean}`q`-th power of {lean}`noise ρ f` over the coordinate
+{lean}`i` by a power of the mean {lean}`p`-th power of the two values of the noise operator of the
+smaller cube applied to the slices of {lean}`f`. -/
 private lemma expect_abs_noise_funSplitAt_symm_rpow_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (i : ι) (f : (ι → ZMod 2) → ℝ)
     (y : {j // j ≠ i} → ZMod 2) :
@@ -139,10 +146,10 @@ private lemma expect_abs_noise_funSplitAt_symm_rpow_le {p q ρ : ℝ} (hpq : p �
     _ = ((|U| ^ p + |V| ^ p) / 2) ^ (q / p) := by
         rw [hp', ← rpow_mul hG, inv_mul_eq_div]
 
-/-- The step over the remaining coordinates: Minkowski's inequality in `L^(q / p)` of the
-cube of the coordinates other than `i`, followed by the hypercontractive inequality there, bounds
-the `L^(q / p)` norm of the mean of `|U| ^ p` and `|V| ^ p` by the mean of `|f| ^ p`, where `U`
-and `V` are the noise operator of the smaller cube applied to the slices of `f`. -/
+/-- The step over the remaining coordinates: Minkowski's inequality in $`L^{q / p}` of the cube of
+the coordinates other than {lean}`i`, followed by the hypercontractive inequality there, bounds the
+$`L^{q / p}` norm of the mean of $`|U|^p` and $`|V|^p` by the mean of $`|f|^p`, where $`U` and $`V`
+are the noise operator of the smaller cube applied to the slices of {lean}`f`. -/
 private lemma cubeNorm_div_abs_noise_cubeSlice_rpow_le {p q ρ : ℝ} (hp : 0 < p) (hpq : p ≤ q)
     (i : ι) (ih : ∀ g : ({j // j ≠ i} → ZMod 2) → ℝ, cubeNorm q (noise ρ g) ≤ cubeNorm p g)
     (f : (ι → ZMod 2) → ℝ) :
@@ -176,7 +183,7 @@ private lemma cubeNorm_div_abs_noise_cubeSlice_rpow_le {p q ρ : ℝ} (hp : 0 < 
           Nat.cast_ofNat, ← expect_div, expect_add_distrib, cubeSlice]
 
 /-- The induction step: if the hypercontractive inequality holds on the cube of the coordinates
-other than `i`, it holds on the whole cube. -/
+other than {lean}`i`, it holds on the whole cube. -/
 private lemma cubeNorm_noise_le_of_subtype_ne {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (i : ι)
     (ih : ∀ g : ({j // j ≠ i} → ZMod 2) → ℝ, cubeNorm q (noise ρ g) ≤ cubeNorm p g)
@@ -206,9 +213,10 @@ private lemma cubeNorm_noise_le_of_subtype_ne {p q ρ : ℝ} (hpq : p ≤ q) (hq
 
 /-! ### The hypercontractive inequality -/
 
-/-- **The hypercontractive inequality** on the Boolean cube, due to Bonami. For `p ≤ q` with
-`1 < q` and a real `ρ` with `ρ ^ 2 * (q - 1) ≤ p - 1` (which forces `1 ≤ p`), the noise operator
-does not increase norms from `L^p` to `L^q`: `cubeNorm q (noise ρ f) ≤ cubeNorm p f`. -/
+/-- *The hypercontractive inequality* on the Boolean cube, due to Bonami. For $`p \le q` with
+$`1 < q` and a real {lean}`ρ` with $`\rho^2 \cdot (q - 1) \le p - 1` (which forces $`1 \le p`), the
+noise operator does not increase norms from $`L^p` to $`L^q`:
+{lean}`cubeNorm q (noise ρ f) ≤ cubeNorm p f`. -/
 theorem cubeNorm_noise_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     (hρ : ρ ^ 2 * (q - 1) ≤ p - 1) (f : (ι → ZMod 2) → ℝ) :
     cubeNorm q (noise ρ f) ≤ cubeNorm p f := by
@@ -226,9 +234,9 @@ theorem cubeNorm_noise_le {p q ρ : ℝ} (hpq : p ≤ q) (hq : 1 < q)
     refine cubeNorm_noise_le_of_subtype_ne hpq hq hρ i (fun g ↦ ih g ?_) f
     rw [Fintype.card_subtype_compl, Fintype.card_subtype_eq, h, Nat.add_sub_cancel]
 
-/-- **The two-function form of the hypercontractive inequality.** For `r, s ≥ 0` with
-`r * s ≤ 1` and a real `ρ` with `ρ ^ 2 ≤ r * s`,
-`𝔼 x, f x * noise ρ g x ≤ cubeNorm (1 + r) f * cubeNorm (1 + s) g`. -/
+/-- *The two-function form of the hypercontractive inequality.* For $`r, s \ge 0` with
+$`r \cdot s \le 1` and a real {lean}`ρ` with $`\rho^2 \le r \cdot s`,
+{lean}`𝔼 x, f x * noise ρ g x ≤ cubeNorm (1 + r) f * cubeNorm (1 + s) g`. -/
 theorem expect_mul_noise_le_cubeNorm_mul_cubeNorm {r s ρ : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s)
     (hrs : r * s ≤ 1) (hρ : ρ ^ 2 ≤ r * s) (f g : (ι → ZMod 2) → ℝ) :
     𝔼 x, f x * noise ρ g x ≤ cubeNorm (1 + r) f * cubeNorm (1 + s) g := by

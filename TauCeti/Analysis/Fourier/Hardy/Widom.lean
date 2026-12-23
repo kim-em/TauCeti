@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Analysis.Fourier.Hardy.Compact
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.FiniteSection.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Widom's identity for finite Toeplitz sections
 
-Let `Pₙ` be the orthogonal projection onto the first `n + 1` Hardy basis vectors, `Wₙ` the finite
-reflection reversing those coordinates, `Tₙ(a) = Pₙ T_a Pₙ` the zero-extended finite section of
-the Toeplitz operator `T_a`, and `C_a` the classical Hankel operator with matrix `â(i + j + 1)`.
-Widom's identity expresses the finite section of a product symbol through the product of the
-finite sections and two Hankel corrections, one at each end of the finite matrix:
+Let $`P_n` be the orthogonal projection onto the first $`n + 1` Hardy basis vectors, $`W_n` the
+finite reflection reversing those coordinates, $`T_n(a) = P_n T_a P_n` the zero-extended finite
+section of the Toeplitz operator $`T_a`, and $`C_a` the classical Hankel operator with matrix
+$`\hat{a}(i + j + 1)`. Widom's identity expresses the finite section of a product symbol through the
+product of the finite sections and two Hankel corrections, one at each end of the finite matrix:
 
-  `Tₙ(ab) = Tₙ(a) Tₙ(b) + Pₙ C_a C_(b(-t)) Pₙ + Wₙ C_(a(-t)) C_b Wₙ`.
+  $`T_n(ab) = T_n(a) T_n(b) + P_n C_a C_{b(-t)} P_n + W_n C_{a(-t)} C_b W_n`.
 
-The first correction is the compression of the infinite product defect `T_(ab) - T_a T_b`. The
-second comes from the coordinates beyond `n`: the off-diagonal corners of `T_a` and `T_b`
-factor as `Pₙ T_a (1 - Pₙ) = Wₙ C_(a(-t)) (S†)ⁿ⁺¹` and `(1 - Pₙ) T_b Pₙ = Sⁿ⁺¹ C_b Wₙ` through
-powers of the forward shift `S`, and `(S†)ⁿ⁺¹ Sⁿ⁺¹ = 1`.
+The first correction is the compression of the infinite product defect $`T_{ab} - T_a T_b`. The
+second comes from the coordinates beyond $`n`: the off-diagonal corners of $`T_a` and $`T_b` factor
+as $`P_n T_a (1 - P_n) = W_n C_{a(-t)} (S^\dagger)^{n+1}` and $`(1 - P_n) T_b P_n = S^{n+1} C_b W_n`
+through powers of the forward shift $`S`, and $`(S^\dagger)^{n+1} S^{n+1} = 1`.
 
 For a continuous right symbol both Hankel corrections are compact, so the product of two finite
-Toeplitz sections has the form `Pₙ (T_(ab) + K) Pₙ + Wₙ L Wₙ` with compact `K` and `L`
-independent of `n`. This is the shape of the elements of the algebra of finite sections with
+Toeplitz sections has the form $`P_n (T_{ab} + K) P_n + W_n L W_n` with compact $`K` and $`L`
+independent of $`n`. This is the shape of the elements of the algebra of finite sections with
 continuous symbols, whose two strong limits detect the stability of the finite-section method.
 
 ## Main results
 
-* `TauCeti.finiteProjection_comp_toeplitz_comp_id_sub_finiteProjection`,
-  `TauCeti.id_sub_finiteProjection_comp_toeplitz_comp_finiteProjection`: the two off-diagonal
-  corners of a Toeplitz operator relative to `Pₙ`, as reflected classical Hankel operators.
-* `TauCeti.zeroExtendedFiniteSection_toeplitz_mul`: Widom's identity.
-* `TauCeti.exists_isCompactOperator_zeroExtendedFiniteSection_toeplitz_comp_toLp`: products of
-  finite Toeplitz sections with a continuous factor have compact boundary remainders.
+* {forward}`TauCeti.finiteProjection_comp_toeplitz_comp_id_sub_finiteProjection`,
+  {forward}`TauCeti.id_sub_finiteProjection_comp_toeplitz_comp_finiteProjection`: the two
+  off-diagonal corners of a Toeplitz operator relative to $`P_n`, as reflected classical Hankel
+  operators.
+* {forward}`TauCeti.zeroExtendedFiniteSection_toeplitz_mul`: Widom's identity.
+* {forward}`TauCeti.exists_isCompactOperator_zeroExtendedFiniteSection_toeplitz_comp_toLp`: products
+  of finite Toeplitz sections with a continuous factor have compact boundary remainders.
 
 ## References
 
-* H. Widom, *Asymptotic behavior of block Toeplitz matrices and determinants. II*,
-  Adv. Math. **21** (1976), 1–29.
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* H. Widom, _Asymptotic behavior of block Toeplitz matrices and determinants. II_,
+  Adv. Math. *21* (1976), 1–29.
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for the identity in the form used here and its role in the finite-section method.
 -/
 
@@ -55,10 +59,10 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- **The lower corner of a Toeplitz operator.** The block of `T_b` from the first `n + 1`
-coordinates to the coordinates beyond `n` is `(1 - Pₙ) T_b Pₙ = Sⁿ⁺¹ C_b Wₙ`, where `S` is the
-forward shift. Both sides have matrix entries `b̂(i - j)` for `j ≤ n < i` and vanish
-elsewhere. -/
+/-- *The lower corner of a Toeplitz operator.* The block of $`T_b` from the first $`n + 1`
+coordinates to the coordinates beyond {lean}`n` is $`(1 - P_n) T_b P_n = S^{n+1} C_b W_n`, where
+$`S` is the forward shift. Both sides have matrix entries $`\hat{b}(i - j)` for $`j \le n < i` and
+vanish elsewhere. -/
 theorem id_sub_finiteProjection_comp_toeplitz_comp_finiteProjection
     (b : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) (n : ℕ) :
     (ContinuousLinearMap.id ℂ HardySpace - hardyBasis.finiteProjection n) ∘L toeplitz b ∘L
@@ -86,10 +90,10 @@ theorem id_sub_finiteProjection_comp_toeplitz_comp_finiteProjection
   · rw [HilbertBasis.finiteReflection_basis_eq_zero _ _ (by omega)]
     simp [show ¬ j < n + 1 by omega]
 
-/-- **The upper corner of a Toeplitz operator.** The block of `T_a` from the coordinates beyond
-`n` to the first `n + 1` coordinates is `Pₙ T_a (1 - Pₙ) = Wₙ C_(a(-t)) (S†)ⁿ⁺¹`, where `S†`
-is the backward shift. Both sides have matrix entries `â(i - j)` for `i ≤ n < j` and vanish
-elsewhere. -/
+/-- *The upper corner of a Toeplitz operator.* The block of $`T_a` from the coordinates beyond
+{lean}`n` to the first $`n + 1` coordinates is
+$`P_n T_a (1 - P_n) = W_n C_{a(-t)} (S^\dagger)^{n+1}`, where $`S^\dagger` is the backward shift.
+Both sides have matrix entries $`\hat{a}(i - j)` for $`i \le n < j` and vanish elsewhere. -/
 theorem finiteProjection_comp_toeplitz_comp_id_sub_finiteProjection
     (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) (n : ℕ) :
     hardyBasis.finiteProjection n ∘L toeplitz a ∘L
@@ -104,9 +108,9 @@ theorem finiteProjection_comp_toeplitz_comp_id_sub_finiteProjection
     ContinuousLinearMap.comp_assoc] using congrArg ContinuousLinearMap.adjoint
       (id_sub_finiteProjection_comp_toeplitz_comp_finiteProjection (star a) n)
 
-/-- The ring identity behind Widom's formula: splitting `A B` through `1 = P + (1 - P)`, the
-off-diagonal corners `P A (1 - P)` and `(1 - P) B P` factor through `U` and `S`, and `U S = 1`
-cancels them. -/
+/-- The ring identity behind Widom's formula: splitting {lean}`A * B` through $`1 = P + (1 - P)`,
+the off-diagonal corners {lean}`P * A * (1 - P)` and {lean}`(1 - P) * B * P` factor through
+{lean}`U` and {lean}`S`, and {lean}`U * S = 1` cancels them. -/
 private theorem mul_add_mul_eq_of_corner {R : Type*} [Ring R] {P A B C D W X Y U S : R}
     (hP : P * P = P) (hA : P * (A * (1 - P)) = W * (X * U))
     (hB : (1 - P) * (B * P) = S * (Y * W)) (hU : U * S = 1) :
@@ -124,13 +128,13 @@ private theorem mul_add_mul_eq_of_corner {R : Type*} [Ring R] {P A B C D W X Y U
   simp only [mul_assoc, hUS]
   abel
 
-/-- **Widom's identity.** For essentially bounded symbols `a` and `b`, the zero-extended finite
-sections `Tₙ(·) = Pₙ T_(·) Pₙ` satisfy
+/-- *Widom's identity.* For essentially bounded symbols {lean}`a` and {lean}`b`, the zero-extended
+finite sections $`T_n(\cdot) = P_n T_{\cdot} P_n` satisfy
 
-  `Tₙ(ab) = Tₙ(a) Tₙ(b) + Pₙ C_a C_(b(-t)) Pₙ + Wₙ C_(a(-t)) C_b Wₙ`,
+  $`T_n(ab) = T_n(a) T_n(b) + P_n C_a C_{b(-t)} P_n + W_n C_{a(-t)} C_b W_n`,
 
-where `C` is the classical Hankel operator, `a(-t)` is the reflected symbol, and `Wₙ` reverses
-the first `n + 1` Hardy coordinates. -/
+where $`C` is the classical Hankel operator, $`a(-t)` is the reflected symbol, and $`W_n` reverses
+the first $`n + 1` Hardy coordinates. -/
 theorem zeroExtendedFiniteSection_toeplitz_mul
     (a b : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) (n : ℕ) :
     (toeplitz (a * b)).zeroExtendedFiniteSection hardyBasis n =
@@ -160,15 +164,15 @@ theorem zeroExtendedFiniteSection_toeplitz_mul
   simp only [← ContinuousLinearMap.one_def, ← ContinuousLinearMap.mul_def] at hA hB hU hP ⊢
   exact mul_add_mul_eq_of_corner hP hA hB hU
 
-/-- **Products of finite Toeplitz sections.** If `g` is continuous, the product of the finite
-sections of `T_a` and `T_g` differs from the finite section of `T_(ag)` by the compression of a
-compact operator `K` and the reflection `Wₙ L Wₙ` of a compact operator `L`, with `K` and `L`
-independent of `n`:
+/-- *Products of finite Toeplitz sections.* If {lean}`g` is continuous, the product of the finite
+sections of $`T_a` and $`T_g` differs from the finite section of $`T_{ag}` by the compression of a
+compact operator $`K` and the reflection $`W_n L W_n` of a compact operator $`L`, with $`K` and $`L`
+independent of $`n`:
 
-  `Tₙ(a) Tₙ(g) = Pₙ (T_(ag) + K) Pₙ + Wₙ L Wₙ`.
+  $`T_n(a) T_n(g) = P_n (T_{ag} + K) P_n + W_n L W_n`.
 
-Explicitly `K = -C_a C_(g(-t))` and `L = -C_(a(-t)) C_g`, by Widom's identity
-`TauCeti.zeroExtendedFiniteSection_toeplitz_mul`. -/
+Explicitly $`K = -C_a C_{g(-t)}` and $`L = -C_{a(-t)} C_g`, by Widom's identity
+{name}`TauCeti.zeroExtendedFiniteSection_toeplitz_mul`. -/
 theorem exists_isCompactOperator_zeroExtendedFiniteSection_toeplitz_comp_toLp
     (a : Lp ℂ ∞ (AddCircle.haarAddCircle (T := 1))) (g : C(UnitAddCircle, ℂ)) :
     ∃ K L : HardySpace →L[ℂ] HardySpace, IsCompactOperator K ∧ IsCompactOperator L ∧

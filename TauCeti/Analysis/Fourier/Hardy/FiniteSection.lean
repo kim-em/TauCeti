@@ -8,21 +8,24 @@ module
 public import TauCeti.Analysis.Fourier.Hardy.Toeplitz
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.FiniteSection.Reflection
 
+set_option doc.verso true
+
 /-!
 # Reflection of finite Toeplitz sections
 
 Reversing both row and column order in a finite Toeplitz matrix replaces its symbol
-`a(t)` by `a(-t)`. Here the finite matrices are zero-extended to boundary Hardy space,
+$`a(t)` by $`a(-t)`. Here the finite matrices are zero-extended to boundary Hardy space,
 and reversal is the finite reflection in the Hardy basis. Consequently, the reflected
 finite sections converge strongly to the Toeplitz operator with reflected symbol.
 This identifies the second boundary operator in the finite-section method.
 
-Reflection of symbols uses the native `Lp.compMeasurePreserving` pullback, rather than
-choosing pointwise representatives of essentially bounded functions.
+Reflection of symbols uses the native
+{name (full := MeasureTheory.Lp.compMeasurePreserving)}`Lp.compMeasurePreserving` pullback, rather
+than choosing pointwise representatives of essentially bounded functions.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   for reflection and the two boundary operators of finite Toeplitz sections.
 -/
 

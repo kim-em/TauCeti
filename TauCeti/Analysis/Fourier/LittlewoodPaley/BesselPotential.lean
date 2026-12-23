@@ -12,61 +12,68 @@ import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Littlewood–Paley characterization of the Bessel-potential norms
 
-Let `V` be a finite-dimensional real inner product space, `φ` a smooth bump function on `V`, and
-`ψ₀ = φ, ψ₁, ψ₂, …` the inhomogeneous Littlewood–Paley partition built from it
-(`ContDiffBump.inhomogeneousLittlewoodPaley`), with blocks `Δⱼ` the Fourier multipliers with
-symbols `ψⱼ`. The Bessel potential `J^s` is the Fourier multiplier with symbol `⟨ξ⟩^s`, where
-`⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`, and the Bessel-potential space `H^{s,p}` is normed by `‖J^s f‖_p`.
-This file proves that for every real `s` and `1 < p < ∞` this norm is equivalent to the `Lᵖ` norm
-of the weighted Littlewood–Paley square function:
+Let $`V` be a finite-dimensional real inner product space, $`\varphi` a smooth bump function on
+$`V`, and $`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` the inhomogeneous Littlewood–Paley partition
+built from it ({name}`ContDiffBump.inhomogeneousLittlewoodPaley`), with blocks $`\Delta_j` the
+Fourier multipliers with symbols $`\psi_j`. The Bessel potential $`J^s` is the Fourier multiplier
+with symbol $`\langle\xi\rangle^s`, where $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`, and the
+Bessel-potential space $`H^{s,p}` is normed by $`\|J^s f\|_p`. This file proves that for every real
+$`s` and $`1 < p < \infty` this norm is equivalent to the $`L^p` norm of the weighted
+Littlewood–Paley square function:
 
-`‖J^s f‖_p ≈ ‖(∑ⱼ 2^{2js} |Δⱼ f|²)^{1/2}‖_p`
+$`\|J^s f\|_p \approx \|(\sum_j 2^{2js} |\Delta_j f|^2)^{1/2}\|_p`
 
-for Schwartz functions `f` with values in a complex Hilbert space, with constants depending on
-`V`, `F`, `s`, `p` and `φ` only. The two inequalities are
-`ContDiffBump.exists_eLpNorm_tsum_inhomogeneousLittlewoodPaley_le_mul_eLpNorm_fourierMultiplierCLM`
+for Schwartz functions $`f` with values in a complex Hilbert space, with constants depending on
+$`V`, $`F`, $`s`, $`p` and $`\varphi` only. The two inequalities are
+{forward}`ContDiffBump.exists_eLpNorm_tsum_inhomogeneousLittlewoodPaley_le_mul_eLpNorm_fourierMultiplierCLM`
 and
-`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_le_mul_eLpNorm_tsum_inhomogeneousLittlewoodPaley`.
-On the Schwartz space `J^s` is the Fourier multiplier `SchwartzMap.fourierMultiplierCLM` with
-symbol `⟨ξ⟩^s`, which agrees on Schwartz functions with Mathlib's
-`TemperedDistribution.besselPotential`. At `s = 0`
-this is the Littlewood–Paley theorem itself. The square function is the one of the
-Triebel–Lizorkin space `F^s_{p,2}`, and its norm, unlike the Besov norms
-`‖(2^{js} ‖Δⱼ f‖_p)ⱼ‖_{ℓ^q}`, sees `H^{s,p}` exactly also for `p ≠ 2`. Square functions of this
-kind are what the proofs of fractional Leibniz rules in `Lᵖ` estimate, and through them the algebra
-property of `H^{s,p}` for `s > n / p`.
+{forward}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_le_mul_eLpNorm_tsum_inhomogeneousLittlewoodPaley`.
+On the Schwartz space $`J^s` is the Fourier multiplier {name}`SchwartzMap.fourierMultiplierCLM` with
+symbol $`\langle\xi\rangle^s`, which agrees on Schwartz functions with Mathlib's
+{name (scope := "Mathlib.Analysis.Distribution.Sobolev")}`TemperedDistribution.besselPotential`. At
+$`s = 0` this is the Littlewood–Paley theorem itself. The square function is the one of the
+Triebel–Lizorkin space $`F^s_{p,2}`, and its norm, unlike the Besov norms
+$`\|(2^{js} \|\Delta_j f\|_p)_j\|_{\mathcal{l}^q}`, sees $`H^{s,p}` exactly also for $`p \ne 2`.
+Square functions of this kind are what the proofs of fractional Leibniz rules in $`L^p` estimate,
+and through them the algebra property of $`H^{s,p}` for $`s > n / p`.
 
 ## The argument
 
-Put `g = J^s f`. Then `2^{js} Δⱼ f = Bⱼ g` for the multiplier `Bⱼ` with symbol
-`2^{js} ⟨ξ⟩^{-s} ψⱼ` (`ContDiffBump.besselLittlewoodPaley`), so the statements are bounds between
-`‖g‖_p` and `‖(∑ⱼ |Bⱼ g|²)^{1/2}‖_p` for `g ∈ L²`
-(`φ.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow_le` and
-`φ.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow`
-in `ContDiffBump`), and the identity
-`Bⱼ (J^s f) = 2^{js} Δⱼ f` is `ContDiffBump.fourierMultiplierCLM_besselLittlewoodPaley_toLp`.
+Put $`g = J^s f`. Then $`2^{js} \Delta_j f = B_j g` for the multiplier $`B_j` with symbol
+$`2^{js} \langle\xi\rangle^{-s} \psi_j` ({forward}`ContDiffBump.besselLittlewoodPaley`), so the
+statements are bounds between $`\|g\|_p` and $`\|(\sum_j |B_j g|^2)^{1/2}\|_p` for $`g \in L^2`
+({forward}`ContDiffBump.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow_le`
+and
+{forward}`ContDiffBump.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow`),
+and the identity $`B_j(J^s f) = 2^{js} \Delta_j f` is
+{forward}`ContDiffBump.fourierMultiplierCLM_besselLittlewoodPaley_toLp`.
 
-* **The square function bound.** On the support of `ψⱼ` the weight `⟨ξ⟩` is comparable to `2^j`,
-  so the weighted pieces `2^{jt} ⟨ξ⟩^{-t} χⱼ` of any cutoffs `χⱼ` adapted to the dyadic scales have
-  the derivative bounds `O(2^{-jk})` of the pieces themselves, and bounded sums of squares. They
-  form a dyadic family, for which the square function is bounded on `Lᵖ`
-  (`exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_one_add_norm_sq_rpow_mul_sq_rpow_le_of_dyadic`
-  in `TauCeti`, through
-  `TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le_of_dyadic`).
-* **The reverse bound, by duality.** With the enlarged cutoffs `Ψⱼ`, equal to `1` on the support
-  of `ψⱼ` (`ContDiffBump.enlargedLittlewoodPaley`), the multipliers `B'ⱼ` with symbols
-  `2^{-js} ⟨ξ⟩^s Ψⱼ` satisfy `Bⱼ B'ⱼ = Δⱼ`, so `⟪g, h⟫ = ∑ⱼ ⟪Bⱼ g, B'ⱼ h⟫`. The weighted family
-  `B'ⱼ` is dyadic too, and its square function bound at the conjugate exponent gives
-  `‖g‖_p ≤ C ‖(∑ⱼ |Bⱼ g|²)^{1/2}‖_p`
-  (`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow_of_tendsto`).
+* *The square function bound.* On the support of $`\psi_j` the weight $`\langle\xi\rangle` is
+  comparable to $`2^j`, so the weighted pieces $`2^{jt} \langle\xi\rangle^{-t} \chi_j` of any
+  cutoffs $`\chi_j` adapted to the dyadic scales have the derivative bounds $`O(2^{-jk})` of the
+  pieces themselves, and bounded sums of squares. They form a dyadic family, for which the square
+  function is bounded on $`L^p`
+  ({forward (full := TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_one_add_norm_sq_rpow_mul_sq_rpow_le_of_dyadic)}`exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_one_add_norm_sq_rpow_mul_sq_rpow_le_of_dyadic`
+  in TauCeti, through
+  {name}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le_of_dyadic`).
+* *The reverse bound, by duality.* With the enlarged cutoffs $`\Psi_j`, equal to $`1` on the support
+  of $`\psi_j` ({name}`ContDiffBump.enlargedLittlewoodPaley`), the multipliers $`B'_j` with symbols
+  $`2^{-js} \langle\xi\rangle^s \Psi_j` satisfy $`B_j B'_j = \Delta_j`, so
+  $`\langle g, h \rangle = \sum_j \langle B_j g, B'_j h \rangle`. The weighted family $`B'_j` is
+  dyadic too, and its square function bound at the conjugate exponent gives
+  $`\|g\|_p \le C \|(\sum_j |B_j g|^2)^{1/2}\|_p`
+  ({name}`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow_of_tendsto`).
 
 ## References
 
-* L. Grafakos, *Modern Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 250, Springer,
+* L. Grafakos, _Modern Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 250, Springer,
   2014, Theorem 1.3.6.
 -/
 
@@ -82,26 +89,27 @@ namespace ContDiffBump
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (φ : ContDiffBump (0 : E))
 
-/-- The piece `ψⱼ` of the inhomogeneous Littlewood–Paley partition weighted by `2^{js} ⟨ξ⟩^{-s}`,
-where `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`: the symbol of the operator `2^{js} Δⱼ J^{-s}`. On the support
-of `ψⱼ` the weight is bounded above and below independently of `j`, so these symbols behave like
-the pieces `ψⱼ` themselves. -/
+/-- The piece $`\psi_j` of the inhomogeneous Littlewood–Paley partition weighted by
+$`2^{js} \langle\xi\rangle^{-s}`, where $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`: the symbol
+of the operator $`2^{js} \Delta_j J^{-s}`. On the support of $`\psi_j` the weight is bounded above
+and below independently of {lean}`j`, so these symbols behave like the pieces $`\psi_j` themselves.
+-/
 def besselLittlewoodPaley (s : ℝ) (j : ℕ) (ξ : E) : ℝ :=
   ((2 : ℝ) ^ j) ^ s * (1 + ‖ξ‖ ^ 2) ^ (-s / 2) * φ.inhomogeneousLittlewoodPaley j ξ
 
-/-- Unfolding `ContDiffBump.besselLittlewoodPaley`. -/
+/-- Unfolding {name}`ContDiffBump.besselLittlewoodPaley`. -/
 theorem besselLittlewoodPaley_apply (s : ℝ) (j : ℕ) (ξ : E) :
     φ.besselLittlewoodPaley s j ξ =
       ((2 : ℝ) ^ j) ^ s * (1 + ‖ξ‖ ^ 2) ^ (-s / 2) * φ.inhomogeneousLittlewoodPaley j ξ :=
   (rfl)
 
-/-- Without weight, `s = 0`, the weighted pieces are the pieces of the partition. -/
+/-- Without weight, $`s = 0`, the weighted pieces are the pieces of the partition. -/
 @[simp]
 theorem besselLittlewoodPaley_zero : φ.besselLittlewoodPaley 0 = φ.inhomogeneousLittlewoodPaley :=
   funext fun j ↦ funext fun ξ ↦ by simp [besselLittlewoodPaley_apply]
 
-/-- **The weighted pieces factor the weighted blocks through the Bessel potential.**
-`2^{js} ⟨ξ⟩^{-s} ψⱼ ξ · ⟨ξ⟩^s = 2^{js} ψⱼ ξ`. -/
+/-- *The weighted pieces factor the weighted blocks through the Bessel potential.*
+$`2^{js} \langle\xi\rangle^{-s} \psi_j \xi \cdot \langle\xi\rangle^s = 2^{js} \psi_j \xi`. -/
 theorem besselLittlewoodPaley_mul_one_add_norm_sq_rpow (s : ℝ) (j : ℕ) (ξ : E) :
     φ.besselLittlewoodPaley s j ξ * (1 + ‖ξ‖ ^ 2) ^ (s / 2) =
       ((2 : ℝ) ^ j) ^ s * φ.inhomogeneousLittlewoodPaley j ξ := by
@@ -130,8 +138,8 @@ theorem tsupport_besselLittlewoodPaley_subset (s : ℝ) (j : ℕ) :
   simp_rw [funext (φ.besselLittlewoodPaley_apply s j)]
   exact tsupport_mul_subset_right
 
-/-- Each weighted piece, as a complex-valued symbol, is essentially bounded. Its `L^∞` class is a
-symbol `m j` for the square function theorems of this file. -/
+/-- Each weighted piece, as a complex-valued symbol, is essentially bounded. Its $`L^{\infty}` class
+is a symbol $`m(j)` for the square function theorems of this file. -/
 theorem memLp_besselLittlewoodPaley [MeasurableSpace E] [BorelSpace E] (s : ℝ) (j : ℕ) :
     MemLp (fun ξ ↦ (φ.besselLittlewoodPaley s j ξ : ℂ)) ∞ (volume : Measure E) :=
   (Complex.continuous_ofReal.comp
@@ -150,9 +158,9 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 variable {χ : ℕ → V → ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- **Dyadic cutoffs are symbols of order `0`.** If the derivatives of order `i` of `χⱼ` are
-`O(2^{-ji})` and `⟨ξ⟩` is comparable to `2^j` on the support of `χⱼ`, then
-`‖D^i χⱼ ξ‖ ≤ C ⟨ξ⟩^{-i}` with `C` independent of `j`. -/
+/-- *Dyadic cutoffs are symbols of order $`0`.* If the derivatives of order {lean}`i` of $`\chi_j`
+are $`O(2^{-ji})` and $`\langle\xi\rangle` is comparable to $`2^j` on the support of $`\chi_j`, then
+$`\|D^i \chi_j \xi\| \le C \langle\xi\rangle^{-i}` with $`C` independent of $`j`. -/
 theorem exists_norm_iteratedFDeriv_le_mul_one_add_norm_sq_rpow_of_dyadic
     (hcomp : ∀ r : ℝ, ∃ c, 0 ≤ c ∧ ∀ j, ∀ ξ ∈ tsupport (χ j),
       (1 + ‖ξ‖ ^ 2) ^ (r / 2) ≤ c * ((2 : ℝ) ^ j) ^ r)
@@ -183,11 +191,12 @@ theorem exists_norm_iteratedFDeriv_le_mul_one_add_norm_sq_rpow_of_dyadic
     exact mul_nonneg (mul_nonneg hB0 hc0) (by positivity)
 
 omit [FiniteDimensional ℝ V] in
-/-- **Derivative bounds for weighted cutoffs.** Let `χⱼ` be smooth cutoffs whose derivatives of
-order `k` are `O(2^{-jk})`, on whose supports `⟨ξ⟩` is comparable to `2^j`. Then for every real `t`
-the derivatives of order `k` of the weighted cutoffs `2^{jt} ⟨ξ⟩^{-t} χⱼ` are again `O(2^{-jk})`
-uniformly in `j`: the weight is a symbol of order `-t`, the cutoffs are symbols of order `0`
-uniformly in `j`, and on the support `2^{jt} ⟨ξ⟩^{-t-k}` is `O(2^{-jk})`. -/
+/-- *Derivative bounds for weighted cutoffs.* Let $`\chi_j` be smooth cutoffs whose derivatives of
+order {lean}`k` are $`O(2^{-jk})`, on whose supports $`\langle\xi\rangle` is comparable to $`2^j`.
+Then for every real {lean}`t` the derivatives of order {lean}`k` of the weighted cutoffs
+$`2^{jt} \langle\xi\rangle^{-t} \chi_j` are again $`O(2^{-jk})` uniformly in $`j`: the weight is a
+symbol of order $`-t`, the cutoffs are symbols of order $`0` uniformly in $`j`, and on the support
+$`2^{jt} \langle\xi\rangle^{-t-k}` is $`O(2^{-jk})`. -/
 theorem exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_mul_le_of_dyadic
     (hχ : ∀ j, ContDiff ℝ ∞ (χ j))
     (hcomp : ∀ r : ℝ, ∃ c, 0 ≤ c ∧ ∀ j, ∀ ξ ∈ tsupport (χ j),
@@ -240,15 +249,15 @@ theorem exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_mul_le_of_dyadic
       (support_iteratedFDeriv_subset (𝕜 := ℝ) k h))), norm_zero, mul_zero]
     positivity
 
-/-- The dyadic weights cancel: `2^{jt} 2^{-jt} = 1`. -/
+/-- The dyadic weights cancel: $`2^{jt} 2^{-jt} = 1`. -/
 private theorem two_pow_rpow_mul_rpow_neg (j : ℕ) (t : ℝ) :
     ((2 : ℝ) ^ j) ^ t * ((2 : ℝ) ^ j) ^ (-t) = 1 := by
   rw [Real.rpow_neg (by positivity), mul_inv_cancel₀ (by positivity)]
 
-/-- **Weighted cutoffs form a dyadic family.** For cutoffs `χⱼ` as in
-`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_mul_le_of_dyadic` with bounded sums of
-squares, and every real `t`, the square function of the multipliers with symbols
-`2^{jt} ⟨ξ⟩^{-t} χⱼ` is bounded on `Lᵖ`, `1 < p < ∞`. -/
+/-- *Weighted cutoffs form a dyadic family.* For cutoffs $`\chi_j` as in
+{name}`TauCeti.exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_mul_le_of_dyadic` with bounded sums
+of squares, and every real {lean}`t`, the square function of the multipliers with symbols
+$`2^{jt} \langle\xi\rangle^{-t} \chi_j` is bounded on $`L^p`, $`1 < p < \infty`. -/
 theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_one_add_norm_sq_rpow_mul_sq_rpow_le_of_dyadic
     [MeasurableSpace V] [BorelSpace V] [CompleteSpace F] (hχ : ∀ j, ContDiff ℝ ∞ (χ j))
     (hcomp : ∀ r : ℝ, ∃ c, 0 ≤ c ∧ ∀ j, ∀ ξ ∈ tsupport (χ j),
@@ -311,19 +320,20 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-! ### The square function bounds on `L²` -/
+/-! ### The square function bounds on $`L^2` -/
 
 open TauCeti in
-/-- **The weighted Littlewood–Paley square function is bounded by the `Lᵖ` norm.** Let `φ` be a
-smooth bump function on `V`, `s` real and `1 < p < ∞`, and let `Bⱼ` be the `L²` Fourier multipliers
-with the weighted pieces `2^{js} ⟨ξ⟩^{-s} ψⱼ` of the inhomogeneous Littlewood–Paley partition as
-symbols (`ContDiffBump.besselLittlewoodPaley`). For every complex Hilbert space `F` there is a
-constant `C` such that for every `g ∈ L²(V, F)`,
+/-- *The weighted Littlewood–Paley square function is bounded by the $`L^p` norm.* Let {lean}`φ` be
+a smooth bump function on {lean}`V`, {lean}`s` real and $`1 < p < \infty`, and let $`B_j` be the
+$`L^2` Fourier multipliers with the weighted pieces $`2^{js} \langle\xi\rangle^{-s} \psi_j` of the
+inhomogeneous Littlewood–Paley partition as symbols ({name}`ContDiffBump.besselLittlewoodPaley`).
+For every complex Hilbert space {lean}`F` there is a constant $`C` such that for every
+$`g \in L^2(V, F)`,
 
-`‖(∑ⱼ ‖Bⱼ g‖²)^{1/2}‖_p ≤ C ‖g‖_p`.
+$`\|(\sum_j \|B_j g\|^2)^{1/2}\|_p \le C \|g\|_p`.
 
-Each symbol enters as any element of `L^∞` almost everywhere equal to the weighted piece. For
-`g = J^s f`, `Bⱼ g = 2^{js} Δⱼ f`. -/
+Each symbol enters as any element of $`L^{\infty}` almost everywhere equal to the weighted piece.
+For $`g = J^s f`, $`B_j g = 2^{js} \Delta_j f`. -/
 theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow_le
     (φ : ContDiffBump (0 : V)) (s : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ m : ℕ → Lp ℂ (∞ : ℝ≥0∞) (volume : Measure V),
@@ -339,9 +349,10 @@ theorem exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_
     φ.exists_sum_sq_inhomogeneousLittlewoodPaley_le s hp hp_top
 
 open TauCeti in
-/-- **The dual weighted family.** For the enlarged cutoffs `Ψⱼ`, equal to `1` on the support of
-`ψⱼ`, the symbols `2^{-js} ⟨ξ⟩^s Ψⱼ` have a square function bounded on `L^q`, `1 < q < ∞`, and
-their products with the weighted pieces `2^{js} ⟨ξ⟩^{-s} ψⱼ` are the pieces `ψⱼ`. -/
+/-- *The dual weighted family.* For the enlarged cutoffs $`\Psi_j`, equal to $`1` on the support of
+$`\psi_j`, the symbols $`2^{-js} \langle\xi\rangle^s \Psi_j` have a square function bounded on
+$`L^q`, $`1 < q < \infty`, and their products with the weighted pieces
+$`2^{js} \langle\xi\rangle^{-s} \psi_j` are the pieces $`\psi_j`. -/
 private theorem exists_dual_besselLittlewoodPaley (φ : ContDiffBump (0 : V)) (s : ℝ)
     {q : ℝ≥0∞} (hq : 1 < q) (hq_top : q ≠ (∞ : ℝ≥0∞)) :
     ∃ (m' : ℕ → Lp ℂ (∞ : ℝ≥0∞) (volume : Measure V)) (C : ℝ≥0),
@@ -385,16 +396,17 @@ private theorem exists_dual_besselLittlewoodPaley (φ : ContDiffBump (0 : V)) (s
         rw [two_pow_rpow_mul_rpow_neg, one_mul,
           φ.enlargedLittlewoodPaley_mul_inhomogeneousLittlewoodPaley hL]
 
-/-- **The `Lᵖ` norm is bounded by the weighted Littlewood–Paley square function.** Let `φ` be a
-smooth bump function on `V`, `s` real and `1 < p < ∞`, and let `Bⱼ` be the `L²` Fourier multipliers
-with the weighted pieces `2^{js} ⟨ξ⟩^{-s} ψⱼ` of the inhomogeneous Littlewood–Paley partition as
-symbols (`ContDiffBump.besselLittlewoodPaley`). For every complex Hilbert space `F` there is a
-constant `C` such that for every `g ∈ L²(V, F)`,
+/-- *The $`L^p` norm is bounded by the weighted Littlewood–Paley square function.* Let {lean}`φ` be
+a smooth bump function on {lean}`V`, {lean}`s` real and $`1 < p < \infty`, and let $`B_j` be the
+$`L^2` Fourier multipliers with the weighted pieces $`2^{js} \langle\xi\rangle^{-s} \psi_j` of the
+inhomogeneous Littlewood–Paley partition as symbols ({name}`ContDiffBump.besselLittlewoodPaley`).
+For every complex Hilbert space {lean}`F` there is a constant $`C` such that for every
+$`g \in L^2(V, F)`,
 
-`‖g‖_p ≤ C ‖(∑ⱼ ‖Bⱼ g‖²)^{1/2}‖_p`.
+$`\|g\|_p \le C \|(\sum_j \|B_j g\|^2)^{1/2}\|_p`.
 
-Each symbol enters as any element of `L^∞` almost everywhere equal to the weighted piece. Neither
-side is assumed finite. -/
+Each symbol enters as any element of $`L^{\infty}` almost everywhere equal to the weighted piece.
+Neither side is assumed finite. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLittlewoodPaley_sq_rpow
     (φ : ContDiffBump (0 : V)) (s : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ m : ℕ → Lp ℂ (∞ : ℝ≥0∞) (volume : Measure V),
@@ -425,9 +437,9 @@ theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_besselLitt
 
 open SchwartzMap
 
-/-- **The weighted blocks of `f` are the weighted pieces applied to `J^s f`.** For a Schwartz
-function `f`, the `L²` multiplier with symbol `2^{js} ⟨ξ⟩^{-s} ψⱼ` applied to `J^s f` is the
-multiplier with symbol `2^{js} ψⱼ` applied to `f`. -/
+/-- *The weighted blocks of {lean}`f` are the weighted pieces applied to $`J^s f`.* For a Schwartz
+function {lean}`f`, the $`L^2` multiplier with symbol $`2^{js} \langle\xi\rangle^{-s} \psi_j`
+applied to $`J^s f` is the multiplier with symbol $`2^{js} \psi_j` applied to {lean}`f`. -/
 theorem fourierMultiplierCLM_besselLittlewoodPaley_toLp (φ : ContDiffBump (0 : V))
     (s : ℝ) (j : ℕ) (f : 𝓢(V, F)) :
     Lp.fourierMultiplierCLM F ((φ.memLp_besselLittlewoodPaley s j).toLp _)
@@ -445,8 +457,8 @@ theorem fourierMultiplierCLM_besselLittlewoodPaley_toLp (φ : ContDiffBump (0 : 
   funext ξ
   simp only [Pi.mul_apply, ← Complex.ofReal_mul, φ.besselLittlewoodPaley_mul_one_add_norm_sq_rpow]
 
-/-- The weighted square function of a Schwartz function `f` is almost everywhere that of the
-weighted pieces applied to `J^s f`. -/
+/-- The weighted square function of a Schwartz function {lean}`f` is almost everywhere that of the
+weighted pieces applied to $`J^s f`. -/
 private theorem eLpNorm_tsum_besselLittlewoodPaley_eq (φ : ContDiffBump (0 : V)) (s : ℝ)
     (f : 𝓢(V, F)) (p : ℝ≥0∞) :
     eLpNorm (fun x ↦ (∑' j, ‖Lp.fourierMultiplierCLM F
@@ -468,15 +480,16 @@ private theorem eLpNorm_tsum_besselLittlewoodPaley_eq (φ : ContDiffBump (0 : V)
   filter_upwards [ae_all_iff.2 h] with x hx
   simp only [hx]
 
-/-- **The weighted Littlewood–Paley square function is bounded by the Bessel-potential norm.** Let
-`φ` be a smooth bump function on `V`, with the blocks `Δⱼ` of its inhomogeneous Littlewood–Paley
-partition, let `s` be real and `1 < p < ∞`. For every complex Hilbert space `F` there is a constant
-`C` such that for every Schwartz function `f : 𝓢(V, F)`,
+/-- *The weighted Littlewood–Paley square function is bounded by the Bessel-potential norm.* Let
+{lean}`φ` be a smooth bump function on {lean}`V`, with the blocks $`\Delta_j` of its inhomogeneous
+Littlewood–Paley partition, let {lean}`s` be real and $`1 < p < \infty`. For every complex Hilbert
+space {lean}`F` there is a constant $`C` such that for every Schwartz function
+$`f : \mathcal{S}(V, F)`,
 
-`‖(∑ⱼ ‖2^{js} Δⱼ f‖²)^{1/2}‖_p ≤ C ‖J^s f‖_p`,
+$`\|(\sum_j \|2^{js} \Delta_j f\|^2)^{1/2}\|_p \le C \|J^s f\|_p`,
 
-where `2^{js} Δⱼ` and the Bessel potential `J^s` are the Fourier multipliers with symbols
-`2^{js} ψⱼ` and `(1 + ‖ξ‖ ^ 2) ^ (s / 2)`. -/
+where $`2^{js} \Delta_j` and the Bessel potential $`J^s` are the Fourier multipliers with symbols
+$`2^{js} \psi_j` and $`(1 + \|\xi\|^2)^{s / 2}`. -/
 theorem exists_eLpNorm_tsum_inhomogeneousLittlewoodPaley_le_mul_eLpNorm_fourierMultiplierCLM
     (φ : ContDiffBump (0 : V)) (s : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ f : 𝓢(V, F),
@@ -494,15 +507,16 @@ theorem exists_eLpNorm_tsum_inhomogeneousLittlewoodPaley_le_mul_eLpNorm_fourierM
   rwa [eLpNorm_tsum_besselLittlewoodPaley_eq,
     eLpNorm_congr_ae (coeFn_toLp _ two_ne_zero volume)] at h
 
-/-- **The Bessel-potential norm is bounded by the weighted Littlewood–Paley square function.**
-Let `φ` be a smooth bump function on `V`, with the blocks `Δⱼ` of its inhomogeneous Littlewood–Paley
-partition, let `s` be real and `1 < p < ∞`. For every complex Hilbert space `F` there is a constant
-`C` such that for every Schwartz function `f : 𝓢(V, F)`,
+/-- *The Bessel-potential norm is bounded by the weighted Littlewood–Paley square function.* Let
+{lean}`φ` be a smooth bump function on {lean}`V`, with the blocks $`\Delta_j` of its inhomogeneous
+Littlewood–Paley partition, let {lean}`s` be real and $`1 < p < \infty`. For every complex Hilbert
+space {lean}`F` there is a constant $`C` such that for every Schwartz function
+$`f : \mathcal{S}(V, F)`,
 
-`‖J^s f‖_p ≤ C ‖(∑ⱼ ‖2^{js} Δⱼ f‖²)^{1/2}‖_p`,
+$`\|J^s f\|_p \le C \|(\sum_j \|2^{js} \Delta_j f\|^2)^{1/2}\|_p`,
 
-where `2^{js} Δⱼ` and the Bessel potential `J^s` are the Fourier multipliers with symbols
-`2^{js} ψⱼ` and `(1 + ‖ξ‖ ^ 2) ^ (s / 2)`. -/
+where $`2^{js} \Delta_j` and the Bessel potential $`J^s` are the Fourier multipliers with symbols
+$`2^{js} \psi_j` and $`(1 + \|\xi\|^2)^{s / 2}`. -/
 theorem exists_eLpNorm_fourierMultiplierCLM_le_mul_eLpNorm_tsum_inhomogeneousLittlewoodPaley
     (φ : ContDiffBump (0 : V)) (s : ℝ) {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) :
     ∃ C : ℝ≥0, ∀ f : 𝓢(V, F),

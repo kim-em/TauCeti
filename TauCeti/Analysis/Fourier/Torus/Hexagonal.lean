@@ -8,12 +8,14 @@ module
 public import TauCeti.Algebra.Module.ZLattice.Hexagonal
 public import TauCeti.Analysis.Fourier.Laplacian.Symbol
 
+set_option doc.verso true
+
 /-!
 # The Laplacian-symbol minimum for the hexagonal flat torus
 
-The least squared norm of a nonzero reciprocal vector of the hexagonal lattice is `4/3`.
-In the Fourier normalization supplied by `TauCeti.laplacianSymbol_apply`, the corresponding
-minimum of the negative Laplacian symbol is `16π²/3`.
+The least squared norm of a nonzero reciprocal vector of the hexagonal lattice is $`4/3`.
+In the Fourier normalization supplied by {name}`TauCeti.laplacianSymbol_apply`, the corresponding
+minimum of the negative Laplacian symbol is $`16\pi^2/3`.
 -/
 
 public section
@@ -22,7 +24,7 @@ open Real
 
 namespace TauCeti.HexagonalLattice
 
-/-- The least symbol of the negative Laplacian on nonzero reciprocal vectors is `16π²/3`. -/
+/-- The least symbol of the negative Laplacian on nonzero reciprocal vectors is $`16\pi^2/3`. -/
 theorem isLeast_neg_laplacianSymbol_dual :
     IsLeast ((fun x : EuclideanSpace ℝ (Fin 2) ↦ -laplacianSymbol x) ''
       {x | x ∈ ZLattice.dual lattice ∧ x ≠ 0})

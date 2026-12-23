@@ -10,48 +10,55 @@ public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Littlewood–Paley form of the homogeneous Sobolev seminorm
 
-Let `φ` be a bump function on a finite-dimensional real inner product space `V`, and let `Pⱼ`,
-`j ∈ ℤ`, be the `L²` Fourier multipliers whose symbols are the homogeneous Littlewood–Paley cutoffs
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` (`ContDiffBump.littlewoodPaley`). For `f ∈ L²(V, F)` and a real
-`s`, the homogeneous Sobolev norm of `f` has two standard expressions: the Fourier-side seminorm
+Let $`\varphi` be a bump function on a finite-dimensional real inner product space $`V`, and let
+$`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers whose symbols are the homogeneous
+Littlewood–Paley cutoffs $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`
+({name}`ContDiffBump.littlewoodPaley`). For $`f \in L^2(V, F)` and a real $`s`, the homogeneous
+Sobolev norm of $`f` has two standard expressions: the Fourier-side seminorm
 
-`|f|_{\dot H^s} = ‖ ‖2πξ‖ˢ 𝓕 f ‖_{L²}` (`MeasureTheory.Lp.eHomogeneousSobolevNorm`),
+$`|f|_{\dot H^s} = \| \|2\pi\xi\|^s \mathcal{F} f \|_{L^2}`
+({name}`MeasureTheory.Lp.eHomogeneousSobolevNorm`),
 
-and the Littlewood–Paley form `(∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2}`, which is the norm of `f` in the
-homogeneous Besov space `\dot B^s_{2,2}` written through its blocks. This file proves that they are
-equivalent, with constants depending only on `φ` and `s`:
+and the Littlewood–Paley form $`(\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2}`, which is the norm of $`f` in
+the homogeneous Besov space $`\dot B^s_{2,2}` written through its blocks. This file proves that they
+are equivalent, with constants depending only on $`\varphi` and $`s`:
 
-`(∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2} ≤ C |f|_{\dot H^s}`
-(`ContDiffBump.exists_tsum_sq_rpow_le_mul_eHomogeneousSobolevNorm`), and, on a nontrivial space,
+$`(\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2} \le C |f|_{\dot H^s}`
+({forward}`ContDiffBump.exists_tsum_sq_rpow_le_mul_eHomogeneousSobolevNorm`), and, on a nontrivial
+space,
 
-`|f|_{\dot H^s} ≤ C (∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2}`
-(`ContDiffBump.exists_eHomogeneousSobolevNorm_le_mul_tsum_sq_rpow`),
+$`|f|_{\dot H^s} \le C (\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2}`
+({forward}`ContDiffBump.exists_eHomogeneousSobolevNorm_le_mul_tsum_sq_rpow`),
 
 as extended nonnegative reals, so either side is finite exactly when the other is. Both hold for
-every real `s`, of either sign. Estimates stated with the Littlewood–Paley form, such as the
-Strichartz estimates of `TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz`, therefore hold with the
-Fourier-side seminorm.
+every real $`s`, of either sign. Estimates stated with the Littlewood–Paley form, such as the
+Strichartz estimates of {module -checked}`TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz`, therefore
+hold with the Fourier-side seminorm.
 
 ## The argument
 
-By Plancherel's theorem, `‖Pⱼ f‖₂² = ∫ ψⱼ ξ ² ‖𝓕 f ξ‖² dξ`, so by monotone convergence
+By Plancherel's theorem, $`\|P_j f\|_2^2 = \int \psi_j(\xi)^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi`, so
+by monotone convergence
 
-`∑ⱼ 2^{2js} ‖Pⱼ f‖₂² = ∫ (∑ⱼ ((2^j)^s ψⱼ ξ)²) ‖𝓕 f ξ‖² dξ`
+$`\sum_j 2^{2js} \|P_j f\|_2^2 = \int \left(\sum_j ((2^j)^s \psi_j(\xi))^2\right) \|\mathcal{F} f(\xi)\|^2 \, d\xi`
 
-(`ContDiffBump.tsum_sq_ofReal_rpow_mul_enorm_fourierMultiplierCLM_eq_lintegral`), while
-`|f|²_{\dot H^s} = ∫ ((2π‖ξ‖)^s)² ‖𝓕 f ξ‖² dξ`. The weights are comparable at every `ξ ≠ 0`
-(`ContDiffBump.exists_tsum_rpow_mul_littlewoodPaley_sq_le`,
-`ContDiffBump.exists_rpow_sq_le_mul_tsum_rpow_mul_littlewoodPaley_sq`), since `ψⱼ` is supported
-where `‖ξ‖ ≈ 2^j`; the origin is a null set on a nontrivial space.
+({forward}`ContDiffBump.tsum_sq_ofReal_rpow_mul_enorm_fourierMultiplierCLM_eq_lintegral`), while
+$`|f|^2_{\dot H^s} = \int ((2\pi\|\xi\|)^s)^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi`. The weights are
+comparable at every $`\xi \ne 0` ({name}`ContDiffBump.exists_tsum_rpow_mul_littlewoodPaley_sq_le`,
+{name}`ContDiffBump.exists_rpow_sq_le_mul_tsum_rpow_mul_littlewoodPaley_sq`), since $`\psi_j` is
+supported where $`\|\xi\| \approx 2^j`; the origin is a null set on a nontrivial space.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
-  Equations*, Section 2.4 (homogeneous Besov spaces, `\dot B^s_{2,2} = \dot H^s`).
+  Equations*, Section 2.4 (homogeneous Besov spaces, $`\dot B^s_{2,2} = \dot H^s`).
 -/
 
 public section
@@ -65,13 +72,13 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F] (φ : ContDiffBump (0 : V))
 
-/-- **Plancherel's identity for the weighted Littlewood–Paley blocks.** For every real `s` and
-`f ∈ L²(V, F)`,
+/-- *Plancherel's identity for the weighted Littlewood–Paley blocks.* For every real {lean}`s` and
+$`f \in L^2(V, F)`,
 
-`∑ⱼ ((2^j)^s ‖Pⱼ f‖₂)² = ∫ (∑ⱼ ((2^j)^s ψⱼ ξ)²) ‖𝓕 f ξ‖² dξ`
+$`\sum_j ((2^j)^s \|P_j f\|_2)^2 = \int \left(\sum_j ((2^j)^s \psi_j(\xi))^2\right) \|\mathcal{F} f(\xi)\|^2 \, d\xi`
 
-as extended nonnegative reals, where `Pⱼ` is the `L²` Fourier multiplier with any symbol in
-`L^∞` almost everywhere equal to `ψⱼ`. -/
+as extended nonnegative reals, where $`P_j` is the $`L^2` Fourier multiplier with any symbol in
+$`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem tsum_sq_ofReal_rpow_mul_enorm_fourierMultiplierCLM_eq_lintegral (s : ℝ)
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
@@ -112,13 +119,14 @@ theorem tsum_sq_ofReal_rpow_mul_enorm_fourierMultiplierCLM_eq_lintegral (s : ℝ
       (φ.contDiff_littlewoodPaley (n := 0) j).continuous.measurable).pow_const 2)).aemeasurable.mul
         ((Lp.aestronglyMeasurable _).eNorm.pow_const 2)
 
-/-- **The Littlewood–Paley form is bounded by the homogeneous Sobolev seminorm.** For every real
-`s` there is `C`, depending only on `φ` and `s`, such that for every `f ∈ L²(V, F)`,
+/-- *The Littlewood–Paley form is bounded by the homogeneous Sobolev seminorm.* For every real
+{lean}`s` there is $`C`, depending only on {lean}`φ` and {lean}`s`, such that for every
+$`f \in L^2(V, F)`,
 
-`(∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2} ≤ C |f|_{\dot H^s}`,
+$`(\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2} \le C |f|_{\dot H^s}`,
 
-where `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to
-`ψⱼ`. -/
+where $`P_j` is the $`L^2` Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere
+equal to $`\psi_j`. -/
 theorem exists_tsum_sq_rpow_le_mul_eHomogeneousSobolevNorm (s : ℝ) :
     ∃ C : ℝ≥0, ∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
       (∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →
@@ -147,15 +155,15 @@ theorem exists_tsum_sq_rpow_le_mul_eHomogeneousSobolevNorm (s : ℝ) :
     _ = NNReal.sqrt K * Lp.eHomogeneousSobolevNorm f s := by
         rw [ENNReal.coe_mul_rpow_inv_two, ← one_div (2 : ℝ), ENNReal.sq_rpow_one_half]
 
-/-- **The homogeneous Sobolev seminorm is bounded by the Littlewood–Paley form.** On a nontrivial
-space, for every real `s` there is `C`, depending only on `φ` and `s`, such that for every
-`f ∈ L²(V, F)`,
+/-- *The homogeneous Sobolev seminorm is bounded by the Littlewood–Paley form.* On a nontrivial
+space, for every real {lean}`s` there is $`C`, depending only on {lean}`φ` and {lean}`s`, such that
+for every $`f \in L^2(V, F)`,
 
-`|f|_{\dot H^s} ≤ C (∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2}`,
+$`|f|_{\dot H^s} \le C (\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2}`,
 
-where `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost everywhere equal to
-`ψⱼ`. On the zero space every cutoff vanishes, so the Littlewood–Paley form is `0`, while
-`|f|_{\dot H^0} = ‖f‖₂`. -/
+where $`P_j` is the $`L^2` Fourier multiplier with any symbol in $`L^{\infty}` almost everywhere
+equal to $`\psi_j`. On the zero space every cutoff vanishes, so the Littlewood–Paley form is $`0`,
+while $`|f|_{\dot H^0} = \|f\|_2`. -/
 theorem exists_eHomogeneousSobolevNorm_le_mul_tsum_sq_rpow [Nontrivial V] (s : ℝ) :
     ∃ C : ℝ≥0, ∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
       (∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →

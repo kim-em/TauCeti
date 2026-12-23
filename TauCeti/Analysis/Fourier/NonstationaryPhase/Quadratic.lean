@@ -14,37 +14,41 @@ import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-stationary phase for quadratic phases on the line
 
-For a smooth amplitude `g` supported in `[-R, R]`, consider the oscillatory integral
+For a smooth amplitude $`g` supported in $`[-R, R]`, consider the oscillatory integral
 
-`∫ exp(2πi (t r - s r²)) g(r) dr`.
+$`\int \exp(2\pi i (t r - s r^2)) g(r) \, dr`.
 
-Its phase has derivative `2π (t - 2 s r)`. When `4 R |s| ≤ |t|`, on the support of `g` this
-derivative satisfies `|t - 2 s r| ≥ |t| / 2`, so it stays away from zero as soon as moreover
-`t ≠ 0`. In this non-stationary regime, `t ≠ 0` and `4 R |s| ≤ |t|`, the integral decays faster
-than every power of `|t|`, uniformly in `s`:
+Its phase has derivative $`2\pi (t - 2 s r)`. When $`4 R |s| \le |t|`, on the support of $`g` this
+derivative satisfies $`|t - 2 s r| \ge |t| / 2`, so it stays away from zero as soon as moreover
+$`t \ne 0`. In this non-stationary regime, $`t \ne 0` and $`4 R |s| \le |t|`, the integral decays
+faster than every power of $`|t|`, uniformly in $`s`:
 
-`‖∫ exp(2πi (t r - s r²)) g(r) dr‖ ≤ C_N |t|^(-N)` for `t ≠ 0` and `4 R |s| ≤ |t|`.
+$`\left\| \int \exp(2\pi i (t r - s r^2)) g(r) \, dr \right\| \le C_N |t|^{-N}` for $`t \ne 0` and
+$`4 R |s| \le |t|`.
 
-(`TauCeti.exists_norm_integral_cexp_mul_le_of_mul_abs_le`, which only needs `g` to be `C^N` for
-the rate `|t|^(-N)`). The proof integrates by parts `N`
-times against `exp(2πi (t r - s r²))`, each time dividing by the phase derivative. Since that
-derivative is affine in `r`, every amplitude produced on the way is a sum of terms
-`h(r) s^j / (t - 2 s r)^k` with `h` a derivative of `g` and `j ≤ k`, and such a term is
-`O(|t|^(j - k))` on the support. Inducting over this class of amplitudes, rather than over
-explicit formulas, keeps the bookkeeping to one integration by parts.
+({forward}`TauCeti.exists_norm_integral_cexp_mul_le_of_mul_abs_le`, which only needs $`g` to be
+$`C^N` for the rate $`|t|^{-N}`). The proof integrates by parts $`N` times against
+$`\exp(2\pi i (t r - s r^2))`, each time dividing by the phase derivative. Since that derivative is
+affine in $`r`, every amplitude produced on the way is a sum of terms $`h(r) s^j / (t - 2 s r)^k`
+with $`h` a derivative of $`g` and $`j \le k`, and such a term is $`O(|t|^{j - k})` on the support.
+Inducting over this class of amplitudes, rather than over explicit formulas, keeps the bookkeeping
+to one integration by parts.
 
 This is the decay that makes the low-frequency part of the subordination of the half-wave
 propagator to the Schrödinger propagator negligible.
 
 ## Main declarations
 
-* `TauCeti.exists_norm_integral_cexp_mul_le_of_mul_abs_le`: decay at the rate `|t|^(-N)` of the
-  oscillatory integral with phase `t r - s r²` and a `C^N` amplitude, in the non-stationary regime
-  `t ≠ 0`, `4 R |s| ≤ |t|`.
+* {forward}`TauCeti.exists_norm_integral_cexp_mul_le_of_mul_abs_le`: decay at the rate $`|t|^{-N}`
+  of the oscillatory integral with phase $`t r - s r^2` and a $`C^N` amplitude, in the
+  non-stationary regime $`t \ne 0`, $`4 R |s| \le |t|`.
 
 ## References
 
@@ -63,11 +67,12 @@ namespace TauCeti
 
 namespace NonstationaryPhase
 
-/-- The oscillating factor `exp(2πi (t r - s r²))`. -/
+/-- The oscillating factor $`\exp(2\pi i (t r - s r^2))`. -/
 private def phase (t s r : ℝ) : ℂ :=
   cexp (((2 * π * (t * r - s * r ^ 2) : ℝ) : ℂ) * I)
 
-/-- The coefficient `s^j / (t - 2 s r)^k` produced by `k` divisions by the phase derivative. -/
+/-- The coefficient $`s^j / (t - 2 s r)^k` produced by {lean}`k` divisions by the phase derivative.
+-/
 private def coeff (t s : ℝ) (j k : ℕ) (r : ℝ) : ℝ :=
   s ^ j / (t - 2 * s * r) ^ k
 
@@ -89,7 +94,7 @@ private theorem hasDerivAt_phase (t s r : ℝ) :
 
 variable {t s R : ℝ}
 
-/-- On `[-R, R]` the phase derivative stays away from zero in the non-stationary regime. -/
+/-- On $`[-R, R]` the phase derivative stays away from zero in the non-stationary regime. -/
 private theorem half_abs_le_abs_sub (hts : 4 * R * |s| ≤ |t|) {r : ℝ} (hr : r ∈ Icc (-R) R) :
     |t| / 2 ≤ |t - 2 * s * r| := by
   have hr' : |r| ≤ R := abs_le.2 hr
@@ -124,8 +129,8 @@ private theorem hasDerivAt_coeff (j k : ℕ) {r : ℝ} (hr : t - 2 * s * r ≠ 0
     push_cast
     ring
 
-/-- An amplitude `h s^j / (t - 2 s r)^k` with `h` continuous and supported in `[-R, R]` is
-continuous in the non-stationary regime: off the support of `h` it vanishes locally. -/
+/-- An amplitude $`h s^j / (t - 2 s r)^k` with {lean}`h` continuous and supported in $`[-R, R]` is
+continuous in the non-stationary regime: off the support of {lean}`h` it vanishes locally. -/
 private theorem continuous_mul_coeff {h : ℝ → ℂ} (hh : Continuous h)
     (hhR : tsupport h ⊆ Icc (-R) R) (ht : t ≠ 0) (hts : 4 * R * |s| ≤ |t|) (j k : ℕ) :
     Continuous fun r ↦ phase t s r * (h r * coeff t s j k r) := by
@@ -151,7 +156,7 @@ private theorem integrable_mul_coeff {h : ℝ → ℂ} (hh : Continuous h)
   have : h r = 0 := image_eq_zero_of_notMem_tsupport fun h' ↦ hr (hhR h')
   simp [this]
 
-/-- The trivial bound: on the support, `|s^j / (t - 2 s r)^k| ≤ (4R)^(-j) 2^k |t|^(j - k)`. -/
+/-- The trivial bound: on the support, $`|s^j / (t - 2 s r)^k| \le (4R)^{-j} 2^k |t|^{j - k}`. -/
 private theorem norm_integral_mul_coeff_le {h : ℝ → ℂ} (hh : Continuous h) (hR : 0 < R)
     (hhR : tsupport h ⊆ Icc (-R) R) (ht : t ≠ 0) (hts : 4 * R * |s| ≤ |t|) {j k : ℕ}
     (hjk : j ≤ k) :
@@ -179,9 +184,9 @@ private theorem norm_integral_mul_coeff_le {h : ℝ → ℂ} (hh : Continuous h)
           gcongr
   · rw [image_eq_zero_of_notMem_tsupport hr, norm_zero, zero_mul, zero_mul]
 
-/-- One integration by parts: the integral against `s^j / (t - 2 s r)^k` is `-(2πi)⁻¹` times the
-integrals against `s^j / (t - 2 s r)^(k+1)` with `g'` and against `s^(j+1) / (t - 2 s r)^(k+2)`
-with `2 (k + 1) g`. -/
+/-- One integration by parts: the integral against $`s^j / (t - 2 s r)^k` is $`-(2\pi i)^{-1}` times
+the integrals against $`s^j / (t - 2 s r)^{k+1}` with $`g'` and against
+$`s^{j+1} / (t - 2 s r)^{k+2}` with $`2 (k + 1) g`. -/
 private theorem integral_mul_coeff_eq {g : ℝ → ℂ} (hg : ContDiff ℝ 1 g)
     (hgR : tsupport g ⊆ Icc (-R) R) (ht : t ≠ 0) (hts : 4 * R * |s| ≤ |t|) (j k : ℕ) :
     ∫ r, phase t s r * (g r * coeff t s j k r) =
@@ -241,8 +246,8 @@ private theorem integral_mul_coeff_eq {g : ℝ → ℂ} (hg : ContDiff ℝ 1 g)
   simp only [v', mul_add, mul_left_comm (phase t s _) ((_ : ℝ) : ℂ)]
   rw [integral_add hint1 (hint2.const_mul _), integral_const_mul]
 
-/-- The induction behind non-stationary phase: the integral against `s^j / (t - 2 s r)^k`, `j ≤ k`,
-is `O(|t|^(-(N + k - j)))` for every `N`. -/
+/-- The induction behind non-stationary phase: the integral against $`s^j / (t - 2 s r)^k`,
+$`j \le k`, is $`O(|t|^{-(N + k - j)})` for every {lean}`N`. -/
 private theorem exists_norm_integral_mul_coeff_le (hR : 0 < R) (N : ℕ) :
     ∀ (g : ℝ → ℂ), ContDiff ℝ N g → tsupport g ⊆ Icc (-R) R → ∀ j k : ℕ, j ≤ k →
       ∃ C, ∀ t s : ℝ, t ≠ 0 → 4 * R * |s| ≤ |t| →
@@ -285,13 +290,14 @@ private theorem exists_norm_integral_mul_coeff_le (hR : 0 < R) (N : ℕ) :
 end NonstationaryPhase
 
 open NonstationaryPhase in
-/-- **Non-stationary phase for quadratic phases.** Let `g` be `N` times continuously
-differentiable and supported in `[-R, R]`, `R > 0`. There is `C ≥ 0` such that, whenever `t ≠ 0`
-and `4 R |s| ≤ |t|`,
+/-- *Non-stationary phase for quadratic phases.* Let {lean}`g` be {lean}`N` times continuously
+differentiable and supported in $`[-R, R]`, $`R > 0`. There is $`C \ge 0` such that, whenever
+$`t \ne 0` and $`4 R |s| \le |t|`,
 
-`‖∫ exp(2πi (t r - s r²)) g(r) dr‖ ≤ C |t|^(-N)`.
+$`\left\| \int \exp(2\pi i (t r - s r^2)) g(r) \, dr \right\| \le C |t|^{-N}`.
 
-On the support of `g` the phase derivative `2π (t - 2 s r)` has size at least `π |t|`. -/
+On the support of {lean}`g` the phase derivative $`2\pi (t - 2 s r)` has size at least $`\pi |t|`.
+-/
 theorem exists_norm_integral_cexp_mul_le_of_mul_abs_le {g : ℝ → ℂ} {N : ℕ} (hg : ContDiff ℝ N g)
     {R : ℝ} (hR : 0 < R) (hgR : tsupport g ⊆ Icc (-R) R) :
     ∃ C, 0 ≤ C ∧ ∀ t s : ℝ, t ≠ 0 → 4 * R * |s| ≤ |t| →

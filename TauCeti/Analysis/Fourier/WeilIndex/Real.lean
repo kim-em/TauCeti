@@ -13,56 +13,69 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.LinearAlgebra.Matrix.BilinearForm
 import TauCeti.LinearAlgebra.QuadraticForm.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Weil index over `ℝ`
+# The Weil index over $`\mathbb{R}`
 
-Let `Q` be a quadratic form on `ℝ^ι`, `B_Q (x, y) = Q (x + y) - Q x - Q y` its full polar form,
-`A` the Gram matrix of `B_Q`, and `𝐞 (t) = exp (2πi t)` the standard character of `ℝ`, for which
-Lebesgue measure on `ℝ^ι` is self-dual under the dot product. The oscillatory integral
-`∫ 𝐞 (Q x) dx` does not converge absolutely. Damping it by the Gaussian `exp (-π ε |x|²)` gives the
-absolutely convergent integrals
+Let $`Q` be a quadratic form on $`\mathbb{R}^{\iota}`, $`B_Q (x, y) = Q (x + y) - Q x - Q y` its
+full polar form, $`A` the Gram matrix of $`B_Q`, and $`\mathbf{e}(t) = \exp(2\pi i t)` the standard
+character of $`\mathbb{R}`, for which Lebesgue measure on $`\mathbb{R}^{\iota}` is self-dual under
+the dot product. The oscillatory integral $`\int \mathbf{e}(Q(x))\,dx` does not converge absolutely.
+Damping it by the Gaussian $`\exp(-\pi \varepsilon |x|^2)` gives the absolutely convergent integrals
 
-`G_ε = ∫ 𝐞 (Q x) exp (-π ε |x|²) dx`,
+$`G_{\varepsilon} = \int \mathbf{e}(Q(x)) \exp(-\pi \varepsilon |x|^2)\,dx`,
 
-and the **Weil index** is `γ(Q) = |det A|^{1/2} lim_{ε → 0⁺} G_ε` (`Real.weilIndex`), computed
-from any proved limit by `Real.weilIndex_eq_of_tendsto`. The definition uses `limUnder`, so it is
-meaningful only once the limit is shown to exist. This file proves that for `a x²` on `ℝ`;
-`Real.tendsto_integral_fourierChar_mul` in `TauCeti.Analysis.Fourier.WeilIndex.Signature` proves it
-for every nondegenerate `Q`, with `γ(Q) = exp (πi (p - q) / 4)` for `Q` of signature `(p, q)`
-(`Real.weilIndex_eq_exp_sigPos_sub_sigNeg`). For degenerate `Q` the factor `|det A|^{1/2}` makes
-the value the junk value `0` (`Real.weilIndex_eq_zero_of_not_nondegenerate`).
+and the *Weil index* is $`\gamma(Q) = |\det A|^{1/2} \lim_{\varepsilon \to 0^+} G_{\varepsilon}`
+({forward}`Real.weilIndex`), computed from any proved limit by
+{forward}`Real.weilIndex_eq_of_tendsto`. The definition uses
+{name (full := Filter.limUnder)}`limUnder`, so it is meaningful only once the limit is shown to
+exist. This file proves that for $`a x^2` on $`\mathbb{R}`;
+{name (scope := "TauCeti.Analysis.Fourier.WeilIndex.Signature")}`Real.tendsto_integral_fourierChar_mul`
+in {module -checked}`TauCeti.Analysis.Fourier.WeilIndex.Signature` proves it for every nondegenerate
+$`Q`, with $`\gamma(Q) = \exp(\pi i (p - q) / 4)` for $`Q` of signature $`(p, q)`
+({name (scope := "TauCeti.Analysis.Fourier.WeilIndex.Signature")}`Real.weilIndex_eq_exp_sigPos_sub_sigNeg`).
+For degenerate $`Q` the factor $`|\det A|^{1/2}` makes the value the junk value $`0`
+({forward}`Real.weilIndex_eq_zero_of_not_nondegenerate`).
 
-As motivation (not proved here): the Gaussian `exp (-π ε |x|²)` is its own Fourier transform up to
-scaling, and widens to the constant `1` as `ε → 0⁺`, so the limit should be the value at `y = 0`
-of the Fourier transform of the distribution `𝐞 ∘ Q`, which the nonarchimedean definition
-`AddChar.weilIndex` computes with indicators of large boxes instead.
+As motivation (not proved here): the Gaussian $`\exp(-\pi \varepsilon |x|^2)` is its own Fourier
+transform up to scaling, and widens to the constant $`1` as $`\varepsilon \to 0^+`, so the limit
+should be the value at $`y = 0` of the Fourier transform of the distribution $`\mathbf{e} \circ Q`,
+which the nonarchimedean definition
+{name (scope := "TauCeti.NumberTheory.LocalField.AddChar.WeilIndex")}`AddChar.weilIndex` computes
+with indicators of large boxes instead.
 
-For `Q x = a x²` on `ℝ`, with `a ≠ 0`, the damped integral is the complex Gaussian integral
-`G_ε = (π / (π ε - 2πi a))^{1/2}` (`integral_gaussian_complex`), which tends to `(i / (2a))^{1/2}`,
-and `det A = 2a` (`QuadraticMap.det_toMatrix'_polarBilin_smul_proj_zero_zero`). So
-`γ(a x²) = exp (πi sgn(a) / 4)` (`Real.weilIndex_smul_proj_zero_zero`):
-`exp (πi / 4)` for `a > 0` and `exp (-πi / 4)` for `a < 0`. In dimension zero `γ = 1`
-(`Real.weilIndex_of_isEmpty`).
+For $`Q x = a x^2` on $`\mathbb{R}`, with $`a \ne 0`, the damped integral is the complex Gaussian
+integral $`G_{\varepsilon} = (\pi / (\pi \varepsilon - 2\pi i a))^{1/2}`
+({name}`integral_gaussian_complex`), which tends to $`(i / (2a))^{1/2}`, and $`\det A = 2a`
+({name}`QuadraticMap.det_toMatrix'_polarBilin_smul_proj_zero_zero`). So
+$`\gamma(a x^2) = \exp(\pi i \operatorname{sgn}(a) / 4)`
+({forward}`Real.weilIndex_smul_proj_zero_zero`): $`\exp(\pi i / 4)` for $`a > 0` and
+$`\exp(-\pi i / 4)` for $`a < 0`. In dimension zero $`\gamma = 1`
+({forward}`Real.weilIndex_of_isEmpty`).
 
 ## Main definitions
 
-* `Real.weilIndex Q`: the Weil index of a quadratic form on `ℝ^ι` for the character `𝐞`.
+* {forward}`Real.weilIndex` $`Q`: the Weil index of a quadratic form on $`\mathbb{R}^{\iota}` for
+  the character $`\mathbf{e}`.
 
 ## Main results
 
-* `Real.weilIndex_eq_of_tendsto`: the Weil index is `|det A|^{1/2}` times any limit of the
-  damped integrals.
-* `Real.weilIndex_eq_zero_of_not_nondegenerate`: for degenerate `B_Q` the Weil index is the junk
-  value `0`.
-* `Real.weilIndex_of_isEmpty`: in dimension zero the Weil index is `1`.
-* `Real.weilIndex_smul_proj_zero_zero_of_pos`, `Real.weilIndex_smul_proj_zero_zero_of_neg`,
-  `Real.weilIndex_smul_proj_zero_zero`:
-  `γ(a x²) = exp (πi sgn(a) / 4)` for `a ≠ 0`.
+* {forward}`Real.weilIndex_eq_of_tendsto`: the Weil index is $`|\det A|^{1/2}` times any limit of
+  the damped integrals.
+* {forward}`Real.weilIndex_eq_zero_of_not_nondegenerate`: for degenerate $`B_Q` the Weil index is
+  the junk value $`0`.
+* {forward}`Real.weilIndex_of_isEmpty`: in dimension zero the Weil index is $`1`.
+* {forward}`Real.weilIndex_smul_proj_zero_zero_of_pos`,
+  {forward}`Real.weilIndex_smul_proj_zero_zero_of_neg`,
+  {forward}`Real.weilIndex_smul_proj_zero_zero`:
+  $`\gamma(a x^2) = \exp(\pi i \operatorname{sgn}(a) / 4)` for $`a \ne 0`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), 143–211,
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), 143–211,
   I.§14, Théorème 2.
 -/
 
@@ -75,22 +88,26 @@ namespace Real
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **Weil index** `γ(Q) = |det A|^{1/2} lim_{ε → 0⁺} ∫ 𝐞 (Q x) exp (-π ε |x|²) dx` of a
-quadratic form `Q` on `ℝ^ι` for the standard character `𝐞 (t) = exp (2πi t)` and Lebesgue
-measure, where `A` is the Gram matrix of the full polar form `B_Q (x, y) = Q (x + y) - Q x - Q y`
-and `|x|² = ∑ i, x i ^ 2`.
+/-- The *Weil index*
+$`\gamma(Q) = |\det A|^{1/2} \lim_{\varepsilon \to 0^+} \int \mathbf{e}(Q(x)) \exp(-\pi \varepsilon |x|^2)\,dx`
+of a quadratic form {lean}`Q` on $`\mathbb{R}^{\iota}` for the standard character
+$`\mathbf{e}(t) = \exp(2\pi i t)` and Lebesgue measure, where $`A` is the Gram matrix of the full
+polar form $`B_Q (x, y) = Q (x + y) - Q x - Q y` and $`|x|^2 = \sum_i x_i^2`.
 
-The limit is taken with `limUnder`, so this is the Weil index only when the limit exists, which
-`Real.weilIndex_eq_of_tendsto` turns into a value. The limit exists for every nondegenerate `Q`
-(`Real.tendsto_integral_fourierChar_mul`, with the value `Real.weilIndex_eq_exp_sigPos_sub_sigNeg`,
-in `TauCeti.Analysis.Fourier.WeilIndex.Signature`); for degenerate `Q` (`det A = 0`) the value is
-the junk value `0`. -/
+The limit is taken with {name}`limUnder`, so this is the Weil index only when the limit exists,
+which {forward}`Real.weilIndex_eq_of_tendsto` turns into a value. The limit exists for every
+nondegenerate {lean}`Q`
+({name (scope := "TauCeti.Analysis.Fourier.WeilIndex.Signature")}`Real.tendsto_integral_fourierChar_mul`,
+with the value
+{name (scope := "TauCeti.Analysis.Fourier.WeilIndex.Signature")}`Real.weilIndex_eq_exp_sigPos_sub_sigNeg`,
+in {module -checked}`TauCeti.Analysis.Fourier.WeilIndex.Signature`); for degenerate {lean}`Q`
+($`\det A = 0`) the value is the junk value $`0`. -/
 noncomputable def weilIndex (Q : QuadraticForm ℝ (ι → ℝ)) : ℂ :=
   (√|(LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin Q)).det| : ℂ) *
     limUnder (𝓝[>] (0 : ℝ)) fun ε : ℝ ↦
       ∫ x : ι → ℝ, (𝐞 (Q x) : ℂ) * cexp (-(π * ε) * ∑ i, (x i : ℂ) ^ 2)
 
-/-- Unfolding `Real.weilIndex`. -/
+/-- Unfolding {name}`Real.weilIndex`. -/
 theorem weilIndex_def (Q : QuadraticForm ℝ (ι → ℝ)) :
     weilIndex Q =
       (√|(LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin Q)).det| : ℂ) *
@@ -98,22 +115,22 @@ theorem weilIndex_def (Q : QuadraticForm ℝ (ι → ℝ)) :
           ∫ x : ι → ℝ, (𝐞 (Q x) : ℂ) * cexp (-(π * ε) * ∑ i, (x i : ℂ) ^ 2) :=
   (rfl)
 
-/-- The Weil index is `|det A|^{1/2}` times any limit of the damped Gauss integrals as
-`ε → 0⁺`. -/
+/-- The Weil index is $`|\det A|^{1/2}` times any limit of the damped Gauss integrals as
+$`\varepsilon \to 0^+`. -/
 theorem weilIndex_eq_of_tendsto {Q : QuadraticForm ℝ (ι → ℝ)} {L : ℂ}
     (h : Tendsto (fun ε : ℝ ↦ ∫ x : ι → ℝ, (𝐞 (Q x) : ℂ) * cexp (-(π * ε) * ∑ i, (x i : ℂ) ^ 2))
       (𝓝[>] 0) (𝓝 L)) :
     weilIndex Q = (√|(LinearMap.BilinForm.toMatrix' (QuadraticMap.polarBilin Q)).det| : ℂ) * L := by
   rw [weilIndex_def, h.limUnder_eq]
 
-/-- If the polar form of `Q` is degenerate, the Weil index is the junk value `0`, because the
-factor `|det A|^{1/2}` vanishes. -/
+/-- If the polar form of {lean}`Q` is degenerate, the Weil index is the junk value $`0`, because the
+factor $`|\det A|^{1/2}` vanishes. -/
 theorem weilIndex_eq_zero_of_not_nondegenerate {Q : QuadraticForm ℝ (ι → ℝ)}
     (hQ : ¬(QuadraticMap.polarBilin Q).Nondegenerate) : weilIndex Q = 0 := by
   have hdet := not_not.mp (mt LinearMap.BilinForm.nondegenerate_iff_det_toMatrix'_ne_zero.mpr hQ)
   simp [weilIndex_def, hdet]
 
-/-- In dimension zero the Weil index is `1`. -/
+/-- In dimension zero the Weil index is $`1`. -/
 @[simp]
 theorem weilIndex_of_isEmpty [IsEmpty ι] (Q : QuadraticForm ℝ (ι → ℝ)) : weilIndex Q = 1 := by
   have hx : ∀ x : ι → ℝ, x = 0 := fun x ↦ Subsingleton.elim x 0
@@ -127,8 +144,8 @@ theorem weilIndex_of_isEmpty [IsEmpty ι] (Q : QuadraticForm ℝ (ι → ℝ)) :
   rw [weilIndex_eq_of_tendsto (L := 1) (by simp only [hG, tendsto_const_nhds])]
   simp [Matrix.det_isEmpty]
 
-/-- The damped Gauss integral of `x ↦ a x₀²` is the complex Gaussian integral
-`(π / (π ε - 2πi a))^{1/2}`. -/
+/-- The damped Gauss integral of $`x \mapsto a x_0^2` is the complex Gaussian integral
+$`(\pi / (\pi \varepsilon - 2\pi i a))^{1/2}`. -/
 theorem integral_fourierChar_smul_proj_zero_zero_mul (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∫ x : Fin 1 → ℝ, (𝐞 ((a • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) x) : ℂ) *
         cexp (-(π * ε) * ∑ i, (x i : ℂ) ^ 2) =
@@ -148,7 +165,8 @@ theorem integral_fourierChar_smul_proj_zero_zero_mul (a : ℝ) {ε : ℝ} (hε :
   push_cast
   ring
 
-/-- The damped Gauss integrals of `x ↦ a x₀²` tend to `(i / (2a))^{1/2}` as `ε → 0⁺`. -/
+/-- The damped Gauss integrals of $`x \mapsto a x_0^2` tend to $`(i / (2a))^{1/2}` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_integral_fourierChar_smul_proj_zero_zero_mul {a : ℝ} (ha : a ≠ 0) :
     Tendsto (fun ε : ℝ ↦
         ∫ x : Fin 1 → ℝ, (𝐞 ((a • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) x) : ℂ) *
@@ -176,8 +194,8 @@ theorem tendsto_integral_fourierChar_smul_proj_zero_zero_mul {a : ℝ} (ha : a �
   filter_upwards [self_mem_nhdsWithin] with ε hε
   exact (integral_fourierChar_smul_proj_zero_zero_mul a hε).symm
 
-/-- **The real Weil index of `a x²`.** For the standard character `𝐞 (t) = exp (2πi t)` and
-`a ≠ 0`, `γ(a x²) = exp (πi sgn(a) / 4)`. -/
+/-- *The real Weil index of $`a x^2`.* For the standard character $`\mathbf{e}(t) = \exp(2\pi i t)`
+and $`a \ne 0`, $`\gamma(a x^2) = \exp(\pi i \operatorname{sgn}(a) / 4)`. -/
 theorem weilIndex_smul_proj_zero_zero {a : ℝ} (ha : a ≠ 0) :
     weilIndex (a • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) =
       cexp (π * Real.sign a / 4 * I) := by
@@ -198,12 +216,12 @@ theorem weilIndex_smul_proj_zero_zero {a : ℝ} (ha : a ≠ 0) :
     QuadraticMap.det_toMatrix'_polarBilin_smul_proj_zero_zero, hroot, ← mul_assoc, hcancel,
     one_mul]
 
-/-- **The real Weil index of `a x²` for `a > 0`** is `exp (πi / 4)`. -/
+/-- *The real Weil index of $`a x^2` for $`a > 0`* is $`\exp(\pi i / 4)`. -/
 theorem weilIndex_smul_proj_zero_zero_of_pos {a : ℝ} (ha : 0 < a) :
     weilIndex (a • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) = cexp (π / 4 * I) := by
   rw [weilIndex_smul_proj_zero_zero ha.ne', Real.sign_of_pos ha, Complex.ofReal_one, mul_one]
 
-/-- **The real Weil index of `a x²` for `a < 0`** is `exp (-πi / 4)`. -/
+/-- *The real Weil index of $`a x^2` for $`a < 0`* is $`\exp(-\pi i / 4)`. -/
 theorem weilIndex_smul_proj_zero_zero_of_neg {a : ℝ} (ha : a < 0) :
     weilIndex (a • QuadraticMap.proj (R := ℝ) (A := ℝ) (0 : Fin 1) 0) = cexp (-(π / 4) * I) := by
   rw [weilIndex_smul_proj_zero_zero ha.ne, Real.sign_of_neg ha, Complex.ofReal_neg,

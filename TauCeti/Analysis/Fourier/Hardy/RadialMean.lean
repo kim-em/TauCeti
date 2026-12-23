@@ -8,24 +8,27 @@ module
 public import TauCeti.Analysis.Fourier.Hardy.DiskFunction
 public import TauCeti.Analysis.Complex.Harmonic.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Radial means and harmonic majorants of Hardy functions
 
-By the mean value property, a real harmonic majorant of a continuous function `g` on the open unit
-disk bounds every interior circle mean of `g` by its value at the origin
-(`TauCeti.circleAverage_le_of_harmonic_majorant`). Using the convergence of
-squared radial means to the squared boundary norm from `DiskFunction`, every real harmonic
-majorant of the squared disk modulus therefore has value at the origin at least this boundary
-norm squared. This is the lower bound needed to identify the boundary norm with the norm
+By the mean value property, a real harmonic majorant of a continuous function $`g` on the open unit
+disk bounds every interior circle mean of $`g` by its value at the origin
+({name}`TauCeti.circleAverage_le_of_harmonic_majorant`). Using the convergence of squared radial
+means to the squared boundary norm from {module}`TauCeti.Analysis.Fourier.Hardy.DiskFunction`, every
+real harmonic majorant of the squared disk modulus therefore has value at the origin at least this
+boundary norm squared. This is the lower bound needed to identify the boundary norm with the norm
 defined by harmonic majorants.
 
-The circle means here are Mathlib's `Real.circleAverage`; the boundary norm uses normalized
-Haar measure on `UnitAddCircle`. The comparison uses the Haar-to-circle-average transport and
-the radial `L²` convergence of `HardySpace.diskFunction`.
+The circle means here are Mathlib's {name}`Real.circleAverage`; the boundary norm uses normalized
+Haar measure on {name}`UnitAddCircle`. The comparison uses the Haar-to-circle-average transport and
+the radial $`L^2` convergence of
+{name (full := TauCeti.HardySpace.diskFunction)}`HardySpace.diskFunction`.
 
 ## References
 
-* P. L. Duren, *Theory of Hᵖ Spaces*, Chapter 1, the harmonic-majorant characterization of H².
+* P. L. Duren, _Theory of Hᵖ Spaces_, Chapter 1, the harmonic-majorant characterization of H².
 -/
 
 public section

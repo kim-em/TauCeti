@@ -6,41 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.Hardy.DiskFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reproducing kernels of the boundary Hardy space
 
 Point evaluation of the holomorphic disk function is a bounded linear functional on
-`TauCeti.HardySpace`. Its Riesz representative is the Szegő kernel, whose nonnegative
-Fourier coefficients are the powers of the conjugate evaluation point. Its disk function is
-`z ↦ (1 - conj w * z)⁻¹` on the open unit disk. The exact norm of this vector gives the sharp
-norm of evaluation.
+{name}`TauCeti.HardySpace`. Its Riesz representative is the Szegő kernel, whose nonnegative Fourier
+coefficients are the powers of the conjugate evaluation point. Its disk function is
+$`z \mapsto (1 - \operatorname{conj}(w) \cdot z)^{-1}` on the open unit disk. The exact norm of this
+vector gives the sharp norm of evaluation.
 
-The normalized kernels, Mathlib's `NormedSpace.normalize` of the Szegő kernels, have norm one
-and reproduce evaluation multiplied by `√(1 - ‖w‖ ^ 2)`. Points are carried by the open unit
+The normalized kernels, Mathlib's {name}`NormedSpace.normalize` of the Szegő kernels, have norm one
+and reproduce evaluation multiplied by $`\sqrt{1 - \|w\|^2}`. Points are carried by the open unit
 disk, so the constructions require no choices of values at boundary or exterior points.
 
 ## Main definitions
 
-* `TauCeti.HardySpace.diskEvaluation`: evaluation of the disk function at a point of the open unit
-  disk, as a bounded linear functional.
-* `TauCeti.HardySpace.reproducingKernel`: its Riesz representative, the Szegő kernel.
+* {forward}`TauCeti.HardySpace.diskEvaluation`: evaluation of the disk function at a point of the
+  open unit disk, as a bounded linear functional.
+* {forward}`TauCeti.HardySpace.reproducingKernel`: its Riesz representative, the Szegő kernel.
 
 ## Main results
 
-* `TauCeti.HardySpace.inner_reproducingKernel`: pairing with the kernel is evaluation.
-* `TauCeti.HardySpace.norm_reproducingKernel`: the norm of the kernel, `(√(1 - ‖w‖ ^ 2))⁻¹`.
-* `TauCeti.HardySpace.norm_diskEvaluation`: the sharp norm of evaluation.
-* `TauCeti.HardySpace.normalize_reproducingKernel`: the normalized kernel is the kernel scaled
-  by `√(1 - ‖w‖ ^ 2)`.
+* {forward}`TauCeti.HardySpace.inner_reproducingKernel`: pairing with the kernel is evaluation.
+* {forward}`TauCeti.HardySpace.norm_reproducingKernel`: the norm of the kernel,
+  $`(\sqrt{1 - \|w\|^2})^{-1}`.
+* {forward}`TauCeti.HardySpace.norm_diskEvaluation`: the sharp norm of evaluation.
+* {forward}`TauCeti.HardySpace.normalize_reproducingKernel`: the normalized kernel is the kernel
+  scaled by $`\sqrt{1 - \|w\|^2}`.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, second edition.
-* P. L. Duren, *Theory of Hᵖ Spaces*, chapter 1.
+* J. B. Conway, _A Course in Functional Analysis_, second edition.
+* P. L. Duren, _Theory of Hᵖ Spaces_, chapter 1.
 
-The construction uses Mathlib's Riesz equivalence `InnerProductSpace.toDual` and the bounded
-evaluation theorem `TauCeti.HardySpace.norm_diskFunction_le`.
+The construction uses Mathlib's Riesz equivalence {name}`InnerProductSpace.toDual` and the bounded
+evaluation theorem {name}`TauCeti.HardySpace.norm_diskFunction_le`.
 -/
 
 public section
@@ -92,8 +96,8 @@ theorem eq_reproducingKernel_iff (k : HardySpace) :
     ext_iff_inner_right ℂ (x := k) (y := reproducingKernel w)
 
 /-- The disk function of the Szegő kernel is its geometric-series expression wherever the series
-`∑ (conj w * z) ^ n` converges, that is, whenever `‖conj w * z‖ < 1`; this includes the closed unit
-disk. -/
+$`\sum_n (\operatorname{conj}(w) \cdot z)^n` converges, that is, whenever
+$`\|\operatorname{conj}(w) \cdot z\| < 1`; this includes the closed unit disk. -/
 theorem diskFunction_reproducingKernel_of_norm_conj_mul_lt_one {z : ℂ}
     (hz : ‖starRingEnd ℂ (w : ℂ) * z‖ < 1) :
     (reproducingKernel w).diskFunction z = (1 - starRingEnd ℂ (w : ℂ) * z)⁻¹ := by
@@ -140,7 +144,7 @@ theorem reproducingKernel_ne_zero : reproducingKernel w ≠ 0 := by
   rw [← norm_pos_iff, norm_reproducingKernel]
   exact inv_pos.mpr (Real.sqrt_pos.mpr hpos)
 
-/-- The unit-norm Szegő kernel `NormedSpace.normalize (reproducingKernel w)` is the kernel
+/-- The unit-norm Szegő kernel {lean}`NormedSpace.normalize (reproducingKernel w)` is the kernel
 scaled by the positive square root of the disk defect. -/
 theorem normalize_reproducingKernel :
     NormedSpace.normalize (reproducingKernel w) =

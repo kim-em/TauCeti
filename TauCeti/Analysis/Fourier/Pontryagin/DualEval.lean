@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.PontryaginDual
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
+set_option doc.verso true
+
 /-!
 # Evaluation of Pontryagin characters
 
@@ -33,9 +35,10 @@ theorem continuous_coe_eval_const (g : G) :
     Continuous (fun χ : _root_.PontryaginDual G => (χ g : ℂ)) :=
   continuous_subtypeVal.comp (continuous_eval_const (F := G →ₜ* Circle) g)
 
-/-- Characters in a compact set `K` are uniformly close at `x` and at `g`, once `x` is near `g`:
-for every `δ > 0`, eventually in `x` near `g`, `‖χ x - χ g‖ ≤ δ` for all `χ ∈ K`. This is joint
-continuity of evaluation together with compactness of `K`. -/
+/-- Characters in a compact set {lean}`K` are uniformly close at $`x` and at {lean}`g`, once $`x` is
+near {lean}`g`: for every $`\delta > 0`, eventually in $`x` near {lean}`g`,
+$`\|\chi x - \chi g\| \le \delta` for all $`\chi \in K`. This is joint continuity of evaluation
+together with compactness of {lean}`K`. -/
 theorem eventually_forall_norm_coe_eval_sub_le [WeaklyLocallyCompactSpace G] (g : G)
     {K : Set (_root_.PontryaginDual G)} (hK : IsCompact K) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ x in 𝓝 g, ∀ χ ∈ K, ‖(χ x : ℂ) - (χ g : ℂ)‖ ≤ δ := by

@@ -17,30 +17,37 @@ import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms of mollifiers
 
-If an integrable function `f` is supported in the closed ball of radius `r` about `0`, then its
-Fourier transform at `b` is within `2π ‖b‖ r ∫ ‖f‖` of its integral
-(`Real.norm_fourier_sub_integral_le`). So the Fourier transforms of functions with bounded `L¹`
-norms whose supports shrink to `0` converge at every frequency to the limit of their integrals
-(`Real.tendsto_fourier_of_support_subset`). In particular, the Fourier transforms of mollifiers,
-nonnegative functions of integral one, concentrating at `0` tend to one at every frequency: in the
-Fourier picture, they approximate the point mass. For the normalized bump functions
-`ContDiffBump.normed` this is `ContDiffBump.tendsto_fourier_normed`, and their Fourier transforms
-are bounded by one (`ContDiffBump.norm_fourier_normed_le`).
+If an integrable function $`f` is supported in the closed ball of radius $`r` about $`0`, then its
+Fourier transform at $`b` is within $`2\pi \|b\| r \int \|f\|` of its integral
+({forward}`Real.norm_fourier_sub_integral_le`). So the Fourier transforms of functions with bounded
+$`L^1` norms whose supports shrink to $`0` converge at every frequency to the limit of their
+integrals ({forward}`Real.tendsto_fourier_of_support_subset`). In particular, the Fourier transforms
+of mollifiers, nonnegative functions of integral one, concentrating at $`0` tend to one at every
+frequency: in the Fourier picture, they approximate the point mass. For the normalized bump
+functions {name}`ContDiffBump.normed` this is {forward}`ContDiffBump.tendsto_fourier_normed`, and
+their Fourier transforms are bounded by one ({forward}`ContDiffBump.norm_fourier_normed_le`).
 
 Without any support condition, the Fourier and inverse Fourier transforms of the dilations
-`η_δ = δ⁻ᵈ η (δ⁻¹ •)` of an integrable kernel `η` tend to `∫ η` at every point as `δ → 0⁺`
-(`MeasureTheory.Integrable.tendsto_fourier_comp_inv_smul` and
-`MeasureTheory.Integrable.tendsto_fourierInv_comp_inv_smul`): the transform of `η_δ` at `x` is the
-transform of `η` at `δ • x`, which tends to its value `∫ η` at `0`.
+$`\eta_{\delta} = \delta^{-d} \eta (\delta^{-1} \cdot)` of an integrable kernel $`\eta` tend to
+$`\int \eta` at every point as $`\delta \to 0^+`
+({forward}`MeasureTheory.Integrable.tendsto_fourier_comp_inv_smul` and
+{forward}`MeasureTheory.Integrable.tendsto_fourierInv_comp_inv_smul`): the transform of
+$`\eta_{\delta}` at $`x` is the transform of $`\eta` at $`\delta \cdot x`, which tends to its value
+$`\int \eta` at $`0`.
 
-At a prescribed Banach-valued Lebesgue value `v` of `g` at `a`, compactly supported continuous
-frequency windows satisfy `𝓕⁻ (φ(·) • g(a + ε • ·)) → 𝓕⁻ φ • v` pointwise as `ε → 0⁺`
-(`TauCeti.tendsto_fourierInv_smul_comp_add_smul_of_tendsto_average_norm_sub`). This identifies
-the limit of frequency packets concentrating at a Lebesgue point of a multiplier symbol.
+At a prescribed Banach-valued Lebesgue value $`v` of $`g` at $`a`, compactly supported continuous
+frequency windows satisfy
+$`\mathcal{F}^- (\varphi(\cdot) \cdot g(a + \varepsilon \cdot \cdot)) \to \mathcal{F}^- \varphi \cdot v`
+pointwise as $`\varepsilon \to 0^+`
+({forward}`TauCeti.tendsto_fourierInv_smul_comp_add_smul_of_tendsto_average_norm_sub`). This
+identifies the limit of frequency packets concentrating at a Lebesgue point of a multiplier symbol.
 -/
 
 public section
@@ -55,8 +62,8 @@ namespace Real
 variable {D F : Type*} [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
   [MeasurableSpace D] [BorelSpace D] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The Fourier transform at `b` of a function supported in the closed ball of radius `r` about
-`0` is within `2π ‖b‖ r ∫ ‖f‖` of its integral. -/
+/-- The Fourier transform at {lean}`b` of a function supported in the closed ball of radius
+{lean}`r` about $`0` is within $`2\pi \|b\| r \int \|f\|` of its integral. -/
 theorem norm_fourier_sub_integral_le {f : D → F} {r : ℝ} (hf : support f ⊆ closedBall 0 r)
     (b : D) : ‖𝓕 f b - ∫ y, f y‖ ≤ 2 * π * ‖b‖ * r * ∫ y, ‖f y‖ := by
   rcases lt_or_ge r 0 with hr | hr
@@ -82,8 +89,8 @@ theorem norm_fourier_sub_integral_le {f : D → F} {r : ℝ} (hf : support f ⊆
     norm_neg, sub_zero] at h
   exact h.trans (by gcongr)
 
-/-- If the supports of `f i` shrink to `0`, their `L¹` norms stay bounded and their integrals
-tend to `v`, then their Fourier transforms tend to `v` at every frequency. -/
+/-- If the supports of $`f(i)` shrink to $`0`, their $`L^1` norms stay bounded and their integrals
+tend to {lean}`v`, then their Fourier transforms tend to {lean}`v` at every frequency. -/
 theorem tendsto_fourier_of_support_subset {ι : Type*} {l : Filter ι} {f : ι → D → F}
     {r : ι → ℝ} {M : ℝ} {v : F} (hfr : ∀ᶠ i in l, support (f i) ⊆ closedBall 0 (r i))
     (hr : Tendsto r l (𝓝 0)) (hM : ∀ᶠ i in l, ∫ y, ‖f i y‖ ≤ M)
@@ -115,7 +122,7 @@ theorem norm_fourier_normed_le {c : D} (σ : ContDiffBump c) (b : D) :
   refine (Real.norm_fourier_le_integral_norm _ _).trans_eq ?_
   simp [abs_of_nonneg (σ.nonneg_normed _), σ.integral_normed]
 
-/-- The Fourier transforms of normalized bump functions whose radii shrink to `0` tend to one at
+/-- The Fourier transforms of normalized bump functions whose radii shrink to $`0` tend to one at
 every frequency. -/
 theorem tendsto_fourier_normed {ι : Type*} {l : Filter ι} {σ : ι → ContDiffBump (0 : D)}
     (hσ : Tendsto (fun i ↦ (σ i).rOut) l (𝓝 0)) (b : D) :
@@ -137,8 +144,8 @@ open Module
 variable {D F : Type*} [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
   [MeasurableSpace D] [BorelSpace D] [NormedAddCommGroup F] [NormedSpace ℂ F] {η : D → F}
 
-/-- The Fourier transforms of the dilations `η_δ = δ⁻ᵈ η (δ⁻¹ •)` of an integrable kernel
-converge pointwise to `∫ η` as `δ → 0⁺`. -/
+/-- The Fourier transforms of the dilations $`\eta_{\delta} = \delta^{-d} \eta (\delta^{-1} \cdot)`
+of an integrable kernel converge pointwise to $`\int \eta` as $`\delta \to 0^+`. -/
 theorem tendsto_fourier_comp_inv_smul (hη : Integrable η) (x : D) :
     Tendsto (fun δ : ℝ ↦ 𝓕 (fun ξ ↦ (δ ^ finrank ℝ D)⁻¹ • η (δ⁻¹ • ξ)) x)
       (𝓝[>] 0) (𝓝 (∫ ξ, η ξ)) := by
@@ -150,8 +157,9 @@ theorem tendsto_fourier_comp_inv_smul (hη : Integrable η) (x : D) :
   exact h.congr' (eventually_nhdsWithin_of_forall fun δ hδ ↦
     (TauCeti.fourier_inv_pow_finrank_smul_comp_inv_smul η hδ x).symm)
 
-/-- The inverse Fourier transforms of the dilations `η_δ = δ⁻ᵈ η (δ⁻¹ •)` of an integrable kernel
-converge pointwise to `∫ η` as `δ → 0⁺`. -/
+/-- The inverse Fourier transforms of the dilations
+$`\eta_{\delta} = \delta^{-d} \eta (\delta^{-1} \cdot)` of an integrable kernel converge pointwise
+to $`\int \eta` as $`\delta \to 0^+`. -/
 theorem tendsto_fourierInv_comp_inv_smul (hη : Integrable η) (x : D) :
     Tendsto (fun δ : ℝ ↦ 𝓕⁻ (fun ξ ↦ (δ ^ finrank ℝ D)⁻¹ • η (δ⁻¹ • ξ)) x)
       (𝓝[>] 0) (𝓝 (∫ ξ, η ξ)) := by

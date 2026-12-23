@@ -10,15 +10,17 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Continuous
 
+set_option doc.verso true
+
 /-!
 # Time-frequency shifts and the short-time Fourier transform
 
 On a finite-dimensional real inner product space with Euclidean volume, the shift at
-`(x, ω)` translates by `x` and then modulates by the positive Fourier character at `ω`.
+$`(x, \omega)` translates by $`x` and then modulates by the positive Fourier character at $`\omega`.
 The shift specializes the polarized representation
-`LinearMap.polarizedSchroedingerLp`. Its coefficient with the shifted window in the first slot
+{name}`LinearMap.polarizedSchroedingerLp`. Its coefficient with the shifted window in the first slot
 is the STFT.
-See Gröchenig, *Foundations of Time-Frequency Analysis*, Chapter 3.
+See Gröchenig, _Foundations of Time-Frequency Analysis_, Chapter 3.
 -/
 
 public section
@@ -60,7 +62,7 @@ private theorem polarizedSchroedinger_lift_apply (z : E × E) (φ : E → ℂ) (
   rw [LinearMap.polarizedSchroedinger_apply, lift, FactorSet.canonicalSection_apply]
   simp [hχ, sub_eq_add_neg]
 
-/-- The time-frequency shift `Mω Tₓ` on complex L². -/
+/-- The time-frequency shift $`M_\omega T_x` on complex L². -/
 def shift (z : E × E) : H →ₗᵢ[ℂ] H where
   toLinearMap := model (E := E) (lift z)
   norm_map' := LinearMap.norm_polarizedSchroedingerLp_apply (B := innerₗ E) (ψ := χ) _ _ _
@@ -104,7 +106,8 @@ theorem shift_shift (z w : E × E) (f : H) :
   exact LinearMap.congr_fun ((innerₗ E).polarizedSchroedingerLp_inl (ψ := χ)
     χ_unit measurable_modulation (-⟪z.1, w.2⟫_ℝ)) (model (lift (z + w)) f)
 
-/-- The short-time Fourier transform with window `g` and signal `f`, evaluated at `z`. -/
+/-- The short-time Fourier transform with window {lean}`g` and signal {lean}`f`, evaluated at
+{lean}`z`. -/
 def stft (g f : H) (z : E × E) : ℂ := ⟪shift z g, f⟫_ℂ
 
 /-- The pointwise coefficient is the inner product against the shifted window. -/

@@ -7,55 +7,64 @@ module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Noise.Stability
 import TauCeti.Algebra.Order.BigOperators.Expect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Influential coordinates and approximation by juntas on the Boolean cube
 
-A function on the cube `ι → ZMod 2` is a *junta* on a set `J` of coordinates when it depends only
-on the coordinates in `J`. Friedgut's junta theorem says that a sign-valued function of small
-total influence is close to a sign-valued junta on the few coordinates of large influence. This
-file contains its spectral and combinatorial ingredients, which do not involve
+A function on the cube {forward_lean}`ι → ZMod 2` is a _junta_ on a set $`J` of coordinates when it
+depends only on the coordinates in $`J`. Friedgut's junta theorem says that a sign-valued function
+of small total influence is close to a sign-valued junta on the few coordinates of large influence.
+This file contains its spectral and combinatorial ingredients, which do not involve
 hypercontractivity.
 
-The *influential set* `influentialSet ε k f` consists of the coordinates `i` with
-`ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 2 * influence i f`. Since the influences add up to the total
-influence, there are at most `9 ^ k * totalInfluence f ^ 3 / ε ^ 2` of them when `ε ≠ 0`.
+The _influential set_ $`\operatorname{influentialSet}(\varepsilon, k, f)` consists of the
+coordinates $`i` with
+$`\varepsilon^2 \le 9^k \cdot \operatorname{totalInfluence}(f)^2 \cdot \operatorname{influence}(i, f)`.
+Since the influences add up to the total influence, there are at most
+$`9^k \cdot \operatorname{totalInfluence}(f)^3 / \varepsilon^2` of them when $`\varepsilon \ne 0`.
 
-For `0 ≤ ρ ≤ 1`, the Walsh weight of `f` on the sets of size at most `k` that are not contained in
-a set `J`, multiplied by `ρ ^ (k - 1)`, is at most the sum of the noise stabilities at `ρ` of the
-derivatives `cubeDeriv i f` in the directions `i ∉ J`: such a set contains at least one
-coordinate outside `J`. Combined with the hypercontractive bound
-`noiseStability ρ (cubeDeriv i f) ≤ influence i f ^ (2 / (1 + ρ))` for a sign-valued `f`
-(O'Donnell, Corollary 9.25), this bounds the weight outside the influential set.
+For $`0 \le \rho \le 1`, the Walsh weight of $`f` on the sets of size at most $`k` that are not
+contained in a set $`J`, multiplied by $`\rho^{k - 1}`, is at most the sum of the noise stabilities
+at $`\rho` of the derivatives $`\operatorname{cubeDeriv}(i, f)` in the directions $`i \notin J`:
+such a set contains at least one coordinate outside $`J`. Combined with the hypercontractive bound
+$`\operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f)) \le \operatorname{influence}(i, f)^{2 / (1 + \rho)}`
+for a sign-valued $`f` (O'Donnell, Corollary 9.25), this bounds the weight outside the influential
+set.
 
-Rounding to a sign the part of the Walsh expansion of a sign-valued `f` carried by the sets
-`S ⊆ J` with `#S ≤ k` gives a sign-valued junta on `J`. It differs from `f` on a fraction of the
-cube at most the Walsh weight of `f` on the other sets, which is at most the weight of the sets of
-size at most `k` not contained in `J` plus `totalInfluence f / (k + 1)`.
+Rounding to a sign the part of the Walsh expansion of a sign-valued $`f` carried by the sets
+$`S \subseteq J` with $`\#S \le k` gives a sign-valued junta on $`J`. It differs from $`f` on a
+fraction of the cube at most the Walsh weight of $`f` on the other sets, which is at most the weight
+of the sets of size at most $`k` not contained in $`J` plus
+$`\operatorname{totalInfluence}(f) / (k + 1)`.
 
 ## Main definitions
 
-* `TauCeti.influentialSet ε k f`: the coordinates `i` with
-  `ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 2 * influence i f`.
+* {forward_lean (ns := TauCeti)}`influentialSet ε k f`: the coordinates $`i` with
+  $`\varepsilon^2 \le 9^k \cdot \operatorname{totalInfluence}(f)^2 \cdot \operatorname{influence}(i, f)`.
 
 ## Main results
 
-* `TauCeti.card_influentialSet_mul_sq_le`:
-  `#(influentialSet ε k f) * ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 3`.
-* `TauCeti.pow_mul_sum_sq_walshCoeff_le_sum_noiseStability_cubeDeriv`: for `0 ≤ ρ ≤ 1`, the weight
-  of the sets of size at most `k` not contained in `J`, times `ρ ^ (k - 1)`, is at most
-  `∑ i ∈ Jᶜ, noiseStability ρ (cubeDeriv i f)`.
-* `TauCeti.exists_dependsOn_dens_ne_le_sum_sq_walshCoeff`: a sign-valued `f` agrees with a
-  sign-valued junta on `J` outside a fraction of the cube at most the Walsh weight of `f` on the
-  sets `S` that do not satisfy both `S ⊆ J` and `#S ≤ k`.
-* `TauCeti.exists_dependsOn_dens_ne_le_sum_sq_walshCoeff_add`: the same fraction is at most the
-  weight of the sets of size at most `k` not contained in `J` plus `totalInfluence f / (k + 1)`.
+* {forward}`TauCeti.card_influentialSet_mul_sq_le`:
+  $`\#\operatorname{influentialSet}(\varepsilon, k, f) \cdot \varepsilon^2 \le 9^k \cdot \operatorname{totalInfluence}(f)^3`.
+* {forward}`TauCeti.pow_mul_sum_sq_walshCoeff_le_sum_noiseStability_cubeDeriv`: for
+  $`0 \le \rho \le 1`, the weight of the sets of size at most $`k` not contained in $`J`, times
+  $`\rho^{k - 1}`, is at most
+  $`\sum_{i \in J^c} \operatorname{noiseStability}(\rho, \operatorname{cubeDeriv}(i, f))`.
+* {forward}`TauCeti.exists_dependsOn_dens_ne_le_sum_sq_walshCoeff`: a sign-valued $`f` agrees with a
+  sign-valued junta on $`J` outside a fraction of the cube at most the Walsh weight of $`f` on the
+  sets $`S` that do not satisfy both $`S \subseteq J` and $`\#S \le k`.
+* {forward}`TauCeti.exists_dependsOn_dens_ne_le_sum_sq_walshCoeff_add`: the same fraction is at most
+  the weight of the sets of size at most $`k` not contained in $`J` plus
+  $`\operatorname{totalInfluence}(f) / (k + 1)`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 9.6: Theorem 9.28, Friedgut's Junta Theorem and its proof.
-* E. Friedgut, *Boolean functions with low average sensitivity depend on few coordinates*,
+* E. Friedgut, _Boolean functions with low average sensitivity depend on few coordinates_,
   Combinatorica 18 (1998), 27–35.
 -/
 
@@ -70,9 +79,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### The influential set -/
 
-/-- The **influential set** of `f` with parameters `ε` and `k`: the coordinates `i` whose influence
-is at least `ε ^ 2 / (9 ^ k * totalInfluence f ^ 2)`. The threshold is written without division,
-so that for `ε ≠ 0` a function of total influence `0` has no influential coordinate. -/
+/-- The *influential set* of {lean}`f` with parameters {lean}`ε` and {lean}`k`: the coordinates $`i`
+whose influence is at least {lean}`ε ^ 2 / (9 ^ k * totalInfluence f ^ 2)`. The threshold is written
+without division, so that for $`\varepsilon \ne 0` a function of total influence $`0` has no
+influential coordinate. -/
 noncomputable def influentialSet (ε : ℝ) (k : ℕ) (f : (ι → ZMod 2) → ℝ) : Finset ι :=
   {i | ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 2 * influence i f}
 
@@ -80,8 +90,9 @@ noncomputable def influentialSet (ε : ℝ) (k : ℕ) (f : (ι → ZMod 2) → �
     i ∈ influentialSet ε k f ↔ ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 2 * influence i f := by
   simp [influentialSet]
 
-/-- For `ε ≠ 0` there are at most `9 ^ k * totalInfluence f ^ 3 / ε ^ 2` influential coordinates,
-in the form `#(influentialSet ε k f) * ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 3`. -/
+/-- For $`\varepsilon \ne 0` there are at most {lean}`9 ^ k * totalInfluence f ^ 3 / ε ^ 2`
+influential coordinates, in the form
+{lean}`#(influentialSet ε k f) * ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 3`. -/
 theorem card_influentialSet_mul_sq_le (ε : ℝ) (k : ℕ) (f : (ι → ZMod 2) → ℝ) :
     #(influentialSet ε k f) * ε ^ 2 ≤ 9 ^ k * totalInfluence f ^ 3 :=
   calc (#(influentialSet ε k f) : ℝ) * ε ^ 2
@@ -95,11 +106,11 @@ theorem card_influentialSet_mul_sq_le (ε : ℝ) (k : ℕ) (f : (ι → ZMod 2) 
         rw [← mul_sum, ← totalInfluence_def]
         ring
 
-/-! ### The weight of the sets not contained in `J` -/
+/-! ### The weight of the sets not contained in $`J` -/
 
-/-- For `0 ≤ ρ ≤ 1`, the Walsh weight of `f` on the sets of size at most `k` that are not contained
-in `J`, multiplied by `ρ ^ (k - 1)`, is at most the sum of the noise stabilities at `ρ` of the
-derivatives of `f` in the directions outside `J`. -/
+/-- For $`0 \le \rho \le 1`, the Walsh weight of {lean}`f` on the sets of size at most {lean}`k`
+that are not contained in {lean}`J`, multiplied by $`\rho^{k - 1}`, is at most the sum of the noise
+stabilities at {lean}`ρ` of the derivatives of {lean}`f` in the directions outside {lean}`J`. -/
 theorem pow_mul_sum_sq_walshCoeff_le_sum_noiseStability_cubeDeriv {ρ : ℝ} (h₀ : 0 ≤ ρ)
     (h₁ : ρ ≤ 1) (k : ℕ) (J : Finset ι) (f : (ι → ZMod 2) → ℝ) :
     ρ ^ (k - 1) * ∑ S with #S ≤ k ∧ ¬S ⊆ J, walshCoeff f S ^ 2 ≤
@@ -120,10 +131,10 @@ theorem pow_mul_sum_sq_walshCoeff_le_sum_noiseStability_cubeDeriv {ρ : ℝ} (h�
 
 /-! ### Approximation by a junta -/
 
-/-- **Approximation by a sign-valued junta.** Rounding to a sign the part of the Walsh expansion
-of a sign-valued `f` carried by the sets `S ⊆ J` with `#S ≤ k` gives a sign-valued function that
-depends only on the coordinates in `J` and differs from `f` on a fraction of the cube at most the
-Walsh weight of `f` on the other sets. -/
+/-- *Approximation by a sign-valued junta.* Rounding to a sign the part of the Walsh expansion of a
+sign-valued {lean}`f` carried by the sets $`S \subseteq J` with {forward_lean}`#S ≤ k` gives a
+sign-valued function that depends only on the coordinates in {lean}`J` and differs from {lean}`f` on
+a fraction of the cube at most the Walsh weight of {lean}`f` on the other sets. -/
 theorem exists_dependsOn_dens_ne_le_sum_sq_walshCoeff {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) (J : Finset ι) (k : ℕ) :
     ∃ h : (ι → ZMod 2) → ℝ, (∀ x, h x = 1 ∨ h x = -1) ∧ DependsOn h (J : Set ι) ∧
@@ -148,10 +159,10 @@ theorem exists_dependsOn_dens_ne_le_sum_sq_walshCoeff {f : (ι → ZMod 2) → �
     rw [walshCoeff_sub, hcoeff]
     split_ifs <;> simp
 
-/-- **Approximation by a sign-valued junta.** A sign-valued `f` differs from some sign-valued
-function that depends only on the coordinates in `J` on a fraction of the cube at most the Walsh
-weight of `f` on the sets of size at most `k` not contained in `J`, plus
-`totalInfluence f / (k + 1)`. -/
+/-- *Approximation by a sign-valued junta.* A sign-valued {lean}`f` differs from some sign-valued
+function that depends only on the coordinates in {lean}`J` on a fraction of the cube at most the
+Walsh weight of {lean}`f` on the sets of size at most {lean}`k` not contained in {lean}`J`, plus
+{lean}`totalInfluence f / (k + 1)`. -/
 theorem exists_dependsOn_dens_ne_le_sum_sq_walshCoeff_add {f : (ι → ZMod 2) → ℝ}
     (hf : ∀ x, f x = 1 ∨ f x = -1) (J : Finset ι) (k : ℕ) :
     ∃ h : (ι → ZMod 2) → ℝ, (∀ x, h x = 1 ∨ h x = -1) ∧ DependsOn h (J : Set ι) ∧

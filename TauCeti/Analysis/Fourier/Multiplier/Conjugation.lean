@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Fourier multipliers preserving real inputs
 
@@ -18,14 +20,15 @@ with frequency reflection. This holds on complex Banach spaces with a norm-prese
 conjugate-linear involution, without a Hilbert-space assumption or smoothness of the symbol.
 Consequently the multiplier preserves the fixed real subspaces of these involutions.
 
-The operator is specified by its action on the full inverse Fourier core. Density extends
-the symmetry to every input in `Lᵖ`, for `1 ≤ p < ∞`. The output exponent may differ and may
+The operator is specified by its action on the full inverse Fourier core. Density extends the
+symmetry to every input in $`L^p`, for $`1 \le p < \infty`. The output exponent may differ and may
 be infinite. For scalar symbols, the symmetry condition is the familiar
-`m (-ξ) = conj (m ξ)`; complex-valued functions fixed by conjugation are precisely real inputs.
+$`m(-\xi) = \operatorname{conj}(m(\xi))`; complex-valued functions fixed by conjugation are
+precisely real inputs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -46,7 +49,7 @@ variable {V X Y : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 /-- A bounded Fourier multiplier whose symbol intertwines conjugation and reflection
-commutes with conjugation on all of `Lᵖ`. Agreement on the full inverse Fourier core suffices;
+commutes with conjugation on all of $`L^p`. Agreement on the full inverse Fourier core suffices;
 no spatial integrability or reflexivity assumption is imposed. -/
 theorem apply_star_of_fourier
     (T : Lp X p (volume : Measure V) →L[ℂ] Lp Y q (volume : Measure V))

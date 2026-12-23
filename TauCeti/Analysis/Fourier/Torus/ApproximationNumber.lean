@@ -11,36 +11,44 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.Linarith
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers of Fourier multipliers on the torus
 
-The Fourier multiplier `TauCeti.UnitAddTorus.fourierMultiplier m` on `L²(𝕋ᵈ)` has the same
-approximation numbers as the diagonal operator `lp.diagonalCLM m` on `ℓ²(ℤᵈ)`
-(`TauCeti.UnitAddTorus.singularValue_fourierMultiplier`). This reduces its approximation numbers
-to a count of frequencies: `aₙ ≤ C` exactly when `‖m k‖ ≤ C` outside a set of at most `n`
-frequencies (`lp.singularValue_diagonalCLM_le_iff`), and `c ≤ aₙ` when `c ≤ ‖m k‖` on a set of
-more than `n` frequencies (`lp.le_singularValue_diagonalCLM`). If the magnitudes `‖m k‖` decrease
-along an enumeration `e : ℕ ≃ ℤᵈ`, then `aₙ = ‖m (e n)‖` (`lp.singularValue_diagonalCLM_of_equiv`).
+The Fourier multiplier {name}`TauCeti.UnitAddTorus.fourierMultiplier` applied to $`m` on
+$`L^2(\mathbb{T}^d)` has the same approximation numbers as the diagonal operator
+{name}`lp.diagonalCLM` applied to $`m` on $`\mathcal{l}^2(\mathbb{Z}^d)`
+({forward}`TauCeti.UnitAddTorus.singularValue_fourierMultiplier`). This reduces its approximation
+numbers to a count of frequencies: $`a_n \le C` exactly when $`\|m k\| \le C` outside a set of at
+most $`n` frequencies ({name}`lp.singularValue_diagonalCLM_le_iff`), and $`c \le a_n` when
+$`c \le \|m k\|` on a set of more than $`n` frequencies ({name}`lp.le_singularValue_diagonalCLM`).
+If the magnitudes $`\|m k\|` decrease along an enumeration $`e : \mathbb{N} \simeq \mathbb{Z}^d`,
+then $`a_n = \|m (e n)\|` ({name}`lp.singularValue_diagonalCLM_of_equiv`).
 
-The isotropic Sobolev space `Hˢ(𝕋ᵈ)` with the squared norm `∑ₖ (1 + |k|²)ˢ |f̂(k)|²` is isometric to
-`L²(𝕋ᵈ)` by the inverse multiplier, so the widths of its unit ball in `L²(𝕋ᵈ)` are the approximation
-numbers of the multiplier with the symbol `(1 + |k|²) ^ (-s/2)` (`sobolevMultiplier d s`). The
-circle Sobolev spaces `TauCeti.CircleSobolev` use the weight `(1 + |k|)^(2s)`; their inclusion
-into `L²` is the multiplier with symbol `(1 + |k|)^(-s)`, which differs from `(1 + k²)^(-s/2)` by
-a factor between `1` and `2^(s/2)`. On the circle the values `1 + k²`, `k ∈ ℤ`, in increasing
-order are `1, 2, 2, 5, 5, ...`, and the approximation numbers are `aₙ = (1 + ⌈n/2⌉²) ^ (-s/2)`.
+The isotropic Sobolev space $`H^s(\mathbb{T}^d)` with the squared norm
+$`\sum_k (1 + |k|^2)^s |\hat{f}(k)|^2` is isometric to $`L^2(\mathbb{T}^d)` by the inverse
+multiplier, so the widths of its unit ball in $`L^2(\mathbb{T}^d)` are the approximation numbers of
+the multiplier with the symbol $`(1 + |k|^2)^{-s/2}`
+({forward_lean (ns := TauCeti.UnitAddTorus)}`sobolevMultiplier d s`). The circle Sobolev spaces
+{name (scope := "TauCeti.Analysis.Sobolev.Circle.Basic")}`TauCeti.CircleSobolev` use the weight
+$`(1 + |k|)^{2s}`; their inclusion into $`L^2` is the multiplier with symbol $`(1 + |k|)^{-s}`,
+which differs from $`(1 + k^2)^{-s/2}` by a factor between $`1` and $`2^{s/2}`. On the circle the
+values $`1 + k^2`, $`k \in \mathbb{Z}`, in increasing order are $`1, 2, 2, 5, 5, \ldots`, and the
+approximation numbers are $`a_n = (1 + \lceil n/2\rceil^2)^{-s/2}`.
 
 ## Main statements
 
-* `TauCeti.UnitAddTorus.singularValue_fourierMultiplier`:
-  `aₙ(fourierMultiplier m) = aₙ(lp.diagonalCLM m)`.
-* `TauCeti.UnitAddTorus.singularValue_sobolevMultiplier_one`: on the circle,
-  `aₙ = (1 + ((n + 1) / 2)²) ^ (-s/2)`, with the division in `ℕ`.
+* {forward}`TauCeti.UnitAddTorus.singularValue_fourierMultiplier`: $`a_n` of
+  {name}`TauCeti.UnitAddTorus.fourierMultiplier` $`m` equals $`a_n` of {name}`lp.diagonalCLM` $`m`.
+* {forward}`TauCeti.UnitAddTorus.singularValue_sobolevMultiplier_one`: on the circle,
+  $`a_n = (1 + ((n + 1) / 2)^2)^{-s/2}`, with the division in $`\mathbb{N}`.
 
 ## References
 
-* A. Pinkus, *n-Widths in Approximation Theory*, Ergebnisse der Mathematik 7, Springer, 1985.
+* A. Pinkus, _n-Widths in Approximation Theory_, Ergebnisse der Mathematik 7, Springer, 1985.
   The statement on the circle is adapted from Chapter IV, Corollary 4.3, p. 97.
 -/
 
@@ -55,13 +63,13 @@ namespace TauCeti.UnitAddTorus
 open _root_.UnitAddTorus
 
 /-- A Fourier multiplier has the same approximation numbers as the diagonal operator with the same
-symbol on `ℓ²(ℤᵈ)`. -/
+symbol on $`\mathcal{l}^2(\mathbb{Z}^d)`. -/
 theorem singularValue_fourierMultiplier {d : Type*} [Fintype d] (m : ℓ^∞(d → ℤ, ℂ)) (n : ℕ) :
     (fourierMultiplier m).singularValue n = (lp.diagonalCLM (p := 2) m).singularValue n := by
   rw [fourierMultiplier_eq_diagonal, HilbertBasis.singularValue_diagonal]
 
-/-- On the circle the approximation numbers are `(1 + ⌈n/2⌉²) ^ (-s/2)`, with `⌈n/2⌉` written
-`(n + 1) / 2` in `ℕ`. -/
+/-- On the circle the approximation numbers are $`(1 + \lceil n/2\rceil^2)^{-s/2}`, with
+$`\lceil n/2\rceil` written $`(n + 1) / 2` in $`\mathbb{N}`. -/
 theorem singularValue_sobolevMultiplier_one (s : ℝ≥0) (n : ℕ) :
     ((sobolevMultiplier 1 s).singularValue n : ℝ) =
       (1 + (((n + 1) / 2 : ℕ) : ℝ) ^ 2) ^ (-((s : ℝ) / 2)) := by

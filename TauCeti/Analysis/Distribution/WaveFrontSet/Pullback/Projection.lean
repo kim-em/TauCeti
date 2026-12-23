@@ -9,48 +9,58 @@ public import TauCeti.Analysis.Distribution.LinearEquiv
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Submersion
 public import TauCeti.Analysis.InnerProductSpace.ProdL2
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of distributions along the projection of a Euclidean product
 
-Let `E` and `D` be finite-dimensional real inner product spaces, and let
-`π = WithLp.fstL 2 ℝ E D` be the projection `(x, y) ↦ x` of the Euclidean product
-`WithLp 2 (E × D)`. It is a surjective linear map, hence a submersion, so every complex
-distribution `T` on an open set `Ω ⊆ E` pulls back along `π` to a distribution `π^* T` on any open
-`W ⊆ WithLp 2 (E × D)` with `π W ⊆ Ω` (`Distribution.compCLMOfSubmersion`).
+Let $`E` and $`D` be finite-dimensional real inner product spaces, and let
+$`\pi = \operatorname{fstL}(2, \mathbb{R}, E, D)` be the projection $`(x, y) \mapsto x` of the
+Euclidean product {forward_lean}`WithLp 2 (E × D)`. It is a surjective linear map, hence a
+submersion, so every complex distribution $`T` on an open set $`\Omega \subseteq E` pulls back along
+$`\pi` to a distribution $`\pi^* T` on any open $`W \subseteq` {forward_lean}`WithLp 2 (E × D)` with
+$`\pi W \subseteq \Omega` ({name}`Distribution.compCLMOfSubmersion`).
 
-The transpose of the derivative of `π` is the embedding `η ↦ (η, 0)` (`WithLp.adjoint_fstL`), which
-is injective: the normal set `{(π p, η) | η ≠ 0, πᵀ η = 0}` of `π` is empty, and no condition on
-`WF(T)` is needed. The wave front set of the pullback consists of the covectors `((x, y), (ξ, 0))`
-over `W` with `(x, ξ) ∈ WF(T)` (`Distribution.waveFrontSet_compCLMOfSubmersion_fstL`).
+The transpose of the derivative of $`\pi` is the embedding $`\eta \mapsto (\eta, 0)`
+({name}`WithLp.adjoint_fstL`), which is injective: the normal set
+$`\{(\pi(p), \eta) \mid \eta \ne 0, \pi^T \eta = 0\}` of $`\pi` is empty, and no condition on
+$`\operatorname{WF}(T)` is needed. The wave front set of the pullback consists of the covectors
+$`((x, y), (\xi, 0))` over $`W` with $`(x, \xi) \in \operatorname{WF}(T)`
+({forward}`Distribution.waveFrontSet_compCLMOfSubmersion_fstL`).
 
-With the volume measures, `π^* T` is the transport to `WithLp 2 (E × D)` of the pullback along the
-projection `Prod.fst` of `E × D` (`Distribution.compCLMOfSubmersion_fstL_eq_transportCLM`). On a
-product domain `Ω ×ˢ O`, the latter is the tensor product `T ⊗ 1`
-(`Distribution.compCLMOfSubmersion_fst_eq_tensorProduct`).
+With the volume measures, $`\pi^* T` is the transport to {forward_lean}`WithLp 2 (E × D)` of the
+pullback along the projection {name}`Prod.fst` of $`E \times D`
+({forward}`Distribution.compCLMOfSubmersion_fstL_eq_transportCLM`). On a product domain
+{forward_lean}`Ω ×ˢ O`, the latter is the tensor product $`T \otimes 1`
+({name}`Distribution.compCLMOfSubmersion_fst_eq_tensorProduct`).
 
 ## Example: the pullback of a point mass
 
-For the projection `ℝ² → ℝ`, `(x, y) ↦ x`, the pullback of the point mass `δ₀` is the distribution
-`δ(x) : φ ↦ ∫ φ (0, y) dy` carried by the line `x = 0`
-(`Distribution.compCLMOfSubmersion_fstL_delta_apply`), and its wave front set consists of the
-conormal covectors `((0, y), (ξ, 0))` with `ξ ≠ 0`
-(`Distribution.waveFrontSet_compCLMOfSubmersion_fstL_delta`). The tangential covectors
-`((0, y), (0, η))` do not occur.
+For the projection $`\mathbb{R}^2 \to \mathbb{R}`, $`(x, y) \mapsto x`, the pullback of the point
+mass $`\delta_0` is the distribution $`\delta(x) : \varphi \mapsto \int \varphi(0, y)\, dy` carried
+by the line $`x = 0` ({forward}`Distribution.compCLMOfSubmersion_fstL_delta_apply`), and its wave
+front set consists of the conormal covectors $`((0, y), (\xi, 0))` with $`\xi \ne 0`
+({forward}`Distribution.waveFrontSet_compCLMOfSubmersion_fstL_delta`). The tangential covectors
+$`((0, y), (0, \eta))` do not occur.
 
 ## Main results
 
-* `Distribution.waveFrontSet_compCLMOfSubmersion_fstL`: `WF(π^* T)` consists of the covectors
-  `((x, y), (ξ, 0))` over `W` with `(x, ξ) ∈ WF(T)`.
-* `Distribution.compCLMOfSubmersion_fstL_eq_transportCLM`: with the volume measures, `π^* T` is the
-  transport of the pullback of `T` along `Prod.fst`.
-* `Distribution.compCLMOfSubmersion_fstL_delta_apply`: `π^* δ_{x₀}` is `φ ↦ ∫ φ (x₀, y) dy`.
-* `Distribution.waveFrontSet_compCLMOfSubmersion_fstL_delta`: the wave front set of `π^* δ_{x₀}` is
-  the conormal set of the slice `{x₀} × D` (empty when `x₀ ∉ Ω`).
+* {forward}`Distribution.waveFrontSet_compCLMOfSubmersion_fstL`: $`\operatorname{WF}(\pi^* T)`
+  consists of the covectors $`((x, y), (\xi, 0))` over $`W` with
+  $`(x, \xi) \in \operatorname{WF}(T)`.
+* {forward}`Distribution.compCLMOfSubmersion_fstL_eq_transportCLM`: with the volume measures,
+  $`\pi^* T` is the transport of the pullback of $`T` along {name}`Prod.fst`.
+* {forward}`Distribution.compCLMOfSubmersion_fstL_delta_apply`: $`\pi^* \delta_{x_0}` is
+  $`\varphi \mapsto \int \varphi(x_0, y)\, dy`.
+* {forward}`Distribution.waveFrontSet_compCLMOfSubmersion_fstL_delta`: the wave front set of
+  $`\pi^* \delta_{x_0}` is the conormal set of the slice $`\{x_0\} \times D` (empty when
+  $`x_0 \notin \Omega`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4.
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set*, arXiv:1409.7662v2, Proposition 5.1.
@@ -70,10 +80,11 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [FiniteDimensional ℝ D] [MeasurableSpace D] [BorelSpace D]
   {Ω : Opens E} {W : Opens (WithLp 2 (E × D))}
 
-/-- **The wave front set of a pullback along the projection** `π (x, y) = x` of a Euclidean
-product: the covectors of `WF(π^* T)` are the `((x, y), (ξ, 0))` over `W` with `(x, ξ) ∈ WF(T)`.
-The transpose of the derivative of `π` is `η ↦ (η, 0)`, so the covectors of `T` pull back with zero
-component along the fibres of `π`. -/
+/-- *The wave front set of a pullback along the projection* $`\pi (x, y) = x` of a Euclidean
+product: the covectors of $`\operatorname{WF}(\pi^* T)` are the $`((x, y), (\xi, 0))` over {lean}`W`
+with $`(x, \xi) \in \operatorname{WF}(T)`. The transpose of the derivative of $`\pi` is
+$`\eta \mapsto (\eta, 0)`, so the covectors of {lean}`T` pull back with zero component along the
+fibres of $`\pi`. -/
 theorem waveFrontSet_compCLMOfSubmersion_fstL (μ : Measure (WithLp 2 (E × D)))
     [μ.IsAddHaarMeasure] (ν : Measure E) [ν.IsAddHaarMeasure]
     {hπ : ContDiffOn ℝ ∞ (fstL 2 ℝ E D) W} {hπΩ : MapsTo (fstL 2 ℝ E D) W Ω}
@@ -90,11 +101,12 @@ theorem waveFrontSet_compCLMOfSubmersion_fstL (μ : Measure (WithLp 2 (E × D)))
   · rw [WithLp.ext_iff]
     ext <;> simp [← h.2]
 
-/-- **The pullback along the projection of a Euclidean product is a transported pullback.** With
-the volume measures, pulling `T` back along `π (x, y) = x` on `WithLp 2 (E × D)` is transporting
-to `WithLp 2 (E × D)` its pullback along the projection `Prod.fst` of `E × D`, taken with the
-product measure. When `F = ℂ` and `V = Ω ×ˢ O`, the latter is the tensor product `T ⊗ 1`
-(`Distribution.compCLMOfSubmersion_fst_eq_tensorProduct`). -/
+/-- *The pullback along the projection of a Euclidean product is a transported pullback.* With the
+volume measures, pulling {lean}`T` back along $`\pi (x, y) = x` on {lean}`WithLp 2 (E × D)` is
+transporting to {lean}`WithLp 2 (E × D)` its pullback along the projection {name}`Prod.fst` of
+$`E \times D`, taken with the product measure. When $`F = \mathbb{C}` and
+{forward_lean}`V = Ω ×ˢ O`, the latter is the tensor product $`T \otimes 1`
+({name}`Distribution.compCLMOfSubmersion_fst_eq_tensorProduct`). -/
 theorem compCLMOfSubmersion_fstL_eq_transportCLM {F : Type*} [AddCommGroup F] [Module ℝ F]
     [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul ℝ F] {V : Opens (E × D)}
     (hWV : MapsTo (prodContinuousLinearEquiv 2 ℝ E D) W V)
@@ -116,10 +128,11 @@ theorem compCLMOfSubmersion_fstL_eq_transportCLM {F : Type*} [AddCommGroup F] [M
       (MeasurableEquiv.toLp 2 (E × D)).measurableEmbedding, Measure.volume_eq_prod]
   simp [ContinuousLinearEquiv.transportTestFunction_apply]
 
-/-- **Example: the pullback of a point mass along the projection of a Euclidean product.**
-Pulling `δ_{x₀}` back along `π (x, y) = x` gives the distribution `φ ↦ ∫ φ (x₀, y) dy`, the
-integral over the slice `{x₀} × D`. For `E = D = ℝ` and `x₀ = 0` this is the distribution `δ(x)` of
-the line `x = 0` in `ℝ²`. -/
+/-- *Example: the pullback of a point mass along the projection of a Euclidean product.* Pulling
+$`\delta_{x_0}` back along $`\pi (x, y) = x` gives the distribution
+$`\varphi \mapsto \int \varphi(x_0, y)\, dy`, the integral over the slice $`\{x_0\} \times D`. For
+$`E = D = \mathbb{R}` and $`x_0 = 0` this is the distribution $`\delta(x)` of the line $`x = 0` in
+$`\mathbb{R}^2`. -/
 theorem compCLMOfSubmersion_fstL_delta_apply {hπ : ContDiffOn ℝ ∞ (fstL 2 ℝ E D) W}
     {hπΩ : MapsTo (fstL 2 ℝ E D) W Ω}
     {hπs : ∀ p ∈ W, Function.Surjective (fderiv ℝ (fstL 2 ℝ E D) p)} (x₀ : E)
@@ -139,10 +152,10 @@ theorem compCLMOfSubmersion_fstL_delta_apply {hπ : ContDiffOn ℝ ∞ (fstL 2 �
     (hps := hps), transportCLM_apply, compCLMOfSubmersion_fst_delta_apply]
   simp [ContinuousLinearEquiv.transportTestFunction_apply]
 
-/-- **Example: the wave front set of the pullback of a point mass along a projection.** The wave
-front set of `π^* δ_{x₀}` for `π (x, y) = x` is the conormal set
-`{((x₀, y), (ξ, 0)) | ξ ≠ 0}` of the slice `{x₀} × D`, over `W`. When `x₀ ∉ Ω` both sides are
-empty. -/
+/-- *Example: the wave front set of the pullback of a point mass along a projection.* The wave front
+set of $`\pi^* \delta_{x_0}` for $`\pi (x, y) = x` is the conormal set
+{forward_lean}`{((x₀, y), (ξ, 0)) | ξ ≠ 0}` of the slice $`\{x_0\} \times D`, over {lean}`W`. When
+$`x_0 \notin \Omega` both sides are empty. -/
 theorem waveFrontSet_compCLMOfSubmersion_fstL_delta (μ : Measure (WithLp 2 (E × D)))
     [μ.IsAddHaarMeasure] (ν : Measure E) [ν.IsAddHaarMeasure] (x₀ : E)
     {hπ : ContDiffOn ℝ ∞ (fstL 2 ℝ E D) W} {hπΩ : MapsTo (fstL 2 ℝ E D) W Ω}

@@ -10,20 +10,22 @@ public import Mathlib.MeasureTheory.Group.Circle
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 
+set_option doc.verso true
+
 /-!
 # Integrating randomized Fourier estimates
 
-A common randomized estimate for parameterized families of symbols passes to their
-integrals. Each summand may have its own symbol. The bound is the integral of the common
-family bounds, without a factor depending on the number of summands. Operator-norm strong
-measurability and an integrable uniform frequency majorant justify the Fourier interchange.
-Joint measurability uses `aestronglyMeasurable_uncurry_fourierInv_symbol_apply` from
-`TauCeti.Analysis.Fourier.Multiplier.Integral`, composed with the spatial projection to
+A common randomized estimate for parameterized families of symbols passes to their integrals. Each
+summand may have its own symbol. The bound is the integral of the common family bounds, without a
+factor depending on the number of summands. Operator-norm strong measurability and an integrable
+uniform frequency majorant justify the Fourier interchange. Joint measurability uses
+{name (full := TauCeti.aestronglyMeasurable_uncurry_fourierInv_symbol_apply)}`aestronglyMeasurable_uncurry_fourierInv_symbol_apply`
+from {module}`TauCeti.Analysis.Fourier.Multiplier.Integral`, composed with the spatial projection to
 include the phase variable.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 

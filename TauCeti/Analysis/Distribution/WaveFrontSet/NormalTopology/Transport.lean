@@ -7,30 +7,42 @@ module
 
 public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology
 import TauCeti.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport along linear isometries in the normal topology
 
-Let `L : E' ≃ₗᵢ[ℝ] E` be a linear isometry of finite-dimensional real inner product spaces
-identifying an open set `Ω'` of `E'` with an open set `Ω` of `E`, and let `Γ` be a subset of
-`E × E`. The transport `L^* T = φ ↦ T (φ ∘ L⁻¹)` of distributions (`Distribution.transportCLM`)
-moves wave front sets by `L⁻¹` in positions and covectors
-(`Distribution.waveFrontSet_transportCLM`, as the transpose inverse of `L` is `L`), so it maps
-`𝓓'_Γ(Ω)` to `𝓓'_{L^* Γ}(Ω')`, where `L^* Γ = {(x, ξ) | (L x, L ξ) ∈ Γ}`. This file proves that
-it is continuous for the normal topologies (`TauCeti.WaveFrontSpace.transportCLM`): each seminorm
-of `L^* T` is a seminorm of `T` with transported data, `‖L^* T‖_{φ,V,N} = ‖T‖_{φ ∘ L⁻¹, L V, N}`
-(`TauCeti.WaveFrontSpace.seminorm_transportCLM`), since the localized Fourier transform of `L^* T`
-at `η` is that of `T` at `L η` and `‖L η‖ = ‖η‖` (`Distribution.localFourier_transportCLM`).
+Let $`L : E' \to E`, a linear isometric equivalence over $`\mathbb{R}`, be a linear isometry of
+finite-dimensional real inner product spaces identifying an open set $`\Omega'` of $`E'` with an
+open set $`\Omega` of $`E`, and let $`\Gamma` be a subset of $`E \times E`. The transport
+$`L^* T = \varphi \mapsto T(\varphi \circ L^{-1})` of distributions
+({name}`Distribution.transportCLM`) moves wave front sets by $`L^{-1}` in positions and covectors
+({name}`Distribution.waveFrontSet_transportCLM`, as the transpose inverse of $`L` is $`L`), so it
+maps $`\mathcal{D}'_{\Gamma}(\Omega)` to $`\mathcal{D}'_{L^* \Gamma}(\Omega')`, where
+$`L^* \Gamma = \{(x, \xi) \mid (L(x), L(\xi)) \in \Gamma\}`. This file proves that it is continuous
+for the normal topologies ({forward}`TauCeti.WaveFrontSpace.transportCLM`): each seminorm of
+$`L^* T` is a seminorm of $`T` with transported data,
+$`\|L^* T\|_{\varphi, V, N} = \|T\|_{\varphi \circ L^{-1}, L V, N}`
+({forward}`TauCeti.WaveFrontSpace.seminorm_transportCLM`), since the localized Fourier transform of
+$`L^* T` at $`\eta` is that of $`T` at $`L \eta` and $`\|L \eta\| = \|\eta\|`
+({name}`Distribution.localFourier_transportCLM`).
 
 This moves spaces of distributions with prescribed wave front set between different Euclidean
-spaces, for instance between the Euclidean products `WithLp 2 (E × D)` and `WithLp 2 (D × E)`.
+spaces, for instance between the Euclidean products {forward_lean}`WithLp 2 (E × D)` and
+{forward_lean}`WithLp 2 (D × E)`.
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSeminormIndex.transport`: the data `(φ ∘ L⁻¹, L V, N)` of a seminorm of
-  `𝓓'_Γ(Ω)` from the data `(φ, V, N)` of a seminorm of `𝓓'_{L^* Γ}(Ω')`.
-* `TauCeti.WaveFrontSpace.transportCLM`: the transport `L^* : 𝓓'_Γ(Ω) →L[ℂ] 𝓓'_{L^* Γ}(Ω')`.
-* `TauCeti.WaveFrontSpace.seminorm_transportCLM`: `‖L^* T‖_{φ,V,N} = ‖T‖_{φ ∘ L⁻¹, L V, N}`.
+* {forward}`TauCeti.WaveFrontSeminormIndex.transport`: the data $`(\varphi \circ L^{-1}, L V, N)` of
+  a seminorm of $`\mathcal{D}'_{\Gamma}(\Omega)` from the data $`(\varphi, V, N)` of a seminorm of
+  $`\mathcal{D}'_{L^* \Gamma}(\Omega')`.
+* {forward}`TauCeti.WaveFrontSpace.transportCLM`: the transport
+  $`L^* : \mathcal{D}'_{\Gamma}(\Omega) \to \mathcal{D}'_{L^* \Gamma}(\Omega')`, a continuous
+  $`\mathbb{C}`-linear map.
+* {forward}`TauCeti.WaveFrontSpace.seminorm_transportCLM`:
+  $`\|L^* T\|_{\varphi, V, N} = \|T\|_{\varphi \circ L^{-1}, L V, N}`.
 
 ## References
 
@@ -56,9 +68,10 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace WaveFrontSeminormIndex
 
-/-- The data `(φ ∘ L⁻¹, L V, N)` of a seminorm of `𝓓'_Γ(Ω)` transported along the linear isometry
-`L` from the data `i = (φ, V, N)` of a seminorm of `𝓓'_{L^* Γ}(Ω')`, where
-`L^* Γ = {(x, ξ) | (L x, L ξ) ∈ Γ}`. -/
+/-- The data $`(\varphi \circ L^{-1}, L V, N)` of a seminorm of $`\mathcal{D}'_{\Gamma}(\Omega)`
+transported along the linear isometry {lean}`L` from the data $`i = (\varphi, V, N)` of a seminorm
+of $`\mathcal{D}'_{L^* \Gamma}(\Omega')`, where
+$`L^* \Gamma = \{(x, \xi) \mid (L(x), L(\xi)) \in \Gamma\}`. -/
 def transport (L : E' ≃ₗᵢ[ℝ] E) (h : MapsTo L.toContinuousLinearEquiv Ω' Ω)
     (i : WaveFrontSeminormIndex Ω' (Prod.map L L ⁻¹' Γ)) : WaveFrontSeminormIndex Ω Γ where
   cutoff := L.toContinuousLinearEquiv.transportTestFunction ℝ h i.cutoff
@@ -102,8 +115,8 @@ namespace WaveFrontSpace
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
 
-/-- The transport `L^* : 𝓓'_Γ(Ω) → 𝓓'_{L^* Γ}(Ω')` as a linear map, before its continuity is
-proved. -/
+/-- The transport $`L^* : \mathcal{D}'_{\Gamma}(\Omega) \to \mathcal{D}'_{L^* \Gamma}(\Omega')` as a
+linear map, before its continuity is proved. -/
 private def transportₗ (L : E' ≃ₗᵢ[ℝ] E) (h : MapsTo L.toContinuousLinearEquiv Ω' Ω)
     (h' : MapsTo L.toContinuousLinearEquiv.symm Ω Ω') :
     WaveFrontSpace Ω Γ →ₗ[ℂ] WaveFrontSpace Ω' (Prod.map L L ⁻¹' Γ) where
@@ -140,10 +153,11 @@ private theorem seminorm_transportₗ (L : E' ≃ₗᵢ[ℝ] E) (h : MapsTo L.to
       LinearIsometryEquiv.adjoint_toContinuousLinearEquiv_symm, LinearIsometryEquiv.coe_coe'',
       LinearIsometryEquiv.apply_symm_apply, LinearIsometryEquiv.norm_map] at hle
 
-/-- **Transport along a linear isometry in the normal topology.** Let `L : E' ≃ₗᵢ[ℝ] E` identify
-`Ω'` with `Ω`. The transport `L^* T = φ ↦ T (φ ∘ L⁻¹)` (`Distribution.transportCLM`) is a
-continuous linear map from `𝓓'_Γ(Ω)` to `𝓓'_{L^* Γ}(Ω')`, where
-`L^* Γ = {(x, ξ) | (L x, L ξ) ∈ Γ}`. -/
+/-- *Transport along a linear isometry in the normal topology.* Let {lean}`L : E' ≃ₗᵢ[ℝ] E` identify
+{lean}`Ω'` with {lean}`Ω`. The transport $`L^* T = \varphi \mapsto T(\varphi \circ L^{-1})`
+({name}`Distribution.transportCLM`) is a continuous linear map from $`\mathcal{D}'_{\Gamma}(\Omega)`
+to $`\mathcal{D}'_{L^* \Gamma}(\Omega')`, where
+$`L^* \Gamma = \{(x, \xi) \mid (L(x), L(\xi)) \in \Gamma\}`. -/
 def transportCLM (L : E' ≃ₗᵢ[ℝ] E) (h : MapsTo L.toContinuousLinearEquiv Ω' Ω)
     (h' : MapsTo L.toContinuousLinearEquiv.symm Ω Ω') :
     WaveFrontSpace Ω Γ →L[ℂ] WaveFrontSpace Ω' (Prod.map L L ⁻¹' Γ) :=
@@ -164,7 +178,8 @@ theorem toDistribution_transportCLM (L : E' ≃ₗᵢ[ℝ] E) (h : MapsTo L.toCo
       Distribution.transportCLM L.toContinuousLinearEquiv h u.toDistribution :=
   toDistribution_transportₗ L h h' u
 
-/-- The seminorm `‖L^* T‖_{φ,V,N}` is the seminorm `‖T‖_{φ ∘ L⁻¹, L V, N}`. -/
+/-- The seminorm $`\|L^* T\|_{\varphi, V, N}` is the seminorm
+$`\|T\|_{\varphi \circ L^{-1}, L V, N}`. -/
 @[simp]
 theorem seminorm_transportCLM (L : E' ≃ₗᵢ[ℝ] E) (h : MapsTo L.toContinuousLinearEquiv Ω' Ω)
     (h' : MapsTo L.toContinuousLinearEquiv.symm Ω Ω')

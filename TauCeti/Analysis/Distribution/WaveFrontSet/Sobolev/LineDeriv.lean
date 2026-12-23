@@ -10,68 +10,75 @@ import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Distribution.WaveFrontSet.LineDeriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev wave front set of a derivative
 
 A derivative costs at most one order of Sobolev regularity, microlocally as well: for a complex
-distribution `T` on an open subset `Ω` of a finite-dimensional real inner product space, a direction
-`v` and a real `s`, the `H^(s - 1)` wave front set of `∂_{v} T` lies in the `H^s` wave front set of
-`T`. Iterating, an iterated derivative `∂^{m}` of order `n` satisfies
-`WF_(s - n)(∂^{m} T) ⊆ WF_s(T)`, and a differential operator `P` of order at most `k` with smooth
-coefficients satisfies `WF_(s - k)(P T) ⊆ WF_s(T)`.
-This is the differential-operator case of the order shift of `H^s` wave front sets under
-pseudodifferential operators (Hörmander, *Lectures on Nonlinear Hyperbolic Differential
-Equations*, §11.1).
+distribution $`T` on an open subset $`\Omega` of a finite-dimensional real inner product space, a
+direction $`v` and a real $`s`, the $`H^{s - 1}` wave front set of $`\partial_{v} T` lies in the
+$`H^s` wave front set of $`T`. Iterating, an iterated derivative $`\partial^{m}` of order $`n`
+satisfies $`\operatorname{WF}_{s - n}(\partial^{m} T) \subseteq \operatorname{WF}_s(T)`, and a
+differential operator $`P` of order at most $`k` with smooth coefficients satisfies
+$`\operatorname{WF}_{s - k}(P T) \subseteq \operatorname{WF}_s(T)`. This is the
+differential-operator case of the order shift of $`H^s` wave front sets under pseudodifferential
+operators (Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, §11.1).
 
-Projecting to the base gives the corresponding statements for the `H^s` singular support: a
-differential operator of order at most `k` maps distributions that are `H^s` near a point to
-distributions that are `H^(s - k)` near that point
-(`Distribution.IsLocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`), that is, it maps
-`H^s_loc` to `H^(s - k)_loc`.
+Projecting to the base gives the corresponding statements for the $`H^s` singular support: a
+differential operator of order at most $`k` maps distributions that are $`H^s` near a point to
+distributions that are $`H^{s - k}` near that point
+({forward}`Distribution.IsLocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`), that is, it
+maps $`H^s_{\mathrm{loc}}` to $`H^{s - k}_{\mathrm{loc}}`.
 
-The proof uses the formula `Distribution.localFourier_lineDerivOp`,
+The proof uses the formula {name}`Distribution.localFourier_lineDerivOp`,
 
-`(∂_{v} T) (φ e_η) = 2 π i ⟪v, η⟫ T (φ e_η) - T ((∂_{v} φ) e_η)`,
+$`(\partial_{v} T)(\varphi e_\eta) = 2 \pi i \langle v, \eta \rangle T(\varphi e_\eta) - T((\partial_{v} \varphi) e_\eta)`,
 
-for a cutoff `φ` near a point at which `T` is microlocally `H^s`: there, every cutoff has weighted
-localized Fourier transform square integrable on a fixed cone
-(`Distribution.IsMicrolocallySobolevAt.exists_nhds_cone`), and `∂_{v} φ` is supported near the
-point as well. The factor `⟪v, η⟫` is bounded by `‖v‖ ⟨η⟩`, where `⟨η⟩ = (1 + ‖η‖ ^ 2) ^ (1 / 2)`,
-which is absorbed by the weight `⟨η⟩ ^ (s - 1) ⟨η⟩ = ⟨η⟩ ^ s`.
+for a cutoff $`\varphi` near a point at which $`T` is microlocally $`H^s`: there, every cutoff has
+weighted localized Fourier transform square integrable on a fixed cone
+({name}`Distribution.IsMicrolocallySobolevAt.exists_nhds_cone`), and $`\partial_{v} \varphi` is
+supported near the point as well. The factor $`\langle v, \eta \rangle` is bounded by
+$`\|v\| \langle\eta\rangle`, where $`\langle\eta\rangle = (1 + \|\eta\|^2)^{1 / 2}`, which is
+absorbed by the weight $`\langle\eta\rangle^{s - 1} \langle\eta\rangle = \langle\eta\rangle^s`.
 
 ## Main results
 
-* `Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp`,
-  `Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp`: the order shift
-  for the weighted localized Fourier transforms on a cone, uniformly over the cutoffs supported in
-  a set.
-* `Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp_sub_prod_mul`:
-  the localized Fourier transform of `∂^{m} T` is the symbol `∏ₗ 2πi ⟪m l, η⟫` times that of `T`,
-  up to an error one order more regular.
-* `Distribution.IsMicrolocallySobolevAt.lineDerivOp`,
-  `Distribution.IsMicrolocallySobolevAt.iteratedLineDerivOp`: if `T` is microlocally `H^s` at
-  `(x, ξ)`, then `∂_{v} T` is microlocally `H^(s - 1)` there, and an iterated derivative of order
-  `n` is microlocally `H^(s - n)`.
-* `Distribution.sobolevWaveFrontSet_lineDerivOp_subset`,
-  `Distribution.sobolevWaveFrontSet_iteratedLineDerivOp_subset`: `WF_(s - 1)(∂_{v} T) ⊆ WF_s(T)`
-  and `WF_(s - n)(∂^{m} T) ⊆ WF_s(T)`.
-* `Distribution.IsMicrolocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`,
-  `Distribution.sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`: a
-  differential operator `P = ∑ i, c i g i ∂^{m i}` of order at most `k`, with smooth real
-  coefficients `g i` and complex constants `c i`, maps microlocally `H^s` distributions to
-  microlocally `H^(s - k)` ones, so `WF_(s - k)(P T) ⊆ WF_s(T)`.
-* `Distribution.IsLocallySobolevAt.lineDerivOp`,
-  `Distribution.IsLocallySobolevAt.iteratedLineDerivOp`,
-  `Distribution.IsLocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp` and
-  `Distribution.sobolevSingularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`: the same
-  for local `H^s` regularity and the `H^s` singular support.
+* {forward}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp`,
+  {forward}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp`: the
+  order shift for the weighted localized Fourier transforms on a cone, uniformly over the cutoffs
+  supported in a set.
+* {forward}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp_sub_prod_mul`:
+  the localized Fourier transform of $`\partial^{m} T` is the symbol
+  $`\prod_l 2 \pi i \langle m(l), \eta \rangle` times that of $`T`, up to an error one order more
+  regular.
+* {forward}`Distribution.IsMicrolocallySobolevAt.lineDerivOp`,
+  {forward}`Distribution.IsMicrolocallySobolevAt.iteratedLineDerivOp`: if $`T` is microlocally
+  $`H^s` at $`(x, \xi)`, then $`\partial_{v} T` is microlocally $`H^{s - 1}` there, and an iterated
+  derivative of order $`n` is microlocally $`H^{s - n}`.
+* {forward}`Distribution.sobolevWaveFrontSet_lineDerivOp_subset`,
+  {forward}`Distribution.sobolevWaveFrontSet_iteratedLineDerivOp_subset`:
+  $`\operatorname{WF}_{s - 1}(\partial_{v} T) \subseteq \operatorname{WF}_s(T)` and
+  $`\operatorname{WF}_{s - n}(\partial^{m} T) \subseteq \operatorname{WF}_s(T)`.
+* {forward}`Distribution.IsMicrolocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp`,
+  {forward}`Distribution.sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`: a
+  differential operator $`P = \sum_i c(i) g(i) \partial^{m(i)}` of order at most $`k`, with smooth
+  real coefficients $`g(i)` and complex constants $`c(i)`, maps microlocally $`H^s` distributions to
+  microlocally $`H^{s - k}` ones, so
+  $`\operatorname{WF}_{s - k}(P T) \subseteq \operatorname{WF}_s(T)`.
+* {forward}`Distribution.IsLocallySobolevAt.lineDerivOp`,
+  {forward}`Distribution.IsLocallySobolevAt.iteratedLineDerivOp`,
+  {forward}`Distribution.IsLocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp` and
+  {forward}`Distribution.sobolevSingularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset`:
+  the same for local $`H^s` regularity and the $`H^s` singular support.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set and its behaviour under differential operators).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set and its behaviour under differential operators).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.1.
 -/
 
@@ -86,8 +93,10 @@ namespace Distribution
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {Ω : Opens E}
 
-/-- The polynomial factor of `Distribution.localFourier_lineDerivOp` costs one order of the
-Sobolev weight: `⟨η⟩ ^ (s - 1) ‖2 π i ⟪v, η⟫‖ ≤ 2 π ‖v‖ ⟨η⟩ ^ s`. -/
+/-- The polynomial factor of {name}`Distribution.localFourier_lineDerivOp` costs one order of the
+Sobolev weight:
+$`\langle\eta\rangle^{s - 1} \|2 \pi i \langle v, \eta \rangle\| \le 2 \pi \|v\| \langle\eta\rangle^s`.
+-/
 private theorem weight_mul_norm_two_mul_pi_mul_I_mul_inner_le (s : ℝ) (v η : E) :
     (1 + ‖η‖ ^ 2) ^ ((s - 1) / 2) * ‖(2 * π * I * ⟪v, η⟫ : ℂ)‖ ≤
       2 * π * ‖v‖ * (1 + ‖η‖ ^ 2) ^ (s / 2) := by
@@ -108,10 +117,11 @@ private theorem weight_mul_norm_two_mul_pi_mul_I_mul_inner_le (s : ℝ) (v η : 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **A derivative costs one order, uniformly over the cutoffs.** Suppose that, for every cutoff
-`ψ` supported in `U`, the weighted localized Fourier transform
-`η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) T (ψ e_η)` is square integrable on `Γ`. Then for every such cutoff the
-same holds for `∂_{v} T` with the weight `(1 + ‖η‖ ^ 2) ^ ((s - 1) / 2)`. -/
+/-- *A derivative costs one order, uniformly over the cutoffs.* Suppose that, for every cutoff
+{lean}`ψ` supported in {lean}`U`, the weighted localized Fourier transform
+$`\eta \mapsto (1 + \|\eta\|^2)^{s / 2} T(\psi e_\eta)` is square integrable on {lean}`Γ`. Then for
+every such cutoff the same holds for {lean}`∂_{v} T` with the weight
+$`(1 + \|\eta\|^2)^{(s - 1) / 2}`. -/
 theorem memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp {s : ℝ} {T : 𝓓'(Ω, ℂ)}
     {U Γ : Set E} (hL : ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U →
       MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier ψ η) 2 (volume.restrict Γ))
@@ -147,10 +157,11 @@ theorem memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp {s : ℝ} {T : 
           (1 + ‖η‖ ^ 2) ^ (s / 2) * ‖T.localFourier (∂_{v} ψ) η‖ := by
         ring
 
-/-- **An iterated derivative costs its order, uniformly over the cutoffs.** Under the hypothesis
-of `Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp`, an iterated derivative
-`∂^{m}` of order `n` has weighted localized Fourier transforms square integrable on `Γ` with the
-weight `(1 + ‖η‖ ^ 2) ^ ((s - n) / 2)`, for every cutoff supported in `U`. -/
+/-- *An iterated derivative costs its order, uniformly over the cutoffs.* Under the hypothesis of
+{name}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp`, an iterated
+derivative $`\partial^{m}` of order {lean}`n` has weighted localized Fourier transforms square
+integrable on {lean}`Γ` with the weight $`(1 + \|\eta\|^2)^{(s - n) / 2}`, for every cutoff
+supported in {lean}`U`. -/
 theorem memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp {s : ℝ}
     {T : 𝓓'(Ω, ℂ)} {U Γ : Set E} (hL : ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U →
       MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier ψ η) 2 (volume.restrict Γ))
@@ -163,11 +174,12 @@ theorem memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp {s : �
     rw [iteratedLineDerivOp_succ_left, Nat.cast_succ, ← sub_sub]
     exact memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp (fun φ hφ ↦ ih _ hφ) _ hψ
 
-/-- **The symbol of an iterated derivative, uniformly over the cutoffs.** Under the hypothesis of
-`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp`, the localized Fourier
-transform of an iterated derivative `∂^{m}` of order `n` is its symbol `∏ₗ 2πi ⟪m l, η⟫` times that
-of `T`, up to an error one order more regular than `∂^{m} T`: the error is square integrable on `Γ`
-with the weight `(1 + ‖η‖ ^ 2) ^ ((s - n + 1) / 2)`, for every cutoff supported in `U`. -/
+/-- *The symbol of an iterated derivative, uniformly over the cutoffs.* Under the hypothesis of
+{name}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp`, the localized Fourier
+transform of an iterated derivative $`\partial^{m}` of order {lean}`n` is its symbol
+$`\prod_l 2 \pi i \langle m(l), \eta \rangle` times that of {lean}`T`, up to an error one order more
+regular than {lean}`∂^{m} T`: the error is square integrable on {lean}`Γ` with the weight
+$`(1 + \|\eta\|^2)^{(s - n + 1) / 2}`, for every cutoff supported in {lean}`U`. -/
 theorem memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp_sub_prod_mul {s : ℝ}
     {T : 𝓓'(Ω, ℂ)} {U Γ : Set E} (hL : ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U →
       MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier ψ η) 2 (volume.restrict Γ))
@@ -220,8 +232,8 @@ theorem memLp_one_add_norm_sq_rpow_smul_localFourier_iteratedLineDerivOp_sub_pro
             (1 + ‖η‖ ^ 2) ^ ((s - n) / 2) * ‖L‖ := by
           ring
 
-/-- A derivative `∂_{v} T` of a distribution microlocally `H^s` at `(x, ξ)` is microlocally
-`H^(s - 1)` there. -/
+/-- A derivative {lean}`∂_{v} T` of a distribution microlocally $`H^s` at $`(x, \xi)` is
+microlocally $`H^{s - 1}` there. -/
 theorem IsMicrolocallySobolevAt.lineDerivOp {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) (v : E) :
     (∂_{v} T).IsMicrolocallySobolevAt (s - 1) x ξ := by
@@ -231,8 +243,8 @@ theorem IsMicrolocallySobolevAt.lineDerivOp {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ
   exact isMicrolocallySobolevAt_iff.2 ⟨ψ, by simp [hψx], Γ, hΓ, hξ, hcone,
     memLp_one_add_norm_sq_rpow_smul_localFourier_lineDerivOp hL v hψ⟩
 
-/-- An iterated derivative `∂^{m}` of order `n` of a distribution microlocally `H^s` at `(x, ξ)`
-is microlocally `H^(s - n)` there. -/
+/-- An iterated derivative $`\partial^{m}` of order {lean}`n` of a distribution microlocally $`H^s`
+at $`(x, \xi)` is microlocally $`H^{s - n}` there. -/
 theorem IsMicrolocallySobolevAt.iteratedLineDerivOp {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) {n : ℕ} (m : Fin n → E) :
     (∂^{m} T).IsMicrolocallySobolevAt (s - n) x ξ := by
@@ -242,26 +254,26 @@ theorem IsMicrolocallySobolevAt.iteratedLineDerivOp {s : ℝ} {T : 𝓓'(Ω, ℂ
     rw [iteratedLineDerivOp_succ_left, Nat.cast_succ, ← sub_sub]
     exact (ih _).lineDerivOp _
 
-/-- **A derivative costs one order of microlocal Sobolev regularity**:
-`WF_(s - 1)(∂_{v} T) ⊆ WF_s(T)`. -/
+/-- *A derivative costs one order of microlocal Sobolev regularity*:
+$`\operatorname{WF}_{s - 1}(\partial_{v} T) \subseteq \operatorname{WF}_s(T)`. -/
 theorem sobolevWaveFrontSet_lineDerivOp_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) (v : E) :
     (∂_{v} T).sobolevWaveFrontSet (s - 1) ⊆ T.sobolevWaveFrontSet s := by
   rintro ⟨x, ξ⟩ hp
   obtain ⟨hx, hξ, hT⟩ := mem_sobolevWaveFrontSet_iff.1 hp
   exact mem_sobolevWaveFrontSet_iff.2 ⟨hx, hξ, fun h ↦ hT (h.lineDerivOp v)⟩
 
-/-- An iterated derivative of order `n` costs `n` orders of microlocal Sobolev regularity:
-`WF_(s - n)(∂^{m} T) ⊆ WF_s(T)`. -/
+/-- An iterated derivative of order {lean}`n` costs {lean}`n` orders of microlocal Sobolev
+regularity: $`\operatorname{WF}_{s - n}(\partial^{m} T) \subseteq \operatorname{WF}_s(T)`. -/
 theorem sobolevWaveFrontSet_iteratedLineDerivOp_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) {n : ℕ}
     (m : Fin n → E) : (∂^{m} T).sobolevWaveFrontSet (s - n) ⊆ T.sobolevWaveFrontSet s := by
   rintro ⟨x, ξ⟩ hp
   obtain ⟨hx, hξ, hT⟩ := mem_sobolevWaveFrontSet_iff.1 hp
   exact mem_sobolevWaveFrontSet_iff.2 ⟨hx, hξ, fun h ↦ hT (h.iteratedLineDerivOp m)⟩
 
-/-- A linear differential operator `P = ∑ i ∈ t, c i g i ∂^{m i}` of order at most `k`, with
-smooth real coefficient functions `g i`, complex constants `c i` and iterated derivatives
-`∂^{m i}` of orders `n i ≤ k`, maps a distribution microlocally `H^s` at `(x, ξ)` to one
-microlocally `H^(s - k)` there. -/
+/-- A linear differential operator $`P = \sum_{i \in t} c(i) g(i) \partial^{m(i)}` of order at most
+{lean}`k`, with smooth real coefficient functions $`g(i)`, complex constants $`c(i)` and iterated
+derivatives $`\partial^{m(i)}` of orders $`n i \le k`, maps a distribution microlocally $`H^s` at
+$`(x, \xi)` to one microlocally $`H^{s - k}` there. -/
 theorem IsMicrolocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp {s : ℝ}
     {T : 𝓓'(Ω, ℂ)} {x ξ : E} (h : T.IsMicrolocallySobolevAt s x ξ) {ι : Type*} (t : Finset ι)
     (c : ι → ℂ) {g : ι → E → ℝ} (hg : ∀ i, ContDiff ℝ ∞ (g i)) {n : ι → ℕ}
@@ -271,10 +283,11 @@ theorem IsMicrolocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp {s : �
   IsMicrolocallySobolevAt.sum t h.mem fun i hi ↦
     (((h.iteratedLineDerivOp (m i)).mono (by gcongr; exact hk i hi)).smulLeftCLM (hg i)).smul (c i)
 
-/-- **Differential operators shift the Sobolev wave front set by their order.** A linear
-differential operator `P = ∑ i ∈ t, c i g i ∂^{m i}` of order at most `k`, with smooth real
-coefficient functions `g i`, complex constants `c i` and iterated derivatives `∂^{m i}` of
-orders `n i ≤ k`, satisfies `WF_(s - k)(P T) ⊆ WF_s(T)`. -/
+/-- *Differential operators shift the Sobolev wave front set by their order.* A linear differential
+operator $`P = \sum_{i \in t} c(i) g(i) \partial^{m(i)}` of order at most {lean}`k`, with smooth
+real coefficient functions $`g(i)`, complex constants $`c(i)` and iterated derivatives
+$`\partial^{m(i)}` of orders $`n i \le k`, satisfies
+$`\operatorname{WF}_{s - k}(P T) \subseteq \operatorname{WF}_s(T)`. -/
 theorem sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset (s : ℝ)
     {ι : Type*} (t : Finset ι) (c : ι → ℂ) {g : ι → E → ℝ} (hg : ∀ i, ContDiff ℝ ∞ (g i))
     {n : ι → ℕ} (m : ∀ i, Fin (n i) → E) {k : ℕ} (hk : ∀ i ∈ t, n i ≤ k) (T : 𝓓'(Ω, ℂ)) :
@@ -286,41 +299,44 @@ theorem sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset (s :
         (sobolevWaveFrontSet_mono (by gcongr; exact hk i hi) _).trans
           (sobolevWaveFrontSet_iteratedLineDerivOp_subset s T (m i))
 
-/-! ### Local `H^s` regularity and the `H^s` singular support -/
+/-! ### Local $`H^s` regularity and the $`H^s` singular support -/
 
 section Local
 
 variable {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
 
-/-- A derivative `∂_v T` of a distribution `H^s` near `x` is `H^(s - 1)` near `x`. -/
+/-- A derivative $`\partial_v T` of a distribution $`H^s` near {lean}`x` is $`H^{s - 1}` near
+{lean}`x`. -/
 theorem IsLocallySobolevAt.lineDerivOp (hT : T.IsLocallySobolevAt s x) (v : E) :
     (∂_{v} T).IsLocallySobolevAt (s - 1) x :=
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt hT.mem).2 fun ξ _ ↦
     (hT.isMicrolocallySobolevAt ξ).lineDerivOp v
 
-/-- An iterated derivative `∂^m T` of order `n` of a distribution `H^s` near `x` is `H^(s - n)`
-near `x`. -/
+/-- An iterated derivative {lean}`∂^{m} T` of order {lean}`n` of a distribution $`H^s` near
+{lean}`x` is $`H^{s - n}` near {lean}`x`. -/
 theorem IsLocallySobolevAt.iteratedLineDerivOp (hT : T.IsLocallySobolevAt s x) {n : ℕ}
     (m : Fin n → E) : (∂^{m} T).IsLocallySobolevAt (s - n) x :=
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt hT.mem).2 fun ξ _ ↦
     (hT.isMicrolocallySobolevAt ξ).iteratedLineDerivOp m
 
-/-- The `H^s` singular support of a derivative: `singsupp_(s - 1)(∂_v T) ⊆ singsupp_s(T)`. -/
+/-- The $`H^s` singular support of a derivative:
+$`\operatorname{singsupp}_{s - 1}(\partial_v T) \subseteq \operatorname{singsupp}_s(T)`. -/
 theorem sobolevSingularSupport_lineDerivOp_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) (v : E) :
     (∂_{v} T).sobolevSingularSupport (s - 1) ⊆ T.sobolevSingularSupport s := fun _ hx ↦
   mem_sobolevSingularSupport_iff.2 ⟨(mem_sobolevSingularSupport_iff.1 hx).1,
     fun hT ↦ (mem_sobolevSingularSupport_iff.1 hx).2 (hT.lineDerivOp v)⟩
 
-/-- The `H^s` singular support of an iterated derivative of order `n`:
-`singsupp_(s - n)(∂^m T) ⊆ singsupp_s(T)`. -/
+/-- The $`H^s` singular support of an iterated derivative of order {lean}`n`:
+$`\operatorname{singsupp}_{s - n}(\partial^m T) \subseteq \operatorname{singsupp}_s(T)`. -/
 theorem sobolevSingularSupport_iteratedLineDerivOp_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) {n : ℕ}
     (m : Fin n → E) : (∂^{m} T).sobolevSingularSupport (s - n) ⊆ T.sobolevSingularSupport s :=
   fun _ hx ↦ mem_sobolevSingularSupport_iff.2 ⟨(mem_sobolevSingularSupport_iff.1 hx).1,
     fun hT ↦ (mem_sobolevSingularSupport_iff.1 hx).2 (hT.iteratedLineDerivOp m)⟩
 
-/-- **Differential operators shift the `H^s` singular support by their order.** For a differential
-operator `P T = ∑ i ∈ t, c i • g i ∂^(m i) T` with smooth coefficients and orders `n i ≤ k`,
-`singsupp_(s - k)(P T) ⊆ singsupp_s(T)`. -/
+/-- *Differential operators shift the $`H^s` singular support by their order.* For a differential
+operator $`P T = \sum_{i \in t} c(i) \cdot g(i) \partial^{m(i)} T` with smooth coefficients and
+orders $`n i \le k`, $`\operatorname{singsupp}_{s - k}(P T) \subseteq \operatorname{singsupp}_s(T)`.
+-/
 theorem sobolevSingularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset (s : ℝ)
     {ι : Type*} (t : Finset ι) (c : ι → ℂ) {g : ι → E → ℝ} (hg : ∀ i, ContDiff ℝ ∞ (g i))
     {n : ι → ℕ} (m : ∀ i, Fin (n i) → E) {k : ℕ} (hk : ∀ i ∈ t, n i ≤ k) (T : 𝓓'(Ω, ℂ)) :
@@ -330,9 +346,9 @@ theorem sobolevSingularSupport_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset (
   exact image_mono (sobolevWaveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_subset s t c hg
     m hk T)
 
-/-- **Differential operators map `H^s_loc` to `H^(s - k)_loc`.** If `T` is `H^s` near `x`, then
-`P T = ∑ i ∈ t, c i • g i ∂^(m i) T`, with smooth coefficients and orders `n i ≤ k`, is
-`H^(s - k)` near `x`. -/
+/-- *Differential operators map $`H^s_{\mathrm{loc}}` to $`H^{s - k}_{\mathrm{loc}}`.* If {lean}`T`
+is $`H^s` near {lean}`x`, then $`P T = \sum_{i \in t} c(i) \cdot g(i) \partial^{m(i)} T`, with
+smooth coefficients and orders $`n i \le k`, is $`H^{s - k}` near {lean}`x`. -/
 theorem IsLocallySobolevAt.sum_smul_smulLeftCLM_iteratedLineDerivOp (hT : T.IsLocallySobolevAt s x)
     {ι : Type*} (t : Finset ι) (c : ι → ℂ) {g : ι → E → ℝ} (hg : ∀ i, ContDiff ℝ ∞ (g i))
     {n : ι → ℕ} (m : ∀ i, Fin (n i) → E) {k : ℕ} (hk : ∀ i ∈ t, n i ≤ k) :

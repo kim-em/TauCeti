@@ -9,12 +9,14 @@ public import TauCeti.Analysis.Fourier.PaleyWiener
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # The Paley–Wiener space
 
-A square-integrable density on `(-t,t]` determines an entire Paley–Wiener transform.
-Its real restriction gives an `L²` class, whose norm is `√(2π)` times the density norm.
-Consequently the real restrictions form a closed linear subspace of `L²(ℝ)`.
+A square-integrable density on $`(-t,t]` determines an entire Paley–Wiener transform.
+Its real restriction gives an $`L^2` class, whose norm is $`\sqrt{2\pi}` times the density norm.
+Consequently the real restrictions form a closed linear subspace of $`L^2(\mathbb{R})`.
 -/
 
 public section
@@ -28,7 +30,7 @@ namespace TauCeti
 
 variable {t : ℝ}
 
-/-- The Paley–Wiener transform of an `L²` density as an entire function. -/
+/-- The Paley–Wiener transform of an $`L^2` density as an entire function. -/
 def paleyWienerTransform (t : ℝ) (ht : 0 ≤ t) :
     Lp ℂ 2 (volume.restrict (Ioc (-t) t)) →ₗ[ℂ] (ℂ → ℂ) where
   toFun f := paleyWienerFunction t f
@@ -47,7 +49,7 @@ def paleyWienerTransform (t : ℝ) (ht : 0 ≤ t) :
 theorem paleyWienerTransform_apply (ht : 0 ≤ t) (f : Lp ℂ 2 (volume.restrict (Ioc (-t) t))) :
     paleyWienerTransform t ht f = paleyWienerFunction t f := (rfl)
 
-/-- The subspace of entire Paley–Wiener functions of bandwidth at most `t`. -/
+/-- The subspace of entire Paley–Wiener functions of bandwidth at most {lean}`t`. -/
 def paleyWienerSpace (t : ℝ) (ht : 0 ≤ t) : Submodule ℂ (ℂ → ℂ) :=
   (paleyWienerTransform t ht).range
 
@@ -69,7 +71,7 @@ theorem differentiable_of_mem_paleyWienerSpace (ht : 0 ≤ t) {F : ℂ → ℂ}
   obtain ⟨φ, _, rfl⟩ := (mem_paleyWienerSpace_iff ht).mp hF
   exact differentiable_paleyWienerFunction t φ
 
-/-- The Paley–Wiener transform followed by restriction to the real line as an `L²` class. -/
+/-- The Paley–Wiener transform followed by restriction to the real line as an $`L^2` class. -/
 def paleyWienerBoundary (t : ℝ) (ht : 0 ≤ t) :
     Lp ℂ 2 (volume.restrict (Ioc (-t) t)) →ₗ[ℂ] Lp ℂ 2 (volume : Measure ℝ) where
   toFun f := (memLp_paleyWienerFunction ht (Lp.memLp f)).toLp _
@@ -95,7 +97,7 @@ theorem paleyWienerBoundary_ae_eq (ht : 0 ≤ t) (f : Lp ℂ 2 (volume.restrict 
     paleyWienerBoundary t ht f =ᵐ[(volume : Measure ℝ)] fun x : ℝ ↦ paleyWienerFunction t f x :=
   (memLp_paleyWienerFunction ht (Lp.memLp f)).coeFn_toLp
 
-/-- The squared norm of the boundary map is `2π` times the squared density norm. -/
+/-- The squared norm of the boundary map is $`2\pi` times the squared density norm. -/
 theorem norm_paleyWienerBoundary_sq (ht : 0 ≤ t)
     (f : Lp ℂ 2 (volume.restrict (Ioc (-t) t))) :
     ‖paleyWienerBoundary t ht f‖ ^ 2 = 2 * π * ‖f‖ ^ 2 := by
@@ -104,7 +106,7 @@ theorem norm_paleyWienerBoundary_sq (ht : 0 ≤ t)
   rw [MemLp.norm_toLp_sq, integral_norm_paleyWienerFunction_sq ht (Lp.memLp f),
     intervalIntegral.integral_of_le (neg_le_self ht), Lp.integral_norm_sq_eq_norm_sq]
 
-/-- The boundary map scales norms by `√(2π)`. -/
+/-- The boundary map scales norms by $`\sqrt{2\pi}`. -/
 theorem norm_paleyWienerBoundary (ht : 0 ≤ t) (f : Lp ℂ 2 (volume.restrict (Ioc (-t) t))) :
     ‖paleyWienerBoundary t ht f‖ = Real.sqrt (2 * π) * ‖f‖ := by
   have h := congrArg Real.sqrt (norm_paleyWienerBoundary_sq ht f)
@@ -133,13 +135,13 @@ theorem ae_eq_of_paleyWienerFunction_eq (ht : 0 ≤ t) {φ ψ : ℝ → ℂ}
   rw [hfg] at hf
   exact hf.symm.trans hψ.coeFn_toLp
 
-/-- The boundary map is continuous for the two `L²` norms. -/
+/-- The boundary map is continuous for the two $`L^2` norms. -/
 theorem continuous_paleyWienerBoundary (ht : 0 ≤ t) :
     Continuous (paleyWienerBoundary t ht) :=
   AddMonoidHomClass.continuous_of_bound _ (Real.sqrt (2 * π)) fun f ↦
     (norm_paleyWienerBoundary ht f).le
 
-/-- The real boundary values of the Paley–Wiener space as a subspace of `L²(ℝ)`. -/
+/-- The real boundary values of the Paley–Wiener space as a subspace of $`L^2(\mathbb{R})`. -/
 def paleyWienerBoundarySpace (t : ℝ) (ht : 0 ≤ t) : Submodule ℂ (Lp ℂ 2 (volume : Measure ℝ)) :=
   (paleyWienerBoundary t ht).range
 
@@ -147,7 +149,7 @@ def paleyWienerBoundarySpace (t : ℝ) (ht : 0 ≤ t) : Submodule ℂ (Lp ℂ 2 
 theorem paleyWienerBoundarySpace_eq_range (ht : 0 ≤ t) :
     paleyWienerBoundarySpace t ht = (paleyWienerBoundary t ht).range := (rfl)
 
-/-- The Paley–Wiener boundary subspace is closed in `L²(ℝ)`. -/
+/-- The Paley–Wiener boundary subspace is closed in $`L^2(\mathbb{R})`. -/
 theorem isClosed_paleyWienerBoundarySpace (ht : 0 ≤ t) :
     IsClosed (paleyWienerBoundarySpace t ht : Set (Lp ℂ 2 (volume : Measure ℝ))) := by
   let C : ℝ≥0 := ⟨Real.sqrt (2 * π), Real.sqrt_nonneg _⟩
@@ -164,7 +166,7 @@ theorem isClosed_paleyWienerBoundarySpace (ht : 0 ≤ t) :
     rw [dist_eq_norm, dist_eq_norm, ← map_sub, norm_paleyWienerBoundary, hCval]
   exact hanti.isClosed_range hlip.uniformContinuous
 
-/-- An `L²` class belongs to the boundary space exactly when represented by the real
+/-- An $`L^2` class belongs to the boundary space exactly when represented by the real
 restriction of an entire Paley–Wiener function. -/
 theorem mem_paleyWienerBoundarySpace_iff (ht : 0 ≤ t)
     {G : Lp ℂ 2 (volume : Measure ℝ)} :

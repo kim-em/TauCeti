@@ -11,33 +11,38 @@ import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Distribution.TemperedDistribution.FourierMultiplier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier multiplier bounds act on tempered distributions
 
-Let `X` be a complex Banach space, `1 ≤ p < ∞`, and let `m : V → ℂ` be a scalar symbol. When
-`m` has temperate growth, the Fourier multiplier `T_m = 𝓕⁻ (m 𝓕 ·)` acts on the tempered
-distributions `𝓢'(V, X)` (`TemperedDistribution.fourierMultiplierCLM`); otherwise this operator is
-`0`. Suppose `m` satisfies a Fourier multiplier bound `‖𝓕⁻ (m a)‖_p ≤ C ‖𝓕⁻ a‖_p` on the inverse
-Fourier core of integrable frequency data (`TauCeti.FourierMultiplierBound`), as the regularized
-Riesz symbols do whenever the line Hilbert transform is bounded on `Lᵖ(ℝ; X)`
-(`TauCeti.FourierMultiplierBound.regularizedRiesz_of_hilbert`). Then `T_m` maps the tempered
-distribution of every `f ∈ Lᵖ(V; X)` to the tempered distribution of some `g ∈ Lᵖ(V; X)` with
-`‖g‖_p ≤ C ‖f‖_p`
-(`TauCeti.FourierMultiplierBound.exists_fourierMultiplierCLM_eq_and_norm_le`): on Schwartz
+Let $`X` be a complex Banach space, $`1 \le p < \infty`, and let $`m : V \to \mathbb{C}` be a scalar
+symbol. When $`m` has temperate growth, the Fourier multiplier
+$`T_m = \mathcal{F}^- (m \mathcal{F} \cdot)` acts on the tempered distributions
+$`\mathcal{S}'(V, X)` ({name}`TemperedDistribution.fourierMultiplierCLM`); otherwise this operator
+is $`0`. Suppose $`m` satisfies a Fourier multiplier bound
+$`\|\mathcal{F}^- (m a)\|_p \le C \|\mathcal{F}^- a\|_p` on the inverse Fourier core of integrable
+frequency data ({name}`TauCeti.FourierMultiplierBound`), as the regularized Riesz symbols do
+whenever the line Hilbert transform is bounded on $`L^p(\mathbb{R}; X)`
+({name (scope := "TauCeti.Analysis.Fourier.RieszTransform.Lp")}`TauCeti.FourierMultiplierBound.regularizedRiesz_of_hilbert`).
+Then $`T_m` maps the tempered distribution of every $`f \in L^p(V; X)` to the tempered distribution
+of some $`g \in L^p(V; X)` with $`\|g\|_p \le C \|f\|_p`
+({forward}`TauCeti.FourierMultiplierBound.exists_fourierMultiplierCLM_eq_and_norm_le`): on Schwartz
 functions the distributional multiplier is the multiplier of the core, and the bound passes to
-`Lᵖ` by density (`ContinuousLinearMap.exists_apply_eq_toTemperedDistribution_and_norm_le`).
+$`L^p` by density ({name}`ContinuousLinearMap.exists_apply_eq_toTemperedDistribution_and_norm_le`).
 
-Since `T_m` commutes with the Bessel potentials, it then maps every Bessel-potential space
-`H^{s,p}(V, X)` into itself
-(`TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_fourierMultiplierBound`). For Hilbert
-targets and symbols satisfying Mihlin's condition this is
-`TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_norm_iteratedFDeriv_le`; here no geometric
-assumption on `X` is made beyond the multiplier bound itself.
+Since $`T_m` commutes with the Bessel potentials, it then maps every Bessel-potential space
+$`H^{s,p}(V, X)` into itself
+({forward}`TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_fourierMultiplierBound`). For
+Hilbert targets and symbols satisfying Mihlin's condition this is
+{name}`TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_norm_iteratedFDeriv_le`; here no
+geometric assumption on $`X` is made beyond the multiplier bound itself.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, §5.3 and §5.6.
 -/
 
@@ -54,13 +59,14 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : V → ℂ} {C : ℝ≥0}
 
-/-- **A Fourier multiplier bound acts on `Lᵖ` as tempered distributions.** For `1 ≤ p < ∞` and a
-scalar symbol `m` with Fourier multiplier bound `C` on `X`-valued functions, the distributional
-Fourier multiplier `T_m` maps the tempered distribution of every `f ∈ Lᵖ(V; X)` to that of some
-`g ∈ Lᵖ(V; X)` with `‖g‖_p ≤ C ‖f‖_p`.
+/-- *A Fourier multiplier bound acts on $`L^p` as tempered distributions.* For $`1 \le p < \infty`
+and a scalar symbol {lean}`m` with Fourier multiplier bound {lean}`C` on {lean}`X`-valued functions,
+the distributional Fourier multiplier $`T_m` maps the tempered distribution of every
+$`f \in L^p(V; X)` to that of some $`g \in L^p(V; X)` with $`\|g\|_p \le C \|f\|_p`.
 
-Temperate growth of `m` is not assumed: without it `T_m` is the junk value `0`
-(`TemperedDistribution.fourierMultiplierCLM_eq_zero_of_not_hasTemperateGrowth`), and `g = 0`. -/
+Temperate growth of {lean}`m` is not assumed: without it $`T_m` is the junk value $`0`
+({name}`TemperedDistribution.fourierMultiplierCLM_eq_zero_of_not_hasTemperateGrowth`), and $`g = 0`.
+-/
 theorem FourierMultiplierBound.exists_fourierMultiplierCLM_eq_and_norm_le (hp : p ≠ ∞)
     (h : FourierMultiplierBound p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ X) C)
     (f : Lp X p (volume : Measure V)) :
@@ -106,11 +112,11 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : V → ℂ} {C : ℝ≥0}
 
-/-- **Fourier multiplier bounds act on `H^{s,p}`.** For `1 ≤ p < ∞`, a scalar symbol `m` with a
-Fourier multiplier bound on `X`-valued functions maps the Bessel-potential space `H^{s,p}(V, X)`
-into itself, for every real order `s`. As in
-`TauCeti.FourierMultiplierBound.exists_fourierMultiplierCLM_eq_and_norm_le`, temperate growth of
-`m` is not assumed; without it `T_m` is `0`. -/
+/-- *Fourier multiplier bounds act on $`H^{s,p}`.* For $`1 \le p < \infty`, a scalar symbol
+{lean}`m` with a Fourier multiplier bound on {lean}`X`-valued functions maps the Bessel-potential
+space $`H^{s,p}(V, X)` into itself, for every real order {lean}`s`. As in
+{name}`TauCeti.FourierMultiplierBound.exists_fourierMultiplierCLM_eq_and_norm_le`, temperate growth
+of {lean}`m` is not assumed; without it $`T_m` is $`0`. -/
 theorem MemSobolev.fourierMultiplierCLM_of_fourierMultiplierBound (hp : p ≠ ∞)
     (h : FourierMultiplierBound p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ X) C) {s : ℝ}
     {f : 𝓢'(V, X)} (hf : MemSobolev s p f) : MemSobolev s p (fourierMultiplierCLM X m f) := by

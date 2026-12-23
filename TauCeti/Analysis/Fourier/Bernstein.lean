@@ -8,44 +8,50 @@ module
 public import TauCeti.Analysis.Fourier.LittlewoodPaley
 import TauCeti.Analysis.Convolution.Young
 import TauCeti.Analysis.Fourier.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bernstein's inequality for dyadic `L²` Fourier multipliers
+# Bernstein's inequality for dyadic $`L^2` Fourier multipliers
 
-Let `V` be a real inner product space of finite dimension `n` and let `σ` be a Schwartz symbol.
-The `L²` Fourier multiplier `T_σ` with symbol `σ` is convolution with the Schwartz kernel `𝓕⁻ σ`
-(`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`), so Young's inequality bounds it from `Lᵖ` to
-`L^q` for `1 ≤ p ≤ q ≤ ∞`:
+Let $`V` be a real inner product space of finite dimension $`n` and let $`\sigma` be a Schwartz
+symbol. The $`L^2` Fourier multiplier $`T_{\sigma}` with symbol $`\sigma` is convolution with the
+Schwartz kernel $`\mathcal{F}^- \sigma` ({name}`SchwartzMap.coeFn_fourierMultiplierCLM_toLp`), so
+Young's inequality bounds it from $`L^p` to $`L^q` for $`1 \le p \le q \le \infty`:
 
-`‖T_σ f‖_q ≤ ‖𝓕⁻ σ‖_c ‖f‖_p`, `1/c + 1/p = 1 + 1/q`,
+$`\|T_{\sigma} f\|_q \le \|\mathcal{F}^- \sigma\|_c \|f\|_p`, $`1/c + 1/p = 1 + 1/q`,
 
-for every `f ∈ L²` (`SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le_of_inv_add_inv_eq`, in
-`TauCeti.Analysis.Fourier.L2Multiplier.Basic`). For the
-dyadic multipliers `Mⱼ` of `ContDiffBump.dyadicMultiplier`, whose symbols are the dilates
-`σ₀ (2^{-j} ·)` of one Schwartz function, the kernels are the `L¹`-normalized dilates
-`2^{jn} 𝓕⁻ σ₀ (2^j ·)`, whose `L^c` norms grow like `2^{jn (1 - 1/c)}`. This gives
-**Bernstein's inequality** for dyadic multipliers
-(`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`):
+for every $`f \in L^2` ({name}`SchwartzMap.eLpNorm_fourierMultiplierCLM_toLp_le_of_inv_add_inv_eq`,
+in {module}`TauCeti.Analysis.Fourier.L2Multiplier.Basic`). For the dyadic multipliers $`M_j` of
+{name}`ContDiffBump.dyadicMultiplier`, whose symbols are the dilates $`\sigma_0 (2^{-j} \cdot)` of
+one Schwartz function, the kernels are the $`L^1`-normalized dilates
+$`2^{jn} \mathcal{F}^- \sigma_0 (2^j \cdot)`, whose $`L^c` norms grow like $`2^{jn (1 - 1/c)}`. This
+gives *Bernstein's inequality* for dyadic multipliers
+({forward}`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`):
 
-`‖Mⱼ f‖_q ≤ 2^{jn (1/p - 1/q)} ‖𝓕⁻ σ₀‖_c ‖f‖_p`.
+$`\|M_j f\|_q \le 2^{jn (1/p - 1/q)} \|\mathcal{F}^- \sigma_0\|_c \|f\|_p`.
 
-Some dyadic multiplier `Qⱼ` reproduces the homogeneous Littlewood–Paley blocks, `Pⱼ Qⱼ = Pⱼ`
-(`ContDiffBump.exists_fourierMultiplierCLM_dyadicMultiplier_eq`): its symbols equal one on the
-support of `ψⱼ`. So the `L²` image of `Pⱼ` gains integrability at the cost `2^{jn (1/p - 1/q)}`,
-uniformly in `j`: `‖Pⱼ f‖_q ≤ C 2^{jn (1/p - 1/q)} ‖Pⱼ f‖_p`
-(`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`). With the uniform `Lᵖ`
-bound of the blocks this gives `‖Pⱼ f‖_q ≤ C 2^{jn (1/p - 1/q)} ‖f‖_p`
-(`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_eLpNorm`), and in particular
-`‖Pⱼ f‖_r ≤ C 2^{j (n/2 - n/r)} ‖f‖₂` for `r ≥ 2`
-(`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_of_two_le`). This is how
-estimates for frequency-localized operators are moved from one Lebesgue exponent to a larger one,
-as for the Strichartz estimates of the wave equation at the pairs `(2, r)` beyond the endpoint
-exponent. It also makes `a ↦ Pⱼ y(a)` continuous into `L^r`, `r ≥ 2`, for every continuous
-`y : α → L²` (`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_littlewoodPaley_sub`).
+Some dyadic multiplier $`Q_j` reproduces the homogeneous Littlewood–Paley blocks, $`P_j Q_j = P_j`
+({forward}`ContDiffBump.exists_fourierMultiplierCLM_dyadicMultiplier_eq`): its symbols equal one on
+the support of $`\psi_j`. So the $`L^2` image of $`P_j` gains integrability at the cost
+$`2^{jn (1/p - 1/q)}`, uniformly in $`j`: $`\|P_j f\|_q \le C 2^{jn (1/p - 1/q)} \|P_j f\|_p`
+({forward}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`). With the uniform
+$`L^p` bound of the blocks this gives $`\|P_j f\|_q \le C 2^{jn (1/p - 1/q)} \|f\|_p`
+({forward}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_eLpNorm`), and in
+particular $`\|P_j f\|_r \le C 2^{j (n/2 - n/r)} \|f\|_2` for $`r \ge 2`
+({forward}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_of_two_le`). This is
+how estimates for frequency-localized operators are moved from one Lebesgue exponent to a larger
+one, as for the Strichartz estimates of the wave equation at the pairs $`(2, r)` beyond the endpoint
+exponent. It also makes $`a \mapsto P_j y(a)` continuous into $`L^r`, $`r \ge 2`, for every
+continuous $`y : \alpha \to L^2`
+({forward}`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_littlewoodPaley_sub`).
 
-These are the `L²`-multiplier counterparts of the band-limited Bernstein inequality for tempered
-distributions, `TauCeti.exists_eq_and_norm_le_of_isVanishingOn_fourier`, and of the periodic one,
-`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`.
+These are the $`L^2`-multiplier counterparts of the band-limited Bernstein inequality for tempered
+distributions,
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`TauCeti.exists_eq_and_norm_le_of_isVanishingOn_fourier`,
+and of the periodic one,
+{name (scope := "TauCeti.Analysis.Fourier.Torus.Bernstein")}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`.
 
 ## References
 
@@ -66,14 +72,15 @@ namespace ContDiffBump
 
 variable (φ : ContDiffBump (0 : V))
 
-/-- **Bernstein's inequality for dyadic multipliers.** For `1 ≤ p ≤ q ≤ ∞`, every `j ∈ ℤ` and
-every `f ∈ L²(V, F)`,
+/-- *Bernstein's inequality for dyadic multipliers.* For $`1 \le p \le q \le \infty`, every
+$`j \in \mathbb{Z}` and every $`f \in L^2(V, F)`,
 
-`‖Mⱼ f‖_q ≤ 2^{jn (1/p - 1/q)} ‖𝓕⁻ σ₀‖_c ‖f‖_p`, `1/c = 1 + 1/q - 1/p`,
+$`\|M_j f\|_q \le 2^{jn (1/p - 1/q)} \|\mathcal{F}^- \sigma_0\|_c \|f\|_p`, $`1/c = 1 + 1/q - 1/p`,
 
-where `n` is the dimension of `V`, `Mⱼ` is the multiplier whose symbol is the `j`-th dyadic dilate
-`σⱼ` of the Schwartz function `σ`, and `1/∞ = 0`: the kernel `𝓕⁻ σⱼ` has `L^c` norm
-`2^{jn (1 - 1/c)} ‖𝓕⁻ σ₀‖_c`. For `p = q` this is `ContDiffBump.eLpNorm_dyadicMultiplier_le`. -/
+where $`n` is the dimension of {lean}`V`, $`M_j` is the multiplier whose symbol is the {lean}`j`-th
+dyadic dilate $`\sigma_j` of the Schwartz function {lean}`σ`, and $`1/\infty = 0`: the kernel
+$`\mathcal{F}^- \sigma_j` has $`L^c` norm $`2^{jn (1 - 1/c)} \|\mathcal{F}^- \sigma_0\|_c`. For
+$`p = q` this is {name}`ContDiffBump.eLpNorm_dyadicMultiplier_le`. -/
 theorem eLpNorm_dyadicMultiplier_le_of_le (σ : 𝓢(V, ℂ)) (j : ℤ) (f : Lp F 2 (volume : Measure V))
     {p q : ℝ≥0∞} (hp : 1 ≤ p) (hpq : p ≤ q) :
     eLpNorm (φ.dyadicMultiplier F σ j f) q volume ≤
@@ -95,12 +102,12 @@ theorem eLpNorm_dyadicMultiplier_le_of_le (σ : 𝓢(V, ℂ)) (j : ℤ) (f : Lp 
     hcpq).trans_eq ?_
   rw [hdil, TauCeti.eLpNorm_fourierInv_comp_inv_smul _ (zpow_pos two_pos j)]
 
-/-- **A dyadic multiplier reproducing the Littlewood–Paley blocks.** There is a Schwartz function
-`σ` whose dyadic multipliers `Qⱼ` satisfy `Pⱼ Qⱼ f = Pⱼ f` for every `j ∈ ℤ` and every
-`f ∈ L²(V, F)`, where `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞` almost
-everywhere equal to `ψⱼ`: the dyadic dilates of `σ` equal one on the support of `ψⱼ`. With
-`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`, this bounds the higher Lebesgue norms of a block
-`Pⱼ f` by its lower ones. -/
+/-- *A dyadic multiplier reproducing the Littlewood–Paley blocks.* There is a Schwartz function
+$`\sigma` whose dyadic multipliers $`Q_j` satisfy $`P_j Q_j f = P_j f` for every $`j \in \mathbb{Z}`
+and every $`f \in L^2(V, F)`, where $`P_j` is the $`L^2` Fourier multiplier with any symbol in
+$`L^{\infty}` almost everywhere equal to $`\psi_j`: the dyadic dilates of $`\sigma` equal one on the
+support of $`\psi_j`. With {name}`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`, this bounds the
+higher Lebesgue norms of a block $`P_j f` by its lower ones. -/
 theorem exists_fourierMultiplierCLM_dyadicMultiplier_eq :
     ∃ σ : 𝓢(V, ℂ), ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure V)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ f : Lp F 2 (volume : Measure V),
@@ -121,13 +128,13 @@ theorem exists_fourierMultiplierCLM_dyadicMultiplier_eq :
         Complex.ofReal_one, mul_one]
   rw [dyadicMultiplier_def, Lp.fourierMultiplierCLM_fourierMultiplierCLM_apply, hsym]
 
-/-- **Bernstein's inequality for the Littlewood–Paley blocks.** For `1 ≤ p ≤ q ≤ ∞` there is `C`
-such that for every `j ∈ ℤ` and every `f ∈ L²(V, F)`,
+/-- *Bernstein's inequality for the Littlewood–Paley blocks.* For $`1 \le p \le q \le \infty` there
+is $`C` such that for every $`j \in \mathbb{Z}` and every $`f \in L^2(V, F)`,
 
-`‖Pⱼ f‖_q ≤ C 2^{jn (1/p - 1/q)} ‖Pⱼ f‖_p`,
+$`\|P_j f\|_q \le C 2^{jn (1/p - 1/q)} \|P_j f\|_p`,
 
-where `n` is the dimension of `V` and `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞`
-almost everywhere equal to `ψⱼ`. -/
+where $`n` is the dimension of {lean}`V` and $`P_j` is the $`L^2` Fourier multiplier with any symbol
+in $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le {p q : ℝ≥0∞} (hp : 1 ≤ p)
     (hpq : p ≤ q) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure V)),
@@ -150,15 +157,16 @@ theorem exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le {p q : ℝ≥0∞
   rw [ENNReal.coe_toNNReal (φ.eLpNorm_fourierInv_dyadicDilate_ne_top σ 0 _)]
   ring
 
-/-- **Bernstein's inequality from `Lᵖ` to `L^q` for the Littlewood–Paley blocks.** For
-`1 ≤ p ≤ q ≤ ∞` there is `C` such that for every `j ∈ ℤ` and every `f ∈ L²(V, F)`,
+/-- *Bernstein's inequality from $`L^p` to $`L^q` for the Littlewood–Paley blocks.* For
+$`1 \le p \le q \le \infty` there is $`C` such that for every $`j \in \mathbb{Z}` and every
+$`f \in L^2(V, F)`,
 
-`‖Pⱼ f‖_q ≤ C 2^{jn (1/p - 1/q)} ‖f‖_p`,
+$`\|P_j f\|_q \le C 2^{jn (1/p - 1/q)} \|f\|_p`,
 
-where `n` is the dimension of `V` and `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞`
-almost everywhere equal to `ψⱼ`. This combines
-`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le` with the uniform `Lᵖ` bound
-`ContDiffBump.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le` of the blocks. -/
+where $`n` is the dimension of {lean}`V` and $`P_j` is the $`L^2` Fourier multiplier with any symbol
+in $`L^{\infty}` almost everywhere equal to $`\psi_j`. This combines
+{name}`ContDiffBump.exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le` with the uniform $`L^p`
+bound {name}`ContDiffBump.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le` of the blocks. -/
 theorem exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_eLpNorm {p q : ℝ≥0∞} (hp : 1 ≤ p)
     (hpq : p ≤ q) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure V)),
@@ -175,13 +183,13 @@ theorem exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_eLpNorm {p q : �
   gcongr
   exact φ.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le hm f hp
 
-/-- **Bernstein's inequality from `L²` for the Littlewood–Paley blocks.** For `2 ≤ r ≤ ∞` there is
-`C` such that for every `j ∈ ℤ` and every `f ∈ L²(V, F)`,
+/-- *Bernstein's inequality from $`L^2` for the Littlewood–Paley blocks.* For $`2 \le r \le \infty`
+there is $`C` such that for every $`j \in \mathbb{Z}` and every $`f \in L^2(V, F)`,
 
-`‖Pⱼ f‖_r ≤ C 2^{j (n/2 - n/r)} ‖f‖₂`,
+$`\|P_j f\|_r \le C 2^{j (n/2 - n/r)} \|f\|_2`,
 
-where `n` is the dimension of `V` and `Pⱼ` is the `L²` Fourier multiplier with any symbol in `L^∞`
-almost everywhere equal to `ψⱼ`. -/
+where $`n` is the dimension of {lean}`V` and $`P_j` is the $`L^2` Fourier multiplier with any symbol
+in $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_of_two_le {r : ℝ≥0∞} (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure V)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ f : Lp F 2 (volume : Measure V),
@@ -197,9 +205,9 @@ theorem exists_eLpNorm_fourierMultiplierCLM_littlewoodPaley_le_of_two_le {r : �
     ring
   rw [hexp, Lp.eNorm_def]
 
-/-- **Continuity of the Littlewood–Paley blocks into `L^r`.** Let `2 ≤ r ≤ ∞`. If `y : α → L²(V, F)`
-is continuous, then so is `a ↦ Pⱼ y(a)` for the `L^r` distance:
-`‖Pⱼ y(a) - Pⱼ y(a₀)‖_r → 0` as `a → a₀`. -/
+/-- *Continuity of the Littlewood–Paley blocks into $`L^r`.* Let $`2 \le r \le \infty`. If
+$`y : \alpha \to L^2(V, F)` is continuous, then so is $`a \mapsto P_j y(a)` for the $`L^r` distance:
+$`\|P_j y(a) - P_j y(a_0)\|_r \to 0` as $`a \to a_0`. -/
 theorem tendsto_eLpNorm_fourierMultiplierCLM_littlewoodPaley_sub {α : Type*} [TopologicalSpace α]
     {r : ℝ≥0∞} (hr : 2 ≤ r) {j : ℤ} {m : Lp ℂ ∞ (volume : Measure V)}
     (hm : m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))) {y : α → Lp F 2 (volume : Measure V)}

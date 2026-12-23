@@ -8,18 +8,21 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Basic
 public import TauCeti.Analysis.Fourier.HessianMultiplier.WeakDerivatives
 
+set_option doc.verso true
+
 /-!
 # Weak second derivatives from bounded Riesz multipliers
 
 Two directional Riesz multiplier bounds give a weak second directional derivative for every
-`Lᵖ` function whose weak Laplacian lies in `Lᵖ`. The bound is the product of the Riesz bounds,
+$`L^p` function whose weak Laplacian lies in $`L^p`. The bound is the product of the Riesz bounds,
 and no intermediate first derivative is assumed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Proposition 5.5.4 and Lemma 5.5.5.
-* The same authors, [Erratum to Lemma 5.5.5](https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf).
+* The same authors, [Erratum to Lemma
+  5.5.5](https://fa.ewi.tudelft.nl/~neerven/ABS/errata-vol1.pdf).
 -/
 
 public noncomputable section

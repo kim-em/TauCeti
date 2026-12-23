@@ -19,82 +19,94 @@ public import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Integral.Bochner.Affine
 import TauCeti.MeasureTheory.Integral.Bochner.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear change of variables for the Fourier transform
 
-Precomposing a function by a continuous real linear automorphism rescales its Fourier transform
-by the inverse absolute determinant and precomposes it by the adjoint of the inverse. This is the
-change of coordinates needed to transport Fourier identities from the standard integer lattice
-to an arbitrary full lattice. For a dilation `x ↦ c • x` it reads
-`𝓕 (f (c • ·)) y = |c ^ n|⁻¹ • 𝓕 f (c⁻¹ • y)` in dimension `n`, for every real `c`. Hence, for
-`c ≠ 0`, dilating a function by `c` does not change the `L¹` norm of its inverse Fourier transform
-and multiplies the moment `∫ ‖y‖ ^ s ‖𝓕⁻ f y‖` of order `s` of that inverse Fourier transform by
-`|c| ^ s`, while for `R > 0` replacing `g` by `g (R⁻¹ • ·)` multiplies the `Lʳ` norms of its
-Fourier transform and of its inverse Fourier transform by `R ^ (n - n / r)`.
+Precomposing a function by a continuous real linear automorphism rescales its Fourier transform by
+the inverse absolute determinant and precomposes it by the adjoint of the inverse. This is the
+change of coordinates needed to transport Fourier identities from the standard integer lattice to an
+arbitrary full lattice. For a dilation $`x \mapsto c \cdot x` it reads
+$`\mathcal{F}(f(c \cdot \cdot))(y) = |c^n|^{-1} \cdot \mathcal{F} f(c^{-1} \cdot y)` in dimension
+$`n`, for every real $`c`. Hence, for $`c \ne 0`, dilating a function by $`c` does not change the
+$`L^1` norm of its inverse Fourier transform and multiplies the moment
+$`\int \|y\|^s \, \|\mathcal{F}^- f(y)\|` of order $`s` of that inverse Fourier transform by
+$`|c|^s`, while for $`R > 0` replacing $`g` by $`g (R^{-1} \cdot \cdot)` multiplies the $`L^r` norms
+of its Fourier transform and of its inverse Fourier transform by $`R^{n - n / r}`.
 
 The Jacobian factor comes from the linear change of variables
-`MeasureTheory.Measure.integral_comp_linearMap`. The formulas use the total Bochner
+{name}`MeasureTheory.Measure.integral_comp_linearMap`. The formulas use the total Bochner
 integral, so no integrability hypothesis is necessary. They apply to functions with values in any
 complex normed space, including Schwartz functions by coercion.
 
-For Mathlib's transform `VectorFourier.fourierIntegral e μ L` with an arbitrary character `e` and
-pairing `L`, rescaling the measure by `c` rescales the transform by `c`, and so the double
-transform by `c ^ 2`. Over `ℝ`, replacing the pairing by `(x, y) ↦ L (A x) y` for a linear
-automorphism `A` multiplies the transform by `|det A|⁻¹`.
+For Mathlib's transform $`\operatorname{fourierIntegral}(e, \mu, L)` with an arbitrary character
+$`e` and pairing $`L`, rescaling the measure by $`c` rescales the transform by $`c`, and so the
+double transform by $`c^2`. Over $`\mathbb{R}`, replacing the pairing by
+$`(x, y) \mapsto L(A(x), y)` for a linear automorphism $`A` multiplies the transform by
+$`|\det A|^{-1}`.
 
 ## Main results
 
-* `ContinuousLinearEquiv.fourier_comp`: change of variables for the Fourier transform.
-* `ContinuousLinearEquiv.fourierInv_comp`: the corresponding inverse-transform formula.
-* `ContinuousLinearEquiv.eLpNorm_fourierInv_comp`: composing frequency data with `A`
-  multiplies the inverse Fourier `Lᵖ` seminorm by `|det A| ^ (1 / p - 1)`.
-* `TauCeti.fourier_comp_smul`, `TauCeti.fourierInv_comp_smul`: the dilation formulas.
-* `TauCeti.fourier_inv_pow_finrank_smul_comp_inv_smul`,
-  `TauCeti.fourierInv_inv_pow_finrank_smul_comp_inv_smul`: for `c > 0`, the `L¹`-normalized
-  dilation `c⁻ⁿ f (c⁻¹ • ·)` has (inverse) Fourier transform `𝓕 f (c • ·)` (`𝓕⁻ f (c • ·)`).
-* `TauCeti.support_fourier_comp_smul`: for `c ≠ 0`, dilating a function by `c` dilates the
-  support of its Fourier transform by `c`.
-* `TauCeti.integral_norm_rpow_mul_norm_fourierInv_comp_smul`,
-  `TauCeti.integral_norm_pow_mul_norm_fourierInv_comp_smul`: for `c ≠ 0`, dilation by `c`
-  multiplies the moment of order `s` of the inverse Fourier transform by `|c| ^ s`, for real `s`
-  and for natural `s = k`.
-* `TauCeti.integral_norm_fourierInv_comp_smul`: dilation by `c ≠ 0` preserves the `L¹` norm of the
-  inverse Fourier transform.
-* `TauCeti.eLpNorm_fourier_comp_inv_smul`, `TauCeti.eLpNorm_fourierInv_comp_inv_smul`: for
-  `R > 0`, replacing `g` by `g (R⁻¹ • ·)` multiplies the `Lʳ` norms of the Fourier transform and
-  of the inverse Fourier transform by `R ^ (n - n / r)`.
-* `TauCeti.fourier_comp_sub_const`, `TauCeti.fourierInv_comp_sub_const`,
-  `TauCeti.support_fourier_comp_sub_const`: translating a function by `a` multiplies its Fourier
-  transform by the character `𝐞 (-⟪a, ·⟫)`, and its inverse Fourier transform by `𝐞 ⟪a, ·⟫`, so
-  the support of the Fourier transform does not change.
-* `TauCeti.integral_norm_fourierInv_comp_sub_const`: translation preserves the `L¹` norm of the
-  inverse Fourier transform.
-* `TauCeti.fourier_fourierChar_smul_comp_const_sub_smul`: modulation of a reflected,
+* {forward}`ContinuousLinearEquiv.fourier_comp`: change of variables for the Fourier transform.
+* {forward}`ContinuousLinearEquiv.fourierInv_comp`: the corresponding inverse-transform formula.
+* {forward}`ContinuousLinearEquiv.eLpNorm_fourierInv_comp`: composing frequency data with $`A`
+  multiplies the inverse Fourier $`L^p` seminorm by $`|\det A|^{1 / p - 1}`.
+* {forward}`TauCeti.fourier_comp_smul`, {forward}`TauCeti.fourierInv_comp_smul`: the dilation
+  formulas.
+* {forward}`TauCeti.fourier_inv_pow_finrank_smul_comp_inv_smul`,
+  {forward}`TauCeti.fourierInv_inv_pow_finrank_smul_comp_inv_smul`: for $`c > 0`, the
+  $`L^1`-normalized dilation $`c^{-n} f (c^{-1} \cdot \cdot)` has (inverse) Fourier transform
+  $`\mathcal{F} f (c \cdot \cdot)` ($`\mathcal{F}^- f (c \cdot \cdot)`).
+* {forward}`TauCeti.support_fourier_comp_smul`: for $`c \ne 0`, dilating a function by $`c` dilates
+  the support of its Fourier transform by $`c`.
+* {forward}`TauCeti.integral_norm_rpow_mul_norm_fourierInv_comp_smul`,
+  {forward}`TauCeti.integral_norm_pow_mul_norm_fourierInv_comp_smul`: for $`c \ne 0`, dilation by
+  $`c` multiplies the moment of order $`s` of the inverse Fourier transform by $`|c|^s`, for real
+  $`s` and for natural $`s = k`.
+* {forward}`TauCeti.integral_norm_fourierInv_comp_smul`: dilation by $`c \ne 0` preserves the $`L^1`
+  norm of the inverse Fourier transform.
+* {forward}`TauCeti.eLpNorm_fourier_comp_inv_smul`,
+  {forward}`TauCeti.eLpNorm_fourierInv_comp_inv_smul`: for $`R > 0`, replacing $`g` by
+  $`g (R^{-1} \cdot \cdot)` multiplies the $`L^r` norms of the Fourier transform and of the inverse
+  Fourier transform by $`R^{n - n / r}`.
+* {forward}`TauCeti.fourier_comp_sub_const`, {forward}`TauCeti.fourierInv_comp_sub_const`,
+  {forward}`TauCeti.support_fourier_comp_sub_const`: translating a function by $`a` multiplies its
+  Fourier transform by the character $`\mathbf{e}(-\langle a, \cdot \rangle)`, and its inverse
+  Fourier transform by $`\mathbf{e}(\langle a, \cdot \rangle)`, so the support of the Fourier
+  transform does not change.
+* {forward}`TauCeti.integral_norm_fourierInv_comp_sub_const`: translation preserves the $`L^1` norm
+  of the inverse Fourier transform.
+* {forward}`TauCeti.fourier_fourierChar_smul_comp_const_sub_smul`: modulation of a reflected,
   translated and dilated kernel.
-* `TauCeti.fourier_fourierChar_smul`: modulation by the character `𝐞 ⟪·, c⟫` translates the
-  Fourier transform by `c`.
-* `TauCeti.fourierInv_fourierChar_smul`: modulation by `𝐞 ⟪·, c⟫` translates the inverse
-  Fourier transform by `-c`.
-* `TauCeti.fourier_smul_const`: the Fourier transform of `f · • v` is `𝓕 f · • v`, and
-  `TauCeti.fourier_sum_smul_const` its form for finite sums of integrable functions.
-  `TauCeti.fourierInv_smul_const` is the inverse-transform identity.
-* `Real.conj_fourier_apply`: conjugating the Fourier transform of a scalar function reflects
-  and conjugates its input. `Real.star_fourierInv_apply` gives the inverse-transform identity
-  for values in any complex normed space with a continuous conjugate-linear involution.
-* `Real.fourier_star_apply`: the Fourier transform of `star v` at `x` is the conjugate of that of
-  `v` at `-x`.
-* `TauCeti.exp_inner_mul_I_eq_fourierChar`: the exponential `exp(i ⟪y, ξ⟫)` is the Fourier
-  character at the frequency `ξ / 2π`.
-* `VectorFourier.fourierIntegral_smul_measure`,
-  `VectorFourier.fourierIntegral_fourierIntegral_smul_measure`: rescaling the measures by `c`
-  multiplies the transform by `c` and the double transform by `c ^ 2`.
-* `VectorFourier.fourierIntegral_comp_of_map_eq_smul`: change of variables under a measurable
-  embedding that scales the measure, at frequencies related by the pairing.
-* `VectorFourier.fourierIntegral_comp_linearEquiv`: the transform for the pairing
-  `(x, y) ↦ L (A x) y` is `|det A|⁻¹` times the transform of `f ∘ A⁻¹` for `L`.
-* `VectorFourier.fourierIntegral_eq_fourierIntegral_flip`: if `L (τ x) y = L y x`, the transform
-  for `L` at `z` is the transform for `L.flip` at `τ z`.
+* {forward}`TauCeti.fourier_fourierChar_smul`: modulation by the character
+  $`\mathbf{e}(\langle \cdot, c \rangle)` translates the Fourier transform by $`c`.
+* {forward}`TauCeti.fourierInv_fourierChar_smul`: modulation by
+  $`\mathbf{e}(\langle \cdot, c \rangle)` translates the inverse Fourier transform by $`-c`.
+* {forward}`TauCeti.fourier_smul_const`: the Fourier transform of $`f \cdot \cdot v` is
+  $`\mathcal{F} f \cdot \cdot v`, and {forward}`TauCeti.fourier_sum_smul_const` its form for finite
+  sums of integrable functions. {forward}`TauCeti.fourierInv_smul_const` is the inverse-transform
+  identity.
+* {forward}`Real.conj_fourier_apply`: conjugating the Fourier transform of a scalar function
+  reflects and conjugates its input. {forward}`Real.star_fourierInv_apply` gives the
+  inverse-transform identity for values in any complex normed space with a continuous
+  conjugate-linear involution.
+* {forward}`Real.fourier_star_apply`: the Fourier transform of $`\operatorname{star}(v)` at $`x` is
+  the conjugate of that of $`v` at $`-x`.
+* {forward}`TauCeti.exp_inner_mul_I_eq_fourierChar`: the exponential
+  $`\exp(i \langle y, \xi \rangle)` is the Fourier character at the frequency $`\xi / 2\pi`.
+* {forward}`VectorFourier.fourierIntegral_smul_measure`,
+  {forward}`VectorFourier.fourierIntegral_fourierIntegral_smul_measure`: rescaling the measures by
+  $`c` multiplies the transform by $`c` and the double transform by $`c^2`.
+* {forward}`VectorFourier.fourierIntegral_comp_of_map_eq_smul`: change of variables under a
+  measurable embedding that scales the measure, at frequencies related by the pairing.
+* {forward}`VectorFourier.fourierIntegral_comp_linearEquiv`: the transform for the pairing
+  $`(x, y) \mapsto L(A(x), y)` is $`|\det A|^{-1}` times the transform of $`f \circ A^{-1}` for
+  $`L`.
+* {forward}`VectorFourier.fourierIntegral_eq_fourierIntegral_flip`: if $`L(\tau(x), y) = L(y, x)`,
+  the transform for $`L` at $`z` is the transform for {name}`LinearMap.flip` of $`L` at $`\tau z`.
 -/
 
 public section
@@ -140,8 +152,8 @@ theorem _root_.ContinuousLinearEquiv.fourierInv_comp_eq_smul_comp_adjointEquiv
     ContinuousLinearEquiv.adjointEquiv_apply]
 
 /-- Composing frequency data with a real linear automorphism multiplies the inverse Fourier
-`Lᵖ` seminorm by `|det A| ^ (1 / p - 1)`. This holds for arbitrary complex normed fibres and
-both extended endpoints, using `(1 / p).toReal = 0` at `p = 0` and `p = ∞`. -/
+$`L^p` seminorm by $`|\det A|^{1 / p - 1}`. This holds for arbitrary complex normed fibres and
+both extended endpoints, using {lean}`(1 / p).toReal = 0` at $`p = 0` and $`p = \infty`. -/
 theorem _root_.ContinuousLinearEquiv.eLpNorm_fourierInv_comp (A : E ≃L[ℝ] E)
     (f : E → F) (p : ℝ≥0∞) :
     eLpNorm (𝓕⁻ (f ∘ A)) p volume =
@@ -162,8 +174,9 @@ theorem _root_.ContinuousLinearEquiv.eLpNorm_fourierInv_comp (A : E ≃L[ℝ] E)
   simp only [Real.rpow_sub_one (abs_ne_zero.2 hdet), div_eq_mul_inv]
   ring
 
-/-- **Fourier transform of a dilation**: `𝓕 (f (c • ·)) y = |c ^ n|⁻¹ • 𝓕 f (c⁻¹ • y)`, where
-`n` is the dimension. For `c = 0` both sides vanish, or agree trivially in dimension zero. -/
+/-- *Fourier transform of a dilation*:
+$`\mathcal{F}(f(c \cdot \cdot))(y) = |c^n|^{-1} \cdot \mathcal{F} f(c^{-1} \cdot y)`, where $`n` is
+the dimension. For $`c = 0` both sides vanish, or agree trivially in dimension zero. -/
 theorem fourier_comp_smul (f : E → F) (c : ℝ) (y : E) :
     𝓕 (fun x ↦ f (c • x)) y = |c ^ finrank ℝ E|⁻¹ • 𝓕 f (c⁻¹ • y) := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -185,23 +198,24 @@ theorem fourier_comp_smul (f : E → F) (c : ℝ) (y : E) :
     simp_rw [hinner]
     rw [Measure.integral_comp_smul volume (fun x ↦ 𝐞 (-⟪x, c⁻¹ • y⟫) • f x), abs_inv]
 
-/-- **Frequencies of a dilation**: for `c ≠ 0`, the Fourier transform of `f (c • ·)` is supported
-on the dilate `c • support (𝓕 f)` of the support of `𝓕 f`. -/
+/-- *Frequencies of a dilation*: for $`c \ne 0`, the Fourier transform of $`f (c \cdot \cdot)` is
+supported on the dilate {lean}`c • Function.support (𝓕 f)` of the support of {lean}`𝓕 f`. -/
 theorem support_fourier_comp_smul (f : E → F) {c : ℝ} (hc : c ≠ 0) :
     Function.support (𝓕 (fun x ↦ f (c • x))) = c • Function.support (𝓕 f) := by
   ext y
   rw [Set.mem_smul_set_iff_inv_smul_mem₀ hc, Function.mem_support, Function.mem_support,
     fourier_comp_smul f, smul_ne_zero_iff_right (by simp [hc])]
 
-/-- **Inverse Fourier transform of a dilation**:
-`𝓕⁻ (f (c • ·)) y = |c ^ n|⁻¹ • 𝓕⁻ f (c⁻¹ • y)`, where `n` is the dimension. -/
+/-- *Inverse Fourier transform of a dilation*:
+$`\mathcal{F}^-(f(c \cdot \cdot))(y) = |c^n|^{-1} \cdot \mathcal{F}^- f(c^{-1} \cdot y)`, where $`n`
+is the dimension. -/
 theorem fourierInv_comp_smul (f : E → F) (c : ℝ) (y : E) :
     𝓕⁻ (fun x ↦ f (c • x)) y = |c ^ finrank ℝ E|⁻¹ • 𝓕⁻ f (c⁻¹ • y) := by
   simp only [Real.fourierInv_eq_fourier_neg, fourier_comp_smul f, smul_neg]
 
-/-- Composing frequency data with a nonzero dilation rescales the inverse Fourier `Lᵖ`
-seminorm by `|c| ^ (dim E / p - dim E)`. This includes negative dilations and both extended
-endpoints, with `p.toReal = 0` at `p = ∞`. -/
+/-- Composing frequency data with a nonzero dilation rescales the inverse Fourier $`L^p`
+seminorm by $`|c|^{\dim E / p - \dim E}`. This includes negative dilations and both extended
+endpoints, with {lean}`p.toReal = 0` at $`p = \infty`. -/
 theorem eLpNorm_fourierInv_comp_smul (f : E → F) {c : ℝ} (hc : c ≠ 0) (p : ℝ≥0∞) :
     eLpNorm (𝓕⁻ fun ξ ↦ f (c • ξ)) p volume =
       ENNReal.ofReal (|c| ^ ((finrank ℝ E : ℝ) / p.toReal - finrank ℝ E)) *
@@ -216,8 +230,9 @@ theorem eLpNorm_fourierInv_comp_smul (f : E → F) {c : ℝ} (hc : c ≠ 0) (p :
     abs_abs, abs_pow, div_eq_mul_inv]
   ring
 
-/-- **Fourier transform of a normalized dilation**: for `c > 0`, the `L¹`-normalized dilation
-`c⁻ⁿ f (c⁻¹ • ·)` has Fourier transform `𝓕 f (c • ·)`, where `n` is the dimension. -/
+/-- *Fourier transform of a normalized dilation*: for $`c > 0`, the $`L^1`-normalized dilation
+$`c^{-n} f (c^{-1} \cdot \cdot)` has Fourier transform $`\mathcal{F} f (c \cdot \cdot)`, where $`n`
+is the dimension. -/
 theorem fourier_inv_pow_finrank_smul_comp_inv_smul (f : E → F) {c : ℝ} (hc : 0 < c) (y : E) :
     𝓕 (fun x ↦ (c ^ finrank ℝ E)⁻¹ • f (c⁻¹ • x)) y = 𝓕 f (c • y) := by
   have hcn : 0 < c ^ finrank ℝ E := pow_pos hc _
@@ -229,17 +244,18 @@ theorem fourier_inv_pow_finrank_smul_comp_inv_smul (f : E → F) {c : ℝ} (hc :
   rw [h, Real.fourier_const_smul, Pi.smul_apply, fourier_comp_smul, inv_inv, inv_pow, abs_inv,
     inv_inv, abs_of_pos hcn, Complex.coe_smul, smul_smul, inv_mul_cancel₀ hcn.ne', one_smul]
 
-/-- **Inverse Fourier transform of a normalized dilation**: for `c > 0`, the `L¹`-normalized
-dilation `c⁻ⁿ f (c⁻¹ • ·)` has inverse Fourier transform `𝓕⁻ f (c • ·)`, where `n` is the
-dimension. -/
+/-- *Inverse Fourier transform of a normalized dilation*: for $`c > 0`, the $`L^1`-normalized
+dilation $`c^{-n} f (c^{-1} \cdot \cdot)` has inverse Fourier transform
+$`\mathcal{F}^- f (c \cdot \cdot)`, where $`n` is the dimension. -/
 theorem fourierInv_inv_pow_finrank_smul_comp_inv_smul (f : E → F) {c : ℝ} (hc : 0 < c) (y : E) :
     𝓕⁻ (fun x ↦ (c ^ finrank ℝ E)⁻¹ • f (c⁻¹ • x)) y = 𝓕⁻ f (c • y) := by
   simp only [Real.fourierInv_eq_fourier_neg, fourier_inv_pow_finrank_smul_comp_inv_smul f hc,
     smul_neg]
 
-/-- Dilating a function by `c ≠ 0` multiplies the moment of order `s` of its inverse Fourier
-transform by `|c| ^ s`: `∫ ‖y‖ ^ s ‖𝓕⁻ (f (c • ·)) y‖ = |c| ^ s ∫ ‖y‖ ^ s ‖𝓕⁻ f y‖`, for every
-real `s`. -/
+/-- Dilating a function by $`c \ne 0` multiplies the moment of order {lean}`s` of its inverse
+Fourier transform by $`|c|^s`:
+$`\int \|y\|^s \, \|\mathcal{F}^-(f(c \cdot \cdot))(y)\| = |c|^s \int \|y\|^s \, \|\mathcal{F}^- f(y)\|`,
+for every real {lean}`s`. -/
 theorem integral_norm_rpow_mul_norm_fourierInv_comp_smul (f : E → F) (s : ℝ) {c : ℝ}
     (hc : c ≠ 0) :
     ∫ y, ‖y‖ ^ s * ‖𝓕⁻ (fun x ↦ f (c • x)) y‖ = |c| ^ s * ∫ y, ‖y‖ ^ s * ‖𝓕⁻ f y‖ := by
@@ -255,22 +271,24 @@ theorem integral_norm_rpow_mul_norm_fourierInv_comp_smul (f : E → F) (s : ℝ)
     smul_eq_mul]
   field_simp
 
-/-- Dilating a function by `c ≠ 0` multiplies the `k`-th moment of its inverse Fourier transform
-by `|c| ^ k`: `∫ ‖y‖ ^ k ‖𝓕⁻ (f (c • ·)) y‖ = |c| ^ k ∫ ‖y‖ ^ k ‖𝓕⁻ f y‖`. -/
+/-- Dilating a function by $`c \ne 0` multiplies the {lean}`k`-th moment of its inverse Fourier
+transform by $`|c|^k`:
+$`\int \|y\|^k \, \|\mathcal{F}^-(f(c \cdot \cdot))(y)\| = |c|^k \int \|y\|^k \, \|\mathcal{F}^- f(y)\|`.
+-/
 theorem integral_norm_pow_mul_norm_fourierInv_comp_smul (f : E → F) (k : ℕ) {c : ℝ}
     (hc : c ≠ 0) :
     ∫ y, ‖y‖ ^ k * ‖𝓕⁻ (fun x ↦ f (c • x)) y‖ = |c| ^ k * ∫ y, ‖y‖ ^ k * ‖𝓕⁻ f y‖ := by
   simpa only [Real.rpow_natCast] using integral_norm_rpow_mul_norm_fourierInv_comp_smul f k hc
 
-/-- Dilating a function by `c ≠ 0` does not change the `L¹` norm of its inverse Fourier transform:
-`∫ ‖𝓕⁻ (f (c • ·))‖ = ∫ ‖𝓕⁻ f‖`. -/
+/-- Dilating a function by $`c \ne 0` does not change the $`L^1` norm of its inverse Fourier
+transform: $`\int \|\mathcal{F}^-(f(c \cdot \cdot))\| = \int \|\mathcal{F}^- f\|`. -/
 theorem integral_norm_fourierInv_comp_smul (f : E → F) {c : ℝ} (hc : c ≠ 0) :
     ∫ y, ‖𝓕⁻ (fun x ↦ f (c • x)) y‖ = ∫ y, ‖𝓕⁻ f y‖ := by
   simpa using integral_norm_pow_mul_norm_fourierInv_comp_smul f 0 hc
 
-/-- **Dilating a function rescales the `Lʳ` norm of its Fourier transform:** for `R > 0`, the
-Fourier transform of `x ↦ g (R⁻¹ • x)` has `Lʳ` norm `R ^ (n - n / r)` times that of `𝓕 g`, where
-`n` is the dimension. -/
+/-- *Dilating a function rescales the $`L^r` norm of its Fourier transform:* for $`R > 0`, the
+Fourier transform of $`x \mapsto g (R^{-1} \cdot x)` has $`L^r` norm $`R^{n - n / r}` times that of
+{lean}`𝓕 g`, where $`n` is the dimension. -/
 theorem eLpNorm_fourier_comp_inv_smul (g : E → F) {R : ℝ} (hR : 0 < R) (r : ℝ≥0∞) :
     eLpNorm (𝓕 fun x ↦ g (R⁻¹ • x)) r volume =
       ENNReal.ofReal (R ^ ((finrank ℝ E : ℝ) - finrank ℝ E / r.toReal)) *
@@ -286,9 +304,9 @@ theorem eLpNorm_fourier_comp_inv_smul (g : E → F) {R : ℝ} (hR : 0 < R) (r : 
   congr 1
   simp [Real.rpow_sub hR, abs_of_pos hR, Real.inv_rpow hR.le, div_eq_mul_inv]
 
-/-- **Fourier bounds are dilation invariant.** For conjugate exponents `p` and `q`, the bound
-`‖𝓕 g‖_q ≤ A ‖g‖_p` passes to the dilations `g (R⁻¹ • ·)`, `R > 0`: both sides are multiplied by
-`R ^ (n / p)`, where `n` is the dimension. -/
+/-- *Fourier bounds are dilation invariant.* For conjugate exponents {lean}`p` and {lean}`q`, the
+bound $`\|\mathcal{F} g\|_q \le A \|g\|_p` passes to the dilations $`g (R^{-1} \cdot \cdot)`,
+$`R > 0`: both sides are multiplied by $`R^{n / p}`, where $`n` is the dimension. -/
 theorem eLpNorm_fourier_comp_inv_smul_le {p q : ℝ≥0∞} [p.HolderConjugate q] {A : ℝ≥0∞}
     {g : E → F} {R : ℝ} (hR : 0 < R) (hg : eLpNorm (𝓕 g) q volume ≤ A * eLpNorm g p volume) :
     eLpNorm (𝓕 fun x ↦ g (R⁻¹ • x)) q volume ≤ A * eLpNorm (fun x ↦ g (R⁻¹ • x)) p volume := by
@@ -306,9 +324,9 @@ theorem eLpNorm_fourier_comp_inv_smul_le {p q : ℝ≥0∞} [p.HolderConjugate q
     abs_of_pos hR, hexp, mul_left_comm]
   exact mul_le_mul_right hg _
 
-/-- **Dilating a function rescales the `Lʳ` norm of its inverse Fourier transform:** for `R > 0`,
-the inverse Fourier transform of `ξ ↦ g (R⁻¹ • ξ)` has `Lʳ` norm `R ^ (n - n / r)` times that of
-`𝓕⁻ g`, where `n` is the dimension. -/
+/-- *Dilating a function rescales the $`L^r` norm of its inverse Fourier transform:* for $`R > 0`,
+the inverse Fourier transform of $`\xi \mapsto g (R^{-1} \cdot \xi)` has $`L^r` norm
+$`R^{n - n / r}` times that of $`\mathcal{F}^- g`, where $`n` is the dimension. -/
 theorem eLpNorm_fourierInv_comp_inv_smul (g : E → F) {R : ℝ} (hR : 0 < R) (r : ℝ≥0∞) :
     eLpNorm (𝓕⁻ fun ξ ↦ g (R⁻¹ • ξ)) r volume =
       ENNReal.ofReal (R ^ ((finrank ℝ E : ℝ) - finrank ℝ E / r.toReal)) *
@@ -318,8 +336,8 @@ theorem eLpNorm_fourierInv_comp_inv_smul (g : E → F) {R : ℝ} (hR : 0 < R) (r
 
 /-! ### Translation -/
 
-/-- **Fourier transform of a translate**: translation becomes modulation,
-`𝓕 (f (· - a)) ξ = 𝐞 (-⟪a, ξ⟫) • 𝓕 f ξ`. -/
+/-- *Fourier transform of a translate*: translation becomes modulation,
+{lean}`𝓕 (fun x ↦ f (x - a)) ξ = 𝐞 (-⟪a, ξ⟫) • 𝓕 f ξ`. -/
 theorem fourier_comp_sub_const (f : E → F) (a ξ : E) :
     𝓕 (fun x ↦ f (x - a)) ξ = 𝐞 (-⟪a, ξ⟫) • 𝓕 f ξ := by
   -- On functions, `𝓕` is the Fourier integral for the pairing `innerₗ E`.
@@ -328,14 +346,14 @@ theorem fourier_comp_sub_const (f : E → F) (a ξ : E) :
     innerₗ_apply_apply] at h
   exact h
 
-/-- **Inverse Fourier transform of a translate**: translation becomes modulation,
-`𝓕⁻ (f (· - a)) x = 𝐞 ⟪a, x⟫ • 𝓕⁻ f x`. -/
+/-- *Inverse Fourier transform of a translate*: translation becomes modulation,
+{lean}`𝓕⁻ (fun ξ ↦ f (ξ - a)) x = 𝐞 ⟪a, x⟫ • 𝓕⁻ f x`. -/
 theorem fourierInv_comp_sub_const (f : E → F) (a x : E) :
     𝓕⁻ (fun ξ ↦ f (ξ - a)) x = 𝐞 ⟪a, x⟫ • 𝓕⁻ f x := by
   rw [Real.fourierInv_eq_fourier_neg, Real.fourierInv_eq_fourier_neg, fourier_comp_sub_const,
     inner_neg_right, neg_neg]
 
-/-- Translating frequency data preserves every inverse Fourier `Lᵖ` seminorm, since the
+/-- Translating frequency data preserves every inverse Fourier $`L^p` seminorm, since the
 inverse transform is multiplied by a character of modulus one. -/
 theorem eLpNorm_fourierInv_comp_sub_const (f : E → F) (a : E) (p : ℝ≥0∞) :
     eLpNorm (𝓕⁻ fun ξ ↦ f (ξ - a)) p volume = eLpNorm (𝓕⁻ f) p volume := by
@@ -350,7 +368,7 @@ theorem eLpNorm_fourierInv_comp_sub_const (f : E → F) (a : E) (p : ℝ≥0∞)
       Real.fourierInv_eq_zero_of_not_integrable hfa]
 
 /-- An invertible affine change of frequency coordinates preserves membership of the inverse
-Fourier transform in `Lᵖ`, including finite-measure support at exponent zero. No integrability
+Fourier transform in $`L^p`, including finite-measure support at exponent zero. No integrability
 of the frequency datum is required. -/
 theorem _root_.MeasureTheory.MemLp.fourierInv_comp_affine {f : E → F} {p : ℝ≥0∞}
     (hf : MemLp (𝓕⁻ f) p volume) (A : E ≃L[ℝ] E) (b : E) :
@@ -367,8 +385,8 @@ theorem _root_.MeasureTheory.MemLp.fourierInv_comp_affine {f : E → F} {p : ℝ
     A.fourierInv_comp_eq_smul_comp_adjointEquiv]
   exact (ht.comp_continuousLinearEquiv A.symm.adjointEquiv).const_smul _
 
-/-- Translating and dilating frequency data by `ξ ↦ R⁻¹ • (ξ - a)`, for `R > 0`,
-multiplies the `Lʳ` norm of its inverse Fourier transform by `R ^ (n - n / r)`, where `n` is
+/-- Translating and dilating frequency data by $`\xi \mapsto R^{-1} \cdot (\xi - a)`, for $`R > 0`,
+multiplies the $`L^r` norm of its inverse Fourier transform by $`R^{n - n / r}`, where $`n` is
 the dimension. -/
 theorem eLpNorm_fourierInv_comp_inv_smul_sub (g : E → F) (a : E)
     {R : ℝ} (hR : 0 < R) (r : ℝ≥0∞) :
@@ -386,13 +404,13 @@ theorem eLpNorm_fourierInv_comp_inv_smul_sub (g : E → F) (a : E)
     hc.aestronglyMeasurable (ae_of_all _ fun z ↦ Circle.norm_smul _ _)).trans
     (eLpNorm_fourierInv_comp_inv_smul g hR r)
 
-/-- Translating a function does not change the `L¹` norm of its inverse Fourier transform:
-`∫ ‖𝓕⁻ (f (· - a))‖ = ∫ ‖𝓕⁻ f‖`. -/
+/-- Translating a function does not change the $`L^1` norm of its inverse Fourier transform:
+$`\int \|\mathcal{F}^-(f(\cdot - a))\| = \int \|\mathcal{F}^- f\|`. -/
 theorem integral_norm_fourierInv_comp_sub_const (f : E → F) (a : E) :
     ∫ y, ‖𝓕⁻ (fun ξ ↦ f (ξ - a)) y‖ = ∫ y, ‖𝓕⁻ f y‖ := by
   simp_rw [fourierInv_comp_sub_const, Circle.norm_smul]
 
-/-- **Frequencies of a translate**: translating a function does not change the support of its
+/-- *Frequencies of a translate*: translating a function does not change the support of its
 Fourier transform. -/
 theorem support_fourier_comp_sub_const (f : E → F) (a : E) :
     Function.support (𝓕 (fun x ↦ f (x - a))) = Function.support (𝓕 f) := by
@@ -402,35 +420,36 @@ theorem support_fourier_comp_sub_const (f : E → F) (a : E) :
 
 /-! ### Translation in frequency -/
 
-/-- **Modulation**: multiplying by the character `𝐞 ⟪·, c⟫` translates the Fourier transform,
-`𝓕 (𝐞 ⟪·, c⟫ • f) ζ = 𝓕 f (ζ - c)`. -/
+/-- *Modulation*: multiplying by the character $`\mathbf{e}(\langle \cdot, c \rangle)` translates
+the Fourier transform, {lean}`𝓕 (fun y ↦ 𝐞 ⟪y, c⟫ • f y) ζ = 𝓕 f (ζ - c)`. -/
 theorem fourier_fourierChar_smul (f : E → F) (c ζ : E) :
     𝓕 (fun y ↦ 𝐞 ⟪y, c⟫ • f y) ζ = 𝓕 f (ζ - c) :=
   -- On functions, `𝓕` is the Fourier integral for the pairing `innerₗ E`.
   congrFun (VectorFourier.fourierIntegral_char_smul 𝐞 volume (innerₗ E) f c) ζ
 
-/-- **Modulation and the inverse transform**: multiplying a function by the character `𝐞 ⟪·, c⟫`
-translates its inverse Fourier transform by `-c`, `𝓕⁻ (𝐞 ⟪·, c⟫ • f) x = 𝓕⁻ f (x + c)`. -/
+/-- *Modulation and the inverse transform*: multiplying a function by the character
+$`\mathbf{e}(\langle \cdot, c \rangle)` translates its inverse Fourier transform by $`-c`,
+{lean}`𝓕⁻ (fun ξ ↦ 𝐞 ⟪ξ, c⟫ • f ξ) x = 𝓕⁻ f (x + c)`. -/
 theorem fourierInv_fourierChar_smul (f : E → F) (c x : E) :
     𝓕⁻ (fun ξ ↦ 𝐞 ⟪ξ, c⟫ • f ξ) x = 𝓕⁻ f (x + c) := by
   rw [Real.fourierInv_eq_fourier_neg, fourier_fourierChar_smul, Real.fourierInv_eq_fourier_neg,
     neg_add']
 
 /-- The Fourier transform of a scalar function times a constant vector:
-`𝓕 (f · • v) w = 𝓕 f w • v`. -/
+{lean}`𝓕 (f · • v) w = 𝓕 f w • v`. -/
 theorem fourier_smul_const [CompleteSpace F] (f : E → ℂ) (v : F) (w : E) :
     𝓕 (fun z ↦ f z • v) w = 𝓕 f w • v := by
   simp only [Real.fourier_eq, ← smul_assoc]
   exact integral_smul_const _ v
 
 /-- The inverse Fourier transform of a scalar function times a constant vector:
-`𝓕⁻ (f · • v) x = 𝓕⁻ f x • v`. -/
+{lean}`𝓕⁻ (f · • v) x = 𝓕⁻ f x • v`. -/
 theorem fourierInv_smul_const [CompleteSpace F] (f : E → ℂ) (v : F) (x : E) :
     𝓕⁻ (fun ξ ↦ f ξ • v) x = 𝓕⁻ f x • v := by
   simpa only [Real.fourierInv_eq_fourier_neg] using fourier_smul_const f v (-x)
 
-/-- The Fourier transform of a finite sum `∑ i ∈ s, f i · • v i` of integrable scalar functions
-times constant vectors: `𝓕 (∑ i ∈ s, f i · • v i) w = ∑ i ∈ s, 𝓕 (f i) w • v i`. -/
+/-- The Fourier transform of a finite sum {lean}`fun z ↦ ∑ i ∈ s, f i z • v i` of integrable scalar
+functions times constant vectors: {lean}`𝓕 (∑ i ∈ s, f i · • v i) w = ∑ i ∈ s, 𝓕 (f i) w • v i`. -/
 theorem fourier_sum_smul_const [CompleteSpace F] {ι : Type*} (s : Finset ι) {f : ι → E → ℂ}
     (hf : ∀ i ∈ s, Integrable (f i)) (v : ι → F) (w : E) :
     𝓕 (fun z ↦ ∑ i ∈ s, f i z • v i) w = ∑ i ∈ s, 𝓕 (f i) w • v i := by
@@ -440,8 +459,8 @@ theorem fourier_sum_smul_const [CompleteSpace F] {ι : Type*} (s : Finset ι) {f
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [← Real.fourier_eq, fourier_smul_const, Real.fourier_eq]
 
-/-- Modulating the reflected and rescaled kernel `x ↦ f (t - c • x)` shifts the frequency
-before the change of scale. The formula also holds at zero scale by `fourier_comp_smul`. -/
+/-- Modulating the reflected and rescaled kernel $`x \mapsto f (t - c \cdot x)` shifts the frequency
+before the change of scale. The formula also holds at zero scale by {name}`fourier_comp_smul`. -/
 theorem fourier_fourierChar_smul_comp_const_sub_smul (f : E → F) (c : ℝ) (t a y : E) :
     𝓕 (fun x ↦ 𝐞 ⟪x, a⟫ • f (t - c • x)) y =
       |c ^ finrank ℝ E|⁻¹ • 𝐞 ⟪t, c⁻¹ • (a - y)⟫ • 𝓕 f (c⁻¹ • (a - y)) := by
@@ -468,8 +487,8 @@ theorem _root_.Real.star_fourierInv_apply [StarAddMonoid F] [ContinuousStar F]
   simp [Circle.smul_def, star_smul]
 
 open ComplexConjugate in
-/-- **The Fourier transform of a conjugate.** Conjugating the Fourier integral of `v` gives the
-Fourier integral of `ξ ↦ conj (v (-ξ))`. -/
+/-- *The Fourier transform of a conjugate.* Conjugating the Fourier integral of {lean}`v` gives the
+Fourier integral of {lean}`fun ξ ↦ conj (v (-ξ))`. -/
 theorem _root_.Real.conj_fourier_apply (v : E → ℂ) (x : E) :
     conj (𝓕 v x) = 𝓕 (fun ξ ↦ conj (v (-ξ))) x := by
   rw [Real.fourier_eq', Real.fourier_eq', ← integral_conj, ← integral_neg_eq_self]
@@ -478,8 +497,8 @@ theorem _root_.Real.conj_fourier_apply (v : E → ℂ) (x : E) :
   simp [← Complex.exp_conj, inner_neg_left, map_ofNat]
 
 open ComplexConjugate in
-/-- **The Fourier transform of a conjugate.** The Fourier integral of the conjugate `star v` at
-`x` is the conjugate of the Fourier integral of `v` at `-x`. -/
+/-- *The Fourier transform of a conjugate.* The Fourier integral of the conjugate {lean}`star v` at
+{lean}`x` is the conjugate of the Fourier integral of {lean}`v` at $`-x`. -/
 theorem _root_.Real.fourier_star_apply (v : E → ℂ) (x : E) : 𝓕 (star v) x = conj (𝓕 v (-x)) := by
   have h : (fun ξ ↦ (fun η ↦ conj (v (-η))) (-ξ)) = star v := by
     ext ξ
@@ -488,7 +507,8 @@ theorem _root_.Real.fourier_star_apply (v : E → ℂ) (x : E) : 𝓕 (star v) x
     Real.fourierInv_eq_fourier_comp_neg, h]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The exponential `exp(i ⟪y, ξ⟫)` is the Fourier character `𝐞 ⟪y, ξ / 2π⟫`. -/
+/-- The exponential $`\exp(i \langle y, \xi \rangle)` is the Fourier character
+$`\mathbf{e}(\langle y, \xi / 2\pi \rangle)`. -/
 theorem exp_inner_mul_I_eq_fourierChar (y ξ : E) :
     Complex.exp (⟪y, ξ⟫ * Complex.I) = 𝐞 ⟪y, (2 * π)⁻¹ • ξ⟫ := by
   rw [Real.fourierChar_apply, inner_smul_right]
@@ -510,7 +530,7 @@ variable {𝕜 : Type*} [CommRing 𝕜] {V W U : Type*} [AddCommGroup V] [Module
   [MeasurableSpace V] [AddCommGroup W] [Module 𝕜 W] [AddCommGroup U] [Module 𝕜 U]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Rescaling the measure by `c` rescales the transform by `c`. -/
+/-- Rescaling the measure by {lean}`c` rescales the transform by {lean}`c`. -/
 theorem fourierIntegral_smul_measure (e : AddChar 𝕜 Circle) (μ : Measure V)
     (L : V →ₗ[𝕜] W →ₗ[𝕜] 𝕜) (c : ℝ≥0) (f : V → E) :
     fourierIntegral e ((c : ℝ≥0∞) • μ) L f = (c : ℂ) • fourierIntegral e μ L f := by
@@ -518,7 +538,7 @@ theorem fourierIntegral_smul_measure (e : AddChar 𝕜 Circle) (μ : Measure V)
   rw [Pi.smul_apply, fourierIntegral, integral_smul_measure, ENNReal.coe_toReal, fourierIntegral,
     ← Complex.coe_smul]
 
-/-- **Rescaling the measures by `c` multiplies the double transform by `c ^ 2`.** -/
+/-- *Rescaling the measures by {lean}`c` multiplies the double transform by $`c^2`.* -/
 theorem fourierIntegral_fourierIntegral_smul_measure [MeasurableSpace W] (e : AddChar 𝕜 Circle)
     (μ : Measure V) (ν : Measure W) (L : V →ₗ[𝕜] W →ₗ[𝕜] 𝕜) (L' : W →ₗ[𝕜] U →ₗ[𝕜] 𝕜)
     (c : ℝ≥0) (f : V → E) :
@@ -527,8 +547,8 @@ theorem fourierIntegral_fourierIntegral_smul_measure [MeasurableSpace W] (e : Ad
   rw [fourierIntegral_smul_measure, fourierIntegral_smul_measure, fourierIntegral_const_smul,
     smul_smul, sq]
 
-/-- For `c ≠ 0`, the transform for `c • μ` is integrable for `c • ν` exactly when the transform
-for `μ` is integrable for `ν`. -/
+/-- For $`c \ne 0`, the transform for $`c \cdot \mu` is integrable for $`c \cdot \nu` exactly when
+the transform for {lean}`μ` is integrable for {lean}`ν`. -/
 theorem integrable_fourierIntegral_smul_measure_iff [MeasurableSpace W] (e : AddChar 𝕜 Circle)
     (μ : Measure V) (ν : Measure W) (L : V →ₗ[𝕜] W →ₗ[𝕜] 𝕜) {c : ℝ≥0} (hc : c ≠ 0) (f : V → E) :
     Integrable (fourierIntegral e ((c : ℝ≥0∞) • μ) L f) ((c : ℝ≥0∞) • ν) ↔
@@ -536,9 +556,9 @@ theorem integrable_fourierIntegral_smul_measure_iff [MeasurableSpace W] (e : Add
   rw [fourierIntegral_smul_measure, integrable_smul_measure (by simpa using hc) ENNReal.coe_ne_top,
     integrable_smul_iff (by exact_mod_cast hc)]
 
-/-- Precomposing by a measurable embedding `g` with `μ.map g = c • μ` multiplies the
-Fourier integral by `c.toReal` and changes frequency from `y` to `z` if `L (g x) z = L x y`
-for all `x`. No integrability assumption is needed. -/
+/-- Precomposing by a measurable embedding {lean}`g` with {lean}`μ.map g = c • μ` multiplies the
+Fourier integral by {lean}`c.toReal` and changes frequency from {lean}`y` to {lean}`z` if
+$`L(g(x), z) = L(x, y)` for all $`x`. No integrability assumption is needed. -/
 theorem fourierIntegral_comp_of_map_eq_smul (e : AddChar 𝕜 Circle) (μ : Measure V)
     (L : V →ₗ[𝕜] W →ₗ[𝕜] 𝕜) (f : V → E) {g : V → V} (hg : MeasurableEmbedding g)
     {c : ℝ≥0∞} (hμ : μ.map g = c • μ) {y z : W} (hL : ∀ x, L (g x) z = L x y) :
@@ -548,15 +568,15 @@ theorem fourierIntegral_comp_of_map_eq_smul (e : AddChar 𝕜 Circle) (μ : Meas
   simp only [Function.comp_apply, hL]
 
 omit [MeasurableSpace V] in
-/-- The transposed pairing of `(x, y) ↦ L (A x) y` evaluates the transform for `L.flip` at
-`A z`. -/
+/-- The transposed pairing of $`(x, y) \mapsto L(A(x), y)` evaluates the transform for
+{lean}`L.flip` at {lean}`A z`. -/
 theorem fourierIntegral_flip_comp [MeasurableSpace W] (e : AddChar 𝕜 Circle) (ν : Measure W)
     (L : V →ₗ[𝕜] W →ₗ[𝕜] 𝕜) (A : U →ₗ[𝕜] V) (g : W → E) (z : U) :
     fourierIntegral e ν (L ∘ₗ A).flip g z = fourierIntegral e ν L.flip g (A z) := by
   simp [fourierIntegral]
 
-/-- If `L (τ x) y = L y x`, the transform for `L` at `z` is the transform for `L.flip` at
-`τ z`. -/
+/-- If $`L(\tau(x), y) = L(y, x)`, the transform for {lean}`L` at {lean}`z` is the transform for
+{lean}`L.flip` at {lean}`τ z`. -/
 theorem fourierIntegral_eq_fourierIntegral_flip (e : AddChar 𝕜 Circle) (μ : Measure V)
     {L : V →ₗ[𝕜] V →ₗ[𝕜] 𝕜} {τ : V → V} (hτ : ∀ x y, L (τ x) y = L y x) (g : V → E) (z : V) :
     fourierIntegral e μ L g z = fourierIntegral e μ L.flip g (τ z) := by
@@ -568,9 +588,9 @@ variable {V W E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimen
   [MeasurableSpace V] [BorelSpace V] [AddCommGroup W] [Module ℝ W] [NormedAddCommGroup E]
   [NormedSpace ℂ E]
 
-/-- **Changing the pairing.** For a linear automorphism `A` of a finite-dimensional real vector
-space and an additive Haar measure, the transform for the pairing `(x, y) ↦ L (A x) y` is
-`|det A|⁻¹` times the transform of `f ∘ A⁻¹` for `L`. -/
+/-- *Changing the pairing.* For a linear automorphism {lean}`A` of a finite-dimensional real vector
+space and an additive Haar measure, the transform for the pairing $`(x, y) \mapsto L(A(x), y)` is
+$`|\det A|^{-1}` times the transform of $`f \circ A^{-1}` for {lean}`L`. -/
 theorem fourierIntegral_comp_linearEquiv (e : AddChar ℝ Circle) (μ : Measure V)
     [μ.IsAddHaarMeasure] (L : V →ₗ[ℝ] W →ₗ[ℝ] ℝ) (A : V ≃ₗ[ℝ] V) (f : V → E) :
     fourierIntegral e μ (L ∘ₗ (A : V →ₗ[ℝ] V)) f =

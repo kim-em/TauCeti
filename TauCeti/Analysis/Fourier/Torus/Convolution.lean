@@ -11,34 +11,39 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.Uniqueness
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution with trigonometric polynomials on the torus
 
-On the unit torus `UnitAddTorus d = (ℝ / ℤ)^d` with its volume, the product of the Haar
-probability measures of the circle factors, convolving with a monomial picks out one Fourier
-coefficient,
+On the unit torus $`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` with its volume,
+the product of the Haar probability measures of the circle factors, convolving with a monomial picks
+out one Fourier coefficient,
 
-`(mFourier n ⋆ f) x = ∫ mFourier n t • f (x - t) dt = mFourier n x • mFourierCoeff f n`,
+$`(\operatorname{mFourier}(n) \star f)(x) = \int \operatorname{mFourier}(n, t) \bullet f(x - t)\, dt = \operatorname{mFourier}(n, x) \bullet \operatorname{mFourierCoeff}(f, n)`,
 
-because `mFourier n (x - t) = mFourier n x * mFourier (-n) t` and the volume is invariant under
-`t ↦ x - t`. So convolution with a trigonometric polynomial `∑ n ∈ s, c n * mFourier n` is the
-Fourier multiplier whose symbol equals `c` on `s` and zero off `s`. By uniqueness of Fourier
-coefficients, an integrable `g` with `ĝ = c • f̂` on `s` and `ĝ = 0` off `s` is almost everywhere
-this convolution of `f`. This is how kernels of de la Vallée Poussin type reproduce functions whose
+because
+$`\operatorname{mFourier}(n, x - t) = \operatorname{mFourier}(n, x) \cdot \operatorname{mFourier}(-n, t)`
+and the volume is invariant under $`t \mapsto x - t`. So convolution with a trigonometric polynomial
+$`\sum_{n \in s} c(n) \cdot \operatorname{mFourier}(n)` is the Fourier multiplier whose symbol
+equals $`c` on $`s` and zero off $`s`. By uniqueness of Fourier coefficients, an integrable $`g`
+with $`\hat{g} = c \bullet \hat{f}` on $`s` and {forward_lean}`ĝ = 0` off $`s` is almost everywhere
+this convolution of $`f`. This is how kernels of de la Vallée Poussin type reproduce functions whose
 spectrum lies where their symbol equals one.
 
 ## Main declarations
 
-* `UnitAddTorus.convolution_mFourier_apply`: convolution with a monomial.
-* `MeasureTheory.Integrable.convolution_sum_mul_mFourier_apply`: convolution with a trigonometric
-  polynomial.
-* `MeasureTheory.Integrable.convolution_sum_mFourier_smul_apply`: convolution of an integrable
-  kernel with a trigonometric polynomial.
-* `MeasureTheory.Integrable.ae_eq_convolution_of_mFourierCoeff_eq_smul`: a function whose Fourier
-  coefficients are those of `f` multiplied by `c` on a finite set `s` and vanish off `s` agrees
-  almost everywhere with the convolution of `f` with the trigonometric polynomial
-  `∑ n ∈ s, c n * mFourier n`.
+* {forward}`UnitAddTorus.convolution_mFourier_apply`: convolution with a monomial.
+* {forward}`MeasureTheory.Integrable.convolution_sum_mul_mFourier_apply`: convolution with a
+  trigonometric polynomial.
+* {forward}`MeasureTheory.Integrable.convolution_sum_mFourier_smul_apply`: convolution of an
+  integrable kernel with a trigonometric polynomial.
+* {forward}`MeasureTheory.Integrable.ae_eq_convolution_of_mFourierCoeff_eq_smul`: a function whose
+  Fourier coefficients are those of $`f` multiplied by $`c` on a finite set $`s` and vanish off $`s`
+  agrees almost everywhere with the convolution of $`f` with the trigonometric polynomial
+  $`\sum_{n \in s} c(n) \cdot \operatorname{mFourier}(n)`.
 -/
 
 public section
@@ -52,8 +57,9 @@ open TauCeti.UnitAddTorus
 
 variable {d : Type*} [Fintype d] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- **Convolution with a Fourier monomial** picks out one Fourier coefficient:
-`(mFourier n ⋆ f) x = mFourier n x • mFourierCoeff f n`. -/
+/-- *Convolution with a Fourier monomial* picks out one Fourier coefficient:
+$`(\operatorname{mFourier}(n) \star f)(x) = \operatorname{mFourier}(n, x) \bullet \operatorname{mFourierCoeff}(f, n)`.
+-/
 theorem convolution_mFourier_apply (n : d → ℤ) (f : UnitAddTorus d → E) (x : UnitAddTorus d) :
     (⇑(mFourier n) ⋆[ContinuousLinearMap.lsmul ℂ ℂ, volume] f) x =
       mFourier n x • mFourierCoeff f n := by
@@ -71,9 +77,10 @@ open UnitAddTorus TauCeti.UnitAddTorus
 variable {d : Type*} [Fintype d] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {f g : UnitAddTorus d → E}
 
-/-- **Convolution with a trigonometric polynomial** is the Fourier multiplier whose symbol is its
-coefficient `c n` at each `n ∈ s` and zero off `s`: for integrable `f`,
-`((∑ n ∈ s, c n * mFourier n) ⋆ f) x = ∑ n ∈ s, c n • mFourier n x • mFourierCoeff f n`. -/
+/-- *Convolution with a trigonometric polynomial* is the Fourier multiplier whose symbol is its
+coefficient $`c(n)` at each $`n \in s` and zero off {lean}`s`: for integrable {lean}`f`,
+$`\left(\left(\sum_{n \in s} c(n) \cdot \operatorname{mFourier}(n)\right) \star f\right)(x) = \sum_{n \in s} c(n) \bullet \operatorname{mFourier}(n, x) \bullet \operatorname{mFourierCoeff}(f, n)`.
+-/
 theorem Integrable.convolution_sum_mul_mFourier_apply (hf : Integrable f) (s : Finset (d → ℤ))
     (c : (d → ℤ) → ℂ) (x : UnitAddTorus d) :
     ((fun t ↦ ∑ n ∈ s, c n * mFourier n t) ⋆[ContinuousLinearMap.lsmul ℂ ℂ, volume] f) x =
@@ -90,9 +97,11 @@ theorem Integrable.convolution_sum_mul_mFourier_apply (hf : Integrable f) (s : F
 
 variable [CompleteSpace E]
 
-/-- **Convolution of an integrable kernel with a trigonometric polynomial** multiplies the
-coefficients of the polynomial by those of the kernel: for integrable `K : 𝕋ᵈ → ℂ`,
-`(K ⋆ ∑ n ∈ s, mFourier n • a n) x = ∑ n ∈ s, (K̂(n) * mFourier n x) • a n`. -/
+/-- *Convolution of an integrable kernel with a trigonometric polynomial* multiplies the
+coefficients of the polynomial by those of the kernel: for integrable
+$`K : \mathbb{T}^d \to \mathbb{C}`,
+$`\left(K \star \sum_{n \in s} \operatorname{mFourier}(n) \bullet a(n)\right)(x) = \sum_{n \in s} \left(\hat{K}(n) \cdot \operatorname{mFourier}(n, x)\right) \bullet a(n)`.
+-/
 theorem Integrable.convolution_sum_mFourier_smul_apply {K : UnitAddTorus d → ℂ}
     (hK : Integrable K) (s : Finset (d → ℤ)) (a : (d → ℤ) → E) (x : UnitAddTorus d) :
     (K ⋆[ContinuousLinearMap.lsmul ℂ ℂ, volume] fun y ↦ ∑ n ∈ s, mFourier n y • a n) x =
@@ -109,10 +118,11 @@ theorem Integrable.convolution_sum_mFourier_smul_apply {K : UnitAddTorus d → �
   rw [← integral_mul_const]
   exact integral_congr_ae (ae_of_all _ fun t ↦ by ring)
 
-/-- **Fourier multipliers with finitely supported symbols are convolutions.** If `f` and `g` are
-integrable on the torus, the Fourier coefficients of `g` vanish outside a finite set `s` and
-`ĝ(n) = c n • f̂(n)` on `s`, then `g` is almost everywhere the convolution of `f` with the
-trigonometric polynomial `∑ n ∈ s, c n * mFourier n`. -/
+/-- *Fourier multipliers with finitely supported symbols are convolutions.* If {lean}`f` and
+{lean}`g` are integrable on the torus, the Fourier coefficients of {lean}`g` vanish outside a finite
+set {lean}`s` and $`\hat{g}(n) = c(n) \bullet \hat{f}(n)` on {lean}`s`, then {lean}`g` is almost
+everywhere the convolution of {lean}`f` with the trigonometric polynomial
+$`\sum_{n \in s} c(n) \cdot \operatorname{mFourier}(n)`. -/
 theorem Integrable.ae_eq_convolution_of_mFourierCoeff_eq_smul (hg : Integrable g)
     (hf : Integrable f) {s : Finset (d → ℤ)} {c : (d → ℤ) → ℂ}
     (hgs : ∀ n ∉ s, mFourierCoeff g n = 0)

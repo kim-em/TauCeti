@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Fourier.Haar.BlockShift
 import TauCeti.Probability.IndependentSeries.PartialSum
 import TauCeti.Probability.Martingale.Difference.Series
 
+set_option doc.verso true
+
 /-!
 # Finite Petermichl Haar shifts
 
-The Petermichl shift sends the unnormalized Haar function `hₙ` to
-`h₂ₙ - h₂ₙ₊₁`. Its finite randomized sums have exactly the randomized seminorm of the
+The Petermichl shift sends the unnormalized Haar function $`h_n` to
+$`h_{2n} - h_{2n+1}`. Its finite randomized sums have exactly the randomized seminorm of the
 original Haar sums: at each spatial point each summand changes only by a real sign.
 
 All randomizations use independent real signs, including for complex Banach fibres
@@ -23,7 +25,7 @@ sampled dyadic filtration.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1 (Petermichl's shift and its randomized bound).
 -/
 
@@ -34,13 +36,13 @@ open scoped ENNReal NNReal unitInterval
 
 namespace TauCeti.unitInterval
 
-/-- The dyadic filtration sampled at `2 * (N + 1)`, revealing the children needed
-for the first `N` Petermichl terms. -/
+/-- The dyadic filtration sampled at $`2 \cdot (N + 1)`, revealing the children needed
+for the first $`N` Petermichl terms. -/
 def petermichlFiltration : Filtration ℕ (inferInstance : MeasurableSpace I) :=
   dyadicFiltration.comp (τ := fun n : ℕ ↦ 2 * (n + 1))
     ((monotone_id.add_const 1).const_mul (by norm_num : (0 : ℕ) ≤ 2))
 
-/-- The Petermichl filtration at time `N` is the dyadic filtration at `2 * (N + 1)`. -/
+/-- The Petermichl filtration at time {lean}`N` is the dyadic filtration at $`2 \cdot (N + 1)`. -/
 @[simp]
 theorem petermichlFiltration_apply (N : ℕ) :
     petermichlFiltration N = dyadicFiltration (2 * (N + 1)) := by
@@ -50,8 +52,8 @@ section
 
 variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
 
-/-- The first `N` Petermichl terms, with `c n` the coefficient of the parent Haar
-function numbered `n + 1`. The constant Haar function has no shifted term. -/
+/-- The first $`N` Petermichl terms, with {lean}`c` giving at $`n` the coefficient of the parent
+Haar function numbered $`n + 1`. The constant Haar function has no shifted term. -/
 def petermichlPartialSum (c : ℕ → E) : ℕ → I → E :=
   Probability.partialSum fun n x ↦
     (haarFun (2 * (n + 1)) x - haarFun (2 * (n + 1) + 1) x) • c n
@@ -132,7 +134,7 @@ theorem rademacherELpNorm_haarFun_two_mul_sub_haarFun_two_mul_add_one_smul
 variable [CompleteSpace E]
 
 /-- Ordered Petermichl sums with arbitrary Banach-valued coefficients form a martingale.
-At time `N`, all children of the first `N` parent Haar functions have been revealed. -/
+At time $`N`, all children of the first $`N` parent Haar functions have been revealed. -/
 theorem martingale_petermichlPartialSum (c : ℕ → E) :
     Martingale (petermichlPartialSum c) petermichlFiltration volume := by
   have hd (n : ℕ) : LpDifferences volume petermichlFiltration 1

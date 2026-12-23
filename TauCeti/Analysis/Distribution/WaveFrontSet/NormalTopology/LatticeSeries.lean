@@ -20,64 +20,71 @@ import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.LocallyConvex.DominatedSeries
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.Normed.Module.Seminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice series of localized Fourier transforms in the normal topology
 
-Let `T` be a distribution on an open set `W` of a finite-dimensional real inner product space
-`F`, with wave front set in a cone `Γ`, let `χ` be a cutoff on `W`, `L` a full lattice of `F`,
-and `B : F →L[ℝ] E` a linear map to a second such space. Pulling a distribution back along a
-linear map with transpose `B` turns its localized Fourier transforms into lattice series
+Let $`T` be a distribution on an open set $`W` of a finite-dimensional real inner product space
+$`F`, with wave front set in a cone $`\Gamma`, let $`\chi` be a cutoff on $`W`, $`L` a full lattice
+of $`F`, and $`B \colon F \to E` a continuous $`\mathbb{R}`-linear map to a second such space.
+Pulling a distribution back along a linear map with transpose $`B` turns its localized
+Fourier transforms into lattice series
 
-`∑ m : L^∨, (covolume L)⁻¹ 𝓕 φ (ξ + B m) T (χ e_(-m))`,
+$`\sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(\xi + B m) T(\chi e_{-m})`,
 
-for a cutoff `φ` on an open set `U` of `E` and a frequency `ξ ∈ E`. This happens for the
-restriction to `E × {0}`, where `B` is the projection `(ξ, η) ↦ ξ`
-(`Distribution.localFourier_pullbackInl_eq_tsum`), and for the pullback along a surjective linear
-map, where `B` is its transpose (`Distribution.localFourier_compCLMOfSubmersion_linear_eq_tsum`).
-This
-file proves the estimates on these series which make both pullbacks continuous for the normal
-topologies of Hörmander's spaces `𝓓'_Γ`.
+for a cutoff $`\varphi` on an open set $`U` of $`E` and a frequency $`\xi \in E`. This happens for
+the restriction to $`E \times \{0\}`, where $`B` is the projection $`(\xi, \eta) \mapsto \xi`
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Pullback.Basic")}`Distribution.localFourier_pullbackInl_eq_tsum`),
+and for the pullback along a surjective linear map, where $`B` is its transpose
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Submersion")}`Distribution.localFourier_compCLMOfSubmersion_linear_eq_tsum`).
+This file proves the estimates on these series which make both pullbacks continuous for the normal
+topologies of Hörmander's spaces $`\mathcal{D}'_{\Gamma}`.
 
-Let `V` be a closed cone of `E` and `ε > 0` such that no point of `Γ` lies over the support of
-`χ` in a direction of the closed cone
+Let $`V` be a closed cone of $`E` and $`\varepsilon > 0` such that no point of $`\Gamma` lies over
+the support of $`\chi` in a direction of the closed cone
 
-`A = {η | dist (B η, V) ≤ ε ‖η‖}`.
+$`A = \{\eta \mid \operatorname{dist}(B \eta, V) \le \varepsilon \|\eta\|\}`.
 
-Then, for `ξ ∈ V`, the series, weighted by `(1 + ‖ξ‖) ^ N`, is bounded by a continuous seminorm of
-`𝓓'_Γ(W)` (`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`),
-and so are the series at `ξ = 0` for cutoffs `φ` in a compact set when `V = {0}`
-(`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`).
+Then, for $`\xi \in V`, the series, weighted by $`(1 + \|\xi\|)^N`, is bounded by a continuous
+seminorm of $`\mathcal{D}'_{\Gamma}(W)`
+({forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`),
+and so are the series at $`\xi = 0` for cutoffs $`\varphi` in a compact set when $`V = \{0\}`
+({forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`).
 
 ## The estimates
 
-The terms with `-m ∈ A` are controlled by the seminorms `‖T‖_{χ,A,M}`. Off `A`, `‖ξ + B m‖` is
-comparable to `‖ξ‖ + ‖m‖` for `ξ ∈ V`, so the coefficients `𝓕 φ (ξ + B m)` decay rapidly in `ξ`
-and `m` jointly, and these terms sum to the pairing of `T` with a single test function: the Fourier
-series `∑ m, (covolume L)⁻¹ 𝓕 φ (ξ + B m) χ e_(-m)` restricted to these `m`, which converges in
-the smooth functions supported in `tsupport χ`. Weighted by `(1 + ‖ξ‖) ^ N`, these test functions
-depend continuously on `ξ ∈ V` and tend to zero at infinity, so together with `0` they form a
-compact set (`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`),
-on which `T` is bounded by a continuous seminorm of `𝓓'(W)`
-(`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le`). At `ξ = 0`, the same
-test functions depend continuously on `φ`.
+The terms with $`-m \in A` are controlled by the seminorms $`\|T\|_{\chi,A,M}`. Off $`A`,
+$`\|\xi + B m\|` is comparable to $`\|\xi\| + \|m\|` for $`\xi \in V`, so the coefficients
+$`\mathcal{F}\varphi(\xi + B m)` decay rapidly in $`\xi` and $`m` jointly, and these terms sum to
+the pairing of $`T` with a single test function: the Fourier series
+$`\sum_{m} \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(\xi + B m) \chi e_{-m}` restricted to
+these $`m`, which converges in the smooth functions supported in $`\operatorname{tsupport}(\chi)`.
+Weighted by $`(1 + \|\xi\|)^N`, these test functions depend continuously on $`\xi \in V` and tend to
+zero at infinity, so together with $`0` they form a compact set
+({name}`ContDiffMapSupportedIn.isCompact_insert_range_tsum_one_add_pow_mul_smul_modulate`), on which
+$`T` is bounded by a continuous seminorm of $`\mathcal{D}'(W)`
+({name}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_complexPairing_le`). At $`\xi = 0`,
+the same test functions depend continuously on $`\varphi`.
 
 ## Main results
 
-* `TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`: the
-  weighted lattice series for a fixed cutoff `φ` and `ξ ∈ V`.
-* `TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`: the lattice series at
-  `ξ = 0` for cutoffs `φ` in a compact set.
-* `TauCeti.WaveFrontSpace.exists_forall_mem_thickening_forall_notMem`: if `B η ∉ V` for the
-  covectors `(y, η) ∈ Γ` over a compact set `K`, no point of `Γ` lies over a neighbourhood of `K` in
-  a direction of the cone `A`.
-* `TauCeti.WaveFrontSpace.exists_cutoff_eqOn_one_forall_notMem`: a cutoff `χ` equal to one on `K`
-  with no point of `Γ` over its support in a direction of `A`.
+* {forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`:
+  the weighted lattice series for a fixed cutoff $`\varphi` and $`\xi \in V`.
+* {forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`: the lattice series at
+  $`\xi = 0` for cutoffs $`\varphi` in a compact set.
+* {forward}`TauCeti.WaveFrontSpace.exists_forall_mem_thickening_forall_notMem`: if
+  $`B \eta \notin V` for the covectors $`(y, \eta) \in \Gamma` over a compact set $`K`, no point of
+  $`\Gamma` lies over a neighbourhood of $`K` in a direction of the cone $`A`.
+* {forward}`TauCeti.WaveFrontSpace.exists_cutoff_eqOn_one_forall_notMem`: a cutoff $`\chi` equal to
+  one on $`K` with no point of $`\Gamma` over its support in a direction of $`A`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, Theorem 8.2.4 (the pullback and its sequential continuity on `𝓓'_Γ`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition, Springer,
+  1990, Theorem 8.2.4 (the pullback and its sequential continuity on $`\mathcal{D}'_{\Gamma}`).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
   (2016), arXiv:1409.7662v2, Theorem 6.3 (continuity of the pullback in the normal topology).
@@ -101,10 +108,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {U : Opens E} {W : Opens F} {Γ : Set (F × F)}
 
-/-! ### The cone `A` of the source seminorms -/
+/-! ### The cone $`A` of the source seminorms -/
 
-/-- The closed cone `A = {η | dist (B η, V) ≤ ε ‖η‖}` of the covectors whose image under `B` is
-within `ε ‖η‖` of `V`. -/
+/-- The closed cone $`A = \{\eta \mid \operatorname{dist}(B \eta, V) \le \varepsilon \|\eta\|\}` of
+the covectors whose image under {lean}`B` is within $`\varepsilon \|\eta\|` of {lean}`V`. -/
 private def bigCone (B : F →L[ℝ] E) (V : Set E) (ε : ℝ) : Set F :=
   {η | infDist (B η) V ≤ ε * ‖η‖}
 
@@ -123,8 +130,9 @@ private theorem smul_mem_bigCone (B : F →L[ℝ] E) {V : Set E}
     _ = ε * (t * ‖η‖) := by ring
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-/-- Off the cone `A`, the image under `B` of a covector stays away from `V`:
-`ε / (1 + ‖B‖ + ε) (‖ξ‖ + ‖η‖) ≤ ‖B η - ξ‖` for `ξ ∈ V`. -/
+/-- Off the cone $`A`, the image under {lean}`B` of a covector stays away from {lean}`V`:
+$`\varepsilon / (1 + \|B\| + \varepsilon) (\|\xi\| + \|\eta\|) \le \|B \eta - \xi\|` for
+$`\xi \in V`. -/
 private theorem mul_add_le_norm_sub (B : F →L[ℝ] E) {V : Set E} {ε : ℝ} (hε : 0 < ε) {ξ : E}
     (hξ : ξ ∈ V) {η : F} (hη : η ∉ bigCone B V ε) :
     ε / (1 + ‖B‖ + ε) * (‖ξ‖ + ‖η‖) ≤ ‖B η - ξ‖ := by
@@ -140,7 +148,8 @@ private theorem mul_add_le_norm_sub (B : F →L[ℝ] E) {V : Set E} {ε : ℝ} (
   rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
   nlinarith
 
-/-- The data `(χ, A, N)` of a seminorm of `𝓓'_Γ(W)`, for the cone `A` of `bigCone`. -/
+/-- The data $`(\chi, A, N)` of a seminorm of $`\mathcal{D}'_{\Gamma}(W)`, for the cone $`A` of
+{name}`bigCone`. -/
 private def bigConeIndex (B : F →L[ℝ] E) {χ : 𝓓(W, ℂ)} {V : Set E}
     (hVcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ V, t • ξ ∈ V) {ε : ℝ}
     (hχ : Disjoint (tsupport χ ×ˢ bigCone B V ε) Γ) (N : ℕ) : WaveFrontSeminormIndex W Γ where
@@ -158,9 +167,10 @@ private theorem disjoint_bigCone {B : F →L[ℝ] E} {χ : 𝓓(W, ℂ)} {V : Se
   disjoint_left.2 fun ⟨p, η⟩ ⟨hp, hη⟩ ↦ hχ p hp η hη
 
 omit [FiniteDimensional ℝ E] in
-/-- The covectors `(y, η)` over the `1 / (n + 1)`-neighbourhood of `K` with `‖η‖ = 1` and `B η`
-within `1 / (n + 1)` of `V` form a decreasing sequence of compact sets, whose intersection consists
-of the unit covectors over `K` with `B η ∈ V`. -/
+/-- The covectors $`(y, \eta)` over the $`1 / (n + 1)`-neighbourhood of {lean}`K` with
+$`\|\eta\| = 1` and $`B \eta` within $`1 / (n + 1)` of {lean}`V` form a decreasing sequence of
+compact sets, whose intersection consists of the unit covectors over {lean}`K` with $`B \eta \in V`.
+-/
 private theorem exists_cthickening_prod_subset (B : F →L[ℝ] E) {O : Set (F × F)} (hO : IsOpen O)
     {K : Set F} (hK : IsCompact K) {V : Set E} (hV : IsClosed V) (hV0 : (0 : E) ∈ V)
     (hKV : ∀ y ∈ K, ∀ η, ‖η‖ = 1 → B η ∈ V → (y, η) ∈ O) :
@@ -195,11 +205,12 @@ private theorem exists_cthickening_prod_subset (B : F →L[ℝ] E) {O : Set (F �
     (hO.mem_nhdsSet.2 hsub)
 
 omit [FiniteDimensional ℝ E] in
-/-- **No point of `Γ` near `K` in the directions close to `V`.** Let `Γ` be a cone of nonzero
-covectors over `W`, closed in `W × (F \ {0})`, let `K ⊆ W` be compact and `V` a closed cone of `E`
-containing `0`, and suppose that `B η ∉ V` for every covector `(y, η) ∈ Γ` over `K`. Then for some
-`ε > 0`, no point of `Γ` lies over the `ε`-neighbourhood of `K` in a direction `η` with
-`dist (B η, V) ≤ ε ‖η‖`. -/
+/-- *No point of {lean}`Γ` near {lean}`K` in the directions close to {lean}`V`.* Let {lean}`Γ` be a
+cone of nonzero covectors over {lean}`W`, closed in $`W \times (F \setminus \{0\})`, let
+$`K \subseteq W` be compact and {lean}`V` a closed cone of {lean}`E` containing $`0`, and suppose
+that $`B \eta \notin V` for every covector $`(y, \eta) \in \Gamma` over {lean}`K`. Then for some
+$`\varepsilon > 0`, no point of {lean}`Γ` lies over the $`\varepsilon`-neighbourhood of {lean}`K` in
+a direction $`\eta` with $`\operatorname{dist} (B \eta, V) \le \varepsilon \|\eta\|`. -/
 theorem exists_forall_mem_thickening_forall_notMem (B : F →L[ℝ] E)
     (hΓ : IsOpen (((W : Set F) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -230,12 +241,14 @@ theorem exists_forall_mem_thickening_forall_notMem (B : F →L[ℝ] E)
   exact (hn hS).2 (hcone _ hpη _ hpos)
 
 omit [FiniteDimensional ℝ E] in
-/-- **A cutoff adapted to `Γ`.** Let `Γ` be a cone of nonzero covectors over `W`, closed in
-`W × (F \ {0})`, let `K ⊆ W` be compact and `V` a closed cone of `E` containing `0`, and suppose
-that `B η ∉ V` for every covector `(y, η) ∈ Γ` over `K`. Then for some `ε > 0` there is a cutoff `χ`
-on `W`, equal to one on `K`, such that no point of `Γ` lies over the support of `χ` in a direction
-`η` with `dist (B η, V) ≤ ε ‖η‖`: the hypothesis of
-`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`. -/
+/-- *A cutoff adapted to {lean}`Γ`.* Let {lean}`Γ` be a cone of nonzero covectors over {lean}`W`,
+closed in $`W \times (F \setminus \{0\})`, let $`K \subseteq W` be compact and {lean}`V` a closed
+cone of {lean}`E` containing $`0`, and suppose that $`B \eta \notin V` for every covector
+$`(y, \eta) \in \Gamma` over {lean}`K`. Then for some $`\varepsilon > 0` there is a cutoff $`\chi`
+on {lean}`W`, equal to one on {lean}`K`, such that no point of {lean}`Γ` lies over the support of
+$`\chi` in a direction $`\eta` with $`\operatorname{dist} (B \eta, V) \le \varepsilon \|\eta\|`: the
+hypothesis of
+{forward}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`. -/
 theorem exists_cutoff_eqOn_one_forall_notMem (B : F →L[ℝ] E)
     (hΓ : IsOpen (((W : Set F) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -256,15 +269,15 @@ section Measurable
 
 variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F]
 
-/-- The coefficients `(covolume L)⁻¹ f (ξ + B m)` of the lattice series, for the `m` with
-`-m ∉ A`. -/
+/-- The coefficients {lean}`(ZLattice.covolume L : ℂ)⁻¹ * f (ξ + B m)` of the lattice series, for
+the {lean}`m` with $`-m \notin A`. -/
 private def badCoeff (B : F →L[ℝ] E) (L : Submodule ℤ F) (A : Set F) (f : E → ℂ) (ξ : E)
     (m : ZLattice.dual L) : ℂ :=
   {m : ZLattice.dual L | -(m : F) ∉ A}.indicator
     (fun m ↦ (ZLattice.covolume L : ℂ)⁻¹ * f (ξ + B m)) m
 
-/-- The terms `(covolume L)⁻¹ f (ξ + B m) G (-m)` of the lattice series, for the `m` with
-`-m ∈ A`. -/
+/-- The terms {lean}`(ZLattice.covolume L : ℂ)⁻¹ * f (ξ + B m) * G (-(m : F))` of the lattice
+series, for the {lean}`m` with $`-m \in A`. -/
 private def goodTerm (B : F →L[ℝ] E) (L : Submodule ℤ F) (A : Set F) (f : E → ℂ) (G : F → ℂ)
     (ξ : E) (m : ZLattice.dual L) : ℂ :=
   {m : ZLattice.dual L | -(m : F) ∈ A}.indicator
@@ -273,7 +286,7 @@ private def goodTerm (B : F →L[ℝ] E) (L : Submodule ℤ F) (A : Set F) (f : 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [MeasurableSpace E] [BorelSpace E]
   [MeasurableSpace F] [BorelSpace F] in
 /-- Peetre's inequality for the frequencies of the lattice series:
-`1 + ‖ξ‖ ≤ (1 + ‖ξ + B m‖) ((1 + ‖B‖) (1 + ‖m‖))`. -/
+$`1 + \|\xi\| \le (1 + \|\xi + B m\|) ((1 + \|B\|) (1 + \|m\|))`. -/
 private theorem one_add_norm_le_mul (B : F →L[ℝ] E) (ξ : E) (m : F) :
     1 + ‖ξ‖ ≤ (1 + ‖ξ + B m‖) * ((1 + ‖B‖) * (1 + ‖m‖)) := by
   have h1 : ‖ξ‖ ≤ ‖ξ + B m‖ + ‖B m‖ := by
@@ -291,10 +304,11 @@ private theorem nonneg_of_one_add_norm_pow_mul_norm_le {X G : Type*} [Seminormed
   (by positivity : (0 : ℝ) ≤ (1 + ‖x‖) ^ n * ‖f x‖).trans hC
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **A term in `A`.** If `f` decays to order `N` with constant `C` and `G` decays on `A` to order
-`N + q` with constant `S`, then the term of index `m` of the lattice series is at most
-`‖(covolume L)⁻¹‖ (1 + ‖B‖)ᴺ C S (1 + ‖ξ‖)⁻ᴺ (1 + ‖m‖)⁻ᵠ` when `-m ∈ A`, and vanishes
-otherwise. -/
+/-- *A term in {lean}`A`.* If {lean}`f` decays to order {lean}`N` with constant {lean}`C` and
+{lean}`G` decays on {lean}`A` to order $`N + q` with constant {lean}`S`, then the term of index
+{lean}`m` of the lattice series is at most
+$`\|\operatorname{covolume}(L)^{-1}\| (1 + \|B\|)^N C S (1 + \|\xi\|)^{-N} (1 + \|m\|)^{-q}` when
+$`-m \in A`, and vanishes otherwise. -/
 private theorem norm_goodTerm_le (B : F →L[ℝ] E) (L : Submodule ℤ F) {A : Set F} {f : E → ℂ}
     {G : F → ℂ} {N q : ℕ} {C S : ℝ} (hS0 : 0 ≤ S) (hC : ∀ η, (1 + ‖η‖) ^ N * ‖f η‖ ≤ C)
     (hS : ∀ ζ ∈ A, (1 + ‖ζ‖) ^ (N + q) * ‖G ζ‖ ≤ S) (ξ : E) (m : ZLattice.dual L) :
@@ -329,7 +343,7 @@ private theorem norm_goodTerm_le (B : F →L[ℝ] E) (L : Submodule ℤ F) {A : 
     positivity
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- A coefficient off `A` depends continuously on a parameter on which `f (ξ + B m)` depends
+/-- A coefficient off {lean}`A` depends continuously on a parameter on which $`f(\xi + B m)` depends
 continuously. -/
 private theorem continuous_badCoeff (B : F →L[ℝ] E) (L : Submodule ℤ F) {X : Type*}
     [TopologicalSpace X] {A : Set F} {f : X → E → ℂ} {ξ : X → E} {m : ZLattice.dual L}
@@ -343,9 +357,9 @@ private theorem continuous_badCoeff (B : F →L[ℝ] E) (L : Submodule ℤ F) {X
     exact continuous_const.mul hf
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The terms in `A`.** If `f` decays to order `N` with constant `C` and `G` decays on `A` to
-order `N + q` with constant `S`, then the sum of the terms of the lattice series with `-m ∈ A`
-decays to order `N` in `ξ`. -/
+/-- *The terms in {lean}`A`.* If {lean}`f` decays to order {lean}`N` with constant {lean}`C` and
+{lean}`G` decays on {lean}`A` to order $`N + q` with constant {lean}`S`, then the sum of the terms
+of the lattice series with $`-m \in A` decays to order {lean}`N` in {lean}`ξ`. -/
 private theorem one_add_norm_pow_mul_norm_tsum_goodTerm_le (B : F →L[ℝ] E) (L : Submodule ℤ F)
     {A : Set F} {f : E → ℂ} {G : F → ℂ} {N q : ℕ} {C S : ℝ} (hS0 : 0 ≤ S)
     (hC : ∀ η, (1 + ‖η‖) ^ N * ‖f η‖ ≤ C) (hS : ∀ ζ ∈ A, (1 + ‖ζ‖) ^ (N + q) * ‖G ζ‖ ≤ S)
@@ -360,9 +374,9 @@ private theorem one_add_norm_pow_mul_norm_tsum_goodTerm_le (B : F →L[ℝ] E) (
     _ = _ := by field_simp
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The splitting of the lattice series.** The lattice series is the sum of its terms with
-`-m ∈ A`, and of the pairing of `T` with the series of the remaining terms, a smooth function
-supported in `tsupport χ`. -/
+/-- *The splitting of the lattice series.* The lattice series is the sum of its terms with
+$`-m \in A`, and of the pairing of {lean}`T` with the series of the remaining terms, a smooth
+function supported in {lean}`tsupport χ`. -/
 private theorem tsum_eq_add (B : F →L[ℝ] E) (T : 𝓓'(W, ℂ)) {V : Set E} (hV0 : (0 : E) ∈ V)
     {ε : ℝ} (χ : 𝓓(W, ℂ)) (L : Submodule ℤ F) [DiscreteTopology L]
     [IsZLattice ℝ L]
@@ -407,8 +421,9 @@ private theorem tsum_eq_add (B : F →L[ℝ] E) (T : 𝓓'(W, ℂ)) {V : Set E} 
 /-! ### Estimates for the two parts -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The coefficients off `A`.** For `ξ ∈ V` and `-m ∉ A`, `‖ξ + B m‖` is comparable to
-`1 + ‖ξ‖ + ‖m‖`, so a decay estimate of order `M` for `f` gives one for the coefficients. -/
+/-- *The coefficients off $`A`.* For $`\xi \in V` and $`-m \notin A`, {lean}`‖ξ + B m‖` is
+comparable to $`1 + \|\xi\| + \|m\|`, so a decay estimate of order {lean}`M` for {lean}`f` gives one
+for the coefficients. -/
 private theorem pow_mul_one_add_pow_mul_norm_badCoeff_le (B : F →L[ℝ] E) (L : Submodule ℤ F)
     {V : Set E} {ε : ℝ} (hε : 0 < ε) {f : E → ℂ} {M : ℕ} {C : ℝ}
     (hC : ∀ η, (1 + ‖η‖) ^ M * ‖f η‖ ≤ C) {ξ : E} (hξ : ξ ∈ V) (m : ZLattice.dual L) :
@@ -436,8 +451,8 @@ private theorem pow_mul_one_add_pow_mul_norm_badCoeff_le (B : F →L[ℝ] E) (L 
       _ ≤ ‖(ZLattice.covolume L : ℂ)⁻¹‖ * C := by gcongr; exact hC _
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The decay estimate of `pow_mul_one_add_pow_mul_norm_badCoeff_le`, with the constant
-`(ε / (1 + ‖B‖ + ε)) ^ M` moved to the right-hand side. -/
+/-- The decay estimate of {name}`pow_mul_one_add_pow_mul_norm_badCoeff_le`, with the constant
+$`(\varepsilon / (1 + \|B\| + \varepsilon))^M` moved to the right-hand side. -/
 private theorem one_add_add_pow_mul_norm_badCoeff_le (B : F →L[ℝ] E) (L : Submodule ℤ F)
     {V : Set E} {ε : ℝ} (hε : 0 < ε) {f : E → ℂ} {M : ℕ} {C : ℝ}
     (hC : ∀ η, (1 + ‖η‖) ^ M * ‖f η‖ ≤ C) {ξ : E} (hξ : ξ ∈ V) (m : ZLattice.dual L) :
@@ -447,10 +462,10 @@ private theorem one_add_add_pow_mul_norm_badCoeff_le (B : F →L[ℝ] E) (L : Su
   linarith [pow_mul_one_add_pow_mul_norm_badCoeff_le B L hε hC hξ m]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **Domination of the Fourier series off `A`.** For a family `S` of functions decaying rapidly,
-uniformly, the products of the coefficients off `A`, weighted by `(1 + ‖ξ‖) ^ N`, with the
-seminorms of the modulated cutoffs are dominated by nonnegative summable sequences, uniformly in
-`f ∈ S` and `ξ ∈ V`. -/
+/-- *Domination of the Fourier series off $`A`.* For a family {lean}`S` of functions decaying
+rapidly, uniformly, the products of the coefficients off $`A`, weighted by $`(1 + \|\xi\|)^N`, with
+the seminorms of the modulated cutoffs are dominated by nonnegative summable sequences, uniformly in
+$`f \in S` and $`\xi \in V`. -/
 private theorem exists_summable_one_add_pow_mul_norm_badCoeff_mul_seminorm_le (B : F →L[ℝ] E)
     (L : Submodule ℤ F) [DiscreteTopology L] [IsZLattice ℝ L] {V : Set E} {ε : ℝ} (hε : 0 < ε)
     (χ : 𝓓(W, ℂ)) (N : ℕ) {S : Set (E → ℂ)}
@@ -471,7 +486,8 @@ private theorem exists_summable_one_add_pow_mul_norm_badCoeff_mul_seminorm_le (B
   exact ⟨b, hb, hb0, fun f hf ξ hξ ↦ hbound ⟨(f, ξ), hf, hξ⟩⟩
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The Fourier series off `A` converges in `𝓓_K`, for a rapidly decreasing `f`. -/
+/-- The Fourier series off $`A` converges in $`\mathcal{D}_K`, for a rapidly decreasing {lean}`f`.
+-/
 private theorem summable_badCoeff_smul_modulate (B : F →L[ℝ] E) (L : Submodule ℤ F)
     [DiscreteTopology L] [IsZLattice ℝ L] {V : Set E} {ε : ℝ} (hε : 0 < ε) (χ : 𝓓(W, ℂ))
     {f : E → ℂ} (hf : ∀ M : ℕ, ∃ C, ∀ η, (1 + ‖η‖) ^ M * ‖f η‖ ≤ C) {ξ : E} (hξ : ξ ∈ V) :
@@ -486,9 +502,9 @@ private theorem summable_badCoeff_smul_modulate (B : F →L[ℝ] E) (L : Submodu
 
 /-! ### Compact sets of test functions -/
 
-/-- **The weighted Fourier series off `A` form a compact set.** For `ξ ∈ V`, the series of the
-modulated cutoffs with the coefficients off `A` weighted by `(1 + ‖ξ‖) ^ N` depends continuously on
-`ξ` and tends to zero at infinity, so these series and `0` form a compact set. -/
+/-- *The weighted Fourier series off $`A` form a compact set.* For $`\xi \in V`, the series of the
+modulated cutoffs with the coefficients off $`A` weighted by $`(1 + \|\xi\|)^N` depends continuously
+on $`\xi` and tends to zero at infinity, so these series and $`0` form a compact set. -/
 private theorem isCompact_insert_range_tsum (B : F →L[ℝ] E) (L : Submodule ℤ F)
     [DiscreteTopology L] [IsZLattice ℝ L] {V : Set E} (hV : IsClosed V) {ε : ℝ} (hε : 0 < ε)
     (χ : 𝓓(W, ℂ)) (φ : 𝓓(U, ℂ)) (N : ℕ) :
@@ -507,9 +523,9 @@ private theorem isCompact_insert_range_tsum (B : F →L[ℝ] E) (L : Submodule �
       exact ⟨_, fun ξ m ↦ one_add_add_pow_mul_norm_badCoeff_le B L hε hC ξ.property m⟩)
     χ.toSupportedInTSupport N
 
-/-- **The Fourier series off `A` for a compact set of cutoffs.** At `ξ = 0`, the series of the
-modulated cutoffs with the coefficients off `A` depends continuously on the cutoff `ψ`, so over a
-compact set of cutoffs these series form a compact set. -/
+/-- *The Fourier series off $`A` for a compact set of cutoffs.* At $`\xi = 0`, the series of the
+modulated cutoffs with the coefficients off $`A` depends continuously on the cutoff $`\psi`, so over
+a compact set of cutoffs these series form a compact set. -/
 private theorem isCompact_range_tsum (B : F →L[ℝ] E) (L : Submodule ℤ F) [DiscreteTopology L]
     [IsZLattice ℝ L] {ε : ℝ} (hε : 0 < ε) (χ : 𝓓(W, ℂ)) {Q : Set 𝓓(U, ℂ)} (hQ : IsCompact Q) :
     IsCompact (range fun ψ : Q ↦ ∑' m : ZLattice.dual L,
@@ -532,10 +548,11 @@ private theorem isCompact_range_tsum (B : F →L[ℝ] E) (L : Submodule ℤ F) [
     continuous_badCoeff B L ((continuous_fourier_apply (Ω := U) _).comp continuous_subtypeVal)
   exact isCompact_range (ContDiffMapSupportedIn.continuous_tsum_smul_of_dominated hb hbound hcont)
 
-/-- **The estimate behind both seminorm bounds.** Let `φ x`, `x ∈ X`, be cutoffs whose Fourier
-transforms decay to order `N` with a common constant, and let `ξ x` lie in a cone `V` containing
-`0`. If the weighted series of the terms off `A` form a compact set together with `0`, then the
-weighted lattice series is bounded by a continuous seminorm `p` of `𝓓'_Γ(W)`. -/
+/-- *The estimate behind both seminorm bounds.* Let $`\varphi x`, $`x \in X`, be cutoffs whose
+Fourier transforms decay to order {lean}`N` with a common constant, and let $`\xi x` lie in a cone
+{lean}`V` containing $`0`. If the weighted series of the terms off $`A` form a compact set together
+with $`0`, then the weighted lattice series is bounded by a continuous seminorm $`p` of
+$`\mathcal{D}'_{\Gamma}(W)`. -/
 private theorem exists_seminorm_tsum_le_of_isCompact (B : F →L[ℝ] E) {χ : 𝓓(W, ℂ)} {V : Set E}
     (hV0 : (0 : E) ∈ V) (hVcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ V, t • ξ ∈ V) {ε : ℝ} (hε : 0 < ε)
     (hχΓ : Disjoint (tsupport χ ×ˢ bigCone B V ε) Γ) (L : Submodule ℤ F) [DiscreteTopology L]
@@ -581,14 +598,16 @@ private theorem exists_seminorm_tsum_le_of_isCompact (B : F →L[ℝ] E) {χ : �
 
 /-! ### The seminorm estimates -/
 
-/-- **The weighted lattice series is bounded by a continuous seminorm.** Let `B : F →L[ℝ] E`,
-let `V` be a closed cone of `E`, and let `χ` be a cutoff on `W` such that no point of `Γ` lies over
-the support of `χ` in a direction `η` with `dist (B η, V) ≤ ε ‖η‖`, for some `ε > 0`. Then for
-every cutoff `φ` on an open set of `E` and every `N`, the lattice series
+/-- *The weighted lattice series is bounded by a continuous seminorm.* Let {lean}`B : F →L[ℝ] E`,
+let {lean}`V` be a closed cone of {lean}`E`, and let {lean}`χ` be a cutoff on {lean}`W` such that no
+point of {lean}`Γ` lies over the support of {lean}`χ` in a direction $`\eta` with
+$`\operatorname{dist} (B \eta, V) \le \varepsilon \|\eta\|`, for some $`\varepsilon > 0`. Then for
+every cutoff {lean}`φ` on an open set of {lean}`E` and every {lean}`N`, the lattice series
 
-`(1 + ‖ξ‖) ^ N ∑ m : L^∨, (covolume L)⁻¹ 𝓕 φ (ξ + B m) T (χ e_(-m))`, `ξ ∈ V`,
+$`(1 + \|\xi\|)^N \sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F}\varphi(\xi + B m) T(\chi e_{-m})`,
+$`\xi \in V`,
 
-is bounded by a continuous seminorm of `𝓓'_Γ(W)`, uniformly in `ξ ∈ V`. -/
+is bounded by a continuous seminorm of $`\mathcal{D}'_{\Gamma}(W)`, uniformly in $`\xi \in V`. -/
 theorem exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le (B : F →L[ℝ] E)
     {χ : 𝓓(W, ℂ)} {V : Set E} (hV : IsClosed V) (hVcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ V, t • ξ ∈ V)
     {ε : ℝ} (hε : 0 < ε) (hχ : ∀ p ∈ tsupport χ, ∀ η, infDist (B η) V ≤ ε * ‖η‖ → (p, η) ∉ Γ)
@@ -607,14 +626,16 @@ theorem exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le (B : F →L
     (fun _ ↦ hC) (isCompact_insert_range_tsum B L hV hε χ φ N)
   exact ⟨p, hp, fun u ξ hξ ↦ hpV u ⟨ξ, hξ⟩⟩
 
-/-- **The lattice series on a compact set of cutoffs is bounded by a continuous seminorm.** Let
-`B : F →L[ℝ] E`, and let `χ` be a cutoff on `W` such that no point of `Γ` lies over the support of
-`χ` in a direction `η` with `‖B η‖ ≤ ε ‖η‖`, for some `ε > 0`. Then for every compact set `Q` of
-cutoffs on an open set of `E`, the lattice series
+/-- *The lattice series on a compact set of cutoffs is bounded by a continuous seminorm.* Let
+{lean}`B : F →L[ℝ] E`, and let {lean}`χ` be a cutoff on {lean}`W` such that no point of {lean}`Γ`
+lies over the support of {lean}`χ` in a direction $`\eta` with
+$`\|B \eta\| \le \varepsilon \|\eta\|`, for some $`\varepsilon > 0`. Then for every compact set
+{lean}`Q` of cutoffs on an open set of {lean}`E`, the lattice series
 
-`∑ m : L^∨, (covolume L)⁻¹ 𝓕 ψ (B m) T (χ e_(-m))`, `ψ ∈ Q`,
+$`\sum_{m \in L^\vee} \operatorname{covolume}(L)^{-1} \mathcal{F}\psi(B m) T(\chi e_{-m})`,
+$`\psi \in Q`,
 
-is bounded by a continuous seminorm of `𝓓'_Γ(W)`, uniformly in `ψ ∈ Q`. -/
+is bounded by a continuous seminorm of $`\mathcal{D}'_{\Gamma}(W)`, uniformly in $`\psi \in Q`. -/
 theorem exists_continuous_seminorm_norm_tsum_le (B : F →L[ℝ] E) {χ : 𝓓(W, ℂ)} {ε : ℝ}
     (hε : 0 < ε) (hχ : ∀ p ∈ tsupport χ, ∀ η, ‖B η‖ ≤ ε * ‖η‖ → (p, η) ∉ Γ)
     (L : Submodule ℤ F) [DiscreteTopology L] [IsZLattice ℝ L] {Q : Set 𝓓(U, ℂ)}

@@ -11,58 +11,70 @@ import TauCeti.Algebra.Module.ZLattice.Scaling
 import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.LatticeSeries
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of the pullback to `E × {0}` in the normal topology
+# Continuity of the pullback to $`E \times \{0\}` in the normal topology
 
-Let `W` be an open set of the Euclidean product `WithLp 2 (E × D)` of finite-dimensional real
-inner product spaces, `U` an open set of `E` with `U × {0} ⊆ W`, and `Γ` a closed cone of nonzero
-covectors over `W` (closed in `W × ((E × D) \ {0})`) containing no conormal covector
-`((x, 0), (0, η))` of `E × {0}` over `U`. Every distribution `T` with wave front set in `Γ` then
-has a pullback `ι^* T` along the inclusion `ι : x ↦ (x, 0)` (`Distribution.pullbackInl`), whose
-wave front set lies in the fixed cone
+Let $`W` be an open set of the Euclidean product {forward_lean}`WithLp 2 (E × D)` of
+finite-dimensional real inner product spaces, $`U` an open set of $`E` with
+$`U \times \{0\} \subseteq W`, and $`\Gamma` a closed cone of nonzero covectors over $`W` (closed in
+$`W \times ((E \times D) \setminus \{0\})`) containing no conormal covector $`((x, 0), (0, \eta))`
+of $`E \times \{0\}` over $`U`. Every distribution $`T` with wave front set in $`\Gamma` then has a
+pullback $`\iota^* T` along the inclusion $`\iota : x \mapsto (x, 0)`
+({name}`Distribution.pullbackInl`), whose wave front set lies in the fixed cone
 
-`ιᵀ Γ = {(x, ξ) | ∃ η, ((x, 0), (ξ, η)) ∈ Γ}` (`TauCeti.pullbackInlCone`).
+$`\iota^T \Gamma = \{(x, \xi) \mid \exists \eta, ((x, 0), (\xi, \eta)) \in \Gamma\}`
+({name}`TauCeti.pullbackInlCone`).
 
 This file proves that the pullback is continuous for the normal topologies of Hörmander's spaces
-(`TauCeti.WaveFrontSpace.pullbackInlCLM`):
+({forward}`TauCeti.WaveFrontSpace.pullbackInlCLM`):
 
-`ι^* : 𝓓'_Γ(W) →L[ℂ] 𝓓'_{ιᵀ Γ}(U)`.
+$`\iota^*`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(W)` to
+$`\mathcal{D}'_{\iota^T \Gamma}(U)`.
 
 This is the restriction step of the pullback along a smooth map, which composes it with a pullback
 along a submersion (Brouder, Dang and Hélein, Theorem 6.3, in the case of a linear injection).
 
 ## The estimates
 
-Fix a compact set `K ⊆ U` and a closed cone `V` of frequencies with no point of `ιᵀ Γ` over `K` in
-a direction of `V`; for a seminorm `‖ι^* T‖_{ψ,V,N}` of the target, `K` is the support of `ψ`, and
-for the topology of `𝓓'(U)`, `V = {0}`. Since `Γ` is a closed cone, no point of `Γ` lies over a
-neighbourhood of `K × {0}` in a direction of the closed cone
-`A = {ζ | dist (ζ.fst, V) ≤ ε ‖ζ‖}` for small `ε > 0`
-(`TauCeti.WaveFrontSpace.exists_forall_mem_thickening_forall_notMem`, for the projection
-`ζ ↦ ζ.fst`), so a cutoff `χ` equal to one on `K × closedBall 0 δ` and supported in that
-neighbourhood has no point of `Γ` over its support in a direction of `A`
-(`exists_cutoff_forall_notMem`). The localized Fourier transform of `ι^* T` with a cutoff `ψ`
-supported in `K` is the lattice series
+Fix a compact set $`K \subseteq U` and a closed cone $`V` of frequencies with no point of
+$`\iota^T \Gamma` over $`K` in a direction of $`V`; for a seminorm $`\|\iota^* T\|_{\psi,V,N}` of
+the target, $`K` is the support of $`\psi`, and for the topology of $`\mathcal{D}'(U)`,
+$`V = \{0\}`. Since $`\Gamma` is a closed cone, no point of $`\Gamma` lies over a neighbourhood of
+$`K \times \{0\}` in a direction of the closed cone
+$`A = \{\zeta \mid \operatorname{dist}(\operatorname{fst}(\zeta), V) \le \varepsilon \|\zeta\|\}`
+for small $`\varepsilon > 0`
+({name}`TauCeti.WaveFrontSpace.exists_forall_mem_thickening_forall_notMem`, for the projection
+$`\zeta \mapsto \operatorname{fst}(\zeta)`), so a cutoff $`\chi` equal to one on
+$`K \times \operatorname{closedBall}(0, \delta)` and supported in that neighbourhood has no point of
+$`\Gamma` over its support in a direction of $`A`
+({forward}`TauCeti.WaveFrontSpace.exists_cutoff_forall_notMem`). The localized Fourier transform of
+$`\iota^* T` with a cutoff $`\psi` supported in $`K` is the lattice series
 
-`ι^* T (ψ e_ξ) = ∑ m, (covolume L)⁻¹ 𝓕 ψ (ξ + m.fst) T (χ e_(-m))`
+$`\iota^* T(\psi e_\xi) = \sum_m (\operatorname{covolume} L)^{-1} \mathcal{F}\psi(\xi + \operatorname{fst}(m))\, T(\chi e_{-m})`
 
-(`Distribution.localFourier_pullbackInl_eq_tsum`). Its estimates by continuous seminorms of
-`𝓓'_Γ(W)`, for the projection `(ξ, η) ↦ ξ` transposing `ι`, are those of
-`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`
-and `TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`. For the topology of
-`𝓓'(U)`, the criterion `TauCeti.WaveFrontSpace.continuous_linearMap_of_forall_isCompact_le`
-needs these estimates only on compact sets of test functions supported in one compact set `K`.
+({name}`Distribution.localFourier_pullbackInl_eq_tsum`). Its estimates by continuous seminorms of
+$`\mathcal{D}'_{\Gamma}(W)`, for the projection $`(\xi, \eta) \mapsto \xi` transposing $`\iota`, are
+those of {name}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_one_add_norm_pow_mul_norm_tsum_le`
+and {name}`TauCeti.WaveFrontSpace.exists_continuous_seminorm_norm_tsum_le`. For the topology of
+$`\mathcal{D}'(U)`, the criterion
+{name}`TauCeti.WaveFrontSpace.continuous_linearMap_of_forall_isCompact_le` needs these estimates
+only on compact sets of test functions supported in one compact set $`K`.
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.pullbackInlCLM`: the pullback `ι^* : 𝓓'_Γ(W) →L[ℂ] 𝓓'_{ιᵀ Γ}(U)`.
-* `TauCeti.WaveFrontSpace.toDistribution_pullbackInlCLM`: it is `Distribution.pullbackInl`.
+* {forward}`TauCeti.WaveFrontSpace.pullbackInlCLM`: the pullback $`\iota^*`, a continuous
+  $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(W)` to $`\mathcal{D}'_{\iota^T \Gamma}(U)`.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_pullbackInlCLM`: it is
+  {name}`Distribution.pullbackInl`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, Theorem 8.2.4 (the pullback and its sequential continuity on `𝓓'_Γ`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition, Springer,
+  1990, Theorem 8.2.4 (the pullback and its sequential continuity on $`\mathcal{D}'_{\Gamma}`).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
   (2016), arXiv:1409.7662v2, Theorem 6.3 (continuity of the pullback in the normal topology).
@@ -86,10 +98,12 @@ variable {E D : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
   {U : Opens E} {W : Opens (WithLp 2 (E × D))} {Γ : Set (WithLp 2 (E × D) × WithLp 2 (E × D))}
 
-/-! ### A cutoff adapted to `Γ` -/
+/-! ### A cutoff adapted to $`\Gamma` -/
 
-/-- A cutoff `χ` equal to one on `K × closedBall 0 δ`, such that no point of `Γ` lies over its
-support in a direction of the cone `A = {ζ | dist (ζ.fst, V) ≤ ε ‖ζ‖}`. -/
+/-- A cutoff $`\chi` equal to one on {forward_lean}`K × closedBall 0 δ`, such that no point of
+{lean}`Γ` lies over its support in a direction of the cone
+$`A = \{\zeta \mid \operatorname{dist}(\operatorname{fst}(\zeta), V) \le \varepsilon \|\zeta\|\}`.
+-/
 private theorem exists_cutoff_forall_notMem
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (hΓ : IsOpen (((W : Set (WithLp 2 (E × D))) ×ˢ {0}ᶜ) \ Γ))
@@ -122,8 +136,8 @@ section Measurable
 variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D]
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D] in
-/-- A distribution with wave front set in `Γ` has no conormal covector of `E × {0}` over `U` in
-its wave front set. -/
+/-- A distribution with wave front set in {lean}`Γ` has no conormal covector of $`E \times \{0\}`
+over {lean}`U` in its wave front set. -/
 private theorem notMem_waveFrontSet
     (hN : ∀ x ∈ U, ∀ η : D, η ≠ 0 → (toLp 2 (x, (0 : D)), toLp 2 ((0 : E), η)) ∉ Γ)
     (u : WaveFrontSpace W Γ) : ∀ x ∈ U, ∀ η : D, η ≠ 0 →
@@ -132,9 +146,10 @@ private theorem notMem_waveFrontSet
 
 
 omit [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D] in
-/-- With the cutoff `χ` of `exists_cutoff_forall_notMem`, the localized Fourier transform of a
-distribution with wave front set in `Γ` decays rapidly on the cone `‖ζ.fst‖ < ε ‖ζ.snd‖` around
-the conormal directions of `E × {0}`. -/
+/-- With the cutoff {lean}`χ` of {name}`exists_cutoff_forall_notMem`, the localized Fourier
+transform of a distribution with wave front set in {lean}`Γ` decays rapidly on the cone
+$`\|\operatorname{fst}(\zeta)\| < \varepsilon \|\operatorname{snd}(\zeta)\|` around the conormal
+directions of $`E \times \{0\}`. -/
 private theorem exists_decay_localFourier {χ : 𝓓(W, ℂ)} {V : Set E} (hV0 : (0 : E) ∈ V) {ε : ℝ}
     (hε : 0 ≤ ε)
     (hχ : ∀ p ∈ tsupport χ, ∀ ζ : WithLp 2 (E × D), infDist ζ.fst V ≤ ε * ‖ζ‖ → (p, ζ) ∉ Γ)
@@ -154,9 +169,10 @@ private theorem exists_decay_localFourier {χ : 𝓓(W, ℂ)} {V : Set E} (hV0 :
   exact ⟨C, fun ζ hζ ↦ hC ζ
     (hζ.le.trans (mul_le_mul_of_nonneg_left (WithLp.norm_snd_le (x := ζ)) hε))⟩
 
-/-- **The seminorms of the pullback.** For the data `(φ, V, N)` of a seminorm of `𝓓'_{ιᵀ Γ}(U)`,
-the decay estimate `(1 + ‖ξ‖) ^ N ‖ι^* T (φ e_ξ)‖ ≤ p T` on `V` holds for a continuous seminorm
-`p` of `𝓓'_Γ(W)`. -/
+/-- *The seminorms of the pullback.* For the data $`(\varphi, V, N)` of a seminorm of
+$`\mathcal{D}'_{\iota^T \Gamma}(U)`, the decay estimate
+$`(1 + \|\xi\|)^N \|\iota^* T(\varphi e_\xi)\| \le p(T)` on $`V` holds for a continuous seminorm
+$`p` of $`\mathcal{D}'_{\Gamma}(W)`. -/
 private theorem exists_seminorm_localFourier_pullbackInl_le
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (hΓ : IsOpen (((W : Set (WithLp 2 (E × D))) ×ˢ {0}ᶜ) \ Γ))
@@ -185,8 +201,8 @@ private theorem exists_seminorm_localFourier_pullbackInl_le
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [InnerProductSpace ℝ D]
   [FiniteDimensional ℝ D] [MeasurableSpace E] [BorelSpace E] [MeasurableSpace D] [BorelSpace D] in
-/-- No point of `ιᵀ Γ` over `K ⊆ U` lies in the direction `0`, when `Γ` contains neither zero
-covectors nor conormal covectors of `E × {0}` over `U`. -/
+/-- No point of $`\iota^T \Gamma` over $`K \subseteq U` lies in the direction $`0`, when {lean}`Γ`
+contains neither zero covectors nor conormal covectors of $`E \times \{0\}` over {lean}`U`. -/
 private theorem disjoint_prod_zero_pullbackInlCone (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
     (hN : ∀ x ∈ U, ∀ η : D, η ≠ 0 → (toLp 2 (x, (0 : D)), toLp 2 ((0 : E), η)) ∉ Γ)
     {K : Set E} (hKU : K ⊆ U) : Disjoint (K ×ˢ ({0} : Set E)) (pullbackInlCone Γ) := by
@@ -200,9 +216,10 @@ private theorem disjoint_prod_zero_pullbackInlCone (hΓ0 : ∀ p ∈ Γ, p.2 ≠
   · exact hN x (hKU hx) η hη0 hη
 
 
-/-- **The pullback on a compact set of test functions.** For a compact set `Q` of complex test
-functions supported in a common compact subset `K` of `U`, the values `ι^* T ψ`, `ψ ∈ Q`, are
-bounded by a continuous seminorm of `𝓓'_Γ(W)`. -/
+/-- *The pullback on a compact set of test functions.* For a compact set {lean}`Q` of complex test
+functions supported in a common compact subset {lean}`K` of {lean}`U`, the values
+$`\iota^* T(\psi)`, $`\psi \in Q`, are bounded by a continuous seminorm of
+$`\mathcal{D}'_{\Gamma}(W)`. -/
 private theorem exists_seminorm_localFourier_zero_pullbackInl_le
     (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (hΓ : IsOpen (((W : Set (WithLp 2 (E × D))) ×ˢ {0}ᶜ) \ Γ))
@@ -229,8 +246,8 @@ end Measurable
 
 /-! ### The pullback as a continuous linear map -/
 
-/-- The pullback `ι^* : 𝓓'_Γ(W) → 𝓓'_{ιᵀ Γ}(U)` as a linear map, before its continuity is
-proved. -/
+/-- The pullback $`\iota^* : \mathcal{D}'_{\Gamma}(W) \to \mathcal{D}'_{\iota^T \Gamma}(U)` as a
+linear map, before its continuity is proved. -/
 private def pullbackInlₗ (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (hN : ∀ x ∈ U, ∀ η : D, η ≠ 0 → (toLp 2 (x, (0 : D)), toLp 2 ((0 : E), η)) ∉ Γ) :
     WaveFrontSpace W Γ →ₗ[ℂ] WaveFrontSpace U (pullbackInlCone Γ) where
@@ -253,12 +270,13 @@ private theorem toDistribution_pullbackInlₗ
         hN x hx η hη (u.waveFrontSet_toDistribution_subset hmem) :=
   toDistribution_mk _ _
 
-/-- **Continuity of the pullback to `E × {0}` in the normal topology.** Let `Γ` be a cone of
-nonzero covectors over `W`, closed in `W × ((E × D) \ {0})`, containing no conormal covector
-`((x, 0), (0, η))` of `E × {0}` over `U`. Then the pullback `ι^* T` along `ι : x ↦ (x, 0)`
-(`Distribution.pullbackInl`) is a continuous linear map from `𝓓'_Γ(W)` to `𝓓'_{ιᵀ Γ}(U)`, where
-`ιᵀ Γ = {(x, ξ) | ∃ η, ((x, 0), (ξ, η)) ∈ Γ}` (Brouder, Dang and Hélein, Theorem 6.3, for the
-linear injection `ι`). -/
+/-- *Continuity of the pullback to $`E \times \{0\}` in the normal topology.* Let {lean}`Γ` be a
+cone of nonzero covectors over {lean}`W`, closed in $`W \times ((E \times D) \setminus \{0\})`,
+containing no conormal covector $`((x, 0), (0, \eta))` of $`E \times \{0\}` over {lean}`U`. Then the
+pullback $`\iota^* T` along $`\iota : x \mapsto (x, 0)` ({name}`Distribution.pullbackInl`) is a
+continuous linear map from $`\mathcal{D}'_{\Gamma}(W)` to $`\mathcal{D}'_{\iota^T \Gamma}(U)`, where
+$`\iota^T \Gamma = \{(x, \xi) \mid \exists \eta, ((x, 0), (\xi, \eta)) \in \Gamma\}` (Brouder, Dang
+and Hélein, Theorem 6.3, for the linear injection $`\iota`). -/
 def pullbackInlCLM (hU : MapsTo (fun x ↦ toLp 2 (x, (0 : D))) (U : Set E) W)
     (hΓ : IsOpen (((W : Set (WithLp 2 (E × D))) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)

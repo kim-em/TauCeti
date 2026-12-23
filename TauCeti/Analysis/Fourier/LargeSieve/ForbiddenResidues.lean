@@ -13,51 +13,58 @@ import TauCeti.Analysis.SpecialFunctions.Complex.CircleAddChar
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.Data.Nat.Totient
 import TauCeti.Data.ZMod.ChineseRemainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential sums of sequences that avoid residue classes
 
-Let `S(u) = ∑_{m ∈ s} a_m e(u m / q)` be the exponential sum of finitely many complex coefficients
-`a_m` indexed by integers, evaluated at the residues `u` modulo `q` through the standard additive
-character of `ZMod q`. If the sequence vanishes on `ω(p)` residue classes modulo each prime `p`
-dividing a squarefree `q`, then its values at the reduced fractions `u / q` are large on average:
+Let $`S(u) = \sum_{m \in s} a_m e(u m / q)` be the exponential sum of finitely many complex
+coefficients $`a_m` indexed by integers, evaluated at the residues $`u` modulo $`q` through the
+standard additive character of {forward_lean}`ZMod q`. If the sequence vanishes on $`\omega(p)`
+residue classes modulo each prime $`p` dividing a squarefree $`q`, then its values at the reduced
+fractions $`u / q` are large on average:
 
-`h(q) |S(0)| ^ 2 ≤ ∑_{u ∈ (ZMod q)ˣ} |S(u)| ^ 2`, where `h(q) = ∏_{p ∣ q} ω(p) / (p - ω(p))`.
+$`h(q) |S(0)|^2 \le \sum_{u \in (\operatorname{ZMod} q)^\times} |S(u)|^2`, where
+$`h(q) = \prod_{p \mid q} \omega(p) / (p - \omega(p))`.
 
 This is Montgomery's local inequality, which turns the additive large sieve into the arithmetic
-large sieve: summed over `q ≤ Q` and compared with the additive large sieve at the reduced
+large sieve: summed over $`q \le Q` and compared with the additive large sieve at the reduced
 fractions, it bounds the number of integers of an interval that avoid the forbidden classes. With
-one forbidden class modulo each prime the factor is `h(q) = 1 / φ(q)`, which is the form used to
-count the primes of an arithmetic progression in an interval (the Brun–Titchmarsh inequality).
+one forbidden class modulo each prime the factor is $`h(q) = 1 / \varphi(q)`, which is the form used
+to count the primes of an arithmetic progression in an interval (the Brun–Titchmarsh inequality).
 
 ## Main results
 
-* `TauCeti.sum_norm_sum_mul_stdAddChar_sq`: Parseval's identity
-  `∑_{u ∈ ZMod N} |S(u)| ^ 2 = N ∑_{h ∈ ZMod N} |Z(h)| ^ 2`.
-* `TauCeti.card_div_mul_norm_sum_sq_le_sum_ne_zero`: the bound
-  `ω / (N - ω) |S(0)| ^ 2 ≤ ∑_{u ≠ 0} |S(u)| ^ 2` for a sequence vanishing on a set of `ω`
-  residue classes modulo `N`.
-* `TauCeti.sum_units_norm_sum_mul_stdAddChar_sq_of_coprime`: the factorisation over coprime moduli.
-* `TauCeti.prod_card_div_mul_norm_sum_sq_le_sum_units`: **Montgomery's inequality** for a
+* {forward}`TauCeti.sum_norm_sum_mul_stdAddChar_sq`: Parseval's identity
+  $`\sum_{u \in \operatorname{ZMod} N} |S(u)|^2 = N \sum_{h \in \operatorname{ZMod} N} |Z(h)|^2`.
+* {forward}`TauCeti.card_div_mul_norm_sum_sq_le_sum_ne_zero`: the bound
+  $`\omega / (N - \omega) |S(0)|^2 \le \sum_{u \ne 0} |S(u)|^2` for a sequence vanishing on a set of
+  $`\omega` residue classes modulo $`N`.
+* {forward}`TauCeti.sum_units_norm_sum_mul_stdAddChar_sq_of_coprime`: the factorisation over coprime
+  moduli.
+* {forward}`TauCeti.prod_card_div_mul_norm_sum_sq_le_sum_units`: *Montgomery's inequality* for a
   squarefree modulus, displayed above.
-* `TauCeti.norm_sum_sq_div_totient_le_sum_units`: its case of one forbidden class modulo each
-  prime, `|S(0)| ^ 2 / φ(q) ≤ ∑_{u ∈ (ZMod q)ˣ} |S(u)| ^ 2`.
+* {forward}`TauCeti.norm_sum_sq_div_totient_le_sum_units`: its case of one forbidden class modulo
+  each prime, $`|S(0)|^2 / \varphi(q) \le \sum_{u \in (\operatorname{ZMod} q)^\times} |S(u)|^2`.
 
 ## Implementation notes
 
-For a single modulus `N`, grouping the sequence into its residue classes
-`Z(h) = ∑_{m ≡ h} a_m` makes `S` the discrete Fourier transform of `Z`, so Parseval's identity gives
-`∑_u |S(u)| ^ 2 = N ∑_h |Z(h)| ^ 2`, while Cauchy–Schwarz over the at most `N - ω` classes not
-forbidden gives `|S(0)| ^ 2 ≤ (N - ω) ∑_h |Z(h)| ^ 2`; subtracting the term `u = 0` leaves the
-bound with `ω / (N - ω)`. For coprime moduli `q₁`, `q₂`, the Chinese remainder theorem writes each
-reduced fraction modulo `q₁ q₂` as a sum `u / q₁ + v / q₂` of reduced fractions, so the sum over
-the units modulo `q₁ q₂` is a sum over `v` of the sums modulo `q₁` of the twisted sequences
-`a_m e(v m / q₂)`, which vanish on the same classes.
+For a single modulus $`N`, grouping the sequence into its residue classes
+$`Z(h) = \sum_{m \equiv h} a_m` makes $`S` the discrete Fourier transform of $`Z`, so Parseval's
+identity gives $`\sum_u |S(u)|^2 = N \sum_h |Z(h)|^2`, while Cauchy–Schwarz over the at most
+$`N - \omega` classes not forbidden gives $`|S(0)|^2 \le (N - \omega) \sum_h |Z(h)|^2`; subtracting
+the term $`u = 0` leaves the bound with $`\omega / (N - \omega)`. For coprime moduli $`q_1`, $`q_2`,
+the Chinese remainder theorem writes each reduced fraction modulo $`q_1 q_2` as a sum
+$`u / q_1 + v / q_2` of reduced fractions, so the sum over the units modulo $`q_1 q_2` is a sum over
+$`v` of the sums modulo $`q_1` of the twisted sequences $`a_m e(v m / q_2)`, which vanish on the
+same classes.
 
 ## References
 
-* H. L. Montgomery, *A note on the large sieve*, J. London Math. Soc. **43** (1968), 93–98.
-* H. L. Montgomery, *The analytic principle of the large sieve*, Bull. Amer. Math. Soc. **84**
+* H. L. Montgomery, _A note on the large sieve_, J. London Math. Soc. *43* (1968), 93–98.
+* H. L. Montgomery, _The analytic principle of the large sieve_, Bull. Amer. Math. Soc. *84*
   (1978), 547–567, §8.
 -/
 
@@ -72,9 +79,10 @@ section OneModulus
 
 variable {N : ℕ} [NeZero N]
 
-/-- **Parseval's identity for an exponential sum by residue classes.** For finitely many integer
-frequencies `m ∈ s` with complex coefficients `a m`,
-`∑_{u ∈ ZMod N} |∑_{m ∈ s} a_m e(u m / N)| ^ 2 = N ∑_{h ∈ ZMod N} |∑_{m ∈ s, m ≡ h} a_m| ^ 2`. -/
+/-- *Parseval's identity for an exponential sum by residue classes.* For finitely many integer
+frequencies $`m \in s` with complex coefficients $`a(m)`,
+$`\sum_{u \in \operatorname{ZMod} N} \left|\sum_{m \in s} a_m e(u m / N)\right|^2 = N \sum_{h \in \operatorname{ZMod} N} \left|\sum_{m \in s, m \equiv h} a_m\right|^2`.
+-/
 theorem sum_norm_sum_mul_stdAddChar_sq (a : ℤ → ℂ) (s : Finset ℤ) :
     ∑ u : ZMod N, ‖∑ m ∈ s, a m * stdAddChar (u * (m : ZMod N))‖ ^ 2 =
       N * ∑ h : ZMod N, ‖∑ m ∈ s with ((m : ℤ) : ZMod N) = h, a m‖ ^ 2 := by
@@ -90,10 +98,10 @@ theorem sum_norm_sum_mul_stdAddChar_sq (a : ℤ → ℂ) (s : Finset ℤ) :
   rw [← sum_norm_sq_dft Z]
   exact Fintype.sum_equiv (Equiv.neg _) _ _ fun _ ↦ rfl
 
-/-- **The local inequality of the arithmetic large sieve for one modulus.** If the coefficients
-`a m` vanish whenever the residue of `m` modulo `N` lies in a set `Ω` of `ω` classes, then
-`ω / (N - ω) |∑_m a_m| ^ 2 ≤ ∑_{u ≠ 0} |∑_m a_m e(u m / N)| ^ 2`. (When every class is forbidden
-the factor is the junk value `ω / 0 = 0`.) -/
+/-- *The local inequality of the arithmetic large sieve for one modulus.* If the coefficients
+$`a(m)` vanish whenever the residue of $`m` modulo {lean}`N` lies in a set {lean}`Ω` of $`\omega`
+classes, then $`\omega / (N - \omega) |\sum_m a_m|^2 \le \sum_{u \ne 0} |\sum_m a_m e(u m / N)|^2`.
+(When every class is forbidden the factor is the junk value $`\omega / 0 = 0`.) -/
 theorem card_div_mul_norm_sum_sq_le_sum_ne_zero (a : ℤ → ℂ) (s : Finset ℤ)
     (Ω : Finset (ZMod N)) (ha : ∀ m ∈ s, (m : ZMod N) ∈ Ω → a m = 0) :
     (#Ω : ℝ) / (N - #Ω) * ‖∑ m ∈ s, a m‖ ^ 2 ≤
@@ -140,30 +148,33 @@ section CoprimeModuli
 
 variable {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂]
 
-/-- A unit modulo `q₁ q₂` as a pair of units modulo `q₁` and `q₂`: its two Chinese remainder
-components, multiplied by `q₂⁻¹` modulo `q₁` and by `q₁⁻¹` modulo `q₂`. This normalisation makes
-the standard character of the unit the product of the standard characters of the two components
-(`ZMod.stdAddChar_eq_mul_of_coprime`). -/
+/-- A unit modulo $`q_1 q_2` as a pair of units modulo {lean}`q₁` and {lean}`q₂`: its two Chinese
+remainder components, multiplied by $`q_2^{-1}` modulo {lean}`q₁` and by $`q_1^{-1}` modulo
+{lean}`q₂`. This normalisation makes the standard character of the unit the product of the standard
+characters of the two components ({name}`ZMod.stdAddChar_eq_mul_of_coprime`). -/
 private def crtUnits (h : q₁.Coprime q₂) : (ZMod (q₁ * q₂))ˣ ≃ (ZMod q₁)ˣ × (ZMod q₂)ˣ :=
   ((Units.mapEquiv (chineseRemainder h).toMulEquiv).trans MulEquiv.prodUnits).toEquiv.trans
     ((Equiv.mulLeft (unitOfCoprime q₂ h.symm)⁻¹).prodCongr
       (Equiv.mulLeft (unitOfCoprime q₁ h)⁻¹))
 
 omit [NeZero q₁] [NeZero q₂] in
-/-- The first component of `crtUnits h w` is `q₂⁻¹` times the reduction of `w` modulo `q₁`. -/
+/-- The first component of {lean}`crtUnits h w` is $`q_2^{-1}` times the reduction of {lean}`w`
+modulo {lean}`q₁`. -/
 private theorem coe_crtUnits_fst (h : q₁.Coprime q₂) (w : (ZMod (q₁ * q₂))ˣ) :
     ((crtUnits h w).1 : ZMod q₁) =
       (q₂ : ZMod q₁)⁻¹ * castHom (Nat.dvd_mul_right q₁ q₂) (ZMod q₁) w := by
   simp [crtUnits, MulEquiv.prodUnits, ← inv_coe_unit, chineseRemainder_apply_eq_castHom]
 
 omit [NeZero q₁] [NeZero q₂] in
-/-- The second component of `crtUnits h w` is `q₁⁻¹` times the reduction of `w` modulo `q₂`. -/
+/-- The second component of {lean}`crtUnits h w` is $`q_1^{-1}` times the reduction of {lean}`w`
+modulo {lean}`q₂`. -/
 private theorem coe_crtUnits_snd (h : q₁.Coprime q₂) (w : (ZMod (q₁ * q₂))ˣ) :
     ((crtUnits h w).2 : ZMod q₂) =
       (q₁ : ZMod q₂)⁻¹ * castHom (Nat.dvd_mul_left q₂ q₁) (ZMod q₂) w := by
   simp [crtUnits, MulEquiv.prodUnits, ← inv_coe_unit, chineseRemainder_apply_eq_castHom]
 
-/-- `e(w m / (q₁ q₂)) = e(u m / q₁) e(v m / q₂)` for `(u, v) = crtUnits h w`. -/
+/-- $`e(w m / (q_1 q_2)) = e(u m / q_1) e(v m / q_2)` for $`(u, v) = \operatorname{crtUnits}(h, w)`.
+-/
 private theorem stdAddChar_mul_eq_mul_crtUnits (h : q₁.Coprime q₂) (w : (ZMod (q₁ * q₂))ˣ)
     (m : ℤ) : stdAddChar ((w : ZMod (q₁ * q₂)) * (m : ZMod (q₁ * q₂))) =
       stdAddChar (((crtUnits h w).1 : ZMod q₁) * (m : ZMod q₁)) *
@@ -171,10 +182,11 @@ private theorem stdAddChar_mul_eq_mul_crtUnits (h : q₁.Coprime q₂) (w : (ZMo
   rw [coe_crtUnits_fst, coe_crtUnits_snd]
   simp [stdAddChar_eq_mul_of_coprime h, mul_assoc]
 
-/-- **The Chinese remainder factorisation over coprime moduli.** For coprime `q₁` and `q₂`, the
-reduced fractions modulo `q₁ q₂` are the sums `u / q₁ + v / q₂` of reduced fractions, so the sum
-of `|S(w)| ^ 2` over the units `w` modulo `q₁ q₂` is the sum over the units `v` modulo `q₂` of the
-corresponding sums over the units modulo `q₁` for the twisted coefficients `a_m e(v m / q₂)`. -/
+/-- *The Chinese remainder factorisation over coprime moduli.* For coprime {lean}`q₁` and
+{lean}`q₂`, the reduced fractions modulo $`q_1 q_2` are the sums $`u / q_1 + v / q_2` of reduced
+fractions, so the sum of $`|S(w)|^2` over the units $`w` modulo $`q_1 q_2` is the sum over the units
+$`v` modulo {lean}`q₂` of the corresponding sums over the units modulo {lean}`q₁` for the twisted
+coefficients $`a_m e(v m / q_2)`. -/
 theorem sum_units_norm_sum_mul_stdAddChar_sq_of_coprime (a : ℤ → ℂ) (s : Finset ℤ)
     (h : q₁.Coprime q₂) :
     ∑ w : (ZMod (q₁ * q₂))ˣ,
@@ -194,7 +206,8 @@ end CoprimeModuli
 section Squarefree
 
 /-- Over a prime modulus the units are the nonzero residues, so the local inequality reads
-`ω / (p - ω) |∑_m a_m| ^ 2 ≤ ∑_{u ∈ (ZMod p)ˣ} |∑_m a_m e(u m / p)| ^ 2`. -/
+$`\omega / (p - \omega) \left|\sum_m a_m\right|^2 \le \sum_{u \in (\operatorname{ZMod} p)^\times} \left|\sum_m a_m e(u m / p)\right|^2`.
+-/
 private theorem card_div_mul_norm_sum_sq_le_sum_units_of_prime {p : ℕ} [NeZero p]
     (a : ℤ → ℂ) (s : Finset ℤ) (hp : p.Prime) (Ω : Finset (ZMod p))
     (ha : ∀ m ∈ s, (m : ZMod p) ∈ Ω → a m = 0) :
@@ -205,10 +218,11 @@ private theorem card_div_mul_norm_sum_sq_le_sum_units_of_prime {p : ℕ} [NeZero
   exact (sum_subtype _ (by simp) _).trans
     (Fintype.sum_equiv unitsEquivNeZero.symm _ _ fun _ ↦ by simp [unitsEquivNeZero])
 
-/-- **Montgomery's inequality for a squarefree modulus.** Let the coefficients `a m` vanish
-whenever, for some prime `p ∣ q`, the residue of `m` modulo `p` lies in a set `Ω p` of forbidden
-classes. Then, with `h(q) = ∏_{p ∣ q} |Ω p| / (p - |Ω p|)`,
-`h(q) |∑_m a_m| ^ 2 ≤ ∑_{u ∈ (ZMod q)ˣ} |∑_m a_m e(u m / q)| ^ 2`. -/
+/-- *Montgomery's inequality for a squarefree modulus.* Let the coefficients $`a(m)` vanish
+whenever, for some prime $`p \mid q`, the residue of $`m` modulo $`p` lies in a set $`\Omega p` of
+forbidden classes. Then, with $`h(q) = \prod_{p \mid q} |\Omega p| / (p - |\Omega p|)`,
+$`h(q) \left|\sum_m a_m\right|^2 \le \sum_{u \in (\operatorname{ZMod} q)^\times} \left|\sum_m a_m e(u m / q)\right|^2`.
+-/
 theorem prod_card_div_mul_norm_sum_sq_le_sum_units {q : ℕ} [NeZero q] (a : ℤ → ℂ)
     (s : Finset ℤ) (hq : Squarefree q) (Ω : (p : ℕ) → Finset (ZMod p))
     (ha : ∀ p ∈ q.primeFactors, ∀ m ∈ s, (m : ZMod p) ∈ Ω p → a m = 0) :
@@ -254,9 +268,11 @@ theorem prod_card_div_mul_norm_sum_sq_le_sum_units {q : ℕ} [NeZero q] (a : ℤ
             fun m hm hmΩ ↦ ?_
           rw [ha p (by simp [hfac]) m hm hmΩ, zero_mul]
 
-/-- **Montgomery's inequality with one forbidden class modulo each prime.** If `q` is squarefree
-and, for each prime `p ∣ q`, the coefficients `a m` vanish on the class `m ≡ r p (mod p)`, then
-`|∑_m a_m| ^ 2 / φ(q) ≤ ∑_{u ∈ (ZMod q)ˣ} |∑_m a_m e(u m / q)| ^ 2`. -/
+/-- *Montgomery's inequality with one forbidden class modulo each prime.* If {lean}`q` is squarefree
+and, for each prime $`p \mid q`, the coefficients $`a(m)` vanish on the class
+$`m \equiv r(p, \operatorname{mod}(p))`, then
+$`\left|\sum_m a_m\right|^2 / \varphi(q) \le \sum_{u \in (\operatorname{ZMod} q)^\times} \left|\sum_m a_m e(u m / q)\right|^2`.
+-/
 theorem norm_sum_sq_div_totient_le_sum_units {q : ℕ} [NeZero q] (a : ℤ → ℂ) (s : Finset ℤ)
     (hq : Squarefree q) (r : (p : ℕ) → ZMod p)
     (ha : ∀ p ∈ q.primeFactors, ∀ m ∈ s, (m : ZMod p) = r p → a m = 0) :

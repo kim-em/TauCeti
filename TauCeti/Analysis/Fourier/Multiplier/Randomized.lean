@@ -16,6 +16,8 @@ import TauCeti.Analysis.Fourier.Mollifier
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import TauCeti.MeasureTheory.Covering.DensityTheorem
 
+set_option doc.verso true
+
 /-!
 # Randomized tests for Fourier multiplier symbols
 
@@ -27,11 +29,11 @@ many prescribed frequencies. At vectorwise Lebesgue points the limits give the n
 Steinhaus bound for the symbol values. For operator-norm Bochner locally integrable symbols,
 all finite tests hold outside one null set, without separability or reflexivity of the fibres.
 The limit step uses the compact frequency-packet convergence theorem
-`TauCeti.tendsto_fourierInv_smul_comp_add_smul_of_tendsto_average_norm_sub`.
+{name}`TauCeti.tendsto_fourierInv_smul_comp_add_smul_of_tendsto_average_norm_sub`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorem 5.3.15 (the necessary randomized symbol estimate).
 -/
 
@@ -51,7 +53,7 @@ variable {ι V X Y : Type*} [Fintype ι]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
 /-- Independent spatial modulations of a finite family do not change its randomized product
-`Lᵖ` seminorm. The phases have product Haar probability measure. -/
+$`L^p` seminorm. The phases have product Haar probability measure. -/
 theorem eLpNorm_sum_fourierChar_smul_eq (a : ι → V) (f : ι → V → X)
     (hf : ∀ i, Continuous (f i)) (p : ℝ≥0∞) :
     eLpNorm (fun z : V × (ι → Circle) ↦
@@ -77,7 +79,7 @@ variable [CompleteSpace X] [CompleteSpace Y] {p : ℝ≥0∞}
 
 omit [IsProbabilityMeasure ν] [ν.IsMulLeftInvariant] in
 /-- A full-core Fourier multiplier estimate passes to finite randomized sums, without changing
-its constant. Each frequency datum is integrable and has inverse transform in `Lᵖ`. -/
+its constant. Each frequency datum is integrable and has inverse transform in $`L^p`. -/
 theorem FourierMultiplierBound.randomized_fourierInv_le [SigmaFinite ν]
     (h : FourierMultiplierBound p m C)
     (g : ι → V → X) (hg : ∀ i, Integrable (g i))
@@ -238,7 +240,7 @@ private theorem randomized_packet_limit_bound (h : FourierMultiplierBound p m C)
     (ae_of_all _ fun z ↦ tendsto_finsetSum _ fun i _ ↦ hlim z i)
 
 /-- The values of a Fourier multiplier at finitely many vectorwise Lebesgue points obey the
-Steinhaus `Lᵖ` bound with the multiplier constant. Each point need only be a Lebesgue point for
+Steinhaus $`L^p` bound with the multiplier constant. Each point need only be a Lebesgue point for
 the vector tested there. No reflexivity or separability of either Banach fibre is required. -/
 theorem FourierMultiplierBound.eLpNorm_sum_symbol_le
     (h : FourierMultiplierBound p m C) (a : ι → V) (x : ι → X)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.Multiplier.Norm
 public import TauCeti.Analysis.Fourier.Multiplier.Extension
 
+set_option doc.verso true
+
 /-!
 # Operator norms of Fourier multiplier realizations
 
@@ -19,7 +21,7 @@ measurable on each vector.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

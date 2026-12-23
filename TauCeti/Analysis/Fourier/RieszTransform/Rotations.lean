@@ -8,19 +8,21 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Basic
 public import TauCeti.Probability.Distributions.Uniform.Sphere.SignedInner
 
+set_option doc.verso true
+
 /-!
 # The method of rotations for Riesz symbols
 
-The Riesz symbol in direction `v` is a spherical average of directional Hilbert symbols,
-with signed weight `⟪v, u⟫ / sphereAbsMean d`. The integral of the absolute weight is `‖v‖`,
-so for unit `v` this representation has total variation one. These identities are the
-symbol calculation behind the dimension-independent Riesz upper bound by the Hilbert norm.
-They include the zero frequency and the zero-dimensional space.
-The weight normalization is `TauCeti.Probability.integral_abs_inner_div_sphereAbsMean`.
+The Riesz symbol in direction $`v` is a spherical average of directional Hilbert symbols, with
+signed weight $`\langle v, u\rangle` divided by {name}`TauCeti.Probability.sphereAbsMean` of $`d`.
+The integral of the absolute weight is $`\|v\|`, so for unit $`v` this representation has total
+variation one. These identities are the symbol calculation behind the dimension-independent Riesz
+upper bound by the Hilbert norm. They include the zero frequency and the zero-dimensional space. The
+weight normalization is {name}`TauCeti.Probability.integral_abs_inner_div_sphereAbsMean`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (the method of rotations).
 -/
 
@@ -65,7 +67,7 @@ theorem integral_inner_smul_directionalHilbertSymbol (v ξ : E) :
   ring
 
 /-- The Riesz symbol is the spherical average of directional Hilbert symbols with weight
-`⟪v, u⟫ / sphereAbsMean d`. -/
+$`\langle v, u\rangle` divided by {name}`TauCeti.Probability.sphereAbsMean` of $`d`. -/
 theorem integral_inner_div_sphereAbsMean_smul_directionalHilbertSymbol (v ξ : E) :
     (∫ u : sphere (0 : E) 1,
       (⟪v, (u : E)⟫ / sphereAbsMean (Module.finrank ℝ E)) •

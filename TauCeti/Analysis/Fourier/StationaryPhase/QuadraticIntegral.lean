@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Analysis.Fourier.StationaryPhase.SplitQuadratic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic stationary phase on a complex vector space
 
-The model phase on `ℂⁿ` is `Re ((-i / 2) * ∑ wᵢ ^ 2) = Im (∑ wᵢ ^ 2) / 2`. In the real coordinates
-`wᵢ = xᵢ + i yᵢ` it is the split pairing `⟪y, x⟫`, so the estimate for the split quadratic form
-(`TauCeti.exists_norm_integral_splitQuadratic_sub_le`) applies after this measure-preserving
-change of coordinates.
+The model phase on $`\mathbb{C}^n` is
+$`\operatorname{Re}\left(\frac{-i}{2} \sum_i w_i^2\right) = \operatorname{Im}\left(\sum_i w_i^2\right) / 2`.
+In the real coordinates $`w_i = x_i + i y_i` it is the split pairing $`\langle y, x \rangle`, so the
+estimate for the split quadratic form ({name}`TauCeti.exists_norm_integral_splitQuadratic_sub_le`)
+applies after this measure-preserving change of coordinates.
 
-`TauCeti.exists_norm_integral_sum_sq_sub_le` combines it with a complex linear change of
-coordinates `L` with bounded norms in both directions: the integral against the phase
-`Re ((-i / 2) * ∑ (L z)ᵢ ^ 2) / s`, multiplied by the real Jacobian of `L`, is
-`(2π|s|)ⁿ • a 0` up to an error `O(|s| ^ (n + 1))`, uniformly in `L` and the amplitude. In the
-holomorphic stationary-phase theorem `TauCeti.stationaryPhase_leadingTerm`, this computes the
-leading term once the phase has been reduced to a sum of squares.
+{forward}`TauCeti.exists_norm_integral_sum_sq_sub_le` combines it with a complex linear change of
+coordinates $`L` with bounded norms in both directions: the integral against the phase
+$`\operatorname{Re}\left(\frac{-i}{2} \sum_i (L z)_i^2\right) / s`, multiplied by the real Jacobian
+of $`L`, is $`(2\pi|s|)^n \cdot a 0` up to an error $`O(|s|^{n + 1})`, uniformly in $`L` and the
+amplitude. In the holomorphic stationary-phase theorem
+{name (scope := "TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm")}`TauCeti.stationaryPhase_leadingTerm`,
+this computes the leading term once the phase has been reduced to a sum of squares.
 -/
 
 public section
@@ -46,13 +51,14 @@ private theorem re_neg_I_sum_sq (n : ℕ)
   simp [pow_two, Complex.mul_re, Complex.mul_im]
   ring
 
-/-- **Leading term of a complex Gaussian integral, uniformly in the coordinates.** There is a
-constant `C`, depending only on `n`, `R` and `A`, with the following property. Let `L` be a
-complex linear automorphism of `ℂⁿ` with `‖L‖ ≤ A` and `‖L⁻¹‖ ≤ A`, and let `a` be a `C^(n+3)`
-amplitude supported in `closedBall 0 R` whose derivatives of order at most `n + 3` are bounded by
-`S`. Then for `s ≠ 0`, with `det_ℝ L` the determinant of `L` as a real linear map,
-`det_ℝ L • ∫ exp (i Re ((-i / 2) * ∑ i, (L z i) ^ 2) / s) • a z` differs from
-`(2π|s|) ^ n • a 0` in norm by at most `C * S * |s| ^ (n + 1)`. -/
+/-- *Leading term of a complex Gaussian integral, uniformly in the coordinates.* There is a constant
+$`C`, depending only on {lean}`n`, {lean}`R` and {lean}`A`, with the following property. Let $`L` be
+a complex linear automorphism of $`\mathbb{C}^n` with $`\|L\| \le A` and $`\|L^{-1}\| \le A`, and
+let $`a` be a $`C^{n+3}` amplitude supported in $`\operatorname{closedBall}(0, R)` whose derivatives
+of order at most $`n + 3` are bounded by $`S`. Then for $`s \ne 0`, with $`\det_{\mathbb{R}} L` the
+determinant of $`L` as a real linear map,
+$`\det_{\mathbb{R}} L \cdot \int \exp\left(i \operatorname{Re}\left(\frac{-i}{2} \sum_i (L z)_i^2\right) / s\right) \cdot a(z)`
+differs from $`(2\pi|s|)^n \cdot a 0` in norm by at most $`C \cdot S \cdot |s|^{n + 1}`. -/
 theorem exists_norm_integral_sum_sq_sub_le (n : ℕ) (R A : ℝ) :
     ∃ C : ℝ, ∀ (L : (Fin n → ℂ) ≃L[ℂ] (Fin n → ℂ)),
       ‖L.toContinuousLinearMap‖ ≤ A → ‖L.symm.toContinuousLinearMap‖ ≤ A →

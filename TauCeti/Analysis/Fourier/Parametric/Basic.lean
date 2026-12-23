@@ -12,29 +12,33 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Fourier.FourierCharDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier integrals of compactly supported functions of two variables
 
-Let `g : E × P → F` vanish for first variables outside a compact set `K`, where `E` is a
-finite-dimensional real inner-product space and `P` is a normed space. Its Fourier integral in the
-first variable, `(η, ξ) ↦ ∫ exp(-2πi ⟪y, η⟫) g(y, ξ) dy`, is jointly continuous in the dual
-variable `η` and the second variable `ξ` when `g` is continuous, and, when `g` is `C¹`, may be
-differentiated in `ξ` under the integral sign. Both facts reduce to Mathlib's results on parametric
-integrals of compactly supported functions. For the continuity and the differentiation at `ξ₀`, `g`
-need only vanish outside `K` for second variables near `ξ₀`.
+Let $`g : E \times P \to F` vanish for first variables outside a compact set $`K`, where $`E` is a
+finite-dimensional real inner-product space and $`P` is a normed space. Its Fourier integral in the
+first variable, $`(\eta, \xi) \mapsto \int \exp(-2\pi i \langle y, \eta \rangle) g(y, \xi) \, dy`,
+is jointly continuous in the dual variable $`\eta` and the second variable $`\xi` when $`g` is
+continuous, and, when $`g` is $`C^1`, may be differentiated in $`\xi` under the integral sign. Both
+facts reduce to Mathlib's results on parametric integrals of compactly supported functions. For the
+continuity and the differentiation at $`\xi_0`, $`g` need only vanish outside $`K` for second
+variables near $`\xi_0`.
 
-These are the regularity properties of the Fourier transform `b̂(η, ξ)` of the position slices of a
-symbol with compact spatial support, used in the composition calculus of pseudodifferential
-operators.
+These are the regularity properties of the Fourier transform $`\hat{b}(\eta, \xi)` of the position
+slices of a symbol with compact spatial support, used in the composition calculus of
+pseudodifferential operators.
 
 ## Main declarations
 
-* `TauCeti.hasFDerivAt_integral_fourierChar_smul`: differentiation in `ξ` under the Fourier
-  integral, with `TauCeti.integral_fourierChar_smul_fderiv_apply` evaluating the derivative in a
-  direction.
-* `TauCeti.continuousAt_integral_fourierChar_smul`: joint continuity of the Fourier integral, with
-  `TauCeti.continuous_integral_fourierChar_smul` its global form.
+* {forward}`TauCeti.hasFDerivAt_integral_fourierChar_smul`: differentiation in $`\xi` under the
+  Fourier integral, with {forward}`TauCeti.integral_fourierChar_smul_fderiv_apply` evaluating the
+  derivative in a direction.
+* {forward}`TauCeti.continuousAt_integral_fourierChar_smul`: joint continuity of the Fourier
+  integral, with {forward}`TauCeti.continuous_integral_fourierChar_smul` its global form.
 -/
 
 public section
@@ -50,16 +54,16 @@ variable {E P F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- If `g` vanishes for first variables outside `K` and second variables near `ξ`, then so does its
-derivative in the second variable at `ξ`. -/
+/-- If {lean}`g` vanishes for first variables outside {lean}`K` and second variables near {lean}`ξ`,
+then so does its derivative in the second variable at {lean}`ξ`. -/
 private theorem fderiv_eq_zero_of_eventually [NormedSpace ℝ P] {ξ : P}
     (hKg : ∀ᶠ ξ' in 𝓝 ξ, ∀ y ∉ K, g (y, ξ') = 0) {y : E} (hy : y ∉ K) :
     fderiv ℝ (fun ξ ↦ g (y, ξ)) ξ = 0 := by
   have h : (fun ξ' ↦ g (y, ξ')) =ᶠ[𝓝 ξ] fun _ ↦ (0 : F) := hKg.mono fun ξ' h ↦ h y hy
   rw [h.fderiv_eq, fderiv_const_apply]
 
-/-- The integrand `y ↦ exp(-2πi ⟪y, η⟫) ∂_ξ g(y, ξ)` of the derivative of the Fourier integral is
-integrable. -/
+/-- The integrand $`y \mapsto \exp(-2\pi i \langle y, \eta \rangle) \partial_\xi g(y, \xi)` of the
+derivative of the Fourier integral is integrable. -/
 theorem integrable_fourierChar_smul_fderiv [NormedSpace ℝ P] (hg : ContDiff ℝ 1 g)
     {ξ : P} (hK : IsCompact K) (hKg : ∀ᶠ ξ' in 𝓝 ξ, ∀ y ∉ K, g (y, ξ') = 0) (η : E) :
     Integrable fun y ↦ (𝐞 (-⟪y, η⟫) : ℂ) • fderiv ℝ (fun ξ ↦ g (y, ξ)) ξ := by
@@ -69,10 +73,10 @@ theorem integrable_fourierChar_smul_fderiv [NormedSpace ℝ P] (hg : ContDiff �
     (ContDiff.fderiv (f := fun (y : E) ξ ↦ g (y, ξ)) hg contDiff_const (n := 0)
       (by simp)).continuous
 
-/-- **Differentiation under the Fourier integral.** For a `C¹` function `g` vanishing for first
-variables outside a compact set, as long as the second variable is near `ξ₀`, the Fourier integral
-in the first variable is differentiable in the second variable at `ξ₀`, with the Fourier integral of
-the derivative as derivative. -/
+/-- *Differentiation under the Fourier integral.* For a $`C^1` function {lean}`g` vanishing for
+first variables outside a compact set, as long as the second variable is near {lean}`ξ₀`, the
+Fourier integral in the first variable is differentiable in the second variable at {lean}`ξ₀`, with
+the Fourier integral of the derivative as derivative. -/
 theorem hasFDerivAt_integral_fourierChar_smul [NormedSpace ℝ P] (hg : ContDiff ℝ 1 g)
     {ξ₀ : P} (hK : IsCompact K) (hKg : ∀ᶠ ξ in 𝓝 ξ₀, ∀ y ∉ K, g (y, ξ) = 0) (η : E) :
     HasFDerivAt (fun ξ ↦ ∫ y, (𝐞 (-⟪y, η⟫) : ℂ) • g (y, ξ))
@@ -97,8 +101,8 @@ theorem hasFDerivAt_integral_fourierChar_smul [NormedSpace ℝ P] (hg : ContDiff
   simp only [hD, hI'] at h
   exact h.congr_of_eventuallyEq hI.symm
 
-/-- The derivative of the Fourier integral in a direction `v` is the Fourier integral of the
-derivative of `g` in the direction `v`. -/
+/-- The derivative of the Fourier integral in a direction {lean}`v` is the Fourier integral of the
+derivative of {lean}`g` in the direction {lean}`v`. -/
 theorem integral_fourierChar_smul_fderiv_apply [NormedSpace ℝ P] (hg : ContDiff ℝ 1 g)
     {ξ : P} (hK : IsCompact K) (hKg : ∀ᶠ ξ' in 𝓝 ξ, ∀ y ∉ K, g (y, ξ') = 0) (η : E) (v : P) :
     (∫ y, (𝐞 (-⟪y, η⟫) : ℂ) • fderiv ℝ (fun ξ ↦ g (y, ξ)) ξ) v =
@@ -106,9 +110,9 @@ theorem integral_fourierChar_smul_fderiv_apply [NormedSpace ℝ P] (hg : ContDif
   rw [ContinuousLinearMap.integral_apply (integrable_fourierChar_smul_fderiv hg hK hKg η)]
   simp only [smul_apply]
 
-/-- The Fourier integral in the first variable of a continuous `g` vanishing for first variables
-outside a compact set, as long as the second variable is near `q₀.2`, is jointly continuous in the
-dual variable and the second variable at `q₀`. -/
+/-- The Fourier integral in the first variable of a continuous {lean}`g` vanishing for first
+variables outside a compact set, as long as the second variable is near {lean}`q₀.2`, is jointly
+continuous in the dual variable and the second variable at {lean}`q₀`. -/
 theorem continuousAt_integral_fourierChar_smul (hg : Continuous g) (hK : IsCompact K)
     {q₀ : E × P} (hKg : ∀ᶠ ξ in 𝓝 q₀.2, ∀ y ∉ K, g (y, ξ) = 0) :
     ContinuousAt (fun q : E × P ↦ ∫ y, (𝐞 (-⟪y, q.1⟫) : ℂ) • g (y, q.2)) q₀ := by
@@ -118,8 +122,9 @@ theorem continuousAt_integral_fourierChar_smul (hg : Continuous g) (hK : IsCompa
     (Continuous.continuousOn (by fun_prop)) fun q y hq hy ↦ by simp [ht q.2 hq y hy]
   exact h.continuousAt ((htopen.preimage continuous_snd).mem_nhds hq₀)
 
-/-- The Fourier integral in the first variable of a continuous `g` vanishing for first variables
-outside a compact set is jointly continuous in the dual variable and the second variable. -/
+/-- The Fourier integral in the first variable of a continuous {lean}`g` vanishing for first
+variables outside a compact set is jointly continuous in the dual variable and the second variable.
+-/
 theorem continuous_integral_fourierChar_smul (hg : Continuous g) (hK : IsCompact K)
     (hKg : ∀ y ∉ K, ∀ ξ, g (y, ξ) = 0) :
     Continuous fun q : E × P ↦ ∫ y, (𝐞 (-⟪y, q.1⟫) : ℂ) • g (y, q.2) :=

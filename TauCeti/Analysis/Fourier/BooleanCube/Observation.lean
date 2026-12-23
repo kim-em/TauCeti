@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Walsh
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 
+set_option doc.verso true
+
 /-!
 # Walsh coefficients of a finite observation
 
@@ -21,7 +23,7 @@ information outside the observed signs.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.3, pp. 309–311.
 -/
 

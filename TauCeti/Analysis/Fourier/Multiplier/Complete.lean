@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.Multiplier.Norm
 import TauCeti.Analysis.Fourier.Multiplier.Limit
 import TauCeti.Analysis.Fourier.Multiplier.SymbolLowerBound
 
+set_option doc.verso true
+
 /-!
 # Completeness of Bochner measurable Fourier multipliers
 
@@ -23,7 +25,7 @@ by dominated convergence and Fatou's lemma. The fibres need not be reflexive or 
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

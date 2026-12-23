@@ -15,13 +15,15 @@ import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import Mathlib.Algebra.Polynomial.OfFn
 import Mathlib.Algebra.Polynomial.Roots
 
+set_option doc.verso true
+
 /-!
 # Separating circle frequencies by powers of an integer
 
-The curves `t ↦ (r i * N ^ i) • t` become uniformly distributed in a finite product of
-unit circles as the integer `N` tends to infinity, provided every fixed integer `r i` is
+The curves $`t \mapsto (r(i) \cdot N^i) \cdot t` become uniformly distributed in a finite product of
+unit circles as the integer $`N` tends to infinity, provided every fixed integer $`r(i)` is
 nonzero. Consequently, restricting a continuous Banach-valued function to these curves
-preserves its finite-exponent `Lᵖ` norm in the limit. The weights may have either sign.
+preserves its finite-exponent $`L^p` norm in the limit. The weights may have either sign.
 
 This norm limit permits transfer of inequalities for adapted trigonometric polynomials
 from one circle to products of circles. Different coordinate frequencies can be separated
@@ -29,7 +31,7 @@ without changing the limiting norms of either side of the inequality.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.4 (frequency separation in the necessity of the UMD property).
 -/
 
@@ -128,7 +130,7 @@ theorem tendsto_integral_comp_mul_pow_zsmul (hr : ∀ i, r i ≠ 0)
     (ContinuousLinearMap.tendsto_apply_of_dense hd (.of_forall hnorm) hspan g)
 
 /-- Restricting a continuous function to increasingly separated circle frequencies preserves
-its finite-exponent `Lᵖ` norm in the limit, for any normed additive fibre. -/
+its finite-exponent $`L^p` norm in the limit, for any normed additive fibre. -/
 theorem tendsto_lpNorm_comp_mul_pow_zsmul {E : Type*} [NormedAddCommGroup E]
     (hr : ∀ i, r i ≠ 0) (f : C(UnitAddTorus (Fin d), E)) {p : ℝ≥0∞}
     (hp : p ≠ ∞) :

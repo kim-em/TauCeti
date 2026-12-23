@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Walsh
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Signs
 public import TauCeti.Data.ZMod.IntUnitsPower
 
+set_option doc.verso true
+
 /-!
 # The vector-valued Rademacher projection
 
@@ -19,10 +21,11 @@ first-order projection. Under the uniform-average dual pairing, the projection
 transposes to the same projection on dual-valued functions.
 
 The vector-valued Walsh expansion and coefficients come from
-`TauCeti.Analysis.Fourier.BooleanCube.Walsh`. The projection composes the sign-cube extractor
-`TauCeti.rademacherCoeff` with Walsh synthesis, using `TauCeti.signCubeEquiv` to change variables.
-The mathematical reference for the vector-valued expansion and first-order projection is
-Hytönen, van Neerven, Veraar and Weis, *Analysis in Banach Spaces I*, §4.3, pp. 309–311.
+{module}`TauCeti.Analysis.Fourier.BooleanCube.Walsh`. The projection composes the sign-cube
+extractor {name}`TauCeti.rademacherCoeff` with Walsh synthesis, using {name}`TauCeti.signCubeEquiv`
+to change variables. The mathematical reference for the vector-valued expansion and first-order
+projection is Hytönen, van Neerven, Veraar and Weis, _Analysis in Banach Spaces I_, §4.3, pp.
+309–311.
 -/
 
 public section
@@ -45,8 +48,8 @@ variable {ι E F : Type*} [Fintype ι] [DecidableEq ι]
     [AddCommMonoid E] [Module ℝ E] [AddCommMonoid F] [Module ℝ F]
 
 /-- The first-order Rademacher projection on vector-valued functions on the Boolean cube
-`ι → ZMod 2`: it keeps the singleton Walsh terms,
-`x ↦ ∑ i, walsh {i} x • walshCoeff f {i}`. -/
+{lean}`ι → ZMod 2`: it keeps the singleton Walsh terms,
+$`x \mapsto \sum_i \operatorname{walsh}(\{i\}, x) \cdot \operatorname{walshCoeff}(f, \{i\})`. -/
 noncomputable def rademacherProjection :
     ((ι → ZMod 2) → E) →ₗ[ℝ] ((ι → ZMod 2) → E) := by
   letI : AddCommGroup E := Module.addCommMonoidToAddCommGroup ℝ

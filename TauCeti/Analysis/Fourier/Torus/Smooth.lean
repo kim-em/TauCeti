@@ -15,76 +15,88 @@ import TauCeti.Analysis.Fourier.Torus.FourierCoeff
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Topology.Instances.AddCircle.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions on the torus and the convergence of their Fourier series
 
-A function `f` on the unit torus `UnitAddTorus d = (ℝ / ℤ)^d` is smooth when its lift
-`x ↦ f (fun i ↦ (x i : UnitAddCircle))` to `d → ℝ` is `C^∞`. These functions form the complex
-subspace `TauCeti.UnitAddTorus.smoothFunctions d`, whose topology is given by the `C^N` norms: the
-suprema of the derivatives of order at most `N` of the lift. Instead of these suprema, this file
-uses the predicate `TauCeti.UnitAddTorus.DerivBound N M f`, which says that `M` bounds those
-derivatives. Continuity of a linear map `T` from smooth functions to a normed space is expressed
-by a bound: there are `C` and `N` with `‖T f‖ ≤ C * M` whenever `DerivBound N M f`.
+A function $`f` on the unit torus $`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` is
+smooth when its lift $`x \mapsto f(i \mapsto (x(i) : \operatorname{UnitAddCircle}))` to
+$`d \to \mathbb{R}` is $`C^{\infty}`. These functions form the complex subspace
+{forward}`TauCeti.UnitAddTorus.smoothFunctions` $`d`, whose topology is given by the $`C^N` norms:
+the suprema of the derivatives of order at most $`N` of the lift. Instead of these suprema, this
+file uses the predicate {forward}`TauCeti.UnitAddTorus.DerivBound` $`N` $`M` $`f`, which says that
+$`M` bounds those derivatives. Continuity of a linear map $`T` from smooth functions to a normed
+space is expressed by a bound: there are $`C` and $`N` with $`\|T(f)\| \le C \cdot M` whenever
+{forward}`TauCeti.UnitAddTorus.DerivBound` $`N` $`M` $`f`.
 
-The Fourier coefficients of a smooth function decay faster than every power of `‖n‖`, while the
-derivatives of order `j` of the Fourier monomial `mFourier n` are bounded by
-`(2π (card d) ‖n‖) ^ j`. Hence the Fourier series of a smooth function converges to it in every
-`C^N` norm. Applying a continuous linear map `T` termwise, `T f` is the sum of the values of `T`
-on the monomials, weighted by the Fourier coefficients of `f`; in particular `T` is determined by
-these values. These expansions are the input to the Fourier-series proof of the Schwartz kernel
-theorem.
+The Fourier coefficients of a smooth function decay faster than every power of $`\|n\|`, while the
+derivatives of order $`j` of the Fourier monomial $`\operatorname{mFourier}(n)` are bounded by
+$`(2\pi (\operatorname{card} d) \|n\|)^j`. Hence the Fourier series of a smooth function converges
+to it in every $`C^N` norm. Applying a continuous linear map $`T` termwise, $`T(f)` is the sum of
+the values of $`T` on the monomials, weighted by the Fourier coefficients of $`f`; in particular
+$`T` is determined by these values. These expansions are the input to the Fourier-series proof of
+the Schwartz kernel theorem.
 
-Conversely, a trigonometric series `∑ n, c n • mFourier n` whose coefficients decrease rapidly
-converges in every `C^N` norm, so it is a smooth function, with Fourier coefficients `c`.
+Conversely, a trigonometric series $`\sum_n c(n) \cdot \operatorname{mFourier}(n)` whose
+coefficients decrease rapidly converges in every $`C^N` norm, so it is a smooth function, with
+Fourier coefficients $`c`.
 
 ## Main definitions
 
-* `TauCeti.UnitAddTorus.smoothFunctions d`: the smooth functions on `UnitAddTorus d`.
-* `TauCeti.UnitAddTorus.DerivBound N M f`: `M` bounds the derivatives of order at most `N` of the
-  lift of `f`.
-* `TauCeti.UnitAddTorus.mFourierSmooth n`: the Fourier monomial `mFourier n` as a smooth function.
-* `TauCeti.UnitAddTorus.mFourierCoeffₗ n`: the `n`-th Fourier coefficient as a linear form on
-  smooth functions.
-* `UnitAddTorus.lineDeriv f w`: the derivative of a function `f` on `UnitAddTorus d` in the
-  direction `w : d → ℝ`.
+* {forward}`TauCeti.UnitAddTorus.smoothFunctions` $`d`: the smooth functions on
+  {forward_lean}`UnitAddTorus d`.
+* {forward}`TauCeti.UnitAddTorus.DerivBound` $`N` $`M` $`f`: $`M` bounds the derivatives of order at
+  most $`N` of the lift of $`f`.
+* {forward}`TauCeti.UnitAddTorus.mFourierSmooth` $`n`: the Fourier monomial
+  $`\operatorname{mFourier}(n)` as a smooth function.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeffₗ` $`n`: the $`n`-th Fourier coefficient as a linear
+  form on smooth functions.
+* {forward_lean}`UnitAddTorus.lineDeriv f w`: the derivative of a function $`f` on
+  {forward_lean}`UnitAddTorus d` in the direction $`w : d \to \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.exists_derivBound`: a smooth function satisfies a `C^N` bound for every
-  `N`.
-* `TauCeti.UnitAddTorus.DerivBound.add`, `TauCeti.UnitAddTorus.DerivBound.sub` and
-  `TauCeti.UnitAddTorus.DerivBound.const_smul`: the `C^N` bounds of sums and scalar multiples.
-* `TauCeti.UnitAddTorus.norm_iteratedFDeriv_mFourier_le` and
-  `TauCeti.UnitAddTorus.derivBound_mFourier`: the derivative bounds for the Fourier monomials.
-* `TauCeti.UnitAddTorus.one_add_norm_pow_mul_norm_mFourierCoeff_le`: the decay estimate
-  `(1 + ‖n‖) ^ k * ‖mFourierCoeff f n‖ ≤ 2 ^ (k + 1) * M` under the bound `DerivBound k M f`.
-* `TauCeti.UnitAddTorus.summable_norm_mFourierCoeff_mul_pow`: the coefficients of a smooth
-  function remain summable after multiplication by any polynomial weight `(1 + R ‖n‖) ^ N`.
-* `TauCeti.UnitAddTorus.summable_mFourierCoeff_smul_of_norm_le` and
-  `TauCeti.UnitAddTorus.norm_tsum_mFourierCoeff_smul_le`: the pairing `∑' n, f̂(n) • T n` of a
-  smooth `f` with polynomially growing vectors `T n` converges absolutely, with norm bounded by a
-  `C^N` bound of `f`.
-* `TauCeti.UnitAddTorus.eventually_derivBound_sub_sum`: the Fourier series of a smooth function
-  converges to it in every `C^N` norm.
-* `TauCeti.UnitAddTorus.tsum_smul_mFourier_mem_smoothFunctions` and
-  `TauCeti.UnitAddTorus.tsum_smul_mFourier_mem_smoothFunctions_of_bounded`: a trigonometric series
-  with rapidly decreasing coefficients is a smooth function.
-* `TauCeti.UnitAddTorus.tsum_smul_mFourier_mem_smoothFunctions_of_norm_le` and
-  `TauCeti.UnitAddTorus.mFourierCoeff_tsum_smul_mFourier_of_norm_le`: a trigonometric series whose
-  coefficients are dominated by those of a smooth function is smooth, with those coefficients.
-* `LinearMap.hasSum_mFourierCoeff_smul_apply`: a continuous linear map applied to a
-  smooth function `f` is the sum of its values on the Fourier monomials, weighted by the Fourier
-  coefficients of `f`.
-* `TauCeti.UnitAddTorus.linearMap_eq_of_apply_mFourierSmooth_eq`: two continuous linear maps that
-  agree on the Fourier monomials are equal.
-* `UnitAddTorus.lineDeriv_mem_smoothFunctions` and `UnitAddTorus.mFourierCoeff_lineDeriv`: the
-  directional derivatives of a smooth function are smooth, with Fourier coefficients multiplied by
-  `2πi ∑ i, n i * w i`.
+* {forward}`TauCeti.UnitAddTorus.exists_derivBound`: a smooth function satisfies a $`C^N` bound for
+  every $`N`.
+* {forward}`TauCeti.UnitAddTorus.DerivBound.add`, {forward}`TauCeti.UnitAddTorus.DerivBound.sub` and
+  {forward}`TauCeti.UnitAddTorus.DerivBound.const_smul`: the $`C^N` bounds of sums and scalar
+  multiples.
+* {forward}`TauCeti.UnitAddTorus.norm_iteratedFDeriv_mFourier_le` and
+  {forward}`TauCeti.UnitAddTorus.derivBound_mFourier`: the derivative bounds for the Fourier
+  monomials.
+* {forward}`TauCeti.UnitAddTorus.one_add_norm_pow_mul_norm_mFourierCoeff_le`: the decay estimate
+  $`(1 + \|n\|)^k \cdot \|\operatorname{mFourierCoeff}(f, n)\| \le 2^{k + 1} \cdot M` under the
+  bound {forward}`TauCeti.UnitAddTorus.DerivBound` $`k` $`M` $`f`.
+* {forward}`TauCeti.UnitAddTorus.summable_norm_mFourierCoeff_mul_pow`: the coefficients of a smooth
+  function remain summable after multiplication by any polynomial weight $`(1 + R \|n\|)^N`.
+* {forward}`TauCeti.UnitAddTorus.summable_mFourierCoeff_smul_of_norm_le` and
+  {forward}`TauCeti.UnitAddTorus.norm_tsum_mFourierCoeff_smul_le`: the pairing
+  $`\sum_n \hat{f}(n) \cdot T(n)` of a smooth $`f` with polynomially growing vectors $`T(n)`
+  converges absolutely, with norm bounded by a $`C^N` bound of $`f`.
+* {forward}`TauCeti.UnitAddTorus.eventually_derivBound_sub_sum`: the Fourier series of a smooth
+  function converges to it in every $`C^N` norm.
+* {forward}`TauCeti.UnitAddTorus.tsum_smul_mFourier_mem_smoothFunctions` and
+  {forward}`TauCeti.UnitAddTorus.tsum_smul_mFourier_mem_smoothFunctions_of_bounded`: a trigonometric
+  series with rapidly decreasing coefficients is a smooth function.
+* {forward}`TauCeti.UnitAddTorus.tsum_smul_mFourier_mem_smoothFunctions_of_norm_le` and
+  {forward}`TauCeti.UnitAddTorus.mFourierCoeff_tsum_smul_mFourier_of_norm_le`: a trigonometric
+  series whose coefficients are dominated by those of a smooth function is smooth, with those
+  coefficients.
+* {forward}`LinearMap.hasSum_mFourierCoeff_smul_apply`: a continuous linear map applied to a
+  smooth function $`f` is the sum of its values on the Fourier monomials, weighted by the Fourier
+  coefficients of $`f`.
+* {forward}`TauCeti.UnitAddTorus.linearMap_eq_of_apply_mFourierSmooth_eq`: two continuous linear
+  maps that agree on the Fourier monomials are equal.
+* {forward}`UnitAddTorus.lineDeriv_mem_smoothFunctions` and
+  {forward}`UnitAddTorus.mFourierCoeff_lineDeriv`: the directional derivatives of a smooth function
+  are smooth, with Fourier coefficients multiplied by $`2\pi i \sum_i n(i) \cdot w(i)`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, third edition, Graduate Texts in Mathematics 249,
+* L. Grafakos, _Classical Fourier Analysis_, third edition, Graduate Texts in Mathematics 249,
   Springer, 2014, Section 3.2 (Fourier series of smooth functions on the torus).
 -/
 
@@ -103,7 +115,8 @@ variable {d : Type*} [Fintype d]
 
 /-! ### Smooth functions and bounds for their derivatives -/
 
-/-- The smooth functions on the torus `UnitAddTorus d`: those whose lift to `d → ℝ` is `C^∞`. -/
+/-- The smooth functions on the torus {lean}`UnitAddTorus d`: those whose lift to
+$`d \to \mathbb{R}` is $`C^{\infty}`. -/
 def smoothFunctions (d : Type*) [Fintype d] : Submodule ℂ (UnitAddTorus d → ℂ) where
   carrier := {f | ContDiff ℝ ∞ fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)}
   add_mem' {_ _} hf hg := by
@@ -130,9 +143,10 @@ theorem integrable_of_mem_smoothFunctions {f : UnitAddTorus d → ℂ} (hf : f �
     MeasureTheory.Integrable f :=
   (continuous_of_mem_smoothFunctions hf).integrable_of_hasCompactSupport (.of_compactSpace _)
 
-/-- `DerivBound N M f` states that `M` bounds the derivatives of order at most `N` of the lift
-`x ↦ f (fun i ↦ (x i : UnitAddCircle))` of `f` to `d → ℝ`. For a smooth function `f`, the least
-such `M` is the `C^N` norm of `f`. -/
+/-- {lean}`DerivBound N M f` states that {lean}`M` bounds the derivatives of order at most {lean}`N`
+of the lift $`x \mapsto f(i \mapsto (x(i) : \operatorname{UnitAddCircle}))` of {lean}`f` to
+$`d \to \mathbb{R}`. For a smooth function {lean}`f`, the least such {lean}`M` is the $`C^N` norm of
+{lean}`f`. -/
 def DerivBound (N : ℕ) (M : ℝ) (f : UnitAddTorus d → ℂ) : Prop :=
   ∀ j ≤ N, ∀ x : d → ℝ,
     ‖iteratedFDeriv ℝ j (fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) x‖ ≤ M
@@ -151,7 +165,7 @@ theorem DerivBound.mono {N : ℕ} {M M' : ℝ} {f : UnitAddTorus d → ℂ} (h :
     (hM : M ≤ M') : DerivBound N M' f :=
   fun j hj x ↦ (h j hj x).trans hM
 
-/-- A bound for the derivatives of order at most `N` bounds those of smaller order. -/
+/-- A bound for the derivatives of order at most {lean}`N` bounds those of smaller order. -/
 theorem DerivBound.of_le {N N' : ℕ} {M : ℝ} {f : UnitAddTorus d → ℂ} (h : DerivBound N M f)
     (hN : N' ≤ N) : DerivBound N' M f :=
   fun j hj x ↦ h j (hj.trans hN) x
@@ -197,7 +211,7 @@ theorem DerivBound.nonneg {N : ℕ} {M : ℝ} {f : UnitAddTorus d → ℂ} (h : 
 theorem derivBound_zero (N : ℕ) : DerivBound N 0 (0 : UnitAddTorus d → ℂ) := fun j _ x ↦ by
   simp
 
-/-- A smooth function on the torus satisfies a `C^N` bound for every `N`. -/
+/-- A smooth function on the torus satisfies a $`C^N` bound for every {lean}`N`. -/
 theorem exists_derivBound {f : UnitAddTorus d → ℂ} (hf : f ∈ smoothFunctions d) (N : ℕ) :
     ∃ M, DerivBound N M f := by
   choose M hM using fun j : ℕ ↦ exists_forall_norm_iteratedFDeriv_le f
@@ -208,7 +222,9 @@ theorem exists_derivBound {f : UnitAddTorus d → ℂ} (hf : f ∈ smoothFunctio
 
 /-! ### The Fourier monomials -/
 
-/-- The linear form `x ↦ 2πi ∑ i, n i * x i`, whose exponential is the lift of `mFourier n`. -/
+/-- The linear form $`x \mapsto 2\pi i \sum_i n(i) \cdot x(i)`, whose exponential is the lift of
+{lean}`mFourier n`.
+-/
 private def phase (n : d → ℤ) : (d → ℝ) →L[ℝ] ℂ :=
   ∑ i, (2 * π * I * n i) • (ofRealCLM ∘L ContinuousLinearMap.proj i)
 
@@ -240,7 +256,7 @@ theorem mFourier_mem_smoothFunctions (n : d → ℤ) : ⇑(mFourier n) ∈ smoot
   rw [mem_smoothFunctions, lift_mFourier]
   exact Complex.contDiff_exp.comp (phase n).contDiff
 
-/-- The Fourier monomial `mFourier n` as a smooth function on the torus. -/
+/-- The Fourier monomial {lean}`mFourier n` as a smooth function on the torus. -/
 def mFourierSmooth (n : d → ℤ) : smoothFunctions d :=
   ⟨mFourier n, mFourier_mem_smoothFunctions n⟩
 
@@ -249,8 +265,9 @@ theorem coe_mFourierSmooth (n : d → ℤ) :
     ((mFourierSmooth n : smoothFunctions d) : UnitAddTorus d → ℂ) = mFourier n :=
   (rfl)
 
-/-- The derivatives of order `j` of the lift of the Fourier monomial `mFourier n` are bounded by
-`(2π (card d) ‖n‖) ^ j`, where `‖n‖` is the sup norm of `n : d → ℤ`. -/
+/-- The derivatives of order {lean}`j` of the lift of the Fourier monomial {lean}`mFourier n` are
+bounded by $`(2\pi (\operatorname{card} d) \|n\|)^j`, where $`\|n\|` is the sup norm of
+$`n : d \to \mathbb{Z}`. -/
 theorem norm_iteratedFDeriv_mFourier_le (n : d → ℤ) (j : ℕ) (x : d → ℝ) :
     ‖iteratedFDeriv ℝ j (fun x : d → ℝ ↦ mFourier n fun i ↦ (x i : UnitAddCircle)) x‖ ≤
       (2 * π * Fintype.card d * ‖n‖) ^ j := by
@@ -263,7 +280,8 @@ theorem norm_iteratedFDeriv_mFourier_le (n : d → ℤ) (j : ℕ) (x : d → ℝ
     Fintype.card_fin]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_phase_le n) j
 
-/-- The Fourier monomial `mFourier n` satisfies the `C^N` bound `(1 + 2π (card d) ‖n‖) ^ N`. -/
+/-- The Fourier monomial {lean}`mFourier n` satisfies the $`C^N` bound
+$`(1 + 2\pi (\operatorname{card} d) \|n\|)^N`. -/
 theorem derivBound_mFourier (n : d → ℤ) (N : ℕ) :
     DerivBound N ((1 + 2 * π * Fintype.card d * ‖n‖) ^ N) (mFourier n) := fun j hj x ↦
   (norm_iteratedFDeriv_mFourier_le n j x).trans <|
@@ -272,8 +290,8 @@ theorem derivBound_mFourier (n : d → ℤ) (N : ℕ) :
 
 /-! ### Rapid decay of the Fourier coefficients -/
 
-/-- **Rapid decay of the Fourier coefficients.** If the lift of `f` is `C^k` and
-`DerivBound k M f`, then `(1 + ‖n‖) ^ k * ‖mFourierCoeff f n‖ ≤ 2 ^ (k + 1) * M`. -/
+/-- *Rapid decay of the Fourier coefficients.* If the lift of {lean}`f` is $`C^k` and
+{lean}`DerivBound k M f`, then {lean}`(1 + ‖n‖) ^ k * ‖mFourierCoeff f n‖ ≤ 2 ^ (k + 1) * M`. -/
 theorem one_add_norm_pow_mul_norm_mFourierCoeff_le {f : UnitAddTorus d → ℂ} {k : ℕ}
     (hf : ContDiff ℝ k fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) {M : ℝ}
     (hM : DerivBound k M f) (n : d → ℤ) :
@@ -297,9 +315,11 @@ theorem one_add_norm_pow_mul_norm_mFourierCoeff_le {f : UnitAddTorus d → ℂ} 
     _ ≤ 2 ^ k * (M + M) := by gcongr
     _ = 2 ^ (k + 1) * M := by ring
 
-/-- A summable form of the decay estimate: if the lift of `f` is `C^(N + card d + 1)` and
-`DerivBound (N + card d + 1) M f`, then `(1 + ‖n‖) ^ N * ‖mFourierCoeff f n‖` is bounded by
-`2 ^ (N + card d + 2) * M` times the summable weight `(1 + ‖n‖) ^ (-(card d + 1))`. -/
+/-- A summable form of the decay estimate: if the lift of {lean}`f` is
+$`C^{N + \operatorname{card} d + 1}` and {lean}`DerivBound (N + Fintype.card d + 1) M f`, then
+{lean}`(1 + ‖n‖) ^ N * ‖mFourierCoeff f n‖` is bounded by
+$`2^{N + \operatorname{card} d + 2} \cdot M` times the summable weight
+$`(1 + \|n\|)^{-(\operatorname{card} d + 1)}`. -/
 theorem one_add_norm_pow_mul_norm_mFourierCoeff_le_mul_inv {f : UnitAddTorus d → ℂ} {N : ℕ}
     (hf : ContDiff ℝ (N + Fintype.card d + 1) fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))
     {M : ℝ} (hM : DerivBound (N + Fintype.card d + 1) M f) (n : d → ℤ) :
@@ -313,7 +333,7 @@ theorem one_add_norm_pow_mul_norm_mFourierCoeff_le_mul_inv {f : UnitAddTorus d �
     _ = 2 ^ (N + Fintype.card d + 2) * M := by ring
 
 /-- The Fourier coefficients of a smooth function remain absolutely summable after
-multiplication by the polynomial weight `(1 + R ‖n‖) ^ N`, for every `R ≥ 0` and `N`. -/
+multiplication by the polynomial weight $`(1 + R \|n\|)^N`, for every $`R \ge 0` and {lean}`N`. -/
 theorem summable_norm_mFourierCoeff_mul_pow {f : UnitAddTorus d → ℂ} (hf : f ∈ smoothFunctions d)
     {R : ℝ} (hR : 0 ≤ R) (N : ℕ) :
     Summable fun n ↦ ‖mFourierCoeff f n‖ * (1 + R * ‖n‖) ^ N := by
@@ -334,9 +354,9 @@ theorem summable_norm_mFourierCoeff_mul_pow {f : UnitAddTorus d → ℂ} (hf : f
           ((1 + ‖n‖) ^ (Fintype.card d + 1))⁻¹) := by gcongr
     _ = _ := by ring
 
-/-- **Fourier pairings with polynomially growing vectors.** If the vectors `T n` grow at most
-polynomially, `‖T n‖ ≤ C (1 + ‖n‖) ^ N`, then the series `∑ n, f̂(n) • T n` converges absolutely
-for every smooth `f`. -/
+/-- *Fourier pairings with polynomially growing vectors.* If the vectors $`T(n)` grow at most
+polynomially, $`\|T n\| \le C (1 + \|n\|)^N`, then the series $`\sum_n \hat{f}(n) \cdot T(n)`
+converges absolutely for every smooth {lean}`f`. -/
 theorem summable_mFourierCoeff_smul_of_norm_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {f : UnitAddTorus d → ℂ} (hf : f ∈ smoothFunctions d)
     {T : (d → ℤ) → E} {C : ℝ} {N : ℕ} (hT : ∀ n, ‖T n‖ ≤ C * (1 + ‖n‖) ^ N) :
@@ -349,10 +369,11 @@ theorem summable_mFourierCoeff_smul_of_norm_le {E : Type*} [NormedAddCommGroup E
         exact hT n
     _ = C * (‖mFourierCoeff f n‖ * (1 + 1 * ‖n‖) ^ N) := by ring
 
-/-- **The norm of a Fourier pairing with polynomially growing vectors.** If
-`‖T n‖ ≤ C (1 + ‖n‖) ^ N` for all `n`, then for every smooth `f` with
-`DerivBound (N + card d + 1) M f` the sum `∑' n, f̂(n) • T n` has norm at most
-`C 2 ^ (N + card d + 2) S M`, where `S = ∑' n, (1 + ‖n‖) ^ (-(card d + 1))`. -/
+/-- *The norm of a Fourier pairing with polynomially growing vectors.* If
+$`\|T n\| \le C (1 + \|n\|)^N` for all $`n`, then for every smooth {lean}`f` with
+{lean}`DerivBound (N + Fintype.card d + 1) M f` the sum $`\sum_n \hat{f}(n) \cdot T(n)` has norm at
+most $`C 2^{N + \operatorname{card} d + 2} S M`, where
+$`S = \sum_n (1 + \|n\|)^{-(\operatorname{card} d + 1)}`. -/
 theorem norm_tsum_mFourierCoeff_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {f : UnitAddTorus d → ℂ} (hf : f ∈ smoothFunctions d) {T : (d → ℤ) → E} {C : ℝ} {N : ℕ}
     (hT : ∀ n, ‖T n‖ ≤ C * (1 + ‖n‖) ^ N) {M : ℝ} (hM : DerivBound (N + Fintype.card d + 1) M f) :
@@ -374,11 +395,13 @@ theorem norm_tsum_mFourierCoeff_smul_le {E : Type*} [NormedAddCommGroup E] [Norm
   · rw [tsum_mul_left]
     ring
 
-/-! ### Convergence of Fourier series in the `C^N` norms -/
+/-! ### Convergence of Fourier series in the $`C^N` norms -/
 
-/-- **Convergence of Fourier series in the `C^N` norms.** For a smooth function `f` on the torus,
-every `N` and every `ε > 0`, the remainders `f - ∑ n ∈ s, mFourierCoeff f n • mFourier n` of the
-Fourier series of `f` eventually satisfy the `C^N` bound `ε` as the finite set `s` grows. -/
+/-- *Convergence of Fourier series in the $`C^N` norms.* For a smooth function {lean}`f` on the
+torus, every {lean}`N` and every $`\varepsilon > 0`, the remainders
+$`f - \sum_{n \in s} \operatorname{mFourierCoeff}(f, n) \cdot \operatorname{mFourier}(n)` of the
+Fourier series of {lean}`f` eventually satisfy the $`C^N` bound {lean}`ε` as the finite set $`s`
+grows. -/
 theorem eventually_derivBound_sub_sum {f : UnitAddTorus d → ℂ} (hf : f ∈ smoothFunctions d)
     (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ s : Finset (d → ℤ) in atTop,
@@ -434,10 +457,11 @@ theorem eventually_derivBound_sub_sum {f : UnitAddTorus d → ℂ} (hf : f ∈ s
   refine (tsum_of_norm_bounded hws fun n ↦ ?_).trans hs.le
   exact (hterm j n x).trans (hvw j hj n)
 
-/-- **Expansion of a continuous linear map in Fourier modes.** Let `T` be a linear map on the
-smooth functions on the torus which is continuous for the `C^N` norm: `‖T u‖ ≤ C * M` whenever
-`DerivBound N M u`. Then for every smooth `f`, `T f` is the sum of the values `T (mFourier n)`,
-weighted by the Fourier coefficients of `f`. -/
+/-- *Expansion of a continuous linear map in Fourier modes.* Let {lean}`T` be a linear map on the
+smooth functions on the torus which is continuous for the $`C^N` norm: $`\|T(u)\| \le C \cdot M`
+whenever $`\operatorname{DerivBound}(N, M, u)`. Then for every smooth {lean}`f`, {lean}`T f` is the
+sum of the values $`T(\operatorname{mFourier}(n))`, weighted by the Fourier coefficients of
+{lean}`f`. -/
 theorem _root_.LinearMap.hasSum_mFourierCoeff_smul_apply {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] (T : smoothFunctions d →ₗ[ℂ] F) {C : ℝ} {N : ℕ}
     (hT : ∀ (u : smoothFunctions d) M, DerivBound N M (u : UnitAddTorus d → ℂ) → ‖T u‖ ≤ C * M)
@@ -458,8 +482,8 @@ theorem _root_.LinearMap.hasSum_mFourierCoeff_smul_apply {F : Type*} [NormedAddC
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
       nlinarith [abs_nonneg C]
 
-/-- **Uniqueness of continuous linear maps.** Two linear maps on the smooth functions on the torus,
-each continuous for some `C^N` norm, are equal as soon as they agree on the Fourier monomials. -/
+/-- *Uniqueness of continuous linear maps.* Two linear maps on the smooth functions on the torus,
+each continuous for some $`C^N` norm, are equal as soon as they agree on the Fourier monomials. -/
 theorem linearMap_eq_of_apply_mFourierSmooth_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] {T T' : smoothFunctions d →ₗ[ℂ] F}
     (hT : ∃ (C : ℝ) (N : ℕ), ∀ (u : smoothFunctions d) M,
@@ -486,9 +510,9 @@ theorem hasSum_mFourierCoeff_smul_mFourier {f : UnitAddTorus d → ℂ}
 
 /-! ### Smooth functions from rapidly decreasing coefficients -/
 
-/-- **Rapidly decreasing coefficients give a smooth function.** If `‖c n‖ * ‖n‖ ^ k` is summable
-for every `k`, then the trigonometric series `∑ n, c n • mFourier n` is a smooth function on the
-torus. -/
+/-- *Rapidly decreasing coefficients give a smooth function.* If $`\|c(n)\| \cdot \|n\|^k` is
+summable for every $`k`, then the trigonometric series
+$`\sum_n c(n) \cdot \operatorname{mFourier}(n)` is a smooth function on the torus. -/
 theorem tsum_smul_mFourier_mem_smoothFunctions {c : (d → ℤ) → ℂ}
     (hc : ∀ k : ℕ, Summable fun n ↦ ‖c n‖ * ‖n‖ ^ k) :
     (fun z ↦ ∑' n, c n • mFourier n z) ∈ smoothFunctions d := by
@@ -501,8 +525,8 @@ theorem tsum_smul_mFourier_mem_smoothFunctions {c : (d → ℤ) → ℂ}
       (mod_cast le_top)), norm_smul]
     exact mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_mFourier_le n k x) (norm_nonneg _)
 
-/-- **Rapidly decreasing coefficients give a smooth function**, under the classical hypothesis
-that `‖n‖ ^ k * ‖c n‖` is bounded for every `k`. -/
+/-- *Rapidly decreasing coefficients give a smooth function*, under the classical hypothesis
+that $`\|n\|^k \cdot \|c(n)\|` is bounded for every $`k`. -/
 theorem tsum_smul_mFourier_mem_smoothFunctions_of_bounded {c : (d → ℤ) → ℂ}
     (hc : ∀ k : ℕ, ∃ C, ∀ n, ‖n‖ ^ k * ‖c n‖ ≤ C) :
     (fun z ↦ ∑' n, c n • mFourier n z) ∈ smoothFunctions d := by
@@ -531,8 +555,8 @@ theorem tsum_smul_mFourier_mem_smoothFunctions_of_bounded {c : (d → ℤ) → �
     _ = (1 + ‖n‖) ^ K * ‖c n‖ := by ring
     _ ≤ 2 ^ K * (C₀ + C) := hK
 
-/-- If the coefficients `c` are dominated by a constant multiple of the Fourier coefficients of a
-smooth function `g`, then `‖c n‖ * ‖n‖ ^ k` is summable for every `k`. -/
+/-- If the coefficients {lean}`c` are dominated by a constant multiple of the Fourier coefficients
+of a smooth function {lean}`g`, then $`\|c(n)\| \cdot \|n\|^k` is summable for every {lean}`k`. -/
 theorem summable_norm_mul_pow_of_norm_le_mul_norm_mFourierCoeff {g : UnitAddTorus d → ℂ}
     (hg : g ∈ smoothFunctions d) {c : (d → ℤ) → ℂ} {C : ℝ}
     (hc : ∀ n, ‖c n‖ ≤ C * ‖mFourierCoeff g n‖) (k : ℕ) :
@@ -543,9 +567,9 @@ theorem summable_norm_mul_pow_of_norm_le_mul_norm_mFourierCoeff {g : UnitAddToru
   exact mul_le_mul (hc n) (pow_le_pow_left₀ (norm_nonneg _) (by linarith) k) (by positivity)
     ((norm_nonneg _).trans (hc n))
 
-/-- **Coefficients dominated by those of a smooth function give a smooth function.** If
-`‖c n‖ ≤ C * ‖mFourierCoeff g n‖` for a smooth function `g`, then the trigonometric series
-`∑ n, c n • mFourier n` is a smooth function on the torus. -/
+/-- *Coefficients dominated by those of a smooth function give a smooth function.* If
+{lean}`∀ n, ‖c n‖ ≤ C * ‖mFourierCoeff g n‖` for a smooth function {lean}`g`, then the trigonometric
+series $`\sum_n c(n) \cdot \operatorname{mFourier}(n)` is a smooth function on the torus. -/
 theorem tsum_smul_mFourier_mem_smoothFunctions_of_norm_le {g : UnitAddTorus d → ℂ}
     (hg : g ∈ smoothFunctions d) {c : (d → ℤ) → ℂ} {C : ℝ}
     (hc : ∀ n, ‖c n‖ ≤ C * ‖mFourierCoeff g n‖) :
@@ -553,8 +577,9 @@ theorem tsum_smul_mFourier_mem_smoothFunctions_of_norm_le {g : UnitAddTorus d �
   tsum_smul_mFourier_mem_smoothFunctions
     (summable_norm_mul_pow_of_norm_le_mul_norm_mFourierCoeff hg hc)
 
-/-- If `‖c n‖ ≤ C * ‖mFourierCoeff g n‖` for a smooth function `g`, then the Fourier coefficients of
-the trigonometric series `∑ n, c n • mFourier n` are the `c n`. -/
+/-- If {lean}`‖c n‖ ≤ C * ‖mFourierCoeff g n‖` for a smooth function {lean}`g`, then the Fourier
+coefficients of the trigonometric series $`\sum_n c(n) \cdot \operatorname{mFourier}(n)` are the
+{lean}`c n`. -/
 theorem mFourierCoeff_tsum_smul_mFourier_of_norm_le {g : UnitAddTorus d → ℂ}
     (hg : g ∈ smoothFunctions d) {c : (d → ℤ) → ℂ} {C : ℝ}
     (hc : ∀ n, ‖c n‖ ≤ C * ‖mFourierCoeff g n‖) (n : d → ℤ) :
@@ -564,7 +589,7 @@ theorem mFourierCoeff_tsum_smul_mFourier_of_norm_le {g : UnitAddTorus d → ℂ}
 
 /-! ### Fourier coefficients as linear forms -/
 
-/-- The `n`-th Fourier coefficient as a complex-linear form on the smooth functions. -/
+/-- The {lean}`n`-th Fourier coefficient as a complex-linear form on the smooth functions. -/
 def mFourierCoeffₗ (n : d → ℤ) : smoothFunctions d →ₗ[ℂ] ℂ where
   toFun f := mFourierCoeff (f : UnitAddTorus d → ℂ) n
   map_add' f g := mFourierCoeff_add (integrable_of_mem_smoothFunctions f.property)
@@ -576,13 +601,13 @@ theorem mFourierCoeffₗ_apply (n : d → ℤ) (f : smoothFunctions d) :
     mFourierCoeffₗ n f = mFourierCoeff (f : UnitAddTorus d → ℂ) n :=
   (rfl)
 
-/-- The constant function `1 = mFourier 0` has mean `1`. -/
+/-- The constant function $`1 = \operatorname{mFourier}(0)` has mean $`1`. -/
 theorem mFourierCoeffₗ_zero_mFourierSmooth_zero :
     mFourierCoeffₗ (0 : d → ℤ) (mFourierSmooth 0) = 1 := by
   classical
   simp [mFourierCoeff_mFourier]
 
-/-- The constant function `1 = mFourier 0` is a nonzero smooth function. -/
+/-- The constant function $`1 = \operatorname{mFourier}(0)` is a nonzero smooth function. -/
 theorem mFourierSmooth_zero_ne_zero : mFourierSmooth (0 : d → ℤ) ≠ 0 := fun h ↦ by
   have := congrArg (fun f : smoothFunctions d ↦ (f : UnitAddTorus d → ℂ) 0) h
   simp [mFourier_zero] at this
@@ -597,14 +622,14 @@ variable {d : Type*} [Fintype d]
 
 /-! ### Directional derivatives on the torus -/
 
-/-- The derivative of a function `f` on the torus `UnitAddTorus d` in the direction `w : d → ℝ`:
-its value at `z` is the derivative at `0` of `t ↦ f (z + t w)`. -/
+/-- The derivative of a function {lean}`f` on the torus {lean}`UnitAddTorus d` in the direction
+$`w : d \to \mathbb{R}`: its value at $`z` is the derivative at $`0` of $`t \mapsto f(z + t w)`. -/
 def lineDeriv (f : UnitAddTorus d → ℂ) (w : d → ℝ) : UnitAddTorus d → ℂ :=
   fun z ↦ deriv (fun t : ℝ ↦ f (z + fun i ↦ ((t * w i : ℝ) : UnitAddCircle))) 0
 
 omit [Fintype d] in
-/-- Along the line through the image of `x`, a function on the torus is its lift along the line
-through `x`. -/
+/-- Along the line through the image of {lean}`x`, a function on the torus is its lift along the
+line through {lean}`x`. -/
 private theorem comp_line_eq (f : UnitAddTorus d → ℂ) (x w : d → ℝ) :
     (fun t : ℝ ↦ f ((fun i ↦ (x i : UnitAddCircle)) + fun i ↦ ((t * w i : ℝ) : UnitAddCircle))) =
       fun t ↦ (fun y : d → ℝ ↦ f fun i ↦ (y i : UnitAddCircle)) (x + t • w) := by
@@ -612,7 +637,8 @@ private theorem comp_line_eq (f : UnitAddTorus d → ℂ) (x w : d → ℝ) :
   congr 1
 
 omit [Fintype d] in
-/-- At the image of `x`, the directional derivative of `f` is the derivative of its lift. -/
+/-- At the image of {lean}`x`, the directional derivative of {lean}`f` is the derivative of its
+lift. -/
 theorem lineDeriv_coe [Finite d] {f : UnitAddTorus d → ℂ} (x w : d → ℝ)
     (hf : DifferentiableAt ℝ (fun y : d → ℝ ↦ f fun i ↦ (y i : UnitAddCircle)) x) :
     lineDeriv f w (fun i ↦ (x i : UnitAddCircle)) =
@@ -629,8 +655,8 @@ theorem lineDeriv_const (c : ℂ) (w : d → ℝ) : lineDeriv (fun _ : UnitAddTo
   simp [lineDeriv]
 
 omit [Fintype d] in
-/-- For a function with a differentiable lift, `t ↦ f (z + t w)` has derivative
-`lineDeriv f w z` at `0`. -/
+/-- For a function with a differentiable lift, $`t \mapsto f(z + t w)` has derivative
+{lean}`lineDeriv f w z` at $`0`. -/
 theorem hasDerivAt_lineDeriv [Finite d] {f : UnitAddTorus d → ℂ}
     (hf : Differentiable ℝ fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))
     (w : d → ℝ) {z : UnitAddTorus d} :
@@ -644,7 +670,7 @@ theorem hasDerivAt_lineDeriv [Finite d] {f : UnitAddTorus d → ℂ}
     (f := fun t : ℝ ↦ x + t • w) (0 : ℝ)
     (hf _) (by fun_prop)
 
-/-- A directional derivative of a function with a `C^(n+1)` lift has a `C^n` lift. -/
+/-- A directional derivative of a function with a $`C^{n+1}` lift has a $`C^n` lift. -/
 theorem contDiff_lineDeriv {f : UnitAddTorus d → ℂ} {n : ℕ∞ω}
     (hf : ContDiff ℝ (n + 1) fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) (w : d → ℝ) :
     ContDiff ℝ n fun x : d → ℝ ↦ lineDeriv f w (fun i ↦ (x i : UnitAddCircle)) := by
@@ -660,8 +686,10 @@ theorem lineDeriv_mem_smoothFunctions {f : UnitAddTorus d → ℂ} (hf : f ∈ s
   rw [mem_smoothFunctions]
   exact contDiff_lineDeriv (by simpa using mem_smoothFunctions.1 hf) w
 
-/-- **Fourier coefficients of a directional derivative.** For a function with a `C¹` lift,
-the derivative in direction `w` multiplies its `n`-th coefficient by `2πi ∑ i, n i * w i`. -/
+/-- *Fourier coefficients of a directional derivative.* For a function with a $`C^1` lift, the
+derivative in direction {lean}`w` multiplies its {lean}`n`-th coefficient by
+$`2\pi i \sum_i n(i) \cdot w(i)`.
+-/
 theorem mFourierCoeff_lineDeriv {f : UnitAddTorus d → ℂ}
     (hf : ContDiff ℝ 1 fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle))
     (w : d → ℝ) (n : d → ℤ) :
@@ -672,8 +700,8 @@ theorem mFourierCoeff_lineDeriv {f : UnitAddTorus d → ℂ}
     (continuous_comp_coe_iff.1 (contDiff_lineDeriv (n := 0) hf w).continuous)
     (fun _ ↦ hasDerivAt_lineDeriv (hf.differentiable (by simp)) w) n
 
-/-- For a function with a `C¹` lift, the derivative in coordinate `i` multiplies the `n`-th
-Fourier coefficient by `2πi nᵢ`. -/
+/-- For a function with a $`C^1` lift, the derivative in coordinate {lean}`i` multiplies the
+{lean}`n`-th Fourier coefficient by $`2\pi i n_i`. -/
 theorem mFourierCoeff_lineDeriv_single [DecidableEq d] {f : UnitAddTorus d → ℂ}
     (hf : ContDiff ℝ 1 fun x : d → ℝ ↦ f fun i ↦ (x i : UnitAddCircle)) (i : d) (n : d → ℤ) :
     mFourierCoeff (lineDeriv f (Pi.single i 1)) n =

@@ -22,97 +22,109 @@ import TauCeti.Analysis.Fourier.Torus.Uniqueness
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein's inequalities on the torus
 
-On the torus `𝕋ᵈ = (ℝ / ℤ)^d` with its volume, the product of the Haar probability measures of
-the circle factors, let `f` be an integrable function whose Fourier coefficients vanish outside the
-ball `‖n‖ ≤ R`, `R ≥ 1`, for the supremum norm on `d → ℤ`: almost everywhere, a trigonometric
-polynomial of degree at most `R` in each variable. **Bernstein's inequalities** say that there is
-`C`, depending only on `d` (the same for every complex Banach space of values), such that for
-`1 ≤ p ≤ q ≤ ∞`
+On the torus $`\mathbb{T}^d = (\mathbb{R} / \mathbb{Z})^d` with its volume, the product of the Haar
+probability measures of the circle factors, let $`f` be an integrable function whose Fourier
+coefficients vanish outside the ball $`\|n\| \le R`, $`R \ge 1`, for the supremum norm on
+$`d \to \mathbb{Z}`: almost everywhere, a trigonometric polynomial of degree at most $`R` in each
+variable. *Bernstein's inequalities* say that there is $`C`, depending only on $`d` (the same for
+every complex Banach space of values), such that for $`1 \le p \le q \le \infty`
 
-`‖∂_{v 0} ⋯ ∂_{v (k - 1)} f‖_q ≤ C ^ (k + 1) R ^ (k + d (1/p - 1/q)) ∏ l, ‖v l‖ ‖f‖_p`
+$`\|\partial_{v(0)} \cdots \partial_{v(k-1)} f\|_q \le C^{k+1} R^{k + d (1/p - 1/q)} \prod_l \|v(l)\| \|f\|_p`
 
-(`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`). The derivative is
-described on the Fourier side: when `g` is integrable and `ĝ(n) = (∏ l, 2πi ⟪n, v l⟫) f̂(n)`,
-the function `g` agrees almost everywhere with the derivative along `v 0, …, v (k - 1)` of the
-trigonometric polynomial that represents `f` almost everywhere. This hypothesis is what
-`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv` provides for the derivatives of
-the lift of a smooth function. The case `k = 0` is **Nikol'skii's inequality**
-`‖f‖_q ≤ C R ^ (d (1/p - 1/q)) ‖f‖_p`, the gain of integrability of a trigonometric polynomial
-(`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`).
+({forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`). The derivative is
+described on the Fourier side: when $`g` is integrable and
+$`\hat{g}(n) = \left(\prod_l 2\pi i \langle n, v(l)\rangle\right) \hat{f}(n)`, the function $`g`
+agrees almost everywhere with the derivative along $`v 0, \ldots, v (k - 1)` of the trigonometric
+polynomial that represents $`f` almost everywhere. This hypothesis is what
+{name (scope := "TauCeti.Analysis.Fourier.Torus.Decay")}`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`
+provides for the derivatives of the lift of a smooth function. The case $`k = 0` is *Nikol'skii's
+inequality* $`\|f\|_q \le C R^{d (1/p - 1/q)} \|f\|_p`, the gain of integrability of a trigonometric
+polynomial ({forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`).
 
 These are the periodic counterparts of the whole-space inequalities
-`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`: a block of a
-periodic Littlewood–Paley decomposition with frequencies of size `2 ^ j` behaves like a function at
-the single scale `2 ^ (-j)`, so that each derivative costs a factor `2 ^ j` and passing from `Lᵖ`
-to `L^q` costs `2 ^ (j d (1/p - 1/q))`.
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`:
+a block of a periodic Littlewood–Paley decomposition with frequencies of size $`2^j` behaves like a
+function at the single scale $`2^{-j}`, so that each derivative costs a factor $`2^j` and passing
+from $`L^p` to $`L^q` costs $`2^{j d (1/p - 1/q)}`.
 
-Conversely, on an annulus the derivatives control the function. The **reverse Bernstein
-inequality** says that there is `C`, depending only on `d` and `θ`, such that for `1 ≤ p ≤ ∞`
-every integrable `f` with Fourier coefficients vanishing outside the annulus `R ≤ ‖n‖ ≤ θ R`,
-`R > 0`, for the Euclidean norm of `n`, satisfies
+Conversely, on an annulus the derivatives control the function. The *reverse Bernstein inequality*
+says that there is $`C`, depending only on $`d` and $`\theta`, such that for $`1 \le p \le \infty`
+every integrable $`f` with Fourier coefficients vanishing outside the annulus
+$`R \le \|n\| \le \theta R`, $`R > 0`, for the Euclidean norm of $`n`, satisfies
 
-`‖f‖_p ≤ C R⁻¹ ∑ᵢ ‖∂ᵢ f‖_p`
+$`\|f\|_p \le C R^{-1} \sum_i \|\partial_i f\|_p`
 
-(`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`), where `∂ᵢ f`
-is any integrable function with Fourier coefficients `2πi nᵢ f̂(n)`. Iterating it, the
-derivatives of every order `k` control `f` with the factor `R⁻ᵏ`,
+({forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`), where
+$`\partial_i f` is any integrable function with Fourier coefficients $`2\pi i n_i \hat{f}(n)`.
+Iterating it, the derivatives of every order $`k` control $`f` with the factor $`R^{-k}`,
 
-`‖f‖_p ≤ (C / R) ^ k ∑ᵢ ‖∂_{i 0} ⋯ ∂_{i (k - 1)} f‖_p`, the sum over `i : Fin k → d`
+$`\|f\|_p \le (C / R)^k \sum_i \|\partial_{i(0)} \cdots \partial_{i(k-1)} f\|_p`, the sum over
+$`i : \operatorname{Fin}(k) \to d`
 
-(`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_pow_mul_sum_eLpNorm_of_mFourierCoeff_eq`). The
-whole-space counterparts are `OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`
-and `OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`.
+({forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_pow_mul_sum_eLpNorm_of_mFourierCoeff_eq`). The
+whole-space counterparts are
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`
+and
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`.
 
 ## The argument
 
-The proof follows the whole-space one, convolution with a reproducing kernel, with Poisson
-summation to control the periodic kernel. Let `χ` be a smooth cutoff equal to one on `[-1, 1]` and
-supported in `(-2, 2)`. The kernel of de la Vallée Poussin type
-`V_R(x) = ∑ n, (∏ i, χ (n i / R)) e_n(x)` is a trigonometric polynomial whose coefficients equal one
-on the ball `‖n‖ ≤ R`, so `V_R ⋆ f = f` almost everywhere
-(`MeasureTheory.Integrable.ae_eq_convolution_of_mFourierCoeff_eq_smul`). Its coefficients are the
-values at the points `n / R` of the symbol `τ(ξ) = ∏ i, χ (ξ i)` on `ℝᵈ`. By Poisson summation
-`V_R` is the periodization of the kernel `𝓕⁻ (τ (· / R))` on `ℝᵈ`, a dilate of `𝓕⁻ τ`, so its `L¹`
-norm on the torus is at most `∫ ‖𝓕⁻ τ‖` for every `R > 0`
-(`SchwartzMap.lintegral_eNorm_tsum_fourier_mul_mFourier_le`). Hence `V_R` is bounded in `L¹`
-uniformly in `R > 0`, while `‖V_R‖_∞ ≤ (7 R) ^ d` by counting its frequencies, and the logarithmic
-convexity of `Lʳ` norms (`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`) gives
-`‖V_R‖_r ≤ C R ^ (d (1 - 1/r))` for `1 ≤ r ≤ ∞`. Young's inequality with `1/r + 1/p = 1 + 1/q`
-(`MeasureTheory.eLpNorm_convolution_le_of_inv_add_inv_eq`) gives Nikol'skii's inequality.
+The proof follows the whole-space one, convolution with a reproducing kernel, with Poisson summation
+to control the periodic kernel. Let $`\chi` be a smooth cutoff equal to one on $`[-1, 1]` and
+supported in $`(-2, 2)`. The kernel of de la Vallée Poussin type
+$`V_R(x) = \sum_n \left(\prod_i \chi(n(i) / R)\right) e_n(x)` is a trigonometric polynomial whose
+coefficients equal one on the ball $`\|n\| \le R`, so $`V_R \star f = f` almost everywhere
+({name}`MeasureTheory.Integrable.ae_eq_convolution_of_mFourierCoeff_eq_smul`). Its coefficients are
+the values at the points $`n / R` of the symbol $`\tau(\xi) = \prod_i \chi(\xi(i))` on
+$`\mathbb{R}^d`. By Poisson summation $`V_R` is the periodization of the kernel
+$`\mathcal{F}^- (\tau (\cdot / R))` on $`\mathbb{R}^d`, a dilate of $`\mathcal{F}^- \tau`, so its
+$`L^1` norm on the torus is at most $`\int \|\mathcal{F}^- \tau\|` for every $`R > 0`
+({name (scope := "TauCeti.Analysis.Fourier.Poisson.Lattice")}`SchwartzMap.lintegral_eNorm_tsum_fourier_mul_mFourier_le`).
+Hence $`V_R` is bounded in $`L^1` uniformly in $`R > 0`, while $`\|V_R\|_{\infty} \le (7 R)^d` by
+counting its frequencies, and the logarithmic convexity of $`L^r` norms
+({name}`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`) gives
+$`\|V_R\|_r \le C R^{d (1 - 1/r)}` for $`1 \le r \le \infty`. Young's inequality with
+$`1/r + 1/p = 1 + 1/q` ({name}`MeasureTheory.eLpNorm_convolution_le_of_inv_add_inv_eq`) gives
+Nikol'skii's inequality.
 
-For a derivative along `v`, the symbol `2πi ⟪n, v⟫ ∏ j, χ (n j / R)` is the combination
-`∑ i, 2πi R v i τᵢ (n / R)` of the symbols `τᵢ(ξ) = ξ i ∏ j, χ (ξ j)`. Its kernel therefore has
-`L¹` norm at most a constant times `R ‖v‖`, and Young's inequality for an integrable kernel bounds
-one derivative at a fixed exponent. Derivatives of higher order follow by iteration through
-intermediate trigonometric polynomials, and the gain of integrability is applied last.
+For a derivative along $`v`, the symbol $`2\pi i \langle n, v\rangle \prod_j \chi(n(j) / R)` is the
+combination $`\sum_i 2\pi i R v(i) \tau_i(n / R)` of the symbols
+$`\tau_i(\xi) = \xi(i) \prod_j \chi(\xi(j))`. Its kernel therefore has $`L^1` norm at most a
+constant times $`R \|v\|`, and Young's inequality for an integrable kernel bounds one derivative at
+a fixed exponent. Derivatives of higher order follow by iteration through intermediate trigonometric
+polynomials, and the gain of integrability is applied last.
 
-For the reverse inequality, there are Schwartz symbols `σᵢ` on `ℝᵈ` with `∑ i, σᵢ(ξ) 2πi ξ i = 1`
-on the annulus `1 ≤ ‖ξ‖ ≤ θ` (`OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le`,
-whose symbols are built from `ξ i / (2πi ‖ξ‖²)`). Hence
-`f = R⁻¹ ∑ᵢ Kᵢ ⋆ ∂ᵢ f` for the periodic kernels `Kᵢ` of the dilated symbols `σᵢ (· / R)`, and
-Young's inequality for these kernels (`SchwartzMap.eLpNorm_periodicKernel_convolution_le`) bounds
-each term by `∫ ‖𝓕⁻ σᵢ‖`, for every `R > 0`. Derivatives of higher order follow by applying
-this to the intermediate trigonometric polynomials carrying the derivatives of one order less,
-whose spectra lie in the same annulus. This is the periodic counterpart of the whole-space
-proof in `TauCeti/Analysis/Distribution/SchwartzSpace/Bernstein.lean`
-(`SchwartzMap.exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset`), with the same
-symbols. The reverse Bernstein inequality for `Lᵖ` functions on a Euclidean space,
-`OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`, is proved through tempered
-distributions with different, explicitly cut off symbols.
+For the reverse inequality, there are Schwartz symbols $`\sigma_i` on $`\mathbb{R}^d` with
+$`\sum_i \sigma_i(\xi) 2\pi i \xi(i) = 1` on the annulus $`1 \le \|\xi\| \le \theta`
+({name}`OrthonormalBasis.exists_sum_mul_eq_one_of_one_le_norm_of_norm_le`, whose symbols are built
+from $`\xi(i) / (2\pi i \|\xi\|^2)`). Hence $`f = R^{-1} \sum_i K_i \star \partial_i f` for the
+periodic kernels $`K_i` of the dilated symbols $`\sigma_i (\cdot / R)`, and Young's inequality for
+these kernels ({name}`SchwartzMap.eLpNorm_periodicKernel_convolution_le`) bounds each term by
+$`\int \|\mathcal{F}^- \sigma_i\|`, for every $`R > 0`. Derivatives of higher order follow by
+applying this to the intermediate trigonometric polynomials carrying the derivatives of one order
+less, whose spectra lie in the same annulus. This is the periodic counterpart of the whole-space
+proof in {module}`TauCeti.Analysis.Distribution.SchwartzSpace.Bernstein`
+({name}`SchwartzMap.exists_eLpNorm_le_eLpNorm_iteratedFDeriv_of_support_fourier_subset`), with the
+same symbols. The reverse Bernstein inequality for $`L^p` functions on a Euclidean space,
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`OrthonormalBasis.exists_norm_le_div_mul_sum_norm_of_lineDerivOp_eq`,
+is proved through tempered distributions with different, explicitly cut off symbols.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`: Nikol'skii's
-  inequality.
-* `TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`: Bernstein's
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm`:
+  Nikol'skii's inequality.
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`: Bernstein's
   inequalities for derivatives of every order.
-* `TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`: the reverse
-  Bernstein inequality on an annulus.
-* `TauCeti.UnitAddTorus.exists_eLpNorm_le_div_pow_mul_sum_eLpNorm_of_mFourierCoeff_eq`: the
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`: the
+  reverse Bernstein inequality on an annulus.
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_pow_mul_sum_eLpNorm_of_mFourierCoeff_eq`: the
   reverse Bernstein inequality for derivatives of every order.
 
 ## References
@@ -120,7 +132,7 @@ distributions with different, explicitly cut off symbols.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Grundlehren der mathematischen Wissenschaften 343, Springer, 2011, Lemma 2.1 (the
   whole-space inequalities, proved by the same convolution argument).
-* S. M. Nikol'skii, *Approximation of Functions of Several Variables and Imbedding Theorems*,
+* S. M. Nikol'skii, _Approximation of Functions of Several Variables and Imbedding Theorems_,
   Grundlehren der mathematischen Wissenschaften 205, Springer, 1975, Chapter 3 (Bernstein's and
   Nikol'skii's inequalities for trigonometric polynomials).
 -/
@@ -131,7 +143,7 @@ open MeasureTheory Set FourierTransform
 open scoped ENNReal NNReal ContDiff Convolution SchwartzMap
 
 /-! The kernels below take a point of the torus as an explicit argument, so they live in the
-root `UnitAddTorus` namespace. -/
+root {name}`UnitAddTorus` namespace. -/
 
 namespace UnitAddTorus
 
@@ -143,7 +155,7 @@ section Box
 
 variable {d : Type*} [Fintype d]
 
-/-- The box `‖n‖ ≤ ⌈2 R⌉` of frequencies carrying the kernels at scale `R`. -/
+/-- The box $`\|n\| \le \lceil2 R\rceil` of frequencies carrying the kernels at scale {lean}`R`. -/
 private noncomputable def box (d : Type*) [Fintype d] [DecidableEq d] (R : ℝ) :
     Finset (d → ℤ) :=
   Fintype.piFinset fun _ : d ↦ Finset.Icc (-⌈2 * R⌉) ⌈2 * R⌉
@@ -164,7 +176,7 @@ private theorem lt_norm_of_notMem_box [DecidableEq d] {R : ℝ} (hR : 0 < R) {n 
     _ = ‖n i‖ := (Int.norm_eq_abs _).symm
     _ ≤ ‖n‖ := norm_le_pi_norm n i
 
-/-- The box `box d R`, `R ≥ 1`, has at most `(7 R) ^ d` points. -/
+/-- The box {lean}`box d R`, $`R \ge 1`, has at most $`(7 R)^d` points. -/
 private theorem card_box_le [DecidableEq d] {R : ℝ} (hR : 1 ≤ R) :
     ((box d R).card : ℝ) ≤ (7 * R) ^ Fintype.card d := by
   rw [box, Fintype.card_piFinset, Finset.prod_const, Finset.card_univ, Nat.cast_pow]
@@ -178,11 +190,12 @@ private theorem card_box_le [DecidableEq d] {R : ℝ} (hR : 1 ≤ R) :
   push_cast
   linarith
 
-/-- **The `L¹` norm of a kernel with a dilated symbol.** Let `τ` be a smooth symbol on `ℝᵈ`
-vanishing wherever one coordinate exceeds `2` in absolute value. By Poisson summation the
-trigonometric polynomial `x ↦ ∑ n, τ (n / R) e_n(x)` is the periodization of the kernel
-`𝓕⁻ (τ (· / R))` on `ℝᵈ`, a dilate of `𝓕⁻ τ`, so its `L¹` norm on the torus is at most
-`∫ ‖𝓕⁻ τ‖`, uniformly over the scales `R > 0` (`SchwartzMap.eLpNorm_periodicKernel_le`). -/
+/-- *The $`L^1` norm of a kernel with a dilated symbol.* Let {lean}`τ` be a smooth symbol on
+$`\mathbb{R}^d` vanishing wherever one coordinate exceeds $`2` in absolute value. By Poisson
+summation the trigonometric polynomial $`x \mapsto \sum_n \tau(n / R) e_n(x)` is the periodization
+of the kernel $`\mathcal{F}^- (\tau (\cdot / R))` on $`\mathbb{R}^d`, a dilate of
+$`\mathcal{F}^- \tau`, so its $`L^1` norm on the torus is at most $`\int \|\mathcal{F}^- \tau\|`,
+uniformly over the scales $`R > 0` ({name}`SchwartzMap.eLpNorm_periodicKernel_le`). -/
 private theorem eLpNorm_sum_box_le [DecidableEq d] {τ : EuclideanSpace ℝ d → ℂ}
     (hτ : ContDiff ℝ ∞ τ) (h0 : ∀ (ξ : EuclideanSpace ℝ d) i, 2 < |ξ i| → τ ξ = 0) {R : ℝ}
     (hR : 0 < R) :
@@ -220,10 +233,11 @@ end Box
 
 /-! ### The cutoff and its kernels -/
 
-/-- The bump function equal to one on `[-1, 1]` and supported in `(-2, 2)`. -/
+/-- The bump function equal to one on $`[-1, 1]` and supported in $`(-2, 2)`. -/
 private noncomputable def bump : ContDiffBump (0 : ℝ) := ⟨1, 2, one_pos, one_lt_two⟩
 
-/-- A smooth cutoff `ℝ → ℂ`, equal to one on `[-1, 1]` and to zero outside `(-2, 2)`. -/
+/-- A smooth cutoff $`\mathbb{R} \to \mathbb{C}`, equal to one on $`[-1, 1]` and to zero outside
+$`(-2, 2)`. -/
 private noncomputable def cutoff (ξ : ℝ) : ℂ := (bump ξ : ℂ)
 
 private theorem contDiff_cutoff : ContDiff ℝ ∞ cutoff :=
@@ -245,7 +259,7 @@ private theorem norm_cutoff_le (ξ : ℝ) : ‖cutoff ξ‖ ≤ 1 := by
 
 variable {d : Type*} [Fintype d]
 
-/-- The symbol `∏ i, χ (ξ i)` of the reproducing kernels. -/
+/-- The symbol $`\prod_i \chi(\xi(i))` of the reproducing kernels. -/
 private noncomputable def cutoffSymbol (ξ : EuclideanSpace ℝ d) : ℂ := ∏ i, cutoff (ξ i)
 
 private theorem contDiff_cutoffSymbol : ContDiff ℝ ∞ (cutoffSymbol (d := d)) :=
@@ -266,7 +280,7 @@ private theorem cutoffSymbol_eq_one {R : ℝ} (hR : 0 < R) {n : d → ℤ} (hn :
     inv_mul_le_one₀ hR, ← Int.norm_eq_abs]
   exact (norm_le_pi_norm n i).trans hn
 
-/-- The symbol `ξ i ∏ j, χ (ξ j)` of the derivative kernels. -/
+/-- The symbol $`\xi(i) \prod_j \chi(\xi(j))` of the derivative kernels. -/
 private noncomputable def derivCutoffSymbol (i : d) (ξ : EuclideanSpace ℝ d) : ℂ :=
   ξ i * cutoffSymbol ξ
 
@@ -277,8 +291,8 @@ private theorem derivCutoffSymbol_eq_zero (i : d) (ξ : EuclideanSpace ℝ d) (j
     (hξ : 2 < |ξ j|) : derivCutoffSymbol i ξ = 0 := by
   rw [derivCutoffSymbol, cutoffSymbol_eq_zero ξ j hξ, mul_zero]
 
-/-- The reproducing kernel at scale `R`, the trigonometric polynomial with coefficients
-`∏ i, χ (n i / R)`. -/
+/-- The reproducing kernel at scale {lean}`R`, the trigonometric polynomial with coefficients
+$`\prod_i \chi(n(i) / R)`. -/
 private noncomputable def cutoffKernel [DecidableEq d] (R : ℝ) (x : UnitAddTorus d) : ℂ :=
   ∑ n ∈ box d R, cutoffSymbol (R⁻¹ • latticePoint n) * mFourier n x
 
@@ -287,7 +301,7 @@ private theorem continuous_cutoffKernel [DecidableEq d] (R : ℝ) :
   unfold cutoffKernel
   fun_prop
 
-/-- The reproducing kernel at scale `R ≥ 1` is bounded by `(7 R) ^ d`. -/
+/-- The reproducing kernel at scale $`R \ge 1` is bounded by $`(7 R)^d`. -/
 private theorem norm_cutoffKernel_le [DecidableEq d] {R : ℝ} (hR : 1 ≤ R) (x : UnitAddTorus d) :
     ‖cutoffKernel R x‖ ≤ (7 * R) ^ Fintype.card d := by
   refine (norm_sum_le _ _).trans ((Finset.sum_le_sum (g := fun _ ↦ (1 : ℝ)) fun n _ ↦ ?_).trans ?_)
@@ -296,8 +310,8 @@ private theorem norm_cutoffKernel_le [DecidableEq d] {R : ℝ} (hR : 1 ≤ R) (x
   · rw [Finset.sum_const, nsmul_eq_mul, mul_one]
     exact card_box_le hR
 
-/-- The real-arithmetic step of the interpolation below: for `0 ≤ θ ≤ 1`,
-`A ^ (1 - θ) ((7 R) ^ k) ^ θ ≤ max 1 A 7 ^ k R ^ (k θ)`. -/
+/-- The real-arithmetic step of the interpolation below: for $`0 \le \theta \le 1`,
+$`A^{1 - \theta} ((7 R)^k)^{\theta} \le \max 1 A 7^k R^{k \theta}`. -/
 private theorem rpow_one_sub_mul_rpow_le {A R θ : ℝ} (hA : 0 ≤ A) (hR : 0 ≤ R)
     (hθ : θ ∈ Icc (0 : ℝ) 1) (k : ℕ) :
     A ^ (1 - θ) * ((7 * R) ^ k) ^ θ ≤ max 1 A * 7 ^ k * R ^ ((k : ℝ) * θ) := by
@@ -315,9 +329,9 @@ private theorem rpow_one_sub_mul_rpow_le {A R θ : ℝ} (hA : 0 ≤ A) (hR : 0 �
   rw [mul_assoc]
   exact mul_le_mul hAk h7R (by positivity) (by positivity)
 
-/-- For `1 ≤ r ≤ ∞`, the `Lʳ` norm of the reproducing kernel at scale `R ≥ 1` is
-`O(R ^ (d (1 - 1/r)))`, by interpolation between its `L¹` bound, uniform in `R`, and its supremum
-bound `(7 R) ^ d`. -/
+/-- For $`1 \le r \le \infty`, the $`L^r` norm of the reproducing kernel at scale $`R \ge 1` is
+$`O(R^{d (1 - 1/r)})`, by interpolation between its $`L^1` bound, uniform in {lean}`R`, and its
+supremum bound $`(7 R)^d`. -/
 private theorem eLpNorm_cutoffKernel_le [DecidableEq d] {R : ℝ} (hR : 1 ≤ R) {r : ℝ≥0∞}
     (hr : 1 ≤ r) :
     eLpNorm (cutoffKernel (d := d) R) r volume ≤
@@ -358,18 +372,18 @@ private theorem eLpNorm_cutoffKernel_le [DecidableEq d] {R : ℝ} (hR : 1 ≤ R)
         ENNReal.ofReal_le_ofReal (rpow_one_sub_mul_rpow_le (integral_nonneg fun _ ↦ norm_nonneg _)
           hR0.le hθ k)
 
-/-- The symbol `2πi ∑ i, n i * v i` of the derivative along `v`. -/
+/-- The symbol $`2\pi i \sum_i n(i) v(i)` of the derivative along {lean}`v`. -/
 private noncomputable def derivSymbol (v : d → ℝ) (n : d → ℤ) : ℂ :=
   2 * Real.pi * Complex.I * ∑ i, (n i : ℂ) * v i
 
-/-- The kernel of the derivative along `v` at scale `R`: the trigonometric polynomial with
-coefficients `2πi ⟪n, v⟫ ∏ j, χ (n j / R)`. -/
+/-- The kernel of the derivative along {lean}`v` at scale {lean}`R`: the trigonometric polynomial
+with coefficients $`2\pi i \langle n, v\rangle \prod_j \chi(n(j) / R)`. -/
 private noncomputable def derivKernel [DecidableEq d] (v : d → ℝ) (R : ℝ) (x : UnitAddTorus d) :
     ℂ :=
   ∑ n ∈ box d R, (derivSymbol v n * cutoffSymbol (R⁻¹ • latticePoint n)) * mFourier n x
 
-/-- The derivative kernel is the combination `∑ i, 2πi R v i K_i` of the kernels `K_i` with the
-symbols `ξ i ∏ j, χ (ξ j)` dilated by `R`. -/
+/-- The derivative kernel is the combination $`\sum_i 2\pi i R v(i) K_i` of the kernels $`K_i` with
+the symbols $`\xi(i) \prod_j \chi(\xi(j))` dilated by {lean}`R`. -/
 private theorem derivKernel_eq_sum [DecidableEq d] (v : d → ℝ) {R : ℝ} (hR : 0 < R)
     (x : UnitAddTorus d) :
     derivKernel v R x = ∑ i, (2 * Real.pi * Complex.I * R * v i) *
@@ -384,8 +398,8 @@ private theorem derivKernel_eq_sum [DecidableEq d] (v : d → ℝ) {R : ℝ} (hR
   push_cast
   field_simp
 
-/-- The `L¹` norm of the derivative kernel along `v` at a scale `R > 0` is at most `C R ‖v‖`,
-with `C` depending only on `d`. -/
+/-- The $`L^1` norm of the derivative kernel along {lean}`v` at a scale $`R > 0` is at most
+$`C R \|v\|`, with $`C` depending only on {lean}`d`. -/
 private theorem eLpNorm_derivKernel_le [DecidableEq d] (v : d → ℝ) {R : ℝ} (hR : 0 < R) :
     eLpNorm (derivKernel v R) 1 volume ≤ ENNReal.ofReal (2 * Real.pi *
       (∑ i : d, ∫ y, ‖𝓕⁻ (derivCutoffSymbol i) y‖) * R * ‖v‖) := by
@@ -431,10 +445,10 @@ universe u
 variable {d : Type*} [Fintype d] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [CompleteSpace E]
 
-/-- **Reproducing formula.** Let `f` be integrable with spectrum in the ball `‖n‖ ≤ R`, and let
-`g` be integrable with `ĝ = σ • f̂`. If the coefficients `c` of a trigonometric polynomial on the
-box `box d R` agree with `σ` on that ball, then `g` agrees almost everywhere with the convolution
-of that polynomial with `f`. -/
+/-- *Reproducing formula.* Let {lean}`f` be integrable with spectrum in the ball $`\|n\| \le R`, and
+let {lean}`g` be integrable with $`\hat{g} = \sigma \cdot \hat{f}`. If the coefficients {lean}`c` of
+a trigonometric polynomial on the box {lean}`box d R` agree with {lean}`σ` on that ball, then
+{lean}`g` agrees almost everywhere with the convolution of that polynomial with {lean}`f`. -/
 private theorem ae_eq_convolution_of_mFourierCoeff_eq_smul [DecidableEq d] {R : ℝ} (hR : 0 < R)
     {f g : UnitAddTorus d → E} (hf : Integrable f) (hg : Integrable g)
     (hspec : ∀ n, R < ‖n‖ → mFourierCoeff f n = 0) {σ c : (d → ℤ) → ℂ}
@@ -447,11 +461,12 @@ private theorem ae_eq_convolution_of_mFourierCoeff_eq_smul [DecidableEq d] {R : 
   · rw [hc n hn, hfg]
   · rw [hfg, hspec n (not_le.1 hn), smul_zero, smul_zero]
 
-/-- **Nikol'skii's inequality on the torus**, Bernstein's inequality without derivatives: there is
-`C`, depending only on `d`, such that for every complex Banach space `E` and `1 ≤ p ≤ q ≤ ∞`, every
-integrable `f : (ℝ / ℤ)^d → E` whose Fourier coefficients vanish outside the ball `‖n‖ ≤ R`,
-`R ≥ 1`, satisfies `‖f‖_q ≤ C R ^ (d (1/p - 1/q)) ‖f‖_p`. Here `‖n‖` is the supremum norm of
-`n : d → ℤ`. -/
+/-- *Nikol'skii's inequality on the torus*, Bernstein's inequality without derivatives: there is
+$`C`, depending only on {lean}`d`, such that for every complex Banach space $`E` and
+$`1 \le p \le q \le \infty`, every integrable $`f : (\mathbb{R} / \mathbb{Z})^d \to E` whose Fourier
+coefficients vanish outside the ball $`\|n\| \le R`, $`R \ge 1`, satisfies
+$`\|f\|_q \le C R^{d (1/p - 1/q)} \|f\|_p`. Here $`\|n\|` is the supremum norm of
+$`n : d \to \mathbb{Z}`. -/
 theorem exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
       {p q : ℝ≥0∞}, 1 ≤ p → p ≤ q → ∀ {R : ℝ}, 1 ≤ R →
@@ -484,12 +499,12 @@ theorem exists_eLpNorm_le_of_mFourierCoeff_eq_zero_of_lt_norm :
         · exact eLpNorm_cutoffKernel_le hR hr
     _ = _ := by rw [one_mul, ENNReal.toReal_inv, ← one_div, hrexp, one_div, one_div]
 
-/-- **Bernstein's inequality for one derivative at a fixed exponent.** If `f` is integrable with
-Fourier coefficients vanishing outside the ball `‖n‖ ≤ R`, and `g` is integrable with Fourier
-coefficients `2πi ⟪n, v⟫ f̂(n)`, so that `g` agrees almost everywhere with the derivative along
-`v` of the trigonometric polynomial representing `f`, then for `R > 0` and `1 ≤ p ≤ ∞`
-`‖g‖_p ≤ C R ‖v‖ ‖f‖_p`, with `C` depending only on `d` and not on `p` or on the complex Banach
-space `E` of values. -/
+/-- *Bernstein's inequality for one derivative at a fixed exponent.* If $`f` is integrable with
+Fourier coefficients vanishing outside the ball $`\|n\| \le R`, and $`g` is integrable with Fourier
+coefficients $`2\pi i \langle n, v\rangle \hat{f}(n)`, so that $`g` agrees almost everywhere with
+the derivative along $`v` of the trigonometric polynomial representing $`f`, then for $`R > 0` and
+$`1 \le p \le \infty` $`\|g\|_p \le C R \|v\| \|f\|_p`, with $`C` depending only on {lean}`d` and
+not on $`p` or on the complex Banach space $`E` of values. -/
 private theorem exists_eLpNorm_le_of_mFourierCoeff_eq_derivSymbol_smul :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
       {p : ℝ≥0∞}, 1 ≤ p → ∀ (v : d → ℝ) {R : ℝ}, 0 < R →
@@ -520,12 +535,12 @@ private theorem exists_eLpNorm_le_of_mFourierCoeff_eq_derivSymbol_smul :
         · exact eLpNorm_derivKernel_le v hR
     _ = _ := by rw [one_mul]
 
-/-- **Bernstein's inequality for `k` derivatives at a fixed exponent.** If `f` is integrable with
-Fourier coefficients vanishing outside the ball `‖n‖ ≤ R`, and `g` is integrable with Fourier
-coefficients `(∏ l, 2πi ⟪n, v l⟫) f̂(n)`, then for `R > 0` and `1 ≤ p ≤ ∞`
-`‖g‖_p ≤ (C R) ^ k ∏ l, ‖v l‖ ‖f‖_p`, with `C` depending only on `d` and not on `p` or on the
-complex Banach space `E` of values. The proof iterates the case of one derivative through the
-intermediate trigonometric polynomials. -/
+/-- *Bernstein's inequality for $`k` derivatives at a fixed exponent.* If $`f` is integrable with
+Fourier coefficients vanishing outside the ball $`\|n\| \le R`, and $`g` is integrable with Fourier
+coefficients $`\left(\prod_l 2\pi i \langle n, v(l)\rangle\right) \hat{f}(n)`, then for $`R > 0` and
+$`1 \le p \le \infty` $`\|g\|_p \le (C R)^k \prod_l \|v(l)\| \|f\|_p`, with $`C` depending only on
+{lean}`d` and not on $`p` or on the complex Banach space $`E` of values. The proof iterates the case
+of one derivative through the intermediate trigonometric polynomials. -/
 private theorem exists_eLpNorm_le_of_mFourierCoeff_eq_prod_derivSymbol_smul :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
       {p : ℝ≥0∞}, 1 ≤ p → ∀ (k : ℕ) (v : Fin k → d → ℝ) {R : ℝ}, 0 < R →
@@ -575,18 +590,20 @@ private theorem exists_eLpNorm_le_of_mFourierCoeff_eq_prod_derivSymbol_smul :
           congr 2
           ring
 
-/-- **Bernstein's inequalities on the torus.** There is `C`, depending only on `d`, with the
-following property for every complex Banach space `E` and all `1 ≤ p ≤ q ≤ ∞`. Let
-`f : (ℝ / ℤ)^d → E` be integrable with Fourier coefficients vanishing outside the ball `‖n‖ ≤ R`,
-`R ≥ 1`, and let `g` be integrable with Fourier coefficients `(∏ l, 2πi ⟪n, v l⟫) f̂(n)`, so
-that `g` agrees almost everywhere with the derivative along `v 0, …, v (k - 1)` of the
-trigonometric polynomial representing `f`. Then
+/-- *Bernstein's inequalities on the torus.* There is $`C`, depending only on {lean}`d`, with the
+following property for every complex Banach space $`E` and all $`1 \le p \le q \le \infty`. Let
+$`f : (\mathbb{R} / \mathbb{Z})^d \to E` be integrable with Fourier coefficients vanishing outside
+the ball $`\|n\| \le R`, $`R \ge 1`, and let $`g` be integrable with Fourier coefficients
+$`\left(\prod_l 2\pi i \langle n, v(l)\rangle\right) \hat{f}(n)`, so that $`g` agrees almost
+everywhere with the derivative along $`v 0, \ldots, v (k - 1)` of the trigonometric polynomial
+representing $`f`. Then
 
-`‖g‖_q ≤ C ^ (k + 1) R ^ (k + d (1/p - 1/q)) ∏ l, ‖v l‖ ‖f‖_p`.
+$`\|g\|_q \le C^{k+1} R^{k + d (1/p - 1/q)} \prod_l \|v(l)\| \|f\|_p`.
 
-Here `‖n‖` and `‖v l‖` are supremum norms. When the lift of `f` to `d → ℝ` is `Cᵏ`, the hypothesis
-on `g` holds for its `k`-th derivative along `v`, by
-`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`. -/
+Here $`\|n\|` and $`\|v l\|` are supremum norms. When the lift of $`f` to $`d \to \mathbb{R}` is
+$`C^k`, the hypothesis on $`g` holds for its $`k`-th derivative along $`v`, by
+{name (scope := "TauCeti.Analysis.Fourier.Torus.Decay")}`TauCeti.UnitAddTorus.mFourierCoeff_eq_prod_smul_of_iteratedFDeriv`.
+-/
 theorem exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
       {p q : ℝ≥0∞}, 1 ≤ p → p ≤ q →
@@ -635,7 +652,8 @@ universe u
 
 variable {d : Type*} [Fintype d]
 
-/-- The periodic kernel of a Schwartz symbol dilated by `R > 0`, `ξ ↦ σ (R⁻¹ • ξ)`. -/
+/-- The periodic kernel of a Schwartz symbol dilated by $`R > 0`,
+$`\xi \mapsto \sigma (R^{-1} \cdot \xi)`. -/
 private noncomputable def dilatedKernel (σ : 𝓢(EuclideanSpace ℝ d, ℂ)) {R : ℝ} (hR : 0 < R) :
     C(UnitAddTorus d, ℂ) :=
   (σ.dilate (inv_ne_zero hR.ne')).periodicKernel
@@ -644,8 +662,9 @@ private theorem mFourierCoeff_dilatedKernel (σ : 𝓢(EuclideanSpace ℝ d, ℂ
     (n : d → ℤ) : mFourierCoeff (dilatedKernel σ hR) n = σ (R⁻¹ • latticePoint n) := by
   simp [dilatedKernel]
 
-/-- **Young's inequality for the dilated kernels**, uniformly in the scale: convolution with
-`dilatedKernel σ hR` is bounded on `Lᵖ(𝕋ᵈ; E)`, `1 ≤ p ≤ ∞`, by `∫ ‖𝓕⁻ σ‖`. -/
+/-- *Young's inequality for the dilated kernels*, uniformly in the scale: convolution with
+{lean}`dilatedKernel σ hR` is bounded on $`L^p(\mathbb{T}^d; E)`, $`1 \le p \le \infty`, by
+$`\int \|\mathcal{F}^- \sigma\|`. -/
 private theorem eLpNorm_dilatedKernel_convolution_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] (σ : 𝓢(EuclideanSpace ℝ d, ℂ)) {R : ℝ} (hR : 0 < R) {p : ℝ≥0∞}
     (hp : 1 ≤ p) {g : UnitAddTorus d → E} (hg : AEStronglyMeasurable g) :
@@ -656,10 +675,11 @@ private theorem eLpNorm_dilatedKernel_convolution_le {E : Type*} [NormedAddCommG
   exact SchwartzMap.eLpNorm_periodicKernel_convolution_le _ hp
     (by rwa [volume_eq_pi_haarAddCircle] at hg)
 
-/-- **Reproducing formula on an annulus.** If the symbols `σᵢ` invert the partial derivatives on
-the annulus `1 ≤ ‖ξ‖ ≤ θ`, `f` has spectrum in the annulus `R ≤ ‖n‖ ≤ θ R` and `ĝᵢ(n) =
-2πi nᵢ f̂(n)`, then `f = R⁻¹ ∑ᵢ Kᵢ ⋆ gᵢ` almost everywhere, for the kernels `Kᵢ` of the symbols
-`σᵢ` dilated by `R`. -/
+/-- *Reproducing formula on an annulus.* If the symbols $`\sigma_i` invert the partial derivatives
+on the annulus $`1 \le \|\xi\| \le \theta`, {lean}`f` has spectrum in the annulus
+$`R \le \|n\| \le \theta R` and $`\hat{g}_i(n) = 2\pi i n_i \hat{f}(n)`, then
+$`f = R^{-1} \sum_i K_i \star g_i` almost everywhere, for the kernels $`K_i` of the symbols
+$`\sigma_i` dilated by {lean}`R`. -/
 private theorem ae_eq_sum_smul_dilatedKernel_convolution {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [CompleteSpace E] {θ : ℝ} {σ : d → 𝓢(EuclideanSpace ℝ d, ℂ)}
     (hσ : ∀ ξ : EuclideanSpace ℝ d, 1 ≤ ‖ξ‖ → ‖ξ‖ ≤ θ →
@@ -709,18 +729,19 @@ private theorem ae_eq_sum_smul_dilatedKernel_convolution {E : Type*} [NormedAddC
   push_cast
   ring
 
-/-- **The reverse Bernstein inequality on the torus.** For every `θ` there is `C`, depending only
-on `d` and `θ`, with the following property for every complex Banach space `E` and `1 ≤ p ≤ ∞`.
-Let `f : (ℝ / ℤ)^d → E` be integrable with Fourier coefficients vanishing outside the annulus
-`R ≤ ‖n‖ ≤ θ R`, `R > 0`, for the Euclidean norm of `n ∈ ℤᵈ`, and let `gᵢ` be integrable with
-Fourier coefficients `2πi nᵢ f̂(n)`, so that `gᵢ` agrees almost everywhere with the `i`-th partial
-derivative of the trigonometric polynomial representing `f`. Then
+/-- *The reverse Bernstein inequality on the torus.* For every {lean}`θ` there is $`C`, depending
+only on {lean}`d` and {lean}`θ`, with the following property for every complex Banach space $`E` and
+$`1 \le p \le \infty`. Let $`f : (\mathbb{R} / \mathbb{Z})^d \to E` be integrable with Fourier
+coefficients vanishing outside the annulus $`R \le \|n\| \le \theta R`, $`R > 0`, for the Euclidean
+norm of $`n \in \mathbb{Z}^d`, and let $`g_i` be integrable with Fourier coefficients
+$`2\pi i n_i \hat{f}(n)`, so that $`g_i` agrees almost everywhere with the $`i`-th partial
+derivative of the trigonometric polynomial representing $`f`. Then
 
-`‖f‖_p ≤ C R⁻¹ ∑ᵢ ‖gᵢ‖_p`.
+$`\|f\|_p \le C R^{-1} \sum_i \|g_i\|_p`.
 
 Together with Bernstein's inequality
-`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`, this says that on an
-annulus of radius `R` a derivative costs exactly a factor of order `R`, in both directions. -/
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul`, this says that on an
+annulus of radius $`R` a derivative costs exactly a factor of order $`R`, in both directions. -/
 theorem exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq (θ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
       {p : ℝ≥0∞}, 1 ≤ p → ∀ {R : ℝ}, 0 < R →
@@ -755,23 +776,26 @@ theorem exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq (θ : ℝ) :
         simp only [Finset.mul_sum, mul_assoc]
     _ = _ := by rw [← ENNReal.ofReal_mul (inv_nonneg.2 hR.le), inv_mul_eq_div]
 
-/-- **The reverse Bernstein inequality on the torus for derivatives of order `k`.** For every `θ`
-there is `C`, depending only on `d` and `θ`, with the following property for every complex Banach
-space `E`, every `1 ≤ p ≤ ∞` and every order `k`. Let `f : (ℝ / ℤ)^d → E` be integrable with
-Fourier coefficients vanishing outside the annulus `R ≤ ‖n‖ ≤ θ R`, `R > 0`, for the Euclidean norm
-of `n ∈ ℤᵈ`, and for every `i : Fin k → d` let `gᵢ` be integrable with Fourier coefficients
-`(∏ l, 2πi n_{i l}) f̂(n)`, so that `gᵢ` agrees almost everywhere with the derivative
-`∂_{i 0} ⋯ ∂_{i (k - 1)}` of the trigonometric polynomial representing `f`. Then
+/-- *The reverse Bernstein inequality on the torus for derivatives of order $`k`.* For every
+{lean}`θ` there is $`C`, depending only on {lean}`d` and {lean}`θ`, with the following property for
+every complex Banach space $`E`, every $`1 \le p \le \infty` and every order $`k`. Let
+$`f : (\mathbb{R} / \mathbb{Z})^d \to E` be integrable with Fourier coefficients vanishing outside
+the annulus $`R \le \|n\| \le \theta R`, $`R > 0`, for the Euclidean norm of $`n \in \mathbb{Z}^d`,
+and for every $`i : \operatorname{Fin}(k) \to d` let $`g_i` be integrable with Fourier coefficients
+$`\left(\prod_l 2\pi i n_{i(l)}\right) \hat{f}(n)`, so that $`g_i` agrees almost everywhere with the
+derivative $`\partial_{i(0)} \cdots \partial_{i(k-1)}` of the trigonometric polynomial representing
+$`f`. Then
 
-`‖f‖_p ≤ (C / R) ^ k ∑ᵢ ‖gᵢ‖_p`.
+$`\|f\|_p \le (C / R)^k \sum_i \|g_i\|_p`.
 
 The constant is that of the first-order inequality
-`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`, which is the case
-`k = 1` up to the indexing of the derivatives. This is the periodic counterpart of
-`OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`; together with
-Bernstein's inequality `TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul` it
-says that on an annulus of radius `R` the derivatives of order `k` jointly have size `R ^ k` times
-the function, in both directions. -/
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_div_mul_sum_eLpNorm_of_mFourierCoeff_eq`, which is the
+case $`k = 1` up to the indexing of the derivatives. This is the periodic counterpart of
+{name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`OrthonormalBasis.exists_norm_le_div_pow_mul_sum_norm_of_iteratedLineDerivOp_eq`;
+together with Bernstein's inequality
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_le_of_mFourierCoeff_eq_prod_smul` it says that on an
+annulus of radius $`R` the derivatives of order $`k` jointly have size $`R^k` times the function, in
+both directions. -/
 theorem exists_eLpNorm_le_div_pow_mul_sum_eLpNorm_of_mFourierCoeff_eq (θ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
       {p : ℝ≥0∞}, 1 ≤ p → ∀ (k : ℕ) {R : ℝ}, 0 < R →

@@ -10,32 +10,37 @@ public import Mathlib.Basic.Real.Sign
 public import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.Analysis.Complex.Coordinates
 import TauCeti.Analysis.SpecialFunctions.Exp.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier transform of the two-sided exponential
 
-For `0 < a` the function `x ↦ exp (-(a * |x|))` on `ℝ` is integrable, and pairing it against the
-oscillation `exp (b * x * I)` produces the Lorentzian `2 * a / (a ^ 2 + b ^ 2)`. In Mathlib's
-normalisation `𝓕 f ξ = ∫ x, exp (-2 π i x ξ) f x` this reads
+For $`0 < a` the function $`x \mapsto \exp (-(a \cdot |x|))` on $`\mathbb{R}` is integrable, and
+pairing it against the oscillation $`\exp (b \cdot x \cdot I)` produces the Lorentzian
+$`2 \cdot a / (a^2 + b^2)`. In Mathlib's normalisation
+$`\mathcal{F} f(\xi) = \int \exp(-2 \pi i x \xi) f(x) \, dx` this reads
 
-`𝓕 (fun x ↦ exp (-(a * |x|))) ξ = 2 * a / (a ^ 2 + (2 * π * ξ) ^ 2)`.
+$`\mathcal{F}(x \mapsto \exp(-(a \cdot |x|)))(\xi) = 2 \cdot a / (a^2 + (2 \cdot \pi \cdot \xi)^2)`.
 
-The proof splits the line at the origin, where `|x|` becomes `∓x`, and evaluates the two
-resulting complex exponential integrals with `integral_exp_mul_complex_Iic` and
-`integral_exp_mul_complex_Ioi`.
+The proof splits the line at the origin, where $`|x|` becomes $`\mp x`, and evaluates the two
+resulting complex exponential integrals with {name}`integral_exp_mul_complex_Iic` and
+{name}`integral_exp_mul_complex_Ioi`.
 
 The same splitting computes the transform of the odd two-sided exponential
-`x ↦ sign x * exp (-(a * |x|))`, the derivative of `-exp (-(a * |x|)) / a` off the origin:
+$`x \mapsto \operatorname{sign}(x) \cdot \exp(-(a \cdot |x|))`, the derivative of
+$`-\exp (-(a \cdot |x|)) / a` off the origin:
 
-`𝓕 (fun x ↦ sign x * exp (-(a * |x|))) ξ = -(4 * π * ξ / (a ^ 2 + (2 * π * ξ) ^ 2)) * I`.
+$`\mathcal{F}(x \mapsto \operatorname{sign}(x) \cdot \exp(-(a \cdot |x|)))(\xi) = -(4 \cdot \pi \cdot \xi / (a^2 + (2 \cdot \pi \cdot \xi)^2)) \cdot I`.
 
 ## Main results
 
-* `TauCeti.integral_exp_mul_I_mul_exp_neg_mul_abs`: the Lorentzian pairing;
-* `TauCeti.fourier_exp_neg_mul_abs`: the Fourier transform itself;
-* `TauCeti.integral_exp_mul_I_mul_sign_mul_exp_neg_mul_abs`,
-  `TauCeti.fourier_sign_mul_exp_neg_mul_abs`: the same for the odd two-sided exponential, which is
-  integrable by `TauCeti.integrable_sign_mul_exp_neg_mul_abs`.
+* {forward}`TauCeti.integral_exp_mul_I_mul_exp_neg_mul_abs`: the Lorentzian pairing;
+* {forward}`TauCeti.fourier_exp_neg_mul_abs`: the Fourier transform itself;
+* {forward}`TauCeti.integral_exp_mul_I_mul_sign_mul_exp_neg_mul_abs`,
+  {forward}`TauCeti.fourier_sign_mul_exp_neg_mul_abs`: the same for the odd two-sided exponential,
+  which is integrable by {name}`TauCeti.integrable_sign_mul_exp_neg_mul_abs`.
 -/
 
 public section
@@ -47,14 +52,15 @@ namespace TauCeti
 
 variable {a : ℝ}
 
-/-- Mathlib's Fourier phase `-2πxξ` on the line is the oscillation `b * x` with `b = -2πξ`. -/
+/-- Mathlib's Fourier phase $`-2\pi x\xi` on the line is the oscillation $`b \cdot x` with
+$`b = -2\pi\xi`. -/
 private theorem fourier_phase_eq (ξ x : ℝ) :
     ((-2 * π * x * ξ : ℝ) : ℂ) = ((-(2 * π * ξ) : ℝ) : ℂ) * x := by
   push_cast
   ring
 
-/-- On the left half-line, the pairing of `exp (-(a * |x|))` with `exp (b * x * I)` is
-`1 / (a + b i)`. -/
+/-- On the left half-line, the pairing of $`\exp (-(a \cdot |x|))` with $`\exp (b \cdot x \cdot I)`
+is $`1 / (a + b i)`. -/
 private theorem setIntegral_Iic_exp_mul_I_mul_exp_neg_mul_abs (ha : 0 < a) (b : ℝ) :
     (∫ x in Iic (0 : ℝ), Complex.exp ((b : ℂ) * x * Complex.I) * (Real.exp (-(a * |x|)) : ℂ))
       = 1 / ((a : ℂ) + b * Complex.I) := by
@@ -69,8 +75,8 @@ private theorem setIntegral_Iic_exp_mul_I_mul_exp_neg_mul_abs (ha : 0 < a) (b : 
     integral_exp_mul_complex_Iic (by simpa using ha)]
   simp
 
-/-- On the right half-line, the pairing of `exp (-(a * |x|))` with `exp (b * x * I)` is
-`1 / (a - b i)`. -/
+/-- On the right half-line, the pairing of $`\exp (-(a \cdot |x|))` with $`\exp (b \cdot x \cdot I)`
+is $`1 / (a - b i)`. -/
 private theorem setIntegral_Ioi_exp_mul_I_mul_exp_neg_mul_abs (ha : 0 < a) (b : ℝ) :
     (∫ x in Ioi (0 : ℝ), Complex.exp ((b : ℂ) * x * Complex.I) * (Real.exp (-(a * |x|)) : ℂ))
       = 1 / ((a : ℂ) - b * Complex.I) := by
@@ -86,7 +92,7 @@ private theorem setIntegral_Ioi_exp_mul_I_mul_exp_neg_mul_abs (ha : 0 < a) (b : 
   simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero]
   rw [neg_div, ← div_neg, neg_add', neg_neg]
 
-/-- **The Lorentzian pairing of the two-sided exponential with a complex oscillation.** -/
+/-- *The Lorentzian pairing of the two-sided exponential with a complex oscillation.* -/
 theorem integral_exp_mul_I_mul_exp_neg_mul_abs (ha : 0 < a) (b : ℝ) :
     (∫ x : ℝ, Complex.exp ((b : ℂ) * x * Complex.I) * (Real.exp (-(a * |x|)) : ℂ))
       = ((2 * a / (a ^ 2 + b ^ 2) : ℝ) : ℂ) := by
@@ -101,9 +107,10 @@ theorem integral_exp_mul_I_mul_exp_neg_mul_abs (ha : 0 < a) (b : ℝ) :
   push_cast
   ring
 
-/-- **The Fourier transform of the two-sided exponential.** With Mathlib's normalisation
-`𝓕 f ξ = ∫ x, exp (-2 π i x ξ) f x`, the transform of `x ↦ exp (-(a * |x|))` is the Lorentzian
-`2 * a / (a ^ 2 + (2 * π * ξ) ^ 2)`. -/
+/-- *The Fourier transform of the two-sided exponential.* With Mathlib's normalisation
+$`\mathcal{F} f(\xi) = \int \exp(-2 \pi i x \xi) f(x) \, dx`, the transform of
+$`x \mapsto \exp (-(a \cdot |x|))` is the Lorentzian
+$`2 \cdot a / (a^2 + (2 \cdot \pi \cdot \xi)^2)`. -/
 theorem fourier_exp_neg_mul_abs (ha : 0 < a) (ξ : ℝ) :
     𝓕 (fun x : ℝ ↦ (Real.exp (-(a * |x|)) : ℂ)) ξ
       = ((2 * a / (a ^ 2 + (2 * π * ξ) ^ 2) : ℝ) : ℂ) := by
@@ -112,7 +119,7 @@ theorem fourier_exp_neg_mul_abs (ha : 0 < a) (ξ : ℝ) :
     integral_exp_mul_I_mul_exp_neg_mul_abs ha]
   norm_num
 
-/-- **The pairing of the odd two-sided exponential with a complex oscillation.** -/
+/-- *The pairing of the odd two-sided exponential with a complex oscillation.* -/
 theorem integral_exp_mul_I_mul_sign_mul_exp_neg_mul_abs (ha : 0 < a) (b : ℝ) :
     (∫ x : ℝ, Complex.exp ((b : ℂ) * x * Complex.I) *
         ((Real.sign x * Real.exp (-(a * |x|)) : ℝ) : ℂ))
@@ -155,9 +162,10 @@ theorem integral_exp_mul_I_mul_sign_mul_exp_neg_mul_abs (ha : 0 < a) (b : ℝ) :
         push_cast
         ring
 
-/-- **The Fourier transform of the odd two-sided exponential.** With Mathlib's normalisation
-`𝓕 f ξ = ∫ x, exp (-2 π i x ξ) f x`, the transform of `x ↦ sign x * exp (-(a * |x|))` is
-`-(4 π ξ / (a ^ 2 + (2 π ξ) ^ 2)) i`. -/
+/-- *The Fourier transform of the odd two-sided exponential.* With Mathlib's normalisation
+$`\mathcal{F} f(\xi) = \int \exp(-2 \pi i x \xi) f(x) \, dx`, the transform of
+$`x \mapsto \operatorname{sign}(x) \cdot \exp(-(a \cdot |x|))` is
+$`-(4 \pi \xi / (a^2 + (2 \pi \xi)^2)) i`. -/
 theorem fourier_sign_mul_exp_neg_mul_abs (ha : 0 < a) (ξ : ℝ) :
     𝓕 (fun x : ℝ ↦ ((Real.sign x * Real.exp (-(a * |x|)) : ℝ) : ℂ)) ξ
       = -((4 * π * ξ / (a ^ 2 + (2 * π * ξ) ^ 2) : ℝ) : ℂ) * Complex.I := by

@@ -11,24 +11,28 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.Integrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing Fourier multiplier estimates on Schwartz data and on test functions
 
-For a Fourier symbol and `1 ≤ p < ∞`, an estimate tested on the Fourier transforms `𝓕 φ` of
-smooth compactly supported functions `φ` extends to every integrable datum whose inverse transform
-lies in `Lᵖ` (`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_contDiff_hasCompactSupport`).
-Joint density controls the frequency data in `L¹` and their inverse transforms in `Lᵖ`; continuity
-of the inverse Fourier integral and Fatou's lemma pass the estimate to the limit.
+For a Fourier symbol and $`1 \le p < \infty`, an estimate tested on the Fourier transforms
+$`\mathcal{F} \varphi` of smooth compactly supported functions $`\varphi` extends to every
+integrable datum whose inverse transform lies in $`L^p`
+({forward}`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_contDiff_hasCompactSupport`). Joint
+density controls the frequency data in $`L^1` and their inverse transforms in $`L^p`; continuity of
+the inverse Fourier integral and Fatou's lemma pass the estimate to the limit.
 
-Every such `𝓕 φ` is a Schwartz function
-(`HasCompactSupport.coe_fourier_toSchwartzMap`), so an estimate on all Schwartz frequency data
+Every such $`\mathcal{F} \varphi` is a Schwartz function
+({name}`HasCompactSupport.coe_fourier_toSchwartzMap`), so an estimate on all Schwartz frequency data
 extends in the same way
-(`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_schwartzMap`).
+({forward}`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_schwartzMap`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§5.2–5.3.
 -/
 
@@ -44,8 +48,9 @@ variable {V X Y : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
-/-- An estimate on the Fourier transforms `𝓕 φ` of smooth compactly supported functions `φ`
-extends to the full inverse Fourier core, for a Fourier symbol and `1 ≤ p < ∞`. -/
+/-- An estimate on the Fourier transforms $`\mathcal{F} \varphi` of smooth compactly supported
+functions $`\varphi` extends to the full inverse Fourier core, for a Fourier symbol and
+$`1 \le p < \infty`. -/
 theorem eLpNorm_fourierInv_clm_apply_le_of_forall_contDiff_hasCompactSupport {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) {m : V → X →L[ℂ] Y} (hm : IsFourierSymbol volume m) {C : ℝ≥0}
     (hS : ∀ φ : V → X, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →

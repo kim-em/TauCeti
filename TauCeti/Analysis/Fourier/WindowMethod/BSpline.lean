@@ -14,51 +14,59 @@ import TauCeti.Analysis.Fourier.Dilation
 import TauCeti.Analysis.PSeries
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The B-spline window of the nonequispaced fast Fourier transform
 
-For a grid of `n'` points and `m ≥ 1`, the B-spline window is `φ(x) = M_{2m}(n' x / (2π))`
-(`TauCeti.bsplineWindow`), with the centred cardinal B-spline `M_{2m}` of order `2m`
-(`TauCeti.centeredBSpline (2 * m - 1)`); for `m = 0` the index `2 * m - 1` truncates to `0`
-and the window is built from the indicator `M₁` of `[-1/2, 1/2)`. For `m ≥ 1` it vanishes where
-`|n' x / (2π)| > m`, that is outside `|x| ≤ 2πm / n'` when `n' ≠ 0`, and its
-`2π`-periodization `Φ = TauCeti.periodize (2 * π) φ` is continuous, with Fourier coefficients
+For a grid of $`n'` points and $`m \ge 1`, the B-spline window is
+$`\varphi(x) = M_{2m}(n' x / (2\pi))` ({forward}`TauCeti.bsplineWindow`), with the centred cardinal
+B-spline $`M_{2m}` of order $`2m` ({forward_lean}`TauCeti.centeredBSpline (2 * m - 1)`); for
+$`m = 0` the index $`2 \cdot m - 1` truncates to $`0` and the window is built from the indicator
+$`M_1` of $`[-1/2, 1/2)`. For $`m \ge 1` it vanishes where $`|n' x / (2\pi)| > m`, that is outside
+$`|x| \le 2\pi m / n'` when $`n' \ne 0`, and its $`2\pi`-periodization $`\Phi`, given by
+{name}`TauCeti.periodize` applied to $`2\pi` and $`\varphi` is continuous, with Fourier coefficients
 
-`cₖ(Φ) = n'⁻¹ sinc (kπ / n')^{2m}`
+$`c_k(\Phi) = n'^{-1} \operatorname{sinc}(k\pi / n')^{2m}`
 
-on `[0, 2π]`. These are absolutely summable and do not vanish for `|k| < n'`. For `u = k / n'` with
-`|u| < 1` and `r ≠ 0`, the ratio `c_{k + rn'}(Φ) / cₖ(Φ) = (u / (u + r))^{2m}` is at most
-`(|u| / (1 - |u|))^{2m} / r²` (`Real.sinc_pi_mul_add_intCast_pow_le`), so the sum of these ratios
-over `r ≠ 0` is at most `(π² / 3) (|u| / (1 - |u|))^{2m} ≤ 4 (|k| / (n' - |k|))^{2m}`. With the
-aliasing error of a general window (`TauCeti.norm_sub_nfftApprox_le`) this gives the error bound of
-the window method with the B-spline window: for `n < n'`, a trigonometric polynomial `f` on the
-band `-n ≤ k < n` and every real `x`,
+on $`[0, 2\pi]`. These are absolutely summable and do not vanish for $`|k| < n'`. For $`u = k / n'`
+with $`|u| < 1` and $`r \ne 0`, the ratio $`c_{k + rn'}(\Phi) / c_k(\Phi) = (u / (u + r))^{2m}` is
+at most $`(|u| / (1 - |u|))^{2m} / r^2` ({name}`Real.sinc_pi_mul_add_intCast_pow_le`), so the sum of
+these ratios over $`r \ne 0` is at most
+$`(\pi^2 / 3) (|u| / (1 - |u|))^{2m} \le 4 (|k| / (n' - |k|))^{2m}`. With the aliasing error of a
+general window ({name}`TauCeti.norm_sub_nfftApprox_le`) this gives the error bound of the window
+method with the B-spline window: for $`n < n'`, a trigonometric polynomial $`f` on the band
+$`-n \le k < n` and every real $`x`,
 
-`|f(x) - s(x)| ≤ 4 (n / (n' - n))^{2m} ∑ₖ |f̂ₖ|`,
+$`|f(x) - s(x)| \le 4 (n / (n' - n))^{2m} \sum_k |\hat{f}_k|`,
 
-that is `4 / (2σ - 1)^{2m} ‖f̂‖₁` with the oversampling factor `σ = n' / (2n)`. The window is also
-local: at every `x` at most `2m + 1` of the `n'` grid translates `Φ(x - 2πl/n')` are nonzero, so
-that `s(x)` is a sum of at most `2m + 1` terms.
+that is $`4 / (2\sigma - 1)^{2m} \|\hat{f}\|_1` with the oversampling factor $`\sigma = n' / (2n)`.
+The window is also local: at every $`x` at most $`2m + 1` of the $`n'` grid translates
+$`\Phi(x - 2\pi l/n')` are nonzero, so that $`s(x)` is a sum of at most $`2m + 1` terms.
 
 ## Main definitions
 
-* `TauCeti.bsplineWindow n' m`: the B-spline window `x ↦ M_{2m}(n' x / (2π))`.
+* {forward_lean}`TauCeti.bsplineWindow n' m`: the B-spline window
+  $`x \mapsto M_{2m}(n' x / (2\pi))`.
 
 ## Main results
 
-* `TauCeti.fourierCoeffOn_periodize_bsplineWindow`: the Fourier coefficients of the periodized
-  window.
-* `TauCeti.summable_norm_fourierCoeffOn_periodize_bsplineWindow`: they are absolutely summable.
-* `TauCeti.fourierCoeffOn_periodize_bsplineWindow_ne_zero`: they do not vanish for `|k| < n'`.
-* `TauCeti.tsum_norm_fourierCoeffOn_periodize_bsplineWindow_div_le`: the bound of the aliasing
-  ratios `∑_{r ≠ 0} ‖c_{k + rn'}‖ / ‖cₖ‖` for `|k| < n'`.
-* `TauCeti.norm_sub_nfftApprox_bsplineWindow_le`: the error bound of the window method.
-* `TauCeti.card_filter_periodize_bsplineWindow_ne_zero_le`: locality of the window.
+* {forward}`TauCeti.fourierCoeffOn_periodize_bsplineWindow`: the Fourier coefficients of the
+  periodized window.
+* {forward}`TauCeti.summable_norm_fourierCoeffOn_periodize_bsplineWindow`: they are absolutely
+  summable.
+* {forward}`TauCeti.fourierCoeffOn_periodize_bsplineWindow_ne_zero`: they do not vanish for
+  $`|k| < n'`.
+* {forward}`TauCeti.tsum_norm_fourierCoeffOn_periodize_bsplineWindow_div_le`: the bound of the
+  aliasing ratios $`\sum_{r \ne 0} \|c_{k + rn'}\| / \|c_k\|` for $`|k| < n'`.
+* {forward}`TauCeti.norm_sub_nfftApprox_bsplineWindow_le`: the error bound of the window method.
+* {forward}`TauCeti.card_filter_periodize_bsplineWindow_ne_zero_le`: locality of the window.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, Birkhäuser, 2018,
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, Birkhäuser, 2018,
   §7.1, p. 380, and §7.2, (7.29), p. 388, (7.30)–(7.31) and Lemma 7.6, (7.32)–(7.34),
   pp. 389–390.
 -/
@@ -72,13 +80,14 @@ open scoped Real FourierTransform
 
 namespace TauCeti
 
-/-- The B-spline window `φ(x) = M_{2m}(n' x / (2π))` for a grid of `n'` points, with the centred
-cardinal B-spline `M_{2m}` of order `2m` for `m ≥ 1`. For `m = 0` the index `2 * m - 1` truncates
-to `0`, so the window is built from `M₁`, the indicator function of `[-1/2, 1/2)`. -/
+/-- The B-spline window $`\varphi(x) = M_{2m}(n' x / (2\pi))` for a grid of {lean}`n'` points, with
+the centred cardinal B-spline $`M_{2m}` of order $`2m` for $`m \ge 1`. For $`m = 0` the index
+$`2 \cdot m - 1` truncates to $`0`, so the window is built from $`M_1`, the indicator function of
+$`[-1/2, 1/2)`. -/
 def bsplineWindow (n' m : ℕ) (x : ℝ) : ℝ :=
   centeredBSpline (2 * m - 1) (n' * x / (2 * π))
 
-/-- The defining formula of `bsplineWindow`. -/
+/-- The defining formula of {name}`bsplineWindow`. -/
 theorem bsplineWindow_def (n' m : ℕ) (x : ℝ) :
     bsplineWindow n' m x = centeredBSpline (2 * m - 1) (n' * x / (2 * π)) :=
   (rfl)
@@ -87,15 +96,15 @@ theorem bsplineWindow_def (n' m : ℕ) (x : ℝ) :
 theorem bsplineWindow_nonneg (n' m : ℕ) (x : ℝ) : 0 ≤ bsplineWindow n' m x :=
   centeredBSpline_nonneg _ _
 
-/-- The B-spline window of order `2m`, `m ≥ 1`, vanishes for `|n' x / (2π)| > m`, that is, when
-`n' ≠ 0`, outside `|x| ≤ 2πm / n'`. -/
+/-- The B-spline window of order $`2m`, $`m \ge 1`, vanishes for $`|n' x / (2\pi)| > m`, that is,
+when $`n' \ne 0`, outside $`|x| \le 2\pi m / n'`. -/
 theorem bsplineWindow_eq_zero_of_lt_abs {n' m : ℕ} (hm : 1 ≤ m) {x : ℝ}
     (hx : (m : ℝ) < |n' * x / (2 * π)|) : bsplineWindow n' m x = 0 := by
   refine centeredBSpline_eq_zero_of_lt_abs ?_
   rwa [Nat.cast_sub (by omega), Nat.cast_mul, Nat.cast_one, sub_add_cancel, Nat.cast_ofNat,
     mul_div_cancel_left₀ _ two_ne_zero]
 
-/-- The B-spline window of order `2m ≥ 2` is continuous. -/
+/-- The B-spline window of order $`2m \ge 2` is continuous. -/
 theorem continuous_bsplineWindow (n' : ℕ) {m : ℕ} (hm : 1 ≤ m) :
     Continuous (bsplineWindow n' m) :=
   (continuous_centeredBSpline (by omega)).comp (by fun_prop)
@@ -116,15 +125,15 @@ theorem hasCompactSupport_bsplineWindow {n' : ℕ} (hn' : n' ≠ 0) (m : ℕ) :
   ext x
   simp [bsplineWindow_def, div_mul_eq_mul_div]
 
-/-- The `2π`-periodization of the B-spline window of order `2m ≥ 2` on a nonempty grid is
-continuous. It is `2π`-periodic by `TauCeti.periodic_periodize`. -/
+/-- The $`2\pi`-periodization of the B-spline window of order $`2m \ge 2` on a nonempty grid is
+continuous. It is $`2\pi`-periodic by {name}`TauCeti.periodic_periodize`. -/
 theorem continuous_periodize_bsplineWindow {n' m : ℕ} (hn' : n' ≠ 0) (hm : 1 ≤ m) :
     Continuous (periodize (2 * π) fun x ↦ (bsplineWindow n' m x : ℂ)) :=
   continuous_periodize (continuous_ofReal.comp (continuous_bsplineWindow n' hm))
     ((hasCompactSupport_bsplineWindow hn' m).comp_left ofReal_zero) Real.two_pi_pos.ne'
 
-/-- The Fourier transform of the B-spline window of order `2m ≥ 2` at `k / (2π)` is
-`(2π / n') sinc (kπ / n')^{2m}`. -/
+/-- The Fourier transform of the B-spline window of order $`2m \ge 2` at $`k / (2\pi)` is
+$`(2\pi / n') \operatorname{sinc}(k\pi / n')^{2m}`. -/
 private theorem fourier_bsplineWindow {n' m : ℕ} (hn' : n' ≠ 0) (hm : 1 ≤ m) (k : ℤ) :
     𝓕 (fun x ↦ (bsplineWindow n' m x : ℂ)) (k / (2 * π)) =
       (2 * π / n' : ℝ) • (Real.sinc (k * π / n') : ℂ) ^ (2 * m) := by
@@ -144,9 +153,9 @@ private theorem fourier_bsplineWindow {n' m : ℕ} (hn' : n' ≠ 0) (hm : 1 ≤ 
   · congr 3
     field_simp
 
-/-- **Fourier coefficients of the periodized B-spline window.** For `n' ≥ 1` and `m ≥ 1`, the
-`2π`-periodization of the B-spline window `φ(x) = M_{2m}(n' x / (2π))` has the Fourier
-coefficients `cₖ = n'⁻¹ sinc (kπ / n')^{2m}` on `[0, 2π]`. -/
+/-- *Fourier coefficients of the periodized B-spline window.* For $`n' \ge 1` and $`m \ge 1`, the
+$`2\pi`-periodization of the B-spline window $`\varphi(x) = M_{2m}(n' x / (2\pi))` has the Fourier
+coefficients $`c_k = n'^{-1} \operatorname{sinc}(k\pi / n')^{2m}` on $`[0, 2\pi]`. -/
 theorem fourierCoeffOn_periodize_bsplineWindow {n' m : ℕ} (hn' : n' ≠ 0) (hm : 1 ≤ m) (k : ℤ) :
     AddCircle.fourierCoeffOn Real.two_pi_pos
         (periodize (2 * π) fun x ↦ (bsplineWindow n' m x : ℂ)) k =
@@ -157,8 +166,8 @@ theorem fourierCoeffOn_periodize_bsplineWindow {n' m : ℕ} (hn' : n' ≠ 0) (hm
   push_cast
   field_simp
 
-/-- The modulus of the `k`-th Fourier coefficient of the periodized B-spline window is
-`n'⁻¹ sinc (kπ / n')^{2m}`. -/
+/-- The modulus of the {lean}`k`-th Fourier coefficient of the periodized B-spline window is
+$`n'^{-1} \operatorname{sinc}(k\pi / n')^{2m}`. -/
 private theorem norm_fourierCoeffOn_periodize_bsplineWindow {n' m : ℕ} (hn' : n' ≠ 0)
     (hm : 1 ≤ m) (k : ℤ) :
     ‖AddCircle.fourierCoeffOn Real.two_pi_pos
@@ -181,7 +190,7 @@ theorem summable_norm_fourierCoeffOn_periodize_bsplineWindow {n' m : ℕ} (hn' :
     (by positivity)).trans_eq ?_) (by positivity)
   field_simp
 
-/-- The Fourier coefficients of the periodized B-spline window do not vanish for `|k| < n'`. -/
+/-- The Fourier coefficients of the periodized B-spline window do not vanish for $`|k| < n'`. -/
 theorem fourierCoeffOn_periodize_bsplineWindow_ne_zero {n' m : ℕ} (hm : 1 ≤ m) {k : ℤ}
     (hk : |k| < n') :
     AddCircle.fourierCoeffOn Real.two_pi_pos
@@ -195,9 +204,9 @@ theorem fourierCoeffOn_periodize_bsplineWindow_ne_zero {n' m : ℕ} (hm : 1 ≤ 
   have : |(k : ℝ)| < n' := by exact_mod_cast hk
   nlinarith [Real.pi_pos]
 
-/-- **The aliasing ratios of the B-spline window.** For `n' ≥ 1`, `m ≥ 1` and `|k| < n'`, the
-ratios `‖c_{k + rn'}‖ / ‖cₖ‖` of the Fourier coefficients of the periodized B-spline window sum,
-over `r ≠ 0`, to at most `4 (|k| / (n' - |k|))^{2m}`. -/
+/-- *The aliasing ratios of the B-spline window.* For $`n' \ge 1`, $`m \ge 1` and $`|k| < n'`, the
+ratios $`\|c_{k + rn'}\| / \|c_k\|` of the Fourier coefficients of the periodized B-spline window
+sum, over $`r \ne 0`, to at most $`4 (|k| / (n' - |k|))^{2m}`. -/
 theorem tsum_norm_fourierCoeffOn_periodize_bsplineWindow_div_le {n' m : ℕ} (hm : 1 ≤ m) {k : ℤ}
     (hk : |k| < n') :
     (∑' r : ℤ, if r = 0 then 0 else
@@ -256,12 +265,12 @@ theorem tsum_norm_fourierCoeffOn_periodize_bsplineWindow_div_le {n' m : ℕ} (hm
     _ ≤ A * 4 := mul_le_mul_of_nonneg_left hpi ((even_two_mul m).pow_nonneg _)
     _ = 4 * (|(k : ℝ)| / (n' - |(k : ℝ)|)) ^ (2 * m) := by rw [mul_comm, hA]
 
-/-- **Error of the window method with the B-spline window.** For `n < n'` and `m ≥ 1`, the
-approximation `s` of the window method with the periodized B-spline window
-`φ(x) = M_{2m}(n' x / (2π))` differs from the trigonometric polynomial
-`f(x) = ∑ₖ aₖ e^{ikx}`, `aₖ = fh k`, on the band `-n ≤ k < n` by at most
-`4 (n / (n' - n))^{2m} ∑ₖ ‖aₖ‖`, at every real `x`. In terms of the oversampling factor
-`σ = n' / (2n)` the bound is `4 / (2σ - 1)^{2m} ∑ₖ ‖aₖ‖`. -/
+/-- *Error of the window method with the B-spline window.* For $`n < n'` and $`m \ge 1`, the
+approximation $`s` of the window method with the periodized B-spline window
+$`\varphi(x) = M_{2m}(n' x / (2\pi))` differs from the trigonometric polynomial
+$`f(x) = \sum_k a_k e^{ikx}`, $`a_k = fh k`, on the band $`-n \le k < n` by at most
+$`4 (n / (n' - n))^{2m} \sum_k \|a_k\|`, at every real {lean}`x`. In terms of the oversampling
+factor $`\sigma = n' / (2n)` the bound is $`4 / (2\sigma - 1)^{2m} \sum_k \|a_k\|`. -/
 theorem norm_sub_nfftApprox_bsplineWindow_le {n n' m : ℕ} (hn : n < n') (hm : 1 ≤ m)
     (fh : ℤ → ℂ) (x : ℝ) :
     ‖bandTrigPoly n fh x -
@@ -292,8 +301,8 @@ theorem norm_sub_nfftApprox_bsplineWindow_le {n n' m : ℕ} (hn : n < n') (hm : 
   gcongr
   exact div_nonneg (abs_nonneg _) (by linarith)
 
-/-- **Locality of the B-spline window.** For every `x`, at most `2m + 1` of the `n'` grid
-translates `Φ(x - 2πl/n')`, `l < n'`, of the periodized B-spline window are nonzero. -/
+/-- *Locality of the B-spline window.* For every {lean}`x`, at most $`2m + 1` of the {lean}`n'` grid
+translates $`\Phi(x - 2\pi l/n')`, $`l < n'`, of the periodized B-spline window are nonzero. -/
 theorem card_filter_periodize_bsplineWindow_ne_zero_le (n' m : ℕ) (x : ℝ) :
     ((range n').filter fun l : ℕ ↦
       periodize (2 * π) (fun y ↦ (bsplineWindow n' m y : ℂ)) (x - 2 * π * l / n') ≠ 0).card ≤

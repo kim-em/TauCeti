@@ -17,47 +17,55 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
 import TauCeti.MeasureTheory.Function.Lp.WithLpVolume
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier type in different dimensions
 
-Let `X` be a complex Banach space. A *Fourier bound* `A` for `X` on a finite-dimensional real inner
-product space `V` at the exponents `(p, q)` (`TauCeti.FourierBound X V p q A`) bounds the
-`X`-valued Fourier integral from `Lᵖ(V; X)` to `L^q(V; X)`. This file compares Fourier bounds on
-spaces of different dimensions.
+Let $`X` be a complex Banach space. A _Fourier bound_ $`A` for $`X` on a finite-dimensional real
+inner product space $`V` at the exponents $`(p, q)` ({name}`TauCeti.FourierBound` applied to $`X`,
+$`V`, $`p`, $`q`, $`A`) bounds the $`X`-valued Fourier integral from $`L^p(V; X)` to $`L^q(V; X)`.
+This file compares Fourier bounds on spaces of different dimensions.
 
-* A Fourier bound only depends on `V` up to linear isometry
-  (`LinearIsometryEquiv.fourierBound_domain_iff`), hence only on the dimension of `V`
-  (`TauCeti.fourierBound_congr_of_finrank_eq`): the Fourier integral commutes with isometries.
-  These, and the bound `1` in dimension zero (`TauCeti.fourierBound_of_finrank_eq_zero`), are
-  proved in `TauCeti.Analysis.Fourier.FourierType.Basic`.
-* **Products.** For `p ≤ q` and `p < ∞`, Fourier bounds `A` on `V` and `B` on `W` give the
-  Fourier bound `A B` on the Euclidean product `V × W` (`TauCeti.FourierBound.withLp_prod`). On the
-  product the Fourier integral is the partial transform in the second variable followed by the
-  partial transform in the first. The bound for `W` controls each section `x ↦ ‖𝓕_W f (x, ·)‖_q`,
-  the bound for `V` then controls `‖𝓕 f (·, η)‖_q` for almost every frequency `η`, and the two
-  estimates are joined by Minkowski's inequality `‖‖·‖_{Lᵖ_x}‖_{L^q_η} ≤ ‖‖·‖_{L^q_η}‖_{Lᵖ_x}` for
-  mixed norms. For `q = ∞` the sections `𝓕_W f (x, ·)` are continuous, so the bound for `W` holds
-  at every frequency and no exchange of norms is needed.
-* **Factors.** Conversely, a Fourier bound on `W × V` descends to `V`. Tensoring `f : V → X` with a
-  scalar test function `g` on `W` multiplies both sides of the Fourier estimate by norms of `g`
-  (`TauCeti.FourierBound.eLpNorm_fourier_mul_le_of_withLp_prod`), so the bound on `V` loses the
-  factor `‖g‖_p / ‖𝓕 g‖_q` (`TauCeti.FourierBound.of_withLp_prod_of_eLpNorm_le`). The Gaussian
-  `exp (-π ‖w‖²)` is its own Fourier transform, and it gives the factor
-  `(q ^ (1 / q) / p ^ (1 / p)) ^ (dim W / 2)` (`TauCeti.FourierBound.of_withLp_prod`). Its bases
-  `r ^ (1 / r)` are positive for every exponent `r ≠ 0`, including `r = ∞`
-  (`ENNReal.toReal_rpow_inv_toReal_pos` in `TauCeti.Analysis.SpecialFunctions.Pow.Real`).
+* A Fourier bound only depends on $`V` up to linear isometry
+  ({name}`LinearIsometryEquiv.fourierBound_domain_iff`), hence only on the dimension of $`V`
+  ({name}`TauCeti.fourierBound_congr_of_finrank_eq`): the Fourier integral commutes with isometries.
+  These, and the bound $`1` in dimension zero ({name}`TauCeti.fourierBound_of_finrank_eq_zero`), are
+  proved in {module}`TauCeti.Analysis.Fourier.FourierType.Basic`.
+* *Products.* For $`p \le q` and $`p < \infty`, Fourier bounds $`A` on $`V` and $`B` on $`W` give
+  the Fourier bound $`A B` on the Euclidean product $`V \times W`
+  ({forward}`TauCeti.FourierBound.withLp_prod`). On the product the Fourier integral is the partial
+  transform in the second variable followed by the partial transform in the first. The bound for
+  $`W` controls each section $`x \mapsto \|\mathcal{F}_W f (x, \cdot)\|_q`, the bound for $`V` then
+  controls $`\|\mathcal{F} f (\cdot, \eta)\|_q` for almost every frequency $`\eta`, and the two
+  estimates are joined by Minkowski's inequality
+  $`\|\|\cdot\|_{L^p_x}\|_{L^q_{\eta}} \le \|\|\cdot\|_{L^q_{\eta}}\|_{L^p_x}` for mixed norms. For
+  $`q = \infty` the sections $`\mathcal{F}_W f (x, \cdot)` are continuous, so the bound for $`W`
+  holds at every frequency and no exchange of norms is needed.
+* *Factors.* Conversely, a Fourier bound on $`W \times V` descends to $`V`. Tensoring $`f : V \to X`
+  with a scalar test function $`g` on $`W` multiplies both sides of the Fourier estimate by norms of
+  $`g` ({forward}`TauCeti.FourierBound.eLpNorm_fourier_mul_le_of_withLp_prod`), so the bound on $`V`
+  loses the factor $`\|g\|_p / \|\mathcal{F} g\|_q`
+  ({forward}`TauCeti.FourierBound.of_withLp_prod_of_eLpNorm_le`). The Gaussian $`\exp(-\pi \|w\|^2)`
+  is its own Fourier transform, and it gives the factor $`(q^{1 / q} / p^{1 / p})^{\dim W / 2}`
+  ({forward}`TauCeti.FourierBound.of_withLp_prod`). Its bases $`r^{1 / r}` are positive for every
+  exponent $`r \ne 0`, including $`r = \infty` ({name}`ENNReal.toReal_rpow_inv_toReal_pos` in
+  {module}`TauCeti.Analysis.SpecialFunctions.Pow.Real`).
 
 Iterating these transfers admissible bounds between positive dimensions
-(`TauCeti.FourierBound.pow_finrank`, `TauCeti.FourierBound.of_finrank_le`, and
-`TauCeti.fourierBound_euclideanSpace_dimension` on `ℝᵈ`). In particular a Banach space has Fourier
-type `p` in one positive dimension exactly when it has Fourier type `p` in every positive dimension.
-For `F_d = TauCeti.fourierENorm X (EuclideanSpace ℝ (Fin d)) p p'`, the comparison
+({forward}`TauCeti.FourierBound.pow_finrank`, {forward}`TauCeti.FourierBound.of_finrank_le`, and
+{forward}`TauCeti.fourierBound_euclideanSpace_dimension` on $`\mathbb{R}^d`). In particular a Banach
+space has Fourier type $`p` in one positive dimension exactly when it has Fourier type $`p` in every
+positive dimension. For $`F_d = \operatorname{fourierENorm}(X, \mathbb{R}^d, p, p')`, the
+comparison
 
-`(p ^ (1 / p) / p' ^ (1 / p')) ^ ((d - 1) / 2) F₁ ≤ F_d ≤ F₁ ^ d`
+$`(p^{1 / p} / p'^{1 / p'})^{(d - 1) / 2} F_1 \le F_d \le F_1^d`
 
-at conjugate exponents `(p, p')`, `1 ≤ p ≤ 2`, and `d ≥ 1` is proved by
-`TauCeti.fourierENorm_euclideanSpace_dimension` in `TauCeti.Analysis.Fourier.FourierType.Norm`.
+at conjugate exponents $`(p, p')`, $`1 \le p \le 2`, and $`d \ge 1` is proved by
+{name (scope := "TauCeti.Analysis.Fourier.FourierType.Norm")}`TauCeti.fourierENorm_euclideanSpace_dimension`
+in {module -checked}`TauCeti.Analysis.Fourier.FourierType.Norm`.
 
 ## References
 
@@ -86,9 +94,10 @@ variable {X V W : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
 
 section Product
 
-/-- **Tensoring a Fourier estimate.** If `A` is a Fourier bound for `X` on the Euclidean product
-`W × V`, then for an integrable scalar `g ∈ Lᵖ(W)` and an integrable `f ∈ Lᵖ(V; X)`,
-`‖𝓕 g‖_q ‖𝓕 f‖_q ≤ A ‖g‖_p ‖f‖_p`: apply the bound to `(w, v) ↦ g w • f v`. -/
+/-- *Tensoring a Fourier estimate.* If {lean}`A` is a Fourier bound for {lean}`X` on the Euclidean
+product $`W \times V`, then for an integrable scalar $`g \in L^p(W)` and an integrable
+$`f \in L^p(V; X)`, $`\|\mathcal{F} g\|_q \|\mathcal{F} f\|_q \le A \|g\|_p \|f\|_p`: apply the
+bound to $`(w, v) \mapsto g w \cdot f v`. -/
 theorem FourierBound.eLpNorm_fourier_mul_le_of_withLp_prod
     (h : FourierBound X (WithLp 2 (W × V)) p q A) {g : W → ℂ} (hg : Integrable g)
     (hgp : MemLp g p volume) {f : V → X} (hf : Integrable f) (hfp : MemLp f p volume) :
@@ -106,9 +115,10 @@ theorem FourierBound.eLpNorm_fourier_mul_le_of_withLp_prod
     hg.continuous_fourier.aestronglyMeasurable hf.continuous_fourier.aestronglyMeasurable,
     eLpNorm_withLp_prod_smul hg.aestronglyMeasurable hf.aestronglyMeasurable] at key
 
-/-- **Fourier bounds descend to factors.** Let `A` be a Fourier bound for `X` on the Euclidean
-product `W × V`, with `p < ∞`. If an integrable scalar test function `g` on `W` has
-`0 < ‖𝓕 g‖_q < ∞` and `‖g‖_p ≤ c ‖𝓕 g‖_q`, then `A c` is a Fourier bound for `X` on `V`. -/
+/-- *Fourier bounds descend to factors.* Let {lean}`A` be a Fourier bound for {lean}`X` on the
+Euclidean product $`W \times V`, with $`p < \infty`. If an integrable scalar test function {lean}`g`
+on {lean}`W` has $`0 < \|\mathcal{F} g\|_q < \infty` and $`\|g\|_p \le c \|\mathcal{F} g\|_q`, then
+{lean}`A * c` is a Fourier bound for {lean}`X` on {lean}`V`. -/
 theorem FourierBound.of_withLp_prod_of_eLpNorm_le [CompleteSpace X]
     (h : FourierBound X (WithLp 2 (W × V)) p q A) (hp : p ≠ ∞) {g : W → ℂ} (hg : Integrable g)
     (hFg₀ : eLpNorm (𝓕 g) q volume ≠ 0)
@@ -129,11 +139,12 @@ theorem FourierBound.of_withLp_prod_of_eLpNorm_le [CompleteSpace X]
         push_cast
         ring
 
-/-- **Fourier bounds descend to factors, with the Gaussian constant.** If `A` is a Fourier bound
-for `X` on the Euclidean product `W × V`, with `p < ∞`, then
-`A (q ^ (1 / q) / p ^ (1 / p)) ^ (dim W / 2)` is a Fourier bound for `X` on `V` (with
-`ENNReal.toReal` reading `∞` and `1 / ∞` as `0`, and `0 ^ 0 = 1`). Test with the self-dual Gaussian
-`exp (-π ‖w‖²)` on `W`, whose `Lʳ` norm is `r ^ (-dim W / (2 r))`. -/
+/-- *Fourier bounds descend to factors, with the Gaussian constant.* If {lean}`A` is a Fourier bound
+for {lean}`X` on the Euclidean product $`W \times V`, with $`p < \infty`, then
+$`A (q^{1 / q} / p^{1 / p})^{\dim W / 2}` is a Fourier bound for {lean}`X` on {lean}`V` (with
+{name}`ENNReal.toReal` reading $`\infty` and $`1 / \infty` as $`0`, and $`0^0 = 1`). Test with the
+self-dual Gaussian $`\exp(-\pi \|w\|^2)` on {lean}`W`, whose $`L^r` norm is $`r^{-\dim W / (2 r)}`.
+-/
 theorem FourierBound.of_withLp_prod [CompleteSpace X]
     (h : FourierBound X (WithLp 2 (W × V)) p q A) (hp : p ≠ ∞) :
     FourierBound X V p q
@@ -164,10 +175,11 @@ theorem FourierBound.of_withLp_prod [CompleteSpace X]
     rw [hFg, hgr hp₀, hgr hq₀, ENNReal.ofNNReal_toNNReal, ← ENNReal.ofReal_mul (by positivity),
       hab]
 
-/-- The first half of the product estimate: if `B` is a Fourier bound for `X` on `W` and `p ≤ q`,
-the partial Fourier transform `G (x, η) = 𝓕 (F (x, ·)) η` of an integrable `F ∈ Lᵖ(V × W; X)` has
-mixed norm `‖‖G (·, η)‖_{Lᵖ}‖_{L^q_η} ≤ B ‖F‖_p`. Exchange the two norms by Minkowski's
-inequality and apply `B` on almost every section `F (x, ·)`. -/
+/-- The first half of the product estimate: if {lean}`B` is a Fourier bound for {lean}`X` on
+{lean}`W` and $`p \le q`, the partial Fourier transform
+$`G (x, \eta) = \mathcal{F} (F (x, \cdot)) \eta` of an integrable $`F \in L^p(V \times W; X)` has
+mixed norm $`\|\|G (\cdot, \eta)\|_{L^p}\|_{L^q_{\eta}} \le B \|F\|_p`. Exchange the two norms by
+Minkowski's inequality and apply {lean}`B` on almost every section $`F (x, \cdot)`. -/
 private theorem eLpNorm_eLpNorm_fourier_prod_right_le (hB : FourierBound X W p q B)
     (hpq : p ≤ q) {F : V × W → X}
     (hF : Integrable F ((volume : Measure V).prod volume))
@@ -186,14 +198,15 @@ private theorem eLpNorm_eLpNorm_fourier_prod_right_le (hB : FourierBound X W p q
     _ = B * eLpNorm F p ((volume : Measure V).prod volume) := by
         rw [← eLpNorm_prod_eq_eLpNorm_eLpNorm hF.aestronglyMeasurable]
 
-/-- **Fourier bounds multiply on products.** For `p ≤ q` and `p < ∞`, if `A` is a Fourier bound for
-`X` on `V` and `B` is one on `W`, then `A B` is a Fourier bound for `X` on the Euclidean product
-`V × W`.
+/-- *Fourier bounds multiply on products.* For $`p \le q` and $`p < \infty`, if {lean}`A` is a
+Fourier bound for {lean}`X` on {lean}`V` and {lean}`B` is one on {lean}`W`, then $`A B` is a Fourier
+bound for {lean}`X` on the Euclidean product $`V \times W`.
 
-The Fourier integral on `V × W` is the partial transform in `y ∈ W` followed by the partial
-transform in `x ∈ V`. The bound `B` controls `‖𝓕_W f (x, ·)‖_q` for almost every `x`, Minkowski's
-inequality for mixed norms (`p ≤ q`) exchanges the order of the norms, and the bound `A` then
-controls `‖𝓕 f (·, η)‖_q` for almost every `η`. -/
+The Fourier integral on $`V \times W` is the partial transform in $`y \in W` followed by the partial
+transform in $`x \in V`. The bound {lean}`B` controls $`\|\mathcal{F}_W f (x, \cdot)\|_q` for almost
+every $`x`, Minkowski's inequality for mixed norms ($`p \le q`) exchanges the order of the norms,
+and the bound {lean}`A` then controls $`\|\mathcal{F} f (\cdot, \eta)\|_q` for almost every $`\eta`.
+-/
 theorem FourierBound.withLp_prod [CompleteSpace X] (hA : FourierBound X V p q A)
     (hB : FourierBound X W p q B) (hpq : p ≤ q) (hp : p ≠ ∞) :
     FourierBound X (WithLp 2 (V × W)) p q (A * B) := by
@@ -254,9 +267,9 @@ end Product
 
 section Dimension
 
-/-- **Fourier bounds in higher dimensions.** For `p ≤ q` and `p < ∞`, if `A` is a Fourier bound for
-`X` on a space `V` of dimension one, then `A ^ dim W` is a Fourier bound for `X` on every space
-`W`. -/
+/-- *Fourier bounds in higher dimensions.* For $`p \le q` and $`p < \infty`, if {lean}`A` is a
+Fourier bound for {lean}`X` on a space {lean}`V` of dimension one, then $`A^{\dim W}` is a Fourier
+bound for {lean}`X` on every space {lean}`W`. -/
 theorem FourierBound.pow_finrank [CompleteSpace X] (h : FourierBound X V p q A)
     (hV : finrank ℝ V = 1) (hpq : p ≤ q) (hp : p ≠ ∞) :
     FourierBound X W p q (A ^ finrank ℝ W) := by
@@ -270,10 +283,11 @@ theorem FourierBound.pow_finrank [CompleteSpace X] (h : FourierBound X V p q A)
         (by simp [WithLp.finrank_eq, Module.finrank_prod, hV])).1 (ih.withLp_prod h hpq hp)
   exact (fourierBound_congr_of_finrank_eq (by simp)).1 (key _)
 
-/-- **Fourier bounds in lower dimensions.** For `p < ∞`, if `A` is a Fourier bound for `X` on `W`,
-then `A (q ^ (1 / q) / p ^ (1 / p)) ^ ((dim W - dim V) / 2)` is a Fourier bound for `X` on every
-space `V` of dimension at most `dim W` (with `ENNReal.toReal` reading `∞` and `1 / ∞` as `0`, and
-`0 ^ 0 = 1`). Write `W` as `ℝᵏ × V` and tensor with a Gaussian on `ℝᵏ`. -/
+/-- *Fourier bounds in lower dimensions.* For $`p < \infty`, if {lean}`A` is a Fourier bound for
+{lean}`X` on {lean}`W`, then $`A (q^{1 / q} / p^{1 / p})^{(\dim W - \dim V) / 2}` is a Fourier bound
+for {lean}`X` on every space {lean}`V` of dimension at most $`\dim W` (with {name}`ENNReal.toReal`
+reading $`\infty` and $`1 / \infty` as $`0`, and $`0^0 = 1`). Write {lean}`W` as
+$`\mathbb{R}^k \times V` and tensor with a Gaussian on $`\mathbb{R}^k`. -/
 theorem FourierBound.of_finrank_le [CompleteSpace X] (h : FourierBound X W p q A) (hp : p ≠ ∞)
     (hVW : finrank ℝ V ≤ finrank ℝ W) :
     FourierBound X V p q
@@ -284,11 +298,12 @@ theorem FourierBound.of_finrank_le [CompleteSpace X] (h : FourierBound X W p q A
     (by simp [WithLp.finrank_eq, Module.finrank_prod, Nat.sub_add_cancel hVW])).1 h
   simpa using h'.of_withLp_prod hp
 
-/-- **Fourier type in different dimensions on `ℝᵈ`.** Let `1 ≤ p ≤ 2` and `q = p'` the conjugate
-exponent, and `d ≥ 1`. A Fourier bound `A` for `X` on `ℝ` gives the Fourier bound `A ^ d` on `ℝᵈ`,
-and a Fourier bound `A` on `ℝᵈ` gives the Fourier bound
-`A (q ^ (1 / q) / p ^ (1 / p)) ^ ((d - 1) / 2)` on `ℝ`. Hence `X` has Fourier type `p` on `ℝ`
-exactly when it has Fourier type `p` on `ℝᵈ`. -/
+/-- *Fourier type in different dimensions on $`\mathbb{R}^d`.* Let $`1 \le p \le 2` and $`q = p'`
+the conjugate exponent, and $`d \ge 1`. A Fourier bound {lean}`A` for {lean}`X` on $`\mathbb{R}`
+gives the Fourier bound $`A^d` on $`\mathbb{R}^d`, and a Fourier bound {lean}`A` on $`\mathbb{R}^d`
+gives the Fourier bound $`A (q^{1 / q} / p^{1 / p})^{(d - 1) / 2}` on $`\mathbb{R}`. Hence {lean}`X`
+has Fourier type {lean}`p` on $`\mathbb{R}` exactly when it has Fourier type {lean}`p` on
+$`\mathbb{R}^d`. -/
 theorem fourierBound_euclideanSpace_dimension [CompleteSpace X] {d : ℕ} (hd : 0 < d)
     (hp : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) (A : ℝ≥0) :
     (FourierBound X (EuclideanSpace ℝ (Fin 1)) p q A →

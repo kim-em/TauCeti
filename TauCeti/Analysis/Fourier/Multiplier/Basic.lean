@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Function.StronglyMeasurable.OperatorField
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Bounded Fourier multiplier tests on Banach-valued functions
 
@@ -19,12 +21,12 @@ almost-everywhere strongly measurable with respect to the specified measure (vol
 multipliers). Operator-norm measurability is not required. Such a symbol sends every Bochner
 integrable frequency datum to another integrable datum.
 
-`FourierMultiplierBound p m C` tests the estimate with constant `C` on inverse Fourier
-transforms of integrable frequency data, when those inverse transforms belong to `Lᵖ`.
-Its sum and composition rules retain this entire core; in particular composition does not
-require the intermediate physical-space function to be integrable. Constant symbols give the
-usual fibrewise continuous linear maps, and a symbol strongly continuous and bounded off one point
-is a symbol for every measure vanishing on singletons. Symbols and bounds depend only on
+{forward}`FourierMultiplierBound` applied to $`p`, $`m` and $`C` tests the estimate with constant
+$`C` on inverse Fourier transforms of integrable frequency data, when those inverse transforms
+belong to $`L^p`. Its sum and composition rules retain this entire core; in particular composition
+does not require the intermediate physical-space function to be integrable. Constant symbols give
+the usual fibrewise continuous linear maps, and a symbol strongly continuous and bounded off one
+point is a symbol for every measure vanishing on singletons. Symbols and bounds depend only on
 almost-everywhere equality.
 
 Multiplier bounds require complex Banach fibres. The symbol predicate is defined for complex
@@ -32,7 +34,7 @@ normed fibres on arbitrary measured frequency domains.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -52,7 +54,7 @@ variable {V X Y Z : Type*} [MeasurableSpace V]
   [NormedAddCommGroup Z] [NormedSpace ℂ Z]
 
 /-- An operator-valued Fourier symbol has a uniform essential operator-norm bound and
-almost-everywhere strongly measurable orbits on each fixed vector, with respect to `μ`. -/
+almost-everywhere strongly measurable orbits on each fixed vector, with respect to {lean}`μ`. -/
 def IsFourierSymbol (μ : Measure V) (m : V → X →L[ℂ] Y) : Prop :=
   (∃ B : ℝ, ∀ᵐ ξ ∂μ, ‖m ξ‖ ≤ B) ∧
     ∀ x, AEStronglyMeasurable (fun ξ ↦ m ξ x) μ
@@ -60,7 +62,7 @@ def IsFourierSymbol (μ : Measure V) (m : V → X →L[ℂ] Y) : Prop :=
 variable {μ : Measure V} {m n : V → X →L[ℂ] Y}
 
 /-- Characterization of uniformly essentially bounded symbols with almost-everywhere strongly
-measurable fixed-vector orbits with respect to `μ`. -/
+measurable fixed-vector orbits with respect to {lean}`μ`. -/
 theorem isFourierSymbol_iff : IsFourierSymbol μ m ↔
     (∃ B : ℝ, ∀ᵐ ξ ∂μ, ‖m ξ‖ ≤ B) ∧
       ∀ x, AEStronglyMeasurable (fun ξ ↦ m ξ x) μ := (Iff.rfl)
@@ -86,8 +88,8 @@ theorem IsFourierSymbol.smul_id [Nontrivial X] {m : V → ℂ}
       exact mul_le_mul_of_nonneg_left ContinuousLinearMap.norm_id_le (norm_nonneg _)
     _ ≤ B := by simpa only [mul_one] using hξ
 
-/-- The scalar operator field `ξ ↦ m ξ • id_X` of an essentially bounded function `m` is a
-Fourier symbol. -/
+/-- The scalar operator field $`\xi \mapsto m \xi \cdot id_X` of an essentially bounded function
+{lean}`m` is a Fourier symbol. -/
 theorem _root_.MeasureTheory.Lp.isFourierSymbol_smul_id (m : Lp ℂ ∞ μ) :
     IsFourierSymbol μ (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ X) := by
   refine isFourierSymbol_iff.2 ⟨⟨‖m‖, ?_⟩, fun x ↦ ?_⟩
@@ -127,8 +129,8 @@ theorem IsFourierSymbol.congr (hm : IsFourierSymbol μ m) (hmn : m =ᵐ[μ] n) :
   obtain ⟨B, hB⟩ := (isFourierSymbol_iff.mp hm).1
   exact ⟨B, hB.congr (hmn.mono fun ξ hξ ↦ by rw [hξ])⟩
 
-/-- A symbol strongly continuous off a point `a` and bounded there is a Fourier symbol for every
-measure vanishing on singletons of a second-countable frequency space. -/
+/-- A symbol strongly continuous off a point {lean}`a` and bounded there is a Fourier symbol for
+every measure vanishing on singletons of a second-countable frequency space. -/
 theorem isFourierSymbol_of_continuousOn [TopologicalSpace V] [SecondCountableTopology V]
     [OpensMeasurableSpace V] [MeasurableSingletonClass V] [NullSingletonClass μ] {a : V}
     (hm : ∀ x, ContinuousOn (fun ξ ↦ m ξ x) {a}ᶜ) {C : ℝ} (hb : ∀ ξ ≠ a, ‖m ξ‖ ≤ C) :
@@ -223,15 +225,15 @@ variable {V X Y Z : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup Z] [NormedSpace ℂ Z] [CompleteSpace Z]
 
 /-- A Fourier multiplier estimate on the full inverse Fourier image of integrable data.
-The input inverse transform must belong to `Lᵖ`; the output must also belong to `Lᵖ`
+The input inverse transform must belong to $`L^p`; the output must also belong to $`L^p`
 and satisfy the estimate. -/
 structure FourierMultiplierBound [CompleteSpace X] [CompleteSpace Y] (p : ℝ≥0∞)
     (m : V → X →L[ℂ] Y) (C : ℝ≥0) : Prop where
   /-- Essential boundedness and almost-everywhere strong measurability of each fixed-vector
   orbit with respect to volume. -/
   isFourierSymbol : IsFourierSymbol volume m
-  /-- The output belongs to `Lᵖ` and satisfies the seminorm bound whenever the frequency datum
-  is integrable and its inverse Fourier transform belongs to `Lᵖ`. -/
+  /-- The output belongs to $`L^p` and satisfies the seminorm bound whenever the frequency datum
+  is integrable and its inverse Fourier transform belongs to $`L^p`. -/
   memLp_and_eLpNorm_le {a : V → X} (ha : Integrable a) (hap : MemLp (𝓕⁻ a) p volume) :
     MemLp (𝓕⁻ (fun ξ ↦ m ξ (a ξ))) p volume ∧
       eLpNorm (𝓕⁻ (fun ξ ↦ m ξ (a ξ))) p volume ≤ C * eLpNorm (𝓕⁻ a) p volume
@@ -252,7 +254,7 @@ theorem fourierMultiplierBound_iff : FourierMultiplierBound p m C ↔
     exact ⟨hm, fun ha hap ↦ h _ ha hap⟩
 
 /-- For a nonzero exponent, an estimate on the full inverse Fourier core implies a
-multiplier bound: finiteness of the output seminorm supplies its `MemLp` condition. -/
+multiplier bound: finiteness of the output seminorm supplies its {name}`MemLp` condition. -/
 theorem FourierMultiplierBound.of_eLpNorm_le (hp : p ≠ 0)
     (hm : IsFourierSymbol volume m)
     (h : ∀ a : V → X, Integrable a → MemLp (𝓕⁻ a) p volume →
@@ -278,7 +280,7 @@ theorem FourierMultiplierBound.congr (h : FourierMultiplierBound p m C)
     funext (Real.fourierInv_congr_ae (hmn.mono fun ξ hξ ↦ congrArg (fun T ↦ T (a ξ)) hξ))
   simpa only [heq] using h.memLp_and_eLpNorm_le ha hap
 
-/-- The sum rule for Fourier multiplier estimates when `1 ≤ p`. -/
+/-- The sum rule for Fourier multiplier estimates when $`1 \le p`. -/
 theorem FourierMultiplierBound.add (hm : FourierMultiplierBound p m C)
     (hn : FourierMultiplierBound p n D) (hp : 1 ≤ p) :
     FourierMultiplierBound p (m + n) (C + D) := by
@@ -311,7 +313,7 @@ theorem FourierMultiplierBound.neg (hm : FourierMultiplierBound p m C) :
     FourierMultiplierBound p (-m) C := by
   simpa using hm.smul (-1)
 
-/-- The difference rule for Fourier multiplier estimates when `1 ≤ p`. -/
+/-- The difference rule for Fourier multiplier estimates when $`1 \le p`. -/
 theorem FourierMultiplierBound.sub (hm : FourierMultiplierBound p m C)
     (hn : FourierMultiplierBound p n D) (hp : 1 ≤ p) :
     FourierMultiplierBound p (m - n) (C + D) := by
@@ -331,7 +333,7 @@ theorem FourierMultiplierBound.comp {n : V → Y →L[ℂ] Z}
   gcongr
 
 /-- A constant symbol has multiplier bound its operator norm. For the fibrewise action
-identity, see `ContinuousLinearMap.fourierInv_comp`. -/
+identity, see {name}`ContinuousLinearMap.fourierInv_comp`. -/
 theorem _root_.ContinuousLinearMap.fourierMultiplierBound_const
     (A : X →L[ℂ] Y) : FourierMultiplierBound p (fun _ : V ↦ A) ‖A‖₊ := by
   refine fourierMultiplierBound_iff.mpr ⟨A.isFourierSymbol_const volume, fun a ha hap ↦ ?_⟩
@@ -374,7 +376,7 @@ theorem fourierMultiplierBound_zero : FourierMultiplierBound p (0 : V → X →L
       (Real.fourierInv_const_smul (0 : ℂ) (0 : V → Y))
   simp [hz]
 
-/-- The sum rule for finitely many Fourier multiplier estimates when `1 ≤ p`: a finite sum of
+/-- The sum rule for finitely many Fourier multiplier estimates when $`1 \le p`: a finite sum of
 symbols has the sum of their bounds. -/
 theorem fourierMultiplierBound_finsetSum {ι : Type*} {s : Finset ι} {m : ι → V → X →L[ℂ] Y}
     {C : ι → ℝ≥0} (hp : 1 ≤ p) (h : ∀ i ∈ s, FourierMultiplierBound p (m i) (C i)) :

@@ -13,10 +13,12 @@ import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.OpenPos
 
+set_option doc.verso true
+
 /-!
 # Paley–Wiener reconstruction from Fourier support
 
-A square-integrable trace whose `L²` Fourier transform is supported in a bounded interval
+A square-integrable trace whose $`L^2` Fourier transform is supported in a bounded interval
 has an absolutely convergent inverse Fourier integral. The restriction of this integral to
 the real axis agrees with the trace. For an entire function, the real-axis identity determines
 the function everywhere.
@@ -78,7 +80,7 @@ private theorem inverse_fourier_eq_paleyWienerFunction {t : ℝ} (ht : 0 ≤ t)
     exact hmem ⟨lt_of_le_of_ne (abs_le.mp hh).1 hne.symm, (abs_le.mp hh).2⟩
 
 /-- An entire function with square-integrable real trace is the Paley–Wiener transform of an
-`L²(-t,t)` density whenever its `L²` Fourier transform vanishes outside the frequency band. -/
+$`L^2(-t,t)` density whenever its $`L^2` Fourier transform vanishes outside the frequency band. -/
 theorem exists_paleyWienerFunction_of_ae_fourier_support {t : ℝ} (ht : 0 ≤ t)
     {F : ℂ → ℂ} (hF : Differentiable ℂ F) (hL : MemLp (fun x : ℝ ↦ F x) 2 (volume : Measure ℝ))
     (hs : ∀ᵐ ξ ∂volume, t < 2 * π * |ξ| →

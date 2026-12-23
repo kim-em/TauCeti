@@ -9,18 +9,20 @@ public import TauCeti.Analysis.Fourier.Multiplier.Basic
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.Prod
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 
+set_option doc.verso true
+
 /-!
 # Integrating Fourier multiplier symbols
 
 An operator-norm strongly measurable family of symbols, dominated uniformly in frequency by
-an integrable function of the parameter, can be integrated. For `1 ≤ p ≤ ∞`, the resulting
+an integrable function of the parameter, can be integrated. For $`1 \le p \le \infty`, the resulting
 full-core multiplier bound is the integral of the individual bounds. This permits averaging
 directional multipliers, as in the method of rotations for Riesz transforms, without a loss
 in the constant. The parameter measure need only be s-finite.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (averages of directional Hilbert transforms).
 -/
 
@@ -129,8 +131,8 @@ theorem _root_.MeasureTheory.StronglyMeasurable.fourierInv_integral_symbol_apply
 variable [CompleteSpace X] [CompleteSpace Y]
 
 /-- An integrable average of full-core multiplier bounds is a multiplier bound for the
-integrated symbol. The majorant `B` controls the symbols uniformly in frequency; the sharper
-constants `C` control their multiplier estimates. The conclusion includes `p = ∞`. -/
+integrated symbol. The majorant {lean}`B` controls the symbols uniformly in frequency; the sharper
+constants {lean}`C` control their multiplier estimates. The conclusion includes $`p = \infty`. -/
 theorem FourierMultiplierBound.integral {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hm : StronglyMeasurable (Function.uncurry m)) (hB : Integrable B μ)
     (hb : ∀ t ξ, ‖m t ξ‖ ≤ B t) {C : α → ℝ≥0} {D : ℝ≥0}

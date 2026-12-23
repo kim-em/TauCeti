@@ -15,53 +15,62 @@ import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 import TauCeti.Analysis.InnerProductSpace.Spectrum
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Signature
 import TauCeti.Analysis.SpecialFunctions.Gaussian.FourierTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fresnel integrals with a quadratic phase
 
-Let `Q` be an invertible self-adjoint operator on a finite-dimensional real inner product space `E`
-of dimension `d`, and `a` a Schwartz function. For `t > 0` the oscillatory integral with the
-quadratic phase `t ⟪Q x, x⟫ / 2` is computed exactly on the Fourier side
-(`IsSelfAdjoint.integral_cexp_inner_mul_eq`):
+Let $`Q` be an invertible self-adjoint operator on a finite-dimensional real inner product space
+$`E` of dimension $`d`, and $`a` a Schwartz function. For $`t > 0` the oscillatory integral with the
+quadratic phase $`t \langle Q x, x \rangle / 2` is computed exactly on the Fourier side
+({forward}`IsSelfAdjoint.integral_cexp_inner_mul_eq`):
 
-`∫ exp (i t ⟪Q x, x⟫ / 2) a(x) dx`
-`  = (2π / t)^{d/2} |det Q|^{-1/2} exp (i π sgn Q / 4) ∫ exp (-2π² i ⟪Q⁻¹ ξ, ξ⟫ / t) 𝓕 a (ξ) dξ`,
+$`\int \exp(i t \langle Q x, x \rangle / 2) a(x) \, dx`
+$`= (2\pi / t)^{d/2} |\det Q|^{-1/2} \exp(i \pi \operatorname{sgn} Q / 4) \int \exp(-2\pi^2 i \langle Q^{-1} \xi, \xi \rangle / t) \mathcal{F} a(\xi) \, d\xi`,
 
-with Mathlib's Fourier transform `𝓕 a (ξ) = ∫ exp (-2π i ⟪x, ξ⟫) a(x) dx`. The signature is
-`sgn Q = d - 2 ind Q`, where the index `ind Q` is the negative index `sigNeg q` of any quadratic
-form `q` with `q x = ⟪Q x, x⟫` (for instance a Hessian quadratic form, whose negative index is a
-Morse index). Since `|exp (i u) - 1| ≤ |u|` and `∫ 𝓕 a = a 0`, the identity gives the leading
-term as `t → ∞` with an explicit remainder (`IsSelfAdjoint.norm_integral_cexp_inner_mul_sub_le`):
+with Mathlib's Fourier transform
+$`\mathcal{F} a(\xi) = \int \exp(-2\pi i \langle x, \xi \rangle) a(x) \, dx`. The signature is
+$`\operatorname{sgn} Q = d - 2 \operatorname{ind} Q`, where the index $`\operatorname{ind}(Q)` is
+the negative index $`\operatorname{sigNeg}(q)` of any quadratic form $`q` with
+$`q(x) = \langle Q x, x \rangle` (for instance a Hessian quadratic form, whose negative index is a
+Morse index). Since $`|\exp (i u) - 1| \le |u|` and $`\int \mathcal{F} a = a(0)`, the identity gives
+the leading term as $`t \to \infty` with an explicit remainder
+({forward}`IsSelfAdjoint.norm_integral_cexp_inner_mul_sub_le`):
 
-`|∫ exp (i t ⟪Q x, x⟫ / 2) a(x) dx - (2π / t)^{d/2} |det Q|^{-1/2} exp (i π sgn Q / 4) a(0)|`
-`  ≤ (2π / t)^{d/2} |det Q|^{-1/2} (2π² ‖Q⁻¹‖ / t) ∫ ‖ξ‖² |𝓕 a (ξ)| dξ`.
+$`\left|\int \exp(i t \langle Q x, x \rangle / 2) a(x) \, dx - (2\pi / t)^{d/2} |\det Q|^{-1/2} \exp(i \pi \operatorname{sgn} Q / 4) a(0)\right|`
+$`\le (2\pi / t)^{d/2} |\det Q|^{-1/2} (2\pi^2 \|Q^{-1}\| / t) \int \|\xi\|^2 |\mathcal{F} a(\xi)| \, d\xi`.
 
 This is the model case of the method of stationary phase at a nondegenerate critical point, to
 which the Morse lemma reduces a general phase.
 
 ## Proof
 
-In an orthonormal eigenbasis `v` of `Q`, with eigenvalues `μᵢ`, the phase is
-`t ⟪Q x, x⟫ / 2 = ∑ (t μᵢ / 2) ⟪vᵢ, x⟫²`. Damping it by `exp (-π ε ‖x‖²)` gives the complex
-Gaussian `exp (-∑ βᵢ ⟪vᵢ, x⟫²)` with `βᵢ = π ε - i t μᵢ / 2`, whose Fourier transform is a product
-of one-dimensional Gaussians (`OrthonormalBasis.fourier_cexp_neg_sum_mul_inner_sq`). The pairing
-identity `∫ g a = ∫ 𝓕⁻ g · 𝓕 a`
-(`MeasureTheory.Integrable.integral_mul_eq_integral_fourierInv_mul_fourier`) moves the damped
-integral to the Fourier side (`OrthonormalBasis.integral_cexp_neg_sum_mul_inner_sq_mul`),
-where every factor `(π / βᵢ)^{1/2} exp (-π² ⟪vᵢ, ξ⟫² / βᵢ)` is bounded by `(2π / (t |μᵢ|))^{1/2}`
-uniformly in `ε > 0` (`TauCeti.norm_pi_div_cpow_mul_cexp_le`). Dominated convergence on both sides
-lets `ε → 0⁺`. At `ε = 0` the principal square root of `π / βᵢ = 2π i / (t μᵢ)` is
-`(2π / (t |μᵢ|))^{1/2} exp (± i π / 4)`, with the sign of `μᵢ`
-(`Complex.ofReal_mul_I_cpow_one_half`);
-the product of the eigenvalues is `det Q`, and the number of negative ones is `sigNeg q` by
-Sylvester's law of inertia (`LinearMap.IsSymmetric.sigNeg_eq_ncard_eigenvalues_neg`).
+In an orthonormal eigenbasis $`v` of $`Q`, with eigenvalues $`\mu_i`, the phase is
+$`t \langle Q x, x \rangle / 2 = \sum (t \mu_i / 2) \langle v_i, x \rangle^2`. Damping it by
+$`\exp(-\pi \varepsilon \|x\|^2)` gives the complex Gaussian
+$`\exp(-\sum \beta_i \langle v_i, x \rangle^2)` with $`\beta_i = \pi \varepsilon - i t \mu_i / 2`,
+whose Fourier transform is a product of one-dimensional Gaussians
+({name}`OrthonormalBasis.fourier_cexp_neg_sum_mul_inner_sq`). The pairing identity
+$`\int g a = \int \mathcal{F}^{-} g \cdot \mathcal{F} a`
+({name}`MeasureTheory.Integrable.integral_mul_eq_integral_fourierInv_mul_fourier`) moves the damped
+integral to the Fourier side ({name}`OrthonormalBasis.integral_cexp_neg_sum_mul_inner_sq_mul`),
+where every factor $`(\pi / \beta_i)^{1/2} \exp(-\pi^2 \langle v_i, \xi \rangle^2 / \beta_i)` is
+bounded by $`(2\pi / (t |\mu_i|))^{1/2}` uniformly in $`\varepsilon > 0`
+({name}`TauCeti.norm_pi_div_cpow_mul_cexp_le`). Dominated convergence on both sides lets
+$`\varepsilon \to 0^+`. At $`\varepsilon = 0` the principal square root of
+$`\pi / \beta_i = 2\pi i / (t \mu_i)` is $`(2\pi / (t |\mu_i|))^{1/2} \exp (\pm i \pi / 4)`, with
+the sign of $`\mu_i` ({name}`Complex.ofReal_mul_I_cpow_one_half`); the product of the eigenvalues is
+$`\det Q`, and the number of negative ones is $`\operatorname{sigNeg}(q)` by Sylvester's law of
+inertia ({name}`LinearMap.IsSymmetric.sigNeg_eq_ncard_eigenvalues_neg`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Springer, 1983,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Springer, 1983,
   §7.6 and Lemma 7.7.3.
-* C. Muscalu, W. Schlag, *Classical and Multilinear Harmonic Analysis*, Vol. I, Cambridge
-  University Press, 2013, Lemma 12.12 (for `Q` a multiple of the identity).
+* C. Muscalu, W. Schlag, _Classical and Multilinear Harmonic Analysis_, Vol. I, Cambridge
+  University Press, 2013, Lemma 12.12 (for $`Q` a multiple of the identity).
 * E. M. Stein, *Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory
   Integrals*, Princeton University Press, 1993, Chapter VIII, §5.1.
 -/
@@ -78,8 +87,9 @@ namespace TauCeti
 
 section Fresnel
 
-/-- The Gaussian damping `exp (-π ε ∑ ⟪vᵢ, x⟫²)` disappears as `ε → 0⁺`: since
-`∑ ⟪vᵢ, x⟫² = ‖x‖²`, this is Mathlib's `Real.tendsto_integral_cexp_sq_smul` at `(π ε)⁻¹`. -/
+/-- The Gaussian damping $`\exp(-\pi \varepsilon \sum \langle v_i, x \rangle^2)` disappears as
+$`\varepsilon \to 0^+`: since $`\sum \langle v_i, x \rangle^2 = \|x\|^2`, this is Mathlib's
+{name}`Real.tendsto_integral_cexp_sq_smul` at $`(\pi \varepsilon)^{-1}`. -/
 private theorem tendsto_integral_cexp_damped_mul {n : ℕ} (v : OrthonormalBasis (Fin n) ℝ E)
     (c : Fin n → ℝ) (a : 𝓢(E, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ x, cexp (-∑ i, (((π * ε : ℝ) : ℂ) - c i * I) * (⟪v i, x⟫ : ℂ) ^ 2) *
@@ -104,7 +114,7 @@ private theorem tendsto_integral_cexp_damped_mul {n : ℕ} (v : OrthonormalBasis
   rw [inv_inv, smul_eq_mul, ← mul_assoc, ← Complex.exp_add, hexp]
 
 /-- One factor of the transformed damped Gaussian is continuous in the damping parameter at
-`ε = 0`, where it becomes the factor of the undamped Fresnel integral. -/
+$`\varepsilon = 0`, where it becomes the factor of the undamped Fresnel integral. -/
 private theorem tendsto_cpow_mul_cexp_damped {c : ℝ} (hc : c ≠ 0) (y : ℝ) :
     Tendsto (fun ε : ℝ ↦ (π / (((π * ε : ℝ) : ℂ) - c * I)) ^ (1 / 2 : ℂ) *
         cexp (-π ^ 2 * (y : ℂ) ^ 2 / (((π * ε : ℝ) : ℂ) - c * I))) (𝓝 0)
@@ -130,8 +140,8 @@ private theorem tendsto_cpow_mul_cexp_damped {c : ℝ} (hc : c ≠ 0) (y : ℝ) 
   convert h' using 2
   rw [h0]
 
-/-- The Fourier-side integrals converge as the damping `ε → 0⁺`, dominated by
-`∏ᵢ (π / |cᵢ|) ^ (1 / 2) ‖𝓕 a‖`. -/
+/-- The Fourier-side integrals converge as the damping $`\varepsilon \to 0^+`, dominated by
+$`\prod_i (\pi / |c_i|)^{1/2} \|\mathcal{F} a\|`. -/
 private theorem tendsto_integral_prod_cpow_mul_cexp_damped {n : ℕ}
     (v : OrthonormalBasis (Fin n) ℝ E) {c : Fin n → ℝ} (hc : ∀ i, c i ≠ 0) (a : 𝓢(E, ℂ)) :
     Tendsto (fun ε : ℝ ↦ ∫ ξ, (∏ i, (π / (((π * ε : ℝ) : ℂ) - c i * I)) ^ (1 / 2 : ℂ) *
@@ -156,8 +166,8 @@ private theorem tendsto_integral_prod_cpow_mul_cexp_damped {n : ℕ}
   · exact Eventually.of_forall fun ξ ↦ tendsto_nhdsWithin_of_tendsto_nhds
       ((tendsto_finsetProd _ fun i _ ↦ tendsto_cpow_mul_cexp_damped (hc i) _).mul_const _)
 
-/-- One factor of the undamped Fourier-side product, for the eigenvalue `μ` and the coordinate
-`y`, written as a positive real times two unimodular factors. -/
+/-- One factor of the undamped Fourier-side product, for the eigenvalue {lean}`μ` and the coordinate
+{lean}`y`, written as a positive real times two unimodular factors. -/
 private theorem cpow_mul_cexp_eq {t μ : ℝ} (ht : 0 < t) (hμ : μ ≠ 0) (y : ℝ) :
     (π / -(((t * μ / 2 : ℝ) : ℂ) * I)) ^ (1 / 2 : ℂ) *
         cexp (-π ^ 2 * (y : ℂ) ^ 2 / -(((t * μ / 2 : ℝ) : ℂ) * I)) =
@@ -229,11 +239,13 @@ private theorem prod_cpow_mul_cexp_eq {n : ℕ} {t : ℝ} (ht : 0 < t) {μ : Fin
     congr 2
     rw [Finset.mul_sum, Finset.sum_div, ← Finset.sum_neg_distrib]
 
-/-- **Fresnel integrals with a quadratic phase.** Let `Q` be an invertible self-adjoint operator
-on `E`, of dimension `d`, and `q` a quadratic form with `q x = ⟪Q x, x⟫`, so that
-`sgn Q = d - 2 sigNeg q` is the signature of `Q`. For a Schwartz function `a` and `t > 0`,
-`∫ exp (i t ⟪Q x, x⟫ / 2) a(x) dx` equals
-`(2π / t)^{d/2} |det Q|^{-1/2} exp (i π sgn Q / 4) ∫ exp (-2π² i ⟪Q⁻¹ ξ, ξ⟫ / t) 𝓕 a (ξ) dξ`. -/
+/-- *Fresnel integrals with a quadratic phase.* Let {lean}`Q` be an invertible self-adjoint operator
+on {lean}`E`, of dimension $`d`, and {lean}`q` a quadratic form with
+$`q(x) = \langle Q x, x \rangle`, so that $`\operatorname{sgn} Q = d - 2 \operatorname{sigNeg}(q)`
+is the signature of {lean}`Q`. For a Schwartz function {lean}`a` and $`t > 0`,
+$`\int \exp(i t \langle Q x, x \rangle / 2) a(x) \, dx` equals
+$`(2\pi / t)^{d/2} |\det Q|^{-1/2} \exp(i \pi \operatorname{sgn} Q / 4) \int \exp(-2\pi^2 i \langle Q^{-1} \xi, \xi \rangle / t) \mathcal{F} a(\xi) \, d\xi`.
+-/
 theorem _root_.IsSelfAdjoint.integral_cexp_inner_mul_eq {Q : E ≃L[ℝ] E}
     (hQ : IsSelfAdjoint (Q : E →L[ℝ] E))
     {q : QuadraticForm ℝ E} (hq : ∀ x, q x = ⟪Q x, x⟫) (a : 𝓢(E, ℂ)) {t : ℝ} (ht : 0 < t) :
@@ -282,10 +294,13 @@ theorem _root_.IsSelfAdjoint.integral_cexp_inner_mul_eq {Q : E ≃L[ℝ] E}
         ring
     _ = _ := integral_const_mul _ _
 
-/-- **The leading term of a Fresnel integral.** With `Q`, `q` and `t > 0` as in
-`IsSelfAdjoint.integral_cexp_inner_mul_eq`, the integral `∫ exp (i t ⟪Q x, x⟫ / 2) a(x) dx`
-differs from `(2π / t)^{d/2} |det Q|^{-1/2} exp (i π sgn Q / 4) a(0)` by at most
-`(2π / t)^{d/2} |det Q|^{-1/2} (2π² ‖Q⁻¹‖ / t) ∫ ‖ξ‖² |𝓕 a (ξ)| dξ`, which is `O(t^{-d/2-1})`. -/
+/-- *The leading term of a Fresnel integral.* With {lean}`Q`, {lean}`q` and $`t > 0` as in
+{name}`IsSelfAdjoint.integral_cexp_inner_mul_eq`, the integral
+$`\int \exp(i t \langle Q x, x \rangle / 2) a(x) \, dx` differs from
+$`(2\pi / t)^{d/2} |\det Q|^{-1/2} \exp (i \pi \operatorname{sgn} Q / 4) a(0)` by at most
+$`(2\pi / t)^{d/2} |\det Q|^{-1/2} (2\pi^2 \|Q^{-1}\| / t) \int \|\xi\|^2 |\mathcal{F} a(\xi)| \, d\xi`,
+which is $`O(t^{-d/2-1})`.
+-/
 theorem _root_.IsSelfAdjoint.norm_integral_cexp_inner_mul_sub_le {Q : E ≃L[ℝ] E}
     (hQ : IsSelfAdjoint (Q : E →L[ℝ] E)) {q : QuadraticForm ℝ E} (hq : ∀ x, q x = ⟪Q x, x⟫)
     (a : 𝓢(E, ℂ)) {t : ℝ} (ht : 0 < t) :

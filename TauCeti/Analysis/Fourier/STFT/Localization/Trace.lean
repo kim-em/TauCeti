@@ -11,17 +11,19 @@ public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
 import TauCeti.MeasureTheory.Function.L1Space.RepresentableOperator
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Trace-class localization with integrable masks
 
-For an L¹ mask, integrate the shifted rank-one operator with output window `h`
-and test window `g` in the trace norm. Its trace is the mask integral times
-`⟪g, h⟫`. The weak formula identifies this construction with the compression
+For an L¹ mask, integrate the shifted rank-one operator with output window $`h`
+and test window $`g` in the trace norm. Its trace is the mask integral times
+$`\langle g, h \rangle`. The weak formula identifies this construction with the compression
 when the mask is also essentially bounded.
 
-See Luef–Skrettingland, *Convolutions for localization operators*, Theorem 5.1
+See Luef–Skrettingland, _Convolutions for localization operators_, Theorem 5.1
 and Proposition 5.2, pp. 16–17. For equal unit windows see Abreu–Gröchenig–Romero,
-*Harmonic analysis in phase space and finite Weyl-Heisenberg ensembles*, (2.16).
+_Harmonic analysis in phase space and finite Weyl-Heisenberg ensembles_, (2.16).
 -/
 
 public section

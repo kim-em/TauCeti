@@ -8,40 +8,46 @@ module
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fourier–Stieltjes transform of a real density
 
-For an integrable real function `g` on `ℝ`, its Fourier–Stieltjes transform is
-`fourierStieltjes g t = ∫ exp (i t x) g x dx`, the transform of the signed measure `g dx`, or of
-the function of bounded variation `G x = ∫_{-∞}^x g`. It uses the kernel `exp (i t x)` of
-Mathlib's characteristic function `charFun`, so that for a nonnegative density it is the
-characteristic function of the measure with that density. Unlike `charFun`, it also applies to
-signed densities, such as the derivative of a normal distribution function corrected by Edgeworth
-terms; this is the generality in which Esseen's smoothing inequality compares a distribution
-function with an approximation.
+For an integrable real function $`g` on $`\mathbb{R}`, its Fourier–Stieltjes transform is
+$`\operatorname{fourierStieltjes}(g, t) = \int \exp(i t x) g(x)\,dx`, the transform of the signed
+measure $`g\,dx`, or of the function of bounded variation $`G x = \int_{-\infty}^x g`. It uses the
+kernel $`\exp(i(t, x))` of Mathlib's characteristic function {name}`MeasureTheory.charFun`, so that
+for a nonnegative density it is the characteristic function of the measure with that density. Unlike
+{name}`MeasureTheory.charFun`, it also applies to signed densities, such as the derivative of a
+normal distribution function corrected by Edgeworth terms; this is the generality in which Esseen's
+smoothing inequality compares a distribution function with an approximation.
 
 ## Main definitions
 
-* `TauCeti.fourierStieltjes g t`: the transform `∫ exp (i t x) g x dx`.
+* {forward_lean}`TauCeti.fourierStieltjes g t`: the transform $`\int \exp(i t x) g(x)\,dx`.
 
 ## Main results
 
-* `TauCeti.charFun_withDensity_eq_fourierStieltjes`: for a nonnegative density, the transform is
-  the characteristic function of `volume.withDensity (ENNReal.ofReal ∘ g)`.
-* `TauCeti.fourierStieltjes_eq_fourier`: the transform is Mathlib's Fourier transform `𝓕` of `g`,
-  with kernel `exp (-2π i x ξ)`, at the frequency `ξ = -t / (2π)`.
-* `TauCeti.norm_fourierStieltjes_le`: the bound `‖fourierStieltjes g t‖ ≤ ∫ |g|`.
-* `TauCeti.hasDerivAt_fourierStieltjes`: when `x g` is integrable, the transform is differentiable,
-  with derivative `i ∫ x exp (i t x) g x dx`.
-* `TauCeti.norm_fourierStieltjes_sub_le`: when `x g` is integrable, the transform is Lipschitz,
-  with constant `∫ |x g x|`.
-* `TauCeti.fourierStieltjes_deriv`: the transform of `g'` is `-(i t)` times the transform of `g`.
+* {forward}`TauCeti.charFun_withDensity_eq_fourierStieltjes`: for a nonnegative density, the
+  transform is the characteristic function of
+  {forward_lean (ns := TauCeti)}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).withDensity (ENNReal.ofReal ∘ (g : ℝ → ℝ))`.
+* {forward}`TauCeti.fourierStieltjes_eq_fourier`: the transform is Mathlib's Fourier transform
+  $`\mathcal{F}` of $`g`, with kernel $`\exp(-2\pi i x \xi)`, at the frequency $`\xi = -t / (2\pi)`.
+* {forward}`TauCeti.norm_fourierStieltjes_le`: the bound
+  $`\|\operatorname{fourierStieltjes}(g, t)\| \le \int |g|`.
+* {forward}`TauCeti.hasDerivAt_fourierStieltjes`: when $`x g` is integrable, the transform is
+  differentiable, with derivative $`i \int x \exp(i t x) g(x)\,dx`.
+* {forward}`TauCeti.norm_fourierStieltjes_sub_le`: when $`x g` is integrable, the transform is
+  Lipschitz, with constant $`\int |x g(x)|`.
+* {forward}`TauCeti.fourierStieltjes_deriv`: the transform of $`g'` is $`-(i t)` times the transform
+  of $`g`.
 
 ## References
 
-* V. V. Petrov, *Sums of Independent Random Variables*, Springer, 1975.
-* R. N. Bhattacharya and R. Ranga Rao, *Normal Approximation and Asymptotic Expansions*,
+* V. V. Petrov, _Sums of Independent Random Variables_, Springer, 1975.
+* R. N. Bhattacharya and R. Ranga Rao, _Normal Approximation and Asymptotic Expansions_,
   Wiley, 1976.
 -/
 
@@ -54,17 +60,17 @@ open scoped FourierTransform Real
 
 namespace TauCeti
 
-/-- The **Fourier–Stieltjes transform** `∫ exp (i t x) g x dx` of a real function `g` on `ℝ`, with
-the kernel `exp (i t x)` of Mathlib's `charFun`. It is the transform of the signed measure
-`g dx`; every statement about it assumes `g` integrable, since otherwise the Bochner integral
-returns `0`. -/
+/-- The *Fourier–Stieltjes transform* $`\int \exp(i t x) g(x)\,dx` of a real function {lean}`g` on
+$`\mathbb{R}`, with the kernel $`\exp(i(t, x))` of Mathlib's {name}`charFun`. It is the transform of
+the signed measure $`g\,dx`; every statement about it assumes {lean}`g` integrable, since otherwise
+the Bochner integral returns $`0`. -/
 def fourierStieltjes (g : ℝ → ℝ) (t : ℝ) : ℂ :=
   ∫ x : ℝ, cexp (t * x * I) * g x
 
 theorem fourierStieltjes_def (g : ℝ → ℝ) (t : ℝ) :
     fourierStieltjes g t = ∫ x : ℝ, cexp (t * x * I) * g x := (rfl)
 
-/-- The kernel `exp (i t x)` has modulus one. -/
+/-- The kernel $`\exp(i(t, x))` has modulus one. -/
 private theorem norm_cexp_mul_mul_I (t x : ℝ) : ‖cexp (t * x * I)‖ = 1 := by
   rw [← ofReal_mul, norm_exp_ofReal_mul_I]
 
@@ -72,8 +78,9 @@ private theorem integrable_cexp_mul_mul_I_mul {g : ℝ → ℝ} (hg : Integrable
     Integrable fun x : ℝ ↦ cexp (t * x * I) * g x :=
   hg.ofReal.bdd_mul (by fun_prop) (ae_of_all _ fun x ↦ (norm_cexp_mul_mul_I t x).le)
 
-/-- For a nonnegative density `g`, the Fourier–Stieltjes transform is the characteristic function
-of the measure with density `g`. If `g` is not integrable, both sides are `0`. -/
+/-- For a nonnegative density {lean}`g`, the Fourier–Stieltjes transform is the characteristic
+function of the measure with density {lean}`g`. If {lean}`g` is not integrable, both sides are $`0`.
+-/
 theorem charFun_withDensity_eq_fourierStieltjes {g : ℝ → ℝ} (hg : AEMeasurable g)
     (hnn : 0 ≤ᵐ[volume] g) (t : ℝ) :
     charFun (volume.withDensity fun x ↦ ENNReal.ofReal (g x)) t = fourierStieltjes g t := by
@@ -82,7 +89,7 @@ theorem charFun_withDensity_eq_fourierStieltjes {g : ℝ → ℝ} (hg : AEMeasur
   simp_rw [real_smul, mul_comm]
 
 /-- The Fourier–Stieltjes transform is Mathlib's Fourier transform, with kernel
-`exp (-2π i x ξ)`, at the frequency `ξ = -t / (2π)`. -/
+$`\exp(-2\pi i x \xi)`, at the frequency $`\xi = -t / (2\pi)`. -/
 theorem fourierStieltjes_eq_fourier (g : ℝ → ℝ) (t : ℝ) :
     fourierStieltjes g t = 𝓕 (fun x ↦ (g x : ℂ)) (-t / (2 * π)) := by
   rw [fourierStieltjes_def, Real.fourier_real_eq_integral_exp_smul]
@@ -91,7 +98,7 @@ theorem fourierStieltjes_eq_fourier (g : ℝ → ℝ) (t : ℝ) :
   push_cast
   ring
 
-/-- At `t = 0` the Fourier–Stieltjes transform is the total mass `∫ g`. -/
+/-- At $`t = 0` the Fourier–Stieltjes transform is the total mass $`\int g`. -/
 @[simp]
 theorem fourierStieltjes_apply_zero (g : ℝ → ℝ) : fourierStieltjes g 0 = ∫ x, g x := by
   simp only [fourierStieltjes_def, ofReal_zero, zero_mul, Complex.exp_zero, one_mul]
@@ -129,7 +136,7 @@ theorem fourierStieltjes_sum {ι : Type*} (s : Finset ι) {f : ι → ℝ → �
   simp only [fourierStieltjes_def, Finset.sum_apply, ofReal_sum, Finset.mul_sum]
   exact integral_finsetSum s fun i hi ↦ integrable_cexp_mul_mul_I_mul (hf i hi) t
 
-/-- The Fourier–Stieltjes transform is bounded by the total variation `∫ |g|` of `g dx`. -/
+/-- The Fourier–Stieltjes transform is bounded by the total variation $`\int |g|` of $`g\,dx`. -/
 theorem norm_fourierStieltjes_le (g : ℝ → ℝ) (t : ℝ) :
     ‖fourierStieltjes g t‖ ≤ ∫ x, |g x| := by
   refine (norm_integral_le_integral_norm _).trans_eq ?_
@@ -143,8 +150,8 @@ theorem continuous_fourierStieltjes {g : ℝ → ℝ} (hg : Integrable g) :
     (fun t ↦ ae_of_all _ fun x ↦ by simp [norm_cexp_mul_mul_I]) hg.abs
     (ae_of_all _ fun _ ↦ by fun_prop)
 
-/-- If `g` and `x g` are integrable, the Fourier–Stieltjes transform of `g` is differentiable,
-with derivative `i ∫ x exp (i t x) g x dx`. -/
+/-- If {lean}`g` and $`x g` are integrable, the Fourier–Stieltjes transform of {lean}`g` is
+differentiable, with derivative $`i \int x \exp(i t x) g(x)\,dx`. -/
 theorem hasDerivAt_fourierStieltjes {g : ℝ → ℝ} (hg : Integrable g)
     (hxg : Integrable fun x ↦ x * g x) (t : ℝ) :
     HasDerivAt (fourierStieltjes g) (I * fourierStieltjes (fun x ↦ x * g x) t) t := by
@@ -165,8 +172,8 @@ theorem hasDerivAt_fourierStieltjes {g : ℝ → ℝ} (hg : Integrable g)
   field_simp
   simp
 
-/-- If `g` and `x g` are integrable, the Fourier–Stieltjes transform of `g` is Lipschitz, with
-constant the first absolute moment `∫ |x g x|`. -/
+/-- If {lean}`g` and $`x g` are integrable, the Fourier–Stieltjes transform of {lean}`g` is
+Lipschitz, with constant the first absolute moment $`\int |x g(x)|`. -/
 theorem norm_fourierStieltjes_sub_le {g : ℝ → ℝ} (hg : Integrable g)
     (hxg : Integrable fun x ↦ x * g x) (s t : ℝ) :
     ‖fourierStieltjes g t - fourierStieltjes g s‖ ≤ (∫ x, |x * g x|) * |t - s| := by
@@ -177,9 +184,9 @@ theorem norm_fourierStieltjes_sub_le {g : ℝ → ℝ} (hg : Integrable g)
     (Set.mem_univ s) (Set.mem_univ t)
   simpa [Real.norm_eq_abs] using h
 
-/-- **The transform of a derivative.** If `g` is differentiable and `g` and `g'` are integrable,
-the Fourier–Stieltjes transform of `g'` is `-(i t)` times that of `g`. This is Mathlib's
-`Real.fourier_deriv` transported through `fourierStieltjes_eq_fourier`. -/
+/-- *The transform of a derivative.* If {lean}`g` is differentiable and {lean}`g` and $`g'` are
+integrable, the Fourier–Stieltjes transform of $`g'` is $`-(i t)` times that of {lean}`g`. This is
+Mathlib's {name}`Real.fourier_deriv` transported through {name}`fourierStieltjes_eq_fourier`. -/
 theorem fourierStieltjes_deriv {g : ℝ → ℝ} (hg : Integrable g) (hd : Differentiable ℝ g)
     (hg' : Integrable (deriv g)) (t : ℝ) :
     fourierStieltjes (deriv g) t = -(t * I) * fourierStieltjes g t := by

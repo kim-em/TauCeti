@@ -9,29 +9,35 @@ public import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 
 import TauCeti.Analysis.Calculus.FDeriv.Antilipschitz
 import TauCeti.Analysis.Matrix.DeterminantBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient lower bounds for holomorphic phases
 
-This file collects the consequences of the quantitative nondegeneracy hypothesis of the
-holomorphic stationary-phase theorem `TauCeti.stationaryPhase_leadingTerm` (proved in
-`TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm`). There the phase is a holomorphic `g` on
-`ℂⁿ` with a critical point `x₀` whose complex gradient satisfies the linear lower bound
-`‖x - x₀‖ ≤ Λ * ‖∇g x‖` near `x₀`.
+This file collects the consequences of the quantitative nondegeneracy hypothesis of the holomorphic
+stationary-phase theorem
+{name (scope := "TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm")}`TauCeti.stationaryPhase_leadingTerm`
+(proved in {module -checked}`TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm`). There the phase
+is a holomorphic $`g` on $`\mathbb{C}^n` with a critical point $`x_0` whose complex gradient
+satisfies the linear lower bound $`\|x - x_0\| \le \Lambda \cdot \|\nabla g(x)\|` near $`x_0`.
 
-* `TauCeti.norm_le_mul_norm_fderiv_re_of_norm_le_gradient`: the lower bound transfers, with loss
-  `2 / ‖c‖`, to the real derivative of the real part of `c * g` for any `c ≠ 0`. Away from `x₀`
-  this makes the imaginary part of the phase nonstationary, which is the hypothesis of the
-  integration-by-parts estimate of `TauCeti.Analysis.Fourier.StationaryPhase.AwayFromCritical`.
-* `TauCeti.det_hessian_ne_zero_and_norm_inv_le_of_norm_le_gradient`: at the critical point the
-  same bound makes the complex Hessian `H` nondegenerate, with `‖(det H)⁻¹‖ ≤ n! * Λ ^ n`. This is
-  the nondegeneracy in the statement of the leading term, and the uniform lower bound on
-  `‖det H‖` keeps the quadratic normalization of the phase in a compact family of matrices.
+* {forward}`TauCeti.norm_le_mul_norm_fderiv_re_of_norm_le_gradient`: the lower bound transfers, with
+  loss $`2 / \|c\|`, to the real derivative of the real part of $`c \cdot g` for any $`c \ne 0`.
+  Away from $`x_0` this makes the imaginary part of the phase nonstationary, which is the hypothesis
+  of the integration-by-parts estimate of
+  {module -checked}`TauCeti.Analysis.Fourier.StationaryPhase.AwayFromCritical`.
+* {forward}`TauCeti.det_hessian_ne_zero_and_norm_inv_le_of_norm_le_gradient`: at the critical point
+  the same bound makes the complex Hessian $`H` nondegenerate, with
+  $`\|(\det H)^{-1}\| \le n! \cdot \Lambda^n`. This is the nondegeneracy in the statement of the
+  leading term, and the uniform lower bound on $`\|\det H\|` keeps the quadratic normalization of
+  the phase in a compact family of matrices.
 
 The general inputs are that a lower bound on increments passes to the derivative
-(`HasFDerivAt.norm_le_mul_norm_apply_of_eventually`) and the factorial bound for the
+({name}`HasFDerivAt.norm_le_mul_norm_apply_of_eventually`) and the factorial bound for the
 determinant of an operator bounded below
-(`ContinuousLinearMap.det_ne_zero_and_norm_inv_det_le_of_norm_le_mul_norm`).
+({name}`ContinuousLinearMap.det_ne_zero_and_norm_inv_det_le_of_norm_le_mul_norm`).
 -/
 
 public section
@@ -116,9 +122,11 @@ theorem norm_le_mul_norm_fderiv_re_of_norm_le_gradient {n : ℕ}
     simp
 
 /-- A linear lower bound on the complex gradient near a critical point makes the Hessian
-nondegenerate and bounds the reciprocal of its determinant: if `g` is analytic at `x₀`,
-`fderiv ℂ g x₀ = 0` and `‖x - x₀‖ ≤ Λ * ‖∇g x‖` for all `x` near `x₀`, then the Hessian `H` of
-`g` at `x₀` has `det H ≠ 0` and `‖(det H)⁻¹‖ ≤ n! * Λ ^ n`. -/
+nondegenerate and bounds the reciprocal of its determinant: if {lean}`g` is analytic at {lean}`x₀`,
+{lean}`fderiv ℂ g x₀ = 0` and $`\|x - x_0\| \le \Lambda \cdot \|\nabla g(x)\|` for all $`x` near
+{lean}`x₀`, then the Hessian $`H` of {lean}`g` at {lean}`x₀` has $`\det H \ne 0` and
+$`\|(\det H)^{-1}\| \le n! \cdot \Lambda^n`.
+-/
 theorem det_hessian_ne_zero_and_norm_inv_le_of_norm_le_gradient {n : ℕ} {x₀ : Fin n → ℂ}
     {g : (Fin n → ℂ) → ℂ} {Λ : ℝ} (hg : AnalyticAt ℂ g x₀) (hcrit : fderiv ℂ g x₀ = 0)
     (hbound : ∀ᶠ x in 𝓝 x₀,

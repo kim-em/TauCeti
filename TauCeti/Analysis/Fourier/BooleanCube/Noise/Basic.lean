@@ -10,47 +10,64 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Analysis.Convex.DoublyStochasticMatrix
 import Mathlib.Analysis.MeanInequalitiesPow
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The noise operator on the Boolean cube
 
-For a real number `ρ`, the noise operator `noise ρ` is the linear map that sends a real function
-`f` on the cube `ι → ZMod 2` to the weighted sum `x ↦ ∑ y, noiseKernel ρ x y * f y`. The kernel
-`noiseKernel ρ x y` is the product over the coordinates of `(1 + ρ) / 2` where `x` and `y` agree
-and of `(1 - ρ) / 2` where they differ. For `|ρ| ≤ 1` the kernel is a probability on `y`:
-`noise ρ f x` is the mean of `f y` when each coordinate of `y` equals that of `x` with
-probability `(1 + ρ) / 2`, independently. For every real `ρ` the operator multiplies the Walsh
-coefficient at `S` by `ρ ^ #S`, so the operators compose by the product of the parameters and
-are self-adjoint. For `|ρ| ≤ 1` they contract every `L^p` norm with `1 ≤ p`.
+For a real number $`\rho`, the noise operator $`\operatorname{noise}(\rho)` is the linear map that
+sends a real function $`f` on the cube {forward_lean}`ι → ZMod 2` to the weighted sum
+$`x \mapsto \sum_y \operatorname{noiseKernel}(\rho, x, y) f(y)`. The kernel
+$`\operatorname{noiseKernel}(\rho, x, y)` is the product over the coordinates of $`(1 + \rho) / 2`
+where $`x` and $`y` agree and of $`(1 - \rho) / 2` where they differ. For $`|\rho| \le 1` the kernel
+is a probability on $`y`: $`\operatorname{noise}(\rho, f, x)` is the mean of $`f(y)` when each
+coordinate of $`y` equals that of $`x` with probability $`(1 + \rho) / 2`, independently. For every
+real $`\rho` the operator multiplies the Walsh coefficient at $`S` by $`\rho^{|S|}`, so the
+operators compose by the product of the parameters and are self-adjoint. For $`|\rho| \le 1` they
+contract every $`L^p` norm with $`1 \le p`.
 
 ## Main definitions
 
-* `TauCeti.noiseKernel ρ x y`: the kernel `∏ i, (1 + ρ * (-1) ^ (x i + y i).val) / 2`.
-* `TauCeti.noise ρ`: the noise operator, the linear map `f ↦ (x ↦ ∑ y, noiseKernel ρ x y * f y)`,
-  that is, the product of the matrix `Matrix.of (noiseKernel ρ)` with `f`.
+* {forward_lean}`TauCeti.noiseKernel ρ x y`: the kernel
+  $`\prod_i \frac{1 + \rho (-1)^{x_i + y_i}}{2}`.
+* {forward_lean}`TauCeti.noise ρ`: the noise operator, the linear map
+  $`f \mapsto (x \mapsto \sum_y \operatorname{noiseKernel}(\rho, x, y) f(y))`, that is, the product
+  of the matrix {forward_lean (ns := TauCeti)}`Matrix.of (noiseKernel ρ)` with $`f`.
 
 ## Main results
 
-* `TauCeti.noiseKernel_comm`, `TauCeti.sum_noiseKernel`, `TauCeti.noiseKernel_nonneg`: the
-  kernel is symmetric, its rows sum to `1`, and it is nonnegative for `|ρ| ≤ 1`.
-* `TauCeti.noiseKernel_eq_sum_walsh`: the Walsh expansion of the kernel.
-* `TauCeti.noiseKernel_neg_left`: `noiseKernel (-ρ) x y = noiseKernel ρ (x + 1) y`.
-* `TauCeti.noise_eq_sum_walshCoeff`, `TauCeti.walshCoeff_noise`: the Walsh expansion of
-  `noise ρ f`, and `walshCoeff (noise ρ f) S = ρ ^ #S * walshCoeff f S`.
-* `TauCeti.noise_walsh`, `TauCeti.noise_const`: `noise ρ (walsh S) = ρ ^ #S • walsh S`, and
-  `noise ρ` fixes the constant functions.
-* `TauCeti.noise_noise`: `noise ρ (noise σ f) = noise (ρ * σ) f`.
-* `TauCeti.noise_one_left`, `TauCeti.noise_zero_left`, `TauCeti.noise_neg_one_left`: `noise 1` is
-  the identity, `noise 0 f` is the constant mean of `f`, and `noise (-1) f x = f (x + 1)`.
-* `TauCeti.noise_neg_left`: `noise (-ρ) f x = noise ρ f (x + 1)`.
-* `TauCeti.noise_of_isEmpty`: on the cube of dimension `0`, `noise ρ` is the identity.
-* `TauCeti.expect_mul_noise_comm`: `noise ρ` is self-adjoint for the uniform measure.
-* `TauCeti.cubeNorm_noise_le_of_abs_le_one`: for `|ρ| ≤ 1` and `1 ≤ p`, `noise ρ` does not
-  increase the `L^p` norm.
+* {forward}`TauCeti.noiseKernel_comm`, {forward}`TauCeti.sum_noiseKernel`,
+  {forward}`TauCeti.noiseKernel_nonneg`: the kernel is symmetric, its rows sum to $`1`, and it is
+  nonnegative for $`|\rho| \le 1`.
+* {forward}`TauCeti.noiseKernel_eq_sum_walsh`: the Walsh expansion of the kernel.
+* {forward}`TauCeti.noiseKernel_neg_left`:
+  $`\operatorname{noiseKernel}(-\rho, x, y) = \operatorname{noiseKernel}(\rho, x + 1, y)`.
+* {forward}`TauCeti.noise_eq_sum_walshCoeff`, {forward}`TauCeti.walshCoeff_noise`: the Walsh
+  expansion of $`\operatorname{noise}(\rho, f)`, and
+  $`\operatorname{walshCoeff}(\operatorname{noise}(\rho, f), S) = \rho^{|S|} \operatorname{walshCoeff}(f, S)`.
+* {forward}`TauCeti.noise_walsh`, {forward}`TauCeti.noise_const`:
+  $`\operatorname{noise}(\rho, \operatorname{walsh}(S)) = \rho^{|S|} \cdot \operatorname{walsh}(S)`,
+  and $`\operatorname{noise}(\rho)` fixes the constant functions.
+* {forward}`TauCeti.noise_noise`:
+  $`\operatorname{noise}(\rho, \operatorname{noise}(\sigma, f)) = \operatorname{noise}(\rho \sigma, f)`.
+* {forward}`TauCeti.noise_one_left`, {forward}`TauCeti.noise_zero_left`,
+  {forward}`TauCeti.noise_neg_one_left`: $`\operatorname{noise}(1)` is the identity,
+  $`\operatorname{noise}(0, f)` is the constant mean of $`f`, and
+  $`\operatorname{noise}(-1, f, x) = f(x + 1)`.
+* {forward}`TauCeti.noise_neg_left`:
+  $`\operatorname{noise}(-\rho, f, x) = \operatorname{noise}(\rho, f, x + 1)`.
+* {forward}`TauCeti.noise_of_isEmpty`: on the cube of dimension $`0`, $`\operatorname{noise}(\rho)`
+  is the identity.
+* {forward}`TauCeti.expect_mul_noise_comm`: $`\operatorname{noise}(\rho)` is self-adjoint for the
+  uniform measure.
+* {forward}`TauCeti.cubeNorm_noise_le_of_abs_le_one`: for $`|\rho| \le 1` and $`1 \le p`,
+  $`\operatorname{noise}(\rho)` does not increase the $`L^p` norm.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Chapter 2: Definitions 2.40 and 2.46, Proposition 2.47,
   Exercises 2.32 and 2.33.
 -/
@@ -66,8 +83,8 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### The kernel -/
 
-/-- The **noise kernel** on the cube: the product over the coordinates of `(1 + ρ) / 2` where
-`x` and `y` agree and of `(1 - ρ) / 2` where they differ. -/
+/-- The *noise kernel* on the cube: the product over the coordinates of $`(1 + \rho) / 2` where
+{lean}`x` and {lean}`y` agree and of $`(1 - \rho) / 2` where they differ. -/
 noncomputable def noiseKernel (ρ : ℝ) (x y : ι → ZMod 2) : ℝ :=
   ∏ i, (1 + ρ * (-1) ^ (x i + y i).val) / 2
 
@@ -75,8 +92,8 @@ noncomputable def noiseKernel (ρ : ℝ) (x y : ι → ZMod 2) : ℝ :=
 lemma noiseKernel_def (ρ : ℝ) (x y : ι → ZMod 2) :
     noiseKernel ρ x y = ∏ i, (1 + ρ * (-1) ^ (x i + y i).val) / 2 := (rfl)
 
-/-- The factor of the noise kernel at a coordinate is `(1 + ρ) / 2` where `x` and `y` agree and
-`(1 - ρ) / 2` where they differ. -/
+/-- The factor of the noise kernel at a coordinate is $`(1 + \rho) / 2` where {lean}`x` and
+{lean}`y` agree and $`(1 - \rho) / 2` where they differ. -/
 lemma noiseKernel_eq_prod_ite (ρ : ℝ) (x y : ι → ZMod 2) :
     noiseKernel ρ x y = ∏ i, if x i = y i then (1 + ρ) / 2 else (1 - ρ) / 2 := by
   rw [noiseKernel_def]
@@ -88,7 +105,7 @@ lemma noiseKernel_eq_prod_ite (ρ : ℝ) (x y : ι → ZMod 2) :
 lemma noiseKernel_comm (ρ : ℝ) (x y : ι → ZMod 2) : noiseKernel ρ x y = noiseKernel ρ y x := by
   simp_rw [noiseKernel_def, add_comm (x _)]
 
-/-- For `|ρ| ≤ 1` the noise kernel is nonnegative. -/
+/-- For $`|\rho| \le 1` the noise kernel is nonnegative. -/
 lemma noiseKernel_nonneg {ρ : ℝ} (hρ : |ρ| ≤ 1) (x y : ι → ZMod 2) : 0 ≤ noiseKernel ρ x y := by
   rw [noiseKernel_eq_prod_ite]
   rw [abs_le] at hρ
@@ -96,8 +113,8 @@ lemma noiseKernel_nonneg {ρ : ℝ} (hρ : |ρ| ≤ 1) (x y : ι → ZMod 2) : 0
   split_ifs <;> linarith
 
 /-- The Walsh expansion of the noise kernel:
-`noiseKernel ρ x y = (∑ S, ρ ^ #S * walsh S (x + y)) / 2 ^ n`, where `n` is the number of
-coordinates. -/
+$`\operatorname{noiseKernel}(\rho, x, y) = \left(\sum_S \rho^{|S|} \operatorname{walsh}(S, x + y)\right) / 2^n`,
+where $`n` is the number of coordinates. -/
 lemma noiseKernel_eq_sum_walsh (ρ : ℝ) (x y : ι → ZMod 2) :
     noiseKernel ρ x y = (∑ S, ρ ^ #S * walsh S (x + y)) / 2 ^ Fintype.card ι := by
   rw [noiseKernel_def, prod_div_distrib, prod_const, card_univ, prod_one_add, powerset_univ]
@@ -106,7 +123,7 @@ lemma noiseKernel_eq_sum_walsh (ρ : ℝ) (x y : ι → ZMod 2) :
   rw [prod_mul_distrib, prod_const, walsh_def]
   simp only [Pi.add_apply]
 
-/-- Changing the sign of `ρ` translates the first argument of the noise kernel by the all-ones
+/-- Changing the sign of {lean}`ρ` translates the first argument of the noise kernel by the all-ones
 vector. -/
 lemma noiseKernel_neg_left (ρ : ℝ) (x y : ι → ZMod 2) :
     noiseKernel (-ρ) x y = noiseKernel ρ (x + 1) y := by
@@ -115,7 +132,7 @@ lemma noiseKernel_neg_left (ρ : ℝ) (x y : ι → ZMod 2) :
   simp only [Pi.add_apply, Pi.one_apply, ZMod.add_one_eq_iff_ne, ne_eq, ite_not]
   split_ifs <;> ring
 
-/-- At `ρ = 1` the noise kernel is the indicator of `x = y`. -/
+/-- At $`\rho = 1` the noise kernel is the indicator of $`x = y`. -/
 @[simp] lemma noiseKernel_one_left (x y : ι → ZMod 2) :
     noiseKernel 1 x y = if x = y then 1 else 0 := by
   rw [noiseKernel_eq_prod_ite]
@@ -123,7 +140,7 @@ lemma noiseKernel_neg_left (ρ : ℝ) (x y : ι → ZMod 2) :
       = ∏ i, if x i = y i then (1 : ℝ) else 0 := prod_congr rfl fun i _ ↦ by split_ifs <;> norm_num
     _ = if x = y then 1 else 0 := by simp only [Fintype.prod_boole, funext_iff]
 
-/-- At `ρ = -1` the noise kernel is the indicator of `y = x + 1`. -/
+/-- At $`\rho = -1` the noise kernel is the indicator of $`y = x + 1`. -/
 @[simp] lemma noiseKernel_neg_one_left (x y : ι → ZMod 2) :
     noiseKernel (-1) x y = if y = x + 1 then 1 else 0 := by
   rw [noiseKernel_neg_left, noiseKernel_one_left]
@@ -133,11 +150,12 @@ lemma noiseKernel_neg_left (ρ : ℝ) (x y : ι → ZMod 2) :
 
 variable [DecidableEq ι]
 
-/-- The **noise operator** `T_ρ` on real functions on the cube: `noise ρ f x` is the sum of
-`f y` weighted by the noise kernel `noiseKernel ρ x y`, so `noise ρ` is the product with the
-matrix `Matrix.of (noiseKernel ρ)`. For `|ρ| ≤ 1` the weights are a probability, and
-`noise ρ f x` is the mean of `f y` when each coordinate of `y` equals that of `x` with
-probability `(1 + ρ) / 2`, independently. -/
+/-- The *noise operator* $`T_{\rho}` on real functions on the cube:
+$`\operatorname{noise}(\rho, f, x)` is the sum of $`f(y)` weighted by the noise kernel
+$`\operatorname{noiseKernel}(\rho, x, y)`, so $`\operatorname{noise}(\rho)` is the product with the
+matrix {forward_lean}`Matrix.of (noiseKernel ρ)`. For $`|\rho| \le 1` the weights are a
+probability, and $`\operatorname{noise}(\rho, f, x)` is the mean of $`f(y)` when each coordinate
+of $`y` equals that of $`x` with probability $`(1 + \rho) / 2`, independently. -/
 noncomputable def noise (ρ : ℝ) : ((ι → ZMod 2) → ℝ) →ₗ[ℝ] (ι → ZMod 2) → ℝ :=
   Matrix.mulVecLin (Matrix.of (noiseKernel ρ))
 
@@ -152,7 +170,9 @@ lemma noise_def (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) (x : ι → ZMod 2) :
   rw [noise_eq_mulVec, Matrix.mulVec_apply_eq_sum]
   simp only [Matrix.of_apply]
 
-/-- The Walsh expansion of `noise ρ f`: the coefficient at `S` is `ρ ^ #S * walshCoeff f S`. -/
+/-- The Walsh expansion of {lean}`noise ρ f`: the coefficient at $`S` is
+$`\rho^{|S|} \operatorname{walshCoeff}(f, S)`.
+-/
 theorem noise_eq_sum_walshCoeff (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) (x : ι → ZMod 2) :
     noise ρ f x = ∑ S, ρ ^ #S * walshCoeff f S * walsh S x := by
   have hcard : (Fintype.card (ι → ZMod 2) : ℝ) = 2 ^ Fintype.card ι := by
@@ -166,15 +186,15 @@ theorem noise_eq_sum_walshCoeff (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) (x : ι
   rw [walsh_add]
   ring
 
-/-- **The noise operator on the Walsh expansion.** For every real `ρ`, the noise operator
-multiplies the Walsh coefficient at `S` by `ρ ^ #S`. -/
+/-- *The noise operator on the Walsh expansion.* For every real {lean}`ρ`, the noise operator
+multiplies the Walsh coefficient at {lean}`S` by {lean}`ρ ^ #S`. -/
 @[simp] theorem walshCoeff_noise (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) (S : Finset ι) :
     walshCoeff (noise ρ f) S = ρ ^ #S * walshCoeff f S := by
   refine (eq_walshCoeff_of_forall_eq_sum (c := fun S ↦ ρ ^ #S * walshCoeff f S) ?_ S).symm
   intro x
   simpa only [smul_eq_mul, mul_comm (walsh _ x)] using noise_eq_sum_walshCoeff ρ f x
 
-/-- The noise operator multiplies the Walsh character `walsh S` by `ρ ^ #S`. -/
+/-- The noise operator multiplies the Walsh character {lean}`walsh S` by {lean}`ρ ^ #S`. -/
 @[simp] lemma noise_walsh (ρ : ℝ) (S : Finset ι) : noise ρ (walsh S) = ρ ^ #S • walsh S := by
   refine walshCoeff_injective (funext fun T ↦ ?_)
   simp only [walshCoeff_noise, walshCoeff_walsh, walshCoeff_smul, smul_eq_mul]
@@ -188,52 +208,52 @@ multiplies the Walsh coefficient at `S` by `ρ ^ #S`. -/
   simp only [walshCoeff_noise, walshCoeff_const]
   split_ifs with h <;> simp [h]
 
-/-- The rows of the noise kernel sum to `1`, for every real `ρ`. -/
+/-- The rows of the noise kernel sum to $`1`, for every real {lean}`ρ`. -/
 @[simp] lemma sum_noiseKernel (ρ : ℝ) (x : ι → ZMod 2) : ∑ y, noiseKernel ρ x y = 1 := by
   simpa [noise_def] using congrFun (noise_const ρ 1) x
 
-/-- The columns of the noise kernel sum to `1`, for every real `ρ`. -/
+/-- The columns of the noise kernel sum to $`1`, for every real {lean}`ρ`. -/
 @[simp] lemma sum_noiseKernel_left (ρ : ℝ) (y : ι → ZMod 2) : ∑ x, noiseKernel ρ x y = 1 := by
   simp_rw [noiseKernel_comm ρ _ y, sum_noiseKernel]
 
-/-- **The semigroup law.** Applying the noise operators for `σ` and then `ρ` is applying the
-noise operator for `ρ * σ`. In particular two noise operators commute. -/
+/-- *The semigroup law.* Applying the noise operators for {lean}`σ` and then {lean}`ρ` is applying
+the noise operator for $`\rho \cdot \sigma`. In particular two noise operators commute. -/
 @[simp] theorem noise_noise (ρ σ : ℝ) (f : (ι → ZMod 2) → ℝ) :
     noise ρ (noise σ f) = noise (ρ * σ) f := by
   refine walshCoeff_injective (funext fun S ↦ ?_)
   simp only [walshCoeff_noise, mul_pow]
   ring
 
-/-- The noise operator for `ρ = 1` is the identity. -/
+/-- The noise operator for $`\rho = 1` is the identity. -/
 @[simp] theorem noise_one_left (f : (ι → ZMod 2) → ℝ) : noise 1 f = f := by
   refine walshCoeff_injective (funext fun S ↦ ?_)
   simp
 
-/-- The noise operator for `ρ = 0` sends a function to the constant function with value its
+/-- The noise operator for $`\rho = 0` sends a function to the constant function with value its
 mean. -/
 @[simp] theorem noise_zero_left (f : (ι → ZMod 2) → ℝ) : noise 0 f = fun _ ↦ 𝔼 x, f x := by
   refine walshCoeff_injective (funext fun S ↦ ?_)
   simp only [walshCoeff_noise, walshCoeff_const]
   split_ifs with h <;> simp [h]
 
-/-- Changing the sign of `ρ` composes the noise operator with the translation by the all-ones
+/-- Changing the sign of {lean}`ρ` composes the noise operator with the translation by the all-ones
 vector. -/
 theorem noise_neg_left (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) (x : ι → ZMod 2) :
     noise (-ρ) f x = noise ρ f (x + 1) := by
   simp only [noise_def, noiseKernel_neg_left]
 
-/-- The noise operator for `ρ = -1` is the translation by the all-ones vector. -/
+/-- The noise operator for $`\rho = -1` is the translation by the all-ones vector. -/
 @[simp] theorem noise_neg_one_left (f : (ι → ZMod 2) → ℝ) (x : ι → ZMod 2) :
     noise (-1) f x = f (x + 1) := by
   rw [noise_neg_left, noise_one_left]
 
-/-- On the cube of dimension `0` every noise operator is the identity. -/
+/-- On the cube of dimension $`0` every noise operator is the identity. -/
 theorem noise_of_isEmpty [IsEmpty ι] (ρ : ℝ) (f : (ι → ZMod 2) → ℝ) : noise ρ f = f := by
   refine walshCoeff_injective (funext fun S ↦ ?_)
   rw [walshCoeff_noise, S.eq_empty_of_isEmpty]
   simp
 
-/-- **Self-adjointness.** The noise operator is self-adjoint for the uniform probability measure
+/-- *Self-adjointness.* The noise operator is self-adjoint for the uniform probability measure
 on the cube. -/
 theorem expect_mul_noise_comm (ρ : ℝ) (f g : (ι → ZMod 2) → ℝ) :
     𝔼 x, g x * noise ρ f x = 𝔼 x, f x * noise ρ g x := by
@@ -247,8 +267,8 @@ theorem expect_mul_noise_comm (ρ : ℝ) (f g : (ι → ZMod 2) → ℝ) :
   -- Unfolding `dotProduct` turns `h` into the equality of the two sums over the cube.
   simpa only [dotProduct] using congrArg (· / (Fintype.card (ι → ZMod 2) : ℝ)) h
 
-/-- **Contraction.** For `|ρ| ≤ 1` and `1 ≤ p`, the noise operator does not increase the `L^p`
-norm. -/
+/-- *Contraction.* For $`|\rho| \le 1` and $`1 \le p`, the noise operator does not increase the
+$`L^p` norm. -/
 theorem cubeNorm_noise_le_of_abs_le_one {ρ p : ℝ} (hρ : |ρ| ≤ 1) (hp : 1 ≤ p)
     (f : (ι → ZMod 2) → ℝ) :
     cubeNorm p (noise ρ f) ≤ cubeNorm p f := by

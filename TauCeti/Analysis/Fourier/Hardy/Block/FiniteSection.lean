@@ -8,21 +8,26 @@ module
 public import TauCeti.Analysis.Fourier.Hardy.Block.Basic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.FiniteSection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite block Hardy sections
 
-Compression to the first `n + 1` block positions, with matrix coordinates indexed by
-`Fin (n + 1) × Fin r`. For positive block size, flattening these coordinates in block order
-identifies this matrix with the ordinary Hilbert-basis finite section.
+Compression to the first $`n + 1` block positions, with matrix coordinates indexed by
+{forward_lean}`Fin (n + 1) × Fin r`. For positive block size, flattening these coordinates in block
+order identifies this matrix with the ordinary Hilbert-basis finite section.
 
 ## Provenance
 
 Generalizes the example compression matrix from the Kitware DKPS donor
-`ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean` at
+[ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean][OppositeShifts] at
 [d1c0bf02e](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/d1c0bf02e/ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean).
-The generalization uses native orthonormal synthesis, operator compression and
-Hilbert-basis finite sections. Jon Crall / OpenAI gpt-6.1-sol, Kitware 2026, Apache-2.0.
+The generalization uses native orthonormal synthesis, operator compression and Hilbert-basis finite
+sections. Jon Crall / OpenAI gpt-6.1-sol, Kitware 2026, Apache-2.0.
+
+[OppositeShifts]: https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/d1c0bf02e1bfa3d0af6e95d89346c06071219c43/ForTauCeti/Analysis/Fourier/Hardy/OppositeShifts.lean
 -/
 
 public noncomputable section
@@ -31,7 +36,7 @@ open scoped InnerProductSpace
 
 namespace TauCeti
 
-/-- Include the first `n + 1` block Hardy positions. -/
+/-- Include the first $`n + 1` block Hardy positions. -/
 def blockFiniteInclusion (r n : ℕ) :
     EuclideanSpace ℂ (Fin (n + 1) × Fin r) →ₗᵢ[ℂ] BlockHardySpace r :=
   ((blockHardyBasis r).orthonormal.comp
@@ -59,7 +64,7 @@ theorem blockFiniteInclusion_apply (r n : ℕ)
   rw [blockFiniteInclusion, Orthonormal.adjoint_synthesisMapIsometry_apply]
   exact ((blockHardyBasis r).repr_apply_apply f (i.1, i.2)).symm
 
-/-- Reindex the first `n + 1` full blocks as the first `(n + 1) * r` scalar coordinates. -/
+/-- Reindex the first $`n + 1` full blocks as the first $`(n + 1) \cdot r` scalar coordinates. -/
 def blockFiniteSectionIndexEquiv (r n : ℕ) [NeZero r] :
     (Fin (n + 1) × Fin r) ≃ Fin ((n + 1) * r - 1 + 1) :=
   finProdFinEquiv.trans (finCongr (Nat.sub_add_cancel (by
@@ -80,7 +85,7 @@ namespace ContinuousLinearMap
 
 open TauCeti
 
-/-- Matrix of compression to the first `n + 1` block positions. -/
+/-- Matrix of compression to the first $`n + 1` block positions. -/
 def blockFiniteSectionMatrix {r : ℕ}
     (T : BlockHardySpace r →L[ℂ] BlockHardySpace r) (n : ℕ) :
     Matrix (Fin (n + 1) × Fin r) (Fin (n + 1) × Fin r) ℂ :=

@@ -15,61 +15,68 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Topology.Instances.Sign
 import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic Mihlin bounds for operator-valued symbols
 
-An operator-valued symbol `m : ℝᵈ → 𝓛(X, Y)` satisfies an *isotropic Mihlin bound* `B` at the
-exponent `p` (`TauCeti.MihlinBound`) when it is a Fourier symbol, continuous on each open
-dyadic Whitney cube, and its mixed coordinate derivatives `∂ᴬm`, one for each set `A` of
-coordinates, are controlled as follows. On each open Whitney cube the derivatives exist off
-finitely many coordinate hyperplanes, the *cuts* of that cube. The symbol may jump across the
-faces of the cubes, and its derivatives of positive order may also jump across the cuts. For each
-`A` and each frequency `ξ`, the dyadic orbit `{‖2ᵏξ‖∞^|A| ∂ᴬm(2ᵏξ) : k ∈ ℤ}` of weighted
-derivatives at regular points has Rademacher `p`-bound `C A` (`TauCeti.RadBound`, tested with
-Steinhaus phases), and `∑ A, C A ≤ B`. Each Rademacher test varies the single dyadic scale `k`
-with `ξ` fixed. The empty set of coordinates gives the symbol itself.
+An operator-valued symbol $`m : \mathbb{R}^d \to \mathcal{L}(X, Y)` satisfies an _isotropic Mihlin
+bound_ $`B` at the exponent $`p` ({forward}`TauCeti.MihlinBound`) when it is a Fourier symbol,
+continuous on each open dyadic Whitney cube, and its mixed coordinate derivatives $`\partial^A m`,
+one for each set $`A` of coordinates, are controlled as follows. On each open Whitney cube the
+derivatives exist off finitely many coordinate hyperplanes, the _cuts_ of that cube. The symbol may
+jump across the faces of the cubes, and its derivatives of positive order may also jump across the
+cuts. For each $`A` and each frequency $`\xi`, the dyadic orbit
+$`\{\|2^k\xi\|_\infty^{|A|}\, \partial^A m(2^k\xi) : k \in \mathbb{Z}\}` of weighted derivatives at
+regular points has Rademacher $`p`-bound $`C(A)` ({name}`TauCeti.RadBound`, tested with Steinhaus
+phases), and $`\sum_A C(A) \le B`. Each Rademacher test varies the single dyadic scale $`k` with
+$`\xi` fixed. The empty set of coordinates gives the symbol itself.
 
 This is a piecewise, orbitwise variant of the Mihlin class in the operator-valued Mihlin
 multiplier theorem on UMD spaces of Hytönen, van Neerven, Veraar and Weis (Definition 5.5.9 there).
 That class asks for smooth symbols off the origin and R-bounds the weighted derivatives over all
-`ξ ≠ 0` at once; here the R-bounds are taken along each dyadic orbit separately, the symbol may
+$`\xi \ne 0` at once; here the R-bounds are taken along each dyadic orbit separately, the symbol may
 jump across the faces of the Whitney cubes, and its derivatives of positive order may also jump
 across the cuts.
 
-The derivatives are bundled as a family `D : Finset ι → ℝᵈ → 𝓛(X, Y)` with `D ∅ = m` and the
-coordinate derivative identities `∂ᵢ D A = D (insert i A)` for `i ∉ A` at regular points
-(`TauCeti.IsMihlinFamily`).
+The derivatives are bundled as a family
+$`D : \operatorname{Finset}(\iota) \to \mathbb{R}^d \to \mathcal{L}(X, Y)` with $`D \emptyset = m`
+and the coordinate derivative identities $`\partial_i D(A) = D(\operatorname{insert}(i, A))` for
+$`i \notin A` at regular points ({forward}`TauCeti.IsMihlinFamily`).
 
-The class is preserved by sums, complex multiples and pointwise operator composition, with
-bounds `B + B'`, `‖c‖ B` and `B₂ * B₁`, respectively; sums and composition require `1 ≤ p`.
-Composition uses the mixed-derivative
-Leibniz formula; summing the bounds counts only disjoint pairs of coordinate sets, giving the
-product bound without a dimension-dependent loss.
-Precomposition with a common dyadic dilation and
-reflections of the coordinates, `ξ ↦ (2ʲ σᵢ ξᵢ)ᵢ` with `|σᵢ| = 1`, preserves each Mihlin bound,
-since it permutes the open Whitney cubes and the weights `‖ξ‖∞^|A|` absorb the chain-rule
-factors. A symbol depending only on the signs of the coordinates, such as a tensor product of
-directional Hilbert transforms, has Mihlin bound its supremum norm: all its mixed derivatives
-vanish at regular points and each dyadic orbit is a single operator.
+The class is preserved by sums, complex multiples and pointwise operator composition, with bounds
+$`B + B'`, $`\|c\| B` and $`B_2 \cdot B_1`, respectively; sums and composition require $`1 \le p`.
+Composition uses the mixed-derivative Leibniz formula; summing the bounds counts only disjoint pairs
+of coordinate sets, giving the product bound without a dimension-dependent loss. Precomposition with
+a common dyadic dilation and reflections of the coordinates, $`\xi \mapsto (2^j \sigma_i \xi_i)_i`
+with $`|\sigma_i| = 1`, preserves each Mihlin bound, since it permutes the open Whitney cubes and
+the weights $`\|\xi\|_\infty^{|A|}` absorb the chain-rule factors. A symbol depending only on the
+signs of the coordinates, such as a tensor product of directional Hilbert transforms, has Mihlin
+bound its supremum norm: all its mixed derivatives vanish at regular points and each dyadic orbit is
+a single operator.
 
 ## Main declarations
 
-* `TauCeti.mihlinRegularSet`: the points of the open Whitney cubes off their cuts.
-* `TauCeti.IsMihlinFamily`: a family of piecewise mixed coordinate derivatives with Rademacher
-  bounds on dyadic orbits.
-* `TauCeti.MihlinBound`: the isotropic Mihlin bound of an operator-valued symbol.
-* `TauCeti.MihlinBound.add`, `TauCeti.MihlinBound.smul`, `TauCeti.MihlinBound.comp`: closure
-  under sums, complex multiples and pointwise composition.
-* `TauCeti.IsMihlinFamily.comp`: the mixed-derivative Leibniz family for operator composition.
-* `TauCeti.MihlinBound.comp_two_zpow_mul_mul`, `TauCeti.mihlinBound_comp_two_zpow_mul_mul_iff`:
-  invariance under dyadic dilations and coordinate reflections.
-* `TauCeti.mihlinBound_of_sign_eq`, `TauCeti.mihlinBound_const`: symbols which only depend on the
-  signs of the coordinates, in particular constant symbols.
+* {forward}`TauCeti.mihlinRegularSet`: the points of the open Whitney cubes off their cuts.
+* {forward}`TauCeti.IsMihlinFamily`: a family of piecewise mixed coordinate derivatives with
+  Rademacher bounds on dyadic orbits.
+* {forward}`TauCeti.MihlinBound`: the isotropic Mihlin bound of an operator-valued symbol.
+* {forward}`TauCeti.MihlinBound.add`, {forward}`TauCeti.MihlinBound.smul`,
+  {forward}`TauCeti.MihlinBound.comp`: closure under sums, complex multiples and pointwise
+  composition.
+* {forward}`TauCeti.IsMihlinFamily.comp`: the mixed-derivative Leibniz family for operator
+  composition.
+* {forward}`TauCeti.MihlinBound.comp_two_zpow_mul_mul`,
+  {forward}`TauCeti.mihlinBound_comp_two_zpow_mul_mul_iff`: invariance under dyadic dilations and
+  coordinate reflections.
+* {forward}`TauCeti.mihlinBound_of_sign_eq`, {forward}`TauCeti.mihlinBound_const`: symbols which
+  only depend on the signs of the coordinates, in particular constant symbols.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Definition 5.5.9 and Theorem 5.5.10.
 -/
 
@@ -86,9 +93,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### The regular set -/
 
-/-- The regular points for a choice of finitely many coordinate cuts `cuts k s i` in each open
-Whitney cube of scale `2 ^ k` and shape `s`: the points of the open Whitney cubes none of whose
-coordinates is a cut of its cube. -/
+/-- The regular points for a choice of finitely many coordinate cuts $`\operatorname{cuts}(k, s, i)`
+in each open Whitney cube of scale $`2^k` and shape $`s`: the points of the open Whitney cubes none
+of whose coordinates is a cut of its cube. -/
 def mihlinRegularSet (cuts : ℤ → (ι → Fin 4) → ι → Finset ℝ) : Set (EuclideanSpace ℝ ι) :=
   {ξ | ∃ k, ∃ s ∈ dyadicWhitneyShapes,
     WithLp.ofLp ξ ∈ interior (dyadicCube k (dyadicWhitneyPosition s)) ∧ ∀ i, ξ i ∉ cuts k s i}
@@ -113,22 +120,23 @@ theorem apply_ne_zero_of_mem_mihlinRegularSet {cuts : ℤ → (ι → Fin 4) →
 
 /-! ### Mihlin families -/
 
-/-- A family `D A`, indexed by the sets `A` of coordinates, of piecewise mixed coordinate
-derivatives off the coordinate cuts `cuts`, with Rademacher `p`-bounds `C A` on dyadic orbits.
-Each `D A` is continuous at the regular points; there its partial derivative in a coordinate
-`i ∉ A` is `D (insert i A)`; and for every `ξ` the weighted values
-`‖2ᵏξ‖∞ ^ |A| • D A (2ᵏξ)` at the regular points of the dyadic orbit of `ξ` have Rademacher
-`p`-bound `C A`. The weight is the supremum norm of the coordinates. -/
+/-- A family $`D(A)`, indexed by the sets $`A` of coordinates, of piecewise mixed coordinate
+derivatives off the coordinate cuts {lean}`cuts`, with Rademacher {lean}`p`-bounds $`C(A)` on dyadic
+orbits. Each $`D(A)` is continuous at the regular points; there its partial derivative in a
+coordinate $`i \notin A` is $`D(\operatorname{insert}(i, A))`; and for every $`\xi` the weighted
+values $`\|2^k\xi\|_\infty^{|A|} \cdot D(A)(2^k\xi)` at the regular points of the dyadic orbit of
+$`\xi` have Rademacher {lean}`p`-bound $`C(A)`. The weight is the supremum norm of the coordinates.
+-/
 structure IsMihlinFamily (p : ℝ) (cuts : ℤ → (ι → Fin 4) → ι → Finset ℝ)
     (D : Finset ι → EuclideanSpace ℝ ι → X →L[ℂ] Y) (C : Finset ι → ℝ≥0) : Prop where
   /-- Each derivative is continuous at the regular points. -/
   continuousOn : ∀ A, ContinuousOn (D A) (mihlinRegularSet cuts)
-  /-- At a regular point, the partial derivative of `D A` in a coordinate `i ∉ A` is
-  `D (insert i A)`. -/
+  /-- At a regular point, the partial derivative of {lean}`D A` in a coordinate $`i \notin A` is
+  {lean}`D (insert i A)`. -/
   hasDerivAt : ∀ A, ∀ i ∉ A, ∀ ξ ∈ mihlinRegularSet cuts,
     HasDerivAt (fun t : ℝ ↦ D A (ξ + t • EuclideanSpace.single i 1)) (D (insert i A) ξ) 0
   /-- The weighted derivatives at the regular points of each dyadic orbit have Rademacher
-  `p`-bound `C A`. -/
+  {lean}`p`-bound {lean}`C A`. -/
   radBound : ∀ A ξ, RadBound p {T | ∃ k : ℤ, (2 : ℝ) ^ k • ξ ∈ mihlinRegularSet cuts ∧
     T = ‖WithLp.ofLp ((2 : ℝ) ^ k • ξ)‖ ^ A.card • D A ((2 : ℝ) ^ k • ξ)} (C A)
 
@@ -171,19 +179,20 @@ end IsMihlinFamily
 
 /-! ### Mihlin bounds -/
 
-/-- **Isotropic Mihlin bound.** The operator-valued symbol `m` on `ℝᵈ` has Mihlin bound `B` at the
-exponent `p` if it is a Fourier symbol, continuous on each open dyadic Whitney cube, and has a
-Mihlin family of piecewise mixed coordinate derivatives `D` (`TauCeti.IsMihlinFamily`), for some
-finite coordinate cuts in each cube, with `D ∅ = m` and Rademacher bounds summing to at most `B`.
-The symbol and its derivatives may jump across the faces of the Whitney cubes; inside an open cube
-`m` is continuous, and only its derivatives of positive order may jump across the cuts. -/
+/-- *Isotropic Mihlin bound.* The operator-valued symbol {lean}`m` on $`\mathbb{R}^d` has Mihlin
+bound {lean}`B` at the exponent {lean}`p` if it is a Fourier symbol, continuous on each open dyadic
+Whitney cube, and has a Mihlin family of piecewise mixed coordinate derivatives $`D`
+({name}`TauCeti.IsMihlinFamily`), for some finite coordinate cuts in each cube, with
+$`D \emptyset = m` and Rademacher bounds summing to at most {lean}`B`. The symbol and its
+derivatives may jump across the faces of the Whitney cubes; inside an open cube {lean}`m` is
+continuous, and only its derivatives of positive order may jump across the cuts. -/
 structure MihlinBound (p : ℝ) (m : EuclideanSpace ℝ ι → X →L[ℂ] Y) (B : ℝ≥0) : Prop where
   /-- The symbol is essentially bounded with measurable orbits. -/
   isFourierSymbol : IsFourierSymbol volume m
   /-- The symbol is continuous on each open dyadic Whitney cube. -/
   continuousOn : ∀ k, ∀ s ∈ dyadicWhitneyShapes,
     ContinuousOn m (WithLp.ofLp ⁻¹' interior (dyadicCube k (dyadicWhitneyPosition s)))
-  /-- The symbol is the order-zero member of a Mihlin family with total bound at most `B`. -/
+  /-- The symbol is the order-zero member of a Mihlin family with total bound at most {lean}`B`. -/
   exists_isMihlinFamily : ∃ (cuts : ℤ → (ι → Fin 4) → ι → Finset ℝ)
     (D : Finset ι → EuclideanSpace ℝ ι → X →L[ℂ] Y) (C : Finset ι → ℝ≥0),
     D ∅ = m ∧ ∑ A, C A ≤ B ∧ IsMihlinFamily p cuts D C
@@ -197,7 +206,7 @@ theorem mono (h : MihlinBound p m B) (hB : B ≤ B') : MihlinBound p m B' := by
   obtain ⟨cuts, D, C, hD, hC, hf⟩ := h.exists_isMihlinFamily
   exact ⟨h.isFourierSymbol, h.continuousOn, cuts, D, C, hD, hC.trans hB, hf⟩
 
-/-- Sums of symbols with Mihlin bounds `B` and `B'` have Mihlin bound `B + B'`. -/
+/-- Sums of symbols with Mihlin bounds {lean}`B` and {lean}`B'` have Mihlin bound $`B + B'`. -/
 theorem add (hp : 1 ≤ p) (hm : MihlinBound p m B) (hn : MihlinBound p n B') :
     MihlinBound p (m + n) (B + B') := by
   obtain ⟨cuts, D, C, hD, hC, hf⟩ := hm.exists_isMihlinFamily
@@ -208,7 +217,8 @@ theorem add (hp : 1 ≤ p) (hm : MihlinBound p m B) (hn : MihlinBound p n B') :
     (hf.mono le_sup_left le_rfl).add hp (hg.mono le_sup_right le_rfl)⟩
   simpa only [Pi.add_apply, Finset.sum_add_distrib] using add_le_add hC hC'
 
-/-- A complex multiple `c • m` of a symbol with Mihlin bound `B` has Mihlin bound `‖c‖ B`. -/
+/-- A complex multiple $`c \cdot m` of a symbol with Mihlin bound {lean}`B` has Mihlin bound
+$`\|c\| B`. -/
 theorem smul (hm : MihlinBound p m B) (c : ℂ) : MihlinBound p (c • m) (‖c‖₊ * B) := by
   obtain ⟨cuts, D, C, hD, hC, hf⟩ := hm.exists_isMihlinFamily
   refine ⟨hm.isFourierSymbol.smul c, fun k s hs ↦ (hm.continuousOn k s hs).const_smul c, cuts,
@@ -283,7 +293,7 @@ private theorem radBound_mihlin_comp (hp : 1 ≤ p) (hE : IsMihlinFamily p cuts 
   rw [Finset.smul_sum]
   exact Set.finsetSum_mem_finsetSum _ family _ fun S _ ↦ ⟨k, hk, rfl⟩
 
-/-- For `1 ≤ p`, the Leibniz family for pointwise operator composition of two Mihlin families
+/-- For $`1 \le p`, the Leibniz family for pointwise operator composition of two Mihlin families
 with the same coordinate cuts is a Mihlin family with those cuts. Each mixed derivative has
 the sum of the products of the bounds over complementary coordinate sets. -/
 theorem IsMihlinFamily.comp (hp : 1 ≤ p) (hE : IsMihlinFamily p cuts E K)
@@ -296,8 +306,9 @@ theorem IsMihlinFamily.comp (hp : 1 ≤ p) (hE : IsMihlinFamily p cuts E K)
   hasDerivAt := hasDerivAt_mihlin_comp hE hD
   radBound := radBound_mihlin_comp hp hE hD
 
-/-- For `1 ≤ p`, the pointwise composition of composable operator-valued symbols with Mihlin
-bounds `B₂` and `B₁` has Mihlin bound `B₂ * B₁`. The symbols may have different coordinate cuts. -/
+/-- For $`1 \le p`, the pointwise composition of composable operator-valued symbols with Mihlin
+bounds {lean}`B₂` and {lean}`B₁` has Mihlin bound $`B_2 \cdot B_1`. The symbols may have different
+coordinate cuts. -/
 theorem MihlinBound.comp {m : EuclideanSpace ℝ ι → X →L[ℂ] Y}
     {n : EuclideanSpace ℝ ι → Y →L[ℂ] Z} {B₁ B₂ : ℝ≥0} (hp : 1 ≤ p)
     (hn : MihlinBound p n B₂) (hm : MihlinBound p m B₁) :
@@ -334,10 +345,11 @@ end Composition
 
 /-! ### Sign and constant symbols -/
 
-/-- **Sign symbols.** A symbol which, at the points with nonzero coordinates, only depends on the
-signs of the coordinates and is bounded by `B`, such as a tensor product of directional Hilbert
-transform symbols `-i sgn ξᵢ`, has Mihlin bound `B`: its mixed derivatives vanish at the regular
-points, and each of its dyadic orbits consists of a single operator. -/
+/-- *Sign symbols.* A symbol which, at the points with nonzero coordinates, only depends on the
+signs of the coordinates and is bounded by {lean}`B`, such as a tensor product of directional
+Hilbert transform symbols $`-i \operatorname{sgn} \xi_i`, has Mihlin bound {lean}`B`: its mixed
+derivatives vanish at the regular points, and each of its dyadic orbits consists of a single
+operator. -/
 theorem mihlinBound_of_sign_eq {p : ℝ} {m : EuclideanSpace ℝ ι → X →L[ℂ] Y} {B : ℝ≥0}
     (hm : ∀ ξ η : EuclideanSpace ℝ ι, (∀ i, ξ i ≠ 0) →
       (∀ i, SignType.sign (ξ i) = SignType.sign (η i)) → m ξ = m η)
@@ -403,12 +415,12 @@ section ChangeOfCoordinates
 variable {σ : ι → ℝ} {j : ℤ}
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The scale factors `2 ^ j σᵢ` of the dilation-reflection do not vanish. -/
+/-- The scale factors $`2^j \sigma_i` of the dilation-reflection do not vanish. -/
 private theorem two_zpow_mul_ne_zero (hσ : ∀ i, |σ i| = 1) (i : ι) : (2 : ℝ) ^ j * σ i ≠ 0 :=
   mul_ne_zero (zpow_ne_zero j two_ne_zero) (abs_ne_zero.mp ((hσ i).symm ▸ one_ne_zero))
 
-/-- The cuts of the Whitney cubes for a symbol precomposed with `ξ ↦ (2 ^ j σᵢ ξᵢ)ᵢ`: the
-preimages of the cuts of the image cubes. -/
+/-- The cuts of the Whitney cubes for a symbol precomposed with
+$`\xi \mapsto (2^j \sigma_i \xi_i)_i`: the preimages of the cuts of the image cubes. -/
 private def reflectCuts (σ : ι → ℝ) (j : ℤ) (cuts : ℤ → (ι → Fin 4) → ι → Finset ℝ) :
     ℤ → (ι → Fin 4) → ι → Finset ℝ :=
   fun k s i ↦
@@ -425,8 +437,9 @@ private theorem mem_mihlinRegularSet_two_zpow_mul_mul (hσ : ∀ i, |σ i| = 1)
     fun i hi ↦ hcut i (Finset.mem_image.mpr ⟨_, hi, ?_⟩)⟩
   simp [mul_div_cancel_left₀ _ (two_zpow_mul_ne_zero hσ i)]
 
-/-- A Mihlin family precomposed with `L ξ = (2 ^ j σᵢ ξᵢ)ᵢ` and multiplied by the chain-rule
-factors `∏_{i ∈ A} 2 ^ j σᵢ` is a Mihlin family for the preimage cuts, with the same bounds. -/
+/-- A Mihlin family precomposed with $`L \xi = (2^j \sigma_i \xi_i)_i` and multiplied by the
+chain-rule factors $`\prod_{i \in A} 2^j \sigma_i` is a Mihlin family for the preimage cuts, with
+the same bounds. -/
 private theorem IsMihlinFamily.comp_two_zpow_mul_mul {p : ℝ}
     {cuts : ℤ → (ι → Fin 4) → ι → Finset ℝ} {D : Finset ι → EuclideanSpace ℝ ι → X →L[ℂ] Y}
     {C : Finset ι → ℝ≥0} (hf : IsMihlinFamily p cuts D C) (hσ : ∀ i, |σ i| = 1) :
@@ -481,8 +494,9 @@ private theorem IsMihlinFamily.comp_two_zpow_mul_mul {p : ℝ}
         simp [← NNReal.coe_inj, hσ]
       rw [h1, one_mul]
 
-/-- **Dilations and reflections.** Precomposing a symbol with the dilation by a power `2 ^ j` and
-reflections `σ` of the coordinates, `ξ ↦ (2 ^ j σᵢ ξᵢ)ᵢ`, preserves its Mihlin bounds. -/
+/-- *Dilations and reflections.* Precomposing a symbol with the dilation by a power $`2^j` and
+reflections {lean}`σ` of the coordinates, $`\xi \mapsto (2^j \sigma_i \xi_i)_i`, preserves its
+Mihlin bounds. -/
 theorem MihlinBound.comp_two_zpow_mul_mul {p : ℝ} {m : EuclideanSpace ℝ ι → X →L[ℂ] Y} {B : ℝ≥0}
     (hm : MihlinBound p m B) (j : ℤ) (hσ : ∀ i, |σ i| = 1) :
     MihlinBound p (fun ξ ↦ m (WithLp.toLp 2 fun i ↦ (2 : ℝ) ^ j * σ i * ξ i)) B := by

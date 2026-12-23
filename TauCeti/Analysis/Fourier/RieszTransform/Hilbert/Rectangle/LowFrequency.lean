@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Rectangle.Basic
 public import TauCeti.Analysis.Fourier.Multiplier.LowFrequency
 
+set_option doc.verso true
+
 /-!
 # Shrinking sharp cube projections
 
-Sharp projections onto the central frequency cubes `(-r,r)^d` converge strongly to
-zero as `r → 0` on Bochner `Lᵖ`, for `1 < p < ∞` and positive dimension, whenever the
+Sharp projections onto the central frequency cubes $`(-r,r)^d` converge strongly to
+zero as $`r \to 0` on Bochner $`L^p`, for $`1 < p < \infty` and positive dimension, whenever the
 projections have a uniform operator bound. A bounded line Hilbert transform supplies
 such projections, with the dimension-th power of its bound.
 
@@ -22,7 +24,7 @@ convergence or of randomized estimates.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.3 and 5.5.
 -/
 
@@ -38,7 +40,7 @@ variable {d X : Type*} [Fintype d] [Nonempty d]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- Uniformly bounded sharp projections onto central cubes tend strongly to zero as
-the radius tends to zero, in every positive dimension and for `1 < p < ∞`. -/
+the radius tends to zero, in every positive dimension and for $`1 < p < \infty`. -/
 theorem tendsto_rectangleProjection_zero
     {P : ℝ → Lp X p (volume : Measure (EuclideanSpace ℝ d)) →L[ℂ]
       Lp X p (volume : Measure (EuclideanSpace ℝ d))}
@@ -71,7 +73,7 @@ variable {d X : Type*} [Fintype d] [Nonempty d]
   [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {C : ℝ≥0}
 
-/-- A line Hilbert bound yields sharp central cube projections with uniform bound `C^d`
+/-- A line Hilbert bound yields sharp central cube projections with uniform bound $`C^d`
 that vanish strongly as their radius tends to zero. The full inverse Fourier core formula
 specifies their action without requiring spatial integrability of the input. -/
 theorem FourierMultiplierBound.exists_rectangleProjection_tendsto_zero

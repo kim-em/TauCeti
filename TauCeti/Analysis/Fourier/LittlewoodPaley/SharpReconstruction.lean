@@ -10,25 +10,27 @@ public import TauCeti.Analysis.Fourier.Multiplier.StrongConvergence
 public import TauCeti.MeasureTheory.Measure.Lebesgue.DyadicCube.Whitney
 import TauCeti.Analysis.SpecificLimits.ZPow
 
+set_option doc.verso true
+
 /-!
 # Reconstruction by sharp cubic frequency shells
 
 The half-open central frequency cubes and their successive differences give the
-inhomogeneous sharp dyadic decomposition. A line Hilbert multiplier bound `C` supplies
-bounded cube projections on Banach-valued `Lᵖ` with bound `C^d`. At finite exponents these
+inhomogeneous sharp dyadic decomposition. A line Hilbert multiplier bound $`C` supplies
+bounded cube projections on Banach-valued $`L^p` with bound $`C^d`. At finite exponents these
 projections converge strongly to the identity as the cubes expand. Thus the low cube
 together with the successive sharp shells reconstructs every input in norm, starting at
 any integer scale.
 
-The symbols use the half-open cubes and shells from `TauCeti.dyadicFrequencyCube` and
-`TauCeti.dyadicFrequencyShell`, so their differences agree exactly on every boundary.
+The symbols use the half-open cubes and shells from {name}`TauCeti.dyadicFrequencyCube` and
+{name}`TauCeti.dyadicFrequencyShell`, so their differences agree exactly on every boundary.
 Their multiplier bounds follow from the open rectangular projections, since boundary
 hyperplanes have measure zero. Convergence concerns the ordered shell sums; no randomized
 or unconditional estimate is asserted.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.3 and 5.5.
 -/
 
@@ -42,7 +44,7 @@ namespace TauCeti
 variable {d X : Type*} [Fintype d]
   [NormedAddCommGroup X] [NormedSpace ℂ X]
 
-/-- The sharp projection symbol of the half-open central frequency cube of radius `2^k`. -/
+/-- The sharp projection symbol of the half-open central frequency cube of radius $`2^k`. -/
 def dyadicFrequencyCubeProjectionSymbol (X : Type*) [NormedAddCommGroup X]
     [NormedSpace ℂ X] (k : ℤ) : EuclideanSpace ℝ d → X →L[ℂ] X :=
   (WithLp.ofLp ⁻¹' dyadicFrequencyCube k).indicator (fun _ ↦ ContinuousLinearMap.id ℂ X)
@@ -73,7 +75,7 @@ theorem dyadicFrequencyCubeProjectionSymbol_ae_eq_rectangleProjectionSymbol (k :
   simp only [hξ]
   split_ifs <;> rfl
 
-/-- The sharp projection symbol of the half-open cubic shell between scales `k` and `k+1`. -/
+/-- The sharp projection symbol of the half-open cubic shell between scales {lean}`k` and $`k+1`. -/
 def dyadicFrequencyShellProjectionSymbol (X : Type*) [NormedAddCommGroup X]
     [NormedSpace ℂ X] (k : ℤ) : EuclideanSpace ℝ d → X →L[ℂ] X :=
   (WithLp.ofLp ⁻¹' dyadicFrequencyShell k).indicator (fun _ ↦ ContinuousLinearMap.id ℂ X)
@@ -111,7 +113,7 @@ theorem FourierMultiplierBound.dyadicFrequencyCubeProjection_of_hilbert
   (h.rectangleProjection_of_hilbert hp _ _).congr
     (dyadicFrequencyCubeProjectionSymbol_ae_eq_rectangleProjectionSymbol k).symm
 
-/-- A line Hilbert bound controls every sharp cubic shell projection by `2 C^d`. -/
+/-- A line Hilbert bound controls every sharp cubic shell projection by $`2 C^d`. -/
 theorem FourierMultiplierBound.dyadicFrequencyShellProjection_of_hilbert
     (h : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)
@@ -156,7 +158,7 @@ theorem tendsto_dyadicFrequencyCubeProjections
     exact ⟨(abs_lt.mp hi).1.le, (abs_lt.mp hi).2⟩
 
 /-- For any uniformly bounded realization family of the cube symbols, the low cube and
-successive cube differences reconstruct every finite-exponent Bochner `Lᵖ` input in norm,
+successive cube differences reconstruct every finite-exponent Bochner $`L^p` input in norm,
 starting at any integer scale. -/
 theorem tendsto_low_add_sum_dyadicFrequencyShell
     (hp : p ≠ ∞)
@@ -178,7 +180,7 @@ theorem tendsto_low_add_sum_dyadicFrequencyShell
     Function.comp_apply] using (Finset.eq_sum_range_sub (fun n : ℕ ↦ P (k + n) f) N).symm
 
 /-- A line Hilbert bound yields bounded sharp cube and shell projections that reconstruct
-every Bochner `Lᵖ` input in norm from any chosen low-frequency scale. The full-core formulas
+every Bochner $`L^p` input in norm from any chosen low-frequency scale. The full-core formulas
 identify both families, including all half-open boundary conventions. -/
 theorem exists_sharp_dyadic_reconstruction
     (h : FourierMultiplierBound p

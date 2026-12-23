@@ -9,27 +9,33 @@ public import TauCeti.Analysis.Fourier.Hardy.Block.Toeplitz
 public import TauCeti.Analysis.Fourier.Hardy.Compact
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Normed.Operator.Compact.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block Hankel operators, Toeplitz products, and continuous-symbol compactness
 
-For `A : BlockSymbol r`, the block Hankel operator
-`TauCeti.blockHankel r A : BlockHardySpace r →L[ℂ] ↥(blockHardySubmodule r)ᗮ` projects
-`Lp.operatorMultiplication 2 A` of a block Hardy function onto `(blockHardySubmodule r)ᗮ`, yielding
-the ambient splitting `TauCeti.coe_blockToeplitz_add_coe_blockHankel`, coordinatewise and
-scalar-diagonal Hankel decompositions (`TauCeti.blockHardyOrthogonalEquiv_blockHankel_apply`,
-`TauCeti.blockHardyOrthogonalEquiv_blockHankel_smul_one`), and negative-mode Fourier matrix elements
-(`TauCeti.inner_blockFourierMode_blockHankel_blockHardyBasis`). From this follow the **block
-Toeplitz semicommutator identity** `TauCeti.blockToeplitz_comp_sub_blockToeplitz`
-(`T_A ∘L T_B - T_{A * B} = -(H_{star A}† ∘L H_B)`), the Fourier vanishing criterion
-`TauCeti.blockHankel_eq_zero_iff`, exact analytic/coanalytic products
-(`TauCeti.blockToeplitz_comp_of_analytic`, `TauCeti.blockToeplitz_comp_of_coanalytic`), and
-compactness of continuous-symbol block Hankel operators and semicommutators
-(`TauCeti.isCompactOperator_blockHankel_toLp`,
-`TauCeti.isCompactOperator_blockToeplitz_comp_sub_blockToeplitz_toLp`).
+For $`A` in {forward_lean (ns := TauCeti)}`BlockSymbol r`, the block Hankel operator
+{forward_lean (ns := TauCeti)}`(TauCeti.blockHankel r A : BlockHardySpace r →L[ℂ] ↥(blockHardySubmodule r)ᗮ)`
+projects
+{forward_lean (ns := TauCeti)}`MeasureTheory.Lp.operatorMultiplication 2 (A : BlockSymbol r)` of a
+block Hardy function onto {forward_lean (ns := TauCeti)}`(blockHardySubmodule r)ᗮ`, yielding the
+ambient splitting {forward}`TauCeti.coe_blockToeplitz_add_coe_blockHankel`, coordinatewise and
+scalar-diagonal Hankel decompositions
+({forward}`TauCeti.blockHardyOrthogonalEquiv_blockHankel_apply`,
+{forward}`TauCeti.blockHardyOrthogonalEquiv_blockHankel_smul_one`), and negative-mode Fourier matrix
+elements ({forward}`TauCeti.inner_blockFourierMode_blockHankel_blockHardyBasis`). From this follow
+the *block Toeplitz semicommutator identity* {forward}`TauCeti.blockToeplitz_comp_sub_blockToeplitz`
+($`T_A \circ T_B - T_{A * B} = -(H_{\operatorname{star}(A)}^\dagger \circ H_B)`), the Fourier
+vanishing criterion {forward}`TauCeti.blockHankel_eq_zero_iff`, exact analytic/coanalytic products
+({forward}`TauCeti.blockToeplitz_comp_of_analytic`,
+{forward}`TauCeti.blockToeplitz_comp_of_coanalytic`), and compactness of continuous-symbol block
+Hankel operators and semicommutators ({forward}`TauCeti.isCompactOperator_blockHankel_toLp`,
+{forward}`TauCeti.isCompactOperator_blockToeplitz_comp_sub_blockToeplitz_toLp`).
 
-References: A. Böttcher and B. Silbermann, *Analysis of Toeplitz Operators* (2nd ed., §2.9);
-J. B. Conway, *A Course in Functional Analysis* (2nd ed.); E. Park, *Toeplitz operators*.
+References: A. Böttcher and B. Silbermann, _Analysis of Toeplitz Operators_ (2nd ed., §2.9);
+J. B. Conway, _A Course in Functional Analysis_ (2nd ed.); E. Park, _Toeplitz operators_.
 -/
 
 public noncomputable section
@@ -39,15 +45,15 @@ open scoped ENNReal InnerProductSpace
 
 namespace TauCeti
 
-/-- Bounded complex-linear block Hankel symbol map `H_A = (1 - P) M_A |H²` into
-`↥(blockHardySubmodule r)ᗮ`. -/
+/-- Bounded complex-linear block Hankel symbol map $`H_A = (1 - P) M_A |H^2` into
+{lean}`↥(blockHardySubmodule r)ᗮ`. -/
 def blockHankel (r : ℕ) : BlockSymbol r →L[ℂ] BlockHardySpace r →L[ℂ] ↥(blockHardySubmodule r)ᗮ :=
   compL ℂ _ _ _ (blockHardySubmodule r)ᗮ.orthogonalProjectionOnto ∘L
     (compL ℂ _ _ _).flip ((blockHardySubmodule r).subtypeL ∘L
       (blockHardyEquiv r).symm.toLinearIsometry.toContinuousLinearMap) ∘L
     Lp.operatorMultiplication 2
 
-/-- Definition of `blockHankel r A` via projection onto `(blockHardySubmodule r)ᗮ`. -/
+/-- Definition of {lean}`blockHankel r A` via projection onto {lean}`(blockHardySubmodule r)ᗮ`. -/
 theorem blockHankel_apply (r : ℕ) (A : BlockSymbol r) :
     blockHankel r A =
       (blockHardySubmodule r)ᗮ.orthogonalProjectionOnto ∘L Lp.operatorMultiplication 2 A ∘L
@@ -55,7 +61,7 @@ theorem blockHankel_apply (r : ℕ) (A : BlockSymbol r) :
         (blockHardyEquiv r).symm.toLinearIsometry.toContinuousLinearMap := by
   simp only [blockHankel, comp_apply, compL_apply, flip_apply]
 
-/-- Ambient `L²` value of `blockHankel r A f` via complementary `starProjection`. -/
+/-- Ambient $`L^2` value of {lean}`blockHankel r A f` via complementary {name}`starProjection`. -/
 theorem coe_blockHankel_apply {r : ℕ} (A : BlockSymbol r) (f : BlockHardySpace r) :
     (blockHankel r A f : Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) =
       Lp.operatorMultiplication 2 A ((blockHardyEquiv r).symm f) -
@@ -63,7 +69,7 @@ theorem coe_blockHankel_apply {r : ℕ} (A : BlockSymbol r) (f : BlockHardySpace
           (Lp.operatorMultiplication 2 A ((blockHardyEquiv r).symm f)) := by
   simp [blockHankel_apply, starProjection_orthogonal_val]
 
-/-- Ambient `L²` splitting of `M_A` on block Hardy functions into Toeplitz and Hankel parts. -/
+/-- Ambient $`L^2` splitting of $`M_A` on block Hardy functions into Toeplitz and Hankel parts. -/
 theorem coe_blockToeplitz_add_coe_blockHankel {r : ℕ} (A : BlockSymbol r) (f : BlockHardySpace r) :
     ((blockHardyEquiv r).symm (blockToeplitz r A f) :
       Lp (EuclideanSpace ℂ (Fin r)) 2 (haarAddCircle (T := 1))) +
@@ -78,7 +84,8 @@ theorem norm_blockHankel_le {r : ℕ} (A : BlockSymbol r) : ‖blockHankel r A�
     Lp.norm_operatorMultiplication_le, norm_subtypeL_le,
     LinearIsometry.norm_toContinuousLinearMap_le]; simp
 
-/-- Action of `blockHankel r A` on `PiLp.single 2 j h` under `blockHardyOrthogonalEquiv r`. -/
+/-- Action of {lean}`blockHankel r A` on {lean}`(PiLp.single 2 j h : BlockHardySpace r)` under
+{lean}`blockHardyOrthogonalEquiv r`. -/
 @[simp] theorem blockHardyOrthogonalEquiv_blockHankel_single {r : ℕ} (A : BlockSymbol r)
     (i j : Fin r) (h : HardySpace) :
     blockHardyOrthogonalEquiv r (blockHankel r A (PiLp.single 2 j h)) i =
@@ -86,7 +93,7 @@ theorem norm_blockHankel_le {r : ℕ} (A : BlockSymbol r) : ‖blockHankel r A�
   simp [blockHankel_apply, coe_blockHardyEquiv_symm_single,
     piLpEquiv_operatorMultiplication_symm_single, hankel_apply, Lp.multiplicationOperator_apply]
 
-/-- Coordinatewise action of `blockHankel r A` through scalar Hankel entry operators. -/
+/-- Coordinatewise action of {lean}`blockHankel r A` through scalar Hankel entry operators. -/
 theorem blockHardyOrthogonalEquiv_blockHankel_apply {r : ℕ} (A : BlockSymbol r)
     (f : BlockHardySpace r) (i : Fin r) :
     blockHardyOrthogonalEquiv r (blockHankel r A f) i =
@@ -95,7 +102,8 @@ theorem blockHardyOrthogonalEquiv_blockHankel_apply {r : ℕ} (A : BlockSymbol r
   simp only [map_sum (blockHankel r A), map_sum (blockHardyOrthogonalEquiv r), WithLp.ofLp_sum,
     Finset.sum_apply, blockHardyOrthogonalEquiv_blockHankel_single]
 
-/-- Scalar-diagonal symbol `a • (1 : BlockSymbol r)` acts coordinatewise by `hankel a`. -/
+/-- Scalar-diagonal symbol {lean}`a • (1 : BlockSymbol r)` acts coordinatewise by {lean}`hankel a`.
+-/
 theorem blockHardyOrthogonalEquiv_blockHankel_smul_one {r : ℕ}
     (a : Lp ℂ ∞ (haarAddCircle (T := 1))) (f : BlockHardySpace r) (i : Fin r) :
     blockHardyOrthogonalEquiv r
@@ -105,7 +113,7 @@ theorem blockHardyOrthogonalEquiv_blockHankel_smul_one {r : ℕ}
       rw [blockSymbolEntry_smul_one, ite_eq_right hji.symm, map_zero, zero_apply],
     blockSymbolEntry_smul_one, ite_eq_left rfl]
 
-/-- **Block Hankel Fourier-entry formula (operator form).** -/
+/-- *Block Hankel Fourier-entry formula (operator form).* -/
 theorem inner_blockFourierMode_blockHankel_blockHardyBasis {r : ℕ} (A : BlockSymbol r)
     (m n : ℕ) (i j : Fin r) :
     ⟪(⟨blockFourierMode r (-(m : ℤ) - 1) i,
@@ -117,7 +125,7 @@ theorem inner_blockFourierMode_blockHankel_blockHardyBasis {r : ℕ} (A : BlockS
     blockHardyBasis_apply, PiLp.inner_single_left, blockHardyOrthogonalEquiv_blockHankel_single,
     inner_negativeHardyBasis_hankel_hardyBasis, inner_single_fourierCoeff_blockSymbol]
 
-/-- Scalar-entry form of `inner_blockFourierMode_blockHankel_blockHardyBasis`. -/
+/-- Scalar-entry form of {name}`inner_blockFourierMode_blockHankel_blockHardyBasis`. -/
 theorem inner_blockFourierMode_blockHankel_blockHardyBasis_eq_fourierCoeff_blockSymbolEntry {r : ℕ}
     (A : BlockSymbol r) (m n : ℕ) (i j : Fin r) :
     ⟪(⟨blockFourierMode r (-(m : ℤ) - 1) i,
@@ -133,17 +141,19 @@ theorem inner_blockFourierMode_blockHankel_blockHardyBasis_eq_fourierCoeff_block
   ext f : 1; apply (blockHardyOrthogonalEquiv r).injective; ext i : 1
   simp [blockHardyOrthogonalEquiv_blockHankel_apply]
 
-/-- Every scalar algebra symbol `algebraMap ℂ (BlockSymbol r) c` has zero block Hankel operator. -/
+/-- Every scalar algebra symbol
+$`\operatorname{algebraMap}(\mathbb{C}, \operatorname{BlockSymbol}(r), c)` has zero block Hankel
+operator. -/
 @[simp] theorem blockHankel_algebraMap {r : ℕ} (c : ℂ) :
     blockHankel r ((algebraMap ℂ (BlockSymbol r) : ℂ →+* BlockSymbol r) c) = 0 := by
   rw [Lp.algebraMap_eq_const, blockHankel_const]
 
-/-- The identity symbol `1 : BlockSymbol r` has zero block Hankel operator. -/
+/-- The identity symbol {lean}`1 : BlockSymbol r` has zero block Hankel operator. -/
 @[simp] theorem blockHankel_one (r : ℕ) : blockHankel r (1 : BlockSymbol r) = 0 := by
   simpa using blockHankel_algebraMap (r := r) 1
 
-/-- The adjoint of `blockHankel r A` restricts multiplication by `star A` to
-`(blockHardySubmodule r)ᗮ` and projects onto `BlockHardySpace r`. -/
+/-- The adjoint of {lean}`blockHankel r A` restricts multiplication by {lean}`star A` to
+{lean}`(blockHardySubmodule r)ᗮ` and projects onto {lean}`BlockHardySpace r`. -/
 theorem adjoint_blockHankel {r : ℕ} (A : BlockSymbol r) :
     adjoint (blockHankel r A) =
       (blockHardyEquiv r).toLinearIsometry.toContinuousLinearMap ∘L
@@ -153,7 +163,7 @@ theorem adjoint_blockHankel {r : ℕ} (A : BlockSymbol r) :
     -LinearIsometryEquiv.toContinuousLinearEquiv_symm, adjoint_subtypeL,
     adjoint_orthogonalProjectionOnto, comp_assoc]
 
-/-- **Block Toeplitz semicommutator identity.** -/
+/-- *Block Toeplitz semicommutator identity.* -/
 theorem blockToeplitz_comp_sub_blockToeplitz {r : ℕ} (A B : BlockSymbol r) :
     blockToeplitz r A ∘L blockToeplitz r B - blockToeplitz r (A * B) =
       -(adjoint (blockHankel r (star A)) ∘L blockHankel r B) := by
@@ -163,7 +173,8 @@ theorem blockToeplitz_comp_sub_blockToeplitz {r : ℕ} (A B : BlockSymbol r) :
   simp [coe_blockHardyEquiv_symm_blockToeplitz_apply, adjoint_blockHankel, coe_blockHankel_apply,
     ← hmul]
 
-/-- `blockHankel r A = 0` iff all negative operator-valued Fourier coefficients of `A` vanish. -/
+/-- {lean}`blockHankel r A = 0` iff all negative operator-valued Fourier coefficients of {lean}`A`
+vanish. -/
 theorem blockHankel_eq_zero_iff {r : ℕ} (A : BlockSymbol r) :
     blockHankel r A = 0 ↔ ∀ n : ℤ, n < 0 → AddCircle.fourierCoeff A n = 0 := by
   refine ⟨fun hA n hn ↦ ext fun v ↦ PiLp.ext fun i ↦ ?_, fun hA ↦ ?_⟩
@@ -182,20 +193,22 @@ theorem blockHankel_eq_zero_iff {r : ℕ} (A : BlockSymbol r) :
     rw [(hankel_eq_zero_iff _).mpr fun n hn ↦ by simp [fourierCoeff_blockSymbolEntry, hA n hn],
       zero_apply]
 
-/-- `T_A ∘L T_B = T_{A * B}` when `B` is analytic (`fourierCoeff B n = 0` for `n < 0`). -/
+/-- $`T_A \circ T_B = T_{A * B}` when {lean}`B` is analytic
+($`\operatorname{fourierCoeff}(B, n) = 0` for $`n < 0`). -/
 theorem blockToeplitz_comp_of_analytic {r : ℕ} (A B : BlockSymbol r)
     (hB : ∀ n : ℤ, n < 0 → AddCircle.fourierCoeff B n = 0) :
     blockToeplitz r A ∘L blockToeplitz r B = blockToeplitz r (A * B) := by
   simp [← sub_eq_zero, blockToeplitz_comp_sub_blockToeplitz, (blockHankel_eq_zero_iff B).mpr hB]
 
-/-- `T_A ∘L T_B = T_{A * B}` when `A` is coanalytic (`fourierCoeff (star A) n = 0` for `n < 0`). -/
+/-- $`T_A \circ T_B = T_{A * B}` when {lean}`A` is coanalytic
+($`\operatorname{fourierCoeff}(\operatorname{star}(A), n) = 0` for $`n < 0`). -/
 theorem blockToeplitz_comp_of_coanalytic {r : ℕ} (A B : BlockSymbol r)
     (hA : ∀ n : ℤ, n < 0 → AddCircle.fourierCoeff (star A : BlockSymbol r) n = 0) :
     blockToeplitz r A ∘L blockToeplitz r B = blockToeplitz r (A * B) := by
   rw [← sub_eq_zero, blockToeplitz_comp_sub_blockToeplitz,
     (blockHankel_eq_zero_iff (star A)).mpr hA, adjoint.map_zero, zero_comp, neg_zero]
 
-/-- **Compactness of continuous-symbol block Hankel operators.** -/
+/-- *Compactness of continuous-symbol block Hankel operators.* -/
 theorem isCompactOperator_blockHankel_toLp {r : ℕ}
     (F : C(UnitAddCircle, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r))) :
     IsCompactOperator (blockHankel r (ContinuousMap.toLp ∞ (haarAddCircle (T := 1)) ℂ F)) := by
@@ -213,7 +226,7 @@ theorem isCompactOperator_blockHankel_toLp {r : ℕ}
     simp [row, e, blockHardyOrthogonalEquiv_blockHankel_apply]
   rw [hfac]; exact (IsCompactOperator.pi hrow).clm_comp _
 
-/-- **Compactness of block Toeplitz semicommutators** when the right symbol is continuous. -/
+/-- *Compactness of block Toeplitz semicommutators* when the right symbol is continuous. -/
 theorem isCompactOperator_blockToeplitz_comp_sub_blockToeplitz_toLp {r : ℕ} (A : BlockSymbol r)
     (F : C(UnitAddCircle, EuclideanSpace ℂ (Fin r) →L[ℂ] EuclideanSpace ℂ (Fin r))) :
     IsCompactOperator (blockToeplitz r A ∘L

@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Localized
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.OperatorLocalization
 import TauCeti.Probability.Distributions.Steinhaus.Product
 
+set_option doc.verso true
+
 /-!
 # Randomized averages of interval projections
 
@@ -31,7 +33,7 @@ to the endpoint modulus plus the integral of the derivative modulus on the refer
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 
@@ -91,7 +93,7 @@ theorem eLpNorm_sum_fourierInv_integral_intervalProjection_le_of_bound
 
 /-- Weighted averages of independently varying interval projections obey the same randomized
 Hilbert bound, multiplied by the integral of a common weight majorant. This holds on the
-full inverse Fourier core for `1 ≤ p ≤ ∞`, without a UMD assumption on the Banach fibre.
+full inverse Fourier core for $`1 \le p \le \infty`, without a UMD assumption on the Banach fibre.
 The weight bound is only required almost everywhere in the parameter. -/
 theorem FourierMultiplierBound.randomized_integral_intervalProjection_le
     (h : FourierMultiplierBound p

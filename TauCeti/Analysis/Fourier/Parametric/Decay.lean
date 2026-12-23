@@ -16,40 +16,49 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric Fourier decay for smooth amplitudes with complex exponential phases
 
-Let `E` be a finite-dimensional real inner product space equipped with its canonical Haar measure
-`volume`, and let `T` be a real normed space of parameters. Given smooth functions
-`c, q : T × E → ℂ` such that `c (s, ·)` vanishes outside a compact set `K ⊆ E` for every `s` in a
-compact parameter set `S ⊆ T`, and a compact set `A ⊆ ℂ` of scaling parameters `a`, we prove that
-for every order `M : ℕ` there exists a uniform constant `C ≥ 0` such that
+Let $`E` be a finite-dimensional real inner product space equipped with its canonical Haar measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, and let $`T` be a real normed space of
+parameters. Given smooth functions $`c, q : T \times E \to \mathbb{C}` such that $`c (s, \cdot)`
+vanishes outside a compact set $`K \subseteq E` for every $`s` in a compact parameter set
+$`S \subseteq T`, and a compact set $`A \subseteq \mathbb{C}` of scaling parameters $`a`, we prove
+that for every order $`M : \mathbb{N}` there exists a uniform constant $`C \ge 0` such that
 
-`(‖a‖ * (1 + ‖b‖)) ^ M * ‖𝓕 (fun x ↦ c (s, x) * exp (q (s, x) / a)) b‖ ≤ C * D`
+$`(\|a\| \cdot (1 + \|b\|))^M \cdot \|\mathcal{F}(x \mapsto c(s, x) \cdot \exp(q(s, x) / a))(b)\| \le C \cdot D`
 
-whenever `s ∈ S`, `a ∈ A`, and `‖exp (q (s, x) / a)‖ ≤ D` for all `x ∈ K`.
+whenever $`s \in S`, $`a \in A`, and $`\|\exp (q (s, x) / a)\| \le D` for all $`x \in K`.
 
-The proof proceeds by induction on `M`, quantifying over all parameter spaces `T` and compact
-parameter sets `S`. Each step integrates by parts once in the unit direction `v = ‖b‖⁻¹ • b` via
-the Schwartz-space identity `𝓕 (∂_v F) b = 2πi ⟪b, v⟫ 𝓕 F b`, absorbing one factor of
-`‖a‖ * (1 + ‖b‖)` into a new smooth amplitude `c'` depending on the tuple
-`(s, v, a) ∈ S ×ˢ closedBall 0 1 ×ˢ A`.
+The proof proceeds by induction on $`M`, quantifying over all parameter spaces $`T` and compact
+parameter sets $`S`. Each step integrates by parts once in the unit direction
+$`v = \|b\|^{-1} \cdot b` via the Schwartz-space identity
+$`\mathcal{F}(\partial_v F)(b) = 2\pi i \langle b, v\rangle \mathcal{F}(F)(b)`, absorbing one factor
+of $`\|a\| \cdot (1 + \|b\|)` into a new smooth amplitude $`c'` depending on the tuple
+$`(s, v, a) \in S \times \operatorname{closedBall}(0, 1) \times A`.
 
 ## Main results
 
-* `TauCeti.exists_pow_mul_norm_fourier_exp_div_le`: uniform-in-parameters Fourier decay of
-  `c (s, ·) * exp (q (s, ·) / a)` of arbitrary order `M`.
+* {forward}`TauCeti.exists_pow_mul_norm_fourier_exp_div_le`: uniform-in-parameters Fourier decay of
+  $`c(s, \cdot) \cdot \exp(q(s, \cdot) / a)` of arbitrary order $`M`.
 
 ## Provenance
 
-Adapted from `New.exists_pow_mul_norm_fourier_le` (and its helper lemmas
-`New.one_add_norm_le_norm_I_add_inner` and `fderiv_mul_exp_div_apply`) in
-`src/Lib/General/Analysis/FourierTransforms.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), generalized from `EuclideanSpace ℂ n` and unit balls in a `ProperSpace T` to an
-arbitrary finite-dimensional real inner product space `E`, arbitrary compact parameter sets
-`S ⊆ T` and `A ⊆ ℂ`, and without the `a ≠ 0` hypothesis.
+Adapted from the source's main uniform Fourier decay theorem (and its helper lemmas the source's
+auxiliary lemma bounding $`1 + \|b\|` and the source's lemma computing the derivative of
+$`c \cdot \exp(q / a)`) in [src/Lib/General/Analysis/FourierTransforms.lean][FourierTransforms] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from {forward_lean}`EuclideanSpace ℂ n` and unit balls
+in a {name}`ProperSpace` $`T` to an arbitrary finite-dimensional real inner product space $`E`,
+arbitrary compact parameter sets $`S \subseteq T` and $`A \subseteq \mathbb{C}`, and without the
+$`a \ne 0` hypothesis.
+
+[FourierTransforms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/FourierTransforms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -74,8 +83,8 @@ private def ibpAmplitude {T : Type*} (c q : T × E → ℂ) : (T × E × ℂ) ×
       c (s, x) * fderiv ℝ (fun y ↦ q (s, y)) x v
 
 /-- Single integration-by-parts step: multiplying the Fourier transform of
-`c (s, ·) * exp (q (s, ·) / a)` by `‖a‖ * (1 + ‖b‖)` is bounded by the Fourier transform of
-`ibpAmplitude c q ((s, ‖b‖⁻¹ • b, a), ·) * exp (q (s, ·) / a)`. -/
+$`c(s, \cdot) \cdot \exp(q(s, \cdot) / a)` by $`\|a\| \cdot (1 + \|b\|)` is bounded by the Fourier
+transform of {lean}`fun x ↦ ibpAmplitude c q ((s, ‖b‖⁻¹ • b, a), x) * exp (q (s, x) / a)`. -/
 private theorem norm_mul_one_add_norm_mul_fourier_le {T : Type*} [NormedAddCommGroup T]
     [NormedSpace ℝ T] {K : Set E} (hK : IsCompact K) {c q : T × E → ℂ} (hc : ContDiff ℝ ∞ c)
     (hq : ContDiff ℝ ∞ q) {s : T} (h_zero : ∀ x ∉ K, c (s, x) = 0) {a : ℂ} (b : E) :
@@ -121,8 +130,9 @@ private theorem norm_mul_one_add_norm_mul_fourier_le {T : Type*} [NormedAddCommG
     _ = ‖𝓕 (fun x : E ↦ ibpAmplitude c q ((s, v, a), x) * Complex.exp (q (s, x) / a)) b‖ := by
       rw [fourier_coe, ← funext h_parts]
 
-/-- Universe-coupled induction core for `exists_pow_mul_norm_fourier_exp_div_le`, where the
-parameter space `T` lives in `Type (max u v)` so `T × E × ℂ` stays in the same universe. -/
+/-- Universe-coupled induction core for {forward}`exists_pow_mul_norm_fourier_exp_div_le`, where the
+parameter space {lean}`T` lives in {lean}`Type (max u v)` so $`T \times E \times \mathbb{C}` stays
+in the same universe. -/
 private theorem exists_pow_mul_norm_fourier_exp_div_le_aux {T : Type (max u v)}
     [NormedAddCommGroup T] [NormedSpace ℝ T]
     {S : Set T} (hS : IsCompact S) {A : Set ℂ} (hA : IsCompact A) {K : Set E} (hK : IsCompact K)
@@ -172,12 +182,14 @@ private theorem exists_pow_mul_norm_fourier_exp_div_le_aux {T : Type (max u v)}
         gcongr; exact norm_mul_one_add_norm_mul_fourier_le hK hc hq (h_zero s hs) b
       _ ≤ C * D := hC b (s, ‖b‖⁻¹ • b, a) ⟨hs, hv, ha⟩ a ha D hD
 
-/-- **Uniform-in-parameters Fourier decay with complex exponential phase.**
-Let `c, q : T × E → ℂ` be smooth, with `c (s, ·)` vanishing off a compact set `K ⊆ E` for all `s`
-in a compact set `S ⊆ T`. For any compact set `A ⊆ ℂ` and any decay order `M : ℕ`, there exists
-`C ≥ 0` such that for all `b : E`, `s ∈ S`, `a ∈ A`, and every upper bound `D` of
-`‖exp (q (s, ·) / a)‖` on `K`,
-`(‖a‖ * (1 + ‖b‖)) ^ M * ‖𝓕 (fun x ↦ c (s, x) * exp (q (s, x) / a)) b‖ ≤ C * D`. -/
+/-- *Uniform-in-parameters Fourier decay with complex exponential phase.* Let
+$`c, q : T \times E \to \mathbb{C}` be smooth, with $`c (s, \cdot)` vanishing off a compact set
+$`K \subseteq E` for all $`s` in a compact set $`S \subseteq T`. For any compact set
+$`A \subseteq \mathbb{C}` and any decay order $`M : \mathbb{N}`, there exists $`C \ge 0` such that
+for all $`b : E`, $`s \in S`, $`a \in A`, and every upper bound $`D` of
+$`\|\exp (q (s, \cdot) / a)\|` on {lean}`K`,
+$`(\|a\| \cdot (1 + \|b\|))^M \cdot \|\mathcal{F}(x \mapsto c(s, x) \cdot \exp(q(s, x) / a))(b)\| \le C \cdot D`.
+-/
 theorem exists_pow_mul_norm_fourier_exp_div_le {T : Type v} [NormedAddCommGroup T] [NormedSpace ℝ T]
     {S : Set T} (hS : IsCompact S) {A : Set ℂ} (hA : IsCompact A) {K : Set E} (hK : IsCompact K)
     (M : ℕ) {c q : T × E → ℂ} (hc : ContDiff ℝ ∞ c) (hq : ContDiff ℝ ∞ q)

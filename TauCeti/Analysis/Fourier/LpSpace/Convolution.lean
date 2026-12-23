@@ -9,29 +9,35 @@ public import Mathlib.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.Fourier.LpSpace.Conjugation
 import TauCeti.Analysis.Fourier.LpSpace.Modulation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution theorems for square-integrable functions
 
-For integrable `f` and `g` the Fourier transform turns convolution into multiplication
-(`Real.fourier_mul_convolution_eq` in Mathlib). For square-integrable `f` and `g` on a
-finite-dimensional real inner product space, the transforms `𝓕 f` and `𝓕 g` exist only as
-elements of `L²`, and the convolution `f ∗ g` is bounded and continuous but need not be
-integrable. Both identities survive in the dual form, with the unitary Fourier transform on `L²`
-on the side where the factors are only square integrable:
+For integrable $`f` and $`g` the Fourier transform turns convolution into multiplication
+({name}`Real.fourier_mul_convolution_eq` in Mathlib). For square-integrable $`f` and $`g` on a
+finite-dimensional real inner product space, the transforms $`\mathcal{F} f` and $`\mathcal{F} g`
+exist only as elements of $`L^2`, and the convolution $`f * g` is bounded and continuous but need
+not be integrable. Both identities survive in the dual form, with the unitary Fourier transform on
+$`L^2` on the side where the factors are only square integrable:
 
-* the convolution `(f ∗ g)(x) = ∫ f(t) g(x - t) dt`, which converges absolutely at every `x`, is
-  the inverse Fourier integral of the integrable product `𝓕 f · 𝓕 g`:
-  `(f ∗ g)(x) = ∫ 𝓕 f(ξ) 𝓕 g(ξ) e^{2πi⟪ξ, x⟫} dξ`;
-* the Fourier integral of the integrable product `f g` is the convolution of the transforms:
-  `𝓕(f g)(ξ) = ∫ 𝓕 f(η) 𝓕 g(ξ - η) dη`.
+* the convolution $`(f \ast g)(x) = \int f(t) g(x - t)\, dt`, which converges absolutely at every
+  $`x`, is the inverse Fourier integral of the integrable product
+  $`\mathcal{F} f \cdot \mathcal{F} g`:
+  $`(f \ast g)(x) = \int \mathcal{F} f(\xi) \mathcal{F} g(\xi) e^{2\pi i\langle \xi, x\rangle}\, d\xi`;
+* the Fourier integral of the integrable product $`f g` is the convolution of the transforms:
+  $`\mathcal{F}(f g)(\xi) = \int \mathcal{F} f(\eta) \mathcal{F} g(\xi - \eta)\, d\eta`.
 
-Both hold at every point, not only almost everywhere. Each side is an `L²` pairing, and the
-bilinear form of Plancherel's theorem (`MeasureTheory.Lp.integral_mul_eq_integral_fourier_neg_mul`)
-carries it to the Fourier side, where modulation becomes translation
-(`MeasureTheory.Lp.fourier_eq_translateLp_of_ae_eq_fourierChar_smul`). The first identity follows
-from the second applied to `𝓕 f` and `𝓕 g`, because the Fourier transform on `L²` applied twice is
-the reflection (`MeasureTheory.Lp.coeFn_fourier_fourier`).
+Both hold at every point, not only almost everywhere. Each side is an $`L^2` pairing, and the
+bilinear form of Plancherel's theorem
+({name}`MeasureTheory.Lp.integral_mul_eq_integral_fourier_neg_mul`) carries it to the Fourier side,
+where modulation becomes translation
+({name}`MeasureTheory.Lp.fourier_eq_translateLp_of_ae_eq_fourierChar_smul`). The first identity
+follows from the second applied to $`\mathcal{F} f` and $`\mathcal{F} g`, because the Fourier
+transform on $`L^2` applied twice is the reflection
+({name}`MeasureTheory.Lp.coeFn_fourier_fourier`).
 
 These identities are the Fourier-side description of products and convolutions used for the
 Hilbert transform on the line: the semigroup law of the conjugate Poisson kernels, Bedrosian's
@@ -39,15 +45,17 @@ theorem on the transform of a product with separated spectra, and Tricomi's iden
 
 ## Main declarations
 
-* `MeasureTheory.MemLp.fourier_mul_eq_integral_fourier_mul_fourier`: for `f, g ∈ L²`,
-  `𝓕(f g)(ξ) = ∫ 𝓕 f(η) 𝓕 g(ξ - η) dη` at every `ξ`.
-* `MeasureTheory.MemLp.convolution_eq_integral_fourier_mul_fourier`: for `f, g ∈ L²`,
-  `∫ f(t) g(x - t) dt = ∫ 𝓕 f(ξ) 𝓕 g(ξ) e^{2πi⟪ξ, x⟫} dξ` at every `x`.
+* {forward}`MeasureTheory.MemLp.fourier_mul_eq_integral_fourier_mul_fourier`: for $`f, g \in L^2`,
+  $`\mathcal{F}(f g)(\xi) = \int \mathcal{F} f(\eta) \mathcal{F} g(\xi - \eta)\, d\eta` at every
+  $`\xi`.
+* {forward}`MeasureTheory.MemLp.convolution_eq_integral_fourier_mul_fourier`: for $`f, g \in L^2`,
+  $`\int f(t) g(x - t)\, dt = \int \mathcal{F} f(\xi) \mathcal{F} g(\xi) e^{2\pi i\langle \xi, x\rangle}\, d\xi`
+  at every $`x`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Springer, 2014, Section 2.2.4.
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I.
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Springer, 2014, Section 2.2.4.
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I.
 -/
 
 public section
@@ -60,10 +68,10 @@ namespace MeasureTheory.MemLp
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {f g : E → ℂ}
 
-/-- **The Fourier transform of a product of two `L²` functions** is the convolution of their
-`L²` Fourier transforms: for `f, g ∈ L²`, the Fourier integral of the integrable function `f g`
-is `𝓕(f g)(ξ) = ∫ 𝓕 f(η) 𝓕 g(ξ - η) dη` at every `ξ`, where `𝓕 f` and `𝓕 g` are the Fourier
-transforms on `L²`. -/
+/-- *The Fourier transform of a product of two $`L^2` functions* is the convolution of their $`L^2`
+Fourier transforms: for $`f, g \in L^2`, the Fourier integral of the integrable function $`f g` is
+$`\mathcal{F}(f g)(\xi) = \int \mathcal{F} f(\eta) \mathcal{F} g(\xi - \eta)\, d\eta` at every
+{lean}`ξ`, where {lean}`𝓕 f` and {lean}`𝓕 g` are the Fourier transforms on $`L^2`. -/
 theorem fourier_mul_eq_integral_fourier_mul_fourier (hf : MemLp f 2) (hg : MemLp g 2) (ξ : E) :
     𝓕 (fun x ↦ f x * g x) ξ =
       ∫ η, (𝓕 (hf.toLp f) : Lp ℂ 2 (volume : Measure E)) η *
@@ -98,10 +106,11 @@ theorem fourier_mul_eq_integral_fourier_mul_fourier (hf : MemLp f 2) (hg : MemLp
         rw [← integral_neg_eq_self]
         simp only [neg_neg, neg_add_eq_sub]
 
-/-- **The convolution of two `L²` functions on the Fourier side**: for `f, g ∈ L²`, the
-convolution `(f ∗ g)(x) = ∫ f(t) g(x - t) dt` is the inverse Fourier integral of the integrable
-product of the `L²` Fourier transforms, `(f ∗ g)(x) = ∫ 𝓕 f(ξ) 𝓕 g(ξ) e^{2πi⟪ξ, x⟫} dξ`, at every
-`x`. -/
+/-- *The convolution of two $`L^2` functions on the Fourier side*: for $`f, g \in L^2`, the
+convolution $`(f \ast g)(x) = \int f(t) g(x - t)\, dt` is the inverse Fourier integral of the
+integrable product of the $`L^2` Fourier transforms,
+$`(f \ast g)(x) = \int \mathcal{F} f(\xi) \mathcal{F} g(\xi) e^{2\pi i\langle \xi, x\rangle}\, d\xi`,
+at every {lean}`x`. -/
 theorem convolution_eq_integral_fourier_mul_fourier (hf : MemLp f 2) (hg : MemLp g 2) (x : E) :
     ∫ t, f t * g (x - t) =
       ∫ ξ, (𝓕 (hf.toLp f) : Lp ℂ 2 (volume : Measure E)) ξ *

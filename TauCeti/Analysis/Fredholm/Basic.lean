@@ -10,67 +10,75 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalar
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 
 import TauCeti.Topology.Algebra.Module.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm operators
 
-This file extends Mathlib's notion of a **Fredholm operator** with finite-dimensional examples,
+This file extends Mathlib's notion of a *Fredholm operator* with finite-dimensional examples,
 invariance under scalar multiplication and continuous linear changes of coordinates, and
-preservation under restriction of scalars along a finite extension of scalar fields.
-All Fredholm hypotheses use `ContinuousLinearMap.IsFredholm` directly. That predicate asks for a
-strict map with closed range, finite-dimensional kernel and cokernel, and a topologically
-complemented kernel. Between Banach spaces over an `IsRCLikeNormedField`, finite-dimensional
-kernel and cokernel imply the strictness, closed-range and complemented-kernel conditions.
-Thus the predicate is *equivalent* there to finite dimensionality of the kernel and cokernel alone;
-that equivalence is proved in `TauCeti.Analysis.Fredholm.ClosedRange` as
-`TauCeti.isFredholm_iff_finite_ker_coker`.
-Outside that setting `ContinuousLinearMap.IsFredholm` is genuinely stronger, and it is the notion
-intended throughout.
+preservation under restriction of scalars along a finite extension of scalar fields. All Fredholm
+hypotheses use {name}`ContinuousLinearMap.IsFredholm` directly. That predicate asks for a strict map
+with closed range, finite-dimensional kernel and cokernel, and a topologically complemented kernel.
+Between Banach spaces over an
+{name (scope := "Mathlib.Analysis.RCLike.Basic")}`IsRCLikeNormedField`, finite-dimensional kernel
+and cokernel imply the strictness, closed-range and complemented-kernel conditions. Thus the
+predicate is _equivalent_ there to finite dimensionality of the kernel and cokernel alone; that
+equivalence is proved in
+{module -checked}`TauCeti.Analysis.Fredholm.ClosedRange` as
+{name (scope := "TauCeti.Analysis.Fredholm.ClosedRange")}`TauCeti.isFredholm_iff_finite_ker_coker`.
+Outside that setting {name}`ContinuousLinearMap.IsFredholm` is genuinely stronger, and it is the
+notion intended throughout.
 
 ## Main declarations
 
-* `ContinuousLinearMap.instNonemptyIsFredholmSelf`: the Fredholm endomorphism locus `{T : E →L[𝕜]
-  E // T.IsFredholm}` is nonempty, witnessed by the identity operator.
-* `ContinuousLinearMap.IsFredholm.finiteDimensional_iff`: a Fredholm operator has
+* {forward}`ContinuousLinearMap.instNonemptyIsFredholmSelf`: the Fredholm endomorphism locus the
+  subtype of continuous $`\mathbb{k}`-linear endomorphisms $`T` of $`E` satisfying
+  {name}`ContinuousLinearMap.IsFredholm` is nonempty, witnessed by the identity operator.
+* {forward}`ContinuousLinearMap.IsFredholm.finiteDimensional_iff`: a Fredholm operator has
   finite-dimensional domain if and only if it has finite-dimensional codomain; consequently, the
   Fredholm locus is empty in mixed dimension
-  (`ContinuousLinearMap.isEmpty_isFredholm_of_finiteDimensional_of_not_finiteDimensional`,
-  `ContinuousLinearMap.isEmpty_isFredholm_of_not_finiteDimensional_of_finiteDimensional`).
-* `FredholmDecomposition.completeSpace_X₁_iff` and
-  `ContinuousLinearMap.IsFredholm.completeSpace_iff`: between Hausdorff uniform topological vector
-  spaces over a complete nontrivially normed field, a space is complete if and only if the
+  ({forward}`ContinuousLinearMap.isEmpty_isFredholm_of_finiteDimensional_of_not_finiteDimensional`,
+  {forward}`ContinuousLinearMap.isEmpty_isFredholm_of_not_finiteDimensional_of_finiteDimensional`).
+* {forward}`FredholmDecomposition.completeSpace_X₁_iff` and
+  {forward}`ContinuousLinearMap.IsFredholm.completeSpace_iff`: between Hausdorff uniform topological
+  vector spaces over a complete nontrivially normed field, a space is complete if and only if the
   essential factor of a Fredholm decomposition is complete, and a Fredholm operator has complete
   domain if and only if it has complete codomain.
-* `ContinuousLinearMap.isFredholm_of_finiteDimensional`: every operator between finite-dimensional
-  topological vector spaces over a complete scalar field, with Hausdorff target, is Fredholm.
-* `ContinuousLinearMap.IsFredholm.neg`, `ContinuousLinearMap.IsFredholm.smul`: Fredholmness is
-  preserved by negation and by nonzero scalar multiples.
-* `ContinuousLinearMap.IsFredholm.comp_equiv` and
-  `ContinuousLinearMap.IsFredholm.equiv_comp`: composing with a continuous linear equivalence on
-  either side preserves Fredholmness. These implications hold between topological modules over any
-  `NontriviallyNormedField`, without completeness or separation assumptions.
-* `ContinuousLinearMap.IsFredholm.isInvertible_of_injective_of_index_eq_zero`: an injective
+* {forward}`ContinuousLinearMap.isFredholm_of_finiteDimensional`: every operator between
+  finite-dimensional topological vector spaces over a complete scalar field, with Hausdorff target,
+  is Fredholm.
+* {forward}`ContinuousLinearMap.IsFredholm.neg`, {forward}`ContinuousLinearMap.IsFredholm.smul`:
+  Fredholmness is preserved by negation and by nonzero scalar multiples.
+* {forward}`ContinuousLinearMap.IsFredholm.comp_equiv` and
+  {forward}`ContinuousLinearMap.IsFredholm.equiv_comp`: composing with a continuous linear
+  equivalence on either side preserves Fredholmness. These implications hold between topological
+  modules over any {name}`NontriviallyNormedField`, without completeness or separation assumptions.
+* {forward}`ContinuousLinearMap.IsFredholm.isInvertible_of_injective_of_index_eq_zero`: an injective
   Fredholm operator of index zero is invertible.
-* `ContinuousLinearMap.index_comp`: the index of a composition of Fredholm operators is the sum
-  of their indices.
-* `ContinuousLinearMap.isFredholm_iff_of_comp_eq`: operators conjugate under continuous linear
-  equivalences are simultaneously Fredholm.
-* `ContinuousLinearMap.FredholmPackage.apply_quasiInverse_apply`,
-  `ContinuousLinearMap.FredholmPackage.comp_quasiInverse_comp`: the quasi-inverse
-  `ContinuousLinearMap.FredholmPackage.quasiInverse` of a Fredholm package of `T` satisfies
-  `T ∘L pkg.quasiInverse ∘L T = T`. Mathlib's `ContinuousLinearMap.FredholmPackage.isQuasiInverse`
-  only says that it inverts `T` up to maps of finite rank.
-* `ContinuousLinearMap.IsFredholm.restrictScalars`: a Fredholm operator over `𝕜'` stays Fredholm
-  over a subfield `𝕜` with `𝕜'` finite-dimensional over `𝕜`; for instance, the realification of
-  a complex Fredholm operator is Fredholm. Its index is computed by
-  `ContinuousLinearMap.index_restrictScalars`.
-* `ContinuousLinearMap.IsFredholm.finiteDimensional_ker_of_restrictScalars_eq`,
-  `ContinuousLinearMap.IsFredholm.finiteDimensional_quotient_range_of_restrictScalars_eq`: a
-  `𝕜'`-linear map whose underlying `𝕜`-linear map is Fredholm has finite-dimensional kernel and
-  cokernel over `𝕜'`.
+* {forward}`ContinuousLinearMap.index_comp`: the index of a composition of Fredholm operators is the
+  sum of their indices.
+* {forward}`ContinuousLinearMap.isFredholm_iff_of_comp_eq`: operators conjugate under continuous
+  linear equivalences are simultaneously Fredholm.
+* {forward}`ContinuousLinearMap.FredholmPackage.apply_quasiInverse_apply`,
+  {forward}`ContinuousLinearMap.FredholmPackage.comp_quasiInverse_comp`: the quasi-inverse
+  {name}`ContinuousLinearMap.FredholmPackage.quasiInverse` of a Fredholm package of $`T` satisfies
+  $`T \circ \operatorname{quasiInverse} \circ T = T`. Mathlib's
+  {name}`ContinuousLinearMap.FredholmPackage.isQuasiInverse` only says that it inverts $`T` up to
+  maps of finite rank.
+* {forward}`ContinuousLinearMap.IsFredholm.restrictScalars`: a Fredholm operator over $`\mathbb{k}'`
+  stays Fredholm over a subfield $`\mathbb{k}` with $`\mathbb{k}'` finite-dimensional over
+  $`\mathbb{k}`; for instance, the realification of a complex Fredholm operator is Fredholm. Its
+  index is computed by {name}`ContinuousLinearMap.index_restrictScalars`.
+* {forward}`ContinuousLinearMap.IsFredholm.finiteDimensional_ker_of_restrictScalars_eq`,
+  {forward}`ContinuousLinearMap.IsFredholm.finiteDimensional_quotient_range_of_restrictScalars_eq`:
+  a $`\mathbb{k}'`-linear map whose underlying $`\mathbb{k}`-linear map is Fredholm has
+  finite-dimensional kernel and cokernel over $`\mathbb{k}'`.
 
 The Fredholm index and its elementary API live in
-`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index`.
+{module}`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index`.
 -/
 
 public section
@@ -85,8 +93,8 @@ variable [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
 variable [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
 variable [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G]
 
-/-- The Fredholm endomorphism locus `{T : E →L[𝕜] E // T.IsFredholm}` is nonempty, witnessed by the
-identity operator. -/
+/-- The Fredholm endomorphism locus {lean}`{T : E →L[𝕜] E // T.IsFredholm}` is nonempty, witnessed
+by the identity operator. -/
 instance instNonemptyIsFredholmSelf : Nonempty {T : E →L[𝕜] E // T.IsFredholm} :=
   ⟨⟨.id 𝕜 E, .id⟩⟩
 
@@ -138,8 +146,8 @@ variable {T : E →L[𝕜] F}
 /-- Postcomposing a Fredholm operator with a continuous linear equivalence yields a Fredholm
 operator.
 
-Unlike `ContinuousLinearMap.isFredholm_equiv_comp`, this implication does not require a complete
-scalar field, continuous module operations, or Hausdorff spaces. -/
+Unlike {name}`ContinuousLinearMap.isFredholm_equiv_comp`, this implication does not require a
+complete scalar field, continuous module operations, or Hausdorff spaces. -/
 lemma IsFredholm.equiv_comp (hT : IsFredholm T) (e : F ≃L[𝕜] G) :
     IsFredholm ((e : F →L[𝕜] G).comp T) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -162,8 +170,8 @@ lemma IsFredholm.equiv_comp (hT : IsFredholm T) (e : F ≃L[𝕜] G) :
 /-- Precomposing a Fredholm operator with a continuous linear equivalence yields a Fredholm
 operator.
 
-Unlike `ContinuousLinearMap.isFredholm_comp_equiv`, this implication does not require a complete
-scalar field, continuous module operations, or Hausdorff spaces. -/
+Unlike {name}`ContinuousLinearMap.isFredholm_comp_equiv`, this implication does not require a
+complete scalar field, continuous module operations, or Hausdorff spaces. -/
 lemma IsFredholm.comp_equiv (hT : IsFredholm T) (e : G ≃L[𝕜] E) :
     IsFredholm (T.comp (e : G →L[𝕜] E)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -182,7 +190,7 @@ lemma IsFredholm.comp_equiv (hT : IsFredholm T) (e : G ≃L[𝕜] E) :
       Submodule.comap_equiv_eq_map_symm]
     exact hT.closedComplemented_ker.map e.symm
 
-/-- Operators conjugate under continuous linear equivalences, `e' ∘ T = S ∘ e`, are
+/-- Operators conjugate under continuous linear equivalences, $`e' \circ T = S \circ e`, are
 simultaneously Fredholm. -/
 lemma isFredholm_iff_of_comp_eq {H : Type*} [AddCommGroup H] [TopologicalSpace H] [Module 𝕜 H]
     {S : G →L[𝕜] H} (e : E ≃L[𝕜] G) (e' : F ≃L[𝕜] H)
@@ -227,8 +235,8 @@ lemma IsFredholm.isInvertible_of_injective_of_index_eq_zero {T : E →L[𝕜] F}
   exact isInvertible_iff_isFredholm_and_bijective.2
     ⟨hT, T.bijective_of_injective_of_index_eq_zero hinj h0⟩
 
-/-- The index of a composition of Fredholm operators is the sum of their indices. This is
-Mathlib's `ContinuousLinearMap.IsFredholm.index_comp`, stated for `ContinuousLinearMap.index`
+/-- The index of a composition of Fredholm operators is the sum of their indices. This is Mathlib's
+{name}`ContinuousLinearMap.IsFredholm.index_comp`, stated for {name}`ContinuousLinearMap.index`
 rather than for the index of the underlying linear maps. -/
 lemma index_comp {S : F →L[𝕜] G} {T : E →L[𝕜] F} (hS : IsFredholm S) (hT : IsFredholm T) :
     (S ∘L T).index = S.index + T.index := by
@@ -238,8 +246,9 @@ namespace FredholmPackage
 
 variable {T : E →L[𝕜] F}
 
-/-- The quasi-inverse `decDom.X₁.subtypeL ∘L equiv.symm ∘L decCodom.proj` of a Fredholm package
-of `T` inverts `T` on its range: `T (pkg.quasiInverse (T x)) = T x`. -/
+/-- The quasi-inverse {lean}`pkg.decDom.X₁.subtypeL ∘L pkg.equiv.symm ∘L pkg.decCodom.proj` of a
+Fredholm package of {lean}`T` inverts {lean}`T` on its range:
+{lean}`T (pkg.quasiInverse (T x)) = T x`. -/
 @[simp]
 theorem apply_quasiInverse_apply (pkg : FredholmPackage T) (x : E) :
     T (pkg.quasiInverse (T x)) = T x := by
@@ -249,8 +258,8 @@ theorem apply_quasiInverse_apply (pkg : FredholmPackage T) (x : E) :
     Submodule.projectionOntoL_apply_left, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- The quasi-inverse of a Fredholm package of `T` is a generalized inverse of `T`:
-`T ∘L pkg.quasiInverse ∘L T = T`. -/
+/-- The quasi-inverse of a Fredholm package of {lean}`T` is a generalized inverse of {lean}`T`:
+{lean}`T ∘L pkg.quasiInverse ∘L T = T`. -/
 @[simp]
 theorem comp_quasiInverse_comp (pkg : FredholmPackage T) : T ∘L pkg.quasiInverse ∘L T = T :=
   ext pkg.apply_quasiInverse_apply
@@ -262,8 +271,9 @@ section RestrictScalars
 variable (𝕜) {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [Module 𝕜 𝕜'] [Module.Finite 𝕜 𝕜']
   [Module 𝕜' E] [IsScalarTower 𝕜 𝕜' E] [Module 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
 
-/-- Restricting scalars along a finite extension `𝕜 → 𝕜'` of nontrivially normed fields preserves
-Fredholmness. In particular the realification of a complex Fredholm operator is Fredholm. -/
+/-- Restricting scalars along a finite extension $`\mathbb{k} \to \mathbb{k}'` of nontrivially
+normed fields preserves Fredholmness. In particular the realification of a complex Fredholm operator
+is Fredholm. -/
 lemma IsFredholm.restrictScalars {T : E →L[𝕜'] F} (hT : IsFredholm T) :
     IsFredholm (T.restrictScalars 𝕜) where
   isStrictMap := by simpa only [coe_restrictScalars'] using hT.isStrictMap
@@ -283,9 +293,9 @@ lemma IsFredholm.restrictScalars {T : E →L[𝕜'] F} (hT : IsFredholm T) :
 
 variable {𝕜} in
 omit [Module.Finite 𝕜 𝕜'] in
-/-- The kernel of a `𝕜'`-linear map `f` whose underlying `𝕜`-linear map is a Fredholm operator
-`A` is finite-dimensional over `𝕜'`. For instance, the complex kernel of a complex-linear map
-whose realification is Fredholm is finite-dimensional. -/
+/-- The kernel of a {lean}`𝕜'`-linear map {lean}`f` whose underlying {lean}`𝕜`-linear map is a
+Fredholm operator {lean}`A` is finite-dimensional over {lean}`𝕜'`. For instance, the complex kernel
+of a complex-linear map whose realification is Fredholm is finite-dimensional. -/
 theorem IsFredholm.finiteDimensional_ker_of_restrictScalars_eq {A : E →L[𝕜] F}
     (hA : A.IsFredholm) {f : E →ₗ[𝕜'] F} (hf : f.restrictScalars 𝕜 = A) :
     FiniteDimensional 𝕜' (LinearMap.ker f) := by
@@ -299,9 +309,9 @@ theorem IsFredholm.finiteDimensional_ker_of_restrictScalars_eq {A : E →L[𝕜]
 
 variable {𝕜} in
 omit [Module.Finite 𝕜 𝕜'] in
-/-- The cokernel of a `𝕜'`-linear map `f` whose underlying `𝕜`-linear map is a Fredholm operator
-`A` is finite-dimensional over `𝕜'`. For instance, the complex cokernel of a complex-linear map
-whose realification is Fredholm is finite-dimensional. -/
+/-- The cokernel of a {lean}`𝕜'`-linear map {lean}`f` whose underlying {lean}`𝕜`-linear map is a
+Fredholm operator {lean}`A` is finite-dimensional over {lean}`𝕜'`. For instance, the complex
+cokernel of a complex-linear map whose realification is Fredholm is finite-dimensional. -/
 theorem IsFredholm.finiteDimensional_quotient_range_of_restrictScalars_eq {A : E →L[𝕜] F}
     (hA : A.IsFredholm) {f : E →ₗ[𝕜'] F} (hf : f.restrictScalars 𝕜 = A) :
     FiniteDimensional 𝕜' (F ⧸ LinearMap.range f) := by

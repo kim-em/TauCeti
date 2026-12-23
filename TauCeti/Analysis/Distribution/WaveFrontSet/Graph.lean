@@ -16,12 +16,12 @@ set_option doc.verso true
 /-!
 # The wave front set of a measure on a smooth graph
 
-Let $`V` be a subspace of a finite-dimensional real inner product space $`E` and $`f : V \to V^\perp` a
-smooth map. Its graph $`S = \{v + f(v) \mid v \in V\}` is a smooth submanifold of $`E`, and every immersed
-submanifold is locally of this form over its tangent space
+Let $`V` be a subspace of a finite-dimensional real inner product space $`E` and
+$`f : V \to V^\perp` a smooth map. Its graph $`S = \{v + f(v) \mid v \in V\}` is a smooth
+submanifold of $`E`, and every immersed submanifold is locally of this form over its tangent space
 ({name (scope := "TauCeti.Analysis.Calculus.TangentGraphChart")}`ContDiffOn.exists_openPartialHomeomorph_starProjection`).
-Pushing Lebesgue measure of $`V` forward along the parametrization $`g(v) = v + f(v)` gives a measure
-carried by $`S` with a smooth positive density with respect to its surface measure; as a
+Pushing Lebesgue measure of $`V` forward along the parametrization $`g(v) = v + f(v)` gives a
+measure carried by $`S` with a smooth positive density with respect to its surface measure; as a
 distribution on an open set $`\Omega` it is
 
 $`\varphi \mapsto \int_V \varphi(v + f(v))\,dv`.
@@ -31,8 +31,8 @@ This file proves that its wave front set is the conormal bundle of $`S`
 
 $`\operatorname{WF} = \{(v + f(v), \xi) \mid v + f(v) \in \Omega,\ \xi \ne 0,\ \langle \xi, u + Df(v)(u)\rangle = 0 \text{ for all } u \in V\}`,
 
-the nonzero covectors annihilating the tangent space $`\{u + Df(v)(u) \mid u \in V\}` of $`S` at $`v + f(v)`.
-For $`f = 0` this is the conormal set of the subspace $`V`
+the nonzero covectors annihilating the tangent space $`\{u + Df(v)(u) \mid u \in V\}` of $`S` at
+$`v + f(v)`. For $`f = 0` this is the conormal set of the subspace $`V`
 ({name}`Distribution.waveFrontSet_ofFun_one_map_subtype`). A smooth multiple of the measure by a
 function which vanishes nowhere on $`S \cap \Omega`, such as the density of the surface measure, has
 the same wave front set ({forward}`Distribution.waveFrontSet_smulLeftCLM_ofFun_one_map_graph`).
@@ -40,16 +40,16 @@ the same wave front set ({forward}`Distribution.waveFrontSet_smulLeftCLM_ofFun_o
 ## The argument
 
 The shear $`\Phi(x) = x + f(P(x))`, where $`P` is the orthogonal projection onto $`V`, is a smooth
-diffeomorphism of $`E` with inverse $`\Psi(x) = x - f(P(x))`, since $`P` vanishes on the values of $`f`:
-$`\Psi` is the graph chart {name}`ContinuousLinearMap.projectionGraphChart` of $`P`. It maps $`V`
-onto $`S`, and its Jacobian determinant is $`1`: its derivative is $`1 + X \circ P` with $`X` taking
-values in $`V^\perp`, so $`\det (1 + X \circ P) = \det (1 + P \circ X) = 1` by the Weinstein–Aronszajn
-identity ({name}`ContinuousLinearMap.det_fderiv_projectionGraphChart_symm`). Hence the measure on
-$`S` is the pullback $`\Psi^*` of the surface measure of $`V`
+diffeomorphism of $`E` with inverse $`\Psi(x) = x - f(P(x))`, since $`P` vanishes on the values of
+$`f`: $`\Psi` is the graph chart {name}`ContinuousLinearMap.projectionGraphChart` of $`P`. It maps
+$`V` onto $`S`, and its Jacobian determinant is $`1`: its derivative is $`1 + X \circ P` with $`X`
+taking values in $`V^\perp`, so $`\det (1 + X \circ P) = \det (1 + P \circ X) = 1` by the
+Weinstein–Aronszajn identity ({name}`ContinuousLinearMap.det_fderiv_projectionGraphChart_symm`).
+Hence the measure on $`S` is the pullback $`\Psi^*` of the surface measure of $`V`
 ({name}`Distribution.compCLMOfOpenPartialHomeomorph`), and the invariance of the wave front set
 under changes of variables ({name}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`)
-carries the conormal set of $`V` to that of $`S`: the covectors $`\xi` over $`v + f(v)` are those with
-$`D\Phi(v)^T \xi \in V^\perp`.
+carries the conormal set of $`V` to that of $`S`: the covectors $`\xi` over $`v + f(v)` are those
+with $`D\Phi(v)^T \xi \in V^\perp`.
 
 ## Main results
 
@@ -79,8 +79,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The shear straightening the graph -/
 
-/-- The displacement $`x \mapsto f(P(x))` of the shear along the graph of {lean}`f`, where $`P` is the
-orthogonal projection onto {lean}`V`. -/
+/-- The displacement $`x \mapsto f(P(x))` of the shear along the graph of {lean}`f`, where $`P` is
+the orthogonal projection onto {lean}`V`. -/
 private def shearDisp (f : V → Vᗮ) (x : E) : E :=
   (f (V.orthogonalProjectionOnto x) : E)
 
@@ -109,8 +109,8 @@ private theorem hasFDerivAt_shearDisp (hf : ContDiff ℝ ∞ f) (x : E) :
   (Vᗮ.subtypeL.hasFDerivAt.comp _ ((hf.differentiable (by simp)) _).hasFDerivAt).comp x
     V.orthogonalProjectionOnto.hasFDerivAt
 
-/-- The graph chart $`x \mapsto x - f(P(x))` of {lean}`E`, with inverse the shear $`x \mapsto x + f(P(x))`. It
-maps the graph of {lean}`f` onto {lean}`V`. -/
+/-- The graph chart $`x \mapsto x - f(P(x))` of {lean}`E`, with inverse the shear
+$`x \mapsto x + f(P(x))`. It maps the graph of {lean}`f` onto {lean}`V`. -/
 private def straighten (hf : ContDiff ℝ ∞ f) : OpenPartialHomeomorph E E :=
   V.starProjection.projectionGraphChart (shearDisp f) isOpen_univ
     (contDiff_shearDisp hf).continuous.continuousOn fun x _ ↦ starProjection_shearDisp x
@@ -156,8 +156,8 @@ private theorem det_fderiv_straighten_symm (hf : ContDiff ℝ ∞ f) (x : E) :
 
 /-! ### The measure on the graph as a pullback -/
 
-/-- The measure on the graph of {lean}`f`, $`\varphi \mapsto \int_V \varphi(v + f(v))\,dv`, is the pullback along the
-straightening $`x \mapsto x - f(P(x))` of the surface measure of {lean}`V`. -/
+/-- The measure on the graph of {lean}`f`, $`\varphi \mapsto \int_V \varphi(v + f(v))\,dv`, is the
+pullback along the straightening $`x \mapsto x - f(P(x))` of the surface measure of {lean}`V`. -/
 private theorem ofFun_one_map_graph_eq_compCLMOfOpenPartialHomeomorph [MeasurableSpace E]
     [BorelSpace E] (hf : ContDiff ℝ ∞ f) (Ω : Opens E) :
     ofFun Ω (1 : E → ℂ) (volume.map fun v : V ↦ (v : E) + f v) ⊤ =
@@ -202,8 +202,8 @@ private theorem straighten_mem_iff (hf : ContDiff ℝ ∞ f) (x : E) :
   · rwa [shearDisp_coe]
 
 /-- At a point {lean}`v` of {lean}`V`, the transposed derivative of the shear maps {lean}`ξ` into
-{lean}`Vᗮ` exactly when {lean}`ξ` annihilates the tangent vectors $`u + Df(v)(u)`, $`u \in V`, of the
-graph. -/
+{lean}`Vᗮ` exactly when {lean}`ξ` annihilates the tangent vectors $`u + Df(v)(u)`, $`u \in V`, of
+the graph. -/
 private theorem adjoint_fderiv_straighten_symm_mem_orthogonal_iff (hf : ContDiff ℝ ∞ f) (v : V)
     (ξ : E) : ((fderiv ℝ (straighten hf).symm (v : E))†) ξ ∈ Vᗮ ↔
       ∀ u : V, ⟪ξ, (u : E) + fderiv ℝ f v u⟫ = 0 := by

@@ -12,6 +12,8 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso true
+
 /-!
 # Fourier transform of the Haar correlation
 
@@ -19,11 +21,11 @@ The Fourier transform of the Haar step is a phase times the product of a sine an
 Correlating a generator with the Haar step multiplies its Fourier transform by the conjugate
 of this expression. In particular, the even correlation of the Haar step with itself has a
 nonnegative Fourier transform. On the reference frequency band its reciprocal is bounded
-by `π² / 4`. This allows the Haar convolution to be inverted on a dyadic frequency band.
+by $`\pi^2 / 4`. This allows the Haar convolution to be inverted on a dyadic frequency band.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §§5.1 and 5.3.
 -/
 
@@ -47,8 +49,9 @@ theorem fourier_shiftCorrelation {k : ℝ → F} (hk : Integrable k) (ξ : ℝ) 
     Real.fourier_convolution_eq integrable_haarStep.comp_neg hk, Real.conj_fourier_apply]
   simp only [Complex.conj_ofReal]
 
-/-- The Haar step has Fourier transform `i exp(-π i ξ) sin(π ξ/2) sinc(π ξ/2)`.
-The sinc form includes frequency zero. -/
+/-- The Haar step has Fourier transform
+$`i \exp(-\pi i \xi) \sin(\pi \xi/2) \operatorname{sinc}(\pi \xi/2)`. The sinc form includes
+frequency zero. -/
 theorem fourier_haarStep (ξ : ℝ) :
     𝓕 (fun u ↦ (haarStep u : ℂ)) ξ =
       Complex.I * Complex.exp (-(Real.pi * ξ : ℝ) * Complex.I) *
@@ -123,8 +126,8 @@ theorem fourier_shiftCorrelation_haarStep (ξ : ℝ) :
           ring
     _ = _ := by rw [hphase]; simp
 
-/-- The Fourier transform of the even Haar correlation is bounded below by `4 / π²`
-on the reference band `[1/2, 1]`. In particular it has no zeros there. -/
+/-- The Fourier transform of the even Haar correlation is bounded below by $`4 / \pi^2`
+on the reference band $`[1/2, 1]`. In particular it has no zeros there. -/
 theorem le_norm_fourier_shiftCorrelation_haarStep {ξ : ℝ} (hξ : ξ ∈ Icc (1 / 2) 1) :
     4 / Real.pi ^ 2 ≤
       ‖𝓕 (fun t ↦ ((shiftCorrelation (E := ℝ) haarStep t : ℝ) : ℂ)) ξ‖ := by
@@ -152,7 +155,7 @@ theorem le_norm_fourier_shiftCorrelation_haarStep {ξ : ℝ} (hξ : ξ ∈ Icc (
   nlinarith
 
 /-- The reciprocal of the even Haar correlation's Fourier transform has modulus at most
-`π² / 4` on `[1/2, 1]`. -/
+$`\pi^2 / 4` on $`[1/2, 1]`. -/
 theorem norm_inv_fourier_shiftCorrelation_haarStep_le {ξ : ℝ}
     (hξ : ξ ∈ Icc (1 / 2) 1) :
     ‖(𝓕 (fun t ↦ ((shiftCorrelation (E := ℝ) haarStep t : ℝ) : ℂ)) ξ)⁻¹‖ ≤

@@ -9,61 +9,69 @@ public import Mathlib.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.MeasureTheory.Function.AEEqOfIntegral.Continuous
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Fourier coefficients and Fourier coefficients of products on the circle
 
-Mathlib's `fourierCoeff f n = ∫ t, e_{-n}(t) • f t` is defined for every function `f` on
-`AddCircle T`, and Parseval's theorem shows that an `L²` function is determined by its Fourier
-coefficients. This file proves the corresponding statements for integrable functions and for
-products of two square-integrable functions, which in general are only integrable.
+Mathlib's $`\operatorname{fourierCoeff}(f, n) = \int_t e_{-n}(t) \cdot f(t)` is defined for every
+function $`f` on $`\operatorname{AddCircle}(T)`, and Parseval's theorem shows that an $`L^2`
+function is determined by its Fourier coefficients. This file proves the corresponding statements
+for integrable functions and for products of two square-integrable functions, which in general are
+only integrable.
 
-*Uniqueness.* An integrable function, with values in any complete normed complex space, whose
-Fourier coefficients all vanish is zero almost everywhere. Integration against `f` is a continuous
-linear functional on `C(AddCircle T, ℂ)` of norm at most `‖f‖₁`; it vanishes on the monomials by
-hypothesis, hence on the uniformly dense span of trigonometric polynomials and on every continuous
-function. An integrable function orthogonal to all bounded continuous functions vanishes almost
-everywhere (`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero`). Lifting a
-function from a period interval to the circle gives the same statement for Mathlib's Fourier
-coefficients `fourierCoeffOn` on an interval `[a, b]`.
+_Uniqueness._ An integrable function, with values in any complete normed complex space, whose
+Fourier coefficients all vanish is zero almost everywhere. Integration against $`f` is a continuous
+linear functional on $`C(\operatorname{AddCircle}(T), \mathbb{C})` of norm at most $`\|f\|_1`; it
+vanishes on the monomials by hypothesis, hence on the uniformly dense span of trigonometric
+polynomials and on every continuous function. An integrable function orthogonal to all bounded
+continuous functions vanishes almost everywhere
+({name}`MeasureTheory.Integrable.ae_eq_zero_of_forall_integral_smul_eq_zero`). Lifting a function
+from a period interval to the circle gives the same statement for Mathlib's Fourier coefficients
+{name}`AddCircle.fourierCoeffOn` on an interval $`[a, b]`.
 
-*Products.* If `f` and `g` are square integrable, then `f * g` is integrable (Mathlib's
-`MeasureTheory.MemLp.integrable_mul`) and its Fourier coefficients are the convolution of those of
-`f` and `g`: `(f g)^(n) = ∑ₘ f̂(m) ĝ(n - m)`, the series converging
-unconditionally. This is Parseval's
-identity `⟪u, v⟫ = ∑ₘ conj(û(m)) v̂(m)` for `u = conj f` and `v = e_{-n} g`. Consequently, if the
-Fourier coefficients of `f` and `g` vanish below `a` and `b` respectively, then those of `f * g`
-vanish below `a + b`, and similarly above.
+_Products._ If $`f` and $`g` are square integrable, then $`f \cdot g` is integrable (Mathlib's
+{name}`MeasureTheory.MemLp.integrable_mul`) and its Fourier coefficients are the convolution of
+those of $`f` and $`g`: $`\widehat{fg}(n) = \sum_m \hat{f}(m) \hat{g}(n - m)`, the series converging
+unconditionally. This is Parseval's identity
+$`\langle u, v\rangle = \sum_m \overline{\hat{u}(m)} \hat{v}(m)` for $`u = \operatorname{conj}(f)`
+and $`v = e_{-n} g`. Consequently, if the Fourier coefficients of $`f` and $`g` vanish below $`a`
+and $`b` respectively, then those of $`f \cdot g` vanish below $`a + b`, and similarly above.
 
-Together these compute products in the boundary Hardy theory: for instance, if `f` has only
-negative and `g` only nonpositive Fourier modes, then all modes of `f * g` are negative, and a
+Together these compute products in the boundary Hardy theory: for instance, if $`f` has only
+negative and $`g` only nonpositive Fourier modes, then all modes of $`f \cdot g` are negative, and a
 product of square-integrable functions with no Fourier modes at all is zero almost everywhere.
 This is the Fourier-analytic input to Coburn's theorem that a nonzero Toeplitz operator or its
 adjoint is injective.
 
 ## Main results
 
-* `MeasureTheory.Integrable.ae_eq_zero_of_forall_fourierCoeff_eq_zero`: an integrable function on
-  the circle with vanishing Fourier coefficients is zero almost everywhere;
-* `MeasureTheory.Integrable.ae_eq_of_forall_fourierCoeff_eq`: integrable functions with the same
-  Fourier coefficients agree almost everywhere;
-* `MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`: a function integrable
-  on `(a, b]` with vanishing Fourier coefficients on `[a, b]` is zero almost everywhere there;
-* `MeasureTheory.IntegrableOn.integral_re_inner_continuousMap_eq_zero_of_dense`: a function on
-  `[0, T]` orthogonal to a dense set of continuous loops of period `T` is orthogonal to all of them;
-* `MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_integral_re_inner_continuousMap_eq_zero`: a
-  function on `[0, T]` whose pairing with every continuous loop of period `T` vanishes is zero
+* {forward}`MeasureTheory.Integrable.ae_eq_zero_of_forall_fourierCoeff_eq_zero`: an integrable
+  function on the circle with vanishing Fourier coefficients is zero almost everywhere;
+* {forward}`MeasureTheory.Integrable.ae_eq_of_forall_fourierCoeff_eq`: integrable functions with the
+  same Fourier coefficients agree almost everywhere;
+* {forward}`MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero`: a function
+  integrable on $`(a, b]` with vanishing Fourier coefficients on $`[a, b]` is zero almost everywhere
+  there;
+* {forward}`MeasureTheory.IntegrableOn.integral_re_inner_continuousMap_eq_zero_of_dense`: a function
+  on $`[0, T]` orthogonal to a dense set of continuous loops of period $`T` is orthogonal to all of
+  them;
+* {forward}`MeasureTheory.IntegrableOn.ae_eq_zero_of_forall_integral_re_inner_continuousMap_eq_zero`:
+  a function on $`[0, T]` whose pairing with every continuous loop of period $`T` vanishes is zero
   almost everywhere;
-* `MeasureTheory.MemLp.hasSum_fourierCoeff_mul`: for square-integrable `f` and `g`,
-  `(f g)^(n) = ∑ₘ f̂(m) ĝ(n - m)`;
-* `MeasureTheory.MemLp.fourierCoeff_mul_eq_zero_of_lt_add` and
-  `MeasureTheory.MemLp.fourierCoeff_mul_eq_zero_of_add_lt`: one-sided spectral support of a product.
+* {forward}`MeasureTheory.MemLp.hasSum_fourierCoeff_mul`: for square-integrable $`f` and $`g`,
+  $`\widehat{fg}(n) = \sum_m \hat{f}(m) \hat{g}(n - m)`;
+* {forward}`MeasureTheory.MemLp.fourierCoeff_mul_eq_zero_of_lt_add` and
+  {forward}`MeasureTheory.MemLp.fourierCoeff_mul_eq_zero_of_add_lt`: one-sided spectral support of a
+  product.
 
 ## References
 
-* Y. Katznelson, *An Introduction to Harmonic Analysis*, third edition, Cambridge University Press
+* Y. Katznelson, _An Introduction to Harmonic Analysis_, third edition, Cambridge University Press
   (2004), Chapter I, §§1–2 (Fourier coefficients of products, and uniqueness).
-* E. Park, *Toeplitz operators*, for the use of these facts in Coburn's theorem.
+* E. Park, _Toeplitz operators_, for the use of these facts in Coburn's theorem.
 -/
 
 public section
@@ -80,7 +88,7 @@ section Uniqueness
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   {f g : AddCircle T → E}
 
-/-- **Uniqueness of Fourier coefficients for integrable functions.** An integrable function on the
+/-- *Uniqueness of Fourier coefficients for integrable functions.* An integrable function on the
 circle whose Fourier coefficients all vanish is zero almost everywhere. -/
 theorem Integrable.ae_eq_zero_of_forall_fourierCoeff_eq_zero (hf : Integrable f haarAddCircle)
     (h : ∀ n, AddCircle.fourierCoeff f n = 0) : f =ᵐ[haarAddCircle] 0 :=
@@ -103,8 +111,8 @@ theorem Integrable.ae_eq_of_forall_fourierCoeff_eq (hf : Integrable f haarAddCir
   filter_upwards [hfg] with t ht
   simpa [sub_eq_zero] using ht
 
-/-- **Uniqueness of Fourier coefficients on an interval.** A function integrable on `(a, b]` whose
-Fourier coefficients on `[a, b]` all vanish is zero almost everywhere on `(a, b]`. -/
+/-- *Uniqueness of Fourier coefficients on an interval.* A function integrable on $`(a, b]` whose
+Fourier coefficients on $`[a, b]` all vanish is zero almost everywhere on $`(a, b]`. -/
 theorem IntegrableOn.ae_eq_zero_of_forall_fourierCoeffOn_eq_zero {a b : ℝ} (hab : a < b)
     {f : ℝ → E} (hf : IntegrableOn f (Ioc a b)) (h : ∀ n : ℤ,
         AddCircle.fourierCoeffOn hab f n = 0) :
@@ -137,9 +145,9 @@ would resolve to the lemma `MeasureTheory.MemLp.haarAddCircle`. -/
 
 variable {f g : AddCircle T → ℂ}
 
-/-- **Fourier coefficients of a product.** If `f` and `g` are square integrable on the circle,
-then the Fourier coefficients of `f * g` are the convolution of those of `f` and `g`:
-`(f g)^(n) = ∑ₘ f̂(m) ĝ(n - m)`. -/
+/-- *Fourier coefficients of a product.* If {lean}`f` and {lean}`g` are square integrable on the
+circle, then the Fourier coefficients of $`f \cdot g` are the convolution of those of {lean}`f` and
+{lean}`g`: $`\widehat{fg}(n) = \sum_m \hat{f}(m) \hat{g}(n - m)`. -/
 theorem MemLp.hasSum_fourierCoeff_mul (hf : MemLp f 2 AddCircle.haarAddCircle)
     (hg : MemLp g 2 AddCircle.haarAddCircle) (n : ℤ) :
     HasSum (fun m ↦ AddCircle.fourierCoeff f m * AddCircle.fourierCoeff g (n - m))
@@ -177,8 +185,8 @@ theorem MemLp.hasSum_fourierCoeff_mul (hf : MemLp f 2 AddCircle.haarAddCircle)
   convert hsum using 2 with m
   simp [sub_neg_eq_add, add_comm]
 
-/-- If the Fourier coefficients of the square-integrable functions `f` and `g` vanish below `a` and
-`b` respectively, then those of `f * g` vanish below `a + b`. -/
+/-- If the Fourier coefficients of the square-integrable functions {lean}`f` and {lean}`g` vanish
+below {lean}`a` and {lean}`b` respectively, then those of $`f \cdot g` vanish below $`a + b`. -/
 theorem MemLp.fourierCoeff_mul_eq_zero_of_lt_add (hf : MemLp f 2 AddCircle.haarAddCircle)
     (hg : MemLp g 2 AddCircle.haarAddCircle) {a b n : ℤ} (hfa : ∀ m < a,
         AddCircle.fourierCoeff f m = 0)
@@ -194,8 +202,8 @@ theorem MemLp.fourierCoeff_mul_eq_zero_of_lt_add (hf : MemLp f 2 AddCircle.haarA
   rw [hzero] at hsum
   exact hsum.unique hasSum_zero
 
-/-- If the Fourier coefficients of the square-integrable functions `f` and `g` vanish above `a` and
-`b` respectively, then those of `f * g` vanish above `a + b`. -/
+/-- If the Fourier coefficients of the square-integrable functions {lean}`f` and {lean}`g` vanish
+above {lean}`a` and {lean}`b` respectively, then those of $`f \cdot g` vanish above $`a + b`. -/
 theorem MemLp.fourierCoeff_mul_eq_zero_of_add_lt (hf : MemLp f 2 AddCircle.haarAddCircle)
     (hg : MemLp g 2 AddCircle.haarAddCircle) {a b n : ℤ} (hfa : ∀ m,
         a < m → AddCircle.fourierCoeff f m = 0)
@@ -222,10 +230,10 @@ open Set Complex
 
 variable {T : ℝ} [hT : Fact (0 < T)] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **Orthogonality to a dense set of loops.** A function on `[0, T]`, integrable there, whose
-pairing `∫_{[0, T]} Re ⟪ψ, f⟫` vanishes for every loop `ψ` in a dense set of continuous loops of
-period `T`, has vanishing pairing with every continuous loop, since the pairing is continuous in
-the loop for the sup norm. -/
+/-- *Orthogonality to a dense set of loops.* A function on $`[0, T]`, integrable there, whose
+pairing $`\int_{[0, T]} \operatorname{Re} \langle \psi, f\rangle` vanishes for every loop {lean}`ψ`
+in a dense set of continuous loops of period {lean}`T`, has vanishing pairing with every continuous
+loop, since the pairing is continuous in the loop for the sup norm. -/
 theorem IntegrableOn.integral_re_inner_continuousMap_eq_zero_of_dense {f : ℝ → F}
     (hf : IntegrableOn f (Icc 0 T))
     {D : Set C(AddCircle T, F)} (hD : Dense D)
@@ -249,10 +257,11 @@ theorem IntegrableOn.integral_re_inner_continuousMap_eq_zero_of_dense {f : ℝ �
       exact norm_integral_le_of_norm_le (hf.norm.const_mul _) (ae_of_all _ (hle χ))
   exact congrFun (hΛ.ext_on hD continuous_const h) ψ
 
-/-- **A function orthogonal to all continuous loops vanishes.** A function on `[0, T]`, integrable
-there, whose pairing `∫_{[0, T]} Re ⟪ψ, f⟫` with every continuous loop `ψ` of period `T` vanishes,
-is zero almost everywhere on `[0, T]`: testing against the loops `g(t) v` with `g` supported in
-`(0, T)` shows that `Re ⟪v, f⟫` vanishes almost everywhere for every vector `v`. -/
+/-- *A function orthogonal to all continuous loops vanishes.* A function on $`[0, T]`, integrable
+there, whose pairing $`\int_{[0, T]} \operatorname{Re} \langle \psi, f\rangle` with every continuous
+loop $`\psi` of period {lean}`T` vanishes, is zero almost everywhere on $`[0, T]`: testing against
+the loops $`g(t) v` with $`g` supported in $`(0, T)` shows that
+$`\operatorname{Re} \langle v, f\rangle` vanishes almost everywhere for every vector $`v`. -/
 theorem IntegrableOn.ae_eq_zero_of_forall_integral_re_inner_continuousMap_eq_zero
     [SecondCountableTopology F] {f : ℝ → F}
     (hf : IntegrableOn f (Icc 0 T))

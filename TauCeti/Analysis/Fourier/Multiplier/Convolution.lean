@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.Fourier.Multiplier.Measure
 public import TauCeti.MeasureTheory.Function.Lp.Convolution.ComplexMeasure
 
+set_option doc.verso true
+
 /-!
 # Realizing Fourier–Stieltjes multipliers by convolution
 
-Convolution by a finite complex measure realizes its Fourier–Stieltjes multiplier on every
-Bochner Lᵖ space with `1 ≤ p < ∞`. Density of the inverse Fourier core identifies every bounded
-realization with this convolution operator. Thus the pointwise integral formula holds for all
-Lᵖ inputs, and at exponent one the operator norm is exactly total variation on every nonzero
-complex Banach fibre.
+Convolution by a finite complex measure realizes its Fourier–Stieltjes multiplier on every Bochner
+Lᵖ space with $`1 \le p < \infty`. Density of the inverse Fourier core identifies every bounded
+realization with this convolution operator. Thus the pointwise integral formula holds for all Lᵖ
+inputs, and at exponent one the operator norm is exactly total variation on every nonzero complex
+Banach fibre.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 

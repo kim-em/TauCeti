@@ -12,41 +12,48 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.PSeries.Shifted
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The aliasing formula
 
-Let `f : ℝ → ℂ` be continuous, and suppose that `f` and its Fourier transform
-`𝓕 f ξ = ∫ 𝐞 (-(x ξ)) f x dx` are both `O(|x| ^ (-b))` at infinity for some `b > 1`. Sampling `f`
-with step `T > 0` gives the sequence `f (n T)`, `n ∈ ℤ`, and the **aliasing formula**
+Let $`f : \mathbb{R} \to \mathbb{C}` be continuous, and suppose that $`f` and its Fourier transform
+$`\mathcal{F} f(\xi) = \int \mathbf{e}(-(x \xi)) f(x) \, dx` are both $`O(|x|^{-b})` at infinity for
+some $`b > 1`. Sampling $`f` with step $`T > 0` gives the sequence $`f(n T)`, $`n \in \mathbb{Z}`,
+and the *aliasing formula*
 
-`∑_{k ∈ ℤ} 𝓕 f (ξ + k / T) = T ∑_{n ∈ ℤ} 𝐞 (-(n T ξ)) f (n T)`
+$`\sum_{k \in \mathbb{Z}} \mathcal{F} f(\xi + k / T) = T \sum_{n \in \mathbb{Z}} \mathbf{e}(-(n T \xi)) f(n T)`
 
-says that `T` times the Fourier series of the samples is the periodization of the spectrum with
-period `1 / T`, both series converging absolutely (for the samples this is
-`TauCeti.summable_norm_comp_add_int_mul`). In particular, if `𝓕 f` vanishes outside
-`[-B, B]`, the left side is `𝓕 f ξ` whenever `|ξ| < 1 / T - B`, a range containing `(-B, B)` when
-`2 B T ≤ 1`, so that the samples determine the spectrum; for `2 B T > 1` the shifted copies
-`𝓕 f (· + k / T)` may overlap and the samples only see their sum. The statements below allow any
-nonzero real `T` (the identity of sums any real `T`), with the factor `|T|` in place of `T`.
+says that $`T` times the Fourier series of the samples is the periodization of the spectrum with
+period $`1 / T`, both series converging absolutely (for the samples this is
+{name}`TauCeti.summable_norm_comp_add_int_mul`). In particular, if $`\mathcal{F} f` vanishes outside
+$`[-B, B]`, the left side is $`\mathcal{F} f \xi` whenever $`|\xi| < 1 / T - B`, a range containing
+$`(-B, B)` when $`2 B T \le 1`, so that the samples determine the spectrum; for $`2 B T > 1` the
+shifted copies $`\mathcal{F} f (\cdot + k / T)` may overlap and the samples only see their sum. The
+statements below allow any nonzero real $`T` (the identity of sums any real $`T`), with the factor
+$`|T|` in place of $`T`.
 
-The formula is Poisson summation (`Real.tsum_eq_tsum_fourier_of_rpow_decay`) applied to the
-dilated spectrum `u ↦ 𝓕 f (u / T)`, whose Fourier transform is `u ↦ |T| f (-T u)` by the dilation
-law `TauCeti.fourier_comp_smul` and Fourier inversion `Continuous.fourierInv_fourier_eq`. For
-Schwartz functions the same identity follows from
-`SchwartzMap.tsum_apply_int_mul_add_eq_tsum_fourier` applied to `𝓕 f`; the decay hypotheses here
-also admit functions that are not Schwartz functions, such as `x ↦ Real.sinc (π x) ^ 2`, whose
-transform is the triangle `ξ ↦ max 0 (1 - |ξ|)`.
+The formula is Poisson summation ({name}`Real.tsum_eq_tsum_fourier_of_rpow_decay`) applied to the
+dilated spectrum $`u \mapsto \mathcal{F} f (u / T)`, whose Fourier transform is
+$`u \mapsto |T| f(-T u)` by the dilation law {name}`TauCeti.fourier_comp_smul` and Fourier inversion
+{name}`Continuous.fourierInv_fourier_eq`. For Schwartz functions the same identity follows from
+{name (scope := "TauCeti.Analysis.Fourier.Poisson.Periodic")}`SchwartzMap.tsum_apply_int_mul_add_eq_tsum_fourier`
+applied to $`\mathcal{F} f`; the decay hypotheses here also admit functions that are not Schwartz
+functions, such as $`x \mapsto \operatorname{sinc}(\pi x)^2`, whose transform is the triangle
+$`\xi \mapsto \max 0 (1 - |\xi|)`.
 
 ## Main results
 
-* `Continuous.hasSum_fourier_add_div`, `Continuous.tsum_fourier_add_div_eq`: the aliasing formula.
+* {forward}`Continuous.hasSum_fourier_add_div`, {forward}`Continuous.tsum_fourier_add_div_eq`: the
+  aliasing formula.
 
 ## References
 
-* M. Vetterli, J. Kovačević and V. K. Goyal, *Foundations of Signal Processing*, Cambridge
+* M. Vetterli, J. Kovačević and V. K. Goyal, _Foundations of Signal Processing_, Cambridge
   University Press, 2014, equations (5.72) to (5.74), pp. 455–456.
-* M. Unser, *Sampling — 50 years after Shannon*, Proceedings of the IEEE 88 (2000), 569–587,
+* M. Unser, _Sampling — 50 years after Shannon_, Proceedings of the IEEE 88 (2000), 569–587,
   Appendix A, equations (A.6) and (A.7), p. 583.
 -/
 
@@ -59,10 +66,11 @@ namespace Continuous
 
 open Real
 
-/-- **The aliasing formula**: if `f : ℝ → ℂ` is continuous and `f` and `𝓕 f` are both
-`O(|x| ^ (-b))` at infinity for some `1 < b`, then for every nonzero sampling step `T` and every
-frequency `ξ`, the periodization `∑ₖ 𝓕 f (ξ + k / T)` of the spectrum is summable, with sum `|T|`
-times the Fourier series `∑ₙ 𝐞 (-(n T ξ)) f (n T)` of the samples. -/
+/-- *The aliasing formula*: if $`f : \mathbb{R} \to \mathbb{C}` is continuous and {lean}`f` and
+{lean}`𝓕 f` are both $`O(|x|^{-b})` at infinity for some $`1 < b`, then for every nonzero sampling
+step {lean}`T` and every frequency {lean}`ξ`, the periodization $`\sum_k \mathcal{F} f(\xi + k / T)`
+of the spectrum is summable, with sum $`|T|` times the Fourier series
+$`\sum_n \mathbf{e}(-(n T \xi)) f(n T)` of the samples. -/
 theorem hasSum_fourier_add_div {f : ℝ → ℂ} (hc : Continuous f) {b : ℝ} (hb : 1 < b)
     (hf : f =O[cocompact ℝ] (|·| ^ (-b))) (hFf : 𝓕 f =O[cocompact ℝ] (|·| ^ (-b)))
     {T : ℝ} (hT : T ≠ 0) (ξ : ℝ) :
@@ -117,10 +125,11 @@ theorem hasSum_fourier_add_div {f : ℝ → ℂ} (hc : Continuous f) {b : ℝ} (
         simp only [hF]
         rw [show T⁻¹ * (T * ξ + k) = ξ + k / T by field_simp]
 
-/-- **The aliasing formula**, as an identity of sums: under the decay hypotheses of
-`Continuous.hasSum_fourier_add_div`, `∑ₖ 𝓕 f (ξ + k / T) = |T| ∑ₙ 𝐞 (-(n T ξ)) f (n T)` for
-every real `T`. For a sampling step `T > 0` the factor `|T|` is `T`; for `T = 0` both sides are
-`0`, the left one as the sum of a constant family over `ℤ`. -/
+/-- *The aliasing formula*, as an identity of sums: under the decay hypotheses of
+{name}`Continuous.hasSum_fourier_add_div`,
+$`\sum_k \mathcal{F} f(\xi + k / T) = |T| \sum_n \mathbf{e}(-(n T \xi)) f(n T)` for every real
+{lean}`T`. For a sampling step $`T > 0` the factor $`|T|` is {lean}`T`; for $`T = 0` both sides are
+$`0`, the left one as the sum of a constant family over $`\mathbb{Z}`. -/
 theorem tsum_fourier_add_div_eq {f : ℝ → ℂ} (hc : Continuous f) {b : ℝ} (hb : 1 < b)
     (hf : f =O[cocompact ℝ] (|·| ^ (-b))) (hFf : 𝓕 f =O[cocompact ℝ] (|·| ^ (-b))) (T ξ : ℝ) :
     ∑' k : ℤ, 𝓕 f (ξ + k / T) = ((|T| : ℝ) : ℂ) * ∑' n : ℤ, 𝐞 (-(n * T * ξ)) • f (n * T) := by

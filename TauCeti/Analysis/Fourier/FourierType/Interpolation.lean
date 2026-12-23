@@ -13,26 +13,29 @@ import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.Lp.BochnerDual
 import TauCeti.MeasureTheory.Function.Lp.Operator.Extension
 import TauCeti.MeasureTheory.Function.SimpleFunc.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowering the Fourier type exponent
 
-Interpolating a Fourier bound with the universal `L¹ → L∞` bound lowers the source
-exponent. `TauCeti.FourierBound.interpolate_one` gives the bound `A ^ θ` for an interpolation
-parameter `0 < θ < 1`. `TauCeti.FourierBound.of_le` restates it as the bound `A ^ (p' / a')`
-for `1 ≤ a ≤ p` and also covers the two endpoints `a = 1` and `a = p`.
+Interpolating a Fourier bound with the universal $`L^1 \to L^\infty` bound lowers the source
+exponent. {forward}`TauCeti.FourierBound.interpolate_one` gives the bound $`A^{\theta}` for an
+interpolation parameter $`0 < \theta < 1`. {forward}`TauCeti.FourierBound.of_le` restates it as the
+bound $`A^{p' / a'}` for $`1 \le a \le p` and also covers the two endpoints $`a = 1` and $`a = p`.
 
 The argument interpolates the scalar integral pairing of a Fourier transform with a
-dual-valued test, using `TauCeti.CompatibleCouple.ComplexMethodSpace.bilin` and the
-contractive inclusion `TauCeti.CompatibleCouple.lpToLebesgueComplexMethod`.
+dual-valued test, using {name}`TauCeti.CompatibleCouple.ComplexMethodSpace.bilin` and the
+contractive inclusion {name}`TauCeti.CompatibleCouple.lpToLebesgueComplexMethod`.
 The norming integral pairing and self-duality of Fourier type then recover the
 vector-valued estimate.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 2.4, on interpolation of Fourier type.
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Theorem 4.4.1.
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Theorem 4.4.1.
 -/
 
 public noncomputable section
@@ -199,9 +202,9 @@ private theorem eLpNorm_fourier_simpleFunc_strongDual_le (h : FourierBound X V p
     ← NNReal.coe_rpow, ENNReal.ofReal_coe_nnreal, ofReal_norm] at hb'
   simpa only [mul_assoc, mul_comm, mul_left_comm] using hb'
 
-/-- Interpolating a Fourier bound with `L¹ → L∞` gives, for `0 < θ < 1`, the bound `A ^ θ` at
-`1 / a = 1 - θ + θ / p` and its conjugate exponent. For the endpoint cases see
-`TauCeti.FourierBound.of_le`. -/
+/-- Interpolating a Fourier bound with $`L^1 \to L^\infty` gives, for $`0 < \theta < 1`, the bound
+$`A^{\theta}` at $`1 / a = 1 - \theta + \theta / p` and its conjugate exponent. For the endpoint
+cases see {forward}`TauCeti.FourierBound.of_le`. -/
 theorem FourierBound.interpolate_one (h : FourierBound X V p q A)
     (hθ : θ ∈ Ioo 0 1)
     (ha : a⁻¹ = ENNReal.ofReal (1 - θ) + ENNReal.ofReal θ * p⁻¹)
@@ -221,10 +224,10 @@ theorem FourierBound.interpolate_one (h : FourierBound X V p q A)
       fun g hg hg₁ => ae_of_all _ fun ξ => (hf.tendstoUniformly_fourier
         (fun n => memLp_one_iff_integrable.1 (hg n)) hg₁).tendsto_at ξ
 
-/-- **Lowering the Fourier type exponent.** A Fourier bound `A` at conjugate
-exponents `(p, q)` gives the bound `A ^ (q.toReal / r.toReal)` at `(a, r)` whenever
-`1 ≤ a ≤ p` and `r` is conjugate to `a`. At `a = 1` the power is zero and the
-bound is one. For `p > 1` and `a = p` the original bound is recovered. -/
+/-- *Lowering the Fourier type exponent.* A Fourier bound {lean}`A` at conjugate
+exponents $`(p, q)` gives the bound {lean}`A ^ (q.toReal / r.toReal)` at $`(a, r)` whenever
+$`1 \le a \le p` and {lean}`r` is conjugate to {lean}`a`. At $`a = 1` the power is zero and the
+bound is one. For $`p > 1` and $`a = p` the original bound is recovered. -/
 theorem FourierBound.of_le (h : FourierBound X V p q A) (hap : a ≤ p)
     {r : ℝ≥0∞} [Fact (1 ≤ r)] [a.HolderConjugate r] :
     FourierBound X V a r (A ^ (q.toReal / r.toReal)) := by

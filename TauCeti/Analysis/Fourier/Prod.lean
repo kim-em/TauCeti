@@ -11,52 +11,61 @@ public import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace.Prod
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms on products: tensor products and partial transforms
 
-On the Euclidean product `WithLp 2 (E × D)` of finite-dimensional real inner product spaces, the
-Fourier transform of a tensor product `(x, y) ↦ f x • g y` is the tensor product of the Fourier
-transforms of `f` and `g` (`Real.fourier_prod_smul`, and `Real.fourier_prod_mul` for scalar
-`g`), by Fubini's theorem: the character `𝐞 (-⟪(x, y), (ξ, η)⟫)` is `𝐞 (-⟪x, ξ⟫) 𝐞 (-⟪y, η⟫)`.
+On the Euclidean product {forward_lean}`WithLp 2 (E × D)` of finite-dimensional real inner product
+spaces, the Fourier transform of a tensor product $`(x, y) \mapsto f x \cdot g y` is the tensor
+product of the Fourier transforms of $`f` and $`g` ({forward}`Real.fourier_prod_smul`, and
+{forward}`Real.fourier_prod_mul` for scalar $`g`), by Fubini's theorem: the character
+$`\mathbf{e}(-\langle (x, y), (\xi, \eta) \rangle)` is
+$`\mathbf{e}(-\langle x, \xi \rangle) \, \mathbf{e}(-\langle y, \eta \rangle)`.
 
 The partial Fourier transforms take the Fourier transform in one variable only:
-`Real.partialFourierSnd f (x, η) = 𝓕 (f (x, ·)) η` and
-`Real.partialFourierFst f (ξ, y) = 𝓕 (f (·, y)) ξ`. They are the fibrewise transforms of the
-orthogonal decomposition `E ⊕ D`, and for integrable `f` the same Fubini argument shows that
-either composite of the two is the full transform `𝓕 f`
-(`Real.fourier_eq_partialFourierFst_partialFourierSnd`,
-`Real.fourier_eq_partialFourierSnd_partialFourierFst`), so that the two partial transforms commute
-(`Real.partialFourierFst_partialFourierSnd_comm`). Written on `α × D` with the product of a measure
-on `α` and the volume of `D`, the partial transform of an almost everywhere strongly measurable
-function is almost everywhere strongly measurable
-(`MeasureTheory.AEStronglyMeasurable.fourier_prod_right`), and likewise on `D × α` for the
-transform in the first variable (`MeasureTheory.AEStronglyMeasurable.fourier_prod_left`). The
-inverse transform in the first variable, taken at a fixed point, is almost everywhere strongly
-measurable in the remaining variable for any s-finite measure
-(`MeasureTheory.AEStronglyMeasurable.fourierInv_prod_left_apply`). On
-`WithLp 2 (E × D)` itself both named partial transforms of an almost everywhere strongly
-measurable function are almost everywhere strongly measurable
-(`MeasureTheory.AEStronglyMeasurable.partialFourierSnd`,
-`MeasureTheory.AEStronglyMeasurable.partialFourierFst`). On the plain product `E × D`, the
-transform of an integrable function in the first variable at a fixed frequency is integrable in
-the second (`Real.integrable_fourier_fst`, and `Real.integrable_fourier_snd` for the other
-order), and the transform of such a function transported to `WithLp 2 (E × D)` is the iterated
-transform (`Real.fourier_comp_addEquiv_symm_apply`, and
-`Real.fourier_comp_addEquiv_symm_apply_snd` for the other order).
-A partial transform sends a tensor product to the tensor product with the transformed factor
-(`Real.partialFourierSnd_prod_smul`). For complete
-`F`, applied twice it reflects its own variable at a point
-(`Real.partialFourierSnd_partialFourierSnd`) by Fourier inversion on the fibre through that point,
-provided the fibre and its Fourier transform are integrable and the fibre is continuous at the
-reflected point. `SchwartzMap.partialFourierSnd` and `SchwartzMap.partialFourierFst` show that the
-partial transforms preserve Schwartz space.
+$`\operatorname{partialFourierSnd} f(x, \eta) = \mathcal{F}(f(x, \cdot))(\eta)` and
+$`\operatorname{partialFourierFst} f(\xi, y) = \mathcal{F}(f(\cdot, y))(\xi)`. They are the
+fibrewise transforms of the orthogonal decomposition $`E \oplus D`, and for integrable $`f` the same
+Fubini argument shows that either composite of the two is the full transform $`\mathcal{F} f`
+({forward}`Real.fourier_eq_partialFourierFst_partialFourierSnd`,
+{forward}`Real.fourier_eq_partialFourierSnd_partialFourierFst`), so that the two partial transforms
+commute ({forward}`Real.partialFourierFst_partialFourierSnd_comm`). Written on $`\alpha \times D`
+with the product of a measure on $`\alpha` and the volume of $`D`, the partial transform of an
+almost everywhere strongly measurable function is almost everywhere strongly measurable
+({forward}`MeasureTheory.AEStronglyMeasurable.fourier_prod_right`), and likewise on
+$`D \times \alpha` for the transform in the first variable
+({forward}`MeasureTheory.AEStronglyMeasurable.fourier_prod_left`). The inverse transform in the
+first variable, taken at a fixed point, is almost everywhere strongly measurable in the remaining
+variable for any s-finite measure
+({forward}`MeasureTheory.AEStronglyMeasurable.fourierInv_prod_left_apply`). On
+{forward_lean}`WithLp 2 (E × D)` itself both named partial transforms of an almost everywhere
+strongly measurable function are almost everywhere strongly measurable
+({forward}`MeasureTheory.AEStronglyMeasurable.partialFourierSnd`,
+{forward}`MeasureTheory.AEStronglyMeasurable.partialFourierFst`). On the plain product
+$`E \times D`, the transform of an integrable function in the first variable at a fixed frequency is
+integrable in the second ({forward}`Real.integrable_fourier_fst`, and
+{forward}`Real.integrable_fourier_snd` for the other order), and the transform of such a function
+transported to {forward_lean}`WithLp 2 (E × D)` is the iterated transform
+({forward}`Real.fourier_comp_addEquiv_symm_apply`, and
+{forward}`Real.fourier_comp_addEquiv_symm_apply_snd` for the other order). A partial transform sends
+a tensor product to the tensor product with the transformed factor
+({forward}`Real.partialFourierSnd_prod_smul`). For complete $`F`, applied twice it reflects its own
+variable at a point ({forward}`Real.partialFourierSnd_partialFourierSnd`) by Fourier inversion on
+the fibre through that point, provided the fibre and its Fourier transform are integrable and the
+fibre is continuous at the reflected point.
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.PartialFourier")}`SchwartzMap.partialFourierSnd`
+and
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.PartialFourier")}`SchwartzMap.partialFourierFst`
+show that the partial transforms preserve Schwartz space.
 
-The integrability and iterated-transform lemmas `Real.integrable_fourier_fst`,
-`Real.integrable_fourier_snd`, `Real.fourier_comp_addEquiv_symm_apply` and
-`Real.fourier_comp_addEquiv_symm_apply_snd` are adapted, with AI assistance (Claude), from
-`MSSS/RandomFields/SpaceTime.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>).
+The integrability and iterated-transform lemmas {forward}`Real.integrable_fourier_fst`,
+{forward}`Real.integrable_fourier_snd`, {forward}`Real.fourier_comp_addEquiv_symm_apply` and
+{forward}`Real.fourier_comp_addEquiv_symm_apply_snd` are adapted, with AI assistance (Claude), from
+the file MSSS/RandomFields/SpaceTime.lean of B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS) ({url}`https://github.com/bjbraams/lean-MSSS`).
 -/
 
 public section
@@ -73,8 +82,8 @@ variable {E D F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D]
   [MeasurableSpace D] [BorelSpace D] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The Fourier transform of `(x, y) ↦ f x • g y` on the Euclidean product `WithLp 2 (E × D)` is
-`(ξ, η) ↦ 𝓕 f ξ • 𝓕 g η`. -/
+/-- The Fourier transform of $`(x, y) \mapsto f x \cdot g y` on the Euclidean product
+{lean}`WithLp 2 (E × D)` is $`(\xi, \eta) \mapsto \mathcal{F} f \xi \cdot \mathcal{F} g \eta`. -/
 theorem fourier_prod_smul (f : E → ℂ) (g : D → F) (ζ : WithLp 2 (E × D)) :
     𝓕 (fun p : WithLp 2 (E × D) ↦ f p.fst • g p.snd) ζ = 𝓕 f ζ.fst • 𝓕 g ζ.snd := by
   simp only [Real.fourier_eq]
@@ -87,8 +96,8 @@ theorem fourier_prod_smul (f : E → ℂ) (g : D → F) (ζ : WithLp 2 (E × D))
     ofLp_fst, ofLp_snd, smul_smul]
   ring_nf
 
-/-- The Fourier transform of `(x, y) ↦ f x * g y` on the Euclidean product `WithLp 2 (E × D)` is
-the product of the Fourier transforms of `f` and `g`. -/
+/-- The Fourier transform of $`(x, y) \mapsto f(x) \cdot g(y)` on the Euclidean product
+{lean}`WithLp 2 (E × D)` is the product of the Fourier transforms of {lean}`f` and {lean}`g`. -/
 theorem fourier_prod_mul (f : E → ℂ) (g : D → ℂ) (ζ : WithLp 2 (E × D)) :
     𝓕 (fun p : WithLp 2 (E × D) ↦ f p.fst * g p.snd) ζ = 𝓕 f ζ.fst * 𝓕 g ζ.snd :=
   fourier_prod_smul f g ζ
@@ -113,13 +122,13 @@ theorem fourierInv_prod_smul_right (f : E → F) (g : D → ℂ) (ζ : WithLp 2 
 
 section Partial
 
-/-- The partial Fourier transform in the second variable of a function on `WithLp 2 (E × D)`:
-`(x, η) ↦ 𝓕 (f (x, ·)) η`. -/
+/-- The partial Fourier transform in the second variable of a function on {lean}`WithLp 2 (E × D)`:
+$`(x, \eta) \mapsto \mathcal{F} (f (x, \cdot)) \eta`. -/
 def partialFourierSnd (f : WithLp 2 (E × D) → F) (p : WithLp 2 (E × D)) : F :=
   𝓕 (fun y ↦ f (toLp 2 (p.fst, y))) p.snd
 
-/-- The partial Fourier transform in the first variable of a function on `WithLp 2 (E × D)`:
-`(ξ, y) ↦ 𝓕 (f (·, y)) ξ`. -/
+/-- The partial Fourier transform in the first variable of a function on {lean}`WithLp 2 (E × D)`:
+$`(\xi, y) \mapsto \mathcal{F} (f (\cdot, y)) \xi`. -/
 def partialFourierFst (f : WithLp 2 (E × D) → F) (p : WithLp 2 (E × D)) : F :=
   𝓕 (fun x ↦ f (toLp 2 (x, p.snd))) p.fst
 
@@ -165,8 +174,8 @@ theorem partialFourierFst_const_smul (c : ℂ) (f : WithLp 2 (E × D) → F) :
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- The partial Fourier transform in the second variable is additive at `p = (x, η)` on functions
-whose fibres `f (x, ·)` and `g (x, ·)` are integrable. -/
+/-- The partial Fourier transform in the second variable is additive at $`p = (x, \eta)` on
+functions whose fibres $`f (x, \cdot)` and $`g (x, \cdot)` are integrable. -/
 theorem partialFourierSnd_add {f g : WithLp 2 (E × D) → F} {p : WithLp 2 (E × D)}
     (hf : Integrable fun y ↦ f (toLp 2 (p.fst, y)))
     (hg : Integrable fun y ↦ g (toLp 2 (p.fst, y))) :
@@ -177,8 +186,8 @@ theorem partialFourierSnd_add {f g : WithLp 2 (E × D) → F} {p : WithLp 2 (E �
 
 omit [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D] [MeasurableSpace D]
   [BorelSpace D] in
-/-- The partial Fourier transform in the first variable is additive at `p = (ξ, y)` on functions
-whose fibres `f (·, y)` and `g (·, y)` are integrable. -/
+/-- The partial Fourier transform in the first variable is additive at $`p = (\xi, y)` on functions
+whose fibres $`f (\cdot, y)` and $`g (\cdot, y)` are integrable. -/
 theorem partialFourierFst_add {f g : WithLp 2 (E × D) → F} {p : WithLp 2 (E × D)}
     (hf : Integrable fun x ↦ f (toLp 2 (x, p.snd)))
     (hg : Integrable fun x ↦ g (toLp 2 (x, p.snd))) :
@@ -189,15 +198,15 @@ theorem partialFourierFst_add {f g : WithLp 2 (E × D) → F} {p : WithLp 2 (E �
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- The partial Fourier transform in the second variable of `(x, y) ↦ f x • g y` is
-`(x, η) ↦ f x • 𝓕 g η`. -/
+/-- The partial Fourier transform in the second variable of $`(x, y) \mapsto f x \cdot g y` is
+$`(x, \eta) \mapsto f x \cdot \mathcal{F} g \eta`. -/
 theorem partialFourierSnd_prod_smul (f : E → ℂ) (g : D → F) (p : WithLp 2 (E × D)) :
     partialFourierSnd (fun q : WithLp 2 (E × D) ↦ f q.fst • g q.snd) p = f p.fst • 𝓕 g p.snd := by
   simp only [partialFourierSnd_apply, toLp_fst, toLp_snd, fourier_eq, smul_comm _ (f p.fst),
     integral_smul]
 
-/-- The Fourier integrand of an integrable function on `WithLp 2 (E × D)`, written on `E × D`,
-is integrable for the product measure. -/
+/-- The Fourier integrand of an integrable function on {lean}`WithLp 2 (E × D)`, written on
+$`E \times D`, is integrable for the product measure. -/
 private theorem integrable_fourierIntegrand_prod {f : WithLp 2 (E × D) → F} (hf : Integrable f)
     (ζ : WithLp 2 (E × D)) :
     Integrable (fun q : E × D ↦ 𝐞 (-⟪toLp 2 q, ζ⟫) • f (toLp 2 q))
@@ -206,7 +215,7 @@ private theorem integrable_fourierIntegrand_prod {f : WithLp 2 (E × D) → F} (
   exact (WithLp.volume_preserving_symm_measurableEquiv_toLp_prod E D).symm.integrable_comp_emb
     (MeasurableEquiv.measurableEmbedding _) |>.mpr ((fourierIntegral_convergent_iff ζ).mpr hf)
 
-/-- The Fourier transform on `WithLp 2 (E × D)`, written as an integral over `E × D`. -/
+/-- The Fourier transform on {lean}`WithLp 2 (E × D)`, written as an integral over $`E \times D`. -/
 private theorem fourier_eq_integral_prod (f : WithLp 2 (E × D) → F) (ζ : WithLp 2 (E × D)) :
     𝓕 f ζ = ∫ q : E × D, 𝐞 (-⟪toLp 2 q, ζ⟫) • f (toLp 2 q)
       ∂(volume : Measure E).prod (volume : Measure D) := by
@@ -216,7 +225,9 @@ private theorem fourier_eq_integral_prod (f : WithLp 2 (E × D) → F) (ζ : Wit
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ D]
   [MeasurableSpace D] [BorelSpace D] in
-/-- The integrand of `𝓕 f (ξ, η)` at `(x, y)` is `𝐞 (-⟪x, ξ⟫) • (𝐞 (-⟪y, η⟫) • f (x, y))`. -/
+/-- The integrand of $`\mathcal{F} f (\xi, \eta)` at $`(x, y)` is
+$`\mathbf{e}(-\langle x, \xi \rangle) \cdot (\mathbf{e}(-\langle y, \eta \rangle) \cdot f(x, y))`.
+-/
 private theorem fourierIntegrand_prod_eq (f : WithLp 2 (E × D) → F) (ζ : WithLp 2 (E × D))
     (x : E) (y : D) :
     𝐞 (-⟪toLp 2 (x, y), ζ⟫) • f (toLp 2 (x, y)) =
@@ -224,9 +235,9 @@ private theorem fourierIntegrand_prod_eq (f : WithLp 2 (E × D) → F) (ζ : Wit
   rw [prod_inner_apply, neg_add, AddChar.map_add_eq_mul, mul_smul, ofLp_fst, ofLp_snd, ofLp_fst,
     ofLp_snd, toLp_fst, toLp_snd]
 
-/-- **Fubini for partial Fourier transforms**: the Fourier transform of an integrable function on
-`WithLp 2 (E × D)` is its partial transform in the second variable followed by the partial transform
-in the first. -/
+/-- *Fubini for partial Fourier transforms*: the Fourier transform of an integrable function on
+{lean}`WithLp 2 (E × D)` is its partial transform in the second variable followed by the partial
+transform in the first. -/
 theorem fourier_eq_partialFourierFst_partialFourierSnd {f : WithLp 2 (E × D) → F}
     (hf : Integrable f) : 𝓕 f = partialFourierFst (partialFourierSnd f) := by
   ext ζ
@@ -235,9 +246,9 @@ theorem fourier_eq_partialFourierFst_partialFourierSnd {f : WithLp 2 (E × D) �
   simp only [partialFourierFst_apply, partialFourierSnd_apply, fourier_eq, toLp_fst, toLp_snd,
     Circle.smul_def, integral_smul]
 
-/-- **Fubini for partial Fourier transforms**: the Fourier transform of an integrable function on
-`WithLp 2 (E × D)` is its partial transform in the first variable followed by the partial transform
-in the second. -/
+/-- *Fubini for partial Fourier transforms*: the Fourier transform of an integrable function on
+{lean}`WithLp 2 (E × D)` is its partial transform in the first variable followed by the partial
+transform in the second. -/
 theorem fourier_eq_partialFourierSnd_partialFourierFst {f : WithLp 2 (E × D) → F}
     (hf : Integrable f) : 𝓕 f = partialFourierSnd (partialFourierFst f) := by
   ext ζ
@@ -253,8 +264,8 @@ theorem partialFourierFst_partialFourierSnd_comm {f : WithLp 2 (E × D) → F}
   rw [← fourier_eq_partialFourierFst_partialFourierSnd hf,
     fourier_eq_partialFourierSnd_partialFourierFst hf]
 
-/-- For an integrable `C` on `E × D`, the Fourier transform in the first variable at a fixed
-frequency `ξ` is integrable as a function of the second variable. -/
+/-- For an integrable {lean}`C` on $`E \times D`, the Fourier transform in the first variable at a
+fixed frequency {lean}`ξ` is integrable as a function of the second variable. -/
 theorem integrable_fourier_fst {C : E × D → F} (hC : Integrable C) (ξ : E) :
     Integrable (fun y ↦ 𝓕 (fun x ↦ C (x, y)) ξ) := by
   have h : Integrable (fun q : E × D ↦ 𝐞 (-⟪q.1, ξ⟫) • C q)
@@ -263,8 +274,8 @@ theorem integrable_fourier_fst {C : E × D → F} (hC : Integrable C) (ξ : E) :
     exact hC.fourierChar_smul (by fun_prop)
   simpa only [fourier_eq] using h.integral_prod_right
 
-/-- For an integrable `C` on `E × D`, the Fourier transform in the second variable at a fixed
-frequency `η` is integrable as a function of the first variable. -/
+/-- For an integrable {lean}`C` on $`E \times D`, the Fourier transform in the second variable at a
+fixed frequency {lean}`η` is integrable as a function of the first variable. -/
 theorem integrable_fourier_snd {C : E × D → F} (hC : Integrable C) (η : D) :
     Integrable (fun x ↦ 𝓕 (fun y ↦ C (x, y)) η) := by
   have h : Integrable (fun q : E × D ↦ 𝐞 (-⟪q.2, η⟫) • C q)
@@ -287,17 +298,17 @@ private theorem fourier_comp_addEquiv_symm_apply_both {C : E × D → F} (hC : I
       (congrFun (fourier_eq_partialFourierFst_partialFourierSnd hC.comp_withLp_addEquiv)
         (toLp 2 (ξ, η)))
 
-/-- For an integrable `C` on `E × D`, the Fourier transform of `C` transported to the Euclidean
-product `WithLp 2 (E × D)`, at `(ξ, η)`, is the iterated transform: in the first variable at `ξ`,
-then in the second at `η`. -/
+/-- For an integrable {lean}`C` on $`E \times D`, the Fourier transform of {lean}`C` transported to
+the Euclidean product {lean}`WithLp 2 (E × D)`, at $`(\xi, \eta)`, is the iterated transform: in the
+first variable at {lean}`ξ`, then in the second at {lean}`η`. -/
 theorem fourier_comp_addEquiv_symm_apply {C : E × D → F} (hC : Integrable C) (ξ : E) (η : D) :
     𝓕 (C ∘ WithLp.addEquiv 2 (E × D)) ((WithLp.addEquiv 2 (E × D)).symm (ξ, η)) =
       𝓕 (fun y ↦ 𝓕 (fun x ↦ C (x, y)) ξ) η :=
   (fourier_comp_addEquiv_symm_apply_both hC ξ η).1
 
-/-- For an integrable `C` on `E × D`, the Fourier transform of `C` transported to the Euclidean
-product `WithLp 2 (E × D)`, at `(ξ, η)`, is the iterated transform: in the second variable at `η`,
-then in the first at `ξ`. -/
+/-- For an integrable {lean}`C` on $`E \times D`, the Fourier transform of {lean}`C` transported to
+the Euclidean product {lean}`WithLp 2 (E × D)`, at $`(\xi, \eta)`, is the iterated transform: in the
+second variable at {lean}`η`, then in the first at {lean}`ξ`. -/
 theorem fourier_comp_addEquiv_symm_apply_snd {C : E × D → F} (hC : Integrable C)
     (ξ : E) (η : D) :
     𝓕 (C ∘ WithLp.addEquiv 2 (E × D)) ((WithLp.addEquiv 2 (E × D)).symm (ξ, η)) =
@@ -332,9 +343,10 @@ theorem fourierInv_prod_fst_apply {X Y : Type*}
     WithLp.addEquiv_apply, WithLp.addEquiv_symm_apply, toLp_ofLp,
     ← toLp_neg, Prod.neg_mk, ofLp_fst] using h
 
-/-- The partial Fourier transform `(x, η) ↦ 𝓕 (f (x, ·)) η` in the second variable of an almost
-everywhere strongly measurable function `f` on `α × D` is almost everywhere strongly measurable for
-the product of any measure `μ` on `α` with the volume of `D`. -/
+/-- The partial Fourier transform $`(x, \eta) \mapsto \mathcal{F} (f (x, \cdot)) \eta` in the second
+variable of an almost everywhere strongly measurable function {lean}`f` on $`\alpha \times D` is
+almost everywhere strongly measurable for the product of any measure {lean}`μ` on {lean}`α` with the
+volume of {lean}`D`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.fourier_prod_right {α : Type*}
     [MeasurableSpace α] {μ : Measure α} {f : α × D → F}
     (hf : AEStronglyMeasurable f (μ.prod volume)) :
@@ -350,9 +362,10 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.fourier_prod_right {α : Type*
         (Measure.quasiMeasurePreserving_fst.prodMap (QuasiMeasurePreserving.id _)))
   simpa only [fourier_eq, Circle.smul_def] using h.integral_prod_right'
 
-/-- The partial Fourier transform `(ξ, y) ↦ 𝓕 (f (·, y)) ξ` in the first variable of an almost
-everywhere strongly measurable function `f` on `D × α` is almost everywhere strongly measurable for
-the product of the volume of `D` with any s-finite measure `μ` on `α`. -/
+/-- The partial Fourier transform $`(\xi, y) \mapsto \mathcal{F} (f (\cdot, y)) \xi` in the first
+variable of an almost everywhere strongly measurable function {lean}`f` on $`D \times \alpha` is
+almost everywhere strongly measurable for the product of the volume of {lean}`D` with any s-finite
+measure {lean}`μ` on {lean}`α`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.fourier_prod_left {α : Type*}
     [MeasurableSpace α] {μ : Measure α} [SFinite μ] {f : D × α → F}
     (hf : AEStronglyMeasurable f (volume.prod μ)) :
@@ -361,9 +374,10 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.fourier_prod_left {α : Type*}
   ((hf.comp_measurePreserving Measure.measurePreserving_swap).fourier_prod_right
     ).comp_measurePreserving Measure.measurePreserving_swap
 
-/-- At a fixed point `η`, the inverse Fourier transform `y ↦ 𝓕⁻ (f (·, y)) η` in the first variable
-of an almost everywhere strongly measurable function `f` on `D × α` is almost everywhere strongly
-measurable for any s-finite measure `μ` on `α`. -/
+/-- At a fixed point {lean}`η`, the inverse Fourier transform
+$`y \mapsto \mathcal{F}^- (f (\cdot, y)) \eta` in the first variable of an almost everywhere
+strongly measurable function {lean}`f` on $`D \times \alpha` is almost everywhere strongly
+measurable for any s-finite measure {lean}`μ` on {lean}`α`. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.fourierInv_prod_left_apply {α : Type*}
     [MeasurableSpace α] {μ : Measure α} [SFinite μ] {f : D × α → F}
     (hf : AEStronglyMeasurable f (volume.prod μ)) (η : D) :
@@ -376,9 +390,9 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.fourierInv_prod_left_apply {α
   simpa only [fourierInv_eq, Circle.smul_def, Prod.swap_prod_mk] using
     h.prod_swap.integral_prod_right'
 
-/-- The partial Fourier transform `Real.partialFourierSnd f` in the second variable of an almost
-everywhere strongly measurable function `f` on `WithLp 2 (E × D)` is almost everywhere strongly
-measurable. -/
+/-- The partial Fourier transform {lean}`Real.partialFourierSnd f` in the second variable of an
+almost everywhere strongly measurable function {lean}`f` on {lean}`WithLp 2 (E × D)` is almost
+everywhere strongly measurable. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.partialFourierSnd
     {f : WithLp 2 (E × D) → F} (hf : AEStronglyMeasurable f volume) :
     AEStronglyMeasurable (partialFourierSnd f) volume := by
@@ -389,9 +403,9 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.partialFourierSnd
   rw [funext (partialFourierSnd_apply f)]
   simpa only [Function.comp_def, ofLp_fst, ofLp_snd] using h
 
-/-- The partial Fourier transform `Real.partialFourierFst f` in the first variable of an almost
-everywhere strongly measurable function `f` on `WithLp 2 (E × D)` is almost everywhere strongly
-measurable. -/
+/-- The partial Fourier transform {lean}`Real.partialFourierFst f` in the first variable of an
+almost everywhere strongly measurable function {lean}`f` on {lean}`WithLp 2 (E × D)` is almost
+everywhere strongly measurable. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.partialFourierFst
     {f : WithLp 2 (E × D) → F} (hf : AEStronglyMeasurable f volume) :
     AEStronglyMeasurable (partialFourierFst f) volume := by
@@ -406,8 +420,8 @@ variable [CompleteSpace F]
 
 omit [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D] [MeasurableSpace D]
   [BorelSpace D] in
-/-- The partial Fourier transform in the first variable of `(x, y) ↦ f x • g y` is
-`(ξ, y) ↦ 𝓕 f ξ • g y`. -/
+/-- The partial Fourier transform in the first variable of $`(x, y) \mapsto f x \cdot g y` is
+$`(\xi, y) \mapsto \mathcal{F} f \xi \cdot g y`. -/
 theorem partialFourierFst_prod_smul (f : E → ℂ) (g : D → F) (p : WithLp 2 (E × D)) :
     partialFourierFst (fun q : WithLp 2 (E × D) ↦ f q.fst • g q.snd) p = 𝓕 f p.fst • g p.snd := by
   simp only [partialFourierFst_apply, toLp_fst, toLp_snd, fourier_eq, ← smul_assoc,
@@ -415,10 +429,10 @@ theorem partialFourierFst_prod_smul (f : E → ℂ) (g : D → F) (p : WithLp 2 
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- **Fourier inversion for the partial transform in the second variable**: if the fibre
-`f (x, ·)` through `p = (x, η)` and its Fourier transform are integrable, and the fibre is
-continuous at `-η`, then applying the partial transform in the second variable twice reflects that
-variable at `p`. -/
+/-- *Fourier inversion for the partial transform in the second variable*: if the fibre
+$`f (x, \cdot)` through $`p = (x, \eta)` and its Fourier transform are integrable, and the fibre is
+continuous at $`-\eta`, then applying the partial transform in the second variable twice reflects
+that variable at {lean}`p`. -/
 theorem partialFourierSnd_partialFourierSnd {f : WithLp 2 (E × D) → F} {p : WithLp 2 (E × D)}
     (hf : Integrable fun y ↦ f (toLp 2 (p.fst, y)))
     (hf' : Integrable (𝓕 fun y ↦ f (toLp 2 (p.fst, y))))
@@ -430,10 +444,10 @@ theorem partialFourierSnd_partialFourierSnd {f : WithLp 2 (E × D) → F} {p : W
 
 omit [NormedAddCommGroup D] [InnerProductSpace ℝ D] [FiniteDimensional ℝ D] [MeasurableSpace D]
   [BorelSpace D] in
-/-- **Fourier inversion for the partial transform in the first variable**: if the fibre
-`f (·, y)` through `p = (ξ, y)` and its Fourier transform are integrable, and the fibre is
-continuous at `-ξ`, then applying the partial transform in the first variable twice reflects that
-variable at `p`. -/
+/-- *Fourier inversion for the partial transform in the first variable*: if the fibre
+$`f (\cdot, y)` through $`p = (\xi, y)` and its Fourier transform are integrable, and the fibre is
+continuous at $`-\xi`, then applying the partial transform in the first variable twice reflects that
+variable at {lean}`p`. -/
 theorem partialFourierFst_partialFourierFst {f : WithLp 2 (E × D) → F} {p : WithLp 2 (E × D)}
     (hf : Integrable fun x ↦ f (toLp 2 (x, p.snd)))
     (hf' : Integrable (𝓕 fun x ↦ f (toLp 2 (x, p.snd))))

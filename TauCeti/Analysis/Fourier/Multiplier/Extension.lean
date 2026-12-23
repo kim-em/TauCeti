@@ -11,22 +11,26 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending Fourier multipliers from integrable frequency data
 
-For `1 ≤ p < ∞`, inverse Fourier transforms of integrable frequency data which belong to
-`Lᵖ` are dense in Bochner `Lᵖ`. A multiplier estimate on this full core therefore produces a
+For $`1 \le p < \infty`, inverse Fourier transforms of integrable frequency data which belong to
+$`L^p` are dense in Bochner $`L^p`. A multiplier estimate on this full core therefore produces a
 unique bounded operator with the same bound. Its action agrees with the inverse Fourier
 integral on every core input, including inputs which are not spatially integrable.
 
-`fourierInvLpDomain` keeps the integrable frequency datum, and `fourierInvLpDomain.toLp`
-maps it to its inverse transform in `Lᵖ`. The extension uses this dense linear map directly;
-no choice of a frequency datum for a spatial function is necessary.
+{forward (full := TauCeti.fourierInvLpDomain)}`fourierInvLpDomain` keeps the integrable frequency
+datum, and {forward (full := TauCeti.fourierInvLpDomain.toLp)}`fourierInvLpDomain.toLp` maps it to
+its inverse transform in $`L^p`. The extension uses this dense linear map directly; no choice of a
+frequency datum for a spatial function is necessary.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -45,7 +49,7 @@ variable {V X Y : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y]
   {p : ℝ≥0∞}
 
-/-- Integrable frequency data whose inverse Fourier transforms belong to `Lᵖ`. -/
+/-- Integrable frequency data whose inverse Fourier transforms belong to $`L^p`. -/
 def fourierInvLpDomain (V X : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
     [NormedAddCommGroup X] [NormedSpace ℂ X] (p : ℝ≥0∞) : Submodule ℂ (V → X) where
@@ -59,7 +63,7 @@ def fourierInvLpDomain (V X : Type*) [NormedAddCommGroup V] [InnerProductSpace �
   smul_mem' c a ha :=
     ⟨ha.1.smul c, by simpa only [Real.fourierInv_const_smul] using ha.2.const_smul c⟩
 
-/-- Membership in the inverse Fourier `Lᵖ` domain. -/
+/-- Membership in the inverse Fourier $`L^p` domain. -/
 @[simp] theorem mem_fourierInvLpDomain {a : V → X} :
     a ∈ fourierInvLpDomain V X p ↔ Integrable a volume ∧ MemLp (𝓕⁻ a) p volume := Iff.rfl
 
@@ -69,11 +73,11 @@ namespace fourierInvLpDomain
 theorem integrable (a : fourierInvLpDomain V X p) : Integrable (a : V → X) volume :=
   (mem_fourierInvLpDomain.mp a.property).1
 
-/-- The inverse transform of a datum in the domain belongs to `Lᵖ`. -/
+/-- The inverse transform of a datum in the domain belongs to $`L^p`. -/
 theorem memLp (a : fourierInvLpDomain V X p) : MemLp (𝓕⁻ (a : V → X)) p volume :=
   (mem_fourierInvLpDomain.mp a.property).2
 
-/-- Send an integrable frequency datum to the `Lᵖ` class of its inverse Fourier transform. -/
+/-- Send an integrable frequency datum to the $`L^p` class of its inverse Fourier transform. -/
 def toLp : fourierInvLpDomain V X p →ₗ[ℂ] Lp X p (volume : Measure V) where
   toFun a := (memLp a).toLp (𝓕⁻ (a : V → X))
   map_add' a b := by
@@ -87,16 +91,17 @@ def toLp : fourierInvLpDomain V X p →ₗ[ℂ] Lp X p (volume : Measure V) wher
     exact Filter.Eventually.of_forall fun x ↦
       congrFun (Real.fourierInv_const_smul c (a : V → X)) x
 
-/-- The representative of `toLp a` agrees almost everywhere with the inverse Fourier integral. -/
+/-- The representative of {lean}`toLp a` agrees almost everywhere with the inverse Fourier integral.
+-/
 theorem toLp_ae (a : fourierInvLpDomain V X p) :
     (toLp a : V → X) =ᵐ[volume] 𝓕⁻ (a : V → X) := (memLp a).coeFn_toLp
 
-/-- The inverse Fourier domain map sends a datum to the `Lᵖ` class of its inverse transform. -/
+/-- The inverse Fourier domain map sends a datum to the $`L^p` class of its inverse transform. -/
 theorem toLp_def (a : fourierInvLpDomain V X p) :
     toLp a = (memLp a).toLp (𝓕⁻ (a : V → X)) := (rfl)
 
 /-- For a finite exponent, the inverse Fourier image of integrable frequency data is dense
-in Bochner `Lᵖ`. -/
+in Bochner $`L^p`. -/
 theorem denseRange_toLp [CompleteSpace X] [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     DenseRange (toLp : fourierInvLpDomain V X p → Lp X p (volume : Measure V)) := by
   refine (SchwartzMap.denseRange_toLpCLM (F := X) hp).mono ?_
@@ -138,7 +143,7 @@ section Extension
 
 variable [Fact (1 ≤ p)] {m : V → X →L[ℂ] Y} {C : ℝ≥0}
 
-/-- A core estimate gives `Lᵖ` output for every integrable frequency datum in the core. -/
+/-- A core estimate gives $`L^p` output for every integrable frequency datum in the core. -/
 private theorem memLp_fourierInv_apply
     (hbound : ∀ a : V → X, Integrable a volume → MemLp (𝓕⁻ a) p volume →
       eLpNorm (𝓕⁻ (fun ξ ↦ m ξ (a ξ))) p volume ≤ C * eLpNorm (𝓕⁻ a) p volume)
@@ -159,8 +164,8 @@ private def multiplyCore
   map_add' a b := Subtype.ext (by ext ξ; simp)
   map_smul' c a := Subtype.ext (by ext ξ; simp)
 
-/-- A Fourier multiplier estimate on the full inverse Fourier `L¹` core extends uniquely
-to Bochner `Lᵖ`, for `1 ≤ p < ∞`, without increasing the bound. The product integrability
+/-- A Fourier multiplier estimate on the full inverse Fourier $`L^1` core extends uniquely
+to Bochner $`L^p`, for $`1 \le p < \infty`, without increasing the bound. The product integrability
 hypothesis holds, in particular, for uniformly essentially bounded symbols strongly measurable
 on each vector. No spatial integrability of the input is required. -/
 theorem exists_fourierMultiplier_extension [CompleteSpace X] [CompleteSpace Y] (hp : p ≠ ∞)

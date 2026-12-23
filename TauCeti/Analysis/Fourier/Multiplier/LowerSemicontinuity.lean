@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Fourier.Multiplier.Norm
 import TauCeti.Analysis.Fourier.Multiplier.Limit
 import TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables
 import TauCeti.Analysis.Fourier.Multiplier.SymbolLowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower semicontinuity of the Fourier multiplier norm
@@ -18,17 +21,17 @@ almost-everywhere limit. The limit need only be measurable on each vector: this 
 the convergence. No common essential symbol bound is assumed; the wave-packet symbol estimate
 supplies it from the multiplier bounds.
 
-The optimal multiplier norm of the limit is at most the liminf of the multiplier norms.
-This permits limits of regularized symbols without loss of the operator bound, for example
-when a frequency coordinate in a Riesz symbol is frozen. Since dilations preserve multiplier
-bounds, the bound of a symbol also passes to every strong limit of its high-frequency dilates
-(`TauCeti.FourierMultiplierBound.of_ae_tendsto_natCast_add_one_smul`). The results hold at every
-nonzero extended exponent, for arbitrary complex Banach fibres, without reflexivity or
+The optimal multiplier norm of the limit is at most the liminf of the multiplier norms. This permits
+limits of regularized symbols without loss of the operator bound, for example when a frequency
+coordinate in a Riesz symbol is frozen. Since dilations preserve multiplier bounds, the bound of a
+symbol also passes to every strong limit of its high-frequency dilates
+({forward}`TauCeti.FourierMultiplierBound.of_ae_tendsto_natCast_add_one_smul`). The results hold at
+every nonzero extended exponent, for arbitrary complex Banach fibres, without reflexivity or
 separability.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -101,9 +104,9 @@ theorem fourierMultiplierNorm_le_liminf (hp : p ≠ 0)
   exact (not_lt_of_ge (FourierMultiplierBound.of_ae_tendsto hp (fun n ↦ hM (φ n))
     hb hl).norm_le) hCm
 
-/-- **High-frequency dilation.** A multiplier bound for an operator-norm Bochner-measurable
+/-- *High-frequency dilation.* A multiplier bound for an operator-norm Bochner-measurable
 symbol passes, with the same constant, to every strong almost-everywhere limit of its dilates
-`ξ ↦ m₀ ((n + 1) • ξ)`: each dilate has the same multiplier bound. -/
+$`\xi \mapsto m_0 ((n + 1) \cdot \xi)`: each dilate has the same multiplier bound. -/
 theorem FourierMultiplierBound.of_ae_tendsto_natCast_add_one_smul (hp : p ≠ 0)
     {m₀ : V → X →L[ℂ] Y} (h : FourierMultiplierBound p m₀ C)
     (hm₀ : AEStronglyMeasurable m₀ volume)

@@ -19,81 +19,93 @@ import TauCeti.Analysis.Distribution.WaveFrontSet.EllipticRegularity
 import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Analysis.InnerProductSpace.LinearCoord
 import TauCeti.MeasureTheory.Measure.Haar.Disintegration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a pullback along a submersion
 
-Let `f : E → E'` be a submersion between open subsets `Ω ⊆ E` and `Ω' ⊆ E'` of finite-dimensional
-real inner product spaces: `f` is smooth on `Ω`, maps `Ω` into `Ω'`, and has surjective derivative
-at every point of `Ω`. Every complex distribution `T` on `Ω'` then pulls back to a distribution
-`f^* T` on `Ω` (`Distribution.compCLMOfSubmersion`). This file proves that the wave front set pulls
-back along `f` with the transpose of its derivative (Hörmander I, Theorem 8.2.4):
+Let $`f : E \to E'` be a submersion between open subsets $`\Omega \subseteq E` and
+$`\Omega' \subseteq E'` of finite-dimensional real inner product spaces: $`f` is smooth on
+$`\Omega`, maps $`\Omega` into $`\Omega'`, and has surjective derivative at every point of
+$`\Omega`. Every complex distribution $`T` on $`\Omega'` then pulls back to a distribution $`f^* T`
+on $`\Omega` ({name}`Distribution.compCLMOfSubmersion`). This file proves that the wave front set
+pulls back along $`f` with the transpose of its derivative (Hörmander I, Theorem 8.2.4):
 
-`WF(f^* T) = {(x, Df(x)ᵀ η) | x ∈ Ω, (f x, η) ∈ WF(T)}`
+$`\operatorname{WF}(f^* T) = \{(x, Df(x)^T \eta) \mid x \in \Omega, (f(x), \eta) \in \operatorname{WF}(T)\}`
 
-(`Distribution.waveFrontSet_compCLMOfSubmersion`). Unlike the pullback along a general smooth map,
-no condition on `WF(T)` is needed, since `Df(x)ᵀ` is injective
-(`ContinuousLinearMap.adjoint_injective_iff_denseRange`) and so `Df(x)ᵀ η ≠ 0` for every
-`η ≠ 0`. For a change of variables this is
-`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`; for the projection `(x, y) ↦ x` of a
-product it is the wave front set of `T ⊗ 1`
-(`Distribution.waveFrontSet_transportCLM_tensorProduct_ofFun_const`).
+({forward}`Distribution.waveFrontSet_compCLMOfSubmersion`). Unlike the pullback along a general
+smooth map, no condition on $`\operatorname{WF}(T)` is needed, since $`Df(x)^T` is injective
+({name}`ContinuousLinearMap.adjoint_injective_iff_denseRange`) and so $`Df(x)^T \eta \ne 0` for
+every $`\eta \ne 0`. For a change of variables this is
+{name}`Distribution.waveFrontSet_compCLMOfOpenPartialHomeomorph`; for the projection
+$`(x, y) \mapsto x` of a product it is the wave front set of $`T \otimes 1`
+({name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.TensorProduct")}`Distribution.waveFrontSet_transportCLM_tensorProduct_ofFun_const`).
 
 ## The argument
 
-Near a point `x`, the local normal form of a submersion writes `f = A ∘ Θ` with `A = Df(x)` and
-`Θ` a change of variables (`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`). Since the
-pullback is functorial (`Distribution.compCLMOfSubmersion_comp`) and local
-(`Distribution.restrictCLM_compCLMOfSubmersion`), near `x` the distribution `f^* T` is the pullback
-along `Θ` of `A^* T`, and the wave front set transforms along `Θ` by
-`Distribution.isMicrolocallySmoothAt_compCLMOfOpenPartialHomeomorph_iff`. This leaves the case of
-a surjective linear map `A`. Write `x = s (A x) + P x` with `P` a projection onto `ker A` and `s` a
-linear section of `A` (`ContinuousLinearMap.linearSection_add_linearCoord_snd`). Then:
+Near a point $`x`, the local normal form of a submersion writes $`f = A \circ \Theta` with
+$`A = Df(x)` and $`\Theta` a change of variables
+({name}`ContDiffOn.exists_openPartialHomeomorph_eqOn_fderiv_comp`). Since the pullback is functorial
+({name}`Distribution.compCLMOfSubmersion_comp`) and local
+({name}`Distribution.restrictCLM_compCLMOfSubmersion`), near $`x` the distribution $`f^* T` is the
+pullback along $`\Theta` of $`A^* T`, and the wave front set transforms along $`\Theta` by
+{name}`Distribution.isMicrolocallySmoothAt_compCLMOfOpenPartialHomeomorph_iff`. This leaves the case
+of a surjective linear map $`A`. Write $`x = s(A x) + P x` with $`P` a projection onto $`\ker A` and
+$`s` a linear section of $`A` ({name}`ContinuousLinearMap.linearSection_add_linearCoord_snd`). Then:
 
-* `∂_k (A^* T) = 0` for `k ∈ ker A` (`Distribution.lineDerivOp_compCLMOfSubmersion_eq_zero`).
-  Microlocal elliptic regularity for `∂_k` shows that `A^* T` is microlocally smooth in every
-  direction `ξ` with `⟪k, ξ⟫ ≠ 0`, that is, off the range `(ker A)ᗮ` of `Aᵀ`.
-* For a cutoff `φ x = φ₁ (A x) ρ (P x)`, Fubini's theorem in the coordinates `(A x, P x)` factors
-  the localized Fourier transform of `A^* T` at `ζ` as that of `T` with cutoff `φ₁` at `sᵀ ζ`,
-  times the Fourier transform of `ρ` on `ker A` and a constant comparing the Haar measures. Along
-  the range of `Aᵀ`, where `sᵀ Aᵀ η = η` and the Fourier transform of `ρ` is its positive integral,
-  rapid decay of either side gives rapid decay of the other.
+* $`\partial_k (A^* T) = 0` for $`k \in \ker A`
+  ({name}`Distribution.lineDerivOp_compCLMOfSubmersion_eq_zero`). Microlocal elliptic regularity for
+  $`\partial_k` shows that $`A^* T` is microlocally smooth in every direction $`\xi` with
+  $`\langle k, \xi \rangle \ne 0`, that is, off the range $`(\ker A)^\perp` of $`A^T`.
+* For a cutoff $`\varphi(x) = \varphi_1(A x) \rho(P x)`, Fubini's theorem in the coordinates
+  $`(A x, P x)` factors the localized Fourier transform of $`A^* T` at $`\zeta` as that of $`T` with
+  cutoff $`\varphi_1` at $`s^T \zeta`, times the Fourier transform of $`\rho` on $`\ker A` and a
+  constant comparing the Haar measures. Along the range of $`A^T`, where $`s^T A^T \eta = \eta` and
+  the Fourier transform of $`\rho` is its positive integral, rapid decay of either side gives rapid
+  decay of the other.
 
 ## Pullback along a surjective linear map
 
-For a surjective linear map `A`, the wave front set of `A^* T` lies in
-`Aᵀ Γ = {(x, Aᵀ η) | (A x, η) ∈ Γ}` (`TauCeti.pullbackLinearCone`) whenever that of `T` lies in
-`Γ`. The localized Fourier transform of `A^* T` with a cutoff `φ` is the lattice series
+For a surjective linear map $`A`, the wave front set of $`A^* T` lies in
+$`A^T \Gamma = \{(x, A^T \eta) \mid (A x, \eta) \in \Gamma\}`
+({forward}`TauCeti.pullbackLinearCone`) whenever that of $`T` lies in $`\Gamma`. The localized
+Fourier transform of $`A^* T` with a cutoff $`\varphi` is the lattice series
 
-`A^* T (φ e_ξ) = ∑ m, (covolume L)⁻¹ 𝓕 φ (ξ + Aᵀ m) T (χ e_(-m))`,
+$`A^* T(\varphi e_\xi) = \sum_m (\operatorname{covolume} L)^{-1} \mathcal{F}\varphi(\xi + A^T m) \, T(\chi e_{-m})`,
 
-for a cutoff `χ` equal to one on `A '' supp φ` and a lattice `L` none of whose nonzero vectors
-translates `supp χ` into a set meeting it. This is the Fourier series of the fibre integral
-`A_♯ (φ e_ξ)` in the modulations of `χ`: by the defining identity of fibre integration, its Fourier
-coefficients are `𝓕 φ (ξ + Aᵀ m)`.
+for a cutoff $`\chi` equal to one on $`A '' \operatorname{supp}(\varphi)` and a lattice $`L` none of
+whose nonzero vectors translates $`\operatorname{supp}(\chi)` into a set meeting it. This is the
+Fourier series of the fibre integral $`A_\sharp(\varphi e_\xi)` in the modulations of $`\chi`: by
+the defining identity of fibre integration, its Fourier coefficients are
+$`\mathcal{F}\varphi(\xi + A^T m)`.
 
-The cone `Aᵀ Γ` is the pullback `TauCeti.covectorPullback` of `Γ` along `A` over all of `E`. Since
-`Aᵀ` is injective and has a continuous left inverse, `Aᵀ Γ` is again a cone of nonzero covectors,
-closed in `Ω × (E \ {0})` when `Γ` is closed in `Ω' × (E' \ {0})`.
+The cone $`A^T \Gamma` is the pullback {name}`TauCeti.covectorPullback` of $`\Gamma` along $`A` over
+all of $`E`. Since $`A^T` is injective and has a continuous left inverse, $`A^T \Gamma` is again a
+cone of nonzero covectors, closed in $`\Omega \times (E \setminus \{0\})` when $`\Gamma` is closed
+in $`\Omega' \times (E' \setminus \{0\})`.
 
 ## Main results
 
-* `Distribution.isMicrolocallySmoothAt_compCLMOfSubmersion_iff`: `f^* T` is microlocally smooth at
-  `(x, ξ)`, `ξ ≠ 0`, exactly when `T` is microlocally smooth at `(f x, η)` for every `η` with
-  `Df(x)ᵀ η = ξ`.
-* `Distribution.waveFrontSet_compCLMOfSubmersion`: the wave front set of `f^* T`.
-* `TauCeti.pullbackLinearCone`: the cone `Aᵀ Γ`.
-* `TauCeti.smul_mem_pullbackLinearCone`, `TauCeti.ne_zero_of_mem_pullbackLinearCone`,
-  `TauCeti.isOpen_diff_pullbackLinearCone`: for surjective `A`, `Aᵀ Γ` is a cone of nonzero
-  covectors, closed in `Ω × (E \ {0})`, whenever `Γ` is one over `Ω'`.
-* `Distribution.waveFrontSet_compCLMOfSubmersion_linear_subset`: `WF(T) ⊆ Γ` implies
-  `WF(A^* T) ⊆ Aᵀ Γ`.
-* `Distribution.localFourier_compCLMOfSubmersion_linear_eq_tsum`: the lattice series of the
-  localized Fourier transform of `A^* T`.
+* {forward}`Distribution.isMicrolocallySmoothAt_compCLMOfSubmersion_iff`: $`f^* T` is microlocally
+  smooth at $`(x, \xi)`, $`\xi \ne 0`, exactly when $`T` is microlocally smooth at $`(f x, \eta)`
+  for every $`\eta` with $`Df(x)^T \eta = \xi`.
+* {forward}`Distribution.waveFrontSet_compCLMOfSubmersion`: the wave front set of $`f^* T`.
+* {forward}`TauCeti.pullbackLinearCone`: the cone $`A^T \Gamma`.
+* {forward}`TauCeti.smul_mem_pullbackLinearCone`,
+  {forward}`TauCeti.ne_zero_of_mem_pullbackLinearCone`,
+  {forward}`TauCeti.isOpen_diff_pullbackLinearCone`: for surjective $`A`, $`A^T \Gamma` is a cone of
+  nonzero covectors, closed in $`\Omega \times (E \setminus \{0\})`, whenever $`\Gamma` is one over
+  $`\Omega'`.
+* {forward}`Distribution.waveFrontSet_compCLMOfSubmersion_linear_subset`:
+  $`\operatorname{WF}(T) \subseteq \Gamma` implies $`\operatorname{WF}(A^* T) \subseteq A^T \Gamma`.
+* {forward}`Distribution.localFourier_compCLMOfSubmersion_linear_eq_tsum`: the lattice series of the
+  localized Fourier transform of $`A^* T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.4 and Theorem 8.3.1.
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set*, arXiv:1409.7662v2, Proposition 5.1.
@@ -118,9 +130,10 @@ section Linear
 
 variable {A : E →L[ℝ] E'} (hA : Function.Surjective A)
 
-/-- A cutoff `φ x' = φ₁ (A x') ρ (P x')` adapted to the coordinates `x' ↦ (A x', P x')`, equal to
-`1` at `x`, with `φ₁` supported in a given neighbourhood of `A x` and `φ` in a given neighbourhood
-of `x`, where `ρ` is a bump function on `ker A`. -/
+/-- A cutoff $`\varphi(x') = \varphi_1(A x') \rho(P x')` adapted to the coordinates
+$`x' \mapsto (A x', P x')`, equal to $`1` at {lean}`x`, with $`\varphi_1` supported in a given
+neighbourhood of {lean}`A x` and $`\varphi` in a given neighbourhood of {lean}`x`, where $`\rho` is
+a bump function on $`\ker A`. -/
 private theorem exists_coord_cutoff (hAΩ : MapsTo A Ω Ω') {x : E} (hx : x ∈ Ω) {W : Set E'}
     (hW : W ∈ 𝓝 (A x)) {U : Set E} (hU : U ∈ 𝓝 x) :
     ∃ (φ₁ : 𝓓(Ω', ℂ)) (ρ : ContDiffBump (A.linearCoord hA x).2) (φ : 𝓓(Ω, ℂ)), tsupport φ₁ ⊆ W ∧
@@ -169,8 +182,8 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
 variable (hf : ContDiffOn ℝ ∞ A Ω) (hAΩ : MapsTo A Ω Ω')
   (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ A x))
 
-/-- The pullback along a linear map `A` is microlocally smooth in every direction `ξ` that is not
-orthogonal to `ker A`, that is, outside the range of `Aᵀ`. -/
+/-- The pullback along a linear map {lean}`A` is microlocally smooth in every direction {lean}`ξ`
+that is not orthogonal to $`\ker A`, that is, outside the range of $`A^T`. -/
 private theorem isMicrolocallySmoothAt_compCLMOfSubmersion_of_inner_ne_zero (T : 𝓓'(Ω', ℂ))
     {x ξ k : E} (hx : x ∈ Ω) (hk : A k = 0) (hkξ : ⟪k, ξ⟫ ≠ 0) :
     (compCLMOfSubmersion μ ν A hf hAΩ hsurj T).IsMicrolocallySmoothAt x ξ := by
@@ -182,11 +195,13 @@ private theorem isMicrolocallySmoothAt_compCLMOfSubmersion_of_inner_ne_zero (T :
     exact isMicrolocallySmoothAt_of_notMem_dsupport hx (by simp) ξ
   · simpa [TauCeti.constCoeffPrincipalSymbol_def] using hkξ
 
-/-- **The localized Fourier transform of a linear pullback.** For a cutoff
-`φ x = φ₁ (A x) ρ (P x)` adapted to the coordinates `x ↦ (A x, P x)`, the localized Fourier
-transform of `A^* T` at `ζ` is that of `T` with cutoff `φ₁` at `sᵀ ζ`, where `s` is the section
-`linearSection` of `A`, times the Fourier transform of `ρ` on `ker A` at `ζ` and the constant
-`linearScale` comparing the Haar measures. -/
+/-- *The localized Fourier transform of a linear pullback.* For a cutoff
+$`\varphi(x) = \varphi_1(A x) \rho(P x)` adapted to the coordinates $`x \mapsto (A x, P x)`, the
+localized Fourier transform of $`A^* T` at {lean}`ζ` is that of {lean}`T` with cutoff {lean}`φ₁` at
+$`s^T \zeta`, where $`s` is the section
+{name (full := ContinuousLinearMap.linearSection)}`linearSection` of {lean}`A`, times the Fourier
+transform of {lean}`ρ` on $`\ker A` at {lean}`ζ` and the constant
+{name (full := ContinuousLinearMap.linearScale)}`linearScale` comparing the Haar measures. -/
 private theorem localFourier_compCLMOfSubmersion_eq (T : 𝓓'(Ω', ℂ)) (φ₁ : 𝓓(Ω', ℂ))
     (ρ : (A : E →ₗ[ℝ] E').ker → ℂ) {φ : 𝓓(Ω, ℂ)}
     (hφ : ∀ x, φ x = φ₁ (A x) * ρ (A.linearCoord hA x).2) (ζ : E) :
@@ -214,8 +229,8 @@ private theorem localFourier_compCLMOfSubmersion_eq (T : 𝓓'(Ω', ℂ)) (φ₁
   ring
 
 include hA in
-/-- The pullback along a surjective linear map `A` is microlocally smooth at `(x, Aᵀ η)` if `T`
-is microlocally smooth at `(A x, η)`. -/
+/-- The pullback along a surjective linear map {lean}`A` is microlocally smooth at $`(x, A^T \eta)`
+if {lean}`T` is microlocally smooth at {lean}`(A x, η)`. -/
 private theorem isMicrolocallySmoothAt_compCLMOfSubmersion_adjoint (T : 𝓓'(Ω', ℂ)) {x : E}
     (hx : x ∈ Ω) {η : E'} (hη : η ≠ 0) (h : T.IsMicrolocallySmoothAt (A x) η) :
     (compCLMOfSubmersion μ ν A hf hAΩ hsurj T).IsMicrolocallySmoothAt x ((A†) η) := by
@@ -263,8 +278,8 @@ private theorem isMicrolocallySmoothAt_compCLMOfSubmersion_adjoint (T : 𝓓'(Ω
     _ = max 1 M ^ N * (c * R * C) := by ring
 
 include hA in
-/-- Conversely, `T` is microlocally smooth at `(A x, η)` if its pullback along a surjective linear
-map `A` is microlocally smooth at `(x, Aᵀ η)`. -/
+/-- Conversely, {lean}`T` is microlocally smooth at {lean}`(A x, η)` if its pullback along a
+surjective linear map {lean}`A` is microlocally smooth at $`(x, A^T \eta)`. -/
 private theorem IsMicrolocallySmoothAt.of_compCLMOfSubmersion_adjoint (T : 𝓓'(Ω', ℂ)) {x : E}
     (hx : x ∈ Ω) {η : E'}
     (h : (compCLMOfSubmersion μ ν A hf hAΩ hsurj T).IsMicrolocallySmoothAt x ((A†) η)) :
@@ -309,9 +324,9 @@ private theorem IsMicrolocallySmoothAt.of_compCLMOfSubmersion_adjoint (T : 𝓓'
         exact hC _ hη'
 
 include hA in
-/-- **The wave front set of a pullback along a surjective linear map, pointwise.** The pullback
-`A^* T` is microlocally smooth at `(x, ξ)`, `ξ ≠ 0`, exactly when `T` is microlocally smooth at
-`(A x, η)` for every `η` with `Aᵀ η = ξ`. -/
+/-- *The wave front set of a pullback along a surjective linear map, pointwise.* The pullback
+$`A^* T` is microlocally smooth at $`(x, \xi)`, $`\xi \ne 0`, exactly when {lean}`T` is microlocally
+smooth at $`(A x, \eta)` for every $`\eta` with $`A^T \eta = \xi`. -/
 private theorem isMicrolocallySmoothAt_compCLMOfSubmersion_linear_iff (T : 𝓓'(Ω', ℂ)) {x ξ : E}
     (hx : x ∈ Ω) (hξ : ξ ≠ 0) :
     (compCLMOfSubmersion μ ν A hf hAΩ hsurj T).IsMicrolocallySmoothAt x ξ ↔
@@ -344,8 +359,8 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace E'] [BorelSpace E']
   {f : E → E'} (hf : ContDiffOn ℝ ∞ f Ω) (hfΩ : MapsTo f Ω Ω')
   (hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ f x))
 
-/-- Where `f = A ∘ Θ` for a change of variables `Θ` and a linear map `A`, the pullback `f^* T` is
-the pullback along `Θ` of `A^* T`. -/
+/-- Where $`f = A \circ \Theta` for a change of variables {lean}`Θ` and a linear map {lean}`A`, the
+pullback $`f^* T` is the pullback along {lean}`Θ` of $`A^* T`. -/
 private theorem restrictCLM_compCLMOfSubmersion_eq (T : 𝓓'(Ω', ℂ))
     {Θ : OpenPartialHomeomorph E E} (hΘ : ContDiffOn ℝ ∞ Θ Θ.source)
     (hΘ' : ContDiffOn ℝ ∞ Θ.symm Θ.target) {U V : Opens E} (hU : (U : Set E) = Θ.source)
@@ -368,10 +383,10 @@ private theorem restrictCLM_compCLMOfSubmersion_eq (T : 𝓓'(Ω', ℂ))
     compCLMOfSubmersion_comp μ μ (hU ▸ hΘ) hΘUV hΘsurj ν A.contDiff.contDiffOn hAV hAsurj,
     compCLMOfSubmersion_eq_compCLMOfOpenPartialHomeomorph]
 
-/-- **The wave front set of a pullback along a submersion, pointwise** (Hörmander I,
-Theorem 8.2.4). The pullback `f^* T` is microlocally smooth at `(x, ξ)`, `ξ ≠ 0`, exactly when
-`T` is microlocally smooth at `(f x, η)` for every `η` with `Df(x)ᵀ η = ξ`. Since `Df(x)ᵀ` is
-injective, there is at most one such `η`. -/
+/-- *The wave front set of a pullback along a submersion, pointwise* (Hörmander I, Theorem 8.2.4).
+The pullback $`f^* T` is microlocally smooth at $`(x, \xi)`, $`\xi \ne 0`, exactly when {lean}`T` is
+microlocally smooth at $`(f x, \eta)` for every $`\eta` with $`Df(x)^T \eta = \xi`. Since $`Df(x)^T`
+is injective, there is at most one such $`\eta`. -/
 theorem isMicrolocallySmoothAt_compCLMOfSubmersion_iff (T : 𝓓'(Ω', ℂ)) {x ξ : E} (hx : x ∈ Ω)
     (hξ : ξ ≠ 0) :
     (compCLMOfSubmersion μ ν f hf hfΩ hsurj T).IsMicrolocallySmoothAt x ξ ↔
@@ -411,9 +426,11 @@ theorem isMicrolocallySmoothAt_compCLMOfSubmersion_iff (T : 𝓓'(Ω', ℂ)) {x 
   exact forall_congr' fun η ↦ imp_congr_left
     (Θ.adjoint_apply_eq_adjoint_fderiv_symm_apply_iff hxΘ hd hds A η ξ)
 
-/-- **The wave front set of a pullback along a submersion** (Hörmander I, Theorem 8.2.4): the
-covectors of `WF(f^* T)` are exactly the `(x, Df(x)ᵀ η)` with `x ∈ Ω` and `(f x, η) ∈ WF(T)`.
-No condition on `WF(T)` is needed, since `Df(x)ᵀ η ≠ 0` for every `η ≠ 0`. -/
+/-- *The wave front set of a pullback along a submersion* (Hörmander I, Theorem 8.2.4): the
+covectors of $`\operatorname{WF}(f^* T)` are exactly the $`(x, Df(x)^T \eta)` with $`x \in \Omega`
+and $`(f(x), \eta) \in \operatorname{WF}(T)`. No condition on $`\operatorname{WF}(T)` is needed,
+since $`Df(x)^T \eta \ne 0` for every $`\eta \ne 0`.
+-/
 theorem waveFrontSet_compCLMOfSubmersion (T : 𝓓'(Ω', ℂ)) :
     (compCLMOfSubmersion μ ν f hf hfΩ hsurj T).waveFrontSet =
       TauCeti.covectorPullback f Ω T.waveFrontSet := by
@@ -446,10 +463,10 @@ namespace TauCeti
 variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
 
-/-- The pullback `Aᵀ Γ = {(x, Aᵀ η) | (A x, η) ∈ Γ}` of a set `Γ` of covectors on `E'` along a
-linear map `A : E →L[ℝ] E'`. It contains the wave front set of the pullback along `A` of a
-distribution with wave front set in `Γ`
-(`Distribution.waveFrontSet_compCLMOfSubmersion_linear_subset`). -/
+/-- The pullback $`A^T \Gamma = \{(x, A^T \eta) \mid (A x, \eta) \in \Gamma\}` of a set {lean}`Γ` of
+covectors on {lean}`E'` along a linear map {lean}`A : E →L[ℝ] E'`. It contains the wave front set of
+the pullback along {lean}`A` of a distribution with wave front set in {lean}`Γ`
+({forward}`Distribution.waveFrontSet_compCLMOfSubmersion_linear_subset`). -/
 def pullbackLinearCone (A : E →L[ℝ] E') (Γ : Set (E' × E')) : Set (E × E) :=
   {p | ∃ η, (A p.1, η) ∈ Γ ∧ (A†) η = p.2}
 
@@ -462,13 +479,14 @@ theorem pullbackLinearCone_mono {A : E →L[ℝ] E'} {Γ Γ' : Set (E' × E')} (
     pullbackLinearCone A Γ ⊆ pullbackLinearCone A Γ' :=
   fun _ ⟨η, hη, hη'⟩ ↦ ⟨η, h hη, hη'⟩
 
-/-- `Aᵀ Γ` is the pullback `A^* Γ` of `Γ` along `A` over all of `E`. -/
+/-- $`A^T \Gamma` is the pullback $`A^* \Gamma` of {lean}`Γ` along {lean}`A` over all of {lean}`E`.
+-/
 theorem pullbackLinearCone_eq_covectorPullback (A : E →L[ℝ] E') (Γ : Set (E' × E')) :
     pullbackLinearCone A Γ = covectorPullback A univ Γ := by
   ext
   simp [ContinuousLinearMap.fderiv]
 
-/-- The pullback `Aᵀ Γ` of a cone along a linear map is a cone. -/
+/-- The pullback $`A^T \Gamma` of a cone along a linear map is a cone. -/
 theorem smul_mem_pullbackLinearCone {A : E →L[ℝ] E'} {Γ : Set (E' × E')}
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) {p : E × E}
     (hp : p ∈ pullbackLinearCone A Γ) {t : ℝ} (ht : 0 < t) :
@@ -476,8 +494,8 @@ theorem smul_mem_pullbackLinearCone {A : E →L[ℝ] E'} {Γ : Set (E' × E')}
   rw [pullbackLinearCone_eq_covectorPullback] at hp ⊢
   exact smul_mem_covectorPullback hcone hp ht
 
-/-- Along a surjective linear map `A`, the transpose `Aᵀ` is injective, so `Aᵀ Γ` contains no
-zero covector when `Γ` contains none. -/
+/-- Along a surjective linear map {lean}`A`, the transpose $`A^T` is injective, so $`A^T \Gamma`
+contains no zero covector when {lean}`Γ` contains none. -/
 theorem ne_zero_of_mem_pullbackLinearCone {A : E →L[ℝ] E'} {Γ : Set (E' × E')}
     (hA : Function.Surjective A) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {p : E × E}
     (hp : p ∈ pullbackLinearCone A Γ) : p.2 ≠ 0 := by
@@ -486,9 +504,10 @@ theorem ne_zero_of_mem_pullbackLinearCone {A : E →L[ℝ] E'} {Γ : Set (E' × 
   rw [ContinuousLinearMap.fderiv]
   exact ContinuousLinearMap.adjoint_injective_iff_denseRange.2 hA.denseRange
 
-/-- **The cone `Aᵀ Γ` is closed.** Let `A` be surjective, mapping `Ω` into `Ω'`, and let `Γ` be
-closed in `Ω' × (E' \ {0})`. Then `Aᵀ Γ = {(x, Aᵀ η) | (A x, η) ∈ Γ}` is closed in
-`Ω × (E \ {0})`, since `Aᵀ` has a continuous left inverse. -/
+/-- *The cone $`A^T \Gamma` is closed.* Let {lean}`A` be surjective, mapping {lean}`Ω` into
+{lean}`Ω'`, and let {lean}`Γ` be closed in $`\Omega' \times (E' \setminus \{0\})`. Then
+$`A^T \Gamma = \{(x, A^T \eta) \mid (A x, \eta) \in \Gamma\}` is closed in
+$`\Omega \times (E \setminus \{0\})`, since $`A^T` has a continuous left inverse. -/
 theorem isOpen_diff_pullbackLinearCone {A : E →L[ℝ] E'} {Γ : Set (E' × E')} {Ω : Set E}
     {Ω' : Set E'} (hΩ : IsOpen Ω) (hAΩ : MapsTo A Ω Ω') (hA : Function.Surjective A)
     (hΓ : IsOpen ((Ω' ×ˢ {0}ᶜ) \ Γ)) :
@@ -515,8 +534,9 @@ variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finite
   {A : E →L[ℝ] E'} {Ω : Opens E} {Ω' : Opens E'} {hf : ContDiffOn ℝ ∞ A Ω}
   {hsurj : ∀ x ∈ Ω, Function.Surjective (fderiv ℝ A x)}
 
-/-- **The wave front set of a pullback along a linear map.** If the wave front set of `T` lies in
-`Γ`, that of its pullback along `A` lies in `Aᵀ Γ = {(x, Aᵀ η) | (A x, η) ∈ Γ}`. -/
+/-- *The wave front set of a pullback along a linear map.* If the wave front set of {lean}`T` lies
+in {lean}`Γ`, that of its pullback along {lean}`A` lies in
+$`A^T \Gamma = \{(x, A^T \eta) \mid (A x, \eta) \in \Gamma\}`. -/
 theorem waveFrontSet_compCLMOfSubmersion_linear_subset (μ : Measure E) [μ.IsAddHaarMeasure]
     (ν : Measure E') [ν.IsAddHaarMeasure] (hAΩ : MapsTo A Ω Ω') {T : 𝓓'(Ω', ℂ)}
     {Γ : Set (E' × E')} (hT : T.waveFrontSet ⊆ Γ) :
@@ -526,11 +546,13 @@ theorem waveFrontSet_compCLMOfSubmersion_linear_subset (μ : Measure E) [μ.IsAd
   obtain ⟨-, η, hη, hξ⟩ := mem_covectorPullback.1 hmem
   exact ⟨η, hT hη, by simpa only [A.fderiv] using hξ⟩
 
-/-- **The localized Fourier transform of a pullback along a linear map as a lattice series.** Let
-`χ` be equal to one on the image under `A` of the support of `φ`, and let the translates of
-`tsupport χ` by the lattice `L` meet it only for the translation `0`. Then
+/-- *The localized Fourier transform of a pullback along a linear map as a lattice series.* Let
+{lean}`χ` be equal to one on the image under {lean}`A` of the support of {lean}`φ`, and let the
+translates of {lean}`tsupport χ` by the lattice {lean}`L` meet it only for the translation $`0`.
+Then
 
-`A^* T (φ e_ξ) = ∑ m ∈ L*, (covolume L)⁻¹ 𝓕 φ (ξ + Aᵀ m) T (χ e_(-m))`. -/
+$`A^* T(\varphi e_\xi) = \sum_{m \in L^*} (\operatorname{covolume} L)^{-1} \mathcal{F}\varphi(\xi + A^T m) \, T(\chi e_{-m})`.
+-/
 theorem localFourier_compCLMOfSubmersion_linear_eq_tsum (hAΩ : MapsTo A Ω Ω') (T : 𝓓'(Ω', ℂ))
     {φ : 𝓓(Ω, ℂ)} {χ : 𝓓(Ω', ℂ)} (hχ : EqOn χ 1 (A '' tsupport φ)) (L : Submodule ℤ E')
     [DiscreteTopology L] [IsZLattice ℝ L]

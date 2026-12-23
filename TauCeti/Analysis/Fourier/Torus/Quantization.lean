@@ -7,36 +7,43 @@ module
 
 public import Mathlib.Analysis.Fourier.AddCircleMulti
 public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left quantization on the torus
 
-The left quantization on the torus `𝕋ᵈ = ℝᵈ / ℤᵈ` (`UnitAddTorus d`) of a symbol `a(x, k)`,
-continuous in `x ∈ 𝕋ᵈ` and indexed by the frequency `k ∈ ℤᵈ`, acts on trigonometric polynomials
-`∑ₖ u(k) e_k`, with finitely supported coefficients `u` and the Fourier modes
-`e_k = UnitAddTorus.mFourier k`, by `Op(a) e_k = a(·, k) e_k`. Informally, for a bounded symbol
-`a` that does not depend on `x` this agrees on trigonometric polynomials with the Fourier
-multiplier `TauCeti.UnitAddTorus.fourierMultiplier` (no lemma here proves this); here the symbol
-may depend on `x` and need not be bounded in `k`.
+The left quantization on the torus $`\mathbb{T}^d = \mathbb{R}^d / \mathbb{Z}^d`
+({forward_lean}`UnitAddTorus d`) of a symbol $`a(x, k)`, continuous in $`x \in \mathbb{T}^d` and
+indexed by the frequency $`k \in \mathbb{Z}^d`, acts on trigonometric polynomials
+$`\sum_k u(k) e_k`, with finitely supported coefficients $`u` and the Fourier modes $`e_k` =
+{name}`UnitAddTorus.mFourier` $`k`, by $`\operatorname{Op}(a) e_k = a(\cdot, k) e_k`. Informally,
+for a bounded symbol $`a` that does not depend on $`x` this agrees on trigonometric polynomials with
+the Fourier multiplier
+{name (scope := "TauCeti.Analysis.Fourier.Torus.Multiplier")}`TauCeti.UnitAddTorus.fourierMultiplier`
+(no lemma here proves this); here the symbol may depend on $`x` and need not be bounded in $`k`.
 
-For a symbol `b(k) e_ν(x)` with one spatial frequency `ν`, the formal adjoint of `Op(a)` for the
-`L²` pairing is the quantization of `conj (b (k - ν)) e_{-ν}(x)`: the frequency at which `b` is
-evaluated is shifted by `ν` (`TauCeti.UnitAddTorus.inner_quantize_smul_mFourier`). The `L²`
-statements use the product of the Haar probability measures on the circle factors as the volume,
-which `open scoped TauCeti.UnitAddTorus.Haar` provides.
+For a symbol $`b(k) e_{\nu}(x)` with one spatial frequency $`\nu`, the formal adjoint of
+$`\operatorname{Op}(a)` for the $`L^2` pairing is the quantization of
+$`\overline{b(k - \nu)}\, e_{-\nu}(x)`: the frequency at which $`b` is evaluated is shifted by
+$`\nu` ({forward}`TauCeti.UnitAddTorus.inner_quantize_smul_mFourier`). The $`L^2` statements use the
+product of the Haar probability measures on the circle factors as the volume, which
+{syntax command}`open scoped TauCeti.UnitAddTorus.Haar` provides.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.quantize`: the left quantization of a symbol on trigonometric
+* {forward}`TauCeti.UnitAddTorus.quantize`: the left quantization of a symbol on trigonometric
   polynomials.
-* `TauCeti.UnitAddTorus.quantize_single`: `Op(a) e_k = a(·, k) e_k`.
-* `TauCeti.UnitAddTorus.inner_toLp_mFourier`: the Fourier modes are orthonormal in `L²(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.inner_quantize_smul_mFourier`: the formal adjoint of a symbol with one
-  spatial frequency.
+* {forward}`TauCeti.UnitAddTorus.quantize_single`: $`\operatorname{Op}(a) e_k = a(\cdot, k) e_k`.
+* {forward}`TauCeti.UnitAddTorus.inner_toLp_mFourier`: the Fourier modes are orthonormal in
+  $`L^2(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.inner_quantize_smul_mFourier`: the formal adjoint of a symbol with
+  one spatial frequency.
 
 ## References
 
-* M. Ruzhansky and V. Turunen, *Pseudo-Differential Operators and Symmetries*, Birkhäuser, 2010,
+* M. Ruzhansky and V. Turunen, _Pseudo-Differential Operators and Symmetries_, Birkhäuser, 2010,
   Chapter 4 (toroidal quantization of symbols on the torus).
 -/
 
@@ -57,39 +64,44 @@ local notation "ι" => ContinuousMap.toLp (E := ℂ) 2 volume ℂ
 
 variable {d : Type*} [Fintype d]
 
-/-- The Fourier modes are orthonormal in `L²(𝕋ᵈ)`: `⟪e_j, e_k⟫ = δ_{jk}`. -/
+/-- The Fourier modes are orthonormal in $`L^2(\mathbb{T}^d)`:
+$`\langle e_j, e_k \rangle = \delta_{jk}`. -/
 @[simp]
 theorem inner_toLp_mFourier (j k : d → ℤ) :
     ⟪ι (mFourier j), ι (mFourier k)⟫_ℂ = if j = k then 1 else 0 :=
   orthonormal_iff_ite.mp orthonormal_mFourier j k
 
-/-- The **left quantization on the torus** `𝕋ᵈ = ℝᵈ / ℤᵈ` of a symbol `a(x, k)`, continuous in
-`x ∈ 𝕋ᵈ` and indexed by the frequency `k ∈ ℤᵈ`, acting on trigonometric polynomials: the
-polynomial `∑ₖ u(k) e_k`, with finitely supported coefficients `u` and the Fourier modes
-`e_k = UnitAddTorus.mFourier k`, is sent to `Op(a) u = ∑ₖ u(k) a(·, k) e_k`. So
-`Op(a) e_k = a(·, k) e_k` (`quantize_single`), and `Op(1) u` is the polynomial itself. -/
+/-- The *left quantization on the torus* $`\mathbb{T}^d = \mathbb{R}^d / \mathbb{Z}^d` of a symbol
+$`a(x, k)`, continuous in $`x \in \mathbb{T}^d` and indexed by the frequency $`k \in \mathbb{Z}^d`,
+acting on trigonometric polynomials: the polynomial $`\sum_k u(k) e_k`, with finitely supported
+coefficients $`u` and the Fourier modes $`e_k` = {name}`UnitAddTorus.mFourier` $`k`, is sent to
+$`\operatorname{Op}(a) u = \sum_k u(k) a(\cdot, k) e_k`. So
+$`\operatorname{Op}(a) e_k = a(\cdot, k) e_k` ({forward}`quantize_single`), and
+$`\operatorname{Op}(1) u` is the polynomial itself. -/
 def quantize (a : (d → ℤ) → C(UnitAddTorus d, ℂ)) :
     ((d → ℤ) →₀ ℂ) →ₗ[ℂ] C(UnitAddTorus d, ℂ) :=
   Finsupp.linearCombination ℂ fun k ↦ a k * mFourier k
 
-/-- `Op(a)` sends the trigonometric polynomial `∑ₖ u(k) e_k` to `∑ₖ u(k) a(·, k) e_k`. -/
+/-- $`\operatorname{Op}(a)` sends the trigonometric polynomial $`\sum_k u(k) e_k` to
+$`\sum_k u(k) a(\cdot, k) e_k`. -/
 theorem quantize_apply (a : (d → ℤ) → C(UnitAddTorus d, ℂ)) (u : (d → ℤ) →₀ ℂ) :
     quantize a u = u.sum fun k c ↦ c • (a k * mFourier k) :=
   Finsupp.linearCombination_apply ..
 
-/-- `Op(a)` sends the multiple `c e_k` of a Fourier mode to `c a(·, k) e_k`. -/
+/-- $`\operatorname{Op}(a)` sends the multiple $`c e_k` of a Fourier mode to $`c a(\cdot, k) e_k`.
+-/
 @[simp]
 theorem quantize_single (a : (d → ℤ) → C(UnitAddTorus d, ℂ)) (k : d → ℤ) (c : ℂ) :
     quantize a (Finsupp.single k c) = c • (a k * mFourier k) :=
   Finsupp.linearCombination_single ..
 
-/-- `Op(1)` sends the multiple `c e_k` of a Fourier mode to `c e_k`. -/
+/-- $`\operatorname{Op}(1)` sends the multiple $`c e_k` of a Fourier mode to $`c e_k`. -/
 theorem quantize_one_single (k : d → ℤ) (c : ℂ) :
     quantize 1 (Finsupp.single k c) = c • mFourier k := by
   rw [quantize_single, Pi.one_apply, one_mul]
 
-/-- A symbol `b(k) e_ν(x)` with the single spatial frequency `ν` sends the mode `e_k` to the
-mode `e_{ν + k}`. -/
+/-- A symbol $`b(k) e_{\nu}(x)` with the single spatial frequency {lean}`ν` sends the mode $`e_k` to
+the mode $`e_{\nu + k}`. -/
 theorem quantize_smul_mFourier_single (ν : d → ℤ) (b : (d → ℤ) → ℂ) (k : d → ℤ) (c : ℂ) :
     quantize (fun k ↦ b k • mFourier ν) (Finsupp.single k c) =
       (c * b k) • mFourier (ν + k) := by
@@ -98,10 +110,10 @@ theorem quantize_smul_mFourier_single (ν : d → ℤ) (b : (d → ℤ) → ℂ)
   ext x
   simp [mFourier_add]
 
-/-- **The formal adjoint of a symbol with one spatial frequency.** For the `L²` pairing of
-trigonometric polynomials, the formal adjoint of the left quantization of `b(k) e_ν(x)` is the
-left quantization of `conj (b (k - ν)) e_{-ν}(x)`: the frequency at which `b` is evaluated is
-shifted by `ν`. -/
+/-- *The formal adjoint of a symbol with one spatial frequency.* For the $`L^2` pairing of
+trigonometric polynomials, the formal adjoint of the left quantization of $`b(k) e_{\nu}(x)` is the
+left quantization of $`\overline{b(k - \nu)}\, e_{-\nu}(x)`: the frequency at which {lean}`b` is
+evaluated is shifted by {lean}`ν`. -/
 theorem inner_quantize_smul_mFourier (ν : d → ℤ) (b : (d → ℤ) → ℂ)
     (u v : (d → ℤ) →₀ ℂ) :
     ⟪ι (quantize (fun k ↦ b k • mFourier ν) u), ι (quantize 1 v)⟫_ℂ =

@@ -8,61 +8,79 @@ module
 public import TauCeti.Analysis.Fourier.Pairing.PartialFourier
 
 import TauCeti.LinearAlgebra.BilinearForm.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial Fourier transforms for a nondegenerate complex pairing
 
-Let `V₁` and `V₂` be finite-dimensional complex vector spaces with complex bilinear forms `B₁` and
-`B₂`. With the character `ψ_ℂ = 𝐞 ∘ Tr_{ℂ/ℝ}` (`TauCeti.complexTraceChar`) and the complex self-dual
-measures `B₁.complexSelfDualMeasure`, `B₂.complexSelfDualMeasure`, the partial Fourier transforms
-are
+Let $`V_1` and $`V_2` be finite-dimensional complex vector spaces with complex bilinear forms $`B_1`
+and $`B_2`. With the character
+$`\psi_{\mathbb{C}} = \mathbf{e} \circ \operatorname{Tr}_{\mathbb{C}/\mathbb{R}}`
+({name}`TauCeti.complexTraceChar`) and the complex self-dual measures
+{name}`LinearMap.BilinForm.complexSelfDualMeasure` of B₁,
+{name}`LinearMap.BilinForm.complexSelfDualMeasure` of B₂, the partial Fourier transforms are
 
-`B₂.complexPartialFourierSnd f (x, η) = ∫ ψ_ℂ (-B₂ y η) f (x, y) dy`,
-`B₁.complexPartialFourierFst f (ξ, y) = ∫ ψ_ℂ (-B₁ x ξ) f (x, y) dx`.
+$`\operatorname{complexPartialFourierSnd}_{B_2}(f)(x, \eta) = \int \psi_{\mathbb{C}}(-B_2(y, \eta)) f(x, y) \, dy`,
+$`\operatorname{complexPartialFourierFst}_{B_1}(f)(\xi, y) = \int \psi_{\mathbb{C}}(-B_1(x, \xi)) f(x, y) \, dx`.
 
-Since `ψ_ℂ (B x y) = 𝐞 (Tr_{ℂ/ℝ} (B x y))` and the complex self-dual measure of `B` is the
-self-dual measure of the real form `Tr_{ℂ/ℝ} ∘ B`, each is the real partial transform
-`LinearMap.BilinForm.partialFourierSnd` (resp. `partialFourierFst`) for `Tr_{ℂ/ℝ} ∘ B`
-(`LinearMap.BilinForm.complexPartialFourierSnd_eq_partialFourierSnd`). Transposes, alternation and
-nondegeneracy pass from `B` to `Tr_{ℂ/ℝ} ∘ B`, and `Tr_{ℂ/ℝ} ∘ (B₁.prod B₂)` is the orthogonal sum
-of the two real forms, so the real theory gives: the tensor formula, Fubini (either composite of the
-two partial transforms is the transform for `B₁.prod B₂`, and they commute), the square
-`f ↦ f ∘ (1 × (-τ))` for `B₂ (τ x) y = B₂ y x`, and, on Schwartz space, continuous linear maps
-which are continuous linear automorphisms for nondegenerate forms.
+Since $`\psi_{\mathbb{C}}(B(x, y)) = \mathbf{e}(\operatorname{Tr}_{\mathbb{C}/\mathbb{R}}(B(x, y)))`
+and the complex self-dual measure of $`B` is the self-dual measure of the real form
+$`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`, each is the real partial transform
+{name}`LinearMap.BilinForm.partialFourierSnd` (resp.
+{name (full := LinearMap.BilinForm.partialFourierFst)}`partialFourierFst`) for
+$`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`
+({forward}`LinearMap.BilinForm.complexPartialFourierSnd_eq_partialFourierSnd`). Transposes,
+alternation and nondegeneracy pass from $`B` to
+$`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`, and
+$`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ \operatorname{prod}(B_1, B_2)` is the orthogonal
+sum of the two real forms, so the real theory gives: the tensor formula, Fubini (either composite of
+the two partial transforms is the transform for $`\operatorname{prod}(B_1, B_2)`, and they commute),
+the square $`f \mapsto f \circ (1 \times (-\tau))` for $`B_2(\tau(x), y) = B_2(y, x)`, and, on
+Schwartz space, continuous linear maps which are continuous linear automorphisms for nondegenerate
+forms.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.complexPartialFourierSnd`, `LinearMap.BilinForm.complexPartialFourierFst`:
-  the partial transforms for `ψ_ℂ` of functions on `X × V₂` and `V₁ × Y`.
-* `LinearMap.BilinForm.complexSchwartzPartialFourierSnd`,
-  `LinearMap.BilinForm.complexSchwartzPartialFourierFst`: the partial transforms as continuous
-  linear maps of `𝓢(V₁ × V₂, F)`, and `complexSchwartzPartialFourierSndCLE`,
-  `complexSchwartzPartialFourierFstCLE`: the continuous linear equivalences for nondegenerate
-  forms, with inverses `complexSchwartzPartialFourierSndCLE_symm_apply`,
-  `complexSchwartzPartialFourierFstCLE_symm_apply`.
+* {forward}`LinearMap.BilinForm.complexPartialFourierSnd`,
+  {forward}`LinearMap.BilinForm.complexPartialFourierFst`: the partial transforms for
+  $`\psi_{\mathbb{C}}` of functions on $`X \times V_2` and $`V_1 \times Y`.
+* {forward}`LinearMap.BilinForm.complexSchwartzPartialFourierSnd`,
+  {forward}`LinearMap.BilinForm.complexSchwartzPartialFourierFst`: the partial transforms as
+  continuous linear maps of $`\mathcal{S}(V_1 \times V_2, F)`, and
+  {forward (full := LinearMap.BilinForm.complexSchwartzPartialFourierSndCLE)}`complexSchwartzPartialFourierSndCLE`,
+  {forward (full := LinearMap.BilinForm.complexSchwartzPartialFourierFstCLE)}`complexSchwartzPartialFourierFstCLE`:
+  the continuous linear equivalences for nondegenerate forms, with inverses
+  {forward (full := LinearMap.BilinForm.complexSchwartzPartialFourierSndCLE_symm_apply)}`complexSchwartzPartialFourierSndCLE_symm_apply`,
+  {forward (full := LinearMap.BilinForm.complexSchwartzPartialFourierFstCLE_symm_apply)}`complexSchwartzPartialFourierFstCLE_symm_apply`.
 
 ## Main results
 
-* `LinearMap.BilinForm.complexSelfDualMeasure_prod`: the complex self-dual measure of
-  `B₁.prod B₂` is the product of the complex self-dual measures.
-* `LinearMap.BilinForm.complexPartialFourierSnd_prod_smul`, `complexPartialFourierFst_prod_smul`:
+* {forward}`LinearMap.BilinForm.complexSelfDualMeasure_prod`: the complex self-dual measure of
+  $`B_1` and $`B_2` combined by {name}`LinearMap.BilinForm.prod` is the product of the complex
+  self-dual measures.
+* {forward}`LinearMap.BilinForm.complexPartialFourierSnd_prod_smul`,
+  {forward (full := LinearMap.BilinForm.complexPartialFourierFst_prod_smul)}`complexPartialFourierFst_prod_smul`:
   the tensor formulas.
-* `LinearMap.BilinForm.fourierIntegral_eq_complexPartialFourierFst_complexPartialFourierSnd`,
-  `fourierIntegral_eq_complexPartialFourierSnd_complexPartialFourierFst`,
-  `complexPartialFourierFst_complexPartialFourierSnd_comm`: Fubini for integrable functions.
-* `LinearMap.BilinForm.complexPartialFourierSnd_complexPartialFourierSnd`: `f ↦ f (x, -τ y)` for
-  the square, with the alternating case, and the same in the first variable.
-* `LinearMap.BilinForm.complexSchwartzPartialFourierSnd_complexSchwartzPartialFourierSnd`,
-  `complexSchwartzPartialFourierSnd_bijective`,
-  `fourierIntegral_eq_complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd`,
-  `complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd_comm` and their analogues:
-  the Schwartz-space statements.
+* {forward}`LinearMap.BilinForm.fourierIntegral_eq_complexPartialFourierFst_complexPartialFourierSnd`,
+  {forward (full := LinearMap.BilinForm.fourierIntegral_eq_complexPartialFourierSnd_complexPartialFourierFst)}`fourierIntegral_eq_complexPartialFourierSnd_complexPartialFourierFst`,
+  {forward (full := LinearMap.BilinForm.complexPartialFourierFst_complexPartialFourierSnd_comm)}`complexPartialFourierFst_complexPartialFourierSnd_comm`:
+  Fubini for integrable functions.
+* {forward}`LinearMap.BilinForm.complexPartialFourierSnd_complexPartialFourierSnd`:
+  $`f \mapsto f(x, -\tau(y))` for the square, with the alternating case, and the same in the first
+  variable.
+* {forward}`LinearMap.BilinForm.complexSchwartzPartialFourierSnd_complexSchwartzPartialFourierSnd`,
+  {forward (full := LinearMap.BilinForm.complexSchwartzPartialFourierSnd_bijective)}`complexSchwartzPartialFourierSnd_bijective`,
+  {forward (full := LinearMap.BilinForm.fourierIntegral_eq_complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd)}`fourierIntegral_eq_complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd`,
+  {forward (full := LinearMap.BilinForm.complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd_comm)}`complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd_comm`
+  and their analogues: the Schwartz-space statements.
 
 ## References
 
-* J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, in J. W. S. Cassels and
-  A. Fröhlich, eds., *Algebraic Number Theory* (1967), §2.2.
-* A. Weil, *Basic Number Theory*, Chapter VII, §2.
+* J. Tate, _Fourier analysis in number fields and Hecke's zeta-functions_, in J. W. S. Cassels and
+  A. Fröhlich, eds., _Algebraic Number Theory_ (1967), §2.2.
+* A. Weil, _Basic Number Theory_, Chapter VII, §2.
 -/
 
 public section
@@ -82,14 +100,15 @@ section Snd
 variable {X V F : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [MeasurableSpace V] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The partial Fourier transform in the second variable** for the complex pairing `B`, the
-character `ψ_ℂ` and the complex self-dual measure: `(x, η) ↦ ∫ ψ_ℂ (-B y η) f (x, y) dy`. -/
+/-- *The partial Fourier transform in the second variable* for the complex pairing {lean}`B`, the
+character $`\psi_{\mathbb{C}}` and the complex self-dual measure:
+$`(x, \eta) \mapsto \int \psi_{\mathbb{C}}(-B(y, \eta)) f(x, y) \, dy`. -/
 def complexPartialFourierSnd (B : BilinForm ℂ V) (f : X × V → F) (p : X × V) : F :=
   VectorFourier.fourierIntegral TauCeti.complexTraceChar B.complexSelfDualMeasure B
     (fun y ↦ f (p.1, y)) p.2
 
-/-- The complex partial transform in the second variable at `(x, η)` is the transform of the
-fibre `f (x, ·)` at `η`. -/
+/-- The complex partial transform in the second variable at $`(x, \eta)` is the transform of the
+fibre $`f (x, \cdot)` at $`\eta`. -/
 theorem complexPartialFourierSnd_apply (B : BilinForm ℂ V) (f : X × V → F) (p : X × V) :
     B.complexPartialFourierSnd f p =
       VectorFourier.fourierIntegral TauCeti.complexTraceChar B.complexSelfDualMeasure B
@@ -97,7 +116,7 @@ theorem complexPartialFourierSnd_apply (B : BilinForm ℂ V) (f : X × V → F) 
   (rfl)
 
 /-- The complex partial transform in the second variable is the real partial transform for the
-real form `Tr_{ℂ/ℝ} ∘ B`. -/
+real form $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`. -/
 theorem complexPartialFourierSnd_eq_partialFourierSnd (B : BilinForm ℂ V) (f : X × V → F) :
     B.complexPartialFourierSnd f = ((Algebra.trace ℝ ℂ).compBilinForm B).partialFourierSnd f := by
   ext p
@@ -109,8 +128,8 @@ theorem complexPartialFourierSnd_const_smul (B : BilinForm ℂ V) (c : ℂ) (f :
     B.complexPartialFourierSnd (c • f) = c • B.complexPartialFourierSnd f := by
   simp only [complexPartialFourierSnd_eq_partialFourierSnd, partialFourierSnd_const_smul]
 
-/-- The complex partial transform in the second variable of `(x, y) ↦ f₁ x • f₂ y` is
-`(x, η) ↦ f₁ x • f̂₂ η`. -/
+/-- The complex partial transform in the second variable of $`(x, y) \mapsto f_1 x \cdot f_2 y` is
+$`(x, \eta) \mapsto f_1 x \cdot \hat{f}_2 \eta`. -/
 theorem complexPartialFourierSnd_prod_smul (B : BilinForm ℂ V) (f₁ : X → ℂ) (f₂ : V → F)
     (p : X × V) :
     B.complexPartialFourierSnd (fun q ↦ f₁ q.1 • f₂ q.2) p =
@@ -121,8 +140,8 @@ theorem complexPartialFourierSnd_prod_smul (B : BilinForm ℂ V) (f₁ : X → �
 
 variable [BorelSpace V]
 
-/-- The complex partial transform in the second variable is additive at `p = (x, η)` on functions
-whose fibres through `x` are integrable. -/
+/-- The complex partial transform in the second variable is additive at $`p = (x, \eta)` on
+functions whose fibres through $`x` are integrable. -/
 theorem complexPartialFourierSnd_add (B : BilinForm ℂ V) {f g : X × V → F} {p : X × V}
     (hf : Integrable (fun y ↦ f (p.1, y)) B.complexSelfDualMeasure)
     (hg : Integrable (fun y ↦ g (p.1, y)) B.complexSelfDualMeasure) :
@@ -134,10 +153,10 @@ theorem complexPartialFourierSnd_add (B : BilinForm ℂ V) {f g : X × V → F} 
 
 variable [CompleteSpace F]
 
-/-- **Inversion for the complex partial transform in the second variable**: if `B` is
-nondegenerate, `B (τ x) y = B y x`, the fibre `f (x, ·)` through `p = (x, η)` and its transform are
-integrable and the fibre is continuous at `-τ η`, then applying the partial transform twice gives
-`f (x, -τ η)`. -/
+/-- *Inversion for the complex partial transform in the second variable*: if {lean}`B` is
+nondegenerate, {lean}`∀ x y, B (τ x) y = B y x`, the fibre $`f (x, \cdot)` through $`p = (x, \eta)`
+and its transform are integrable and the fibre is continuous at $`-\tau \eta`, then applying the
+partial transform twice gives $`f(x, -\tau(\eta))`. -/
 theorem complexPartialFourierSnd_complexPartialFourierSnd {B : BilinForm ℂ V}
     (hB : B.Nondegenerate) {τ : V → V} (hτ : ∀ x y, B (τ x) y = B y x) {f : X × V → F}
     {p : X × V} (hf : Integrable (fun y ↦ f (p.1, y)) B.complexSelfDualMeasure)
@@ -151,7 +170,7 @@ theorem complexPartialFourierSnd_complexPartialFourierSnd {B : BilinForm ℂ V}
   exact partialFourierSnd_partialFourierSnd hB.trace_compBilinForm
     ((Algebra.trace ℝ ℂ).compBilinForm_transpose hτ) hf hf' hc
 
-/-- For a nondegenerate alternating complex `B`, applying the complex partial transform in the
+/-- For a nondegenerate alternating complex {lean}`B`, applying the complex partial transform in the
 second variable twice is the identity at points where the fibre and its transform are integrable
 and the fibre is continuous. -/
 theorem complexPartialFourierSnd_complexPartialFourierSnd_of_isAlt {B : BilinForm ℂ V}
@@ -176,14 +195,15 @@ section Fst
 variable {V Y F : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [MeasurableSpace V] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The partial Fourier transform in the first variable** for the complex pairing `B`, the
-character `ψ_ℂ` and the complex self-dual measure: `(ξ, y) ↦ ∫ ψ_ℂ (-B x ξ) f (x, y) dx`. -/
+/-- *The partial Fourier transform in the first variable* for the complex pairing {lean}`B`, the
+character $`\psi_{\mathbb{C}}` and the complex self-dual measure:
+$`(\xi, y) \mapsto \int \psi_{\mathbb{C}}(-B(x, \xi)) f(x, y) \, dx`. -/
 def complexPartialFourierFst (B : BilinForm ℂ V) (f : V × Y → F) (p : V × Y) : F :=
   VectorFourier.fourierIntegral TauCeti.complexTraceChar B.complexSelfDualMeasure B
     (fun x ↦ f (x, p.2)) p.1
 
-/-- The complex partial transform in the first variable at `(ξ, y)` is the transform of the fibre
-`f (·, y)` at `ξ`. -/
+/-- The complex partial transform in the first variable at $`(\xi, y)` is the transform of the fibre
+$`f (\cdot, y)` at $`\xi`. -/
 theorem complexPartialFourierFst_apply (B : BilinForm ℂ V) (f : V × Y → F) (p : V × Y) :
     B.complexPartialFourierFst f p =
       VectorFourier.fourierIntegral TauCeti.complexTraceChar B.complexSelfDualMeasure B
@@ -191,7 +211,7 @@ theorem complexPartialFourierFst_apply (B : BilinForm ℂ V) (f : V × Y → F) 
   (rfl)
 
 /-- The complex partial transform in the first variable is the real partial transform for the
-real form `Tr_{ℂ/ℝ} ∘ B`. -/
+real form $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B`. -/
 theorem complexPartialFourierFst_eq_partialFourierFst (B : BilinForm ℂ V) (f : V × Y → F) :
     B.complexPartialFourierFst f = ((Algebra.trace ℝ ℂ).compBilinForm B).partialFourierFst f := by
   ext p
@@ -203,8 +223,8 @@ theorem complexPartialFourierFst_const_smul (B : BilinForm ℂ V) (c : ℂ) (f :
     B.complexPartialFourierFst (c • f) = c • B.complexPartialFourierFst f := by
   simp only [complexPartialFourierFst_eq_partialFourierFst, partialFourierFst_const_smul]
 
-/-- The complex partial transform in the first variable of `(x, y) ↦ f₁ x • f₂ y` is
-`(ξ, y) ↦ f̂₁ ξ • f₂ y`. -/
+/-- The complex partial transform in the first variable of $`(x, y) \mapsto f_1 x \cdot f_2 y` is
+$`(\xi, y) \mapsto \hat{f}_1 \xi \cdot f_2 y`. -/
 theorem complexPartialFourierFst_prod_smul [CompleteSpace F] (B : BilinForm ℂ V) (f₁ : V → ℂ)
     (f₂ : Y → F) (p : V × Y) :
     B.complexPartialFourierFst (fun q ↦ f₁ q.1 • f₂ q.2) p =
@@ -215,8 +235,8 @@ theorem complexPartialFourierFst_prod_smul [CompleteSpace F] (B : BilinForm ℂ 
 
 variable [BorelSpace V]
 
-/-- The complex partial transform in the first variable is additive at `p = (ξ, y)` on functions
-whose fibres through `y` are integrable. -/
+/-- The complex partial transform in the first variable is additive at $`p = (\xi, y)` on functions
+whose fibres through $`y` are integrable. -/
 theorem complexPartialFourierFst_add (B : BilinForm ℂ V) {f g : V × Y → F} {p : V × Y}
     (hf : Integrable (fun x ↦ f (x, p.2)) B.complexSelfDualMeasure)
     (hg : Integrable (fun x ↦ g (x, p.2)) B.complexSelfDualMeasure) :
@@ -228,10 +248,10 @@ theorem complexPartialFourierFst_add (B : BilinForm ℂ V) {f g : V × Y → F} 
 
 variable [CompleteSpace F]
 
-/-- **Inversion for the complex partial transform in the first variable**: if `B` is
-nondegenerate, `B (τ x) y = B y x`, the fibre `f (·, y)` through `p = (ξ, y)` and its transform are
-integrable and the fibre is continuous at `-τ ξ`, then applying the partial transform twice gives
-`f (-τ ξ, y)`. -/
+/-- *Inversion for the complex partial transform in the first variable*: if {lean}`B` is
+nondegenerate, {lean}`∀ x y, B (τ x) y = B y x`, the fibre $`f (\cdot, y)` through $`p = (\xi, y)`
+and its transform are integrable and the fibre is continuous at $`-\tau \xi`, then applying the
+partial transform twice gives $`f(-\tau(\xi), y)`. -/
 theorem complexPartialFourierFst_complexPartialFourierFst {B : BilinForm ℂ V}
     (hB : B.Nondegenerate) {τ : V → V} (hτ : ∀ x y, B (τ x) y = B y x) {f : V × Y → F}
     {p : V × Y} (hf : Integrable (fun x ↦ f (x, p.2)) B.complexSelfDualMeasure)
@@ -245,7 +265,7 @@ theorem complexPartialFourierFst_complexPartialFourierFst {B : BilinForm ℂ V}
   exact partialFourierFst_partialFourierFst hB.trace_compBilinForm
     ((Algebra.trace ℝ ℂ).compBilinForm_transpose hτ) hf hf' hc
 
-/-- For a nondegenerate alternating complex `B`, applying the complex partial transform in the
+/-- For a nondegenerate alternating complex {lean}`B`, applying the complex partial transform in the
 first variable twice is the identity at points where the fibre and its transform are integrable
 and the fibre is continuous. -/
 theorem complexPartialFourierFst_complexPartialFourierFst_of_isAlt {B : BilinForm ℂ V}
@@ -272,16 +292,16 @@ variable {V₁ V₂ F : Type*}
   [BorelSpace V₁] [NormedAddCommGroup V₂] [NormedSpace ℂ V₂] [FiniteDimensional ℂ V₂]
   [MeasurableSpace V₂] [BorelSpace V₂] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The complex self-dual measure of an orthogonal sum is the product of the complex self-dual
-measures.** -/
+/-- *The complex self-dual measure of an orthogonal sum is the product of the complex self-dual
+measures.* -/
 theorem complexSelfDualMeasure_prod (B₁ : BilinForm ℂ V₁) (B₂ : BilinForm ℂ V₂) :
     (B₁.prod B₂).complexSelfDualMeasure =
       B₁.complexSelfDualMeasure.prod B₂.complexSelfDualMeasure := by
   simp only [complexSelfDualMeasure_eq_selfDualMeasure, compBilinForm_prod, selfDualMeasure_prod]
 
 omit [BorelSpace V₁] [BorelSpace V₂] in
-/-- The transform for `ψ_ℂ` and `B₁.prod B₂` is the transform for `𝐞` and the orthogonal sum of
-the real trace forms. -/
+/-- The transform for $`\psi_{\mathbb{C}}` and {lean}`B₁.prod B₂` is the transform for $`\mathbf{e}`
+and the orthogonal sum of the real trace forms. -/
 private theorem fourierIntegral_complexTraceChar_prod_eq (B₁ : BilinForm ℂ V₁)
     (B₂ : BilinForm ℂ V₂) (f : V₁ × V₂ → F) :
     VectorFourier.fourierIntegral TauCeti.complexTraceChar (B₁.prod B₂).complexSelfDualMeasure
@@ -292,9 +312,9 @@ private theorem fourierIntegral_complexTraceChar_prod_eq (B₁ : BilinForm ℂ V
   rw [fourierIntegral_complexTraceChar_eq, complexSelfDualMeasure_eq_selfDualMeasure,
     compBilinForm_prod]
 
-/-- **Fubini for complex partial Fourier transforms**: the transform for `ψ_ℂ`, `B₁.prod B₂` and
-its complex self-dual measure of an integrable function is its partial transform in the second
-variable followed by the partial transform in the first. -/
+/-- *Fubini for complex partial Fourier transforms*: the transform for $`\psi_{\mathbb{C}}`,
+{lean}`B₁.prod B₂` and its complex self-dual measure of an integrable function is its partial
+transform in the second variable followed by the partial transform in the first. -/
 theorem fourierIntegral_eq_complexPartialFourierFst_complexPartialFourierSnd
     {B₁ : BilinForm ℂ V₁} {B₂ : BilinForm ℂ V₂} {f : V₁ × V₂ → F}
     (hf : Integrable f (B₁.prod B₂).complexSelfDualMeasure) :
@@ -305,9 +325,9 @@ theorem fourierIntegral_eq_complexPartialFourierFst_complexPartialFourierSnd
     complexPartialFourierFst_eq_partialFourierFst]
   exact fourierIntegral_eq_partialFourierFst_partialFourierSnd hf
 
-/-- **Fubini for complex partial Fourier transforms**: the transform for `ψ_ℂ`, `B₁.prod B₂` and
-its complex self-dual measure of an integrable function is its partial transform in the first
-variable followed by the partial transform in the second. -/
+/-- *Fubini for complex partial Fourier transforms*: the transform for $`\psi_{\mathbb{C}}`,
+{lean}`B₁.prod B₂` and its complex self-dual measure of an integrable function is its partial
+transform in the first variable followed by the partial transform in the second. -/
 theorem fourierIntegral_eq_complexPartialFourierSnd_complexPartialFourierFst
     {B₁ : BilinForm ℂ V₁} {B₂ : BilinForm ℂ V₂} {f : V₁ × V₂ → F}
     (hf : Integrable f (B₁.prod B₂).complexSelfDualMeasure) :
@@ -339,15 +359,16 @@ variable {V₁ V₂ F : Type*}
   [NormedAddCommGroup V₂] [NormedSpace ℂ V₂] [FiniteDimensional ℂ V₂] [MeasurableSpace V₂]
   [BorelSpace V₂] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The complex partial Fourier transform in the second variable on Schwartz space**:
-`f ↦ ((x, η) ↦ ∫ ψ_ℂ (-B₂ y η) f (x, y) dy)` as a continuous linear map of `𝓢(V₁ × V₂, F)`
-(`coe_complexSchwartzPartialFourierSnd`), the real one for `Tr_{ℂ/ℝ} ∘ B₂`. -/
+/-- *The complex partial Fourier transform in the second variable on Schwartz space*:
+$`f \mapsto ((x, \eta) \mapsto \int \psi_{\mathbb{C}}(-B_2(y, \eta)) f(x, y) \, dy)` as a continuous
+linear map of $`\mathcal{S}(V_1 \times V_2, F)` ({forward}`coe_complexSchwartzPartialFourierSnd`),
+the real one for $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B_2`. -/
 def complexSchwartzPartialFourierSnd (B₂ : BilinForm ℂ V₂) :
     𝓢(V₁ × V₂, F) →L[ℂ] 𝓢(V₁ × V₂, F) :=
   ((Algebra.trace ℝ ℂ).compBilinForm B₂).schwartzPartialFourierSnd
 
-/-- `B₂.complexSchwartzPartialFourierSnd f` is the complex partial transform of `f` in the second
-variable. -/
+/-- {lean}`B₂.complexSchwartzPartialFourierSnd f` is the complex partial transform of {lean}`f` in
+the second variable. -/
 @[simp]
 theorem coe_complexSchwartzPartialFourierSnd (B₂ : BilinForm ℂ V₂) (f : 𝓢(V₁ × V₂, F)) :
     ⇑(B₂.complexSchwartzPartialFourierSnd f) = B₂.complexPartialFourierSnd ⇑f := by
@@ -356,9 +377,9 @@ theorem coe_complexSchwartzPartialFourierSnd (B₂ : BilinForm ℂ V₂) (f : �
 
 variable [CompleteSpace F]
 
-/-- **Inversion for the complex partial transform in the second variable on Schwartz space**: if
-`B₂` is nondegenerate and `B₂ (τ x) y = B₂ y x`, applying it twice is
-`f ↦ ((x, y) ↦ f (x, -τ y))`. -/
+/-- *Inversion for the complex partial transform in the second variable on Schwartz space*: if
+{lean}`B₂` is nondegenerate and $`B_2(\tau(x), y) = B_2(y, x)`, applying it twice is
+$`f \mapsto ((x, y) \mapsto f(x, -\tau(y)))`. -/
 theorem complexSchwartzPartialFourierSnd_complexSchwartzPartialFourierSnd {B₂ : BilinForm ℂ V₂}
     (hB₂ : B₂.Nondegenerate) {τ : V₂ → V₂} (hτ : ∀ x y, B₂ (τ x) y = B₂ y x)
     (f : 𝓢(V₁ × V₂, F)) (p : V₁ × V₂) :
@@ -367,28 +388,28 @@ theorem complexSchwartzPartialFourierSnd_complexSchwartzPartialFourierSnd {B₂ 
   schwartzPartialFourierSnd_schwartzPartialFourierSnd hB₂.trace_compBilinForm
     ((Algebra.trace ℝ ℂ).compBilinForm_transpose hτ) f p
 
-/-- For a nondegenerate alternating complex `B₂`, applying the complex partial transform in the
-second variable twice is the identity on Schwartz space. -/
+/-- For a nondegenerate alternating complex {lean}`B₂`, applying the complex partial transform in
+the second variable twice is the identity on Schwartz space. -/
 theorem complexSchwartzPartialFourierSnd_complexSchwartzPartialFourierSnd_of_isAlt
     {B₂ : BilinForm ℂ V₂} (hB₂ : B₂.Nondegenerate) (halt : B₂.IsAlt) (f : 𝓢(V₁ × V₂, F)) :
     B₂.complexSchwartzPartialFourierSnd (B₂.complexSchwartzPartialFourierSnd f) = f :=
   schwartzPartialFourierSnd_schwartzPartialFourierSnd_of_isAlt hB₂.trace_compBilinForm
     (halt.compBilinForm _) f
 
-/-- For nondegenerate `B₂` and complete `F`, the complex partial transform in the second variable
-is a bijection of Schwartz space. -/
+/-- For nondegenerate {lean}`B₂` and complete {lean}`F`, the complex partial transform in the second
+variable is a bijection of Schwartz space. -/
 theorem complexSchwartzPartialFourierSnd_bijective {B₂ : BilinForm ℂ V₂}
     (hB₂ : B₂.Nondegenerate) :
     Function.Bijective (B₂.complexSchwartzPartialFourierSnd (V₁ := V₁) (F := F)) :=
   schwartzPartialFourierSnd_bijective hB₂.trace_compBilinForm
 
-/-- For nondegenerate `B₂` and complete `F`, the complex partial transform in the second variable
-as a continuous linear equivalence of `𝓢(V₁ × V₂, F)`. -/
+/-- For nondegenerate {lean}`B₂` and complete {lean}`F`, the complex partial transform in the second
+variable as a continuous linear equivalence of $`\mathcal{S}(V_1 \times V_2, F)`. -/
 def complexSchwartzPartialFourierSndCLE {B₂ : BilinForm ℂ V₂} (hB₂ : B₂.Nondegenerate) :
     𝓢(V₁ × V₂, F) ≃L[ℂ] 𝓢(V₁ × V₂, F) :=
   schwartzPartialFourierSndCLE hB₂.trace_compBilinForm
 
-/-- `complexSchwartzPartialFourierSndCLE hB` is the complex partial transform in the second
+/-- {name}`complexSchwartzPartialFourierSndCLE` hB is the complex partial transform in the second
 variable. -/
 @[simp]
 theorem coe_complexSchwartzPartialFourierSndCLE {B₂ : BilinForm ℂ V₂}
@@ -397,9 +418,9 @@ theorem coe_complexSchwartzPartialFourierSndCLE {B₂ : BilinForm ℂ V₂}
       B₂.complexSchwartzPartialFourierSnd :=
   coe_schwartzPartialFourierSndCLE _
 
-/-- The inverse of `complexSchwartzPartialFourierSndCLE`: if `B₂ (τ x) y = B₂ y x`, then
-`(complexSchwartzPartialFourierSndCLE hB₂).symm f` at `(p.1, -τ p.2)` is the complex partial
-transform of `f` in the second variable at `p`. -/
+/-- The inverse of {name}`complexSchwartzPartialFourierSndCLE`: if $`B_2(\tau(x), y) = B_2(y, x)`,
+then {lean}`(complexSchwartzPartialFourierSndCLE hB₂).symm f` at {lean}`(p.1, -τ p.2)` is the
+complex partial transform of {lean}`f` in the second variable at {lean}`p`. -/
 theorem complexSchwartzPartialFourierSndCLE_symm_apply {B₂ : BilinForm ℂ V₂}
     (hB₂ : B₂.Nondegenerate) {τ : V₂ → V₂} (hτ : ∀ x y, B₂ (τ x) y = B₂ y x)
     (f : 𝓢(V₁ × V₂, F)) (p : V₁ × V₂) :
@@ -417,15 +438,16 @@ variable {V₁ V₂ F : Type*}
   [BorelSpace V₁] [NormedAddCommGroup V₂] [NormedSpace ℝ V₂] [FiniteDimensional ℝ V₂]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **The complex partial Fourier transform in the first variable on Schwartz space**:
-`f ↦ ((ξ, y) ↦ ∫ ψ_ℂ (-B₁ x ξ) f (x, y) dx)` as a continuous linear map of `𝓢(V₁ × V₂, F)`
-(`coe_complexSchwartzPartialFourierFst`), the real one for `Tr_{ℂ/ℝ} ∘ B₁`. -/
+/-- *The complex partial Fourier transform in the first variable on Schwartz space*:
+$`f \mapsto ((\xi, y) \mapsto \int \psi_{\mathbb{C}}(-B_1(x, \xi)) f(x, y) \, dx)` as a continuous
+linear map of $`\mathcal{S}(V_1 \times V_2, F)` ({forward}`coe_complexSchwartzPartialFourierFst`),
+the real one for $`\operatorname{Tr}_{\mathbb{C}/\mathbb{R}} \circ B_1`. -/
 def complexSchwartzPartialFourierFst (B₁ : BilinForm ℂ V₁) :
     𝓢(V₁ × V₂, F) →L[ℂ] 𝓢(V₁ × V₂, F) :=
   ((Algebra.trace ℝ ℂ).compBilinForm B₁).schwartzPartialFourierFst
 
-/-- `B₁.complexSchwartzPartialFourierFst f` is the complex partial transform of `f` in the first
-variable. -/
+/-- {lean}`B₁.complexSchwartzPartialFourierFst f` is the complex partial transform of {lean}`f` in
+the first variable. -/
 @[simp]
 theorem coe_complexSchwartzPartialFourierFst (B₁ : BilinForm ℂ V₁) (f : 𝓢(V₁ × V₂, F)) :
     ⇑(B₁.complexSchwartzPartialFourierFst f) = B₁.complexPartialFourierFst ⇑f := by
@@ -434,9 +456,9 @@ theorem coe_complexSchwartzPartialFourierFst (B₁ : BilinForm ℂ V₁) (f : �
 
 variable [CompleteSpace F]
 
-/-- **Inversion for the complex partial transform in the first variable on Schwartz space**: if
-`B₁` is nondegenerate and `B₁ (τ x) y = B₁ y x`, applying it twice is
-`f ↦ ((x, y) ↦ f (-τ x, y))`. -/
+/-- *Inversion for the complex partial transform in the first variable on Schwartz space*: if
+{lean}`B₁` is nondegenerate and {lean}`∀ x y, B₁ (τ x) y = B₁ y x`, applying it twice is
+$`f \mapsto ((x, y) \mapsto f(-\tau(x), y))`. -/
 theorem complexSchwartzPartialFourierFst_complexSchwartzPartialFourierFst {B₁ : BilinForm ℂ V₁}
     (hB₁ : B₁.Nondegenerate) {τ : V₁ → V₁} (hτ : ∀ x y, B₁ (τ x) y = B₁ y x)
     (f : 𝓢(V₁ × V₂, F)) (p : V₁ × V₂) :
@@ -445,28 +467,28 @@ theorem complexSchwartzPartialFourierFst_complexSchwartzPartialFourierFst {B₁ 
   schwartzPartialFourierFst_schwartzPartialFourierFst hB₁.trace_compBilinForm
     ((Algebra.trace ℝ ℂ).compBilinForm_transpose hτ) f p
 
-/-- For a nondegenerate alternating complex `B₁`, applying the complex partial transform in the
-first variable twice is the identity on Schwartz space. -/
+/-- For a nondegenerate alternating complex {lean}`B₁`, applying the complex partial transform in
+the first variable twice is the identity on Schwartz space. -/
 theorem complexSchwartzPartialFourierFst_complexSchwartzPartialFourierFst_of_isAlt
     {B₁ : BilinForm ℂ V₁} (hB₁ : B₁.Nondegenerate) (halt : B₁.IsAlt) (f : 𝓢(V₁ × V₂, F)) :
     B₁.complexSchwartzPartialFourierFst (B₁.complexSchwartzPartialFourierFst f) = f :=
   schwartzPartialFourierFst_schwartzPartialFourierFst_of_isAlt hB₁.trace_compBilinForm
     (halt.compBilinForm _) f
 
-/-- For nondegenerate `B₁` and complete `F`, the complex partial transform in the first variable
-is a bijection of Schwartz space. -/
+/-- For nondegenerate {lean}`B₁` and complete {lean}`F`, the complex partial transform in the first
+variable is a bijection of Schwartz space. -/
 theorem complexSchwartzPartialFourierFst_bijective {B₁ : BilinForm ℂ V₁}
     (hB₁ : B₁.Nondegenerate) :
     Function.Bijective (B₁.complexSchwartzPartialFourierFst (V₂ := V₂) (F := F)) :=
   schwartzPartialFourierFst_bijective hB₁.trace_compBilinForm
 
-/-- For nondegenerate `B₁` and complete `F`, the complex partial transform in the first variable
-as a continuous linear equivalence of `𝓢(V₁ × V₂, F)`. -/
+/-- For nondegenerate {lean}`B₁` and complete {lean}`F`, the complex partial transform in the first
+variable as a continuous linear equivalence of $`\mathcal{S}(V_1 \times V_2, F)`. -/
 def complexSchwartzPartialFourierFstCLE {B₁ : BilinForm ℂ V₁} (hB₁ : B₁.Nondegenerate) :
     𝓢(V₁ × V₂, F) ≃L[ℂ] 𝓢(V₁ × V₂, F) :=
   schwartzPartialFourierFstCLE hB₁.trace_compBilinForm
 
-/-- `complexSchwartzPartialFourierFstCLE hB` is the complex partial transform in the first
+/-- {name}`complexSchwartzPartialFourierFstCLE` hB is the complex partial transform in the first
 variable. -/
 @[simp]
 theorem coe_complexSchwartzPartialFourierFstCLE {B₁ : BilinForm ℂ V₁}
@@ -475,9 +497,10 @@ theorem coe_complexSchwartzPartialFourierFstCLE {B₁ : BilinForm ℂ V₁}
       B₁.complexSchwartzPartialFourierFst :=
   coe_schwartzPartialFourierFstCLE _
 
-/-- The inverse of `complexSchwartzPartialFourierFstCLE`: if `B₁ (τ x) y = B₁ y x`, then
-`(complexSchwartzPartialFourierFstCLE hB₁).symm f` at `(-τ p.1, p.2)` is the complex partial
-transform of `f` in the first variable at `p`. -/
+/-- The inverse of {name}`complexSchwartzPartialFourierFstCLE`: if
+{lean}`∀ x y, B₁ (τ x) y = B₁ y x`, then {lean}`(complexSchwartzPartialFourierFstCLE hB₁).symm f` at
+{lean}`(-τ p.1, p.2)` is the complex partial transform of {lean}`f` in the first variable at
+{lean}`p`. -/
 theorem complexSchwartzPartialFourierFstCLE_symm_apply {B₁ : BilinForm ℂ V₁}
     (hB₁ : B₁.Nondegenerate) {τ : V₁ → V₁} (hτ : ∀ x y, B₁ (τ x) y = B₁ y x)
     (f : 𝓢(V₁ × V₂, F)) (p : V₁ × V₂) :
@@ -495,9 +518,9 @@ variable {V₁ V₂ F : Type*}
   [BorelSpace V₁] [NormedAddCommGroup V₂] [NormedSpace ℂ V₂] [FiniteDimensional ℂ V₂]
   [MeasurableSpace V₂] [BorelSpace V₂] [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- **Fubini on Schwartz space** for complex pairings: the transform for `ψ_ℂ`, `B₁.prod B₂` and
-its complex self-dual measure is the complex partial transform in the second variable followed by
-that in the first. -/
+/-- *Fubini on Schwartz space* for complex pairings: the transform for $`\psi_{\mathbb{C}}`,
+{lean}`B₁.prod B₂` and its complex self-dual measure is the complex partial transform in the second
+variable followed by that in the first. -/
 theorem fourierIntegral_eq_complexSchwartzPartialFourierFst_complexSchwartzPartialFourierSnd
     (B₁ : BilinForm ℂ V₁) (B₂ : BilinForm ℂ V₂) (f : 𝓢(V₁ × V₂, F)) :
     VectorFourier.fourierIntegral TauCeti.complexTraceChar (B₁.prod B₂).complexSelfDualMeasure
@@ -507,9 +530,9 @@ theorem fourierIntegral_eq_complexSchwartzPartialFourierFst_complexSchwartzParti
     fourierIntegral_eq_complexPartialFourierFst_complexPartialFourierSnd
       (integrable_complexSelfDualMeasure (B₁.prod B₂) f)]
 
-/-- **Fubini on Schwartz space** for complex pairings: the transform for `ψ_ℂ`, `B₁.prod B₂` and
-its complex self-dual measure is the complex partial transform in the first variable followed by
-that in the second. -/
+/-- *Fubini on Schwartz space* for complex pairings: the transform for $`\psi_{\mathbb{C}}`,
+{lean}`B₁.prod B₂` and its complex self-dual measure is the complex partial transform in the first
+variable followed by that in the second. -/
 theorem fourierIntegral_eq_complexSchwartzPartialFourierSnd_complexSchwartzPartialFourierFst
     (B₁ : BilinForm ℂ V₁) (B₂ : BilinForm ℂ V₂) (f : 𝓢(V₁ × V₂, F)) :
     VectorFourier.fourierIntegral TauCeti.complexTraceChar (B₁.prod B₂).complexSelfDualMeasure

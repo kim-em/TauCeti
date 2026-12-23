@@ -9,24 +9,28 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import TauCeti.Analysis.Fourier.FourierCoeffOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficients of absolutely continuous functions
 
-For an absolutely continuous function into a finite-dimensional complex normed space on a
-compact interval, integration by parts identifies the Fourier coefficients of its almost-everywhere
-derivative, including the endpoint contribution. For a closed curve the endpoint term vanishes;
-for a complex-valued closed curve `f` and real `k`, the coefficients of `f' - i k f` are therefore
-`i (2πn / (b - a) - k)` times those of `f` (`TauCeti.fourierCoeffOn_sub_mul_I_mul`).
-For complex-valued curves, Parseval gives an exact expression for the derivative energy as a
-frequency-weighted sum of squared coefficients.
-These identities allow sharp periodic inequalities to be proved directly at absolutely
-continuous regularity, without a passage through smooth approximation.
+For an absolutely continuous function into a finite-dimensional complex normed space on a compact
+interval, integration by parts identifies the Fourier coefficients of its almost-everywhere
+derivative, including the endpoint contribution. For a closed curve the endpoint term vanishes; for
+a complex-valued closed curve $`f` and real $`k`, the coefficients of $`f' - i k f` are therefore
+$`i \left(\frac{2\pi n}{b - a} - k\right)` times those of $`f`
+({forward}`TauCeti.fourierCoeffOn_sub_mul_I_mul`). For complex-valued curves, Parseval gives an
+exact expression for the derivative energy as a frequency-weighted sum of squared coefficients.
+These identities allow sharp periodic inequalities to be proved directly at absolutely continuous
+regularity, without a passage through smooth approximation.
 
-The Fourier convention and normalization are Mathlib's `fourierCoeffOn`: the frequency is
-`2πn / (b - a)` and Parseval uses the interval average of the squared norm.
-The integration-by-parts calculation extends Mathlib's `fourierCoeffOn_of_hasDeriv_right`
-to almost-everywhere derivatives; the energy identity uses `hasSum_sq_fourierCoeffOn`.
+The Fourier convention and normalization are Mathlib's {name}`AddCircle.fourierCoeffOn`: the
+frequency is $`\frac{2\pi n}{b - a}` and Parseval uses the interval average of the squared norm.
+The integration-by-parts calculation extends Mathlib's
+{name}`AddCircle.fourierCoeffOn_of_hasDeriv_right` to almost-everywhere derivatives; the energy
+identity uses {name}`AddCircle.hasSum_sq_fourierCoeffOn`.
 -/
 
 public section
@@ -94,8 +98,8 @@ theorem fourierCoeffOn_ae_derivative (hab : a < b)
   push_cast
   ring
 
-/-- For an absolutely continuous closed curve, differentiation multiplies its `n`-th Fourier
-coefficient by `2πin / (b - a)`. In particular, the derivative has zero mean. -/
+/-- For an absolutely continuous closed curve, differentiation multiplies its {lean}`n`-th Fourier
+coefficient by $`\frac{2\pi i n}{b - a}`. In particular, the derivative has zero mean. -/
 theorem fourierCoeffOn_ae_derivative_of_eq_endpoints (hab : a < b)
     (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t) (hfab : f a = f b) (n : ℤ) :
@@ -107,9 +111,10 @@ end VectorValued
 
 variable {f f' : ℝ → ℂ}
 
-/-- For an absolutely continuous closed complex curve and any real `k`, the Fourier coefficients
-of `f' - i k f` are `i (2πn / (b - a) - k)` times those of `f`, at the same frequency `n`:
-differentiation multiplies the `n`-th coefficient by `2πin / (b - a)`. -/
+/-- For an absolutely continuous closed complex curve and any real {lean}`k`, the Fourier
+coefficients of $`f' - i k f` are $`i \left(\frac{2\pi n}{b - a} - k\right)` times those of
+{lean}`f`, at the same frequency {lean}`n`: differentiation multiplies the {lean}`n`-th coefficient
+by $`\frac{2\pi i n}{b - a}`. -/
 theorem fourierCoeffOn_sub_mul_I_mul (hab : a < b) (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t) (hfab : f a = f b) (k : ℝ) (n : ℤ) :
     AddCircle.fourierCoeffOn hab (fun t ↦ f' t - (k * I) * f t) n =
@@ -120,7 +125,7 @@ theorem fourierCoeffOn_sub_mul_I_mul (hab : a < b) (hf : AbsolutelyContinuousOnI
   push_cast
   ring
 
-/-- **Parseval's energy identity** for an absolutely continuous closed complex curve with
+/-- *Parseval's energy identity* for an absolutely continuous closed complex curve with
 square-integrable derivative. Each frequency contributes its squared frequency times the
 squared norm of the corresponding Fourier coefficient. -/
 theorem hasSum_sq_frequency_mul_sq_fourierCoeffOn (hab : a < b)

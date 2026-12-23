@@ -12,6 +12,9 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Analysis.Fourier.ZMod
 import TauCeti.Analysis.Fourier.ZMod.Matrix
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uncertainty principles for the discrete Fourier transform
@@ -21,9 +24,10 @@ bound. Applying a linear functional that detects a nonzero signal value extends 
 signals valued in any complex vector space.
 
 Using the nonvanishing of every square minor of the prime-modulus discrete Fourier matrix
-(`TauCeti.det_submatrix_dftMatrix_ne_zero`), this file proves the additive uncertainty principle
-established independently by A. Biró and Terence Tao: every nonzero function `f : ZMod p → E`
-valued in a complex vector space `E` satisfies `p + 1 ≤ |supp f| + |supp 𝓕f|`.
+({name}`TauCeti.det_submatrix_dftMatrix_ne_zero`), this file proves the additive uncertainty
+principle established independently by A. Biró and Terence Tao: every nonzero function
+$`f : \operatorname{ZMod}(p) \to E` valued in a complex vector space $`E` satisfies
+$`p + 1 \le |\operatorname{supp} f| + |\operatorname{supp} \mathcal{F}f|`.
 
 Conversely, over the complex numbers every pair of supports allowed by this additive bound
 occurs. At equality, imposing the zeros leaves a nonzero kernel and the bound prevents any
@@ -32,19 +36,21 @@ desired coordinates nonzero at once.
 
 ## Main results
 
-* `TauCeti.le_ncard_support_mul_ncard_support_dft`: for every nonzero `f : ZMod N → E` valued in
-  a complex vector space, the product of the support sizes of `f` and its DFT is at least `N`.
-* `TauCeti.add_one_le_ncard_support_add_ncard_support_dft`: the Biró–Tao uncertainty principle for
-  a prime modulus, `p + 1 ≤ (Function.support f).ncard + (Function.support (ZMod.dft f)).ncard`
-  for every nonzero `f : ZMod p → E`.
-* `Finset.exists_ne_zero_support_subset_and_support_dft_subset`: for every nonzero modulus,
+* {forward}`TauCeti.le_ncard_support_mul_ncard_support_dft`: for every nonzero
+  $`f : \operatorname{ZMod}(N) \to E` valued in a complex vector space, the product of the support
+  sizes of $`f` and its DFT is at least $`N`.
+* {forward}`TauCeti.add_one_le_ncard_support_add_ncard_support_dft`: the Biró–Tao uncertainty
+  principle for a prime modulus,
+  $`p + 1 \le \operatorname{ncard}(\operatorname{support}(f)) + \operatorname{ncard}(\operatorname{support}(\operatorname{dft}(f)))`
+  for every nonzero $`f : \operatorname{ZMod}(p) \to E`.
+* {forward}`Finset.exists_ne_zero_support_subset_and_support_dft_subset`: for every nonzero modulus,
   a nonzero signal whose support and DFT support lie inside two prescribed sets whenever their
   sizes sum to more than the modulus.
-* `Finset.exists_support_eq_and_support_dft_eq`: exact realization for prime moduli.
+* {forward}`Finset.exists_support_eq_and_support_dft_eq`: exact realization for prime moduli.
 
 ## References
 
-* Terence Tao, *An uncertainty principle for cyclic groups of prime order*, Math. Res. Lett. 12
+* Terence Tao, _An uncertainty principle for cyclic groups of prime order_, Math. Res. Lett. 12
   (2005), 121–127 (arXiv:math/0308286), also noting the independent proof by A. Biró.
 -/
 
@@ -87,7 +93,7 @@ private theorem le_ncard_support_mul_ncard_support_dft_of_complex {N : ℕ} [NeZ
   rw [Set.ncard_eq_toFinset_card', Set.ncard_eq_toFinset_card']
   exact_mod_cast (le_of_mul_le_mul_right htotal hE)
 
-/-- **Donoho–Stark uncertainty principle.** For a nonzero signal on a finite cyclic group with
+/-- *Donoho–Stark uncertainty principle.* For a nonzero signal on a finite cyclic group with
 values in a complex vector space, the product of its time and frequency support sizes is at least
 the group order. -/
 theorem le_ncard_support_mul_ncard_support_dft {N : ℕ} [NeZero N] {E : Type*}
@@ -102,10 +108,11 @@ theorem le_ncard_support_mul_ncard_support_dft {N : ℕ} [NeZero N] {E : Type*}
   rw [ZMod.dft_comp_linearMap]
   exact Nat.mul_le_mul (hcard f) (hcard _)
 
-/-- **The Biró–Tao uncertainty principle for a prime modulus.** If `p` is prime and
-`f : ZMod p → E` is nonzero with values in a complex vector space `E`, then
-`p + 1 ≤ |supp f| + |supp 𝓕f|` (Terence Tao, *An uncertainty principle for cyclic groups of prime
-order*, Math. Res. Lett. 12 (2005), 121–127, Theorem 1.1; proved independently by A. Biró). -/
+/-- *The Biró–Tao uncertainty principle for a prime modulus.* If {lean}`p` is prime and
+{lean}`f : ZMod p → E` is nonzero with values in a complex vector space {lean}`E`, then
+$`p + 1 \le |\operatorname{supp} f| + |\operatorname{supp} \mathcal{F}f|` (Terence Tao, *An
+uncertainty principle for cyclic groups of prime order*, Math. Res. Lett. 12 (2005), 121–127,
+Theorem 1.1; proved independently by A. Biró). -/
 theorem add_one_le_ncard_support_add_ncard_support_dft {p : ℕ} [Fact p.Prime] {E : Type*}
     [AddCommGroup E] [Module ℂ E] (f : ZMod p → E) (hf : f ≠ 0) :
     p + 1 ≤ (Function.support f).ncard + (Function.support (ZMod.dft f)).ncard := by
@@ -145,7 +152,7 @@ theorem add_one_le_ncard_support_add_ncard_support_dft {p : ℕ} [Fact p.Prime] 
 
 open Function
 
-/-- Read either a time sample in `A` or a Fourier coefficient in `B`. -/
+/-- Read either a time sample in {lean}`A` or a Fourier coefficient in {lean}`B`. -/
 private noncomputable def timeFreqEval {N : ℕ} [NeZero N] (A B : Finset (ZMod N)) :
     A ⊕ B → Module.Dual ℂ (ZMod N → ℂ) :=
   Sum.elim (fun a => LinearMap.proj a.val)
@@ -166,7 +173,7 @@ private theorem mem_ker_timeFreqEval_iff {N : ℕ} [NeZero N] {A B : Finset (ZMo
   simp only [LinearMap.pi_apply, timeFreqEval_inl_apply, timeFreqEval_inr_apply, Pi.zero_apply,
     Subtype.forall, Finset.mem_compl, Finset.mem_coe]
 
-/-- For any nonzero modulus, fewer than `N` vanishing conditions in time and frequency
+/-- For any nonzero modulus, fewer than {lean}`N` vanishing conditions in time and frequency
 leave room for a nonzero signal. Its two supports may be smaller than prescribed. -/
 theorem _root_.Finset.exists_ne_zero_support_subset_and_support_dft_subset {N : ℕ} [NeZero N]
     (A B : Finset (ZMod N)) (h : N < A.card + B.card) :
@@ -194,7 +201,7 @@ private theorem exists_support_eq_and_support_dft_eq_of_card_add_eq {p : ℕ} [F
   rw [← Set.ncard_coe_finset A, ← Set.ncard_coe_finset B] at h
   exact ⟨f, Set.eq_of_subset_of_ncard_le hA (by omega), Set.eq_of_subset_of_ncard_le hB (by omega)⟩
 
-/-- **Converse of the additive uncertainty principle.** For a prime modulus, every pair
+/-- *Converse of the additive uncertainty principle.* For a prime modulus, every pair
 of time and frequency supports satisfying the uncertainty bound is realized exactly
 (Tao, Theorem 1.1, second assertion). -/
 theorem _root_.Finset.exists_support_eq_and_support_dft_eq {p : ℕ} [Fact p.Prime]

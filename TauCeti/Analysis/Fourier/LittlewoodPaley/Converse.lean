@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Interval
 public import TauCeti.Analysis.Normed.Module.SteinhausSum.Basic
 
+set_option doc.verso true
+
 /-!
 # Hilbert bounds from randomized frequency projections
 
@@ -21,13 +23,13 @@ Neither disjointness nor a covering condition is needed. Thus the result applies
 homogeneous dyadic bands and decompositions with a single low-frequency interval. Bands may
 be changed on Lebesgue null sets, so open and half-open endpoint conventions agree.
 
-Randomization is expressed by `steinhausMoment`, with one independent uniform phase per band.
-The estimates are on the full inverse Fourier core, without assuming that any projected
-input already belongs to `Lᵖ`.
+Randomization is expressed by {name}`TauCeti.steinhausMoment`, with one independent uniform phase
+per band. The estimates are on the full inverse Fourier core, without assuming that any projected
+input already belongs to $`L^p`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.3 (the converse Littlewood–Paley estimate).
 -/
 
@@ -71,8 +73,8 @@ theorem fourierMultiplierBound_intervalProjection_of_randomized_projection_bound
       exact norm_le_steinhausMoment hp (fun j ↦ 𝓕⁻ ((bands j).indicator g) x) i
     _ ≤ _ := h g hg hgp
 
-/-- An upper Littlewood–Paley projection estimate with constant `C` forces a Hilbert
-multiplier bound `2 C`, as soon as one of its bands is a nondegenerate bounded interval.
+/-- An upper Littlewood–Paley projection estimate with constant {lean}`C` forces a Hilbert
+multiplier bound {lean}`2 * C`, as soon as one of its bands is a nondegenerate bounded interval.
 The estimate can be assumed on a single finite collection, so it also follows from uniform
 estimates over arbitrary finite subfamilies of a frequency decomposition. -/
 theorem fourierMultiplierBound_hilbert_of_randomized_projection_bound

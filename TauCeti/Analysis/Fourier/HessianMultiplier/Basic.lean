@@ -10,55 +10,63 @@ public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives as a Fourier multiplier of the Laplacian
 
-On the Fourier side, `∂_v ∂_w` is multiplication by `-(2π)² ⟪ξ, v⟫ ⟪ξ, w⟫` and the Laplacian `Δ` is
-multiplication by `-(2π)² ‖ξ‖²`. The operator `∂_v ∂_w Δ⁻¹` is therefore the Fourier multiplier
-with symbol
+On the Fourier side, $`\partial_v \partial_w` is multiplication by
+$`-(2\pi)^2 \langle \xi, v \rangle \langle \xi, w \rangle` and the Laplacian $`\Delta` is
+multiplication by $`-(2\pi)^2 \|\xi\|^2`. The operator $`\partial_v \partial_w \Delta^{-1}` is
+therefore the Fourier multiplier with symbol
 
-`m_{v,w}(ξ) = ⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` (`TauCeti.hessianSymbol`),
+$`m_{v,w}(\xi) = \langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`
+({forward}`TauCeti.hessianSymbol`),
 
-which is bounded by `‖v‖ ‖w‖` but, for nonzero `v` and `w`, not continuous at the origin. It lies
-in `L^∞` (`TauCeti.hessianSymbolLp`), so the `L²` multiplier
-`MeasureTheory.Lp.fourierMultiplierCLM` defines `T_{m_{v,w}}` as a bounded operator on `L²(E, F)`,
-and for every Schwartz function `u`
+which is bounded by $`\|v\| \|w\|` but, for nonzero $`v` and $`w`, not continuous at the origin. It
+lies in $`L^{\infty}` ({forward}`TauCeti.hessianSymbolLp`), so the $`L^2` multiplier
+{name}`MeasureTheory.Lp.fourierMultiplierCLM` defines $`T_{m_{v,w}}` as a bounded operator on
+$`L^2(E, F)`, and for every Schwartz function $`u`
 
-`∂_v ∂_w u = T_{m_{v,w}} (Δ u)` in `L²`
-(`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`).
+$`\partial_v \partial_w u = T_{m_{v,w}}(\Delta u)` in $`L^2`
+({forward}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`).
 
-In particular `‖∂_v ∂_w u‖_{L²} ≤ ‖v‖ ‖w‖ ‖Δ u‖_{L²}`.
+In particular $`\|\partial_v \partial_w u\|_{L^2} \le \|v\| \|w\| \|\Delta u\|_{L^2}`.
 
-Away from the origin the symbol is smooth (`TauCeti.contDiffOn_hessianSymbol`) and homogeneous of
-degree `0` (`TauCeti.hessianSymbol_smul`), so it satisfies Mihlin's condition. The bound holds
-uniformly in `v`, `w` and in a linear change of variables `e`
-(`TauCeti.exists_norm_iteratedFDeriv_hessianSymbol_comp_le`); the symbols
-`⟪ξ, v⟫ ⟪ξ, w⟫ / ξᵀ A ξ` of constant-coefficient elliptic operators are of this form.
+Away from the origin the symbol is smooth ({forward}`TauCeti.contDiffOn_hessianSymbol`) and
+homogeneous of degree $`0` ({forward}`TauCeti.hessianSymbol_smul`), so it satisfies Mihlin's
+condition. The bound holds uniformly in $`v`, $`w` and in a linear change of variables $`e`
+({forward}`TauCeti.exists_norm_iteratedFDeriv_hessianSymbol_comp_le`); the symbols
+$`\langle \xi, v \rangle \langle \xi, w \rangle / \xi^T A \xi` of constant-coefficient elliptic
+operators are of this form.
 
-This realizes `D² Δ⁻¹` as an `L²`-bounded operator, which is the starting point of the
+This realizes $`D^2 \Delta^{-1}` as an $`L^2`-bounded operator, which is the starting point of the
 Calderón–Zygmund theory: combined with the standard bounds on its kernel, the Hessian of the
-Newtonian kernel, that theory upgrades the `L²` bound to `‖∂_v ∂_w u‖_{Lᵖ} ≤ C ‖Δ u‖_{Lᵖ}` for
-`1 < p < ∞`.
+Newtonian kernel, that theory upgrades the $`L^2` bound to
+$`\|\partial_v \partial_w u\|_{L^p} \le C \|\Delta u\|_{L^p}` for $`1 < p < \infty`.
 
 ## Main declarations
 
-* `TauCeti.hessianSymbol`: the symbol `ξ ↦ ⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` of `∂_v ∂_w Δ⁻¹`, with the bound
-  `TauCeti.norm_hessianSymbol_le`.
-* `TauCeti.exists_norm_iteratedFDeriv_hessianSymbol_comp_le`: Mihlin's condition for
-  `m_{v,w} ∘ e`, uniformly in `v`, `w` and the linear automorphism `e`.
-* `TauCeti.hessianSymbolLp`: the same symbol as an element of `L^∞`.
-* `SchwartzMap.fourier_lineDerivOp_lineDerivOp_apply_eq_hessianSymbol_smul`: pointwise on the
-  Fourier side, `𝓕 (∂_v ∂_w u) = m_{v,w} • 𝓕 (Δ u)`.
-* `SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`:
-  `∂_v ∂_w u = T_{m_{v,w}} (Δ u)` in `L²`.
-* `SchwartzMap.norm_toLp_lineDerivOp_lineDerivOp_le`: `‖∂_v ∂_w u‖_{L²} ≤ ‖v‖ ‖w‖ ‖Δ u‖_{L²}`.
+* {forward}`TauCeti.hessianSymbol`: the symbol
+  $`\xi \mapsto \langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` of
+  $`\partial_v \partial_w \Delta^{-1}`, with the bound {forward}`TauCeti.norm_hessianSymbol_le`.
+* {forward}`TauCeti.exists_norm_iteratedFDeriv_hessianSymbol_comp_le`: Mihlin's condition for
+  $`m_{v,w} \circ e`, uniformly in $`v`, $`w` and the linear automorphism $`e`.
+* {forward}`TauCeti.hessianSymbolLp`: the same symbol as an element of $`L^{\infty}`.
+* {forward}`SchwartzMap.fourier_lineDerivOp_lineDerivOp_apply_eq_hessianSymbol_smul`: pointwise on
+  the Fourier side, $`\mathcal{F}(\partial_v \partial_w u) = m_{v,w} \cdot \mathcal{F}(\Delta u)`.
+* {forward}`SchwartzMap.toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM`:
+  $`\partial_v \partial_w u = T_{m_{v,w}}(\Delta u)` in $`L^2`.
+* {forward}`SchwartzMap.norm_toLp_lineDerivOp_lineDerivOp_le`:
+  $`\|\partial_v \partial_w u\|_{L^2} \le \|v\| \|w\| \|\Delta u\|_{L^2}`.
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.4.
 -/
 
@@ -74,23 +82,25 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The symbol `ξ ↦ ⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` of the operator `∂_v ∂_w Δ⁻¹`. At the origin it takes
-the value `0`. -/
+/-- The symbol $`\xi \mapsto \langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` of the
+operator $`\partial_v \partial_w \Delta^{-1}`. At the origin it takes the value $`0`. -/
 def hessianSymbol (v w : E) (ξ : E) : ℂ :=
   ((⟪ξ, v⟫ * ⟪ξ, w⟫ / ‖ξ‖ ^ 2 : ℝ) : ℂ)
 
 theorem hessianSymbol_apply (v w ξ : E) :
     hessianSymbol v w ξ = ((⟪ξ, v⟫ * ⟪ξ, w⟫ / ‖ξ‖ ^ 2 : ℝ) : ℂ) := (rfl)
 
-/-- Multiplying the symbol of `∂_v ∂_w Δ⁻¹` by the symbol `‖ξ‖²` of `-(2π)⁻² Δ` gives the symbol
-`⟪ξ, v⟫ ⟪ξ, w⟫` of `-(2π)⁻² ∂_v ∂_w`, at every point including the origin. -/
+/-- Multiplying the symbol of $`\partial_v \partial_w \Delta^{-1}` by the symbol $`\|\xi\|^2` of
+$`-(2\pi)^{-2} \Delta` gives the symbol $`\langle \xi, v \rangle \langle \xi, w \rangle` of
+$`-(2\pi)^{-2} \partial_v \partial_w`, at every point including the origin. -/
 theorem hessianSymbol_mul_norm_sq (v w ξ : E) :
     hessianSymbol v w ξ * ((‖ξ‖ ^ 2 : ℝ) : ℂ) = ((⟪ξ, v⟫ * ⟪ξ, w⟫ : ℝ) : ℂ) := by
   rcases eq_or_ne ξ 0 with rfl | hξ
   · simp [hessianSymbol]
   · rw [hessianSymbol, ← Complex.ofReal_mul, div_mul_cancel₀ _ (by positivity)]
 
-/-- The symbol of `∂_v ∂_w Δ⁻¹` is bounded by `‖v‖ ‖w‖`, by the Cauchy–Schwarz inequality. -/
+/-- The symbol of $`\partial_v \partial_w \Delta^{-1}` is bounded by $`\|v\| \|w\|`, by the
+Cauchy–Schwarz inequality. -/
 theorem norm_hessianSymbol_le (v w ξ : E) : ‖hessianSymbol v w ξ‖ ≤ ‖v‖ * ‖w‖ := by
   rcases eq_or_ne ξ 0 with rfl | hξ
   · simpa [hessianSymbol] using by positivity
@@ -100,15 +110,15 @@ theorem norm_hessianSymbol_le (v w ξ : E) : ‖hessianSymbol v w ξ‖ ≤ ‖v
         gcongr <;> exact abs_real_inner_le_norm _ _
     _ = ‖v‖ * ‖w‖ * ‖ξ‖ ^ 2 := by ring
 
-/-- For an orthonormal basis `eⱼ`, the symbols of `∂ⱼ ∂ⱼ Δ⁻¹` sum to `1` away from the origin:
-the trace of `D² Δ⁻¹` is the identity. -/
+/-- For an orthonormal basis $`e_j`, the symbols of $`\partial_j \partial_j \Delta^{-1}` sum to $`1`
+away from the origin: the trace of $`D^2 \Delta^{-1}` is the identity. -/
 theorem sum_hessianSymbol_self {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E) {ξ : E}
     (hξ : ξ ≠ 0) : ∑ i, hessianSymbol (b i) (b i) ξ = 1 := by
   simp_rw [hessianSymbol_apply, ← sq]
   rw [← Complex.ofReal_sum, ← Finset.sum_div, b.sum_sq_inner_left,
     div_self (pow_ne_zero 2 (norm_ne_zero_iff.2 hξ)), Complex.ofReal_one]
 
-/-- The symbol of `∂_v ∂_w Δ⁻¹` is smooth away from the origin. -/
+/-- The symbol of $`\partial_v \partial_w \Delta^{-1}` is smooth away from the origin. -/
 theorem contDiffOn_hessianSymbol (v w : E) : ContDiffOn ℝ ∞ (hessianSymbol v w) {0}ᶜ := by
   have h : ContDiffOn ℝ ∞ (fun ξ : E => ⟪ξ, v⟫ * ⟪ξ, w⟫ / ‖ξ‖ ^ 2) {0}ᶜ :=
     ((contDiff_id.inner ℝ contDiff_const).mul (contDiff_id.inner ℝ contDiff_const)).contDiffOn.div
@@ -116,7 +126,7 @@ theorem contDiffOn_hessianSymbol (v w : E) : ContDiffOn ℝ ∞ (hessianSymbol v
         simpa using Set.mem_compl_singleton_iff.1 hξ
   exact Complex.ofRealCLM.contDiff.comp_contDiffOn h
 
-/-- The symbol of `∂_v ∂_w Δ⁻¹` is homogeneous of degree `0`. -/
+/-- The symbol of $`\partial_v \partial_w \Delta^{-1}` is homogeneous of degree $`0`. -/
 theorem hessianSymbol_smul (v w : E) {t : ℝ} (ht : t ≠ 0) (ξ : E) :
     hessianSymbol v w (t • ξ) = hessianSymbol v w ξ := by
   rcases eq_or_ne ξ 0 with rfl | hξ
@@ -126,9 +136,9 @@ theorem hessianSymbol_smul (v w : E) {t : ℝ} (ht : t ≠ 0) (ξ : E) :
   congr 1
   field_simp
 
-/-- The orthogonal projection `a ↦ (⟪η, a⟫ / ‖η‖²) η` onto the line through `η`, and `0` for
-`η = 0`. The Hessian symbols are its matrix coefficients, `m_{v,w}(η) = ⟪w, P_η v⟫`, so it
-carries all of them at once. -/
+/-- The orthogonal projection $`a \mapsto (\langle \eta, a \rangle / \|\eta\|^2) \eta` onto the line
+through {lean}`η`, and $`0` for $`\eta = 0`. The Hessian symbols are its matrix coefficients,
+$`m_{v,w}(\eta) = \langle w, P_\eta v \rangle`, so it carries all of them at once. -/
 private def lineProj (η : E) : E →L[ℝ] E :=
   ((‖η‖ ^ 2)⁻¹ • innerSL ℝ η).smulRight η
 
@@ -154,10 +164,12 @@ private theorem lineProj_smul {t : ℝ} (ht : 0 < t) (η : E) :
   congr 1
   field_simp
 
-/-- **Mihlin's condition for the symbols of `∂_v ∂_w Δ⁻¹`, uniformly.** For every order `N` there
-is a constant `A₀` such that, for every linear automorphism `e` with `c ‖ξ‖ ≤ ‖e ξ‖`, `c > 0`, the
-symbol `ξ ↦ ⟪e ξ, v⟫ ⟪e ξ, w⟫ / ‖e ξ‖²` satisfies Mihlin's condition of order `N` with constant
-`A₀ ‖v‖ ‖w‖ (‖e‖ / c) ^ k` in order `k`. The constant `A₀` depends neither on `e` nor on `v, w`. -/
+/-- *Mihlin's condition for the symbols of $`\partial_v \partial_w \Delta^{-1}`, uniformly.* For
+every order {lean}`N` there is a constant $`A_0` such that, for every linear automorphism $`e` with
+$`c \|\xi\| \le \|e \xi\|`, $`c > 0`, the symbol
+$`\xi \mapsto \langle e \xi, v \rangle \langle e \xi, w \rangle / \|e \xi\|^2` satisfies Mihlin's
+condition of order {lean}`N` with constant $`A_0 \|v\| \|w\| (\|e\| / c)^k` in order $`k`. The
+constant $`A_0` depends neither on $`e` nor on $`v, w`. -/
 theorem exists_norm_iteratedFDeriv_hessianSymbol_comp_le [FiniteDimensional ℝ E] (N : ℕ) :
     ∃ A₀ : ℝ≥0, ∀ (e : E ≃L[ℝ] E) (v w : E) {c : ℝ}, 0 < c → (∀ ξ, c * ‖ξ‖ ≤ ‖e ξ‖) →
       ∀ k ≤ N, ∀ ξ : E, ξ ≠ 0 →
@@ -208,7 +220,7 @@ theorem measurable_hessianSymbol [OpensMeasurableSpace E] (v w : E) :
   unfold hessianSymbol
   fun_prop
 
-/-- The symbol of `∂_v ∂_w Δ⁻¹` is essentially bounded for every measure. -/
+/-- The symbol of $`\partial_v \partial_w \Delta^{-1}` is essentially bounded for every measure. -/
 theorem memLp_hessianSymbol [OpensMeasurableSpace E] (v w : E) (μ : Measure E) :
     MemLp (hessianSymbol v w) ∞ μ :=
   memLp_top_of_bound (measurable_hessianSymbol v w).aestronglyMeasurable _
@@ -216,7 +228,8 @@ theorem memLp_hessianSymbol [OpensMeasurableSpace E] (v w : E) (μ : Measure E) 
 
 variable [BorelSpace E] [FiniteDimensional ℝ E]
 
-/-- The symbol `ξ ↦ ⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` of `∂_v ∂_w Δ⁻¹`, as an element of `L^∞`. -/
+/-- The symbol $`\xi \mapsto \langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` of
+$`\partial_v \partial_w \Delta^{-1}`, as an element of $`L^{\infty}`. -/
 def hessianSymbolLp (v w : E) : Lp ℂ ∞ (volume : Measure E) :=
   (memLp_hessianSymbol v w volume).toLp _
 
@@ -235,7 +248,8 @@ theorem star_hessianSymbolLp (v w : E) : star (hessianSymbolLp v w) = hessianSym
     _ = hessianSymbol v w ξ := by simp [hessianSymbol]
     _ = (hessianSymbolLp v w : E → ℂ) ξ := hξ.symm
 
-/-- The `L^∞` norm of the symbol of `∂_v ∂_w Δ⁻¹` is at most `‖v‖ ‖w‖`. -/
+/-- The $`L^{\infty}` norm of the symbol of $`\partial_v \partial_w \Delta^{-1}` is at most
+$`\|v\| \|w\|`. -/
 theorem norm_hessianSymbolLp_le (v w : E) : ‖hessianSymbolLp v w‖ ≤ ‖v‖ * ‖w‖ := by
   refine Lp.norm_le_of_ae_bound_top (by positivity) ?_
   filter_upwards [coeFn_hessianSymbolLp v w] with ξ hξ
@@ -251,8 +265,9 @@ open TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
 
-/-- On the Fourier side, the second directional derivative `∂_v ∂_w u` of a Schwartz function is
-the symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` times the Fourier transform of `Δ u`. -/
+/-- On the Fourier side, the second directional derivative $`\partial_v \partial_w u` of a Schwartz
+function is the symbol $`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2` times the
+Fourier transform of {lean}`Δ u`. -/
 theorem fourier_lineDerivOp_lineDerivOp_apply_eq_hessianSymbol_smul [NormedSpace ℂ F]
     (u : 𝓢(E, F)) (v w ξ : E) :
     𝓕 (∂_{v} (∂_{w} u)) ξ = hessianSymbol v w ξ • 𝓕 (Δ u) ξ := by
@@ -265,17 +280,19 @@ theorem fourier_lineDerivOp_lineDerivOp_apply_eq_hessianSymbol_smul [NormedSpace
 
 variable [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- In `L²`, the second directional derivative `∂_v ∂_w u` of a Schwartz function is the Fourier
-multiplier with symbol `⟪ξ, v⟫ ⟪ξ, w⟫ / ‖ξ‖²` applied to `Δ u`: on Schwartz functions,
-`∂_v ∂_w = T_{m_{v,w}} ∘ Δ`. -/
+/-- In $`L^2`, the second directional derivative $`\partial_v \partial_w u` of a Schwartz function
+is the Fourier multiplier with symbol $`\langle \xi, v \rangle \langle \xi, w \rangle / \|\xi\|^2`
+applied to {lean}`Δ u`: on Schwartz functions, $`\partial_v \partial_w = T_{m_{v,w}} \circ \Delta`.
+-/
 theorem toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM (u : 𝓢(E, F)) (v w : E) :
     (∂_{v} (∂_{w} u)).toLp 2 =
       Lp.fourierMultiplierCLM F (hessianSymbolLp v w) ((Δ u).toLp 2) :=
   toLp_eq_fourierMultiplierCLM_of_fourier_eq_smul _ (coeFn_hessianSymbolLp v w)
     (fourier_lineDerivOp_lineDerivOp_apply_eq_hessianSymbol_smul u v w)
 
-/-- The Laplacian bounds every second directional derivative in `L²`:
-`‖∂_v ∂_w u‖_{L²} ≤ ‖v‖ ‖w‖ ‖Δ u‖_{L²}` for a Schwartz function `u`. -/
+/-- The Laplacian bounds every second directional derivative in $`L^2`:
+$`\|\partial_v \partial_w u\|_{L^2} \le \|v\| \|w\| \|\Delta u\|_{L^2}` for a Schwartz function
+{lean}`u`. -/
 theorem norm_toLp_lineDerivOp_lineDerivOp_le (u : 𝓢(E, F)) (v w : E) :
     ‖(∂_{v} (∂_{w} u)).toLp 2‖ ≤ ‖v‖ * ‖w‖ * ‖(Δ u).toLp 2‖ := by
   rw [toLp_lineDerivOp_lineDerivOp_eq_fourierMultiplierCLM]

@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Fourier.Multiplier.Prod
 public import TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables
 public import TauCeti.Analysis.Fourier.Multiplier.LowerSemicontinuity
 import Mathlib.LinearAlgebra.Transvection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional Hilbert bounds from Riesz bounds
@@ -25,16 +28,16 @@ Thus a regularized Riesz bound controls the directional Hilbert multiplier as we
 The directional Hilbert norm equals the line Hilbert norm, giving the line Hilbert norm
 as a lower bound for both homogeneous and regularized unit-direction Riesz norms.
 
-The same limits apply to every power of these symbols. Since an odd power of the line Hilbert
-symbol `-i sgn t` is that symbol up to sign (`TauCeti.rieszSymbol_one_pow_of_odd`), the line
-Hilbert norm is also a lower bound for the multiplier norms of odd powers of homogeneous and
-regularized unit-direction Riesz symbols
-(`TauCeti.fourierMultiplierNorm_hilbert_le_regularizedRiesz_pow`). Odd powers arise as the
-symbols of `∂_v^k J^{-k}`, which compare Sobolev and Bessel-potential norms.
+The same limits apply to every power of these symbols. Since an odd power of the line Hilbert symbol
+$`-i \operatorname{sgn} t` is that symbol up to sign ({name}`TauCeti.rieszSymbol_one_pow_of_odd`),
+the line Hilbert norm is also a lower bound for the multiplier norms of odd powers of homogeneous
+and regularized unit-direction Riesz symbols
+({forward}`TauCeti.fourierMultiplierNorm_hilbert_le_regularizedRiesz_pow`). Odd powers arise as the
+symbols of $`\partial_v^k J^{-k}`, which compare Sobolev and Bessel-potential norms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (the lower bound for Riesz transform norms).
 -/
 
@@ -157,10 +160,12 @@ theorem FourierMultiplierBound.directionalHilbert_of_riesz (hp : p ≠ 0) {v : V
   simpa using FourierMultiplierBound.directionalHilbert_pow_of_riesz_pow (k := 1) hp hv
     (by simpa using h)
 
-/-- **Odd powers of a Riesz symbol control the Hilbert symbol.** For odd `k`, a multiplier bound
-for the `k`-th power of the Riesz symbol in a unit direction implies the directional Hilbert
-multiplier bound with the same constant: the limiting symbol `(-i sgn ⟪ξ, v⟫) ^ k` is
-`± (-i sgn ⟪ξ, v⟫)`. This conclusion holds at every nonzero exponent. -/
+/-- *Odd powers of a Riesz symbol control the Hilbert symbol.* For odd {lean}`k`, a multiplier bound
+for the {lean}`k`-th power of the Riesz symbol in a unit direction implies the directional Hilbert
+multiplier bound with the same constant: the limiting symbol
+$`(-i \operatorname{sgn} \langle \xi, v \rangle)^k` is
+$`\pm (-i \operatorname{sgn} \langle \xi, v \rangle)`. This conclusion holds at every nonzero
+exponent. -/
 theorem FourierMultiplierBound.directionalHilbert_of_riesz_pow (hp : p ≠ 0) {v : V}
     (hv : ‖v‖ = 1) {k : ℕ} (hk : Odd k)
     (h : FourierMultiplierBound p

@@ -13,34 +13,39 @@ import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.Fourier.Multiplier.Density
 import TauCeti.MeasureTheory.Function.Lp.UnitBallBound
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar Fourier multipliers on Hilbert-valued `Lᵖ`
+# Scalar Fourier multipliers on Hilbert-valued $`L^p`
 
-A bounded scalar symbol `m ∈ L^∞(V)` acts on `L²(V; H)`, for a complex Hilbert space `H`, by the
-Fourier multiplier `T_m f = 𝓕⁻ (m • 𝓕 f)` (`MeasureTheory.Lp.fourierMultiplierCLM`). It also
-defines the operator-valued symbol `ξ ↦ m ξ • id_H`, whose Bochner multiplier bounds
-(`TauCeti.FourierMultiplierBound`) are tested on inverse Fourier transforms of integrable
-frequency data. For `1 ≤ p < ∞` the two descriptions give the same `Lᵖ` estimates:
-`m • id_H` has multiplier bound `C` exactly when `‖T_m f‖_p ≤ C ‖f‖_p` for every `f ∈ L² ∩ Lᵖ`
-(`TauCeti.fourierMultiplierBound_smul_id_iff`). Consequently the optimal multiplier norm is the
-supremum of `‖T_m f‖_p` over the `L²` functions with `‖f‖_p ≤ 1`
-(`TauCeti.fourierMultiplierNorm_smul_id_eq_iSup`). This is how the scalar multiplier norms of
-Bochner `Lᵖ` are compared with norms of `Lᵖ` multipliers defined through `L²`, such as the level
-norms of Schatten-valued Fourier multipliers.
+A bounded scalar symbol $`m \in L^{\infty}(V)` acts on $`L^2(V; H)`, for a complex Hilbert space
+$`H`, by the Fourier multiplier $`T_m f = \mathcal{F}^- (m \cdot \mathcal{F} f)`
+({name}`MeasureTheory.Lp.fourierMultiplierCLM`). It also defines the operator-valued symbol
+$`\xi \mapsto m \xi \cdot id_H`, whose Bochner multiplier bounds
+({name}`TauCeti.FourierMultiplierBound`) are tested on inverse Fourier transforms of integrable
+frequency data. For $`1 \le p < \infty` the two descriptions give the same $`L^p` estimates:
+$`m \cdot id_H` has multiplier bound $`C` exactly when $`\|T_m f\|_p \le C \|f\|_p` for every
+$`f \in L^2 \cap L^p` ({forward}`TauCeti.fourierMultiplierBound_smul_id_iff`). Consequently the
+optimal multiplier norm is the supremum of $`\|T_m f\|_p` over the $`L^2` functions with
+$`\|f\|_p \le 1` ({forward}`TauCeti.fourierMultiplierNorm_smul_id_eq_iSup`). This is how the scalar
+multiplier norms of Bochner $`L^p` are compared with norms of $`L^p` multipliers defined through
+$`L^2`, such as the level norms of Schatten-valued Fourier multipliers.
 
-Both directions pass through a common Fourier core. Inverse Fourier transforms of Schwartz data
-are `L²` functions on which the two operators agree, and they suffice to test a multiplier bound
-(`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_schwartzMap`). Conversely, an `L² ∩ Lᵖ`
-function `f` is approximated in `L²` and in `Lᵖ` by its low-pass truncations `T_{φ (R⁻¹ •)} f`
-for a bump function `φ` (`ContDiffBump.tendsto_fourierMultiplierCLM_lowPassSchwartz` and
-`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_lowPassSchwartz_sub`). Their Fourier
+Both directions pass through a common Fourier core. Inverse Fourier transforms of Schwartz data are
+$`L^2` functions on which the two operators agree, and they suffice to test a multiplier bound
+({name}`TauCeti.eLpNorm_fourierInv_clm_apply_le_of_forall_schwartzMap`). Conversely, an
+$`L^2 \cap L^p` function $`f` is approximated in $`L^2` and in $`L^p` by its low-pass truncations
+$`T_{\varphi (R^{-1} \cdot)} f` for a bump function $`\varphi`
+({name}`ContDiffBump.tendsto_fourierMultiplierCLM_lowPassSchwartz` and
+{name}`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_lowPassSchwartz_sub`). Their Fourier
 transforms are integrable, so they lie in the Bochner core, and Fatou's lemma along an almost
-everywhere convergent subsequence passes the estimate to `f`.
+everywhere convergent subsequence passes the estimate to $`f`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.3.
 -/
 
@@ -61,9 +66,10 @@ open MeasureTheory.Lp
 
 variable {p : ℝ≥0∞}
 
-/-- An `L²` estimate on the Fourier core gives a Bochner multiplier bound. If the multiplier `T_m`
-on `L²(V; H)` satisfies `‖T_m f‖_p ≤ C ‖f‖_p` for every `f ∈ L² ∩ Lᵖ`, then the operator-valued
-symbol `m • id_H` has multiplier bound `C` on Bochner `Lᵖ`, for `1 ≤ p < ∞`. -/
+/-- An $`L^2` estimate on the Fourier core gives a Bochner multiplier bound. If the multiplier
+$`T_m` on $`L^2(V; H)` satisfies $`\|T_m f\|_p \le C \|f\|_p` for every $`f \in L^2 \cap L^p`, then
+the operator-valued symbol $`m \cdot id_H` has multiplier bound {lean}`C` on Bochner $`L^p`, for
+$`1 \le p < \infty`. -/
 theorem fourierMultiplierBound_smul_id_of_eLpNorm_fourierMultiplierCLM_le [Fact (1 ≤ p)]
     (hp : p ≠ ∞) {m : Lp ℂ ∞ (volume : Measure V)} {C : ℝ≥0}
     (h : ∀ f : Lp H 2 (volume : Measure V), MemLp f p volume →
@@ -95,9 +101,9 @@ theorem fourierMultiplierBound_smul_id_of_eLpNorm_fourierMultiplierCLM_le [Fact 
   rw [← eLpNorm_congr_ae hT, ← eLpNorm_congr_ae hf]
   exact h f hfp
 
-/-- **`L²` functions with integrable Fourier transform lie in the Bochner core.** If `m • id_H`
-has multiplier bound `C` and `f ∈ L² ∩ Lᵖ` has an integrable `L²` Fourier transform, then
-`‖T_m f‖_p ≤ C ‖f‖_p`. -/
+/-- *$`L^2` functions with integrable Fourier transform lie in the Bochner core.* If $`m \cdot id_H`
+has multiplier bound {lean}`C` and $`f \in L^2 \cap L^p` has an integrable $`L^2` Fourier transform,
+then $`\|T_m f\|_p \le C \|f\|_p`. -/
 theorem FourierMultiplierBound.eLpNorm_fourierMultiplierCLM_le_of_integrable_fourier
     {m : Lp ℂ ∞ (volume : Measure V)} {C : ℝ≥0}
     (h : FourierMultiplierBound p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ H) C)
@@ -115,9 +121,10 @@ theorem FourierMultiplierBound.eLpNorm_fourierMultiplierCLM_le_of_integrable_fou
   rw [eLpNorm_congr_ae hT, eLpNorm_congr_ae hf]
   exact (h.memLp_and_eLpNorm_le hf₁ (hfp.ae_eq hf)).2
 
-/-- **A Bochner multiplier bound gives the `Lᵖ` bound of the `L²` multiplier.** If the
-operator-valued symbol `m • id_H` has multiplier bound `C` on Bochner `Lᵖ`, `1 ≤ p < ∞`, then the
-multiplier `T_m` on `L²(V; H)` satisfies `‖T_m f‖_p ≤ C ‖f‖_p` for every `f ∈ L² ∩ Lᵖ`. -/
+/-- *A Bochner multiplier bound gives the $`L^p` bound of the $`L^2` multiplier.* If the
+operator-valued symbol $`m \cdot id_H` has multiplier bound {lean}`C` on Bochner $`L^p`,
+$`1 \le p < \infty`, then the multiplier $`T_m` on $`L^2(V; H)` satisfies
+$`\|T_m f\|_p \le C \|f\|_p` for every $`f \in L^2 \cap L^p`. -/
 theorem FourierMultiplierBound.eLpNorm_fourierMultiplierCLM_le [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {m : Lp ℂ ∞ (volume : Measure V)} {C : ℝ≥0}
     (h : FourierMultiplierBound p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ H) C)
@@ -162,9 +169,10 @@ theorem FourierMultiplierBound.eLpNorm_fourierMultiplierCLM_le [Fact (1 ≤ p)] 
         (ENNReal.Tendsto.const_mul (hnorm.comp hns.tendsto_atTop)
           (.inr ENNReal.coe_ne_top)).liminf_eq
 
-/-- **Bochner and `L²` descriptions of scalar multiplier bounds agree.** For `1 ≤ p < ∞`, the
-symbol `m • id_H` has multiplier bound `C` on Bochner `Lᵖ` exactly when the multiplier `T_m` on
-`L²(V; H)` satisfies `‖T_m f‖_p ≤ C ‖f‖_p` for every `f ∈ L² ∩ Lᵖ`. -/
+/-- *Bochner and $`L^2` descriptions of scalar multiplier bounds agree.* For $`1 \le p < \infty`,
+the symbol $`m \cdot id_H` has multiplier bound {lean}`C` on Bochner $`L^p` exactly when the
+multiplier $`T_m` on $`L^2(V; H)` satisfies $`\|T_m f\|_p \le C \|f\|_p` for every
+$`f \in L^2 \cap L^p`. -/
 theorem fourierMultiplierBound_smul_id_iff [Fact (1 ≤ p)] (hp : p ≠ ∞)
     (m : Lp ℂ ∞ (volume : Measure V)) (C : ℝ≥0) :
     FourierMultiplierBound p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ H) C ↔
@@ -173,9 +181,9 @@ theorem fourierMultiplierBound_smul_id_iff [Fact (1 ≤ p)] (hp : p ≠ ∞)
   ⟨fun h _ hf ↦ h.eLpNorm_fourierMultiplierCLM_le hp hf,
     fourierMultiplierBound_smul_id_of_eLpNorm_fourierMultiplierCLM_le hp⟩
 
-/-- **The scalar multiplier norm through `L²`.** For `1 ≤ p < ∞`, the optimal Bochner multiplier
-norm of the symbol `m • id_H` is the supremum of `‖T_m f‖_p` over the functions `f ∈ L²(V; H)`
-with `‖f‖_p ≤ 1`. -/
+/-- *The scalar multiplier norm through $`L^2`.* For $`1 \le p < \infty`, the optimal Bochner
+multiplier norm of the symbol $`m \cdot id_H` is the supremum of $`\|T_m f\|_p` over the functions
+$`f \in L^2(V; H)` with $`\|f\|_p \le 1`. -/
 theorem fourierMultiplierNorm_smul_id_eq_iSup [Fact (1 ≤ p)] (hp : p ≠ ∞)
     (m : Lp ℂ ∞ (volume : Measure V)) :
     fourierMultiplierNorm p (fun ξ ↦ m ξ • ContinuousLinearMap.id ℂ H) =

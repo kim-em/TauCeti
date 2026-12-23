@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.Fourier.AddCircle
 public import TauCeti.Topology.Algebra.PontryaginDual
 import Mathlib.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer characters of finite-dimensional tori
 
-Every continuous character of `ι → Circle`, for finite `ι`, has a unique expression
-`z ↦ ∏ i, z i ^ m i` with `m : ι → ℤ`. Multiplication of characters corresponds to addition
-of integer weights. The equivalence `TauCeti.finiteProductCircleCharacters` retains both the
-product formula and the recovery of each weight by restriction to its coordinate circle.
-It includes the zero-dimensional torus.
+Every continuous character of {forward_lean}`ι → Circle`, for finite $`\iota`, has a unique
+expression $`z \mapsto \prod_i z(i)^{m(i)}` with $`m : \iota \to \mathbb{Z}`. Multiplication of
+characters corresponds to addition of integer weights. The equivalence
+{forward}`TauCeti.finiteProductCircleCharacters` retains both the product formula and the recovery
+of each weight by restriction to its coordinate circle. It includes the zero-dimensional torus.
 
 The one-circle classification is transported from the Fourier character classification of
-`AddCircle 1`, using `AddCircle.homeomorphCircle` and `AddCircle.toCircle_zsmul`. The finite
-product step uses `Finset.univ_prod_mulSingle`, so no lifting of a torus character to a chosen
-real-valued argument is needed. The integer weight lattice, including negative weights, is
-identified with the character group of the torus.
+{lean}`AddCircle (1 : ℝ)`, using {name}`AddCircle.homeomorphCircle` and
+{name}`AddCircle.toCircle_zsmul`. The finite product step uses {name}`Finset.univ_prod_mulSingle`,
+so no lifting of a torus character to a chosen real-valued argument is needed. The integer weight
+lattice, including negative weights, is identified with the character group of the torus.
 
 ## References
 
-* D. Bump, *Lie Groups*, second edition, Chapter 2.
-* The Fourier classification in `TauCeti.Analysis.Fourier.AddCircle`.
+* D. Bump, _Lie Groups_, second edition, Chapter 2.
+* The Fourier classification in {module}`TauCeti.Analysis.Fourier.AddCircle`.
 -/
 
 public section
@@ -38,7 +41,7 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The continuous torus character with integer weight vector `m`. -/
+/-- The continuous torus character with integer weight vector {lean}`m`. -/
 noncomputable def circleProductCharacter (m : ι → ℤ) : PontryaginDual (ι → Circle) where
   toFun z := ∏ i, z i ^ m i
   map_one' := by simp
@@ -46,7 +49,7 @@ noncomputable def circleProductCharacter (m : ι → ℤ) : PontryaginDual (ι �
     simp only [Pi.mul_apply, mul_zpow, Finset.prod_mul_distrib]
   continuous_toFun := continuous_finsetProd _ fun i _ ↦ (continuous_apply i).zpow (m i)
 
-/-- The character with weight vector `m` sends `z` to `∏ i, z i ^ m i`. -/
+/-- The character with weight vector {lean}`m` sends {lean}`z` to {lean}`∏ i, z i ^ m i`. -/
 @[simp]
 theorem circleProductCharacter_apply (m : ι → ℤ) (z : ι → Circle) :
     circleProductCharacter m z = ∏ i, z i ^ m i := (rfl)

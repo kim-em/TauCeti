@@ -7,40 +7,45 @@ module
 
 public import TauCeti.Analysis.Fourier.HaagerupZsido.Basic
 public import TauCeti.Analysis.SpecialFunctions.Integrals.AbsSin.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The exact `L¹` mass of the Haagerup–Zsidó kernel
+# The exact $`L^1` mass of the Haagerup–Zsidó kernel
 
-The Haagerup–Zsidó kernel `k(t) = -i r(t)`, `r(t) = (sin t / 2) L(t)`, is a superposition over
-`y > 0` of the damped oscillations `(sin t / 2) w(y) e^{-|t| y}`, where `w(y) = tanh (π y / 2)` and
-`L` is the Laplace transform of `w`. This file shows that the superposition is absolutely
-integrable on `(0, ∞) × ℝ`, so that integrals against the kernel may be computed by Fubini, and
-computes the mass of the kernel exactly:
+The Haagerup–Zsidó kernel $`k(t) = -i r(t)`, $`r(t) = (\sin t / 2) L(t)`, is a superposition over
+$`y > 0` of the damped oscillations $`(\sin t / 2) w(y) e^{-|t| y}`, where
+$`w(y) = \operatorname{tanh}(\pi(y) / 2)` and $`L` is the Laplace transform of $`w`. This file shows
+that the superposition is absolutely integrable on $`(0, \infty) \times \mathbb{R}`, so that
+integrals against the kernel may be computed by Fubini, and computes the mass of the kernel exactly:
 
-`∫_ℝ ‖k(t)‖ dt = ∫_ℝ |r(t)| dt = π / 2`.
+$`\int_{\mathbb{R}} \|k(t)\| dt = \int_{\mathbb{R}} |r(t)| dt = \pi / 2`.
 
-By Tonelli, the mass is `∫_{y > 0} (w(y) / 2) ∫_ℝ |sin t| e^{-y |t|} dt dy`. The Laplace transform
-of `|sin|` is `2 (1 + e^{-π y}) / ((1 - e^{-π y}) (1 + y²))`, and the weight
-`w(y) = (1 - e^{-π y}) / (1 + e^{-π y})` is exactly the factor that cancels the periodic part,
-leaving `∫_{y > 0} (1 + y²)⁻¹ dy = π / 2`. This value is the sharp constant `π / 2` in the norm
-bound for the Sylvester equation `AX - XB = C` with pairwise separated spectra. In that bound the
-kernel is integrated against a bounded vector-valued function `F`, and the mass gives
-`‖∫ k(t) • F(t) dt‖ ≤ (π / 2) sup ‖F‖`.
+By Tonelli, the mass is $`\int_{y > 0} (w(y) / 2) \int_{\mathbb{R}} |\sin t| e^{-y |t|} dt dy`. The
+Laplace transform of $`|\sin|` is $`2 (1 + e^{-\pi y}) / ((1 - e^{-\pi y}) (1 + y^2))`, and the
+weight $`w(y) = (1 - e^{-\pi y}) / (1 + e^{-\pi y})` is exactly the factor that cancels the periodic
+part, leaving $`\int_{y > 0} (1 + y^2)^{-1} dy = \pi / 2`. This value is the sharp constant
+$`\pi / 2` in the norm bound for the Sylvester equation $`AX - XB = C` with pairwise separated
+spectra. In that bound the kernel is integrated against a bounded vector-valued function $`F`, and
+the mass gives $`\left\|\int k(t) \cdot F(t)\, dt\right\| \le (\pi / 2) \sup \|F\|`.
 
 ## Main results
 
-* `TauCeti.HaagerupZsido.integrable_kernelIntegrand`: the integrand
-  `(y, t) ↦ (sin t / 2) w(y) e^{-|t| y}` is integrable on `(0, ∞) × ℝ`;
-* `TauCeti.HaagerupZsido.integral_abs_realKernel`: `∫_ℝ |r(t)| dt = π / 2`;
-* `TauCeti.HaagerupZsido.integral_norm_reciprocalKernel`: `∫_ℝ ‖k(t)‖ dt = π / 2`;
-* `TauCeti.HaagerupZsido.norm_integral_reciprocalKernel_smul_le`: if `‖F(t)‖ ≤ C` almost
-  everywhere, then `‖∫_ℝ k(t) • F(t) dt‖ ≤ (π / 2) C`.
+* {forward}`TauCeti.HaagerupZsido.integrable_kernelIntegrand`: the integrand
+  $`(y, t) \mapsto (\sin t / 2) w(y) e^{-|t| y}` is integrable on $`(0, \infty) \times \mathbb{R}`;
+* {forward}`TauCeti.HaagerupZsido.integral_abs_realKernel`:
+  $`\int_{\mathbb{R}} |r(t)| dt = \pi / 2`;
+* {forward}`TauCeti.HaagerupZsido.integral_norm_reciprocalKernel`:
+  $`\int_{\mathbb{R}} \|k(t)\| dt = \pi / 2`;
+* {forward}`TauCeti.HaagerupZsido.norm_integral_reciprocalKernel_smul_le`: if $`\|F(t)\| \le C`
+  almost everywhere, then $`\|\int_{\mathbb{R}} k(t) \cdot F(t) dt\| \le (\pi / 2) C`.
 
 ## References
 
-* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant `π / 2`; see the account in
-  S. Albeverio, K. A. Makarov, A. K. Motovilov, *Graph subspaces and the spectral shift function*,
-  Canad. J. Math. **55** (2003), 449–503.
+* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant $`\pi / 2`; see the account in
+  S. Albeverio, K. A. Makarov, A. K. Motovilov, _Graph subspaces and the spectral shift function_,
+  Canad. J. Math. *55* (2003), 449–503.
 -/
 
 public section
@@ -50,8 +55,8 @@ open scoped Real
 
 namespace TauCeti.HaagerupZsido
 
-/-- The integrand `(y, t) ↦ (sin t / 2) w(y) e^{-|t| y}` whose integral over `y > 0` is the real
-kernel `r(t)`. -/
+/-- The integrand $`(y, t) \mapsto (\sin t / 2) w(y) e^{-|t| y}` whose integral over $`y > 0` is the
+real kernel $`r(t)`. -/
 noncomputable def kernelIntegrand (p : ℝ × ℝ) : ℝ :=
   Real.sin p.2 / 2 * (weight p.1 * Real.exp (-(|p.2| * p.1)))
 
@@ -63,13 +68,13 @@ theorem continuous_kernelIntegrand : Continuous kernelIntegrand := by
   unfold kernelIntegrand
   fun_prop
 
-/-- The real kernel is the integral of `kernelIntegrand` over `y > 0`. -/
+/-- The real kernel is the integral of {name}`kernelIntegrand` over $`y > 0`. -/
 theorem integral_kernelIntegrand (t : ℝ) :
     ∫ y in Ioi (0 : ℝ), kernelIntegrand (y, t) = realKernel t := by
   simp only [kernelIntegrand_def, realKernel_def, weightLaplaceTransform_def, integral_const_mul]
 
-/-- The weight satisfies `w(y) (1 + e^{-π y}) = 1 - e^{-π y}`, that is,
-`w(y) = (1 - e^{-π y}) / (1 + e^{-π y})`. -/
+/-- The weight satisfies $`w(y) (1 + e^{-\pi y}) = 1 - e^{-\pi y}`, that is,
+$`w(y) = (1 - e^{-\pi y}) / (1 + e^{-\pi y})`. -/
 private theorem weight_mul_one_add_exp (y : ℝ) :
     weight y * (1 + Real.exp (-(π * y))) = 1 - Real.exp (-(π * y)) := by
   have hpos : 0 < Real.exp (π * y / 2) + Real.exp (-(π * y / 2)) := by positivity
@@ -81,15 +86,16 @@ private theorem weight_mul_one_add_exp (y : ℝ) :
   rw [weight_def, Real.tanh_eq, hsq, div_mul_eq_mul_div, div_eq_iff hpos.ne']
   linear_combination 2 * Real.exp (-(π * y / 2)) * hone
 
-/-- For `y ≥ 0`, `|kernelIntegrand (y, t)| = (w(y) / 2) |sin t| e^{-y |t|}`. -/
+/-- For $`y \ge 0`, the absolute value of {name}`kernelIntegrand` at $`(y, t)` equals
+$`(w(y) / 2) |\sin t| e^{-y |t|}`. -/
 private theorem abs_kernelIntegrand {y : ℝ} (hy : 0 ≤ y) (t : ℝ) :
     |kernelIntegrand (y, t)| = weight y / 2 * (|Real.sin t| * Real.exp (-(y * |t|))) := by
   rw [kernelIntegrand_def, abs_mul, abs_div, abs_two, abs_mul, abs_of_nonneg (weight_nonneg hy),
     Real.abs_exp, mul_comm |t| y]
   ring
 
-/-- For `y > 0`, the `t`-integral of `|kernelIntegrand (y, t)|` is `(1 + y²)⁻¹`: the weight
-cancels the periodic factor of the Laplace transform of `|sin|`. -/
+/-- For $`y > 0`, the $`t`-integral of {forward_lean}`|kernelIntegrand (y, t)|` is
+$`(1 + y^2)^{-1}`: the weight cancels the periodic factor of the Laplace transform of $`|\sin|`. -/
 private theorem integral_abs_kernelIntegrand {y : ℝ} (hy : 0 < y) :
     ∫ t, |kernelIntegrand (y, t)| = (1 + y ^ 2)⁻¹ := by
   have hlt : Real.exp (-(π * y)) < 1 := Real.exp_lt_one_iff.mpr (by nlinarith [Real.pi_pos])
@@ -99,9 +105,9 @@ private theorem integral_abs_kernelIntegrand {y : ℝ} (hy : 0 < y) :
   field_simp
   linear_combination h
 
-/-- **The product integrability certificate.** The integrand
-`(y, t) ↦ (sin t / 2) w(y) e^{-|t| y}` is integrable on `(0, ∞) × ℝ`. Integrals against the
-kernel can therefore be computed by exchanging the order of integration. -/
+/-- *The product integrability certificate.* The integrand
+$`(y, t) \mapsto (\sin t / 2) w(y) e^{-|t| y}` is integrable on $`(0, \infty) \times \mathbb{R}`.
+Integrals against the kernel can therefore be computed by exchanging the order of integration. -/
 theorem integrable_kernelIntegrand :
     Integrable kernelIntegrand ((volume.restrict (Ioi 0)).prod volume) := by
   refine (integrable_prod_iff continuous_kernelIntegrand.aestronglyMeasurable).mpr ⟨?_, ?_⟩
@@ -113,7 +119,7 @@ theorem integrable_kernelIntegrand :
     refine integrable_inv_one_add_sq.integrableOn.congr_fun (fun y hy ↦ ?_) measurableSet_Ioi
     exact (integral_abs_kernelIntegrand hy).symm
 
-/-- **The exact mass of the real kernel.** `∫_ℝ |r(t)| dt = π / 2`. -/
+/-- *The exact mass of the real kernel.* $`\int_{\mathbb{R}} |r(t)| dt = \pi / 2`. -/
 theorem integral_abs_realKernel : ∫ t, |realKernel t| = π / 2 := by
   -- `|r(t)| = ∫_{y > 0} |kernelIntegrand (y, t)| dy`, since `sin t / 2` is constant in `y` and
   -- the rest of the integrand is nonnegative.
@@ -130,21 +136,22 @@ theorem integral_abs_realKernel : ∫ t, |realKernel t| = π / 2 := by
     integrable_kernelIntegrand.abs, ← hπ]
   exact setIntegral_congr_fun measurableSet_Ioi fun y hy ↦ integral_abs_kernelIntegrand hy
 
-/-- **The exact mass of the Haagerup–Zsidó kernel.** `∫_ℝ ‖k(t)‖ dt = π / 2`. -/
+/-- *The exact mass of the Haagerup–Zsidó kernel.* $`\int_{\mathbb{R}} \|k(t)\| dt = \pi / 2`. -/
 theorem integral_norm_reciprocalKernel : ∫ t, ‖reciprocalKernel t‖ = π / 2 := by
   simp only [norm_reciprocalKernel, integral_abs_realKernel]
 
-/-- Against the Haagerup–Zsidó kernel `k`, every almost everywhere strongly measurable and
-essentially bounded function `F : ℝ → G` into a complex normed space gives an integrable product
-`t ↦ k(t) • F(t)`. -/
+/-- Against the Haagerup–Zsidó kernel $`k`, every almost everywhere strongly measurable and
+essentially bounded function $`F : \mathbb{R} \to G` into a complex normed space gives an integrable
+product $`t \mapsto k(t) \cdot F(t)`. -/
 theorem integrable_reciprocalKernel_smul {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
     {F : ℝ → G} {C : ℝ} (hF : AEStronglyMeasurable F) (hFC : ∀ᵐ t, ‖F t‖ ≤ C) :
     Integrable fun t ↦ reciprocalKernel t • F t :=
   integrable_reciprocalKernel.smul_of_top_left (memLp_top_of_bound hF C hFC)
 
-/-- **The kernel-mass integral bound.** If `F : ℝ → G` takes values in a complex normed space and
-`‖F(t)‖ ≤ C` almost everywhere, then `‖∫ k(t) • F(t) dt‖ ≤ (π / 2) C`, where `k` is the
-Haagerup–Zsidó kernel. -/
+/-- *The kernel-mass integral bound.* If $`F : \mathbb{R} \to G` takes values in a complex normed
+space and $`\|F(t)\| \le C` almost everywhere, then
+$`\left\|\int k(t) \cdot F(t)\, dt\right\| \le (\pi / 2) C`, where $`k` is the Haagerup–Zsidó
+kernel. -/
 theorem norm_integral_reciprocalKernel_smul_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℂ G] {F : ℝ → G} {C : ℝ} (hFC : ∀ᵐ t, ‖F t‖ ≤ C) :
     ‖∫ t, reciprocalKernel t • F t‖ ≤ π / 2 * C := by

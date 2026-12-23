@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.Hardy.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Atiyah–Singer circle Fourier operator
 
-On the unit additive circle with normalized Haar measure, let `P` be orthogonal projection onto
-the nonnegative Fourier modes and let `M_z` be multiplication by the first character
-`z(t) = exp(2π i t)`. The operator `circleFourierIndexOperator` is `M_z ∘ P + (I - P)` on the
-whole complex `L²` space. It acts by the forward shift on Hardy space and by the identity on its
-orthogonal complement. Its kernel is zero and its range consists of the functions with vanishing
-zeroth Fourier coefficient. This coefficient identifies the quotient by the range with `ℂ`, so the
-operator has Fredholm index `-1`.
+On the unit additive circle with normalized Haar measure, let $`P` be orthogonal projection onto the
+nonnegative Fourier modes and let $`M_z` be multiplication by the first character
+$`z(t) = \exp(2\pi i t)`. The operator
+{forward (full := TauCeti.circleFourierIndexOperator)}`circleFourierIndexOperator` is
+$`M_z \circ P + (I - P)` on the whole complex $`L^2` space. It acts by the forward shift on Hardy
+space and by the identity on its orthogonal complement. Its kernel is zero and its range consists of
+the functions with vanishing zeroth Fourier coefficient. This coefficient identifies the quotient by
+the range with $`\mathbb{C}`, so the operator has Fredholm index $`-1`.
 
 Atiyah and Singer define the operator and give its Fourier-mode action on p. 525 of §8, and
-compute its index on p. 526. Here the coordinate change is `x = 2πt`.
+compute its index on p. 526. Here the coordinate change is $`x = 2\pi t`.
 [The Index of Elliptic Operators: I](https://doi.org/10.2307/1970715)
 
-The Fourier coefficient and index arguments are adapted from `CircleFourierOperator.lean` and
-`CircleFourierIndex.lean` in the Lean-Atiyah-Singer formalization by Alpha Squared Labs and Codex.
+The Fourier coefficient and index arguments are adapted from CircleFourierOperator.lean and
+CircleFourierIndex.lean in the Lean-Atiyah-Singer formalization by Alpha Squared Labs and Codex.
 [Lean-Atiyah-Singer](https://github.com/alpha-squared-labs/Lean-Atiyah-Singer)
 -/
 
@@ -83,7 +87,7 @@ theorem circleFourierIndexOperator_fourierLp (n : ℤ) :
     exact circleFourierIndexOperator_apply_of_mem_orthogonal
       (fourierBasis_mem_hardySubmodule_orthogonal k)
 
-/-- On arbitrary `L²` inputs, the operator retains negative Fourier coefficients and shifts
+/-- On arbitrary $`L^2` inputs, the operator retains negative Fourier coefficients and shifts
 nonnegative coefficients up by one, leaving the zeroth output coefficient zero. -/
 @[simp]
 theorem fourierCoeff_circleFourierIndexOperator (f : L²) (n : ℤ) :
@@ -146,8 +150,8 @@ theorem range_circleFourierIndexOperator :
   rw [mem_range_circleFourierIndexOperator, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
     innerSL_fourierBasis_apply]
 
-/-- The cokernel of the circle Fourier operator is linearly equivalent to `ℂ` via the zeroth
-Fourier coefficient. -/
+/-- The cokernel of the circle Fourier operator is linearly equivalent to $`\mathbb{C}` via the
+zeroth Fourier coefficient. -/
 def circleFourierIndexOperatorCokernelEquiv : (L² ⧸ circleFourierIndexOperator.range) ≃ₗ[ℂ] ℂ :=
   (Submodule.quotEquivOfEq _ _ range_circleFourierIndexOperator).trans
     ((innerSL ℂ (AddCircle.fourierBasis (T := 1) (0 : ℤ))).toLinearMap.quotKerEquivOfSurjective fun
@@ -168,7 +172,7 @@ theorem circleFourierIndexOperatorCokernelEquiv_mk (f : L²) :
     ← innerSL_fourierBasis_apply]
   exact LinearMap.quotKerEquivOfSurjective_apply_mk _ _ f
 
-/-- The class of the constant Fourier mode corresponds to `1` in the cokernel equivalence. -/
+/-- The class of the constant Fourier mode corresponds to $`1` in the cokernel equivalence. -/
 @[simp high]
 theorem circleFourierIndexOperatorCokernelEquiv_mk_fourierLp_zero :
     circleFourierIndexOperatorCokernelEquiv
@@ -176,7 +180,8 @@ theorem circleFourierIndexOperatorCokernelEquiv_mk_fourierLp_zero :
   rw [circleFourierIndexOperatorCokernelEquiv_mk, fourierCoeff_fourierLp]
   simp
 
-/-- The inverse cokernel equivalence represents `c` by the constant function with value `c`. -/
+/-- The inverse cokernel equivalence represents {lean}`c` by the constant function with value
+{lean}`c`. -/
 @[simp]
 theorem circleFourierIndexOperatorCokernelEquiv_symm_apply (c : ℂ) :
     circleFourierIndexOperatorCokernelEquiv.symm c =
@@ -186,14 +191,14 @@ theorem circleFourierIndexOperatorCokernelEquiv_symm_apply (c : ℂ) :
     circleFourierIndexOperatorCokernelEquiv_mk_fourierLp_zero]
   simp [smul_eq_mul]
 
-/-- The circle Fourier operator is Fredholm on the whole circle `L²` space. -/
+/-- The circle Fourier operator is Fredholm on the whole circle $`L^2` space. -/
 theorem isFredholm_circleFourierIndexOperator : circleFourierIndexOperator.IsFredholm := by
   apply (isFredholm_iff_finite_ker_coker circleFourierIndexOperator).mpr
   refine ⟨?_, circleFourierIndexOperatorCokernelEquiv.symm.finiteDimensional⟩
   rw [ker_circleFourierIndexOperator]
   infer_instance
 
-/-- The circle Fourier operator has Fredholm index `-1`, with zero kernel and one-dimensional
+/-- The circle Fourier operator has Fredholm index $`-1`, with zero kernel and one-dimensional
 cokernel. -/
 theorem index_circleFourierIndexOperator : circleFourierIndexOperator.index = -1 := by
   rw [ContinuousLinearMap.index_of_injective _ (LinearMap.ker_eq_bot.mp

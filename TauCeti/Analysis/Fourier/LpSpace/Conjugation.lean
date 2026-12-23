@@ -8,6 +8,8 @@ public import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 public import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.MeasureTheory.Function.L1Space.Star
+
+set_option doc.verso true
 /-!
 # Conjugation and bilinear Parseval in L²
 
@@ -17,7 +19,7 @@ of a product, with one of the Fourier transforms evaluated at the negative frequ
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Chapter I.
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Chapter I.
 -/
 
 public section

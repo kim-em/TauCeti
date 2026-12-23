@@ -9,51 +9,59 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import TauCeti.Algebra.Order.BigOperators.Min
 public import TauCeti.LinearAlgebra.ExteriorPower.LinearForms
 public import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local bounds for wedge forms
 
 Evertse's triangular basis correction gives bounds of the form
-`v (l (σ i) (y j)) ≤ C * ν (σ i) * min (μ i) (μ j)` for increasing positive `μ`.
-Passing to exterior powers preserves more than the separate row bounds: if the vector subset
-meets the first `k` indices, but every form index comes from the last block, each permutation
-product gains the factor `μ (k - 1) / μ k`. This is the small factor that produces a large last
-minimum in the exterior-power argument for the Subspace Theorem.
+$`v(l(\sigma(i), y(j))) \le C \cdot \nu(\sigma(i)) \cdot \min(\mu(i), \mu(j))` for increasing
+positive $`\mu`. Passing to exterior powers preserves more than the separate row bounds: if the
+vector subset meets the first $`k` indices, but every form index comes from the last block, each
+permutation product gains the factor $`\mu (k - 1) / \mu k`. This is the small factor that produces
+a large last minimum in the exterior-power argument for the Subspace Theorem.
 
-The product of the minima attached to a set `T` of forms, with this gain when `T` lies in the
-top block, is `TauCeti.wedgeGain k μ σ T`. `AbsoluteValue.apply_wedgeForms_plucker_le` proves the
-refined bound in terms of it, uniformly in the exterior power: its constant is
-`N! * max 1 C ^ N`, where `N` is the number of forms. At a nonarchimedean absolute value,
-`AbsoluteValue.apply_wedgeForms_plucker_le_prod` passes row bounds to wedge forms without any
-factorial loss. Together these are the local estimates needed to
-put Plücker vectors into an approximation domain for the wedge forms.
+The product of the minima attached to a set $`T` of forms, with this gain when $`T` lies in the top
+block, is {forward_lean}`TauCeti.wedgeGain k μ σ T`.
+{forward}`AbsoluteValue.apply_wedgeForms_plucker_le` proves the refined bound in terms of it,
+uniformly in the exterior power: its constant is $`N! \cdot \max(1, C)^N`, where $`N` is the number
+of forms. At a nonarchimedean absolute value,
+{forward}`AbsoluteValue.apply_wedgeForms_plucker_le_prod` passes row bounds to wedge forms without
+any factorial loss. Together these are the local estimates needed to put Plücker vectors into an
+approximation domain for the wedge forms.
 
 ## Main definitions
 
-* `TauCeti.wedgeGain`: the minima attached to a set of forms, with the gain on the top block.
+* {forward}`TauCeti.wedgeGain`: the minima attached to a set of forms, with the gain on the top
+  block.
 
 ## Main results
 
-* `TauCeti.wedgeGain_const_mul_rpow`: for nonempty `T` and minima `f` nonnegative below `n`, the
-  gain of minima `b · f ^ a` is `b ^ #T` times the `a`-th power of the gain of `f`.
-* `TauCeti.wedgeGain_eq_prod_update`: for `μ k ≠ 0` and a set of forms in the top block
-  containing the form `σ k`, the gain cancels `μ k`, leaving the product of the minima with `μ k`
-  replaced by `μ (k - 1)`.
-* `TauCeti.prod_wedgeGain`: the product of the gains over all `p`-subsets, for `0 < p` and
-  `k + p = card κ`.
+* {forward}`TauCeti.wedgeGain_const_mul_rpow`: for nonempty $`T` and minima $`f` nonnegative below
+  $`n`, the gain of minima $`b \cdot f^a` is $`b^{\#T}` times the $`a`-th power of the gain of $`f`.
+* {forward}`TauCeti.wedgeGain_eq_prod_update`: for $`\mu k \ne 0` and a set of forms in the top
+  block containing the form $`\sigma k`, the gain cancels $`\mu k`, leaving the product of the
+  minima with $`\mu k` replaced by $`\mu (k - 1)`.
+* {forward}`TauCeti.prod_wedgeGain`: the product of the gains over all $`p`-subsets, for $`0 < p`
+  and $`k + p = \operatorname{card} \kappa`.
 
-* `AbsoluteValue.apply_wedgeForms_plucker_le`: the refined local wedge bound.
-* `AbsoluteValue.apply_wedgeForms_plucker_le_prod`: the wedge bound at a nonarchimedean absolute
-  value.
+* {forward}`AbsoluteValue.apply_wedgeForms_plucker_le`: the refined local wedge bound.
+* {forward}`AbsoluteValue.apply_wedgeForms_plucker_le_prod`: the wedge bound at a nonarchimedean
+  absolute value.
 
 ## References
 
-* E. Bombieri and W. Gubler, *Heights in Diophantine Geometry* (2006), §7.5.30,
+* E. Bombieri and W. Gubler, _Heights in Diophantine Geometry_ (2006), §7.5.30,
   inequalities (7.44) and (7.45).
 * The refined estimate and its proof follow Ralf Stephan's
-  `DiophantineApproximation/WedgeDomain.lean` in `rwst/Subspace-Theorems`, commit
-  `09835cb23557ae5ae0cf55a9c4ab9055f5d60338` (Apache 2.0), adapted to Tau Ceti's
-  `wedgeForms` and `plucker` and generalized from number fields to commutative rings.
+  [DiophantineApproximation/WedgeDomain.lean](https://github.com/rwst/Subspace-Theorems/blob/09835cb23557ae5ae0cf55a9c4ab9055f5d60338/DiophantineApproximation/WedgeDomain.lean)
+  in [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), commit
+  [09835cb23557ae5ae0cf55a9c4ab9055f5d60338](https://github.com/rwst/Subspace-Theorems/tree/09835cb23557ae5ae0cf55a9c4ab9055f5d60338)
+  (Apache 2.0), adapted to Tau Ceti's
+  {name}`TauCeti.wedgeForms` and {name}`TauCeti.plucker` and generalized from number fields to
+  commutative rings.
 -/
 
 public section
@@ -64,28 +72,30 @@ namespace TauCeti
 
 variable {κ : Type*} {n : ℕ}
 
-/-- **The minima attached to a set of forms, with the gain on the top block.** Given a jump index
-`k`, minima `μ` and a bijection `σ` from the indices of the minima to the forms, this is the
-product of the `μ (σ.symm t)` over `t ∈ T`, multiplied by the gain `μ (k - 1) / μ k` when every
-`σ.symm t` is at least `k`, that is, when `T` lies in the top block of `σ`. Use `wedgeGain_def`,
-`wedgeGain_of_forall_le` and `wedgeGain_of_not_forall_le` to evaluate it. -/
+/-- *The minima attached to a set of forms, with the gain on the top block.* Given a jump index
+{lean}`k`, minima {lean}`μ` and a bijection {lean}`σ` from the indices of the minima to the forms,
+this is the product of the $`\mu(\sigma^{-1}(t))` over $`t \in T`, multiplied by the gain
+{lean}`μ (k - 1) / μ k` when every $`\sigma^{-1}(t)` is at least {lean}`k`, that is, when {lean}`T`
+lies in the top block of {lean}`σ`. Use {forward}`wedgeGain_def`, {forward}`wedgeGain_of_forall_le`
+and {forward}`wedgeGain_of_not_forall_le` to evaluate it. -/
 noncomputable def wedgeGain (k : ℕ) (μ : ℕ → ℝ) (σ : Fin n ≃ κ) (T : Finset κ) : ℝ :=
   (if ∀ t ∈ T, k ≤ (σ.symm t : ℕ) then μ (k - 1) / μ k else 1) * ∏ t ∈ T, μ (σ.symm t)
 
-/-- The definition of `wedgeGain`, as a rewrite rule. -/
+/-- The definition of {name}`wedgeGain`, as a rewrite rule. -/
 theorem wedgeGain_def (k : ℕ) (μ : ℕ → ℝ) (σ : Fin n ≃ κ) (T : Finset κ) :
     wedgeGain k μ σ T =
       (if ∀ t ∈ T, k ≤ (σ.symm t : ℕ) then μ (k - 1) / μ k else 1) * ∏ t ∈ T, μ (σ.symm t) :=
   (rfl)
 
-/-- On the top block, the minima attached to `T` carry the gain `μ (k - 1) / μ k`. -/
+/-- On the top block, the minima attached to {lean}`T` carry the gain {lean}`μ (k - 1) / μ k`. -/
 @[simp]
 theorem wedgeGain_of_forall_le {k : ℕ} {μ : ℕ → ℝ} {σ : Fin n ≃ κ} {T : Finset κ}
     (hT : ∀ t ∈ T, k ≤ (σ.symm t : ℕ)) :
     wedgeGain k μ σ T = μ (k - 1) / μ k * ∏ t ∈ T, μ (σ.symm t) := by
   rw [wedgeGain_def, ite_eq_left hT]
 
-/-- Off the top block, the minima attached to `T` are the product of the `μ (σ.symm t)`. -/
+/-- Off the top block, the minima attached to {lean}`T` are the product of the
+$`\mu(\sigma^{-1}(t))`. -/
 @[simp]
 theorem wedgeGain_of_not_forall_le {k : ℕ} {μ : ℕ → ℝ} {σ : Fin n ≃ κ} {T : Finset κ}
     (hT : ¬∀ t ∈ T, k ≤ (σ.symm t : ℕ)) :
@@ -93,7 +103,7 @@ theorem wedgeGain_of_not_forall_le {k : ℕ} {μ : ℕ → ℝ} {σ : Fin n ≃ 
   rw [wedgeGain_def, ite_eq_right hT, one_mul]
 
 /-- The minima attached to a nonempty set of forms, with the gain, are positive when the first
-`n` minima are. -/
+{lean}`n` minima are. -/
 theorem wedgeGain_pos {k : ℕ} {μ : ℕ → ℝ} (hμ : ∀ l < n, 0 < μ l) (σ : Fin n ≃ κ)
     {T : Finset κ} (hT : T.Nonempty) : 0 < wedgeGain k μ σ T := by
   have hP : 0 < ∏ t ∈ T, μ (σ.symm t) := prod_pos fun t _ ↦ hμ _ (σ.symm t).isLt
@@ -104,7 +114,8 @@ theorem wedgeGain_pos {k : ℕ} {μ : ℕ → ℝ} (hμ : ∀ l < n, 0 < μ l) (
     exact mul_pos (div_pos (hμ _ (by omega)) (hμ _ hk)) hP
   · rwa [wedgeGain_of_not_forall_le h]
 
-/-- For nonempty `T` and minima `μ l` nonzero for `l < n`, the gain of `T` is nonzero. -/
+/-- For nonempty {lean}`T` and minima $`\mu l` nonzero for $`l < n`, the gain of {lean}`T` is
+nonzero. -/
 theorem wedgeGain_ne_zero {k : ℕ} {μ : ℕ → ℝ} (hμ : ∀ l < n, μ l ≠ 0) (σ : Fin n ≃ κ)
     {T : Finset κ} (hT : T.Nonempty) : wedgeGain k μ σ T ≠ 0 := by
   have hP : ∏ t ∈ T, μ (σ.symm t) ≠ 0 := prod_ne_zero_iff.2 fun t _ ↦ hμ _ (σ.symm t).isLt
@@ -115,16 +126,16 @@ theorem wedgeGain_ne_zero {k : ℕ} {μ : ℕ → ℝ} (hμ : ∀ l < n, μ l �
     exact mul_ne_zero (div_ne_zero (hμ _ (by omega)) (hμ _ hk)) hP
   · rwa [wedgeGain_of_not_forall_le h]
 
-/-- For constant nonzero minima `b` the gain `b / b` is `1`, so the minima attached to `T` are
-`b ^ #T`. -/
+/-- For constant nonzero minima {lean}`b` the gain $`b / b` is $`1`, so the minima attached to
+{lean}`T` are {lean}`b ^ #T`. -/
 @[simp]
 theorem wedgeGain_const {k : ℕ} {b : ℝ} (hb : b ≠ 0) (σ : Fin n ≃ κ) (T : Finset κ) :
     wedgeGain k (fun _ ↦ b) σ T = b ^ T.card := by
   rw [wedgeGain_def, div_self hb, ite_self, one_mul, prod_const]
 
-/-- The minima attached to a nonempty set of forms, with the gain, depend only on the first `n`
-minima: every `σ.symm t` is below `n`, and so are `k` and `k - 1` when `T` lies in the top
-block. -/
+/-- The minima attached to a nonempty set of forms, with the gain, depend only on the first
+{lean}`n` minima: every $`\sigma^{-1}(t)` is below {lean}`n`, and so are {lean}`k` and $`k - 1` when
+{lean}`T` lies in the top block. -/
 theorem wedgeGain_congr {k : ℕ} {μ μ' : ℕ → ℝ} (h : ∀ l < n, μ l = μ' l) (σ : Fin n ≃ κ)
     {T : Finset κ} (hT : T.Nonempty) : wedgeGain k μ σ T = wedgeGain k μ' σ T := by
   have hP : ∏ t ∈ T, μ (σ.symm t) = ∏ t ∈ T, μ' (σ.symm t) :=
@@ -135,9 +146,9 @@ theorem wedgeGain_congr {k : ℕ} {μ μ' : ℕ → ℝ} (h : ∀ l < n, μ l = 
     rw [wedgeGain_of_forall_le hk, wedgeGain_of_forall_le hk, hP, h k hkn, h (k - 1) (by omega)]
   · rw [wedgeGain_of_not_forall_le hk, wedgeGain_of_not_forall_le hk, hP]
 
-/-- Replacing minima `f`, nonnegative below `n`, by `b · f ^ a` turns the minima
-attached to a nonempty `T`, with the gain on the top block, into `b ^ #T` times their `a`-th
-power. -/
+/-- Replacing minima {lean}`f`, nonnegative below {lean}`n`, by $`b \cdot f^a` turns the minima
+attached to a nonempty {lean}`T`, with the gain on the top block, into {lean}`b ^ #T` times their
+{lean}`a`-th power. -/
 theorem wedgeGain_const_mul_rpow {k : ℕ} {b : ℝ} {f : ℕ → ℝ}
     (hf : ∀ l < n, 0 ≤ f l) {a : ℝ} (σ : Fin n ≃ κ) {T : Finset κ} (hT : T.Nonempty) :
     wedgeGain k (fun l ↦ b * f l ^ a) σ T = b ^ T.card * wedgeGain k f σ T ^ a := by
@@ -155,10 +166,11 @@ theorem wedgeGain_const_mul_rpow {k : ℕ} {b : ℝ} {f : ℕ → ℝ}
   · rw [wedgeGain_of_not_forall_le h, wedgeGain_of_not_forall_le h, prod_mul_distrib,
       prod_const, Real.finsetProd_rpow _ _ fun t _ ↦ hf' t]
 
-/-- **The minima attached to the top block, without the quotient.** Let `k < n` and `μ k ≠ 0`.
-For a set `T` of forms in the top block of `σ` that contains the form `σ k`, the gain
-`μ (k - 1) / μ k` cancels the minimum `μ k`: the minima attached to `T` with the gain are the
-product of the minima attached to `T` with `μ k` replaced by `μ (k - 1)`. -/
+/-- *The minima attached to the top block, without the quotient.* Let $`k < n` and {lean}`μ k ≠ 0`.
+For a set {lean}`T` of forms in the top block of {lean}`σ` that contains the form $`\sigma k`, the
+gain {lean}`μ (k - 1) / μ k` cancels the minimum {lean}`μ k`: the minima attached to {lean}`T` with
+the gain are the product of the minima attached to {lean}`T` with {lean}`μ k` replaced by
+{lean}`μ (k - 1)`. -/
 theorem wedgeGain_eq_prod_update {k : ℕ} {μ : ℕ → ℝ} (hμ : μ k ≠ 0) (σ : Fin n ≃ κ)
     (hk : k < n) {T : Finset κ} (hkT : σ ⟨k, hk⟩ ∈ T) (hT : ∀ t ∈ T, k ≤ (σ.symm t : ℕ)) :
     wedgeGain k μ σ T = ∏ t ∈ T, Function.update μ k (μ (k - 1)) (σ.symm t) := by
@@ -173,10 +185,11 @@ theorem wedgeGain_eq_prod_update {k : ℕ} {μ : ℕ → ℝ} (hμ : μ k ≠ 0)
     ← mul_prod_erase _ (fun t ↦ μ (σ.symm t)) hkT, Equiv.symm_apply_apply, ← mul_assoc,
     div_mul_cancel₀ _ hμ]
 
-/-- The product over the `p`-subsets `T` of the constant times the minima attached to `T` is
-`C ^ M · (∏ l, μ l) ^ e · μ (k - 1) / μ k`, for `0 < p` and `k + p = card κ`, with
-`M = (card κ).choose p` and `e = (card κ - 1).choose (p - 1)`: each index lies in `e` subsets and
-exactly one subset is the top block. -/
+/-- The product over the {lean}`p`-subsets $`T` of the constant times the minima attached to $`T` is
+$`C^M \cdot \left(\prod_l \mu(l)\right)^e \cdot \mu(k - 1) / \mu(k)`, for $`0 < p` and
+$`k + p = \operatorname{card} \kappa`, with {forward_lean}`M = (card κ).choose p` and
+{forward_lean}`e = (card κ - 1).choose (p - 1)`: each index lies in $`e` subsets and exactly one
+subset is the top block. -/
 theorem prod_wedgeGain [Fintype κ] (σ : Fin (Fintype.card κ) ≃ κ) {k p : ℕ} (hp : 0 < p)
     (hkp : k + p = Fintype.card κ) (μ : ℕ → ℝ) (C : ℝ) :
     ∏ T : Set.powersetCard κ p, C * wedgeGain k μ σ T =
@@ -247,11 +260,11 @@ private theorem prod_apply_le_ite_div_mul_prod [Fintype κ] (v : AbsoluteValue R
       mul_le_mul_of_nonneg_left hmin (mul_nonneg (pow_nonneg hC _) (prod_nonneg fun t _ ↦ hν t))
     _ = _ := mul_assoc _ _ _
 
-/-- **The refined local wedge bound** (Bombieri–Gubler (7.44)–(7.45)). Suppose Evertse's bounds
-hold with nonnegative row weights `ν` and positive increasing minima `μ`. For a vector subset
-`J` meeting the first `k` indices, the wedge bound gains `μ (k - 1) / μ k` whenever all the form
-indices, read through `σ`, lie in the top block. The constant is uniform in the exterior degree.
-No number-field hypothesis is needed. -/
+/-- *The refined local wedge bound* (Bombieri–Gubler (7.44)–(7.45)). Suppose Evertse's bounds hold
+with nonnegative row weights {lean}`ν` and positive increasing minima {lean}`μ`. For a vector subset
+{lean}`J` meeting the first {lean}`k` indices, the wedge bound gains {lean}`μ (k - 1) / μ k`
+whenever all the form indices, read through {lean}`σ`, lie in the top block. The constant is uniform
+in the exterior degree. No number-field hypothesis is needed. -/
 theorem apply_wedgeForms_plucker_le [Fintype κ] (v : AbsoluteValue R ℝ)
     (l : κ → Dual R (ι → R)) (σ : Fin (Fintype.card κ) ≃ κ) {μ : ℕ → ℝ}
     (hμm : MonotoneOn μ (Set.Iio (Fintype.card κ))) (hμp : ∀ j < Fintype.card κ, 0 < μ j)
@@ -282,7 +295,7 @@ theorem apply_wedgeForms_plucker_le [Fintype κ] (v : AbsoluteValue R ℝ)
 
 /-- At a nonarchimedean absolute value, row bounds pass to the wedge forms with no factorial
 loss. In particular, wedge-form evaluations are integral at a finite place whenever every
-entry `l i (y j)` is integral there. -/
+entry $`l(i)(y(j))` is integral there. -/
 theorem apply_wedgeForms_plucker_le_prod (v : AbsoluteValue R ℝ) (hv : IsNonarchimedean v)
     (l : κ → Dual R (ι → R)) {p : ℕ} (y : Fin p → ι → R) {ν : κ → ℝ}
     (hy : ∀ i j, v (l i (y j)) ≤ ν i) (T : powersetCard κ p) :

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Fourier.RieszTransform.Lp
 public import TauCeti.Analysis.Fourier.Multiplier.Complexification
 public import TauCeti.Analysis.Fourier.Multiplier.OperatorNorm
 
+set_option doc.verso true
+
 /-!
 # Riesz transforms on real Banach-valued Lp
 
@@ -18,14 +20,14 @@ are exactly the norm of the real Hilbert transform, independently of dimension a
 the nonnegative regularization parameter.
 
 The real operators are specified by intertwining the isometric real inclusions on all
-of `Lᵖ`. Their complex companions act on the full inverse Fourier core. The theorem
+of $`L^p`. Their complex companions act on the full inverse Fourier core. The theorem
 applies to arbitrary real Banach fibres and finite exponents, without assuming UMD,
 reflexivity or separability. Boundedness of the complex Hilbert realization is an
 explicit input.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 2.1 and 5.5.
 -/
 
@@ -45,7 +47,7 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-- Every real restriction of a bounded Gaussian-valued Hilbert multiplier gives
 real regularized Riesz transforms with exactly its operator norm in each unit direction.
 The complex Riesz realization is specified on all integrable frequency data whose
-inverse transform belongs to `Lᵖ`; the real restriction is specified on every input. -/
+inverse transform belongs to $`L^p`; the real restriction is specified on every input. -/
 theorem exists_real_regularizedRiesz_norm_eq
     (H : Lp X p (volume : Measure ℝ) →L[ℝ] Lp X p (volume : Measure ℝ))
     (T : Lp (GaussianComplexification p X) p (volume : Measure ℝ) →L[ℂ]

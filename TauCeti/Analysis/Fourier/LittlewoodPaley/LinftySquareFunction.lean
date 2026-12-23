@@ -11,46 +11,52 @@ import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Littlewood–Paley square function theorem fails at `p = ∞`
+# The Littlewood–Paley square function theorem fails at $`p = \infty`
 
-Let `φ` be a bump function on a finite-dimensional real inner product space `V`, and let `Pⱼ` be
-the `L²` Fourier multipliers whose symbols are the homogeneous Littlewood–Paley cutoffs
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`, `j ∈ ℤ`, or the pieces `ψ₀ = φ, ψ₁, ψ₂, …` of the
-inhomogeneous partition. For `1 < p < ∞` the norm of `f` in `Lᵖ` is bounded by a constant times
-that of its square function `S f = (∑ⱼ ‖Pⱼ f‖²)^{1/2}` when `V` is nonzero; for the homogeneous
-blocks this is, in the `TauCeti` namespace,
-`exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`.
-This file shows that the reverse inequality `‖f‖_∞ ≤ C ‖S f‖_∞` fails at `p = ∞`, for functions
-with values in any nonzero complex Hilbert space `F`. In the `ContDiffBump` namespace, for the
-homogeneous blocks on every `V` this is
-`not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`,
-and for the inhomogeneous blocks on every nonzero `V` it is
-`not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`.
-So the equivalence of `‖f‖_p` and `‖S f‖_p` does not extend to `p = ∞`.
+Let $`\varphi` be a bump function on a finite-dimensional real inner product space $`V`, and let
+$`P_j` be the $`L^2` Fourier multipliers whose symbols are the homogeneous Littlewood–Paley cutoffs
+$`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`, $`j \in \mathbb{Z}`, or the pieces
+$`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` of the inhomogeneous partition. For $`1 < p < \infty`
+the norm of $`f` in $`L^p` is bounded by a constant times that of its square function
+$`S f = \left(\sum_j \|P_j f\|^2\right)^{1/2}` when $`V` is nonzero; for the homogeneous blocks this
+is, in the TauCeti namespace,
+{name (full := TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow)}`exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`.
+This file shows that the reverse inequality $`\|f\|_{\infty} \le C \|S f\|_{\infty}` fails at
+$`p = \infty`, for functions with values in any nonzero complex Hilbert space $`F`. In the
+{name}`ContDiffBump` namespace, for the homogeneous blocks on every $`V` this is
+{forward (full := ContDiffBump.not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow)}`not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`,
+and for the inhomogeneous blocks on every nonzero $`V` it is
+{forward (full := ContDiffBump.not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow)}`not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`.
+So the equivalence of $`\|f\|_p` and $`\|S f\|_p` does not extend to $`p = \infty`.
 
 ## The witness
 
-The counterexample is a lacunary sum. For `v ∈ F` and `k ∈ ℤ` let `Gₖ` be the Schwartz function
-with Fourier transform `ψₖ / ∫ ψₖ` times `v`. It peaks at the origin, `Gₖ 0 = v`, since the inverse
-Fourier transform at `0` is the integral; and `‖Gₖ‖_∞ ≤ R ‖v‖` with `R = ∫ |ψ₀| / ∫ ψ₀`,
-uniformly in `k`, because `ψₖ = ψ₀ (2^{-k} ·)` scales both integrals by `2^{kn}`. Here
-`∫ ψ₀ = (1 - 2^{-n}) ∫ φ` is positive when `V` is nonzero. Take the frequencies `k = a i`,
-`i ∈ ℕ`, spaced by twice the overlap width of the cutoffs. Then `Pⱼ G_{a i}` vanishes unless `j`
-lies in a window of bounded size around `a i`, the windows of distinct `i` are disjoint, and
-`‖Pⱼ G_{a i}‖_∞ ≤ ‖𝓕⁻ ψ₀‖₁ R ‖v‖`.
-So `f_N = ∑_{i < N} G_{a i}` has `‖f_N‖_∞ ≥ ‖f_N 0‖ = N ‖v‖`, while at every point at most a
-bounded multiple of `N` terms of the square sum are nonzero, and `‖S f_N‖_∞` only grows like
-`√N`. The abstract form of this argument is
-`TauCeti.not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_sq_rpow`. On the zero space every
-homogeneous cutoff vanishes, so the homogeneous square function is `0` and the inequality fails
-for every `f ≠ 0`.
+The counterexample is a lacunary sum. For $`v \in F` and $`k \in \mathbb{Z}` let $`G_k` be the
+Schwartz function with Fourier transform $`\psi_k / \int \psi_k` times $`v`. It peaks at the origin,
+$`G_k 0 = v`, since the inverse Fourier transform at $`0` is the integral; and
+$`\|G_k\|_{\infty} \le R \|v\|` with $`R = \int |\psi_0| / \int \psi_0`, uniformly in $`k`, because
+$`\psi_k = \psi_0 (2^{-k} \cdot)` scales both integrals by $`2^{kn}`. Here
+$`\int \psi_0 = (1 - 2^{-n}) \int \varphi` is positive when $`V` is nonzero. Take the frequencies
+$`k = a i`, $`i \in \mathbb{N}`, spaced by twice the overlap width of the cutoffs. Then
+$`P_j G_{a i}` vanishes unless $`j` lies in a window of bounded size around $`a i`, the windows of
+distinct $`i` are disjoint, and
+$`\|P_j G_{a i}\|_{\infty} \le \|\mathcal{F}^{-1} \psi_0\|_1 R \|v\|`. So
+$`f_N = \sum_{i < N} G_{a i}` has $`\|f_N\|_{\infty} \ge \|f_N 0\| = N \|v\|`, while at every point
+at most a bounded multiple of $`N` terms of the square sum are nonzero, and $`\|S f_N\|_{\infty}`
+only grows like $`\sqrt{N}`. The abstract form of this argument is
+{name}`TauCeti.not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_sq_rpow`. On the zero space every
+homogeneous cutoff vanishes, so the homogeneous square function is $`0` and the inequality fails for
+every $`f \ne 0`.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 6.1 (the Littlewood–Paley theorem
-  for `1 < p < ∞`).
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 6.1 (the Littlewood–Paley theorem
+  for $`1 < p < \infty`).
 -/
 
 public section
@@ -66,14 +72,16 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 
 /-! ### The lacunary pieces -/
 
-/-- The Schwartz function `ξ ↦ (ψₖ ξ / ∫ ψₖ) • v`, the Fourier transform of the piece `Gₖ`. -/
+/-- The Schwartz function $`\xi \mapsto (\psi_k(\xi) / \int \psi_k) \cdot v`, the Fourier transform
+of the piece $`G_k`. -/
 private noncomputable def pieceSymbol (v : F) (k : ℤ) : 𝓢(V, F) :=
   HasCompactSupport.toSchwartzMap
     (f := fun ξ ↦ ((∫ η, φ.littlewoodPaley k η)⁻¹ * φ.littlewoodPaley k ξ) • v)
     ((φ.hasCompactSupport_littlewoodPaley k).mul_left.smul_right)
     ((contDiff_const.mul (φ.contDiff_littlewoodPaley k)).smul contDiff_const)
 
-/-- The piece `Gₖ = 𝓕⁻ ((ψₖ / ∫ ψₖ) • v)`, frequency localized where `ψₖ ≠ 0`. -/
+/-- The piece $`G_k = \mathcal{F}^{-1}((\psi_k / \int \psi_k) \cdot v)`, frequency localized where
+$`\psi_k \ne 0`. -/
 private noncomputable def piece (v : F) (k : ℤ) : 𝓢(V, F) :=
   𝓕⁻ (φ.pieceSymbol v k)
 
@@ -82,8 +90,8 @@ private theorem pieceSymbol_apply (v : F) (k : ℤ) (ξ : V) :
     φ.pieceSymbol v k ξ = ((∫ η, φ.littlewoodPaley k η)⁻¹ * φ.littlewoodPaley k ξ) • v :=
   rfl
 
-/-- The piece peaks at the origin with value `v`: the inverse Fourier transform at `0` is the
-integral, `∫ (ψₖ / ∫ ψₖ) • v = v`. -/
+/-- The piece peaks at the origin with value {lean}`v`: the inverse Fourier transform at $`0` is the
+integral, $`\int (\psi_k / \int \psi_k) \cdot v = v`. -/
 private theorem piece_apply_zero [Nontrivial V] (v : F) (k : ℤ) : φ.piece v k 0 = v := by
   rw [piece, SchwartzMap.fourierInv_coe, Real.fourierInv_apply_zero]
   simp only [pieceSymbol_apply]
@@ -91,7 +99,8 @@ private theorem piece_apply_zero [Nontrivial V] (v : F) (k : ℤ) : φ.piece v k
     inv_mul_cancel₀ (φ.integral_littlewoodPaley_pos volume k).ne', one_smul]
 
 omit [CompleteSpace F] in
-/-- The pieces are bounded uniformly in `k`: `‖Gₖ x‖ ≤ (∫ |ψ₀| / ∫ ψ₀) ‖v‖`. -/
+/-- The pieces are bounded uniformly in {lean}`k`:
+$`\|G_k(x)\| \le (\int |\psi_0| / \int \psi_0) \|v\|`. -/
 private theorem norm_piece_le [Nontrivial V] (v : F) (k : ℤ) (x : V) :
     ‖φ.piece v k x‖ ≤
       (∫ ξ, φ.littlewoodPaley 0 ξ)⁻¹ * (∫ ξ, |φ.littlewoodPaley 0 ξ|) * ‖v‖ := by
@@ -106,7 +115,7 @@ private theorem norm_piece_le [Nontrivial V] (v : F) (k : ℤ) (x : V) :
   field_simp
 
 omit [CompleteSpace F] in
-/-- `‖Gₖ‖_∞ ≤ (∫ |ψ₀| / ∫ ψ₀) ‖v‖`. -/
+/-- $`\|G_k\|_{\infty} \le (\int |\psi_0| / \int \psi_0) \|v\|`. -/
 private theorem eLpNorm_top_piece_le [Nontrivial V] (v : F) (k : ℤ) :
     eLpNorm ((φ.piece v k).toLp 2 : V → F) ∞ volume ≤ ENNReal.ofReal
       ((∫ ξ, φ.littlewoodPaley 0 ξ)⁻¹ * (∫ ξ, |φ.littlewoodPaley 0 ξ|) * ‖v‖) := by
@@ -114,7 +123,7 @@ private theorem eLpNorm_top_piece_le [Nontrivial V] (v : F) (k : ℤ) :
     eLpNorm_exponent_top (φ.piece v k).continuous.aestronglyMeasurable]
   exact eLpNormEssSup_le_of_ae_bound (.of_forall fun x ↦ φ.norm_piece_le v k x)
 
-/-- A multiplier whose symbol `ρ` is disjoint from `ψₖ` annihilates `Gₖ`. -/
+/-- A multiplier whose symbol {lean}`ρ` is disjoint from $`\psi_k` annihilates $`G_k`. -/
 private theorem fourierMultiplierCLM_piece_eq_zero (v : F) (k : ℤ)
     {m : Lp ℂ ∞ (volume : Measure V)} {ρ : V → ℝ} (hm : m =ᵐ[volume] fun ξ ↦ (ρ ξ : ℂ))
     (hρ : ∀ ξ, ρ ξ * φ.littlewoodPaley k ξ = 0) :
@@ -125,8 +134,8 @@ private theorem fourierMultiplierCLM_piece_eq_zero (v : F) (k : ℤ)
     smul_smul, mul_left_comm (ρ ξ), hρ, mul_zero, zero_smul]
   simp
 
-/-- The partial sums of the pieces grow linearly in `L^∞`: `‖∑_{i < N} G_{k i}‖_∞ ≥ N ‖v‖`,
-attained at the origin. -/
+/-- The partial sums of the pieces grow linearly in $`L^{\infty}`:
+$`\|\sum_{i < N} G_{k i}\|_{\infty} \ge N \|v\|`, attained at the origin. -/
 private theorem nat_mul_le_eLpNorm_top_sum_piece [Nontrivial V] (v : F) (k : ℕ → ℤ) (N : ℕ) :
     N * (‖v‖₊ : ℝ≥0∞) ≤
       eLpNorm (∑ i ∈ Finset.range N, (φ.piece v (k i)).toLp 2 : Lp F 2 volume) ∞ volume := by
@@ -141,8 +150,8 @@ private theorem nat_mul_le_eLpNorm_top_sum_piece [Nontrivial V] (v : F) (k : ℕ
           eNorm_eq_nnNorm]
     _ ≤ eLpNorm G ∞ volume := G.continuous.continuousAt.eNorm_le_eLpNorm_top
 
-/-- The blocks of the pieces are bounded in `L^∞` uniformly in the scales:
-`‖Pⱼ Gₖ‖_∞ ≤ ‖𝓕⁻ ψ₀‖₁ (∫ |ψ₀| / ∫ ψ₀) ‖v‖`. -/
+/-- The blocks of the pieces are bounded in $`L^{\infty}` uniformly in the scales:
+$`\|P_j G_k\|_{\infty} \le \|\mathcal{F}^{-1} \psi_0\|_1 (\int |\psi_0| / \int \psi_0) \|v\|`. -/
 private theorem eLpNorm_top_fourierMultiplierCLM_piece_le [Nontrivial V] (v : F) {j k : ℤ}
     {m : Lp ℂ ∞ (volume : Measure V)} (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) :
     eLpNorm (Lp.fourierMultiplierCLM F m ((φ.piece v k).toLp 2)) ∞ volume ≤
@@ -151,8 +160,8 @@ private theorem eLpNorm_top_fourierMultiplierCLM_piece_le [Nontrivial V] (v : F)
   (φ.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le hm _ le_top).trans
     (mul_le_mul_of_nonneg_left (φ.eLpNorm_top_piece_le v k) zero_le)
 
-/-- The same bound for the inhomogeneous block `Δⱼ`, `j ≠ 0`, which is the homogeneous block
-`Pⱼ`. -/
+/-- The same bound for the inhomogeneous block $`\Delta_j`, $`j \ne 0`, which is the homogeneous
+block $`P_j`. -/
 private theorem eLpNorm_top_fourierMultiplierCLM_piece_le_of_ne_zero [Nontrivial V] (v : F)
     {j : ℕ} (hj : j ≠ 0) {k : ℤ} {m : Lp ℂ ∞ (volume : Measure V)}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) :
@@ -163,7 +172,7 @@ private theorem eLpNorm_top_fourierMultiplierCLM_piece_le_of_ne_zero [Nontrivial
   exact φ.eLpNorm_top_fourierMultiplierCLM_piece_le v hm
 
 omit [InnerProductSpace ℂ F] [CompleteSpace F] in
-/-- The bound of `eLpNorm_top_fourierMultiplierCLM_piece_le` is finite. -/
+/-- The bound of {name}`eLpNorm_top_fourierMultiplierCLM_piece_le` is finite. -/
 private theorem eLpNorm_fourierInv_littlewoodPaley_zero_mul_ne_top (v : F) :
     eLpNorm (𝓕⁻ (fun ξ ↦ (φ.littlewoodPaley 0 ξ : ℂ))) 1 volume * ENNReal.ofReal
         ((∫ ξ, φ.littlewoodPaley 0 ξ)⁻¹ * (∫ ξ, |φ.littlewoodPaley 0 ξ|) * ‖v‖) ≠ ∞ :=
@@ -172,14 +181,14 @@ private theorem eLpNorm_fourierInv_littlewoodPaley_zero_mul_ne_top (v : F) :
 
 /-! ### The windows around the lacunary frequencies -/
 
-/-- The window `(a k - (L + 1), a k + (L + 1))` of indices around the lacunary frequency `a k`,
-`a = 2 (L + 1)`, has at most `2 (L + 1)` elements. -/
+/-- The window $`(a k - (L + 1), a k + (L + 1))` of indices around the lacunary frequency $`a k`,
+$`a = 2 (L + 1)`, has at most $`2 (L + 1)` elements. -/
 private theorem card_Ioo_lacunary_le (L : ℕ) (k : ℤ) :
     (Finset.Ioo (2 * (L + 1) * k - (L + 1)) (2 * (L + 1) * k + (L + 1))).card ≤ 2 * (L + 1) := by
   rw [Int.card_Ioo]
   omega
 
-/-- The windows `(a k - (L + 1), a k + (L + 1))`, `a = 2 (L + 1)`, of distinct `k` are
+/-- The windows $`(a k - (L + 1), a k + (L + 1))`, $`a = 2 (L + 1)`, of distinct {lean}`k` are
 disjoint. -/
 private theorem disjoint_Ioo_lacunary (L : ℕ) {k k' : ℤ} (h : k ≠ k') :
     Disjoint (Finset.Ioo (2 * (L + 1) * k - (L + 1)) (2 * (L + 1) * k + (L + 1)))
@@ -193,9 +202,9 @@ private theorem disjoint_Ioo_lacunary (L : ℕ) {k k' : ℤ} (h : k ≠ k') :
     rw [Finset.mem_Ioo] at hj hj'
     omega
 
-/-! ### Failure of the reverse square function inequality at `p = ∞` -/
+/-! ### Failure of the reverse square function inequality at $`p = \infty` -/
 
-/-- On the zero space every homogeneous block vanishes, so the square function is `0`. -/
+/-- On the zero space every homogeneous block vanishes, so the square function is $`0`. -/
 private theorem eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow_eq_zero
     [Subsingleton V] {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
@@ -205,19 +214,20 @@ private theorem eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow_
   simp only [fourierMultiplierCLM_littlewoodPaley_eq_zero (hm _), zero_apply]
   exact (eLpNorm_congr_ae (g := 0) (.of_forall fun x ↦ by simp)).trans eLpNorm_zero
 
-/-- **The reverse homogeneous Littlewood–Paley inequality fails at `p = ∞`.** Let `V` be a
-finite-dimensional real inner product space, let `φ` be a smooth bump function on `V`, and let
-`Pⱼ`, `j ∈ ℤ`, be the `L²` Fourier multipliers with the homogeneous Littlewood–Paley cutoffs
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` as symbols. For every nonzero complex Hilbert space `F` no
-constant `C` satisfies
+/-- *The reverse homogeneous Littlewood–Paley inequality fails at $`p = \infty`.* Let {lean}`V` be a
+finite-dimensional real inner product space, let {lean}`φ` be a smooth bump function on {lean}`V`,
+and let $`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with the homogeneous
+Littlewood–Paley cutoffs $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` as symbols.
+For every nonzero complex Hilbert space {lean}`F` no constant $`C` satisfies
 
-`‖f‖_∞ ≤ C ‖(∑_{j ∈ ℤ} ‖Pⱼ f‖²)^{1/2}‖_∞`
+$`\|f\|_{\infty} \le C \left\|\left(\sum_{j \in \mathbb{Z}} \|P_j f\|^2\right)^{1/2}\right\|_{\infty}`
 
-for all `f ∈ L²(V, F)`. Each symbol enters as any element of `L^∞` almost everywhere equal to
-`ψⱼ`. On the zero space every cutoff vanishes and the square function is `0`, so the inequality
-fails for every `p`. For `1 < p < ∞` and nonzero `V` the inequality holds; in the `TauCeti`
-namespace this is
-`exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`. -/
+for all $`f \in L^2(V, F)`. Each symbol enters as any element of $`L^{\infty}` almost everywhere
+equal to $`\psi_j`. On the zero space every cutoff vanishes and the square function is $`0`, so the
+inequality fails for every $`p`. For $`1 < p < \infty` and nonzero {lean}`V` the inequality holds;
+in the TauCeti namespace this is
+{name (full := TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow)}`exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`.
+-/
 theorem
     not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow
     [Nontrivial F] {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
@@ -260,18 +270,19 @@ theorem
     · exact fun i j hj ↦ φ.fourierMultiplierCLM_piece_eq_zero v (a * i)
         (ρ := φ.littlewoodPaley j) (hm j) (hρ i j hj)
 
-/-- **The reverse inhomogeneous Littlewood–Paley inequality fails at `p = ∞`.** Let `V` be a
-nonzero finite-dimensional real inner product space, let `φ` be a smooth bump function on `V`, and
-let `Δⱼ`, `j ∈ ℕ`, be the `L²` Fourier multipliers with the pieces `ψ₀ = φ, ψ₁, ψ₂, …` of the
-inhomogeneous Littlewood–Paley partition as symbols. For every nonzero complex Hilbert space `F`
-no constant `C` satisfies
+/-- *The reverse inhomogeneous Littlewood–Paley inequality fails at $`p = \infty`.* Let {lean}`V` be
+a nonzero finite-dimensional real inner product space, let {lean}`φ` be a smooth bump function on
+{lean}`V`, and let $`\Delta_j`, $`j \in \mathbb{N}`, be the $`L^2` Fourier multipliers with the
+pieces $`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` of the inhomogeneous Littlewood–Paley partition
+as symbols. For every nonzero complex Hilbert space {lean}`F` no constant $`C` satisfies
 
-`‖f‖_∞ ≤ C ‖(∑ⱼ ‖Δⱼ f‖²)^{1/2}‖_∞`
+$`\|f\|_{\infty} \le C \left\|\left(\sum_j \|\Delta_j f\|^2\right)^{1/2}\right\|_{\infty}`
 
-for all `f ∈ L²(V, F)`. Each symbol enters as any element of `L^∞` almost everywhere equal to
-`ψⱼ`. For `1 < p < ∞` the inequality holds
-(`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`). On the zero
-space the partition is `ψ₀ = 1`, `ψⱼ = 0` for `j ≥ 1`, and the inequality holds with `C = 1`. -/
+for all $`f \in L^2(V, F)`. Each symbol enters as any element of $`L^{\infty}` almost everywhere
+equal to $`\psi_j`. For $`1 < p < \infty` the inequality holds
+({name}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`). On the zero
+space the partition is $`\psi_0 = 1`, $`\psi_j = 0` for $`j \ge 1`, and the inequality holds with
+$`C = 1`. -/
 theorem not_exists_eLpNorm_top_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow
     [Nontrivial V] [Nontrivial F] {m : ℕ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.inhomogeneousLittlewoodPaley j ξ : ℂ)) :

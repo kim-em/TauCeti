@@ -9,39 +9,44 @@ public import Mathlib.Analysis.Fourier.ZMod
 public import Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bluestein's chirp reduction of the discrete Fourier transform
 
-The chirp of length `N` is `χ(t) = exp (-π i t² / N)` for `t ∈ ℤ`, a square root of
-`t ↦ w^{t²}` with `w = exp (-2π i / N)` the kernel of `ZMod.dft`. From
-`2 j k = j² + k² - (k - j)²` the kernel factors as `w^{jk} = χ(k) χ(j) conj χ(k - j)`, so the
-transform `âₖ = ∑ⱼ aⱼ w^{jk}` is the chirp times the sum `∑ⱼ aⱼ χ(j) conj χ(k - j)`, a
-convolution of the chirp-modulated data with the conjugate chirp.
+The chirp of length $`N` is $`\chi(t) = \exp(-\pi(i, t^2) / N)` for $`t \in \mathbb{Z}`, a square
+root of $`t \mapsto w^{t^2}` with $`w = \exp(-2\pi i / N)` the kernel of {name}`ZMod.dft`. From
+$`2 j k = j^2 + k^2 - (k - j)^2` the kernel factors as
+$`w^{jk} = \chi(k) \chi(j) \operatorname{conj}(\chi(k - j))`, so the transform
+$`\hat{a}_k = \sum_j a_j w^{jk}` is the chirp times the sum
+$`\sum_j a_j \chi(j) \operatorname{conj}(\chi(k - j))`, a convolution of the chirp-modulated data
+with the conjugate chirp.
 
-That convolution is not cyclic of length `N`: the chirp is `2N`-periodic, not `N`-periodic, when
-`N` is odd. Bluestein's algorithm embeds it in a cyclic convolution of any length `M` with
-`2N ≤ M + 2`: the data `aₜ χ(t)` is padded by zeros from `N` to `M`, and the conjugate chirp is
-laid out at the indices `t < N` and wrapped around to the indices `t > M - N`. Since `M` is free,
-it can be chosen a power of two, so that the transform of an arbitrary length is computed by
-radix-2 transforms of length `M`.
+That convolution is not cyclic of length $`N`: the chirp is $`2N`-periodic, not $`N`-periodic, when
+$`N` is odd. Bluestein's algorithm embeds it in a cyclic convolution of any length $`M` with
+$`2N \le M + 2`: the data $`a_t \chi(t)` is padded by zeros from $`N` to $`M`, and the conjugate
+chirp is laid out at the indices $`t < N` and wrapped around to the indices $`t > M - N`. Since $`M`
+is free, it can be chosen a power of two, so that the transform of an arbitrary length is computed
+by radix-2 transforms of length $`M`.
 
 ## Main definitions
 
-* `TauCeti.chirp N t`: the chirp `exp (-π i t² / N)`.
+* {forward_lean}`TauCeti.chirp N t`: the chirp $`\exp(-\pi(i, t^2) / N)`.
 
 ## Main results
 
-* `TauCeti.chirp_mul_chirp_mul_starRingEnd_chirp_sub`: the factorization
-  `χ(k) χ(j) conj χ(k - j) = w^{jk}` of the kernel of the transform.
-* `TauCeti.dft_eq_chirp_mul_sum`: **the chirp identity**
-  `âₖ = χ(k) ∑ⱼ aⱼ χ(j) conj χ(k - j)`.
-* `TauCeti.dft_eq_chirp_mul_addRingConvolution`: **Bluestein's reduction**, the values of the
-  transform at `k < N` as the chirp times a cyclic convolution of length `M ≥ 2N - 2`.
+* {forward}`TauCeti.chirp_mul_chirp_mul_starRingEnd_chirp_sub`: the factorization
+  $`\chi(k) \chi(j) \operatorname{conj}(\chi(k - j)) = w^{jk}` of the kernel of the transform.
+* {forward}`TauCeti.dft_eq_chirp_mul_sum`: *the chirp identity*
+  $`\hat{a}_k = \chi(k) \sum_j a_j \chi(j) \operatorname{conj}(\chi(k - j))`.
+* {forward}`TauCeti.dft_eq_chirp_mul_addRingConvolution`: *Bluestein's reduction*, the values of the
+  transform at $`k < N` as the chirp times a cyclic convolution of length $`M \ge 2N - 2`.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl, M. Tasche, *Numerical Fourier Analysis*, Birkhäuser, 2018,
+* G. Plonka, D. Potts, G. Steidl, M. Tasche, _Numerical Fourier Analysis_, Birkhäuser, 2018,
   §5.3.4, (5.44)–(5.45) and Algorithm 5.21.
 * L. I. Bluestein, *A linear filtering approach to the computation of discrete Fourier
   transform*, IEEE Transactions on Audio and Electroacoustics 18 (1970), 451–455.
@@ -56,8 +61,9 @@ open scoped DiscreteConvolution ComplexConjugate
 
 namespace TauCeti
 
-/-- The chirp `t ↦ exp (-π i t² / N)` of length `N`, a square root of `t ↦ w^{t²}` with
-`w = exp (-2π i / N)` the kernel of `ZMod.dft` (`TauCeti.chirp_sq`). -/
+/-- The chirp $`t \mapsto \exp(-\pi i t^2 / N)` of length {lean}`N`, a square root of
+$`t \mapsto w^{t^2}` with $`w = \exp(-2\pi i / N)` the kernel of {name}`ZMod.dft`
+({forward}`TauCeti.chirp_sq`). -/
 def chirp (N : ℕ) (t : ℤ) : ℂ :=
   cexp (-(π * I * (t : ℂ) ^ 2 / N))
 
@@ -84,8 +90,8 @@ theorem starRingEnd_chirp (N : ℕ) (t : ℤ) : conj (chirp N t) = (chirp N t)�
   simp only [map_neg, map_div₀, map_mul, map_pow, conj_ofReal, conj_I, map_intCast, map_natCast]
   ring
 
-/-- The chirp is a square root of `t ↦ w^{t²}`, where `w^m = ZMod.stdAddChar (-m)` is the kernel
-of `ZMod.dft`. -/
+/-- The chirp is a square root of $`t \mapsto w^{t^2}`, where $`w^m = \operatorname{stdAddChar}(-m)`
+(with {name}`ZMod.stdAddChar`) is the kernel of {name}`ZMod.dft`. -/
 theorem chirp_sq (N : ℕ) [NeZero N] (t : ℤ) :
     chirp N t ^ 2 = ZMod.stdAddChar (-((t ^ 2 : ℤ) : ZMod N)) := by
   rw [← Int.cast_neg, ZMod.stdAddChar_coe, chirp, ← Complex.exp_natCast_mul]
@@ -93,8 +99,10 @@ theorem chirp_sq (N : ℕ) [NeZero N] (t : ℤ) :
   push_cast
   ring
 
-/-- **The chirp factorization of the Fourier kernel**: `χ(k) χ(j) conj χ(k - j) = w^{jk}`, where
-`w^m = ZMod.stdAddChar (-m)`, from `2 j k = j² + k² - (k - j)²`. -/
+/-- *The chirp factorization of the Fourier kernel*:
+$`\chi(k) \chi(j) \operatorname{conj}(\chi(k - j)) = w^{jk}`, where
+$`w^m = \operatorname{stdAddChar}(-m)` (with {name}`ZMod.stdAddChar`), from
+$`2 j k = j^2 + k^2 - (k - j)^2`. -/
 theorem chirp_mul_chirp_mul_starRingEnd_chirp_sub (N : ℕ) [NeZero N] (j k : ℤ) :
     chirp N k * chirp N j * conj (chirp N (k - j)) =
       ZMod.stdAddChar (-((j * k : ℤ) : ZMod N)) := by
@@ -104,8 +112,8 @@ theorem chirp_mul_chirp_mul_starRingEnd_chirp_sub (N : ℕ) [NeZero N] (j k : �
   push_cast
   ring
 
-/-- **The chirp identity** `âₖ = χ(k) ∑ⱼ aⱼ χ(j) conj χ(k - j)`, with the indices read through
-their representatives in `[0, N)`. -/
+/-- *The chirp identity* $`\hat{a}_k = \chi(k) \sum_j a_j \chi(j) \operatorname{conj}(\chi(k - j))`,
+with the indices read through their representatives in $`[0, N)`. -/
 theorem dft_eq_chirp_mul_sum {N : ℕ} [NeZero N] (a : ZMod N → ℂ) (k : ZMod N) :
     ZMod.dft a k = chirp N k.val *
       ∑ j : ZMod N, a j * chirp N j.val * conj (chirp N ((k.val : ℤ) - j.val)) := by
@@ -117,9 +125,10 @@ theorem dft_eq_chirp_mul_sum {N : ℕ} [NeZero N] (a : ZMod N → ℂ) (k : ZMod
   rw [smul_eq_mul, hjk, ← chirp_mul_chirp_mul_starRingEnd_chirp_sub]
   ring
 
-/-- The wrapped conjugate chirp of Bluestein's reduction, read at the residue modulo `M` of an
-index difference `-N < s < N`, is `conj χ(s)`. For `s < 0` the residue is `M + s`, which lies in
-the wrapped range `t > M - N`, or at `M + s = N - 1 = -s` when `M = 2N - 2`. -/
+/-- The wrapped conjugate chirp of Bluestein's reduction, read at the residue modulo {lean}`M` of an
+index difference $`-N < s < N`, is $`\operatorname{conj}(\chi(s))`. For $`s < 0` the residue is
+$`M + s`, which lies in the wrapped range $`t > M - N`, or at $`M + s = N - 1 = -s` when
+$`M = 2N - 2`. -/
 private theorem bluesteinKernel_intCast {N M : ℕ} [NeZero M] (hM : 2 * N ≤ M + 2) (hNM : N ≤ M)
     (s : ℤ) (hs₁ : -(N : ℤ) < s) (hs₂ : s < N) :
     (if (s : ZMod M).val < N then conj (chirp N (s : ZMod M).val)
@@ -143,15 +152,16 @@ private theorem bluesteinKernel_intCast {N M : ℕ} [NeZero M] (hM : 2 * N ≤ M
   · rw [show M - (M - n) = n by omega]
   · omega
 
-/-- **Bluestein's reduction.** For `M` with `2N ≤ M + 2` and `k < N`, the transform `âₖ` is
-`χ(k)` times the value at `k` of the cyclic convolution of length `M` of
-* `b`, the data `aₜ χ(t)` for `t < N`, padded by zeros, and
-* `h`, the conjugate chirp `conj χ(t)` for `t < N` and `conj χ(M - t)` for `t > M - N`, and
-  zero in between.
+/-- *Bluestein's reduction.* For {lean}`M` with $`2N \le M + 2` and $`k < N`, the transform
+{forward_lean}`âₖ` is $`\chi(k)` times the value at {lean}`k` of the cyclic convolution of length
+{lean}`M` of
+* $`b`, the data $`a_t \chi(t)` for $`t < N`, padded by zeros, and
+* $`h`, the conjugate chirp $`\operatorname{conj}(\chi(t))` for $`t < N` and
+  $`\operatorname{conj}(\chi(M - t))` for $`t > M - N`, and zero in between.
 
-For `j, k < N` the index `k - j` modulo `M` falls into one of the two ranges of `h`, where `h` is
-`conj χ(k - j)` since the chirp is even; the two ranges meet only at `t = N - 1` when
-`M = 2N - 2`, where both values agree. -/
+For $`j, k < N` the index $`k - j` modulo {lean}`M` falls into one of the two ranges of $`h`, where
+$`h` is $`\operatorname{conj}(\chi(k - j))` since the chirp is even; the two ranges meet only at
+$`t = N - 1` when $`M = 2N - 2`, where both values agree. -/
 theorem dft_eq_chirp_mul_addRingConvolution {N M : ℕ} [NeZero N] [NeZero M] (hM : 2 * N ≤ M + 2)
     (a : ZMod N → ℂ) (k : ℕ) (hk : k < N) :
     let b : ZMod M → ℂ := fun t ↦ if t.val < N then a (t.val : ZMod N) * chirp N t.val else 0

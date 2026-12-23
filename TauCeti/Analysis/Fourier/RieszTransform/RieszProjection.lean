@@ -10,40 +10,45 @@ public import Mathlib.Algebra.Star.StarProjection
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Indicator
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz projection on the real line
 
-The **Riesz projection** `P₊ = TauCeti.rieszProjection F` is the Fourier multiplier on `L²(ℝ, F)`
-with symbol `1_{(0, ∞)}`: it keeps the positive frequencies of a function and removes the negative
-ones. Its symbol is discontinuous at the origin, but it is locally constant away from it
-(`TauCeti.contDiffOn_indicator_Ioi`, `TauCeti.iteratedFDeriv_indicator_Ioi`), so it satisfies
-Mihlin's condition of every order with constant `1`:
+The *Riesz projection* $`P_+` = {forward_lean (ns := TauCeti)}`rieszProjection F` is the Fourier
+multiplier on $`L^2(\mathbb{R}, F)` with symbol $`1_{(0, \infty)}`: it keeps the positive
+frequencies of a function and removes the negative ones. Its symbol is discontinuous at the origin,
+but it is locally constant away from it ({name}`TauCeti.contDiffOn_indicator_Ioi`,
+{name}`TauCeti.iteratedFDeriv_indicator_Ioi`), so it satisfies Mihlin's condition of every order
+with constant $`1`:
 
-`‖D^k 1_{(0, ∞)} ξ‖ ≤ 1 / |ξ| ^ k` for every `k` and every `ξ ≠ 0`
+$`\|D^k 1_{(0, \infty)} \xi\| \le 1 / |\xi|^k` for every $`k` and every $`\xi \ne 0`
 
-(`TauCeti.norm_iteratedFDeriv_indicator_Ioi_le`). This file proves:
+({forward}`TauCeti.norm_iteratedFDeriv_indicator_Ioi_le`). This file proves:
 
-* `P₊ = (1 + i H) / 2`, where `H = R_1` is the Hilbert transform, with symbol `-i sign ξ`
-  (`TauCeti.rieszProjection_eq_smul_add`);
-* `P₊ f = f` exactly when `𝓕 f` vanishes almost everywhere on `(-∞, 0]`, and `P₊ f = 0` exactly
-  when it vanishes almost everywhere on `(0, ∞)` (`TauCeti.rieszProjection_eq_self_iff`,
-  `TauCeti.rieszProjection_eq_zero_iff`);
-* `P₊` is an orthogonal projection, a self-adjoint idempotent
-  (`TauCeti.isStarProjection_rieszProjection`), of norm `1` (`TauCeti.norm_rieszProjection`);
-* `P₊` is bounded in the `Lᵖ` norm for `1 < p < ∞`, by the Mihlin–Hörmander multiplier theorem
-  (`TauCeti.exists_eLpNorm_rieszProjection_le`);
-* `P₊` is not bounded in the `L¹` norm (`TauCeti.not_exists_eLpNorm_one_rieszProjection_le`)
-  nor in the `L^∞` norm (`TauCeti.not_exists_eLpNorm_top_rieszProjection_le`): otherwise
-  `H = -i (2 P₊ - 1)` would be, and it is not
-  (`TauCeti.not_exists_eLpNorm_one_rieszTransform_real_le`,
-  `TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le`).
+* $`P_+ = (1 + i H) / 2`, where $`H = R_1` is the Hilbert transform, with symbol
+  $`-i \operatorname{sign} \xi` ({forward}`TauCeti.rieszProjection_eq_smul_add`);
+* $`P_+ f = f` exactly when $`\mathcal{F} f` vanishes almost everywhere on $`(-\infty, 0]`, and
+  $`P_+ f = 0` exactly when it vanishes almost everywhere on $`(0, \infty)`
+  ({forward}`TauCeti.rieszProjection_eq_self_iff`, {forward}`TauCeti.rieszProjection_eq_zero_iff`);
+* $`P_+` is an orthogonal projection, a self-adjoint idempotent
+  ({forward}`TauCeti.isStarProjection_rieszProjection`), of norm $`1`
+  ({forward}`TauCeti.norm_rieszProjection`);
+* $`P_+` is bounded in the $`L^p` norm for $`1 < p < \infty`, by the Mihlin–Hörmander multiplier
+  theorem ({forward}`TauCeti.exists_eLpNorm_rieszProjection_le`);
+* $`P_+` is not bounded in the $`L^1` norm
+  ({forward}`TauCeti.not_exists_eLpNorm_one_rieszProjection_le`) nor in the $`L^{\infty}` norm
+  ({forward}`TauCeti.not_exists_eLpNorm_top_rieszProjection_le`): otherwise $`H = -i (2 P_+ - 1)`
+  would be, and it is not ({name}`TauCeti.not_exists_eLpNorm_one_rieszTransform_real_le`,
+  {name}`TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le`).
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Sections 5.1 and 6.2 (Section 4.1 for
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Sections 5.1 and 6.2 (Section 4.1 for
   the analogue on the circle).
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter II, §1
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter II, §1
   and Chapter IV, §3.
 -/
 
@@ -58,10 +63,10 @@ namespace TauCeti
 
 /-! ### The symbol -/
 
-/-- **Mihlin's condition for `1_{(0, ∞)}`.** The indicator of `(0, ∞)` times a constant `c`
-satisfies Mihlin's condition of every order with constant `‖c‖`:
-`‖D^k (c 1_{(0, ∞)}) ξ‖ ≤ ‖c‖ / |ξ| ^ k` for every `k` and every `ξ ≠ 0`. For `c = 1` this is the
-symbol of the Riesz projection. -/
+/-- *Mihlin's condition for $`1_{(0, \infty)}`.* The indicator of $`(0, \infty)` times a constant
+{lean}`c` satisfies Mihlin's condition of every order with constant $`\|c\|`:
+$`\|D^k (c 1_{(0, \infty)}) \xi\| \le \|c\| / |\xi|^k` for every {lean}`k` and every $`\xi \ne 0`.
+For $`c = 1` this is the symbol of the Riesz projection. -/
 theorem norm_iteratedFDeriv_indicator_Ioi_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (c : E) (k : ℕ) {ξ : ℝ} (hξ : ξ ≠ 0) :
     ‖iteratedFDeriv ℝ k ((Ioi (0 : ℝ)).indicator fun _ ↦ c) ξ‖ ≤ ‖c‖ / ‖ξ‖ ^ k := by
@@ -71,11 +76,12 @@ theorem norm_iteratedFDeriv_indicator_Ioi_le {E : Type*} [NormedAddCommGroup E] 
   · rw [iteratedFDeriv_indicator_Ioi c hk hξ, norm_zero]
     positivity
 
-/-- The symbol `1_{(0, ∞)}` of the Riesz projection is essentially bounded. -/
+/-- The symbol $`1_{(0, \infty)}` of the Riesz projection is essentially bounded. -/
 private theorem memLp_indicator_Ioi : MemLp ((Ioi (0 : ℝ)).indicator fun _ ↦ (1 : ℂ)) ∞ volume :=
   (memLp_top_const (1 : ℂ)).indicator measurableSet_Ioi.nullMeasurableSet
 
-/-- The symbol `1_{(0, ∞)}` of the Riesz projection, as an element of `L^∞(ℝ)`. -/
+/-- The symbol $`1_{(0, \infty)}` of the Riesz projection, as an element of
+$`L^{\infty}(\mathbb{R})`. -/
 def rieszProjectionSymbolLp : Lp ℂ ∞ (volume : Measure ℝ) :=
   memLp_indicator_Ioi.toLp _
 
@@ -102,7 +108,7 @@ private theorem rieszProjectionSymbolLp_smul_self :
   rw [h₁, Pi.smul_apply', h₂]
   by_cases hξ : ξ ∈ Ioi (0 : ℝ) <;> simp [hξ]
 
-/-- The `L^∞` norm of the symbol of the Riesz projection is `1`. -/
+/-- The $`L^{\infty}` norm of the symbol of the Riesz projection is $`1`. -/
 @[simp]
 theorem norm_rieszProjectionSymbolLp : ‖rieszProjectionSymbolLp‖ = 1 := by
   refine le_antisymm (Lp.norm_le_of_ae_bound_top zero_le_one ?_) ?_
@@ -114,20 +120,20 @@ theorem norm_rieszProjectionSymbolLp : ‖rieszProjectionSymbolLp‖ = 1 := by
     ((contDiffOn_indicator_Ioi (1 : ℂ) (n := 0)).continuousOn.continuousAt
       (isOpen_compl_singleton.mem_nhds one_ne_zero))
 
-/-! ### The Riesz projection on `L²` -/
+/-! ### The Riesz projection on $`L^2` -/
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
 variable (F) in
-/-- The **Riesz projection** `P₊` on `L²(ℝ, F)`: the Fourier multiplier with symbol `1_{(0, ∞)}`,
-which keeps the positive frequencies of a function. -/
+/-- The *Riesz projection* $`P_+` on $`L^2(\mathbb{R}, F)`: the Fourier multiplier with symbol
+$`1_{(0, \infty)}`, which keeps the positive frequencies of a function. -/
 def rieszProjection : Lp F 2 (volume : Measure ℝ) →L[ℂ] Lp F 2 (volume : Measure ℝ) :=
   Lp.fourierMultiplierCLM F rieszProjectionSymbolLp
 
 theorem rieszProjection_def :
     rieszProjection F = Lp.fourierMultiplierCLM F rieszProjectionSymbolLp := (rfl)
 
-/-- On the Fourier side, the Riesz projection multiplies by `1_{(0, ∞)}`. -/
+/-- On the Fourier side, the Riesz projection multiplies by $`1_{(0, \infty)}`. -/
 @[simp]
 theorem fourier_rieszProjection (f : Lp F 2 (volume : Measure ℝ)) :
     𝓕 (rieszProjection F f) = (rieszProjectionSymbolLp • 𝓕 f : Lp F 2 (volume : Measure ℝ)) :=
@@ -141,8 +147,8 @@ theorem coeFn_fourier_rieszProjection (f : Lp F 2 (volume : Measure ℝ)) :
   (Lp.coeFn_fourier_fourierMultiplierCLM_toLp f memLp_indicator_Ioi).mono fun ξ h ↦
     h.trans (by dsimp only; split_ifs with hξ <;> simp [hξ])
 
-/-- The Riesz projection fixes exactly the functions without negative frequencies: `P₊ f = f` if
-and only if `𝓕 f` vanishes almost everywhere on `(-∞, 0]`. -/
+/-- The Riesz projection fixes exactly the functions without negative frequencies: $`P_+ f = f` if
+and only if {lean}`𝓕 f` vanishes almost everywhere on $`(-\infty, 0]`. -/
 theorem rieszProjection_eq_self_iff {f : Lp F 2 (volume : Measure ℝ)} :
     rieszProjection F f = f ↔
       ∀ᵐ ξ ∂volume, ξ ≤ 0 → (𝓕 f : Lp F 2 (volume : Measure ℝ)) ξ = 0 := by
@@ -157,7 +163,7 @@ theorem rieszProjection_eq_self_iff {f : Lp F 2 (volume : Measure ℝ)} :
     · exact (h₂ (not_lt.1 hξ)).symm
 
 /-- The Riesz projection annihilates exactly the functions without positive frequencies:
-`P₊ f = 0` if and only if `𝓕 f` vanishes almost everywhere on `(0, ∞)`. -/
+$`P_+ f = 0` if and only if {lean}`𝓕 f` vanishes almost everywhere on $`(0, \infty)`. -/
 theorem rieszProjection_eq_zero_iff {f : Lp F 2 (volume : Measure ℝ)} :
     rieszProjection F f = 0 ↔
       ∀ᵐ ξ ∂volume, 0 < ξ → (𝓕 f : Lp F 2 (volume : Measure ℝ)) ξ = 0 := by
@@ -172,8 +178,9 @@ theorem rieszProjection_eq_zero_iff {f : Lp F 2 (volume : Measure ℝ)} :
     · exact h₂ hξ
     · rfl
 
-/-- **The Riesz projection and the Hilbert transform.** `P₊ = (1 + i H) / 2`, where `H = R_1` is
-the Hilbert transform: away from the origin, `1_{(0, ∞)} ξ = (1 + i (-i sign ξ)) / 2`. -/
+/-- *The Riesz projection and the Hilbert transform.* $`P_+ = (1 + i H) / 2`, where $`H = R_1` is
+the Hilbert transform: away from the origin,
+$`1_{(0, \infty)}(\xi) = (1 + i (-i \operatorname{sign} \xi)) / 2`. -/
 theorem rieszProjection_eq_smul_add :
     rieszProjection F = (2⁻¹ : ℂ) • (ContinuousLinearMap.id ℂ (Lp F 2 (volume : Measure ℝ)) +
       Complex.I • rieszTransform F (1 : ℝ)) := by
@@ -197,14 +204,14 @@ theorem rieszProjection_eq_smul_add :
     Lp.fourierMultiplierCLM_add, Lp.fourierMultiplierCLM_smul,
     Lp.fourierMultiplierCLM_of_ae_eq_const hc, one_smul]
 
-/-- The Riesz projection is idempotent: `P₊ ∘ P₊ = P₊`. -/
+/-- The Riesz projection is idempotent: $`P_+ \circ P_+ = P_+`. -/
 @[simp]
 theorem rieszProjection_compL_rieszProjection :
     rieszProjection F ∘L rieszProjection F = rieszProjection F := by
   rw [rieszProjection_def, Lp.fourierMultiplierCLM_compL_fourierMultiplierCLM,
     rieszProjectionSymbolLp_smul_self]
 
-/-- The Riesz projection is idempotent: `P₊ (P₊ f) = P₊ f`. -/
+/-- The Riesz projection is idempotent: $`P_+ (P_+ f) = P_+ f`. -/
 @[simp]
 theorem rieszProjection_rieszProjection_apply (f : Lp F 2 (volume : Measure ℝ)) :
     rieszProjection F (rieszProjection F f) = rieszProjection F f := by
@@ -219,17 +226,17 @@ theorem isStarProjection_rieszProjection : IsStarProjection (rieszProjection F) 
   ⟨by rw [IsIdempotentElem, mul_def, rieszProjection_compL_rieszProjection],
     isSelfAdjoint_rieszProjection⟩
 
-/-- The Riesz projection has operator norm `1` on `L²(ℝ, F)` for nonzero `F`. -/
+/-- The Riesz projection has operator norm $`1` on $`L^2(\mathbb{R}, F)` for nonzero {lean}`F`. -/
 @[simp]
 theorem norm_rieszProjection [Nontrivial F] : ‖rieszProjection F‖ = 1 := by
   rw [rieszProjection_def, Lp.norm_fourierMultiplierCLM, norm_rieszProjectionSymbolLp]
 
-/-! ### Boundedness on `Lᵖ` -/
+/-! ### Boundedness on $`L^p` -/
 
-/-- **The Riesz projection is bounded on `Lᵖ`** for `1 < p < ∞`: there is `C` with
-`‖P₊ f‖_p ≤ C ‖f‖_p` for every `f ∈ L²(ℝ, F)`. Its symbol satisfies Mihlin's condition
-(`TauCeti.norm_iteratedFDeriv_indicator_Ioi_le`), so this is an instance of the Mihlin–Hörmander
-multiplier theorem. -/
+/-- *The Riesz projection is bounded on $`L^p`* for $`1 < p < \infty`: there is $`C` with
+$`\|P_+ f\|_p \le C \|f\|_p` for every $`f \in L^2(\mathbb{R}, F)`. Its symbol satisfies Mihlin's
+condition ({name}`TauCeti.norm_iteratedFDeriv_indicator_Ioi_le`), so this is an instance of the
+Mihlin–Hörmander multiplier theorem. -/
 theorem exists_eLpNorm_rieszProjection_le {p : ℝ≥0∞} (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : Lp F 2 (volume : Measure ℝ),
       eLpNorm (rieszProjection F f) p volume ≤ C * eLpNorm f p volume := by
@@ -241,8 +248,8 @@ theorem exists_eLpNorm_rieszProjection_le {p : ℝ≥0∞} (hp : 1 < p) (hp_top 
     _ coeFn_rieszProjectionSymbolLp f
   rwa [ENNReal.coe_one, mul_one, ← rieszProjection_def] at h
 
-/-- A bound `‖P₊ f‖_p ≤ C ‖f‖_p` on the Riesz projection, `1 ≤ p`, gives the bound
-`‖H f‖_p ≤ (2 C + 1) ‖f‖_p` on the Hilbert transform `H = -i (2 P₊ - 1)`. -/
+/-- A bound $`\|P_+ f\|_p \le C \|f\|_p` on the Riesz projection, $`1 \le p`, gives the bound
+$`\|H f\|_p \le (2 C + 1) \|f\|_p` on the Hilbert transform $`H = -i (2 P_+ - 1)`. -/
 private theorem eLpNorm_rieszTransform_le_of_eLpNorm_rieszProjection_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     {C : ℝ≥0} (hC : ∀ f : Lp F 2 (volume : Measure ℝ),
       eLpNorm (rieszProjection F f) p volume ≤ C * eLpNorm f p volume)
@@ -273,20 +280,20 @@ private theorem eLpNorm_rieszTransform_le_of_eLpNorm_rieszProjection_le {p : ℝ
         push_cast
         ring
 
-/-- **The Riesz projection is not bounded on `L¹`.** For nonzero `F` there is no constant `C` with
-`‖P₊ f‖₁ ≤ C ‖f‖₁` for every `f ∈ L²(ℝ, F)`: otherwise the Hilbert transform `H = -i (2 P₊ - 1)`
-would satisfy such a bound, and it does not
-(`TauCeti.not_exists_eLpNorm_one_rieszTransform_real_le`). -/
+/-- *The Riesz projection is not bounded on $`L^1`.* For nonzero {lean}`F` there is no constant $`C`
+with $`\|P_+ f\|_1 \le C \|f\|_1` for every $`f \in L^2(\mathbb{R}, F)`: otherwise the Hilbert
+transform $`H = -i (2 P_+ - 1)` would satisfy such a bound, and it does not
+({name}`TauCeti.not_exists_eLpNorm_one_rieszTransform_real_le`). -/
 theorem not_exists_eLpNorm_one_rieszProjection_le [Nontrivial F] :
     ¬ ∃ C : ℝ≥0, ∀ f : Lp F 2 (volume : Measure ℝ),
       eLpNorm (rieszProjection F f) 1 volume ≤ C * eLpNorm f 1 volume := fun ⟨C, hC⟩ ↦
   not_exists_eLpNorm_one_rieszTransform_real_le (F := F) one_ne_zero
     ⟨2 * C + 1, eLpNorm_rieszTransform_le_of_eLpNorm_rieszProjection_le le_rfl hC⟩
 
-/-- **The Riesz projection is not bounded on `L^∞`.** For nonzero `F` there is no constant `C`
-with `‖P₊ f‖_∞ ≤ C ‖f‖_∞` for every `f ∈ L²(ℝ, F)`: otherwise the Hilbert transform
-`H = -i (2 P₊ - 1)` would satisfy such a bound, and it does not
-(`TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le`). -/
+/-- *The Riesz projection is not bounded on $`L^{\infty}`.* For nonzero {lean}`F` there is no
+constant $`C` with $`\|P_+ f\|_{\infty} \le C \|f\|_{\infty}` for every $`f \in L^2(\mathbb{R}, F)`:
+otherwise the Hilbert transform $`H = -i (2 P_+ - 1)` would satisfy such a bound, and it does not
+({name}`TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le`). -/
 theorem not_exists_eLpNorm_top_rieszProjection_le [Nontrivial F] :
     ¬ ∃ C : ℝ≥0, ∀ f : Lp F 2 (volume : Measure ℝ),
       eLpNorm (rieszProjection F f) ∞ volume ≤ C * eLpNorm f ∞ volume := fun ⟨C, hC⟩ ↦

@@ -9,21 +9,24 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import TauCeti.Data.Nat.Bit.Reverse
 public import TauCeti.Data.ZMod.AddMulEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bit reversal in the radix-two Fourier transform
 
-The bit-reversal permutation takes the low `t` binary digits of a sample index in reverse order;
-`TauCeti.permMatrix_bitReversalPerm_apply` gives the entries of its permutation matrix.
-The packing maps `TauCeti.bitReversalPack` and `TauCeti.bitReversalSwapPack` put the first or
-second block in the low bits. By `TauCeti.bitReversalPerm_pack`, reversing a packed index
-swaps the blocks and reverses each separately.
-After reindexing rows and columns in opposite block orders, its permutation matrix is the
-Kronecker product of the two smaller bit-reversal matrices.
+The bit-reversal permutation takes the low $`t` binary digits of a sample index in reverse order;
+{forward}`TauCeti.permMatrix_bitReversalPerm_apply` gives the entries of its permutation matrix. The
+packing maps {forward}`TauCeti.bitReversalPack` and {forward}`TauCeti.bitReversalSwapPack` put the
+first or second block in the low bits. By {forward}`TauCeti.bitReversalPerm_pack`, reversing a
+packed index swaps the blocks and reverses each separately. After reindexing rows and columns in
+opposite block orders, its permutation matrix is the Kronecker product of the two smaller
+bit-reversal matrices.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*, §5.2, Lemma 5.1.
+* G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_, §5.2, Lemma 5.1.
 -/
 
 public section
@@ -34,7 +37,7 @@ open scoped Kronecker
 
 namespace TauCeti
 
-/-- Bit reversal as a permutation of the indices of a transform of length `2 ^ t`. -/
+/-- Bit reversal as a permutation of the indices of a transform of length $`2^t`. -/
 def bitReversalPerm (t : ℕ) : Equiv.Perm (ZMod (2 ^ t)) :=
   let f (j : ZMod (2 ^ t)) : ZMod (2 ^ t) := bitReverse t j.val
   have hf : Function.Involutive f := by
@@ -59,19 +62,22 @@ def bitReversalPerm (t : ℕ) : Equiv.Perm (ZMod (2 ^ t)) :=
     bitReversalPerm t (bitReversalPerm t j) = j := by
   simpa only [bitReversalPerm_symm] using (bitReversalPerm t).symm_apply_apply j
 
-/-- The entries of the bit-reversal permutation matrix: the entry at `(i, j)` is `1` if `j` is
-the bit reversal of `i` and `0` otherwise, so that `(R a) i = a (rev_t i)`. -/
+/-- The entries of the bit-reversal permutation matrix: the entry at $`(i, j)` is $`1` if {lean}`j`
+is the bit reversal of {lean}`i` and $`0` otherwise, so that
+$`(R(a))(i) = a(\operatorname{rev}_t(i))`. -/
 theorem permMatrix_bitReversalPerm_apply (t : ℕ) (R : Type*) [Zero R] [One R]
     (i j : ZMod (2 ^ t)) :
     (bitReversalPerm t).permMatrix R i j = if j.val = bitReverse t i.val then 1 else 0 := by
   simp [PEquiv.toMatrix_apply, ← val_bitReversalPerm, (ZMod.val_injective _).eq_iff, eq_comm]
 
-/-- Pack a pair of blocks with the `u`-bit first coordinate below the `v`-bit second one. -/
+/-- Pack a pair of blocks with the {lean}`u`-bit first coordinate below the {lean}`v`-bit second
+one. -/
 noncomputable def bitReversalPack (u v : ℕ) :
     ZMod (2 ^ u) × ZMod (2 ^ v) ≃ ZMod (2 ^ (u + v)) :=
   (zmodAddMulEquiv (2 ^ u) (2 ^ v)).trans (ZMod.ringEquivCongr (pow_add 2 u v).symm).toEquiv
 
-/-- Pack a pair of blocks with the `v`-bit second coordinate below the `u`-bit first one. -/
+/-- Pack a pair of blocks with the {lean}`v`-bit second coordinate below the {lean}`u`-bit first
+one. -/
 noncomputable def bitReversalSwapPack (u v : ℕ) :
     ZMod (2 ^ u) × ZMod (2 ^ v) ≃ ZMod (2 ^ (u + v)) :=
   (Equiv.prodComm _ _).trans ((bitReversalPack v u).trans
@@ -104,8 +110,9 @@ theorem bitReversalPerm_pack (u v : ℕ) (p : ZMod (2 ^ u) × ZMod (2 ^ v)) :
   rw [hlo]
   ac_rfl
 
-/-- Indexing rows by `a + 2 ^ u * b` and columns by `b + 2 ^ v * a` gives the Kronecker product
-of the width-`u` and width-`v` bit-reversal matrices from the width-`u + v` permutation matrix. -/
+/-- Indexing rows by $`a + 2^u \cdot b` and columns by $`b + 2^v \cdot a` gives the Kronecker
+product of the width-{lean}`u` and width-{lean}`v` bit-reversal matrices from the width-$`u + v`
+permutation matrix. -/
 theorem bitReversalPerm_permMatrix_submatrix (u v : ℕ) (R : Type*) [MulZeroOneClass R] :
     ((bitReversalPerm (u + v)).permMatrix R).submatrix
         (bitReversalPack u v) (bitReversalSwapPack u v) =

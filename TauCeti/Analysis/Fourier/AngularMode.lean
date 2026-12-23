@@ -9,17 +9,21 @@ public import Mathlib.Analysis.Fourier.AddCircle
 public import TauCeti.Geometry.Euclidean.Circle
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Angular modes on the Euclidean plane
 
-On the Euclidean plane, with `x` read as the complex number `x₀ + x₁ i`, the angular mode of order
-`n` is the function `x ↦ (x / |x|) ^ n`. At the point of radius `r > 0` and angle `θ` it is the
-Fourier monomial of order `n` at `θ`.
+On the Euclidean plane, with $`x` read as the complex number $`x_0 + x_1 i`, the angular mode of
+order $`n` is the function $`x \mapsto (x / |x|)^n`. At the point of radius $`r > 0` and angle
+$`\theta` it is the Fourier monomial of order $`n` at $`\theta`.
 
 ## Main statements
 
-* `TauCeti.div_norm_smul_circleSphereHomeomorph_zpow`: the angular mode in polar coordinates.
+* {forward}`TauCeti.div_norm_smul_circleSphereHomeomorph_zpow`: the angular mode in polar
+  coordinates.
 -/
 
 public section
@@ -29,9 +33,9 @@ open scoped Real
 
 namespace TauCeti
 
-/-- On the Euclidean plane, with `x` read as the complex number `x₀ + x₁ i`, the angular factor
-`(x / |x|) ^ n` at the point of radius `r > 0` and angle `θ` is the Fourier monomial of order `n`
-at `θ`. -/
+/-- On the Euclidean plane, with $`x` read as the complex number $`x_0 + x_1 i`, the angular factor
+$`(x / |x|)^n` at the point of radius $`r > 0` and angle {lean}`θ` is the Fourier monomial of order
+{lean}`n` at {lean}`θ`. -/
 theorem div_norm_smul_circleSphereHomeomorph_zpow (n : ℤ) {r : ℝ} (hr : 0 < r)
     (θ : AddCircle (2 * π)) :
     (((r • (circleSphereHomeomorph θ : EuclideanSpace ℝ (Fin 2))) 0 +

@@ -16,63 +16,73 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Function.Lp.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev wave front sets
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`, and `s` a real number. The `H^s` wave front set refines the wave front set of
-`Distribution.waveFrontSet` by measuring the singularities of `T` on the Sobolev scale instead of
-by rapid decay: `T` is *microlocally `H^s`* at `(x, ξ)` if some test function `φ` with `φ x ≠ 0`
-and some open cone `Γ` containing `ξ` make the weighted localized Fourier transform
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`, and $`s` a real number. The $`H^s` wave front set refines the wave front set of
+{name}`Distribution.waveFrontSet` by measuring the singularities of $`T` on the Sobolev scale
+instead of by rapid decay: $`T` is _microlocally $`H^s`_ at $`(x, \xi)` if some test function
+$`\varphi` with $`\varphi x \ne 0` and some open cone $`\Gamma` containing $`\xi` make the weighted
+localized Fourier transform
 
-`η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) T (φ e_η)`
+$`\eta \mapsto (1 + \|\eta\|^2)^{s / 2} T(\varphi e_\eta)`
 
-square integrable on `Γ`, where `η ↦ T (φ e_η)` is the Fourier transform `Distribution.localFourier`
-of the compactly supported distribution `φ T`. The weight is the symbol of Mathlib's Bessel
-potential `TemperedDistribution.besselPotential`; with `Γ = E` the condition is the Fourier
-description of `φ T ∈ H^s`; its comparison with `TemperedDistribution.MemSobolev` is
-`Distribution.memSobolev_cutoffTempered_iff`, in
-`TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered`. The **`H^s` wave front set**
-`Distribution.sobolevWaveFrontSet s T` consists of the `(x, ξ)` with `x ∈ Ω` and `ξ ≠ 0` at which
-`T` is not microlocally `H^s`.
+square integrable on $`\Gamma`, where $`\eta \mapsto T(\varphi e_\eta)` is the Fourier transform
+{name}`Distribution.localFourier` of the compactly supported distribution $`\varphi T`. The weight
+is the symbol of Mathlib's Bessel potential
+{name (scope := "Mathlib.Analysis.Distribution.Sobolev")}`TemperedDistribution.besselPotential`;
+with $`\Gamma = E` the condition is the Fourier description of $`\varphi T \in H^s`; its comparison
+with {name (scope := "Mathlib.Analysis.Distribution.Sobolev")}`TemperedDistribution.MemSobolev` is
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered")}`Distribution.memSobolev_cutoffTempered_iff`,
+in {module -checked}`TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered`. The *$`H^s` wave
+front set* {forward}`Distribution.sobolevWaveFrontSet` applied to $`s` and $`T` consists of the
+$`(x, \xi)` with $`x \in \Omega` and $`\xi \ne 0` at which $`T` is not microlocally $`H^s`.
 
-The point mass in dimension `d` shows how the order enters: its localized Fourier transform has
-constant modulus, so it is microlocally `H^s` everywhere for `s < -d / 2`, while for `s ≥ -d / 2`
-its `H^s` wave front set is the whole punctured fibre over the point, since the weight
-`(1 + ‖η‖ ^ 2) ^ s` is then not integrable over any open cone
-(`TauCeti.not_integrableOn_rpow_neg_one_add_norm_sq`).
+The point mass in dimension $`d` shows how the order enters: its localized Fourier transform has
+constant modulus, so it is microlocally $`H^s` everywhere for $`s < -d / 2`, while for
+$`s \ge -d / 2` its $`H^s` wave front set is the whole punctured fibre over the point, since the
+weight $`(1 + \|\eta\|^2)^s` is then not integrable over any open cone
+({name}`TauCeti.not_integrableOn_rpow_neg_one_add_norm_sq`).
 
 ## Main declarations
 
-* `Distribution.IsMicrolocallySobolevAt s T x ξ`: `T` is microlocally `H^s` at `(x, ξ)`.
-* `Distribution.sobolevWaveFrontSet s T`: the `H^s` wave front set.
+* {forward}`Distribution.IsMicrolocallySobolevAt` applied to $`s`, $`T`, $`x` and $`\xi`: $`T` is
+  microlocally $`H^s` at $`(x, \xi)`.
+* {forward}`Distribution.sobolevWaveFrontSet` applied to $`s` and $`T`: the $`H^s` wave front set.
 
 ## Main results
 
-* `Distribution.isOpen_diff_sobolevWaveFrontSet`, `Distribution.smul_mem_sobolevWaveFrontSet_iff`:
-  the `H^s` wave front set is closed in `Ω × (E \ {0})` and conic in the frequency.
-* `Distribution.sobolevWaveFrontSet_mono`: it grows with `s`.
-* `Distribution.sobolevWaveFrontSet_subset_waveFrontSet`: it is contained in the wave front set.
-* `Distribution.sobolevWaveFrontSet_smul`, `Distribution.sobolevWaveFrontSet_conj`: nonzero
-  scalar multiples have the same `H^s` wave front set, and complex conjugation reflects the
-  frequencies.
-* `Distribution.isMicrolocallySobolevAt_neg_iff_of_mapCLM_conj_eq`: a real distribution is
-  microlocally `H^s` at `(x, -ξ)` exactly when it is at `(x, ξ)`.
-* `Distribution.sobolevWaveFrontSet_delta_eq_empty`, `Distribution.sobolevWaveFrontSet_delta`:
-  the point mass at `x₀ ∈ Ω` has empty `H^s` wave front set for `s < -d / 2` and `H^s` wave front
-  set `{x₀} × (E \ {0})` for `s ≥ -d / 2`.
-* `Distribution.sobolevWaveFrontSet_compCLMOfContinuousLinearEquiv`: the `H^s` wave front set is
-  invariant under linear changes of coordinates, with covectors transforming by the transpose. The
-  substitution `ζ = (e⁻¹)ᵀ η` in the square integrability on a cone changes the weight
-  `(1 + ‖η‖ ^ 2) ^ (s / 2)` by a bounded factor, since `η` and `(e⁻¹)ᵀ η` have comparable norms
-  (`TauCeti.one_add_norm_sq_rpow_le_of_norm_le_mul`).
+* {forward}`Distribution.isOpen_diff_sobolevWaveFrontSet`,
+  {forward}`Distribution.smul_mem_sobolevWaveFrontSet_iff`: the $`H^s` wave front set is closed in
+  $`\Omega \times (E \setminus \{0\})` and conic in the frequency.
+* {forward}`Distribution.sobolevWaveFrontSet_mono`: it grows with $`s`.
+* {forward}`Distribution.sobolevWaveFrontSet_subset_waveFrontSet`: it is contained in the wave front
+  set.
+* {forward}`Distribution.sobolevWaveFrontSet_smul`,
+  {forward}`Distribution.sobolevWaveFrontSet_conj`: nonzero scalar multiples have the same $`H^s`
+  wave front set, and complex conjugation reflects the frequencies.
+* {forward}`Distribution.isMicrolocallySobolevAt_neg_iff_of_mapCLM_conj_eq`: a real distribution is
+  microlocally $`H^s` at $`(x, -\xi)` exactly when it is at $`(x, \xi)`.
+* {forward}`Distribution.sobolevWaveFrontSet_delta_eq_empty`,
+  {forward}`Distribution.sobolevWaveFrontSet_delta`: the point mass at $`x_0 \in \Omega` has empty
+  $`H^s` wave front set for $`s < -d / 2` and $`H^s` wave front set
+  $`\{x_0\} \times (E \setminus \{0\})` for $`s \ge -d / 2`.
+* {forward}`Distribution.sobolevWaveFrontSet_compCLMOfContinuousLinearEquiv`: the $`H^s` wave front
+  set is invariant under linear changes of coordinates, with covectors transforming by the
+  transpose. The substitution $`\zeta = (e^{-1})^T \eta` in the square integrability on a cone
+  changes the weight $`(1 + \|\eta\|^2)^{s / 2}` by a bounded factor, since $`\eta` and
+  $`(e^{-1})^T \eta` have comparable norms ({name}`TauCeti.one_add_norm_sq_rpow_le_of_norm_le_mul`).
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §8.1 (the wave front
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §8.1 (the wave front
   set) and §8.2, Theorem 8.2.4 (the wave front set of a pullback, here along a linear change of
   coordinates).
 -/
@@ -89,15 +99,17 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E}
 
-/-- A complex distribution `T` is **microlocally `H^s`** at `(x, ξ)` if some complex test
-function `φ` with `φ x ≠ 0` and some open cone `Γ` containing `ξ` make the weighted localized
-Fourier transform `η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) localFourier T φ η` square integrable on `Γ`. -/
+/-- A complex distribution {lean}`T` is *microlocally $`H^s`* at $`(x, \xi)` if some complex test
+function $`\varphi` with $`\varphi x \ne 0` and some open cone $`\Gamma` containing {lean}`ξ` make
+the weighted localized Fourier transform
+$`\eta \mapsto (1 + \|\eta\|^2)^{s / 2} \operatorname{localFourier}(T, \varphi, \eta)` square
+integrable on $`\Gamma`. -/
 def IsMicrolocallySobolevAt (s : ℝ) (T : 𝓓'(Ω, ℂ)) (x ξ : E) : Prop :=
   ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧
     (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
     MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 (volume.restrict Γ)
 
-/-- Unfolds `IsMicrolocallySobolevAt` into its cutoff, cone and integrability witnesses. -/
+/-- Unfolds {name}`IsMicrolocallySobolevAt` into its cutoff, cone and integrability witnesses. -/
 theorem isMicrolocallySobolevAt_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     T.IsMicrolocallySobolevAt s x ξ ↔
       ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧ ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧
@@ -105,14 +117,14 @@ theorem isMicrolocallySobolevAt_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
         MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 (volume.restrict Γ) :=
   Iff.rfl
 
-/-- A distribution can only be microlocally `H^s` over points of its domain. -/
+/-- A distribution can only be microlocally $`H^s` over points of its domain. -/
 theorem IsMicrolocallySobolevAt.mem {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) : x ∈ Ω := by
   obtain ⟨φ, hφ, -⟩ := h
   exact φ.tsupport_subset (subset_tsupport _ hφ)
 
-/-- The **`H^s` wave front set** of a complex distribution `T` on `Ω`: the pairs `(x, ξ)` with
-`x ∈ Ω` and `ξ ≠ 0` at which `T` is not microlocally `H^s`. -/
+/-- The *$`H^s` wave front set* of a complex distribution {lean}`T` on {lean}`Ω`: the pairs
+$`(x, \xi)` with $`x \in \Omega` and $`\xi \ne 0` at which {lean}`T` is not microlocally $`H^s`. -/
 def sobolevWaveFrontSet (s : ℝ) (T : 𝓓'(Ω, ℂ)) : Set (E × E) :=
   {p | p.1 ∈ Ω ∧ p.2 ≠ 0 ∧ ¬ T.IsMicrolocallySobolevAt s p.1 p.2}
 
@@ -121,14 +133,14 @@ theorem mem_sobolevWaveFrontSet_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     (x, ξ) ∈ T.sobolevWaveFrontSet s ↔ x ∈ Ω ∧ ξ ≠ 0 ∧ ¬ T.IsMicrolocallySobolevAt s x ξ :=
   Iff.rfl
 
-/-- A distribution is microlocally `H^s` at every point `(x, ξ)` of `Ω × (E \ {0})` outside its
-`H^s` wave front set. -/
+/-- A distribution is microlocally $`H^s` at every point $`(x, \xi)` of
+$`\Omega \times (E \setminus \{0\})` outside its $`H^s` wave front set. -/
 theorem isMicrolocallySobolevAt_of_notMem_sobolevWaveFrontSet {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hx : x ∈ Ω) (hξ : ξ ≠ 0) (h : (x, ξ) ∉ T.sobolevWaveFrontSet s) :
     T.IsMicrolocallySobolevAt s x ξ :=
   not_not.1 fun hs ↦ h ⟨hx, hξ, hs⟩
 
-/-- The `H^s` wave front set lies in `Ω × (E \ {0})`. -/
+/-- The $`H^s` wave front set lies in $`\Omega \times (E \setminus \{0\})`. -/
 theorem sobolevWaveFrontSet_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevWaveFrontSet s ⊆ (Ω : Set E) ×ˢ {0}ᶜ :=
   fun _ hp ↦ ⟨hp.1, hp.2.1⟩
@@ -143,7 +155,7 @@ private theorem aestronglyMeasurable_weight_smul_localFourier (s : ℝ) (T : �
 
 /-! ### Cones, openness and the order -/
 
-/-- Being microlocally `H^s` depends only on the ray through the frequency. -/
+/-- Being microlocally $`H^s` depends only on the ray through the frequency. -/
 theorem isMicrolocallySobolevAt_smul_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} {t : ℝ}
     (ht : 0 < t) : T.IsMicrolocallySobolevAt s x (t • ξ) ↔ T.IsMicrolocallySobolevAt s x ξ := by
   -- An open cone contains `ξ` exactly when it contains `t • ξ`.
@@ -154,12 +166,12 @@ theorem isMicrolocallySobolevAt_smul_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : 
   refine ⟨fun h ↦ ?_, key ht⟩
   simpa [smul_smul, inv_mul_cancel₀ ht.ne'] using key (inv_pos.2 ht) h
 
-/-- The `H^s` wave front set is conic in the frequency variable. -/
+/-- The $`H^s` wave front set is conic in the frequency variable. -/
 theorem smul_mem_sobolevWaveFrontSet_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} {t : ℝ} (ht : 0 < t) :
     (x, t • ξ) ∈ T.sobolevWaveFrontSet s ↔ (x, ξ) ∈ T.sobolevWaveFrontSet s := by
   simp [isMicrolocallySobolevAt_smul_iff ht, ht.ne']
 
-/-- The set of points at which a distribution is microlocally `H^s` is open. -/
+/-- The set of points at which a distribution is microlocally $`H^s` is open. -/
 theorem isOpen_setOf_isMicrolocallySobolevAt (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     IsOpen {p : E × E | T.IsMicrolocallySobolevAt s p.1 p.2} := by
   refine isOpen_iff_mem_nhds.2 fun p ⟨φ, hφ, Γ, hΓ, hξ, hcone, hL⟩ ↦ ?_
@@ -167,7 +179,7 @@ theorem isOpen_setOf_isMicrolocallySobolevAt (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
   filter_upwards [(hU.prod hΓ).mem_nhds ⟨hφ, hξ⟩] with q hq
   exact ⟨φ, hq.1, Γ, hΓ, hq.2, hcone, hL⟩
 
-/-- The `H^s` wave front set is closed in `Ω × (E \ {0})`. -/
+/-- The $`H^s` wave front set is closed in $`\Omega \times (E \setminus \{0\})`. -/
 theorem isOpen_diff_sobolevWaveFrontSet (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ T.sobolevWaveFrontSet s) := by
   have h : ((Ω : Set E) ×ˢ {0}ᶜ) \ T.sobolevWaveFrontSet s =
@@ -181,7 +193,7 @@ theorem isOpen_diff_sobolevWaveFrontSet (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
 
 omit [FiniteDimensional ℝ E] in
 /-- Square integrability of the weighted localized Fourier transform passes to lower orders: the
-weight `(1 + ‖η‖ ^ 2) ^ (t / 2)` is at most `(1 + ‖η‖ ^ 2) ^ (s / 2)` for `t ≤ s`. -/
+weight $`(1 + \|\eta\|^2)^{t / 2}` is at most $`(1 + \|\eta\|^2)^{s / 2}` for $`t \le s`. -/
 theorem memLp_one_add_norm_sq_rpow_smul_localFourier_of_le {s t : ℝ} {T : 𝓓'(Ω, ℂ)}
     {φ : 𝓓(Ω, ℂ)} {μ : Measure E}
     (h : MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 μ) (hts : t ≤ s) :
@@ -192,19 +204,20 @@ theorem memLp_one_add_norm_sq_rpow_smul_localFourier_of_le {s t : ℝ} {T : 𝓓
   gcongr
   · nlinarith [sq_nonneg ‖η‖]
 
-/-- Being microlocally `H^s` implies being microlocally `H^t` for every `t ≤ s`. -/
+/-- Being microlocally $`H^s` implies being microlocally $`H^t` for every $`t \le s`. -/
 theorem IsMicrolocallySobolevAt.mono {s t : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) (hts : t ≤ s) : T.IsMicrolocallySobolevAt t x ξ := by
   obtain ⟨φ, hφ, Γ, hΓ, hξ, hcone, hL⟩ := h
   exact ⟨φ, hφ, Γ, hΓ, hξ, hcone, memLp_one_add_norm_sq_rpow_smul_localFourier_of_le hL hts⟩
 
-/-- The `H^s` wave front set grows with `s`. -/
+/-- The $`H^s` wave front set grows with {lean}`s`. -/
 theorem sobolevWaveFrontSet_mono {s t : ℝ} (hts : t ≤ s) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevWaveFrontSet t ⊆ T.sobolevWaveFrontSet s :=
   fun _ ⟨hx, hξ, hT⟩ ↦ ⟨hx, hξ, fun h ↦ hT (h.mono hts)⟩
 
 /-- A distribution whose weighted localized Fourier transform, for a cutoff not vanishing at
-`x`, is square integrable on all of `E` is microlocally `H^s` at `x` in every direction. -/
+{lean}`x`, is square integrable on all of {lean}`E` is microlocally $`H^s` at {lean}`x` in every
+direction. -/
 theorem isMicrolocallySobolevAt_of_memLp {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} {φ : 𝓓(Ω, ℂ)}
     (hφ : φ x ≠ 0) (h : MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2)
     (ξ : E) : T.IsMicrolocallySobolevAt s x ξ :=
@@ -213,7 +226,7 @@ theorem isMicrolocallySobolevAt_of_memLp {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} 
 
 /-! ### Comparison with the wave front set -/
 
-/-- Microlocal smoothness implies being microlocally `H^s` for every `s`. -/
+/-- Microlocal smoothness implies being microlocally $`H^s` for every {lean}`s`. -/
 theorem IsMicrolocallySmoothAt.isMicrolocallySobolevAt {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySmoothAt x ξ) (s : ℝ) : T.IsMicrolocallySobolevAt s x ξ := by
   obtain ⟨k, hk⟩ := exists_nat_ge s
@@ -244,20 +257,20 @@ theorem IsMicrolocallySmoothAt.isMicrolocallySobolevAt {T : 𝓓'(Ω, ℂ)} {x �
     _ = a ^ (k + finrank ℝ E + 1) * ‖T.localFourier φ η‖ := by ring
     _ ≤ C := hbound
 
-/-- The `H^s` wave front set is contained in the wave front set. -/
+/-- The $`H^s` wave front set is contained in the wave front set. -/
 theorem sobolevWaveFrontSet_subset_waveFrontSet (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevWaveFrontSet s ⊆ T.waveFrontSet := by
   rintro ⟨x, ξ⟩ ⟨hx, hξ, hT⟩
   exact mem_waveFrontSet_iff.2 ⟨hx, hξ, fun h ↦ hT (h.isMicrolocallySobolevAt s)⟩
 
-/-- The zero distribution has empty `H^s` wave front set. -/
+/-- The zero distribution has empty $`H^s` wave front set. -/
 @[simp]
 theorem sobolevWaveFrontSet_zero (s : ℝ) : (0 : 𝓓'(Ω, ℂ)).sobolevWaveFrontSet s = ∅ :=
   subset_empty_iff.1 (waveFrontSet_zero (Ω := Ω) ▸ sobolevWaveFrontSet_subset_waveFrontSet s 0)
 
 /-! ### Scalar multiples and conjugation -/
 
-/-- A scalar multiple of `T` is microlocally `H^s` wherever `T` is. -/
+/-- A scalar multiple of {lean}`T` is microlocally $`H^s` wherever {lean}`T` is. -/
 theorem IsMicrolocallySobolevAt.smul {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) (c : ℂ) : (c • T).IsMicrolocallySobolevAt s x ξ := by
   obtain ⟨φ, hφ, Γ, hΓ, hξ, hcone, hL⟩ := h
@@ -267,26 +280,26 @@ theorem IsMicrolocallySobolevAt.smul {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
   simp only [localFourier_smul, Pi.smul_apply, smul_eq_mul, Complex.real_smul]
   ring
 
-/-- A scalar multiple of `T` has `H^s` wave front set contained in that of `T`. -/
+/-- A scalar multiple of {lean}`T` has $`H^s` wave front set contained in that of {lean}`T`. -/
 theorem sobolevWaveFrontSet_smul_subset (s : ℝ) (c : ℂ) (T : 𝓓'(Ω, ℂ)) :
     (c • T).sobolevWaveFrontSet s ⊆ T.sobolevWaveFrontSet s :=
   fun _ ⟨hx, hξ, hT⟩ ↦ ⟨hx, hξ, fun h ↦ hT (h.smul c)⟩
 
-/-- A nonzero scalar multiple of `T` has the same `H^s` wave front set as `T`. -/
+/-- A nonzero scalar multiple of {lean}`T` has the same $`H^s` wave front set as {lean}`T`. -/
 @[simp]
 theorem sobolevWaveFrontSet_smul (s : ℝ) {c : ℂ} (hc : c ≠ 0) (T : 𝓓'(Ω, ℂ)) :
     (c • T).sobolevWaveFrontSet s = T.sobolevWaveFrontSet s := by
   refine (sobolevWaveFrontSet_smul_subset s c T).antisymm ?_
   simpa [smul_smul, inv_mul_cancel₀ hc] using sobolevWaveFrontSet_smul_subset s c⁻¹ (c • T)
 
-/-- The negative of `T` has the same `H^s` wave front set as `T`. -/
+/-- The negative of {lean}`T` has the same $`H^s` wave front set as {lean}`T`. -/
 @[simp]
 theorem sobolevWaveFrontSet_neg (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (-T).sobolevWaveFrontSet s = T.sobolevWaveFrontSet s := by
   rw [← neg_one_smul ℂ T, sobolevWaveFrontSet_smul s (neg_ne_zero.2 one_ne_zero)]
 
-/-- The complex conjugate of `T` is microlocally `H^s` at `(x, ξ)` exactly when `T` is
-microlocally `H^s` at `(x, -ξ)`. -/
+/-- The complex conjugate of {lean}`T` is microlocally $`H^s` at $`(x, \xi)` exactly when {lean}`T`
+is microlocally $`H^s` at $`(x, -\xi)`. -/
 theorem isMicrolocallySobolevAt_conj_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E} :
     (mapCLM conjCLE.toContinuousLinearMap T).IsMicrolocallySobolevAt s x ξ ↔
       T.IsMicrolocallySobolevAt s x (-ξ) := by
@@ -308,15 +321,15 @@ theorem isMicrolocallySobolevAt_conj_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : 
   rw [← mapCLM_conj_mapCLM_conj T]
   exact key (by rwa [neg_neg])
 
-/-- Complex conjugation reflects the `H^s` wave front set in the frequency variable. -/
+/-- Complex conjugation reflects the $`H^s` wave front set in the frequency variable. -/
 theorem sobolevWaveFrontSet_conj (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (mapCLM conjCLE.toContinuousLinearMap T).sobolevWaveFrontSet s =
       Prod.map id Neg.neg ⁻¹' T.sobolevWaveFrontSet s := by
   ext ⟨x, ξ⟩
   simp [isMicrolocallySobolevAt_conj_iff]
 
-/-- A real distribution, one fixed by complex conjugation, is microlocally `H^s` at `(x, -ξ)`
-exactly when it is microlocally `H^s` at `(x, ξ)`. -/
+/-- A real distribution, one fixed by complex conjugation, is microlocally $`H^s` at $`(x, -\xi)`
+exactly when it is microlocally $`H^s` at $`(x, \xi)`. -/
 theorem isMicrolocallySobolevAt_neg_iff_of_mapCLM_conj_eq {s : ℝ} {T : 𝓓'(Ω, ℂ)}
     (hT : mapCLM conjCLE.toContinuousLinearMap T = T) {x ξ : E} :
     T.IsMicrolocallySobolevAt s x (-ξ) ↔ T.IsMicrolocallySobolevAt s x ξ := by
@@ -326,8 +339,8 @@ theorem isMicrolocallySobolevAt_neg_iff_of_mapCLM_conj_eq {s : ℝ} {T : 𝓓'(�
 /-! ### Point masses -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The weighted localized Fourier transform of the point mass at `x₀` has modulus
-`‖φ x₀‖ (1 + ‖η‖ ^ 2) ^ (s / 2)`. -/
+/-- The weighted localized Fourier transform of the point mass at {lean}`x₀` has modulus
+$`\|\varphi x_0\| (1 + \|\eta\|^2)^{s / 2}`. -/
 private theorem norm_weight_smul_localFourier_delta (s : ℝ) (x₀ : E) (φ : 𝓓(Ω, ℂ)) (η : E) :
     ‖(1 + ‖η‖ ^ 2) ^ (s / 2) •
         (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).localFourier φ η‖ =
@@ -335,8 +348,8 @@ private theorem norm_weight_smul_localFourier_delta (s : ℝ) (x₀ : E) (φ : �
   rw [localFourier_delta, norm_smul, norm_mul, Circle.norm_coe, mul_one,
     Real.norm_of_nonneg (by positivity), mul_comm]
 
-/-- **Point masses are `H^s` below the critical order.** In dimension `d`, the point mass at `x₀`
-has empty `H^s` wave front set for `s < -d / 2`. -/
+/-- *Point masses are $`H^s` below the critical order.* In dimension $`d`, the point mass at
+{lean}`x₀` has empty $`H^s` wave front set for $`s < -d / 2`. -/
 theorem sobolevWaveFrontSet_delta_eq_empty {s : ℝ} (hs : (finrank ℝ E : ℝ) < -2 * s) (x₀ : E) :
     (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).sobolevWaveFrontSet s = ∅ := by
   refine eq_empty_iff_forall_notMem.2 fun ⟨x, ξ⟩ ⟨hx, _, hT⟩ ↦ hT ?_
@@ -350,9 +363,10 @@ theorem sobolevWaveFrontSet_delta_eq_empty {s : ℝ} (hs : (finrank ℝ E : ℝ)
     Real.rpow_div_two_sq (by positivity : (0 : ℝ) ≤ 1 + ‖η‖ ^ 2),
     show -(-2 * s) / 2 = s by ring]
 
-/-- **The `H^s` wave front set of a point mass.** In dimension `d`, the point mass at `x₀ ∈ Ω`
-has `H^s` wave front set `{x₀} × (E \ {0})` for `s ≥ -d / 2`: its localized Fourier transform has
-constant modulus, and the weight `(1 + ‖η‖ ^ 2) ^ s` is not integrable over any open cone. -/
+/-- *The $`H^s` wave front set of a point mass.* In dimension $`d`, the point mass at
+$`x_0 \in \Omega` has $`H^s` wave front set $`\{x_0\} \times (E \setminus \{0\})` for
+$`s \ge -d / 2`: its localized Fourier transform has constant modulus, and the weight
+$`(1 + \|\eta\|^2)^s` is not integrable over any open cone. -/
 theorem sobolevWaveFrontSet_delta {s : ℝ} (hs : -2 * s ≤ finrank ℝ E) {x₀ : E} (hx₀ : x₀ ∈ Ω) :
     (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).sobolevWaveFrontSet s = {x₀} ×ˢ {0}ᶜ := by
   refine ((sobolevWaveFrontSet_subset_waveFrontSet s _).trans
@@ -379,8 +393,9 @@ open scoped InnerProduct
 
 variable {V : Opens E}
 
-/-- If `T` is microlocally `H^s` at `(e x, (e⁻¹)ᵀ ξ)`, then its pullback along `e` is microlocally
-`H^s` at `(x, ξ)`. Here `e` identifies `V` with `Ω`. -/
+/-- If {lean}`T` is microlocally $`H^s` at $`(e x, (e^{-1})^T \xi)`, then its pullback along
+{lean}`e` is microlocally $`H^s` at $`(x, \xi)`. Here {lean}`e` identifies {lean}`V` with {lean}`Ω`.
+-/
 theorem IsMicrolocallySobolevAt.compCLMOfContinuousLinearEquiv {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) (hOV : MapsTo e.symm Ω V)
     (h : T.IsMicrolocallySobolevAt s (e x) (((e.symm : E →L[ℝ] E)†) ξ)) :
@@ -425,9 +440,9 @@ theorem IsMicrolocallySobolevAt.compCLMOfContinuousLinearEquiv {s : ℝ} {T : �
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hweight η) (norm_nonneg _)
 
-/-- **Microlocal `H^s` regularity under a linear change of coordinates.** When `e` identifies `V`
-with `Ω`, the pullback `e^* T` is microlocally `H^s` at `(x, ξ)` exactly when `T` is microlocally
-`H^s` at `(e x, (e⁻¹)ᵀ ξ)`. -/
+/-- *Microlocal $`H^s` regularity under a linear change of coordinates.* When {lean}`e` identifies
+{lean}`V` with {lean}`Ω`, the pullback $`e^* T` is microlocally $`H^s` at $`(x, \xi)` exactly when
+{lean}`T` is microlocally $`H^s` at $`(e x, (e^{-1})^T \xi)`. -/
 theorem isMicrolocallySobolevAt_compCLMOfContinuousLinearEquiv_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)}
     {x ξ : E} (e : E ≃L[ℝ] E) (hVO : MapsTo e V Ω) (hOV : MapsTo e.symm Ω V) :
     (compCLMOfContinuousLinearEquiv e hVO T).IsMicrolocallySobolevAt s x ξ ↔
@@ -440,11 +455,11 @@ theorem isMicrolocallySobolevAt_compCLMOfContinuousLinearEquiv_iff {s : ℝ} {T 
       ContinuousLinearEquiv.symm_apply_apply] using h
   simpa using h'.compCLMOfContinuousLinearEquiv e.symm hOV (by simpa using hVO)
 
-/-- **The `H^s` wave front set under a linear change of coordinates.** When `e` identifies `V`
-with `Ω`, the `H^s` wave front set of the pullback `e^* T` consists of the `(x, ξ)` with
-`(e x, (e⁻¹)ᵀ ξ)` in the `H^s` wave front set of `T`: positions move by `e⁻¹` and covectors by the
-transpose `eᵀ`, as for the wave front set
-(`Distribution.waveFrontSet_compCLMOfContinuousLinearEquiv`). -/
+/-- *The $`H^s` wave front set under a linear change of coordinates.* When {lean}`e` identifies
+{lean}`V` with {lean}`Ω`, the $`H^s` wave front set of the pullback $`e^* T` consists of the
+$`(x, \xi)` with $`(e x, (e^{-1})^T \xi)` in the $`H^s` wave front set of {lean}`T`: positions move
+by $`e^{-1}` and covectors by the transpose $`e^T`, as for the wave front set
+({name}`Distribution.waveFrontSet_compCLMOfContinuousLinearEquiv`). -/
 theorem sobolevWaveFrontSet_compCLMOfContinuousLinearEquiv (s : ℝ) (e : E ≃L[ℝ] E)
     (hVO : MapsTo e V Ω) (hOV : MapsTo e.symm Ω V) (T : 𝓓'(Ω, ℂ)) :
     (compCLMOfContinuousLinearEquiv e hVO T).sobolevWaveFrontSet s =

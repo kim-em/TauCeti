@@ -7,23 +7,28 @@ module
 
 public import Mathlib.Analysis.Fourier.AddCircle
 public import TauCeti.Analysis.SpecialFunctions.Bessel.I
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fourier coefficients of `e^{κ cos θ}` on the circle
+# The Fourier coefficients of $`e^{\kappa \cos \theta}` on the circle
 
-`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean` evaluates the interval integrals
-`∫_{-π}^{π} e^{κ cos θ} e^{i n θ} dθ = 2π I_{|n|}(κ)`. This file restates them on the circle
-`AddCircle (2 * π)` against its Haar probability measure `AddCircle.haarAddCircle`, with the
-cosine centred at a location `m` on the circle. Integrating against `haarAddCircle` is integrating
-over one period against `dθ / (2π)`, so the factor `2π` disappears and a rotation by `m` contributes
-the phase `e^{i n m}`.
+{module}`TauCeti.Analysis.SpecialFunctions.Bessel.I` evaluates the interval integrals
+$`\int_{-\pi}^{\pi} e^{\kappa \cos \theta} e^{i n \theta} \, d\theta = 2\pi I_{|n|}(\kappa)`. This
+file restates them on the circle $`\operatorname{AddCircle}(2\pi)` against its Haar probability
+measure {name}`AddCircle.haarAddCircle`, with the cosine centred at a location $`m` on the circle.
+Integrating against {name (full := AddCircle.haarAddCircle)}`haarAddCircle` is integrating over one
+period against $`d\theta / (2\pi)`, so the factor $`2\pi` disappears and a rotation by $`m`
+contributes the phase $`e^{i n m}`.
 
 ## Main results
 
-* `Real.integral_exp_mul_cos_sub_mul_fourier` — the Fourier coefficients
-  `∫ e^{κ cos (θ - m)} e^{i n θ} dθ / (2π) = e^{i n m} I_{|n|}(κ)` for integer `n`.
-* `Real.integral_exp_mul_cos_sub` — its order-zero case
-  `∫ e^{κ cos (θ - m)} dθ / (2π) = I₀(κ)`, the von Mises normalizer.
+* {forward}`Real.integral_exp_mul_cos_sub_mul_fourier` — the Fourier coefficients
+  $`\int e^{\kappa \cos (\theta - m)} e^{i n \theta} \, d\theta / (2\pi) = e^{i n m} I_{|n|}(\kappa)`
+  for integer $`n`.
+* {forward}`Real.integral_exp_mul_cos_sub` — its order-zero case
+  $`\int e^{\kappa \cos (\theta - m)} \, d\theta / (2\pi) = I_0(\kappa)`, the von Mises normalizer.
 -/
 
 public section
@@ -35,9 +40,10 @@ namespace Real
 
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- **The Fourier coefficients of `e^{κ cos (θ - m)}` on the circle.** Against the Haar
-probability measure on `AddCircle (2 * π)`, `∫ e^{κ cos (θ - m)} e^{i n θ} dθ / (2π) =
-e^{i n m} I_{|n|}(κ)` for every integer `n`, location `m` and real `κ`. -/
+/-- *The Fourier coefficients of $`e^{\kappa \cos (\theta - m)}` on the circle.* Against the Haar
+probability measure on {lean}`AddCircle (2 * π)`,
+$`\int e^{\kappa \cos (\theta - m)} e^{i n \theta} \, d\theta / (2\pi) = e^{i n m} I_{|n|}(\kappa)`
+for every integer {lean}`n`, location {lean}`m` and real {lean}`κ`. -/
 theorem integral_exp_mul_cos_sub_mul_fourier (m : AddCircle (2 * π)) (κ : ℝ) (n : ℤ) :
     ∫ θ, (exp (κ * cos_periodic.lift (θ - m)) : ℂ) * AddCircle.fourier n θ ∂haarAddCircle =
       AddCircle.fourier n m * besselI n.natAbs κ := by
@@ -59,9 +65,9 @@ theorem integral_exp_mul_cos_sub_mul_fourier (m : AddCircle (2 * π)) (κ : ℝ)
   push_cast
   field_simp
 
-/-- **The circle integral of `I_0`.** Against the Haar probability measure on
-`AddCircle (2 * π)`, `∫ e^{κ cos (θ - m)} dθ / (2π) = I₀(κ)` for every location `m` and
-real `κ`. -/
+/-- *The circle integral of $`I_0`.* Against the Haar probability measure on
+{lean}`AddCircle (2 * π)`, $`\int e^{\kappa \cos (\theta - m)} \, d\theta / (2\pi) = I_0(\kappa)`
+for every location {lean}`m` and real {lean}`κ`. -/
 theorem integral_exp_mul_cos_sub (m : AddCircle (2 * π)) (κ : ℝ) :
     ∫ θ, exp (κ * cos_periodic.lift (θ - m)) ∂haarAddCircle = besselI 0 κ := by
   have h := integral_exp_mul_cos_sub_mul_fourier m κ 0

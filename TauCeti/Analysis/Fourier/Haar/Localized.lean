@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Fourier.Haar.Reciprocal
 public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Localized
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # Removing the even Haar cutoff on a frequency band
 
-On the reference band `(1/2, 1)`, the reciprocal Fourier transform of the even Haar
+On the reference band $`(1/2, 1)`, the reciprocal Fourier transform of the even Haar
 correlation defines a multiplier bounded by nine times the Hilbert multiplier bound.
 The estimate combines the scalar reciprocal and derivative bounds with localization
 by interval projections. It supplies the localized inverse cutoff needed to recover sharp
@@ -20,7 +22,7 @@ frequency bands from Haar convolutions on arbitrary complex Banach fibres.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 
@@ -57,8 +59,8 @@ theorem indicator_inv_fourier_shiftCorrelation_haarStep_smul_eq_intervalProjecti
 variable [CompleteSpace X]
   {p : ℝ≥0∞} {C : ℝ≥0}
 
-/-- The reciprocal even Haar cutoff, restricted to the reference band, costs at most nine
-times the Hilbert multiplier bound. This holds for every complex Banach fibre and `1 ≤ p ≤ ∞`. -/
+/-- The reciprocal even Haar cutoff, restricted to the reference band, costs at most nine times the
+Hilbert multiplier bound. This holds for every complex Banach fibre and $`1 \le p \le \infty`. -/
 theorem FourierMultiplierBound.localized_inv_fourier_shiftCorrelation_haarStep
     (h : FourierMultiplierBound p
       (fun ξ ↦ rieszSymbol (1 : ℝ) ξ • ContinuousLinearMap.id ℂ X) C)
@@ -87,7 +89,7 @@ theorem FourierMultiplierBound.localized_inv_fourier_shiftCorrelation_haarStep
   exact_mod_cast hnum
 
 /-- On the full inverse Fourier core, the sharp reference-band projection is bounded by the
-input with the even Haar cutoff applied. In particular its `Lᵖ` membership follows from that
+input with the even Haar cutoff applied. In particular its $`L^p` membership follows from that
 of the cutoff input, with no spatial integrability assumption on either inverse transform. -/
 theorem FourierMultiplierBound.memLp_and_eLpNorm_intervalProjection_le_shiftCorrelation_haarStep
     (h : FourierMultiplierBound p

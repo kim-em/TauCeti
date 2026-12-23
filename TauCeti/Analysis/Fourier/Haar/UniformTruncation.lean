@@ -8,24 +8,26 @@ module
 public import TauCeti.Analysis.Fourier.Haar.UMDBound
 import TauCeti.Analysis.Convolution.Young
 
+set_option doc.verso true
+
 /-!
 # Uniform bounds for annular Hilbert integrals
 
-The annular integrals of the Hilbert kernel are uniformly bounded on Bochner `Lᵖ` whenever
+The annular integrals of the Hilbert kernel are uniformly bounded on Bochner $`L^p` whenever
 consecutive dyadic Petermichl convolutions are uniformly bounded. The bound is independent
 of both spatial cutoffs. In particular it applies to real Banach spaces with finite upper
 and lower real-sign randomized martingale constants, and to underlying real spaces of
 complex targets.
 
-The annular integral is represented explicitly as `8/π` times the difference between two
+The annular integral is represented explicitly as $`8/\pi` times the difference between two
 dilated cutoff-error convolutions and the logarithmic Petermichl average. This identity
 allows convergence of the averages and errors to be passed to sharp spatial truncations.
-Young's inequality bounds the two errors by `3` times the input norm in total; logarithmic
-averaging bounds the remaining term by `log 2` times the dyadic bound.
+Young's inequality bounds the two errors by $`3` times the input norm in total; logarithmic
+averaging bounds the remaining term by $`\log 2` times the dyadic bound.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1, proof of Theorem 5.1.13.
 -/
 
@@ -40,7 +42,7 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- The annular Hilbert integral is represented by the two dilated error convolutions minus
-the continuous Petermichl average, with the normalization factor `8/π`. -/
+the continuous Petermichl average, with the normalization factor $`8/\pi`. -/
 theorem integral_hilbertKernel_ae_eq_petermichl (hp : p ≠ ∞)
     {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (f : Lp X p (volume : Measure ℝ)) :
     (fun x ↦ ∫ t in {t : ℝ | a ≤ |t| ∧ |t| ≤ b}, (Real.pi * t)⁻¹ • f (x - t)) =ᵐ[volume]
@@ -137,7 +139,7 @@ theorem memLp_and_eLpNorm_integral_hilbertKernel_le_of_petermichl_dyadic_sum_le
     ENNReal.ofReal_le_ofReal hb
 
 /-- On a space with finite one-sided real-sign randomized martingale constants, the
-annular Hilbert integrals have a common `Lᵖ` bound independent of their inner and outer radii. -/
+annular Hilbert integrals have a common $`L^p` bound independent of their inner and outer radii. -/
 theorem memLp_and_eLpNorm_integral_hilbertKernel_le_of_randomBound
     {A B : ℝ≥0} (hA : UMD.RandomBound X false p A) (hB : UMD.RandomBound X true p B)
     (hp : p ≠ ∞) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)

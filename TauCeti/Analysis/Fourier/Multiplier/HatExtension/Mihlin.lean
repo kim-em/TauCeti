@@ -10,12 +10,14 @@ public import TauCeti.Analysis.Fourier.Multiplier.Mihlin
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
+set_option doc.verso true
+
 /-!
 # Mihlin bounds for tensor hat interpolation
 
 The tensor hat interpolant of an operator-valued lattice symbol satisfies an isotropic
 Mihlin bound whenever its weighted mixed inward differences have Rademacher bounds.
-The Mihlin bound is at most `2 ^ n` times the sum of the lattice bounds in dimension `n`.
+The Mihlin bound is at most $`2^n` times the sum of the lattice bounds in dimension $`n`.
 This connects discrete symbol estimates to the Euclidean multiplier class, retaining the
 value at zero.
 
@@ -26,7 +28,7 @@ along each dyadic orbit by phase contraction.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 5.7.11.
 -/
 
@@ -103,7 +105,7 @@ private theorem isMihlinFamily_interp {p : ℝ} (hp : 1 ≤ p)
     rw [smul_comm c, ← smul_assoc, hceq, Complex.coe_smul]
 
 /-- Weighted mixed inward-difference bounds on a lattice symbol give its tensor hat
-interpolant an isotropic Mihlin bound of at most `2 ^ n` times their sum. The lattice
+interpolant an isotropic Mihlin bound of at most $`2^n` times their sum. The lattice
 weights use Euclidean length; the resulting Mihlin bound uses the supremum norm.
 No completeness or UMD hypothesis is required for this symbol estimate. -/
 theorem mihlinBound_interp {p : ℝ} (hp : 1 ≤ p)

@@ -9,17 +9,20 @@ public import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 public import TauCeti.Analysis.Fourier.RieszTransform.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Lp
 import TauCeti.Analysis.Distribution.TestFunction.Schwartz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compositions of two Riesz transforms, in distributions
 
-For `g ∈ L²(E, F)`, the composition of two Riesz transforms solves `Δ (R_v R_w g) = -∂_v ∂_w g` in
-distributions, with no regularity of `g`
-(`TauCeti.integral_laplacian_smul_rieszTransform_rieszTransform`).
+For $`g \in L^2(E, F)`, the composition of two Riesz transforms solves
+$`\Delta (R_v R_w g) = -\partial_v \partial_w g` in distributions, with no regularity of $`g`
+({forward}`TauCeti.integral_laplacian_smul_rieszTransform_rieszTransform`).
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter III,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter III,
   §1.
 -/
 
@@ -34,7 +37,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **`Δ (R_v R_w g) = -∂_v ∂_w g` in distributions**, for every `g ∈ L²(E, F)`. -/
+/-- *$`\Delta (R_v R_w g) = -\partial_v \partial_w g` in distributions*, for every
+$`g \in L^2(E, F)`. -/
 theorem integral_laplacian_smul_rieszTransform_rieszTransform (v w : E)
     (g : Lp F 2 (volume : Measure E)) (φ : 𝓓((⊤ : Opens E), ℝ)) :
     ∫ x, Δ (φ : E → ℝ) x • rieszTransform F v (rieszTransform F w g) x =

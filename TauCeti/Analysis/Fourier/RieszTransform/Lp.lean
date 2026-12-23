@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Fourier.RieszTransform.DimensionLift
 import TauCeti.Analysis.Fourier.RieszTransform.Rotations
 import TauCeti.Analysis.Fourier.Multiplier.Integral
 
+set_option doc.verso true
+
 /-!
 # Sharp Riesz multiplier bounds on Banach-valued Lp
 
@@ -26,7 +28,7 @@ Fourier core and include the endpoint exponents one and infinity.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (the method of rotations and regularized Riesz transforms).
 -/
 

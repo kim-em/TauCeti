@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Fourier.Hardy.BrownHalmos
 public import TauCeti.Analysis.Fourier.Hardy.Hankel.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded analytic multipliers of boundary Hardy space
 
@@ -22,9 +24,9 @@ holomorphic disk functions with boundary symbols.
 
 ## References
 
-* A. Brown and P. R. Halmos, *Algebraic properties of Toeplitz operators*,
+* A. Brown and P. R. Halmos, _Algebraic properties of Toeplitz operators_,
   J. Reine Angew. Math. 213 (1964), 89–102.
-* J. B. Conway, *A Course in Functional Analysis*, second edition, the unilateral shift
+* J. B. Conway, _A Course in Functional Analysis_, second edition, the unilateral shift
   and its analytic multipliers.
 -/
 

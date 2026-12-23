@@ -9,12 +9,14 @@ public import TauCeti.Analysis.Fourier.Multiplier.Extension
 import TauCeti.Analysis.Fourier.TestFunctionDensity
 import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
 # Vanishing of shrinking frequency cutoffs
 
 On a nonzero finite-dimensional real space, uniformly bounded Fourier multiplier
 realizations whose symbols are supported in shrinking neighbourhoods of zero converge
-strongly to zero on Bochner `Lᵖ`, for `1 < p < ∞`. No regularity of the symbols is needed.
+strongly to zero on Bochner $`L^p`, for $`1 < p < \infty`. No regularity of the symbols is needed.
 The inverse Fourier core with frequency data vanishing near zero is dense at these
 exponents, and every such datum is eventually annihilated.
 
@@ -25,7 +27,7 @@ transform of frequency data vanishing near zero has integral zero.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 2.4 and 5.3.
 -/
 
@@ -43,7 +45,7 @@ variable {V X : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 open MeasureTheory.Integrable in
 /-- Inverse Fourier core inputs whose frequency data vanish near zero are dense in
-Bochner `Lᵖ` on a nonzero space when `1 < p < ∞`. -/
+Bochner $`L^p` on a nonzero space when $`1 < p < \infty`. -/
 theorem dense_image_toLp_zero_notMem_tsupport (hp : 1 < p) (hp_top : p ≠ ∞) :
     Dense ((toLp : fourierInvLpDomain V X p → Lp X p (volume : Measure V)) ''
       {a | 0 ∉ tsupport (a : V → X)}) := by

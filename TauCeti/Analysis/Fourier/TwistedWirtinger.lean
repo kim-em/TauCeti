@@ -12,40 +12,46 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Fourier.AbsolutelyContinuous
 import TauCeti.Analysis.Fourier.Wirtinger
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wirtinger's inequality for twisted periodic functions
 
-Let `f : ℝ → ℂ` be absolutely continuous on `[a, b]` with square-integrable almost-everywhere
-derivative, and suppose that its endpoint values differ by a phase,
-`f b = exp (2πiθ) f a` for a real `θ`. Then
+Let $`f : \mathbb{R} \to \mathbb{C}` be absolutely continuous on $`[a, b]` with square-integrable
+almost-everywhere derivative, and suppose that its endpoint values differ by a phase,
+$`f(b) = \exp(2\pi i\theta) f(a)` for a real $`\theta`. Then
 
-`(2π |θ - round θ| / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`
+$`(2\pi |\theta - \operatorname{round}(\theta)| / (b - a))^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`
 
-(`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_exp_mul`). Here `|θ - round θ|` is the
-distance from `θ` to the nearest integer, so the constant is positive exactly when the phase
-`exp (2πiθ)` is not one. For `f t = exp (2πi (θ - round θ) (t - a) / (b - a))` both sides agree.
+({forward}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_exp_mul`). Here
+{forward_lean}`|θ - round θ|` is the distance from $`\theta` to the nearest integer, so the constant
+is positive exactly when the phase $`\exp(2\pi i\theta)` is not one. For
+$`f(t) = \exp(2\pi i (\theta - \operatorname{round}(\theta)) (t - a) / (b - a))` both sides agree.
 
-Such an `f` is a section of the flat line bundle over the circle `ℝ / (b - a) ℤ` with holonomy
-`exp (2πiθ)`, and the inequality says that the covariant derivative of this flat connection is
-bounded below by `2π |θ - round θ| / (b - a)` in `L²`. For `θ = 1 / 2` it is the Poincaré
-inequality for antiperiodic functions, which holds more generally for functions valued in a
-finite-dimensional real inner product space with `f b = -f a`:
+Such an $`f` is a section of the flat line bundle over the circle $`\mathbb{R} / (b - a) \mathbb{Z}`
+with holonomy $`\exp(2\pi i\theta)`, and the inequality says that the covariant derivative of this
+flat connection is bounded below by $`2\pi |\theta - \operatorname{round}(\theta)| / (b - a)` in
+$`L^2`. For $`\theta = 1 / 2` it is the Poincaré inequality for antiperiodic functions, which holds
+more generally for functions valued in a finite-dimensional real inner product space with
+$`f(b) = -f(a)`:
 
-`(π / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`
+$`(\pi / (b - a))^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`
 
-(`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_neg`), by applying the complex
+({forward}`TauCeti.mul_integral_norm_sq_le_integral_norm_sq_of_eq_neg`), by applying the complex
 statement to each coordinate in an orthonormal basis.
 
-The proof multiplies `f` by the phase `exp (-2πiθ (t - a) / (b - a))`, which produces a closed curve
-`g` whose `n`-th Fourier coefficient is multiplied by `2πi (n + θ) / (b - a)` under the twisted
-derivative (`TauCeti.fourierCoeffOn_sub_mul_I_mul`). Parseval's identity
-(`hasSum_sq_fourierCoeffOn`) then compares the two sides frequency by frequency, using
-`|θ - round θ| ≤ |θ + n|` for every integer `n` (`round_le`).
+The proof multiplies $`f` by the phase $`\exp(-2\pi i\theta (t - a) / (b - a))`, which produces a
+closed curve $`g` whose $`n`-th Fourier coefficient is multiplied by
+$`2\pi i (n + \theta) / (b - a)` under the twisted derivative
+({name}`TauCeti.fourierCoeffOn_sub_mul_I_mul`). Parseval's identity
+({name}`AddCircle.hasSum_sq_fourierCoeffOn`) then compares the two sides frequency by frequency,
+using {forward_lean}`|θ - round θ| ≤ |θ + n|` for every integer $`n` ({name}`round_le`).
 
 ## References
 
-* G. H. Hardy, J. E. Littlewood and G. Pólya, *Inequalities*, Cambridge University Press, 1934,
+* G. H. Hardy, J. E. Littlewood and G. Pólya, _Inequalities_, Cambridge University Press, 1934,
   Theorem 258, for the untwisted inequality and its Fourier proof.
 -/
 
@@ -58,12 +64,13 @@ namespace TauCeti
 
 variable {a b : ℝ} {f f' : ℝ → ℂ}
 
-/-- **Untwisting a twisted periodic function.** If `f b = exp (2πiθ) f a`, then
-`g t = exp (-2πiθ (t - a) / (b - a)) f t` is an absolutely continuous closed curve with
-`‖g‖ = ‖f‖`, and the Fourier coefficients of `exp (-2πiθ (t - a) / (b - a)) f'` are those of `g`
-times `2πi (θ + n) / (b - a)`. Parseval's identity for both gives the twisted energy identity: the
-Fourier coefficients `c n` of `g` satisfy `∑ ‖c n‖ ^ 2 = (b - a)⁻¹ ∫ ‖f‖ ^ 2` and
-`∑ (2π (θ + n) / (b - a)) ^ 2 ‖c n‖ ^ 2 = (b - a)⁻¹ ∫ ‖f'‖ ^ 2`. -/
+/-- *Untwisting a twisted periodic function.* If $`f(b) = \exp(2\pi i\theta) f(a)`, then
+$`g(t) = \exp(-2\pi i\theta (t - a) / (b - a)) f(t)` is an absolutely continuous closed curve with
+$`\|g\| = \|f\|`, and the Fourier coefficients of $`\exp(-2\pi i\theta (t - a) / (b - a)) f'` are
+those of $`g` times $`2\pi i (\theta + n) / (b - a)`. Parseval's identity for both gives the twisted
+energy identity: the Fourier coefficients $`c(n)` of $`g` satisfy
+$`\sum \|c(n)\|^2 = (b - a)^{-1} \int \|f\|^2` and
+$`\sum (2\pi (\theta + n) / (b - a))^2 \|c(n)\|^2 = (b - a)^{-1} \int \|f'\|^2`. -/
 private theorem exists_hasSum_sq_and_hasSum_sq_mul (hab : a < b)
     (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t)
@@ -127,10 +134,11 @@ private theorem exists_hasSum_sq_and_hasSum_sq_mul (hab : a < b)
     ring
   · simp [hen]
 
-/-- **Wirtinger's inequality for twisted periodic functions.** If `f` is absolutely continuous on
-`[a, b]` with square-integrable almost-everywhere derivative `f'`, and `f b = exp (2πiθ) f a`, then
-`(2π |θ - round θ| / (b - a)) ^ 2 ∫ₐᵇ ‖f‖ ^ 2 ≤ ∫ₐᵇ ‖f'‖ ^ 2`. The constant is positive exactly
-when `θ` is not an integer. -/
+/-- *Wirtinger's inequality for twisted periodic functions.* If {lean}`f` is absolutely continuous
+on $`[a, b]` with square-integrable almost-everywhere derivative {lean}`f'`, and
+$`f(b) = \exp(2\pi i\theta) f(a)`, then
+$`(2\pi |\theta - \operatorname{round}(\theta)| / (b - a))^2 \int_a^b \|f\|^2 \le \int_a^b \|f'\|^2`.
+The constant is positive exactly when {lean}`θ` is not an integer. -/
 theorem mul_integral_norm_sq_le_integral_norm_sq_of_eq_exp_mul (hab : a < b)
     (hf : AbsolutelyContinuousOnInterval f a b)
     (hff' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (f' t) t)
@@ -158,11 +166,11 @@ section Antiperiodic
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {g g' : ℝ → V}
 
-/-- **The Poincaré inequality for antiperiodic functions.** If `g` is absolutely continuous on
-`[a, b]`, valued in a finite-dimensional real inner product space, with square-integrable
-almost-everywhere derivative `g'`, and `g b = -g a`, then
-`(π / (b - a)) ^ 2 ∫ₐᵇ ‖g‖ ^ 2 ≤ ∫ₐᵇ ‖g'‖ ^ 2`. The constant is sharp: equality holds for
-`g t = cos (π (t - a) / (b - a)) • v`. -/
+/-- *The Poincaré inequality for antiperiodic functions.* If {lean}`g` is absolutely continuous on
+$`[a, b]`, valued in a finite-dimensional real inner product space, with square-integrable
+almost-everywhere derivative {lean}`g'`, and {lean}`g b = -g a`, then
+$`(\pi / (b - a))^2 \int_a^b \|g\|^2 \le \int_a^b \|g'\|^2`. The constant is sharp: equality holds
+for $`g t = \cos (\pi (t - a) / (b - a)) \cdot v`. -/
 theorem mul_integral_norm_sq_le_integral_norm_sq_of_eq_neg (hab : a < b)
     (hg : AbsolutelyContinuousOnInterval g a b)
     (hgg' : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt g (g' t) t)

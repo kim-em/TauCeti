@@ -8,32 +8,39 @@ module
 public import TauCeti.Analysis.Fourier.Multiplier.Norm
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modulation invariance of Fourier multiplier norms
 
-Multiplying an operator-valued symbol by a character `𝐞 ⟪·, c⟫` preserves `IsFourierSymbol`,
-every `FourierMultiplierBound` and the optimal norm `fourierMultiplierNorm`. On the physical
-side the new multiplier is the old one followed by the translation `g ↦ fun x ↦ g (x + c)` (by
-`-c`, as in `fourierInv_fourierChar_smul`), and translations preserve `Lᵖ` seminorms. The
-statements hold for arbitrary complex Banach fibres and every exponent, including when the
-multiplier norm is infinite.
+Multiplying an operator-valued symbol by a character $`\mathbf{e}(\langle \cdot, c\rangle)`
+preserves {name (full := TauCeti.IsFourierSymbol)}`IsFourierSymbol`, every
+{name (full := TauCeti.FourierMultiplierBound)}`FourierMultiplierBound` and the optimal norm
+{name (full := TauCeti.fourierMultiplierNorm)}`fourierMultiplierNorm`. On the physical side the new
+multiplier is the old one followed by the translation $`g \mapsto (x \mapsto g(x + c))` (by $`-c`,
+as in {name (full := TauCeti.fourierInv_fourierChar_smul)}`fourierInv_fourierChar_smul`), and
+translations preserve $`L^p` seminorms. The statements hold for arbitrary complex Banach fibres and
+every exponent, including when the multiplier norm is infinite.
 
-Together with the affine invariance in `TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables`
-this gives invariance of the multiplier norm under modulation, translation and invertible linear
-changes of variables of the symbol.
+Together with the affine invariance in
+{module -checked}`TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables` this gives invariance
+of the multiplier norm under modulation, translation and invertible linear changes of variables of
+the symbol.
 
 ## Main declarations
 
-* `TauCeti.IsFourierSymbol.fourierChar_smul`: a modulated symbol is a symbol.
-* `TauCeti.FourierMultiplierBound.fourierChar_smul`,
-  `TauCeti.fourierMultiplierBound_fourierChar_smul_iff`: modulation preserves the admissible
-  multiplier constants.
-* `TauCeti.fourierMultiplierNorm_fourierChar_smul`: modulation preserves the multiplier norm.
+* {forward}`TauCeti.IsFourierSymbol.fourierChar_smul`: a modulated symbol is a symbol.
+* {forward}`TauCeti.FourierMultiplierBound.fourierChar_smul`,
+  {forward}`TauCeti.fourierMultiplierBound_fourierChar_smul_iff`: modulation preserves the
+  admissible multiplier constants.
+* {forward}`TauCeti.fourierMultiplierNorm_fourierChar_smul`: modulation preserves the multiplier
+  norm.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2–5.3.
 -/
 
@@ -44,8 +51,8 @@ open scoped ENNReal NNReal FourierTransform RealInnerProductSpace
 
 namespace TauCeti
 
-/-- Multiplying a Fourier symbol by the character `𝐞 ⟪·, c⟫` gives a Fourier symbol, for any
-measure on the frequency space. -/
+/-- Multiplying a Fourier symbol by the character $`\mathbf{e}(\langle \cdot, c\rangle)` gives a
+Fourier symbol, for any measure on the frequency space. -/
 theorem IsFourierSymbol.fourierChar_smul {V X Y : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [MeasurableSpace V] [OpensMeasurableSpace V]
     [NormedAddCommGroup X] [NormedSpace ℂ X] [NormedAddCommGroup Y] [NormedSpace ℂ Y]
@@ -63,8 +70,9 @@ variable {V X Y : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y]
   {p : ℝ≥0∞} {m : V → X →L[ℂ] Y} {C : ℝ≥0}
 
-/-- Multiplying the symbol by the character `𝐞 ⟪·, c⟫` preserves a multiplier bound. On the
-physical side this composes the multiplier with the translation `g ↦ fun x ↦ g (x + c)`. -/
+/-- Multiplying the symbol by the character $`\mathbf{e}(\langle \cdot, c\rangle)` preserves a
+multiplier bound. On the physical side this composes the multiplier with the translation
+$`g \mapsto (x \mapsto g(x + c))`. -/
 theorem FourierMultiplierBound.fourierChar_smul (h : FourierMultiplierBound p m C) (c : V) :
     FourierMultiplierBound p (fun ξ ↦ (𝐞 ⟪ξ, c⟫ : ℂ) • m ξ) C := by
   refine fourierMultiplierBound_iff.mpr ⟨h.isFourierSymbol.fourierChar_smul c, fun a ha hap ↦ ?_⟩
@@ -87,8 +95,9 @@ theorem fourierMultiplierBound_fourierChar_smul_iff (c : V) :
   convert h.fourierChar_smul (-c) using 2 with ξ
   simp [smul_smul, ← Circle.coe_mul, ← AddChar.map_add_eq_mul]
 
-/-- **Modulation invariance**: multiplying the symbol by the character `𝐞 ⟪·, c⟫` does not
-change the multiplier norm, whether or not it is finite. -/
+/-- *Modulation invariance*: multiplying the symbol by the character
+$`\mathbf{e}(\langle \cdot, c\rangle)` does not change the multiplier norm, whether or not it is
+finite. -/
 @[simp]
 theorem fourierMultiplierNorm_fourierChar_smul (m : V → X →L[ℂ] Y) (c : V) :
     fourierMultiplierNorm p (fun ξ ↦ (𝐞 ⟪ξ, c⟫ : ℂ) • m ξ) = fourierMultiplierNorm p m := by

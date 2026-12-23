@@ -14,22 +14,24 @@ import TauCeti.MeasureTheory.Integral.Average.Tendsto
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # From dyadic Petermichl convolution bounds to the Hilbert transform
 
 A uniform bound on consecutive sums of dyadic dilates of the Petermichl correlation
-implies a bound for the line Hilbert multiplier on complex Banach-valued `Lᵖ`.
-The constant is `8 * log 2 / π` times the dyadic bound, and hence at most twice that bound.
+implies a bound for the line Hilbert multiplier on complex Banach-valued $`L^p`.
+The constant is $`8 \cdot \log 2 / \pi` times the dyadic bound, and hence at most twice that bound.
 The dyadic estimate is the input supplied by averaging Haar shifts; no martingale or UMD
 estimate is assumed to follow from this analytic argument.
 
 The proof uses logarithmic averaging, the vanishing cutoff errors, and the principal-value
 formula on the full inverse Fourier core. In particular it fixes the sign and normalization
-without requiring a Fourier transform of an arbitrary `Lᵖ` function.
+without requiring a Fourier transform of an arbitrary $`L^p` function.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1, especially Theorem 5.1.13.
 -/
 
@@ -85,7 +87,7 @@ private theorem integrable_petermichl_scale_pair {a b : ℝ} (ha : 0 < a)
 variable [CompleteSpace X]
 
 /-- On locally integrable Banach-valued inputs, integration over a finite positive scale interval
-commutes with convolution by the Petermichl correlation. No global `Lᵖ` or boundedness
+commutes with convolution by the Petermichl correlation. No global $`L^p` or boundedness
 assumption is needed. -/
 theorem integral_inv_smul_convolution_petermichlCorrelation {a b : ℝ}
     (ha : 0 < a) (hab : a ≤ b) {f : ℝ → X} (hf : LocallyIntegrable f) (x : ℝ) :
@@ -147,7 +149,7 @@ private theorem petermichl_annular_correction {a b : ℝ} (ha : 0 < a)
   refine ⟨(hi.smul (Real.pi / 8)).congr heq.symm, ?_⟩
   rw [integral_congr_ae heq, integral_smul, integral_indicator hS]
 
-/-- The logarithmic Petermichl average and `π/8` times the annular Hilbert integral add up
+/-- The logarithmic Petermichl average and $`\pi/8` times the annular Hilbert integral add up
 to the convolution cutoff error. The two spatial cutoff endpoints have measure zero. -/
 theorem integral_inv_smul_convolution_petermichlCorrelation_add_hilbert {a b : ℝ}
     (ha : 0 < a) (hab : a ≤ b) {f : ℝ → X} (hf : LocallyIntegrable f) (x : ℝ) :
@@ -171,8 +173,8 @@ end Real
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]
   {p : ℝ≥0∞}
 
-/-- On the full inverse Fourier core in finite-exponent `Lᵖ`, the continuous Petermichl
-averages converge at every point to `-π/8` times the Hilbert multiplier, with independent
+/-- On the full inverse Fourier core in finite-exponent $`L^p`, the continuous Petermichl
+averages converge at every point to $`-\pi/8` times the Hilbert multiplier, with independent
 scale cutoffs. No UMD assumption is needed for this identification. -/
 theorem tendsto_integral_inv_smul_convolution_petermichlCorrelation_fourierInv
     (hp : 1 ≤ p) (hp_top : p ≠ ∞) {a : ℝ → X} (ha : Integrable a)
@@ -236,7 +238,7 @@ private theorem eLpNorm_hilbert_fourierInv_le_of_petermichl_dyadic_sum_le
         Fact.out hp ha hap x).comp hu
 
 /-- A uniform consecutive dyadic Petermichl convolution bound gives a full-core Hilbert
-multiplier bound with the exact averaging factor `8 * log 2 / π`. This holds for every
+multiplier bound with the exact averaging factor $`8 \cdot \log 2 / \pi`. This holds for every
 finite exponent at least one and arbitrary complex Banach fibres. -/
 theorem fourierMultiplierBound_hilbert_of_petermichl_dyadic_sum_le
     (hp : p ≠ ∞) {C : ℝ≥0}

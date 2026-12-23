@@ -10,65 +10,76 @@ public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 import TauCeti.MeasureTheory.Function.LpSeminorm.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficients of trigonometric series on the torus
 
-On the unit torus `UnitAddTorus d = (ℝ / ℤ)^d` the Fourier coefficients are linear in the function.
-The monomials `mFourier n` are orthonormal, so the Fourier coefficients of the monomial `mFourier n`
-are the Kronecker delta at `n`, those of an absolutely convergent trigonometric series
-`∑' n, mFourier n • c n` with values in a complex Banach space are its coefficients `c`, and those
-of a trigonometric polynomial `∑ n ∈ s, mFourier n • c n` are `c` on `s` and zero elsewhere.
-On `Lᵖ(𝕋ᵈ)`, `1 ≤ p ≤ ∞`, for the product of the Haar probability measures on the circle factors,
-each Fourier coefficient is a continuous linear functional of norm at most one.
+On the unit torus $`\operatorname{UnitAddTorus}(d) = (\mathbb{R} / \mathbb{Z})^d` the Fourier
+coefficients are linear in the function. The monomials $`\operatorname{mFourier}(n)` are
+orthonormal, so the Fourier coefficients of the monomial $`\operatorname{mFourier}(n)` are the
+Kronecker delta at $`n`, those of an absolutely convergent trigonometric series
+$`\sum_{n} \operatorname{mFourier}(n) \cdot c(n)` with values in a complex Banach space are its
+coefficients $`c`, and those of a trigonometric polynomial
+$`\sum_{n \in s} \operatorname{mFourier}(n) \cdot c(n)` are $`c` on $`s` and zero elsewhere. On
+$`L^p(\mathbb{T}^d)`, $`1 \le p \le \infty`, for the product of the Haar probability measures on the
+circle factors, each Fourier coefficient is a continuous linear functional of norm at most one.
 
 ## Main declarations
 
-* `UnitAddTorus.mFourierCoeff_add`, `UnitAddTorus.mFourierCoeff_smul`,
-  `UnitAddTorus.mFourierCoeff_sub` and `UnitAddTorus.mFourierCoeff_zero`: the coefficients are
-  linear in the function.
-* `ContinuousLinearMap.map_mFourierCoeff`: a continuous linear map commutes with taking Fourier
-  coefficients.
-* `ContinuousLinearMap.finsupp_sum_apply_mFourierCoeff`: pairing the Fourier coefficients with
-  finitely many vectors through a continuous bilinear form is integrating against a trigonometric
-  polynomial.
-* `TauCeti.UnitAddTorus.mFourierCoeff_mFourier`: the Fourier coefficients of a monomial.
-* `TauCeti.UnitAddTorus.mFourierCoeff_tsum_mFourier_smul`: the Fourier coefficients of an
+* {forward}`UnitAddTorus.mFourierCoeff_add`, {forward}`UnitAddTorus.mFourierCoeff_smul`,
+  {forward}`UnitAddTorus.mFourierCoeff_sub` and {forward}`UnitAddTorus.mFourierCoeff_zero`: the
+  coefficients are linear in the function.
+* {forward}`ContinuousLinearMap.map_mFourierCoeff`: a continuous linear map commutes with taking
+  Fourier coefficients.
+* {forward}`ContinuousLinearMap.finsupp_sum_apply_mFourierCoeff`: pairing the Fourier coefficients
+  with finitely many vectors through a continuous bilinear form is integrating against a
+  trigonometric polynomial.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_mFourier`: the Fourier coefficients of a monomial.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_tsum_mFourier_smul`: the Fourier coefficients of an
   absolutely convergent trigonometric series, with the scalar form
-  `TauCeti.UnitAddTorus.mFourierCoeff_tsum_smul_mFourier`.
-* `TauCeti.UnitAddTorus.mFourierCoeff_sum_mFourier_smul`: the Fourier coefficients of a
+  {forward}`TauCeti.UnitAddTorus.mFourierCoeff_tsum_smul_mFourier`.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_sum_mFourier_smul`: the Fourier coefficients of a
   trigonometric polynomial, with the scalar forms
-  `TauCeti.UnitAddTorus.mFourierCoeff_sum_mFourier_mul` and
-  `TauCeti.UnitAddTorus.mFourierCoeff_sum_mul_mFourier`.
-* `TauCeti.UnitAddTorus.mFourierCoeff_congr_ae`: the Fourier coefficients only depend on the
-  almost-everywhere class of the function.
-* `TauCeti.UnitAddTorus.isProbabilityMeasure_volume`: the product of the Haar probability measures
-  on the circle factors is a probability measure on the torus.
-* `TauCeti.UnitAddTorus.norm_mFourierCoeff_le_norm`: `‖f̂(n)‖ ≤ ‖f‖` in `Lᵖ(𝕋ᵈ)`, `1 ≤ p ≤ ∞`.
-* `TauCeti.UnitAddTorus.mFourierCoeffCLM`: the `n`-th Fourier coefficient as a continuous linear
-  functional on `Lᵖ(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.mFourierCoeffContinuousMapCLM`: the `n`-th Fourier coefficient as a
-  continuous linear functional of norm at most one on `C(𝕋ᵈ, ℂ)` with the supremum norm.
-* `TauCeti.UnitAddTorus.hasSum_mFourierCoeff_mul`: the Fourier coefficients of the product of a
-  continuous function with summable coefficients and an integrable function are the convolution
+  {forward}`TauCeti.UnitAddTorus.mFourierCoeff_sum_mFourier_mul` and
+  {forward}`TauCeti.UnitAddTorus.mFourierCoeff_sum_mul_mFourier`.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_congr_ae`: the Fourier coefficients only depend on
+  the almost-everywhere class of the function.
+* {forward}`TauCeti.UnitAddTorus.isProbabilityMeasure_volume`: the product of the Haar probability
+  measures on the circle factors is a probability measure on the torus.
+* {forward}`TauCeti.UnitAddTorus.norm_mFourierCoeff_le_norm`: $`\|\hat{f}(n)\| \le \|f\|` in
+  $`L^p(\mathbb{T}^d)`, $`1 \le p \le \infty`.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeffCLM`: the $`n`-th Fourier coefficient as a continuous
+  linear functional on $`L^p(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeffContinuousMapCLM`: the $`n`-th Fourier coefficient as
+  a continuous linear functional of norm at most one on $`C(\mathbb{T}^d, \mathbb{C})` with the
+  supremum norm.
+* {forward}`TauCeti.UnitAddTorus.hasSum_mFourierCoeff_mul`: the Fourier coefficients of the product
+  of a continuous function with summable coefficients and an integrable function are the convolution
   of their coefficients.
-* `TauCeti.UnitAddTorus.coeFn_sum_smul_mFourierLp` and
-  `TauCeti.UnitAddTorus.mFourierCoeff_sum_smul_mFourierLp`: a trigonometric polynomial in
-  `Lᵖ(𝕋ᵈ)` as a function, and its Fourier coefficients.
-* `TauCeti.UnitAddTorus.norm_sum_smul_mFourierLp_add`: multiplying a trigonometric polynomial by
-  a monomial `eₘ` preserves its `Lᵖ` norm.
-* `TauCeti.UnitAddTorus.norm_mFourierLp`: every monomial `eₙ` has norm `1` in `Lᵖ(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.mFourierLp_zero`: the monomial `e₀` is the constant `1` in `Lᵖ(𝕋ᵈ)`.
-* `TauCeti.UnitAddTorus.mFourierCoeff_zero_eq_integral`,
-  `TauCeti.UnitAddTorus.mFourierCoeff_const`: the zeroth coefficient is the integral, and a
+* {forward}`TauCeti.UnitAddTorus.coeFn_sum_smul_mFourierLp` and
+  {forward}`TauCeti.UnitAddTorus.mFourierCoeff_sum_smul_mFourierLp`: a trigonometric polynomial in
+  $`L^p(\mathbb{T}^d)` as a function, and its Fourier coefficients.
+* {forward}`TauCeti.UnitAddTorus.norm_sum_smul_mFourierLp_add`: multiplying a trigonometric
+  polynomial by a monomial $`e_m` preserves its $`L^p` norm.
+* {forward}`TauCeti.UnitAddTorus.norm_mFourierLp`: every monomial $`e_n` has norm $`1` in
+  $`L^p(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.mFourierLp_zero`: the monomial $`e_0` is the constant $`1` in
+  $`L^p(\mathbb{T}^d)`.
+* {forward}`TauCeti.UnitAddTorus.mFourierCoeff_zero_eq_integral`,
+  {forward}`TauCeti.UnitAddTorus.mFourierCoeff_const`: the zeroth coefficient is the integral, and a
   constant function has only its zeroth coefficient.
-* `TauCeti.UnitAddTorus.hasSum_sq_mFourierCoeff_of_memLp`: Parseval's identity for a
-  square-integrable function, and `MeasureTheory.MemLp.eLpNorm_mFourierCoeff_two_eq`, its form
-  `‖f̂‖_{ℓ²(ℤᵈ)} = ‖f‖_{L²}` for the counting measure on `ℤᵈ`.
-* `TauCeti.UnitAddTorus.eNorm_mFourierCoeff_le_eLpNorm_one`,
-  `TauCeti.UnitAddTorus.eLpNorm_mFourierCoeff_top_le`: `‖f̂‖_{ℓ^∞(ℤᵈ)} ≤ ‖f‖_{L¹}`.
-* `TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_top_le`: a trigonometric polynomial is bounded
-  by the `ℓ¹` norm of its coefficients.
+* {forward}`TauCeti.UnitAddTorus.hasSum_sq_mFourierCoeff_of_memLp`: Parseval's identity for a
+  square-integrable function, and {forward}`MeasureTheory.MemLp.eLpNorm_mFourierCoeff_two_eq`, its
+  form $`\|\hat{f}\|_{\mathcal{l}^2(\mathbb{Z}^d)} = \|f\|_{L^2}` for the counting measure on
+  $`\mathbb{Z}^d`.
+* {forward}`TauCeti.UnitAddTorus.eNorm_mFourierCoeff_le_eLpNorm_one`,
+  {forward}`TauCeti.UnitAddTorus.eLpNorm_mFourierCoeff_top_le`:
+  $`\|\hat{f}\|_{\mathcal{l}^{\infty}(\mathbb{Z}^d)} \le \|f\|_{L^1}`.
+* {forward}`TauCeti.UnitAddTorus.eLpNorm_sum_mFourier_smul_top_le`: a trigonometric polynomial is
+  bounded by the $`\mathcal{l}^1` norm of its coefficients.
 -/
 
 public section
@@ -130,9 +141,9 @@ theorem _root_.ContinuousLinearMap.map_mFourierCoeff [CompleteSpace E] {F : Type
   exact (L.integral_comp_comm (hf.bdd_smul 1 (mFourier (-n)).continuous.aestronglyMeasurable
     (Filter.Eventually.of_forall fun z ↦ (norm_mFourier_apply _ z).le))).symm
 
-/-- Pairing the Fourier coefficients of an integrable `f` with finitely many vectors `c n` through a
-continuous bilinear form `B` is integrating `B (f t)` against the trigonometric polynomial
-`∑ₙ e₋ₙ • c n`. -/
+/-- Pairing the Fourier coefficients of an integrable {lean}`f` with finitely many vectors $`c(n)`
+through a continuous bilinear form {lean}`B` is integrating $`B(f(t))` against the trigonometric
+polynomial $`\sum_{n} e_{-n} \cdot c(n)`. -/
 theorem _root_.ContinuousLinearMap.finsupp_sum_apply_mFourierCoeff [CompleteSpace E] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] (B : E →L[ℂ] F →L[ℂ] ℂ) {f : UnitAddTorus d → E}
     (hf : Integrable f) (c : (d → ℤ) →₀ F) :
@@ -158,8 +169,8 @@ namespace TauCeti.UnitAddTorus
 
 variable [CompleteSpace E]
 
-/-- The Fourier coefficients of the monomial `mFourier n` are those of the Kronecker delta at
-`n`. -/
+/-- The Fourier coefficients of the monomial {lean}`mFourier n` are those of the Kronecker delta at
+{lean}`n`. -/
 @[simp]
 theorem mFourierCoeff_mFourier (n m : d → ℤ) :
     mFourierCoeff (mFourier n) m = (Pi.single n 1 : (d → ℤ) → ℂ) m := by
@@ -168,7 +179,7 @@ theorem mFourierCoeff_mFourier (n m : d → ℤ) :
   exact h.symm
 
 /-- The Fourier coefficients of an absolutely convergent trigonometric series
-`∑' n, mFourier n • c n` are its coefficients `c`. -/
+$`\sum_{n} \operatorname{mFourier}(n) \cdot c(n)` are its coefficients {lean}`c`. -/
 theorem mFourierCoeff_tsum_mFourier_smul {c : (d → ℤ) → E} (hc : Summable fun n ↦ ‖c n‖)
     (m : d → ℤ) : mFourierCoeff (fun z ↦ ∑' n, mFourier n z • c n) m = c m := by
   classical
@@ -197,14 +208,15 @@ theorem mFourierCoeff_tsum_mFourier_smul {c : (d → ℤ) → E} (hc : Summable 
         simp
 
 /-- The Fourier coefficients of an absolutely convergent scalar trigonometric series
-`∑' n, c n • mFourier n` are its coefficients `c`. -/
+{lean}`∑' n, c n • mFourier n` are its coefficients {lean}`c`. -/
 theorem mFourierCoeff_tsum_smul_mFourier {c : (d → ℤ) → ℂ} (hc : Summable fun n ↦ ‖c n‖)
     (m : d → ℤ) : mFourierCoeff (fun z ↦ ∑' n, c n • mFourier n z) m = c m := by
   simp_rw [smul_eq_mul, mul_comm (c _)]
   simpa only [smul_eq_mul] using mFourierCoeff_tsum_mFourier_smul hc m
 
-/-- The Fourier coefficients of a trigonometric polynomial `∑ n ∈ s, mFourier n • c n` are its
-coefficients `c` on `s` and zero elsewhere. -/
+/-- The Fourier coefficients of a trigonometric polynomial
+$`\sum_{n \in s} \operatorname{mFourier}(n) \cdot c(n)` are its coefficients {lean}`c` on {lean}`s`
+and zero elsewhere. -/
 @[simp]
 theorem mFourierCoeff_sum_mFourier_smul (s : Finset (d → ℤ)) (c : (d → ℤ) → E) (m : d → ℤ) :
     mFourierCoeff (fun x ↦ ∑ n ∈ s, mFourier n x • c n) m = if m ∈ s then c m else 0 := by
@@ -217,24 +229,27 @@ theorem mFourierCoeff_sum_mFourier_smul (s : Finset (d → ℤ)) (c : (d → ℤ
     exact Finset.sum_congr rfl fun n hn ↦ by simp [hn]
   simpa only [smul_ite, smul_zero, hs] using h
 
-/-- The Fourier coefficients of a scalar trigonometric polynomial `∑ n ∈ s, mFourier n * c n`, the
-`simp` normal form of `mFourierCoeff_sum_mFourier_smul` for `E = ℂ`. -/
+/-- The Fourier coefficients of a scalar trigonometric polynomial
+$`\sum_{n \in s} \operatorname{mFourier}(n) \, c(n)`, the {tactic}`simp` normal form of
+{name}`mFourierCoeff_sum_mFourier_smul` for $`E = \mathbb{C}`. -/
 @[simp]
 theorem mFourierCoeff_sum_mFourier_mul (s : Finset (d → ℤ)) (c : (d → ℤ) → ℂ) (m : d → ℤ) :
     mFourierCoeff (fun x ↦ ∑ n ∈ s, mFourier n x * c n) m = if m ∈ s then c m else 0 := by
   simpa only [smul_eq_mul] using mFourierCoeff_sum_mFourier_smul s c m
 
-/-- The Fourier coefficients of a scalar trigonometric polynomial `∑ n ∈ s, c n * mFourier n` are
-its coefficients `c` on `s` and zero elsewhere. -/
+/-- The Fourier coefficients of a scalar trigonometric polynomial
+$`\sum_{n \in s} c(n) \, \operatorname{mFourier}(n)` are its coefficients {lean}`c` on {lean}`s` and
+zero elsewhere. -/
 @[simp]
 theorem mFourierCoeff_sum_mul_mFourier (s : Finset (d → ℤ)) (c : (d → ℤ) → ℂ) (m : d → ℤ) :
     mFourierCoeff (fun x ↦ ∑ n ∈ s, c n * mFourier n x) m = if m ∈ s then c m else 0 := by
   simp_rw [mul_comm (c _)]
   exact mFourierCoeff_sum_mFourier_mul s c m
 
-/-- **Fourier coefficients of a product.** If `g` is continuous on the torus with summable Fourier
-coefficients and `f` is integrable, the Fourier coefficients of `g f` are the convolution of those
-of `g` and `f`, the series converging absolutely: `(g f)^(n) = ∑ₘ ĝ(m) f̂(n - m)`. -/
+/-- *Fourier coefficients of a product.* If {lean}`g` is continuous on the torus with summable
+Fourier coefficients and {lean}`f` is integrable, the Fourier coefficients of $`g f` are the
+convolution of those of {lean}`g` and {lean}`f`, the series converging absolutely:
+$`(g f)^\wedge(n) = \sum_{m} \hat{g}(m) \hat{f}(n - m)`. -/
 theorem hasSum_mFourierCoeff_mul {g : C(UnitAddTorus d, ℂ)} (hg : Summable (mFourierCoeff g))
     {f : UnitAddTorus d → ℂ} (hf : Integrable f) (n : d → ℤ) :
     HasSum (fun m ↦ mFourierCoeff g m * mFourierCoeff f (n - m))
@@ -267,7 +282,7 @@ theorem hasSum_mFourierCoeff_mul {g : C(UnitAddTorus d, ℂ)} (hg : Summable (mF
       ring
   simpa only [hF_eq, hsum, mFourierCoeff_eq_integral_volume] using hF
 
-/-! ### Fourier coefficients of `Lᵖ` functions -/
+/-! ### Fourier coefficients of $`L^p` functions -/
 
 section Lp
 
@@ -278,15 +293,16 @@ section Lp
 -- `Lᵖ` norms, `1 ≤ p`, below.
 open scoped TauCeti.UnitAddTorus.Haar
 
-/-- The volume of the torus, for the measure given by `instMeasureSpaceUnitAddCircle` on each
+/-- The volume of the torus, for the measure given by {name}`instMeasureSpaceUnitAddCircle` on each
 circle factor, is a probability measure. That volume is by definition the product
-`Measure.pi fun _ ↦ AddCircle.haarAddCircle` of the Haar probability measures, so the instance is
-the one Mathlib provides for that product. -/
+{lean}`(Measure.pi fun _ ↦ AddCircle.haarAddCircle : Measure (UnitAddTorus d))` of the Haar
+probability measures, so the instance is the one Mathlib provides for that product. -/
 theorem isProbabilityMeasure_volume : IsProbabilityMeasure (volume : Measure (UnitAddTorus d)) :=
   inferInstanceAs (IsProbabilityMeasure (Measure.pi fun _ ↦ AddCircle.haarAddCircle))
 
-/-- Every Fourier coefficient of `f ∈ Lᵖ(𝕋ᵈ)`, `1 ≤ p ≤ ∞`, is bounded by the `Lᵖ` norm of `f`: it
-is bounded by the `L¹` norm, and `𝕋ᵈ` has measure one. -/
+/-- Every Fourier coefficient of $`f \in L^p(\mathbb{T}^d)`, $`1 \le p \le \infty`, is bounded by
+the $`L^p` norm of {lean}`f`: it is bounded by the $`L^1` norm, and $`\mathbb{T}^d` has measure one.
+-/
 theorem norm_mFourierCoeff_le_norm {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) (n : d → ℤ) :
     ‖mFourierCoeff f n‖ ≤ ‖f‖ := by
@@ -306,7 +322,8 @@ theorem mFourierCoeff_congr_ae {f g : UnitAddTorus d → E} (h : f =ᵐ[volume] 
     mFourierCoeff f = mFourierCoeff g :=
   funext fun _ ↦ integral_congr_ae <| .smul (.refl _ _) h
 
-/-- The `n`-th Fourier coefficient on `Lᵖ(𝕋ᵈ)`, `1 ≤ p ≤ ∞`, as a continuous linear functional. -/
+/-- The {lean}`n`-th Fourier coefficient on $`L^p(\mathbb{T}^d)`, $`1 \le p \le \infty`, as a
+continuous linear functional. -/
 noncomputable def mFourierCoeffCLM (p : ℝ≥0∞) [Fact (1 ≤ p)] (n : d → ℤ) :
     Lp ℂ p (volume : Measure (UnitAddTorus d)) →L[ℂ] ℂ :=
   LinearMap.mkContinuous
@@ -327,8 +344,8 @@ theorem mFourierCoeffCLM_apply {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) (n : d → ℤ) :
     mFourierCoeffCLM p n f = mFourierCoeff f n := (rfl)
 
-/-- The `n`-th Fourier coefficient of a continuous function on the torus, as a continuous linear
-functional for the supremum norm. -/
+/-- The {lean}`n`-th Fourier coefficient of a continuous function on the torus, as a continuous
+linear functional for the supremum norm. -/
 noncomputable def mFourierCoeffContinuousMapCLM (n : d → ℤ) : C(UnitAddTorus d, ℂ) →L[ℂ] ℂ :=
   (mFourierCoeffCLM ∞ n).comp (ContinuousMap.toLp (E := ℂ) ∞ volume ℂ)
 
@@ -347,10 +364,10 @@ theorem norm_mFourierCoeffContinuousMapCLM_le (n : d → ℤ) :
       one_mul]
     exact (norm_mFourierCoeff_le_norm _ n).trans (ContinuousMap.norm_toLp_top_le volume f)
 
-/-! ### Trigonometric polynomials in `Lᵖ` -/
+/-! ### Trigonometric polynomials in $`L^p` -/
 
-/-- A trigonometric polynomial `∑ n ∈ s, a n • eₙ` in `Lᵖ(𝕋ᵈ)` agrees almost everywhere with the
-function `x ↦ ∑ n ∈ s, a n eₙ(x)`. -/
+/-- A trigonometric polynomial $`\sum_{n \in s} a(n) \cdot e_n` in $`L^p(\mathbb{T}^d)` agrees
+almost everywhere with the function $`x \mapsto \sum_{n \in s} a(n) \, e_n(x)`. -/
 theorem coeFn_sum_smul_mFourierLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (s : Finset (d → ℤ))
     (a : (d → ℤ) → ℂ) :
     (∑ n ∈ s, a n • mFourierLp p n : Lp ℂ p (volume : Measure (UnitAddTorus d))) =ᵐ[volume]
@@ -365,8 +382,8 @@ theorem coeFn_sum_smul_mFourierLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (s : Finset 
   rw [hx, Finset.sum_apply]
   exact Finset.sum_congr rfl hx'
 
-/-- The Fourier coefficients of a trigonometric polynomial `∑ n ∈ s, a n • eₙ` in `Lᵖ(𝕋ᵈ)` are `a`
-on `s` and zero elsewhere. -/
+/-- The Fourier coefficients of a trigonometric polynomial $`\sum_{n \in s} a(n) \cdot e_n` in
+$`L^p(\mathbb{T}^d)` are {lean}`a` on {lean}`s` and zero elsewhere. -/
 theorem mFourierCoeff_sum_smul_mFourierLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (s : Finset (d → ℤ))
     (a : (d → ℤ) → ℂ) (n : d → ℤ) :
     mFourierCoeff (∑ k ∈ s, a k • mFourierLp p k : Lp ℂ p (volume : Measure (UnitAddTorus d))) n =
@@ -374,8 +391,9 @@ theorem mFourierCoeff_sum_smul_mFourierLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (s :
   rw [mFourierCoeff_congr_ae (coeFn_sum_smul_mFourierLp p s a)]
   exact mFourierCoeff_sum_mul_mFourier s a n
 
-/-- **Modulation preserves `Lᵖ` norms.** Multiplying a trigonometric polynomial by the monomial
-`eₘ`, which shifts its frequencies by `m`, does not change its `Lᵖ` norm, since `|eₘ| = 1`. -/
+/-- *Modulation preserves $`L^p` norms.* Multiplying a trigonometric polynomial by the monomial
+$`e_m`, which shifts its frequencies by {lean}`m`, does not change its $`L^p` norm, since
+$`|e_m| = 1`. -/
 theorem norm_sum_smul_mFourierLp_add (p : ℝ≥0∞) [Fact (1 ≤ p)] (s : Finset (d → ℤ))
     (a : (d → ℤ) → ℂ) (m : d → ℤ) :
     ‖(∑ n ∈ s, a n • mFourierLp p (n + m) : Lp ℂ p (volume : Measure (UnitAddTorus d)))‖ =
@@ -393,8 +411,8 @@ theorem norm_sum_smul_mFourierLp_add (p : ℝ≥0∞) [Fact (1 ≤ p)] (s : Fins
   simp only [addRightEmbedding_apply, add_sub_cancel_right, mFourier_add, ← mul_assoc,
     ← Finset.sum_mul, norm_mul, norm_mFourier_apply, mul_one]
 
-/-- Every monomial `eₙ` has norm `1` in `Lᵖ(𝕋ᵈ)`, `1 ≤ p ≤ ∞`: it has modulus `1`, and the torus
-has measure one. -/
+/-- Every monomial $`e_n` has norm $`1` in $`L^p(\mathbb{T}^d)`, $`1 \le p \le \infty`: it has
+modulus $`1`, and the torus has measure one. -/
 @[simp]
 theorem norm_mFourierLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (n : d → ℤ) :
     ‖(mFourierLp p n : Lp ℂ p (volume : Measure (UnitAddTorus d)))‖ = 1 := by
@@ -407,8 +425,8 @@ theorem norm_mFourierLp (p : ℝ≥0∞) [Fact (1 ≤ p)] (n : d → ℤ) :
   rw [Lp.norm_def, h, eLpNorm_const _ (zero_lt_one.trans_le Fact.out).ne' (NeZero.ne _)]
   simp
 
-/-- The monomial `e₀` is the constant function `1`, the indicator of the whole torus, in
-`Lᵖ(𝕋ᵈ)`. -/
+/-- The monomial $`e_0` is the constant function $`1`, the indicator of the whole torus, in
+$`L^p(\mathbb{T}^d)`. -/
 theorem mFourierLp_zero (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     (mFourierLp p 0 : Lp ℂ p (volume : Measure (UnitAddTorus d))) =
       indicatorConstLp p MeasurableSet.univ (measure_ne_top _ _) (1 : ℂ) := by
@@ -428,15 +446,16 @@ theorem mFourierCoeff_zero_eq_integral (f : UnitAddTorus d → E) :
     mFourierCoeff f 0 = ∫ x, f x := by
   simp [mFourierCoeff_eq_integral_volume, mFourier_zero]
 
-/-- The Fourier coefficients of a constant function `c` are `c` at `0` and zero elsewhere. -/
+/-- The Fourier coefficients of a constant function {lean}`c` are {lean}`c` at $`0` and zero
+elsewhere. -/
 @[simp]
 theorem mFourierCoeff_const (c : E) :
     mFourierCoeff (fun _ : UnitAddTorus d ↦ c) = Pi.single 0 c := by
   ext n
   simpa [mFourier_zero, Pi.single_apply] using mFourierCoeff_sum_mFourier_smul {0} (fun _ ↦ c) n
 
-/-- **Parseval for square-integrable functions.** The squared norms of the Fourier coefficients
-of a square-integrable function `f` on the torus sum to `∫ ‖f‖²`. -/
+/-- *Parseval for square-integrable functions.* The squared norms of the Fourier coefficients
+of a square-integrable function {lean}`f` on the torus sum to $`\int \|f\|^2`. -/
 theorem hasSum_sq_mFourierCoeff_of_memLp {f : UnitAddTorus d → ℂ} (hf : MemLp f 2 volume) :
     HasSum (fun n ↦ ‖mFourierCoeff f n‖ ^ 2) (∫ x, ‖f x‖ ^ 2) := by
   rw [volume_eq_pi_haarAddCircle] at hf ⊢
@@ -445,9 +464,9 @@ theorem hasSum_sq_mFourierCoeff_of_memLp {f : UnitAddTorus d → ℂ} (hf : MemL
   convert h using 1
   exact integral_congr_ae (by filter_upwards [hf.coeFn_toLp] with x hx; rw [hx])
 
-/-- **Parseval's identity** for the `L²` seminorms: the Fourier coefficients of a square-integrable
-function on the torus have `‖f̂‖_{ℓ²(ℤᵈ)} = ‖f‖_{L²}`, where `ℓ²(ℤᵈ)` carries the counting
-measure. -/
+/-- *Parseval's identity* for the $`L^2` seminorms: the Fourier coefficients of a square-integrable
+function on the torus have $`\|\hat{f}\|_{\mathcal{l}^2(\mathbb{Z}^d)} = \|f\|_{L^2}`, where
+$`\mathcal{l}^2(\mathbb{Z}^d)` carries the counting measure. -/
 theorem _root_.MeasureTheory.MemLp.eLpNorm_mFourierCoeff_two_eq {f : UnitAddTorus d → ℂ}
     (hf : MemLp f 2 volume) :
     eLpNorm (mFourierCoeff f) 2 Measure.count = eLpNorm f 2 volume := by
@@ -461,7 +480,7 @@ theorem _root_.MeasureTheory.MemLp.eLpNorm_mFourierCoeff_two_eq {f : UnitAddToru
   rfl
 
 omit [CompleteSpace E] in
-/-- Every Fourier coefficient of a function on the torus is bounded by its `L¹` norm. -/
+/-- Every Fourier coefficient of a function on the torus is bounded by its $`L^1` norm. -/
 theorem eNorm_mFourierCoeff_le_eLpNorm_one (f : UnitAddTorus d → E) (n : d → ℤ) :
     ‖mFourierCoeff f n‖ₑ ≤ eLpNorm f 1 volume := by
   by_cases hf : AEStronglyMeasurable f volume
@@ -472,15 +491,16 @@ theorem eNorm_mFourierCoeff_le_eLpNorm_one (f : UnitAddTorus d → E) (n : d →
   · simp [eLpNorm, hf]
 
 omit [CompleteSpace E] in
-/-- **The `ℓ^∞` bound for Fourier coefficients**: `‖f̂‖_{ℓ^∞(ℤᵈ)} ≤ ‖f‖_{L¹}` on the torus. -/
+/-- *The $`\mathcal{l}^{\infty}` bound for Fourier coefficients*:
+$`\|\hat{f}\|_{\mathcal{l}^{\infty}(\mathbb{Z}^d)} \le \|f\|_{L^1}` on the torus. -/
 theorem eLpNorm_mFourierCoeff_top_le (f : UnitAddTorus d → E) :
     eLpNorm (mFourierCoeff f) ∞ Measure.count ≤ eLpNorm f 1 volume := by
   rw [eLpNorm_count_top]
   exact iSup_le (eNorm_mFourierCoeff_le_eLpNorm_one f)
 
 omit [CompleteSpace E] in
-/-- A trigonometric polynomial on the torus is bounded by the `ℓ¹` norm of its coefficients:
-`‖∑_{n ∈ s} c n eₙ‖_{L^∞} ≤ ‖c‖_{ℓ¹(ℤᵈ)}`. -/
+/-- A trigonometric polynomial on the torus is bounded by the $`\mathcal{l}^1` norm of its
+coefficients: $`\|\sum_{n \in s} c n e_n\|_{L^{\infty}} \le \|c\|_{\mathcal{l}^1(\mathbb{Z}^d)}`. -/
 theorem eLpNorm_sum_mFourier_smul_top_le (s : Finset (d → ℤ)) (c : (d → ℤ) → E) :
     eLpNorm (fun x : UnitAddTorus d ↦ ∑ n ∈ s, mFourier n x • c n) ∞ volume ≤
       eLpNorm c 1 Measure.count := by

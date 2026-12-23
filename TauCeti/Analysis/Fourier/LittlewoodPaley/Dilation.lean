@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Analysis.Fourier.LittlewoodPaley
 import TauCeti.Analysis.SpecificLimits.DyadicSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous Littlewood–Paley blocks under dyadic dilations
 
-Let `ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)`, `j ∈ ℤ`, be the homogeneous Littlewood–Paley cutoffs
-built from a bump function `φ` on a finite-dimensional real inner product space `V` of dimension
-`n`, and let `Pⱼ` be the `L²` Fourier multiplier with symbol `ψⱼ`. The normalized dilation
-`D_{2^k} f = 2^{-kn/2} f (2^{-k} ·)` of `L²` (`MeasureTheory.Measure.dilateLp`) shifts the blocks
-by `k`,
+Let $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)`, $`j \in \mathbb{Z}`, be the
+homogeneous Littlewood–Paley cutoffs built from a bump function $`\varphi` on a finite-dimensional
+real inner product space $`V` of dimension $`n`, and let $`P_j` be the $`L^2` Fourier multiplier
+with symbol $`\psi_j`. The normalized dilation $`D_{2^k} f = 2^{-kn/2} f (2^{-k} \cdot)` of $`L^2`
+({name}`MeasureTheory.Measure.dilateLp`) shifts the blocks by $`k`,
 
-`Pⱼ (D_{2^k} f) = D_{2^k} (P_{j+k} f)`
+$`P_j (D_{2^k} f) = D_{2^k} (P_{j+k} f)`
 
-(`ContDiffBump.fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow`), since
-`ψⱼ (2^{-k} ·) = ψ_{j+k}`. So the dyadic `ℓ¹` and `ℓ²` sums `∑ⱼ 2^{js} ‖Pⱼ f‖₂` and
-`(∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2}`, the norms of `\dot B^s_{2,1}` and `\dot H^s`, are multiplied by
-`2^{-ks}` (`ContDiffBump.tsum_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow`,
-`ContDiffBump.tsum_sq_rpow_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow`). These
-are the scaling laws that fix the regularity of homogeneous Strichartz estimates.
+({forward}`ContDiffBump.fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow`), since
+$`\psi_j (2^{-k} \cdot) = \psi_{j+k}`. So the dyadic $`\mathcal{l}^1` and $`\mathcal{l}^2` sums
+$`\sum_j 2^{js} \|P_j f\|_2` and $`(\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2}`, the norms of
+$`\dot B^s_{2,1}` and $`\dot H^s`, are multiplied by $`2^{-ks}`
+({forward}`ContDiffBump.tsum_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow`,
+{forward}`ContDiffBump.tsum_sq_rpow_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow`).
+These are the scaling laws that fix the regularity of homogeneous Strichartz estimates.
 -/
 
 public section
@@ -40,14 +44,14 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] (φ : ContDiffBump (0 : V))
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **The homogeneous blocks under dyadic dilations.** Dilating by `2^k` shifts the homogeneous
-Littlewood–Paley blocks by `k`: for the normalized dilation `D_r f = r ^ (-n/2) • f (r⁻¹ • ·)` of
-`L²(V, F)`,
+/-- *The homogeneous blocks under dyadic dilations.* Dilating by $`2^k` shifts the homogeneous
+Littlewood–Paley blocks by {lean}`k`: for the normalized dilation
+$`D_r f = r^{-n/2} \cdot f (r^{-1} \cdot \cdot)` of $`L^2(V, F)`,
 
-`Pⱼ (D_{2^k} f) = D_{2^k} (P_{j+k} f)`,
+$`P_j (D_{2^k} f) = D_{2^k} (P_{j+k} f)`,
 
-since `ψⱼ (2^{-k} ·) = ψ_{j+k}`. Each symbol enters as any element of `L^∞` almost everywhere equal
-to `ψⱼ`. -/
+since $`\psi_j (2^{-k} \cdot) = \psi_{j+k}`. Each symbol enters as any element of $`L^{\infty}`
+almost everywhere equal to $`\psi_j`. -/
 theorem fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) (j k : ℤ)
@@ -62,8 +66,8 @@ theorem fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow
     rw [h₁, h₂, φ.littlewoodPaley_two_zpow_inv_smul]
   rw [Lp.fourierMultiplierCLM_dilateLp, hsym]
 
-/-- Each weighted block `2^{js} ‖Pⱼ (D_{2^k} f)‖₂` is `2^{-ks}` times the weighted block
-`2^{(j+k)s} ‖P_{j+k} f‖₂`. -/
+/-- Each weighted block $`2^{js} \|P_j (D_{2^k} f)\|_2` is $`2^{-ks}` times the weighted block
+$`2^{(j+k)s} \|P_{j+k} f\|_2`. -/
 private theorem ofReal_mul_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) (s : ℝ) (j k : ℤ)
@@ -78,14 +82,14 @@ private theorem ofReal_mul_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_t
     ← ENNReal.ofReal_mul (by positivity), Real.rpow_neg (by positivity),
     inv_mul_cancel₀ (by positivity), ENNReal.ofReal_one, one_mul]
 
-/-- **The dyadic `ℓ¹` sums under dyadic dilations.** For the normalized dilation `D_{2^k}` of
-`L²(V, F)` and every `s ∈ ℝ`,
+/-- *The dyadic $`\mathcal{l}^1` sums under dyadic dilations.* For the normalized dilation
+$`D_{2^k}` of $`L^2(V, F)` and every $`s \in \mathbb{R}`,
 
-`∑ⱼ 2^{js} ‖Pⱼ (D_{2^k} f)‖₂ = 2^{-ks} ∑ⱼ 2^{js} ‖Pⱼ f‖₂`,
+$`\sum_j 2^{js} \|P_j (D_{2^k} f)\|_2 = 2^{-ks} \sum_j 2^{js} \|P_j f\|_2`,
 
-so the norm of the homogeneous Besov space `\dot B^s_{2,1}`, written through the blocks, is
-homogeneous of degree `-s` under these dilations. Each symbol enters as any element of `L^∞` almost
-everywhere equal to `ψⱼ`. -/
+so the norm of the homogeneous Besov space $`\dot B^s_{2,1}`, written through the blocks, is
+homogeneous of degree $`-s` under these dilations. Each symbol enters as any element of
+$`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem tsum_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) (s : ℝ) (k : ℤ)
@@ -99,14 +103,14 @@ theorem tsum_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow
   exact congrArg _ ((Equiv.addRight k).tsum_eq fun j ↦
     ENNReal.ofReal (((2 : ℝ) ^ j) ^ s) * ‖Lp.fourierMultiplierCLM F (m j) f‖ₑ)
 
-/-- **The dyadic `ℓ²` sums under dyadic dilations.** For the normalized dilation `D_{2^k}` of
-`L²(V, F)` and every `s ∈ ℝ`,
+/-- *The dyadic $`\mathcal{l}^2` sums under dyadic dilations.* For the normalized dilation
+$`D_{2^k}` of $`L^2(V, F)` and every $`s \in \mathbb{R}`,
 
-`(∑ⱼ 2^{2js} ‖Pⱼ (D_{2^k} f)‖₂²)^{1/2} = 2^{-ks} (∑ⱼ 2^{2js} ‖Pⱼ f‖₂²)^{1/2}`,
+$`(\sum_j 2^{2js} \|P_j (D_{2^k} f)\|_2^2)^{1/2} = 2^{-ks} (\sum_j 2^{2js} \|P_j f\|_2^2)^{1/2}`,
 
-so the norm of the homogeneous Sobolev space `\dot H^s`, in its Littlewood–Paley form, is
-homogeneous of degree `-s` under these dilations. Each symbol enters as any element of `L^∞` almost
-everywhere equal to `ψⱼ`. -/
+so the norm of the homogeneous Sobolev space $`\dot H^s`, in its Littlewood–Paley form, is
+homogeneous of degree $`-s` under these dilations. Each symbol enters as any element of
+$`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem tsum_sq_rpow_enorm_fourierMultiplierCLM_littlewoodPaley_dilateLp_two_zpow
     {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) (s : ℝ) (k : ℤ)

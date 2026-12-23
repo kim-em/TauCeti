@@ -11,77 +11,86 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection of the Sobolev wave front set and the local Sobolev order
 
-Let `T` be a complex distribution on an open subset `Ω` of a finite-dimensional real inner product
-space `E`. The localized Fourier transform `η ↦ T (φ e_η)` of `Distribution.localFourier` is the
-Fourier transform of the compactly supported distribution `φ T`, so `T` is `H^s` near a point `x`
-when some cutoff `φ` with `φ x ≠ 0` makes `η ↦ ⟨η⟩ ^ s T (φ e_η)` square integrable on all of `E`,
-where `⟨η⟩ ^ s = (1 + ‖η‖ ^ 2) ^ (s / 2)` (`Distribution.IsLocallySobolevAt`). The points of `Ω`
-near which `T` is not `H^s` form the **`H^s` singular support**
-`Distribution.sobolevSingularSupport s T`, a relatively closed subset of `Ω`.
+Let $`T` be a complex distribution on an open subset $`\Omega` of a finite-dimensional real inner
+product space $`E`. The localized Fourier transform $`\eta \mapsto T(\varphi e_\eta)` of
+{name}`Distribution.localFourier` is the Fourier transform of the compactly supported distribution
+$`\varphi T`, so $`T` is $`H^s` near a point $`x` when some cutoff $`\varphi` with
+$`\varphi x \ne 0` makes $`\eta \mapsto \langle\eta\rangle^s T(\varphi e_\eta)` square integrable on
+all of $`E`, where $`\langle\eta\rangle^s = (1 + \|\eta\|^2)^{s / 2}`
+({forward}`Distribution.IsLocallySobolevAt`). The points of $`\Omega` near which $`T` is not $`H^s`
+form the *$`H^s` singular support* {forward}`Distribution.sobolevSingularSupport` of $`s` and $`T`,
+a relatively closed subset of $`\Omega`.
 
-This file proves the `H^s` counterparts of two basic facts about the wave front set.
+This file proves the $`H^s` counterparts of two basic facts about the wave front set.
 
-* **The projection of the `H^s` wave front set is the `H^s` singular support**
-  (`Distribution.fst_image_sobolevWaveFrontSet`): `T` is `H^s` near `x` exactly when it is
-  microlocally `H^s` at `x` in every direction. As for the wave front set
-  (`Distribution.fst_image_waveFrontSet`), finitely many of the cones on which the localized
+* *The projection of the $`H^s` wave front set is the $`H^s` singular support*
+  ({forward}`Distribution.fst_image_sobolevWaveFrontSet`): $`T` is $`H^s` near $`x` exactly when it
+  is microlocally $`H^s` at $`x` in every direction. As for the wave front set
+  ({name}`Distribution.fst_image_waveFrontSet`), finitely many of the cones on which the localized
   Fourier transforms are square integrable cover the unit sphere of directions
-  (`Distribution.exists_nhds_forall_memLp_of_forall_isMicrolocallySobolevAt`). No Fourier
-  inversion is needed here, since square integrability on all of `E` is already the definition of
-  being `H^s` near `x`.
-* **Every distribution has a finite Sobolev order locally**
-  (`Distribution.exists_forall_isLocallySobolevAt`): for every compact `K ⊆ Ω` there is an order
-  `s` such that `T` is `H^s` near every point of `K`. Indeed, for every cutoff `φ` the localized
-  Fourier transform `η ↦ T (φ e_η)` grows at most polynomially
-  (`Distribution.exists_norm_localFourier_le`), so a sufficiently negative weight makes it square
-  integrable (`Distribution.exists_memLp_one_add_norm_sq_rpow_smul_localFourier`); we apply this to
-  a cutoff equal to one near `K`. This is the local finite
-  negative order on which the distributional form of elliptic regularity rests: an estimate on the
-  Sobolev scale applies to every distribution near every compact set.
+  ({forward}`Distribution.exists_nhds_forall_memLp_of_forall_isMicrolocallySobolevAt`). No Fourier
+  inversion is needed here, since square integrability on all of $`E` is already the definition of
+  being $`H^s` near $`x`.
+* *Every distribution has a finite Sobolev order locally*
+  ({forward}`Distribution.exists_forall_isLocallySobolevAt`): for every compact
+  $`K \subseteq \Omega` there is an order $`s` such that $`T` is $`H^s` near every point of $`K`.
+  Indeed, for every cutoff $`\varphi` the localized Fourier transform
+  $`\eta \mapsto T(\varphi e_\eta)` grows at most polynomially
+  ({name}`Distribution.exists_norm_localFourier_le`), so a sufficiently negative weight makes it
+  square integrable ({forward}`Distribution.exists_memLp_one_add_norm_sq_rpow_smul_localFourier`);
+  we apply this to a cutoff equal to one near $`K`. This is the local finite negative order on which
+  the distributional form of elliptic regularity rests: an estimate on the Sobolev scale applies to
+  every distribution near every compact set.
 
-The point mass in dimension `d > 0` has `H^s` singular support `{x₀}` for `s ≥ -d / 2` and is
-`H^s` everywhere for `s < -d / 2` (`Distribution.sobolevSingularSupport_delta`,
-`Distribution.sobolevSingularSupport_delta_eq_empty`).
+The point mass in dimension $`d > 0` has $`H^s` singular support $`\{x_0\}` for $`s \ge -d / 2` and
+is $`H^s` everywhere for $`s < -d / 2` ({forward}`Distribution.sobolevSingularSupport_delta`,
+{forward}`Distribution.sobolevSingularSupport_delta_eq_empty`).
 
 ## Main declarations
 
-* `Distribution.IsLocallySobolevAt s T x`: `T` is `H^s` near `x`.
-* `Distribution.sobolevSingularSupport s T`: the `H^s` singular support.
+* {forward}`Distribution.IsLocallySobolevAt` of $`s`, $`T` and $`x`: $`T` is $`H^s` near $`x`.
+* {forward}`Distribution.sobolevSingularSupport` of $`s` and $`T`: the $`H^s` singular support.
 
 ## Main results
 
-* `Distribution.isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt`: `T` is `H^s` near a point
-  `x ∈ Ω` exactly when it is microlocally `H^s` at `x` in every nonzero direction.
-* `Distribution.isMicrolocallySobolevAt_zero_covector_iff`: at the zero covector, being
-  microlocally `H^s` is being `H^s` near the point.
-* `Distribution.fst_image_sobolevWaveFrontSet`: the projection of the `H^s` wave front set is the
-  `H^s` singular support.
-* `Distribution.isMicrolocallySobolevAt_iff_of_isVanishingOn_sub`,
-  `Distribution.mem_sobolevWaveFrontSet_iff_of_isVanishingOn_sub`: microlocal `H^s` regularity
-  at `x` only depends on the distribution near `x`.
-* `Distribution.isOpen_diff_sobolevSingularSupport`, `Distribution.sobolevSingularSupport_mono`,
-  `Distribution.sobolevSingularSupport_subset_singularSupport`: the `H^s` singular support is
-  closed in `Ω`, grows with `s`, and lies in the singular support.
-* `Distribution.IsLocallySobolevAt.add`, `Distribution.IsLocallySobolevAt.sum`,
-  `Distribution.IsLocallySobolevAt.smulLeftCLM`, `Distribution.isLocallySobolevAt_restrictCLM_iff`:
-  being `H^s` near a point is preserved by sums, finite sums, smooth multiples and restriction.
-* `Distribution.sobolevSingularSupport_restrictCLM`,
-  `Distribution.sobolevSingularSupport_add_subset`,
-  `Distribution.sobolevSingularSupport_smulLeftCLM_subset`: restriction, sums and smooth multiples.
-* `Distribution.exists_memLp_one_add_norm_sq_rpow_smul_localFourier`,
-  `Distribution.exists_forall_isLocallySobolevAt`,
-  `Distribution.exists_disjoint_sobolevSingularSupport`: the local finite Sobolev order.
+* {forward}`Distribution.isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt`: $`T` is $`H^s` near
+  a point $`x \in \Omega` exactly when it is microlocally $`H^s` at $`x` in every nonzero direction.
+* {forward}`Distribution.isMicrolocallySobolevAt_zero_covector_iff`: at the zero covector, being
+  microlocally $`H^s` is being $`H^s` near the point.
+* {forward}`Distribution.fst_image_sobolevWaveFrontSet`: the projection of the $`H^s` wave front set
+  is the $`H^s` singular support.
+* {forward}`Distribution.isMicrolocallySobolevAt_iff_of_isVanishingOn_sub`,
+  {forward}`Distribution.mem_sobolevWaveFrontSet_iff_of_isVanishingOn_sub`: microlocal $`H^s`
+  regularity at $`x` only depends on the distribution near $`x`.
+* {forward}`Distribution.isOpen_diff_sobolevSingularSupport`,
+  {forward}`Distribution.sobolevSingularSupport_mono`,
+  {forward}`Distribution.sobolevSingularSupport_subset_singularSupport`: the $`H^s` singular support
+  is closed in $`\Omega`, grows with $`s`, and lies in the singular support.
+* {forward}`Distribution.IsLocallySobolevAt.add`, {forward}`Distribution.IsLocallySobolevAt.sum`,
+  {forward}`Distribution.IsLocallySobolevAt.smulLeftCLM`,
+  {forward}`Distribution.isLocallySobolevAt_restrictCLM_iff`: being $`H^s` near a point is preserved
+  by sums, finite sums, smooth multiples and restriction.
+* {forward}`Distribution.sobolevSingularSupport_restrictCLM`,
+  {forward}`Distribution.sobolevSingularSupport_add_subset`,
+  {forward}`Distribution.sobolevSingularSupport_smulLeftCLM_subset`: restriction, sums and smooth
+  multiples.
+* {forward}`Distribution.exists_memLp_one_add_norm_sq_rpow_smul_localFourier`,
+  {forward}`Distribution.exists_forall_isLocallySobolevAt`,
+  {forward}`Distribution.exists_disjoint_sobolevSingularSupport`: the local finite Sobolev order.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, Proposition 8.1.3 (the projection of the wave front set, whose `H^s` analogue
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
+  Springer, 1990, Proposition 8.1.3 (the projection of the wave front set, whose $`H^s` analogue
   is proved here) and Theorem 7.3.1 (the Paley–Wiener–Schwartz bound behind the local finite
   order).
 -/
@@ -98,36 +107,37 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E}
 
-/-! ### Being `H^s` near a point -/
+/-! ### Being $`H^s` near a point -/
 
-/-- A complex distribution `T` is **`H^s` near `x`** if some complex test function `φ` with
-`φ x ≠ 0` makes the weighted localized Fourier transform
-`η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) localFourier T φ η` square integrable on all of `E`: the Fourier
-description of `φ T ∈ H^s`. -/
+/-- A complex distribution {lean}`T` is *$`H^s` near {lean}`x`* if some complex test function
+$`\varphi` with $`\varphi x \ne 0` makes the weighted localized Fourier transform
+$`\eta \mapsto (1 + \|\eta\|^2)^{s / 2} \operatorname{localFourier}(T, \varphi, \eta)` square
+integrable on all of {lean}`E`: the Fourier description of $`\varphi T \in H^s`. -/
 def IsLocallySobolevAt (s : ℝ) (T : 𝓓'(Ω, ℂ)) (x : E) : Prop :=
   ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧
     MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 volume
 
-/-- Unfolds `IsLocallySobolevAt` into its cutoff and integrability witnesses. -/
+/-- Unfolds {name}`IsLocallySobolevAt` into its cutoff and integrability witnesses. -/
 theorem isLocallySobolevAt_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} :
     T.IsLocallySobolevAt s x ↔ ∃ φ : 𝓓(Ω, ℂ), φ x ≠ 0 ∧
       MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 volume :=
   Iff.rfl
 
-/-- A distribution can only be `H^s` near points of its domain. -/
+/-- A distribution can only be $`H^s` near points of its domain. -/
 theorem IsLocallySobolevAt.mem {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} (h : T.IsLocallySobolevAt s x) :
     x ∈ Ω := by
   obtain ⟨φ, hφ, -⟩ := h
   exact φ.tsupport_subset (subset_tsupport _ hφ)
 
-/-- A distribution that is `H^s` near `x` is microlocally `H^s` at `x` in every direction. -/
+/-- A distribution that is $`H^s` near {lean}`x` is microlocally $`H^s` at {lean}`x` in every
+direction. -/
 theorem IsLocallySobolevAt.isMicrolocallySobolevAt {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : T.IsLocallySobolevAt s x) (ξ : E) : T.IsMicrolocallySobolevAt s x ξ := by
   obtain ⟨φ, hφ, hL⟩ := h
   exact isMicrolocallySobolevAt_of_memLp hφ hL ξ
 
-/-- At the zero covector, being microlocally `H^s` is being `H^s` near the point: an open cone
-containing `0` is all of `E`. -/
+/-- At the zero covector, being microlocally $`H^s` is being $`H^s` near the point: an open cone
+containing $`0` is all of {lean}`E`. -/
 theorem isMicrolocallySobolevAt_zero_covector_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} :
     T.IsMicrolocallySobolevAt s x 0 ↔ T.IsLocallySobolevAt s x := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.isMicrolocallySobolevAt 0⟩
@@ -142,16 +152,17 @@ theorem isMicrolocallySobolevAt_zero_covector_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)}
     simpa [smul_smul, (mem_Ioi.1 ht).ne'] using hcone t⁻¹ (inv_pos.2 ht) _ htΓ
   exact ⟨φ, hφ, by simpa [hΓu] using hL⟩
 
-/-- The set of points near which a distribution is `H^s` is open. -/
+/-- The set of points near which a distribution is $`H^s` is open. -/
 theorem isOpen_setOf_isLocallySobolevAt (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     IsOpen {x : E | T.IsLocallySobolevAt s x} := by
   refine isOpen_iff_mem_nhds.2 fun x ⟨φ, hφ, hL⟩ ↦ ?_
   filter_upwards [(isOpen_ne_fun φ.continuous continuous_const).mem_nhds hφ] with y hy
   exact ⟨φ, hy, hL⟩
 
-/-- **Compactness of the sphere of directions.** If `T` is microlocally `H^s` at `(x, ξ)` for every
-`ξ ≠ 0`, then there is a neighbourhood `U` of `x` such that for every cutoff `ψ` supported in `U`
-the weighted localized Fourier transform of `T` is square integrable on all of `E`. -/
+/-- *Compactness of the sphere of directions.* If {lean}`T` is microlocally $`H^s` at $`(x, \xi)`
+for every $`\xi \ne 0`, then there is a neighbourhood $`U` of {lean}`x` such that for every cutoff
+$`\psi` supported in $`U` the weighted localized Fourier transform of {lean}`T` is square integrable
+on all of {lean}`E`. -/
 theorem exists_nhds_forall_memLp_of_forall_isMicrolocallySobolevAt {s : ℝ} {T : 𝓓'(Ω, ℂ)}
     {x : E} (h : ∀ ξ, ξ ≠ 0 → T.IsMicrolocallySobolevAt s x ξ) :
     ∃ U ∈ 𝓝 x, ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U →
@@ -178,8 +189,8 @@ theorem exists_nhds_forall_memLp_of_forall_isMicrolocallySobolevAt {s : ℝ} {T 
     exact (memLp_dirac eNorm_lt_top).smul_measure measure_singleton_lt_top.ne
   · exact hL ξ ψ (hψ.trans (biInter_subset_of_mem hξ))
 
-/-- A complex distribution is `H^s` near a point `x ∈ Ω` exactly when it is microlocally `H^s` at
-`x` in every nonzero direction. -/
+/-- A complex distribution is $`H^s` near a point $`x \in \Omega` exactly when it is microlocally
+$`H^s` at {lean}`x` in every nonzero direction. -/
 theorem isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (hx : x ∈ Ω) :
     T.IsLocallySobolevAt s x ↔ ∀ ξ, ξ ≠ 0 → T.IsMicrolocallySobolevAt s x ξ := by
@@ -188,14 +199,15 @@ theorem isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt {s : ℝ} {T : �
   obtain ⟨ψ, hψ, hψx⟩ := exists_tsupport_subset_apply_eq (n := ⊤) hU hx (1 : ℂ)
   exact ⟨ψ, by simp [hψx], hL ψ hψ⟩
 
-/-- Being `H^s` near `x` implies being `H^t` near `x` for every `t ≤ s`. -/
+/-- Being $`H^s` near {lean}`x` implies being $`H^t` near {lean}`x` for every $`t \le s`. -/
 theorem IsLocallySobolevAt.mono {s t : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : T.IsLocallySobolevAt s x) (hts : t ≤ s) : T.IsLocallySobolevAt t x :=
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt h.mem).2 fun ξ _ ↦
     (h.isMicrolocallySobolevAt ξ).mono hts
 
-/-- **Cutoff independence.** If `T` is `H^s` near `x`, then some neighbourhood `U` of `x` makes the
-weighted localized Fourier transform of `T` square integrable for every cutoff supported in `U`. -/
+/-- *Cutoff independence.* If {lean}`T` is $`H^s` near {lean}`x`, then some neighbourhood $`U` of
+{lean}`x` makes the weighted localized Fourier transform of {lean}`T` square integrable for every
+cutoff supported in $`U`. -/
 theorem IsLocallySobolevAt.exists_nhds {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : T.IsLocallySobolevAt s x) :
     ∃ U ∈ 𝓝 x, ∀ ψ : 𝓓(Ω, ℂ), tsupport ψ ⊆ U →
@@ -203,7 +215,7 @@ theorem IsLocallySobolevAt.exists_nhds {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
   exists_nhds_forall_memLp_of_forall_isMicrolocallySobolevAt fun ξ _ ↦
     h.isMicrolocallySobolevAt ξ
 
-/-- The zero distribution is `H^s` near every point of its domain. -/
+/-- The zero distribution is $`H^s` near every point of its domain. -/
 @[simp]
 theorem isLocallySobolevAt_zero_iff {s : ℝ} {x : E} :
     (0 : 𝓓'(Ω, ℂ)).IsLocallySobolevAt s x ↔ x ∈ Ω := by
@@ -212,45 +224,45 @@ theorem isLocallySobolevAt_zero_iff {s : ℝ} {x : E} :
   by_contra h
   simpa using mem_sobolevWaveFrontSet_iff.2 ⟨hx, hξ, h⟩
 
-/-- A scalar multiple of a distribution `H^s` near `x` is `H^s` near `x`. -/
+/-- A scalar multiple of a distribution $`H^s` near {lean}`x` is $`H^s` near {lean}`x`. -/
 theorem IsLocallySobolevAt.smul {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : T.IsLocallySobolevAt s x) (c : ℂ) : (c • T).IsLocallySobolevAt s x :=
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt h.mem).2 fun ξ _ ↦
     (h.isMicrolocallySobolevAt ξ).smul c
 
-/-- A nonzero scalar multiple of `T` is `H^s` near `x` exactly when `T` is. -/
+/-- A nonzero scalar multiple of {lean}`T` is $`H^s` near {lean}`x` exactly when {lean}`T` is. -/
 theorem isLocallySobolevAt_smul_iff {s : ℝ} {c : ℂ} (hc : c ≠ 0) {T : 𝓓'(Ω, ℂ)} {x : E} :
     (c • T).IsLocallySobolevAt s x ↔ T.IsLocallySobolevAt s x :=
   ⟨fun h ↦ by simpa [smul_smul, inv_mul_cancel₀ hc] using h.smul c⁻¹, fun h ↦ h.smul c⟩
 
-/-- The negative of `T` is `H^s` near `x` exactly when `T` is. -/
+/-- The negative of {lean}`T` is $`H^s` near {lean}`x` exactly when {lean}`T` is. -/
 @[simp]
 theorem isLocallySobolevAt_neg_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} :
     (-T).IsLocallySobolevAt s x ↔ T.IsLocallySobolevAt s x := by
   rw [← neg_one_smul ℂ T, isLocallySobolevAt_smul_iff (neg_ne_zero.2 one_ne_zero)]
 
-/-- The sum of two distributions `H^s` near `x` is `H^s` near `x`. -/
+/-- The sum of two distributions $`H^s` near {lean}`x` is $`H^s` near {lean}`x`. -/
 theorem IsLocallySobolevAt.add {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {x : E}
     (hS : S.IsLocallySobolevAt s x) (hT : T.IsLocallySobolevAt s x) :
     (S + T).IsLocallySobolevAt s x :=
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt hS.mem).2 fun ξ _ ↦
     (hS.isMicrolocallySobolevAt ξ).add (hT.isMicrolocallySobolevAt ξ)
 
-/-- The difference of two distributions `H^s` near `x` is `H^s` near `x`. -/
+/-- The difference of two distributions $`H^s` near {lean}`x` is $`H^s` near {lean}`x`. -/
 theorem IsLocallySobolevAt.sub {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {x : E}
     (hS : S.IsLocallySobolevAt s x) (hT : T.IsLocallySobolevAt s x) :
     (S - T).IsLocallySobolevAt s x := by
   rw [sub_eq_add_neg]
   exact hS.add (isLocallySobolevAt_neg_iff.2 hT)
 
-/-- A finite sum of distributions `H^s` near a point `x ∈ Ω` is `H^s` near `x`. -/
+/-- A finite sum of distributions $`H^s` near a point $`x \in \Omega` is $`H^s` near {lean}`x`. -/
 theorem IsLocallySobolevAt.sum {s : ℝ} {ι : Type*} {t : Finset ι} {T : ι → 𝓓'(Ω, ℂ)} {x : E}
     (hx : x ∈ Ω) (h : ∀ i ∈ t, (T i).IsLocallySobolevAt s x) :
     (∑ i ∈ t, T i).IsLocallySobolevAt s x :=
   Finset.sum_induction _ (fun S : 𝓓'(Ω, ℂ) ↦ S.IsLocallySobolevAt s x) (fun _ _ ↦ .add)
     (isLocallySobolevAt_zero_iff.2 hx) h
 
-/-- The complex conjugate of `T` is `H^s` near `x` exactly when `T` is. -/
+/-- The complex conjugate of {lean}`T` is $`H^s` near {lean}`x` exactly when {lean}`T` is. -/
 @[simp]
 theorem isLocallySobolevAt_conj_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} :
     (mapCLM conjCLE.toContinuousLinearMap T).IsLocallySobolevAt s x ↔
@@ -262,7 +274,7 @@ theorem isLocallySobolevAt_conj_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} :
       fun h ξ hξ ↦ h (-ξ) (neg_ne_zero.2 hξ)⟩
   · exact iff_of_false (fun h ↦ hx h.mem) fun h ↦ hx h.mem
 
-/-- The real part of a distribution `H^s` near `x` is `H^s` near `x`. -/
+/-- The real part of a distribution $`H^s` near {lean}`x` is $`H^s` near {lean}`x`. -/
 theorem IsLocallySobolevAt.re {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : T.IsLocallySobolevAt s x) :
     (mapCLM (ofRealCLM ∘L reCLM) T).IsLocallySobolevAt s x := by
@@ -273,14 +285,15 @@ section SmulLeft
 
 variable {g : E → ℝ}
 
-/-- A smooth multiple `g T` of a distribution `H^s` near `x` is `H^s` near `x`. -/
+/-- A smooth multiple $`g T` of a distribution $`H^s` near {lean}`x` is $`H^s` near {lean}`x`. -/
 theorem IsLocallySobolevAt.smulLeftCLM {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (h : T.IsLocallySobolevAt s x) (hg : ContDiff ℝ ∞ g) :
     (smulLeftCLM Ω ℂ ⊤ g T).IsLocallySobolevAt s x :=
   (isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt h.mem).2 fun ξ _ ↦
     (h.isMicrolocallySobolevAt ξ).smulLeftCLM hg
 
-/-- Where `g` does not vanish, a smooth multiple `g T` is `H^s` near `x` exactly when `T` is. -/
+/-- Where {lean}`g` does not vanish, a smooth multiple $`g T` is $`H^s` near {lean}`x` exactly when
+{lean}`T` is. -/
 theorem isLocallySobolevAt_smulLeftCLM_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E}
     (hg : ContDiff ℝ ∞ g) (hx : g x ≠ 0) :
     (smulLeftCLM Ω ℂ ⊤ g T).IsLocallySobolevAt s x ↔ T.IsLocallySobolevAt s x := by
@@ -291,8 +304,8 @@ theorem isLocallySobolevAt_smulLeftCLM_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E
 
 end SmulLeft
 
-/-- At a point of an open subset `Ω' ≤ Ω`, the restriction `T|_{Ω'}` is `H^s` near `x` exactly
-when `T` is. -/
+/-- At a point of an open subset $`\Omega' \le \Omega`, the restriction $`T|_{\Omega'}` is $`H^s`
+near {lean}`x` exactly when {lean}`T` is. -/
 theorem isLocallySobolevAt_restrictCLM_iff {Ω' : Opens E} (h : Ω' ≤ Ω) {s : ℝ} {T : 𝓓'(Ω, ℂ)}
     {x : E} (hx : x ∈ Ω') :
     (restrictCLM T : 𝓓'(Ω', ℂ)).IsLocallySobolevAt s x ↔ T.IsLocallySobolevAt s x := by
@@ -300,10 +313,10 @@ theorem isLocallySobolevAt_restrictCLM_iff {Ω' : Opens E} (h : Ω' ≤ Ω) {s :
     isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt (h hx),
     isMicrolocallySobolevAt_restrictCLM_iff h hx]
 
-/-! ### The `H^s` singular support -/
+/-! ### The $`H^s` singular support -/
 
-/-- The **`H^s` singular support** of a complex distribution `T` on `Ω`: the points of `Ω` near
-which `T` is not `H^s`. -/
+/-- The *$`H^s` singular support* of a complex distribution {lean}`T` on {lean}`Ω`: the points of
+{lean}`Ω` near which {lean}`T` is not $`H^s`. -/
 def sobolevSingularSupport (s : ℝ) (T : 𝓓'(Ω, ℂ)) : Set E :=
   {x | x ∈ Ω ∧ ¬ T.IsLocallySobolevAt s x}
 
@@ -312,18 +325,18 @@ theorem mem_sobolevSingularSupport_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} :
     x ∈ T.sobolevSingularSupport s ↔ x ∈ Ω ∧ ¬ T.IsLocallySobolevAt s x :=
   Iff.rfl
 
-/-- A point of `Ω` lies outside the `H^s` singular support of `T` exactly when `T` is `H^s` near
-it. -/
+/-- A point of {lean}`Ω` lies outside the $`H^s` singular support of {lean}`T` exactly when
+{lean}`T` is $`H^s` near it. -/
 theorem notMem_sobolevSingularSupport_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω) :
     x ∉ T.sobolevSingularSupport s ↔ T.IsLocallySobolevAt s x := by
   simp [hx]
 
-/-- The `H^s` singular support lies in `Ω`. -/
+/-- The $`H^s` singular support lies in {lean}`Ω`. -/
 theorem sobolevSingularSupport_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevSingularSupport s ⊆ Ω :=
   fun _ hx ↦ hx.1
 
-/-- The `H^s` singular support is closed in `Ω`. -/
+/-- The $`H^s` singular support is closed in {lean}`Ω`. -/
 theorem isOpen_diff_sobolevSingularSupport (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     IsOpen ((Ω : Set E) \ T.sobolevSingularSupport s) := by
   have h : (Ω : Set E) \ T.sobolevSingularSupport s =
@@ -334,7 +347,7 @@ theorem isOpen_diff_sobolevSingularSupport (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
   rw [h]
   exact Ω.isOpen.inter (T.isOpen_setOf_isLocallySobolevAt s)
 
-/-- **The projection of the `H^s` wave front set is the `H^s` singular support**, the `H^s`
+/-- *The projection of the $`H^s` wave front set is the $`H^s` singular support*, the $`H^s`
 analogue of Hörmander I, Proposition 8.1.3. -/
 theorem fst_image_sobolevWaveFrontSet (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     Prod.fst '' T.sobolevWaveFrontSet s = T.sobolevSingularSupport s := by
@@ -348,36 +361,36 @@ theorem fst_image_sobolevWaveFrontSet (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
       hT ((isLocallySobolevAt_iff_forall_isMicrolocallySobolevAt hx).2 h)
     exact ⟨(x, ξ), mem_sobolevWaveFrontSet_iff.2 ⟨hx, hξ, hξT⟩, rfl⟩
 
-/-- A complex distribution has empty `H^s` singular support exactly when it has empty `H^s` wave
+/-- A complex distribution has empty $`H^s` singular support exactly when it has empty $`H^s` wave
 front set. -/
 theorem sobolevSingularSupport_eq_empty_iff_sobolevWaveFrontSet_eq_empty {s : ℝ} {T : 𝓓'(Ω, ℂ)} :
     T.sobolevSingularSupport s = ∅ ↔ T.sobolevWaveFrontSet s = ∅ := by
   rw [← fst_image_sobolevWaveFrontSet, image_eq_empty]
 
-/-- The `H^s` singular support grows with `s`. -/
+/-- The $`H^s` singular support grows with {lean}`s`. -/
 theorem sobolevSingularSupport_mono {s t : ℝ} (hts : t ≤ s) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevSingularSupport t ⊆ T.sobolevSingularSupport s :=
   fun _ ⟨hx, hT⟩ ↦ ⟨hx, fun h ↦ hT (h.mono hts)⟩
 
-/-- The `H^s` singular support lies in the singular support. -/
+/-- The $`H^s` singular support lies in the singular support. -/
 theorem sobolevSingularSupport_subset_singularSupport (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevSingularSupport s ⊆ T.singularSupport := by
   rw [← fst_image_sobolevWaveFrontSet, ← fst_image_waveFrontSet]
   exact image_mono (sobolevWaveFrontSet_subset_waveFrontSet s T)
 
-/-- The `H^s` singular support lies in the support. -/
+/-- The $`H^s` singular support lies in the support. -/
 theorem sobolevSingularSupport_subset_dsupport (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     T.sobolevSingularSupport s ⊆ dsupport T :=
   (sobolevSingularSupport_subset_singularSupport s T).trans (singularSupport_subset_dsupport T)
 
-/-- A distribution is `H^s` near every point of `Ω` outside its support. -/
+/-- A distribution is $`H^s` near every point of {lean}`Ω` outside its support. -/
 theorem isLocallySobolevAt_of_notMem_dsupport {T : 𝓓'(Ω, ℂ)} {x : E} (hx : x ∈ Ω)
     (hxT : x ∉ dsupport T) (s : ℝ) : T.IsLocallySobolevAt s x :=
   (notMem_sobolevSingularSupport_iff hx).1 fun h ↦
     hxT (sobolevSingularSupport_subset_dsupport s T h)
 
-/-- Microlocal `H^s` regularity is local: if `S - T` vanishes on an open set `O ∋ x`, then `S` is
-microlocally `H^s` at `(x, ξ)` exactly when `T` is. -/
+/-- Microlocal $`H^s` regularity is local: if $`S - T` vanishes on an open set $`O \ni x`, then
+{lean}`S` is microlocally $`H^s` at $`(x, \xi)` exactly when {lean}`T` is. -/
 theorem isMicrolocallySobolevAt_iff_of_isVanishingOn_sub {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {O : Set E}
     {x ξ : E} (hO : IsOpen O) (hx : x ∈ O) (h : IsVanishingOn ⇑(S - T) O) :
     S.IsMicrolocallySobolevAt s x ξ ↔ T.IsMicrolocallySobolevAt s x ξ := by
@@ -390,50 +403,50 @@ theorem isMicrolocallySobolevAt_iff_of_isVanishingOn_sub {s : ℝ} {S T : 𝓓'(
   · convert hT.add (hd hT.mem) using 1
     abel
 
-/-- The `H^s` wave front set is local: if `S - T` vanishes on an open set `O ∋ x`, then `S` and
-`T` have the same `H^s` singularities over `x`. -/
+/-- The $`H^s` wave front set is local: if $`S - T` vanishes on an open set $`O \ni x`, then
+{lean}`S` and {lean}`T` have the same $`H^s` singularities over {lean}`x`. -/
 theorem mem_sobolevWaveFrontSet_iff_of_isVanishingOn_sub {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {O : Set E}
     {x ξ : E} (hO : IsOpen O) (hx : x ∈ O) (h : IsVanishingOn ⇑(S - T) O) :
     (x, ξ) ∈ S.sobolevWaveFrontSet s ↔ (x, ξ) ∈ T.sobolevWaveFrontSet s := by
   simp only [mem_sobolevWaveFrontSet_iff, isMicrolocallySobolevAt_iff_of_isVanishingOn_sub hO hx h]
 
-/-- A function smooth on `Ω` has empty `H^s` singular support. -/
+/-- A function smooth on {lean}`Ω` has empty $`H^s` singular support. -/
 theorem sobolevSingularSupport_ofFun_eq_empty (s : ℝ) {f : E → ℂ} (hf : ContDiffOn ℝ ∞ f Ω) :
     (ofFun Ω f volume ⊤).sobolevSingularSupport s = ∅ :=
   subset_empty_iff.1 (singularSupport_ofFun_eq_empty hf ▸
     sobolevSingularSupport_subset_singularSupport s _)
 
-/-- A function smooth on `Ω` is `H^s` near every point of `Ω`. -/
+/-- A function smooth on {lean}`Ω` is $`H^s` near every point of {lean}`Ω`. -/
 theorem isLocallySobolevAt_ofFun {s : ℝ} {f : E → ℂ} (hf : ContDiffOn ℝ ∞ f Ω) {x : E}
     (hx : x ∈ Ω) : (ofFun Ω f volume ⊤).IsLocallySobolevAt s x :=
   (notMem_sobolevSingularSupport_iff hx).1 (by simp [sobolevSingularSupport_ofFun_eq_empty s hf])
 
-/-- The zero distribution has empty `H^s` singular support. -/
+/-- The zero distribution has empty $`H^s` singular support. -/
 @[simp]
 theorem sobolevSingularSupport_zero (s : ℝ) : (0 : 𝓓'(Ω, ℂ)).sobolevSingularSupport s = ∅ := by
   ext x
   simp
 
-/-- A scalar multiple of `T` has `H^s` singular support contained in that of `T`. -/
+/-- A scalar multiple of {lean}`T` has $`H^s` singular support contained in that of {lean}`T`. -/
 theorem sobolevSingularSupport_smul_subset (s : ℝ) (c : ℂ) (T : 𝓓'(Ω, ℂ)) :
     (c • T).sobolevSingularSupport s ⊆ T.sobolevSingularSupport s :=
   fun _ ⟨hx, hT⟩ ↦ ⟨hx, fun h ↦ hT (h.smul c)⟩
 
-/-- A nonzero scalar multiple of `T` has the same `H^s` singular support as `T`. -/
+/-- A nonzero scalar multiple of {lean}`T` has the same $`H^s` singular support as {lean}`T`. -/
 @[simp]
 theorem sobolevSingularSupport_smul (s : ℝ) {c : ℂ} (hc : c ≠ 0) (T : 𝓓'(Ω, ℂ)) :
     (c • T).sobolevSingularSupport s = T.sobolevSingularSupport s := by
   ext x
   simp [isLocallySobolevAt_smul_iff hc]
 
-/-- The negative of `T` has the same `H^s` singular support as `T`. -/
+/-- The negative of {lean}`T` has the same $`H^s` singular support as {lean}`T`. -/
 @[simp]
 theorem sobolevSingularSupport_neg (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (-T).sobolevSingularSupport s = T.sobolevSingularSupport s := by
   ext x
   simp
 
-/-- The complex conjugate of `T` has the same `H^s` singular support as `T`. -/
+/-- The complex conjugate of {lean}`T` has the same $`H^s` singular support as {lean}`T`. -/
 @[simp]
 theorem sobolevSingularSupport_conj (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (mapCLM conjCLE.toContinuousLinearMap T).sobolevSingularSupport s =
@@ -441,14 +454,14 @@ theorem sobolevSingularSupport_conj (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
   ext x
   simp
 
-/-- The `H^s` singular support of a sum lies in the union of the `H^s` singular supports. -/
+/-- The $`H^s` singular support of a sum lies in the union of the $`H^s` singular supports. -/
 theorem sobolevSingularSupport_add_subset (s : ℝ) (S T : 𝓓'(Ω, ℂ)) :
     (S + T).sobolevSingularSupport s ⊆
       S.sobolevSingularSupport s ∪ T.sobolevSingularSupport s := by
   simp only [← fst_image_sobolevWaveFrontSet, ← image_union]
   exact image_mono (sobolevWaveFrontSet_add_subset s S T)
 
-/-- The `H^s` singular support of a difference lies in the union of the `H^s` singular
+/-- The $`H^s` singular support of a difference lies in the union of the $`H^s` singular
 supports. -/
 theorem sobolevSingularSupport_sub_subset (s : ℝ) (S T : 𝓓'(Ω, ℂ)) :
     (S - T).sobolevSingularSupport s ⊆
@@ -456,7 +469,7 @@ theorem sobolevSingularSupport_sub_subset (s : ℝ) (S T : 𝓓'(Ω, ℂ)) :
   simp only [← fst_image_sobolevWaveFrontSet, ← image_union]
   exact image_mono (sobolevWaveFrontSet_sub_subset s S T)
 
-/-- The `H^s` singular support of a finite sum lies in the union of the `H^s` singular
+/-- The $`H^s` singular support of a finite sum lies in the union of the $`H^s` singular
 supports. -/
 theorem sobolevSingularSupport_sum_subset (s : ℝ) {ι : Type*} (t : Finset ι)
     (T : ι → 𝓓'(Ω, ℂ)) :
@@ -464,8 +477,8 @@ theorem sobolevSingularSupport_sum_subset (s : ℝ) {ι : Type*} (t : Finset ι)
   simp only [← fst_image_sobolevWaveFrontSet, ← image_iUnion₂]
   exact image_mono (sobolevWaveFrontSet_sum_subset s t T)
 
-/-- The `H^s` singular support of a smooth multiple `g T` lies in the `H^s` singular support of
-`T`, over the support of `g`. -/
+/-- The $`H^s` singular support of a smooth multiple $`g T` lies in the $`H^s` singular support of
+{lean}`T`, over the support of {lean}`g`. -/
 theorem sobolevSingularSupport_smulLeftCLM_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) {g : E → ℝ}
     (hg : ContDiff ℝ ∞ g) :
     (smulLeftCLM Ω ℂ ⊤ g T).sobolevSingularSupport s ⊆ T.sobolevSingularSupport s ∩ tsupport g := by
@@ -473,14 +486,14 @@ theorem sobolevSingularSupport_smulLeftCLM_subset (s : ℝ) (T : 𝓓'(Ω, ℂ))
     ← prod_univ]
   exact image_mono (sobolevWaveFrontSet_smulLeftCLM_subset s T hg)
 
-/-- Over the points where `g` does not vanish, a smooth multiple `g T` has the same `H^s` singular
-support as `T`. -/
+/-- Over the points where {lean}`g` does not vanish, a smooth multiple $`g T` has the same $`H^s`
+singular support as {lean}`T`. -/
 theorem mem_sobolevSingularSupport_smulLeftCLM_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {g : E → ℝ}
     {x : E} (hg : ContDiff ℝ ∞ g) (hx : g x ≠ 0) :
     x ∈ (smulLeftCLM Ω ℂ ⊤ g T).sobolevSingularSupport s ↔ x ∈ T.sobolevSingularSupport s := by
   simp [isLocallySobolevAt_smulLeftCLM_iff hg hx]
 
-/-- Multiplying by a smooth function that vanishes nowhere on `Ω` does not change the `H^s`
+/-- Multiplying by a smooth function that vanishes nowhere on {lean}`Ω` does not change the $`H^s`
 singular support. -/
 theorem sobolevSingularSupport_smulLeftCLM_of_ne_zero (s : ℝ) (T : 𝓓'(Ω, ℂ)) {g : E → ℝ}
     (hg : ContDiff ℝ ∞ g) (hg0 : ∀ x ∈ Ω, g x ≠ 0) :
@@ -494,16 +507,16 @@ section Restriction
 
 variable {Ω' : Opens E}
 
-/-- **Restriction** to an open subset `Ω' ≤ Ω` cuts the `H^s` singular support down to the points
-of `Ω'`. -/
+/-- *Restriction* to an open subset $`\Omega' \le \Omega` cuts the $`H^s` singular support down to
+the points of {lean}`Ω'`. -/
 theorem sobolevSingularSupport_restrictCLM (h : Ω' ≤ Ω) (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (restrictCLM T : 𝓓'(Ω', ℂ)).sobolevSingularSupport s =
       T.sobolevSingularSupport s ∩ Ω' := by
   rw [← fst_image_sobolevWaveFrontSet, ← fst_image_sobolevWaveFrontSet,
     sobolevWaveFrontSet_restrictCLM h, prod_univ, image_inter_preimage]
 
-/-- The `H^s` singular support is local: two distributions with the same restriction to an open
-set `U ≤ Ω` have the same `H^s` singular support in `U`. -/
+/-- The $`H^s` singular support is local: two distributions with the same restriction to an open
+set $`U \le \Omega` have the same $`H^s` singular support in {lean}`U`. -/
 theorem sobolevSingularSupport_inter_eq_of_restrictCLM_eq {s : ℝ} {S T : 𝓓'(Ω, ℂ)}
     {U : Opens E} (hU : U ≤ Ω) (h : (restrictCLM S : 𝓓'(U, ℂ)) = restrictCLM T) :
     S.sobolevSingularSupport s ∩ U = T.sobolevSingularSupport s ∩ U := by
@@ -513,9 +526,10 @@ end Restriction
 
 /-! ### The local Sobolev order -/
 
-/-- **Finite Sobolev order for a prescribed cutoff.** For every cutoff `φ` there is an order `s`
-making the weighted localized Fourier transform `η ↦ ⟨η⟩ ^ s T (φ e_η)` square integrable: the
-localized Fourier transform grows at most polynomially. -/
+/-- *Finite Sobolev order for a prescribed cutoff.* For every cutoff {lean}`φ` there is an order
+$`s` making the weighted localized Fourier transform
+$`\eta \mapsto \langle\eta\rangle^s T(\varphi e_\eta)` square integrable: the localized Fourier
+transform grows at most polynomially. -/
 theorem exists_memLp_one_add_norm_sq_rpow_smul_localFourier (T : 𝓓'(Ω, ℂ)) (φ : 𝓓(Ω, ℂ)) :
     ∃ s : ℝ, MemLp (fun η ↦ (1 + ‖η‖ ^ 2) ^ (s / 2) • T.localFourier φ η) 2 volume := by
   obtain ⟨C, k, hC⟩ := exists_norm_localFourier_le T φ
@@ -524,8 +538,8 @@ theorem exists_memLp_one_add_norm_sq_rpow_smul_localFourier (T : 𝓓'(Ω, ℂ))
       (T.continuous_localFourier φ).aestronglyMeasurable (.of_forall hC) ?_⟩
   linarith [(finrank ℝ E).cast_nonneg (α := ℝ)]
 
-/-- **Distributions have finite Sobolev order locally.** For every compact set `K ⊆ Ω` there is an
-order `s` such that `T` is `H^s` near every point of `K`. -/
+/-- *Distributions have finite Sobolev order locally.* For every compact set $`K \subseteq \Omega`
+there is an order $`s` such that {lean}`T` is $`H^s` near every point of {lean}`K`. -/
 theorem exists_forall_isLocallySobolevAt (T : 𝓓'(Ω, ℂ)) {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) : ∃ s : ℝ, ∀ x ∈ K, T.IsLocallySobolevAt s x := by
   -- A cutoff equal to one near `K`.
@@ -535,8 +549,9 @@ theorem exists_forall_isLocallySobolevAt (T : 𝓓'(Ω, ℂ)) {K : Set E} (hK : 
   obtain ⟨s, hs⟩ := T.exists_memLp_one_add_norm_sq_rpow_smul_localFourier φ
   exact ⟨s, fun x hx ↦ ⟨φ, by simp [hφ, hχ1.self_of_nhdsSet x hx], hs⟩⟩
 
-/-- **Distributions have finite Sobolev order locally**, in terms of the `H^s` singular support:
-every compact set `K ⊆ Ω` is disjoint from the `H^s` singular support for some order `s`. -/
+/-- *Distributions have finite Sobolev order locally*, in terms of the $`H^s` singular support:
+every compact set $`K \subseteq \Omega` is disjoint from the $`H^s` singular support for some order
+$`s`. -/
 theorem exists_disjoint_sobolevSingularSupport (T : 𝓓'(Ω, ℂ)) {K : Set E} (hK : IsCompact K)
     (hKΩ : K ⊆ Ω) : ∃ s : ℝ, Disjoint K (T.sobolevSingularSupport s) := by
   obtain ⟨s, hs⟩ := T.exists_forall_isLocallySobolevAt hK hKΩ
@@ -544,15 +559,15 @@ theorem exists_disjoint_sobolevSingularSupport (T : 𝓓'(Ω, ℂ)) {K : Set E} 
 
 /-! ### Point masses -/
 
-/-- **Point masses are `H^s` below the critical order.** In dimension `d`, the point mass at `x₀`
-has empty `H^s` singular support for `s < -d / 2`. -/
+/-- *Point masses are $`H^s` below the critical order.* In dimension $`d`, the point mass at
+{lean}`x₀` has empty $`H^s` singular support for $`s < -d / 2`. -/
 theorem sobolevSingularSupport_delta_eq_empty {s : ℝ} (hs : (finrank ℝ E : ℝ) < -2 * s)
     (x₀ : E) : (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).sobolevSingularSupport s = ∅ :=
   sobolevSingularSupport_eq_empty_iff_sobolevWaveFrontSet_eq_empty.2
     (sobolevWaveFrontSet_delta_eq_empty hs x₀)
 
-/-- **The `H^s` singular support of a point mass.** In dimension `d > 0`, the point mass at
-`x₀ ∈ Ω` has `H^s` singular support `{x₀}` for `s ≥ -d / 2`. -/
+/-- *The $`H^s` singular support of a point mass.* In dimension $`d > 0`, the point mass at
+$`x_0 \in \Omega` has $`H^s` singular support $`\{x_0\}` for $`s \ge -d / 2`. -/
 theorem sobolevSingularSupport_delta [Nontrivial E] {s : ℝ} (hs : -2 * s ≤ finrank ℝ E) {x₀ : E}
     (hx₀ : x₀ ∈ Ω) : (mapCLM ofRealCLM (delta x₀ : 𝓓'(Ω, ℝ))).sobolevSingularSupport s = {x₀} := by
   rw [← fst_image_sobolevWaveFrontSet, sobolevWaveFrontSet_delta hs hx₀]

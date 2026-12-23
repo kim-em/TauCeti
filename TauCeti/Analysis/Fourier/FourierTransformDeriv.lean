@@ -8,32 +8,37 @@ module
 
 public import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier transforms and derivatives under weak regularity
 
-Mathlib's `VectorFourier.fourierIntegral_iteratedFDeriv` computes the Fourier integral of the
-`n`-th iterated derivative of a `C^N` function `f` whose derivatives up to order `N` are
-integrable. Its induction applies the first-order formula `VectorFourier.fourierIntegral_fderiv`
-once per order, which only needs each derivative below order `n` to be differentiable; continuity
-of the top derivative is never used. This file records the identity under that weaker hypothesis.
+Mathlib's {name}`VectorFourier.fourierIntegral_iteratedFDeriv` computes the Fourier integral of the
+$`n`-th iterated derivative of a $`C^N` function $`f` whose derivatives up to order $`N` are
+integrable. Its induction applies the first-order formula
+{name}`VectorFourier.fourierIntegral_fderiv` once per order, which only needs each derivative below
+order $`n` to be differentiable; continuity of the top derivative is never used. This file records
+the identity under that weaker hypothesis.
 
-It also differentiates the inverse Fourier transform on the real line: if `f` is integrable and
-has integrable first moment `x • f x`, then `𝓕⁻ f` is differentiable, with derivative the inverse
-Fourier transform of `2πi x f(x)`. Mathlib only states this for the forward transform.
+It also differentiates the inverse Fourier transform on the real line: if $`f` is integrable and has
+integrable first moment $`x \cdot f x`, then $`\mathcal{F}^- f` is differentiable, with derivative
+the inverse Fourier transform of $`2\pi i x f(x)`. Mathlib only states this for the forward
+transform.
 
 ## Main results
 
-* `VectorFourier.fourierIntegral_iteratedFDeriv_of_differentiable`: the Fourier integral of
-  `D^n f` with respect to a bilinear pairing `L` is the Fourier integral of `f` multiplied by
-  `(2πi L ⬝ w)^n`, when the derivatives below order `n` are differentiable and those up to
-  order `n` are integrable.
-* `Real.fourier_iteratedFDeriv_of_differentiable`: the same identity for the Fourier transform
-  on a finite-dimensional real inner product space.
-* `Real.hasDerivAt_fourierInv`, `Real.deriv_fourierInv`: on the real line, the inverse Fourier
-  transform of an integrable function with integrable first moment is differentiable, with
-  derivative the inverse Fourier transform of `2πi x f(x)`; the inverse counterpart of Mathlib's
-  `Real.hasDerivAt_fourier`.
+* {forward}`VectorFourier.fourierIntegral_iteratedFDeriv_of_differentiable`: the Fourier integral of
+  $`D^n f` with respect to a bilinear pairing $`L` is the Fourier integral of $`f` multiplied by
+  $`(2\pi i L(\cdot, w))^n`, when the derivatives below order $`n` are differentiable and those up
+  to order $`n` are integrable.
+* {forward}`Real.fourier_iteratedFDeriv_of_differentiable`: the same identity for the Fourier
+  transform on a finite-dimensional real inner product space.
+* {forward}`Real.hasDerivAt_fourierInv`, {forward}`Real.deriv_fourierInv`: on the real line, the
+  inverse Fourier transform of an integrable function with integrable first moment is
+  differentiable, with derivative the inverse Fourier transform of $`2\pi i x f(x)`; the inverse
+  counterpart of Mathlib's {name}`Real.hasDerivAt_fourier`.
 -/
 
 public section
@@ -50,10 +55,10 @@ variable {V W E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [MeasurableSpace V] [BorelSpace V]
   (L : V →L[ℝ] W →L[ℝ] ℝ) {f : V → E}
 
-/-- The Fourier integral of the `n`-th derivative of a function is obtained by multiplying the
-Fourier integral of the original function by `(2πI L w ⬝ )^n`. Unlike Mathlib's
-`VectorFourier.fourierIntegral_iteratedFDeriv`, only the derivatives below order `n` need to be
-differentiable. -/
+/-- The Fourier integral of the {lean}`n`-th derivative of a function is obtained by multiplying the
+Fourier integral of the original function by $`(2\pi I L(w, \cdot))^n`. Unlike Mathlib's
+{name}`VectorFourier.fourierIntegral_iteratedFDeriv`, only the derivatives below order {lean}`n`
+need to be differentiable. -/
 theorem fourierIntegral_iteratedFDeriv_of_differentiable [FiniteDimensional ℝ V]
     {μ : Measure V} [Measure.IsAddHaarMeasure μ] {n : ℕ}
     (hf : ∀ k < n, Differentiable ℝ (iteratedFDeriv ℝ k f))
@@ -104,9 +109,10 @@ open MeasureTheory
 variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [NormedAddCommGroup E] [NormedSpace ℂ E] {f : V → E}
 
-/-- The Fourier transform of the `n`-th derivative of a function is obtained by multiplying the
-Fourier transform of the original function by `(2πI ⟪⬝, w⟫)^n`. Unlike Mathlib's
-`Real.fourier_iteratedFDeriv`, only the derivatives below order `n` need to be differentiable. -/
+/-- The Fourier transform of the {lean}`n`-th derivative of a function is obtained by multiplying
+the Fourier transform of the original function by $`(2\pi I \langle \cdot, w\rangle)^n`. Unlike
+Mathlib's {name}`Real.fourier_iteratedFDeriv`, only the derivatives below order {lean}`n` need to be
+differentiable. -/
 theorem fourier_iteratedFDeriv_of_differentiable {n : ℕ}
     (hf : ∀ k < n, Differentiable ℝ (iteratedFDeriv ℝ k f))
     (h'f : ∀ k ≤ n, Integrable (iteratedFDeriv ℝ k f)) :
@@ -119,9 +125,10 @@ section Line
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {g : ℝ → F}
 
-/-- The inverse Fourier transform on the real line of an integrable function `g` with integrable
-first moment `x ↦ x • g x` is differentiable, and its derivative is the inverse Fourier transform
-of `x ↦ 2πi x • g x`. This is the inverse counterpart of Mathlib's `Real.hasDerivAt_fourier`. -/
+/-- The inverse Fourier transform on the real line of an integrable function {lean}`g` with
+integrable first moment $`x \mapsto x \cdot g x` is differentiable, and its derivative is the
+inverse Fourier transform of $`x \mapsto 2\pi i x \cdot g(x)`. This is the inverse counterpart of
+Mathlib's {name}`Real.hasDerivAt_fourier`. -/
 theorem hasDerivAt_fourierInv (hg : Integrable g) (hg' : Integrable fun x : ℝ ↦ x • g x)
     (w : ℝ) :
     HasDerivAt (𝓕⁻ g) (𝓕⁻ (fun x : ℝ ↦ (2 * π * Complex.I * x) • g x) w) w := by
@@ -135,7 +142,8 @@ theorem hasDerivAt_fourierInv (hg : Integrable g) (hg' : Integrable fun x : ℝ 
   ring_nf
 
 /-- On the real line, the derivative of the inverse Fourier transform of an integrable function
-`g` with integrable first moment is the inverse Fourier transform of `x ↦ 2πi x • g x`. -/
+{lean}`g` with integrable first moment is the inverse Fourier transform of
+$`x \mapsto 2\pi i x \cdot g(x)`. -/
 theorem deriv_fourierInv (hg : Integrable g) (hg' : Integrable fun x : ℝ ↦ x • g x) :
     deriv (𝓕⁻ g) = 𝓕⁻ (fun x : ℝ ↦ (2 * π * Complex.I * x) • g x) := by
   ext w

@@ -14,11 +14,13 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Normed.Lp.SmoothApprox
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 
+set_option doc.verso true
+
 /-!
 # Multiplication by the argument in Paley–Wiener spaces
 
 Multiplication of a Paley–Wiener function by the complex argument corresponds to multiplication
-of the density derivative by `i`, provided the absolutely continuous density vanishes at both
+of the density derivative by $`i`, provided the absolutely continuous density vanishes at both
 endpoints. Conversely, one recovers such a density by integrating the transformed density.
 -/
 
@@ -131,8 +133,8 @@ theorem mul_mem_paleyWienerSpace_iff (ht : 0 ≤ t) {F : ℂ → ℂ}
     ⟨fun s ↦ I * deriv φ s, hφ'.const_mul I,
       funext fun z ↦ (mul_paleyWienerFunction_of_absolutelyContinuousOnInterval hac ha hb z).symm⟩
 
-/-- The real restrictions of (F\) with both `F` and `z ↦ z * F z` in the Paley–Wiener
-space are dense in its real `L²` realization. -/
+/-- The real restrictions of (F\) with both $`F` and $`z \mapsto z \cdot F(z)` in the Paley–Wiener
+space are dense in its real $`L^2` realization. -/
 theorem closure_paleyWienerBoundarySpace_mul_mem (ht : 0 ≤ t) :
     closure {G : Lp ℂ 2 (volume : Measure ℝ) |
       ∃ F ∈ paleyWienerSpace t ht, (fun z ↦ z * F z) ∈ paleyWienerSpace t ht ∧

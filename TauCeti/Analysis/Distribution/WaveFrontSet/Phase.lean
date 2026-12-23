@@ -15,52 +15,57 @@ import TauCeti.Analysis.Calculus.Gradient.Prod
 import TauCeti.Analysis.Distribution.WaveFrontSet.Localization
 import TauCeti.Analysis.Fourier.NonstationaryPhase.Parametric
 import TauCeti.Analysis.Normed.Module.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of a distribution against a nonlinear phase
 
-Let `T` be a complex distribution on an open set `Ω` of a finite-dimensional real inner product
-space `E`. By definition, `T` is microlocally smooth at `(x₀, ξ₀)` when the pairings of `T` with
-the cutoff linear phases `ψ(x) 𝐞(-⟪x, t ξ⟫)` decay rapidly as `t → ∞`, for `ξ` near `ξ₀` and
-`ψ` supported near `x₀`. This file proves the same decay for nonlinear phases: if `Φ` is a smooth
-real phase whose gradient at `x₀` is `ξ₀ ≠ 0`, then
+Let $`T` be a complex distribution on an open set $`\Omega` of a finite-dimensional real inner
+product space $`E`. By definition, $`T` is microlocally smooth at $`(x_0, \xi_0)` when the pairings
+of $`T` with the cutoff linear phases $`\psi(x) \mathbf{e}(-\langle x, t \xi \rangle)` decay rapidly
+as $`t \to \infty`, for $`\xi` near $`\xi_0` and $`\psi` supported near $`x_0`. This file proves the
+same decay for nonlinear phases: if $`\Phi` is a smooth real phase whose gradient at $`x_0` is
+$`\xi_0 \ne 0`, then
 
-`T (ψ 𝐞(-t Φ)) = O(t ^ (-N))` as `t → ∞`, for every `N`,
+$`T (\psi \mathbf{e}(-t \Phi)) = O(t^{-N})` as $`t \to \infty`, for every $`N`,
 
-for all `ψ` supported near `x₀`
-(`Distribution.IsMicrolocallySmoothAt.exists_nhds_forall_pow_mul_norm_complexPairing_le`). The
-phase may depend smoothly on a parameter `p`, and the estimate is uniform for `p` near a given
-`p₀`. This is the estimate behind the behaviour of wave front sets under smooth changes of
+for all $`\psi` supported near $`x_0`
+({forward}`Distribution.IsMicrolocallySmoothAt.exists_nhds_forall_pow_mul_norm_complexPairing_le`).
+The phase may depend smoothly on a parameter $`p`, and the estimate is uniform for $`p` near a given
+$`p_0`. This is the estimate behind the behaviour of wave front sets under smooth changes of
 coordinates and under pullback and pushforward along smooth maps, where the localized Fourier
-transform of the transformed distribution pairs `T` with the phase `x ↦ ⟪κ x, ξ⟫` for a smooth
-map `κ`.
+transform of the transformed distribution pairs $`T` with the phase
+$`x \mapsto \langle \kappa(x), \xi \rangle` for a smooth map $`\kappa`.
 
-The proof expands the test function `g = ψ 𝐞(-t Φ)` in a Fourier series on a compact set `K`
-around the support of `ψ`, as in the proof that microlocal smoothness does not depend on the
-cutoff:
+The proof expands the test function $`g = \psi \mathbf{e}(-t \Phi)` in a Fourier series on a compact
+set $`K` around the support of $`\psi`, as in the proof that microlocal smoothness does not depend
+on the cutoff:
 
-`T g = ∑ m, (covolume L)⁻¹ 𝓕 g (m) T (χ e_(-m))`,
+$`T(g) = \sum_m \operatorname{covolume}(L)^{-1} \mathcal{F} g(m) T(\chi e_{-m})`,
 
-summed over the dual of a lattice `L` none of whose nonzero translates of `K` meet `K`, with a
-cutoff `χ` equal to one on the support of `g` (`Distribution.hasSum_fourier_mul_localFourier`).
-The Fourier coefficient
-`𝓕 g (m) = ∫ ψ(x) 𝐞(-(t Φ(x) + ⟪x, m⟫)) dx` is an oscillatory integral whose phase has
-gradient `-(t ∇Φ(x) + m)`. When `‖t ∇Φ(x) + m‖ ≥ δ (t + ‖m‖)` on the support of `ψ`, it is
-`O((t + ‖m‖) ^ (-N))` by non-stationary phase
-(`TauCeti.exists_forall_abs_pow_mul_norm_integral_mul_fourierChar_le`), which beats the polynomial
-growth of `T (χ e_(-m))`. Otherwise `-m` lies within `δ (t + ‖m‖)` of `t ∇Φ(x)` for some `x` near
-`x₀`; for small `δ` this puts `-m` in a cone around `ξ₀` where `T (χ e_(-m))` decays rapidly, and
-`‖m‖` is comparable to `t`.
+summed over the dual of a lattice $`L` none of whose nonzero translates of $`K` meet $`K`, with a
+cutoff $`\chi` equal to one on the support of $`g`
+({name}`Distribution.hasSum_fourier_mul_localFourier`). The Fourier coefficient
+$`\mathcal{F} g(m) = \int \psi(x) \mathbf{e}(-(t \Phi(x) + \langle x, m \rangle)) \, dx` is an
+oscillatory integral whose phase has gradient $`-(t \nabla\Phi(x) + m)`. When
+$`\|t \nabla\Phi(x) + m\| \ge \delta (t + \|m\|)` on the support of $`\psi`, it is
+$`O((t + \|m\|)^{-N})` by non-stationary phase
+({name}`TauCeti.exists_forall_abs_pow_mul_norm_integral_mul_fourierChar_le`), which beats the
+polynomial growth of $`T (\chi e_{-m})`. Otherwise $`-m` lies within $`\delta (t + \|m\|)` of
+$`t \nabla\Phi(x)` for some $`x` near $`x_0`; for small $`\delta` this puts $`-m` in a cone around
+$`\xi_0` where $`T (\chi e_{-m})` decays rapidly, and $`\|m\|` is comparable to $`t`.
 
 ## Main results
 
-* `Distribution.IsMicrolocallySmoothAt.exists_nhds_forall_pow_mul_norm_complexPairing_le`: rapid
-  decay of `T (ψ 𝐞(-t Φ(p, ·)))` in `t`, uniformly for `p` near `p₀`, when `T` is microlocally
-  smooth at `(x₀, ∇Φ(p₀, ·)(x₀))`.
+* {forward}`Distribution.IsMicrolocallySmoothAt.exists_nhds_forall_pow_mul_norm_complexPairing_le`:
+  rapid decay of $`T (\psi \mathbf{e}(-t \Phi(p, \cdot)))` in $`t`, uniformly for $`p` near $`p_0`,
+  when $`T` is microlocally smooth at $`(x_0, \nabla\Phi(p_0, \cdot)(x_0))`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 7.7.1 (non-stationary phase) and the proof of Theorem 8.2.4 (the wave
   front set of a pullback).
 -/
@@ -78,9 +83,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {Ω : Opens E}
 
 omit [FiniteDimensional ℝ E] in
-/-- **The stationary region.** If `ξ` is within `‖ξ₀‖ / 2` of `ξ₀` and `-m` is within
-`δ (t + ‖m‖)` of `t ξ` for a small enough `δ`, then `-m` is within `c ‖t ξ‖` of `t ξ`, and `‖m‖`
-is comparable to `t`. -/
+/-- *The stationary region.* If {lean}`ξ` is within $`\|\xi_0\| / 2` of {lean}`ξ₀` and $`-m` is
+within $`\delta (t + \|m\|)` of $`t \xi` for a small enough {lean}`δ`, then $`-m` is within
+$`c \|t \xi\|` of $`t \xi`, and $`\|m\|` is comparable to {lean}`t`. -/
 private theorem neg_mem_closedBall_and_le_of_norm_add_lt {ξ₀ ξ m : E} {t c δ : ℝ} (ht : 0 < t)
     (hξ : ‖ξ - ξ₀‖ ≤ ‖ξ₀‖ / 2) (hδ₁ : δ ≤ 1 / 2) (hδ₂ : 8 * δ * (1 + 2 * ‖ξ₀‖) ≤ min c 1 * ‖ξ₀‖)
     (h : ‖t • ξ + m‖ < δ * (t + ‖m‖)) :
@@ -123,8 +128,8 @@ private theorem neg_mem_closedBall_and_le_of_norm_add_lt {ξ₀ ξ m : E} {t c �
       (mul_nonneg ht.le (norm_nonneg ξ₀))]
 
 /-- The bound on a term of the Fourier series in the non-stationary region: the coefficient
-`F₀` decays like `μ ^ (-(N + k + r))`, `μ = t + n`, while the localized Fourier transform `L₀`
-grows like `(1 + n) ^ k`. -/
+{lean}`F₀` decays like $`\mu^{-(N + k + r)}`, $`\mu = t + n`, while the localized Fourier transform
+{lean}`L₀` grows like $`(1 + n)^k`. -/
 private theorem pow_mul_mul_le_of_nonstationary {t n F₀ L₀ C₀ C : ℝ} {N k r : ℕ} (ht : 1 ≤ t)
     (hn : 0 ≤ n) (hF₀ : 0 ≤ F₀) (hC₀ : 0 ≤ C₀) (hF : (t + n) ^ (N + k + r) * F₀ ≤ C)
     (hL : L₀ ≤ C₀ * (1 + n) ^ k) :
@@ -138,9 +143,9 @@ private theorem pow_mul_mul_le_of_nonstationary {t n F₀ L₀ C₀ C : ℝ} {N 
     _ = C₀ * ((t + n) ^ (N + k + r) * F₀) := by ring
     _ ≤ C₀ * C := by gcongr
 
-/-- The bound on a term of the Fourier series in the stationary region: there `t ≤ 4 n / a`, the
-coefficient `F₀` is bounded, and the localized Fourier transform `L₀` decays like
-`(1 + n) ^ (-(N + r))`. -/
+/-- The bound on a term of the Fourier series in the stationary region: there $`t \le 4 n / a`, the
+coefficient {lean}`F₀` is bounded, and the localized Fourier transform {lean}`L₀` decays like
+$`(1 + n)^{-(N + r)}`. -/
 private theorem pow_mul_mul_le_of_stationary {t n a F₀ L₀ A C : ℝ} {N r : ℕ} (ht : 0 < t)
     (hn : 0 ≤ n) (ha : 0 < a) (hF₀ : 0 ≤ F₀) (hL₀ : 0 ≤ L₀) (htn : t * a ≤ 4 * n) (hF : F₀ ≤ A)
     (hL : (1 + n) ^ (N + r) * L₀ ≤ C) :
@@ -160,8 +165,9 @@ section Phase
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The phase `θ((s, w, p), x) = -(s Φ(p, x) + ⟪w, x⟫)` of the Fourier coefficients
-`𝓕 (ψ 𝐞(-t Φ(p, ·))) (m)`, normalized by `s = t / (t + ‖m‖)` and `w = m / (t + ‖m‖)`. -/
+/-- The phase $`\theta((s, w, p), x) = -(s \Phi(p, x) + \langle w, x \rangle)` of the Fourier
+coefficients $`\mathcal{F} (\psi \mathbf{e}(-t \Phi(p, \cdot))) (m)`, normalized by
+$`s = t / (t + \|m\|)` and $`w = m / (t + \|m\|)`. -/
 private def coeffPhase (Φ : F × E → ℝ) (z : (ℝ × E × F) × E) : ℝ :=
   -(z.1.1 * Φ (z.1.2.2, z.2) + ⟪z.1.2.1, z.2⟫)
 
@@ -171,7 +177,8 @@ private theorem contDiff_coeffPhase {Φ : F × E → ℝ} (hΦ : ContDiff ℝ �
   ((contDiff_fst.fst.mul (hΦ.comp (contDiff_fst.snd.snd.prodMk contDiff_snd))).add
     (contDiff_fst.snd.fst.inner ℝ contDiff_snd)).neg
 
-/-- The phase `coeffPhase Φ` has no critical point in `x` where `s ∇Φ(p, x) + w ≠ 0`. -/
+/-- The phase {lean}`coeffPhase Φ` has no critical point in {lean}`x` where
+$`s \nabla\Phi(p, x) + w \ne 0`. -/
 private theorem fderiv_coeffPhase_ne_zero {Φ : F × E → ℝ} (hΦ : ContDiff ℝ ∞ Φ)
     {q : ℝ × E × F} {x : E} (hq : q.1 • gradient (fun y ↦ Φ (q.2.2, y)) x + q.2.1 ≠ 0) :
     fderiv ℝ (fun y ↦ coeffPhase Φ (q, y)) x ≠ 0 := by
@@ -192,9 +199,10 @@ private theorem fderiv_coeffPhase_ne_zero {Φ : F × E → ℝ} (hΦ : ContDiff 
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-- **Non-stationary Fourier coefficients.** For `p` in a compact set `V`, the Fourier transform of
-`ψ 𝐞(-t Φ(p, ·))` at `m` is `O((t + ‖m‖) ^ (-N))` in the non-stationary region where
-`‖t ∇Φ(p, x) + m‖ ≥ δ (t + ‖m‖)` on the support of `ψ`. -/
+/-- *Non-stationary Fourier coefficients.* For $`p` in a compact set {lean}`V`, the Fourier
+transform of $`\psi \mathbf{e}(-t \Phi(p, \cdot))` at $`m` is $`O((t + \|m\|)^{-N})` in the
+non-stationary region where $`\|t \nabla\Phi(p, x) + m\| \ge \delta (t + \|m\|)` on the support of
+{lean}`ψ`. -/
 private theorem exists_forall_pow_mul_norm_fourier_le (ψ : 𝓓(Ω, ℂ)) {Φ : F × E → ℝ}
     (hΦ : ContDiff ℝ ∞ Φ) {V : Set F} (hV : IsCompact V) {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :
     ∃ C, ∀ p ∈ V, ∀ t : ℝ, 0 ≤ t → ∀ m : E, 0 < t + ‖m‖ →
@@ -254,10 +262,11 @@ section Decay
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
-/-- The bound on the terms of the Fourier series of the pairing of `T` with `ψ 𝐞(-t Φ(p, ·))`: in
-the non-stationary region by the decay `hCA` of the Fourier coefficient against the polynomial
-growth `hC₀` of `T (χ e_(-m))`, and in the stationary region, where `-m` lies in the cone `Γ`, by
-the decay `hCΓ` of `T (χ e_(-m))` there. -/
+/-- The bound on the terms of the Fourier series of the pairing of {lean}`T` with
+$`\psi \mathbf{e}(-t \Phi(p, \cdot))`: in the non-stationary region by the decay {lean}`hCA` of the
+Fourier coefficient against the polynomial growth {lean}`hC₀` of $`T (\chi e_{-m})`, and in the
+stationary region, where $`-m` lies in the cone {lean}`Γ`, by the decay {lean}`hCΓ` of
+$`T (\chi e_{-m})` there. -/
 private theorem pow_mul_norm_fourier_mul_norm_localFourier_le [MeasurableSpace E] [BorelSpace E]
     {T : 𝓓'(Ω, ℂ)} {χ ψ : 𝓓(Ω, ℂ)} {Φ : F × E → ℝ} {p : F} {ξ₀ : E} (hξ₀ : ξ₀ ≠ 0)
     {Γ Γ' : Set E} (hΓ'c : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ', t • η ∈ Γ') {c : ℝ}
@@ -298,9 +307,10 @@ private theorem pow_mul_norm_fourier_mul_norm_localFourier_le [MeasurableSpace E
       (norm_nonneg _) htm hF hL).trans (mul_le_mul_of_nonneg_right ((le_max_left _ _).trans
         (le_add_of_nonneg_left (le_max_right _ _))) hinv)
 
-/-- The decay estimate, for a cutoff `ψ` over whose support, for `p ∈ V`, the gradient of `Φ(p, ·)`
-stays in a cone `Γ'` and within `‖ξ₀‖ / 2` of `ξ₀`, where `Γ'` has conic neighbourhoods inside a
-cone `Γ` on which `T` decays rapidly for a cutoff `χ` equal to one on the support of `ψ`. -/
+/-- The decay estimate, for a cutoff {lean}`ψ` over whose support, for $`p \in V`, the gradient of
+$`\Phi(p, \cdot)` stays in a cone {lean}`Γ'` and within $`\|\xi_0\| / 2` of {lean}`ξ₀`, where
+{lean}`Γ'` has conic neighbourhoods inside a cone {lean}`Γ` on which {lean}`T` decays rapidly for a
+cutoff {lean}`χ` equal to one on the support of {lean}`ψ`. -/
 private theorem exists_forall_pow_mul_norm_complexPairing_le_of_forall {T : 𝓓'(Ω, ℂ)}
     {Φ : F × E → ℝ} (hΦ : ContDiff ℝ ∞ Φ) {ξ₀ : E} (hξ₀ : ξ₀ ≠ 0) {Γ Γ' : Set E} {χ ψ : 𝓓(Ω, ℂ)}
     (hdec : ∀ N : ℕ, ∃ C, ∀ η ∈ Γ, (1 + ‖η‖) ^ N * ‖T.localFourier χ η‖ ≤ C)
@@ -358,13 +368,15 @@ private theorem exists_forall_pow_mul_norm_complexPairing_le_of_forall {T : 𝓓
         (hT.mul_left _).norm_le_of_bounded (hsum.mul_left B).hasSum hterm
     _ = B * ∑' m : ZLattice.dual L, ((1 + ‖(m : E)‖) ^ r₀)⁻¹ := tsum_mul_left
 
-/-- **Decay along a nonlinear phase.** Let `Φ(p, x)` be a smooth real phase depending on a
-parameter `p` in a finite-dimensional space, and suppose that `T` is microlocally smooth at
-`(x₀, ξ₀)`, where `ξ₀ = ∇Φ(p₀, ·)(x₀) ≠ 0`. Then there are neighbourhoods `V` of `p₀` and `U` of
-`x₀` such that for every test function `ψ` supported in `U`, the pairing of `T` with
-`ψ 𝐞(-t Φ(p, ·))` decays faster than every power of `t` as `t → ∞`, uniformly for `p ∈ V`. For
-the linear phase `Φ(p, x) = ⟪x, ξ₀⟫` this is the rapid decay of the localized Fourier transform of
-`T` along the ray of `ξ₀`. -/
+/-- *Decay along a nonlinear phase.* Let $`\Phi(p, x)` be a smooth real phase depending on a
+parameter $`p` in a finite-dimensional space, and suppose that {lean}`T` is microlocally smooth at
+$`(x_0, \xi_0)`, where $`\xi_0 = \nabla\Phi(p_0, \cdot)(x_0) \ne 0`. Then there are neighbourhoods
+$`V` of {lean}`p₀` and $`U` of {lean}`x₀` such that for every test function $`\psi` supported in
+$`U`, the pairing of {lean}`T` with $`\psi \mathbf{e}(-t \Phi(p, \cdot))` decays faster than every
+power of $`t` as $`t \to \infty`, uniformly for $`p \in V`. For the linear phase
+$`\Phi(p, x) = \langle x, \xi_0 \rangle` this is the rapid decay of the localized Fourier transform
+of {lean}`T` along the ray of $`\xi_0`.
+-/
 theorem IsMicrolocallySmoothAt.exists_nhds_forall_pow_mul_norm_complexPairing_le
     [FiniteDimensional ℝ F] {T : 𝓓'(Ω, ℂ)} {Φ : F × E → ℝ} (hΦ : ContDiff ℝ ∞ Φ) {p₀ : F} {x₀ : E}
     (h₀ : gradient (fun x ↦ Φ (p₀, x)) x₀ ≠ 0)

@@ -9,31 +9,34 @@ public import TauCeti.Analysis.Fourier.FourierType.Dimension
 import TauCeti.Analysis.Fourier.FourierType.Interpolation
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Optimal Fourier bounds
 
-`TauCeti.fourierENorm X V p q` is the optimal bound for the Fourier transform
-`Lᵖ(V; X) → L^q(V; X)`, with value infinity when no bounded extension exists. For finite
-source exponent it is the operator norm of the unique extension agreeing with the Fourier
-integral on `L¹ ∩ Lᵖ`. In particular every finite optimal bound is attained
-(`TauCeti.fourierBound_toNNReal_fourierENorm`).
+{forward}`TauCeti.fourierENorm` applied to $`X`, $`V`, $`p` and $`q` is the optimal bound for the
+Fourier transform $`L^p(V; X) \to L^q(V; X)`, with value infinity when no bounded extension exists.
+For finite source exponent it is the operator norm of the unique extension agreeing with the Fourier
+integral on $`L^1 \cap L^p`. In particular every finite optimal bound is attained
+({forward}`TauCeti.fourierBound_toNNReal_fourierENorm`).
 
-Interpolation with the `L¹ → L∞` bound lowers the exponent: for `1 ≤ a ≤ p ≤ ∞` with conjugate
-exponents `a'` and `p'`, the optimal bounds satisfy `F_(a) ≤ F_(p) ^ (p' / a')`
-(`TauCeti.fourierENorm_le_rpow_of_le`).
+Interpolation with the $`L^1 \to L^\infty` bound lowers the exponent: for
+$`1 \le a \le p \le \infty` with conjugate exponents $`a'` and $`p'`, the optimal bounds satisfy
+$`F_a \le F_p^{p' / a'}` ({forward}`TauCeti.fourierENorm_le_rpow_of_le`).
 
-For conjugate exponents `1 ≤ p ≤ 2` and `q = p'`, write `F_d` for this optimal bound on
-`ℝᵈ`. The dimension comparison is
+For conjugate exponents $`1 \le p \le 2` and $`q = p'`, write $`F_d` for this optimal bound on
+$`\mathbb{R}^d`. The dimension comparison is
 
-`(p ^ (1 / p) / q ^ (1 / q)) ^ ((d - 1) / 2) F₁ ≤ F_d ≤ F₁ ^ d`.
+$`(p^{1 / p} / q^{1 / q})^{(d - 1) / 2} F_1 \le F_d \le F_1^d`.
 
-The statements include spaces without Fourier type, using extended nonnegative constants,
-and the zero fibre. The convention `∞ ^ (1 / ∞) = 1` is implemented by `toReal`.
+The statements include spaces without Fourier type, using extended nonnegative constants, and the
+zero fibre. The convention $`\infty^{1 / \infty} = 1` is implemented by {name}`ENNReal.toReal`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.4 (Fourier type, its interpolation and dimension comparison).
 -/
 
@@ -44,8 +47,8 @@ open scoped ENNReal NNReal FourierTransform
 
 namespace TauCeti
 
-/-- The optimal Fourier bound at `(p, q)`, or infinity if no bounded extension of the
-Fourier integral from `L¹ ∩ Lᵖ` exists. -/
+/-- The optimal Fourier bound at $`(p, q)`, or infinity if no bounded extension of the
+Fourier integral from $`L^1 \cap L^p` exists. -/
 def fourierENorm (X V : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     [MeasurableSpace V] [BorelSpace V] (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)] : ℝ≥0∞ :=
@@ -68,7 +71,7 @@ theorem FourierBound.fourierENorm_le (h : FourierBound X V p q A) :
   iInf_le_of_le A (iInf_le_of_le h le_rfl)
 
 /-- For finite source exponent, the optimal constant is the operator norm of any bounded
-extension agreeing with the Fourier integral on `L¹ ∩ Lᵖ`. -/
+extension agreeing with the Fourier integral on $`L^1 \cap L^p`. -/
 theorem fourierENorm_eq_nnnorm (hp : p ≠ ∞)
     {U : Lp X p (volume : Measure V) →L[ℂ] Lp X q (volume : Measure V)}
     (hU : ∀ f : Lp X p (volume : Measure V), Integrable (f : V → X) →
@@ -100,9 +103,9 @@ theorem fourierBound_toNNReal_fourierENorm (hp : p ≠ ∞) (h : fourierENorm X 
     FourierBound X V p q (fourierENorm X V p q).toNNReal :=
   (fourierENorm_le_iff hp).1 (by rw [ENNReal.coe_toNNReal h])
 
-/-- **Lowering the exponent of the optimal Fourier constant.** For `1 ≤ a ≤ p`, with `q`
-conjugate to `p` and `r` conjugate to `a`, the optimal constants satisfy
-`F_(a, r) ≤ F_(p, q) ^ (q / r)`, including when `F_(p, q)` is infinite. At `a = 1` the
+/-- *Lowering the exponent of the optimal Fourier constant.* For $`1 \le a \le p`, with {lean}`q`
+conjugate to {lean}`p` and {lean}`r` conjugate to {lean}`a`, the optimal constants satisfy
+$`F_{a, r} \le F_{p, q}^{q / r}`, including when $`F_{p, q}` is infinite. At $`a = 1` the
 exponent is zero and the bound is one. -/
 theorem fourierENorm_le_rpow_of_le [CompleteSpace X] [p.HolderConjugate q] {a r : ℝ≥0∞}
     [Fact (1 ≤ a)] [Fact (1 ≤ r)] [a.HolderConjugate r] (hap : a ≤ p) :
@@ -128,7 +131,7 @@ theorem fourierENorm_congr_of_finrank_eq (h : finrank ℝ V = finrank ℝ W) :
   simp only [fourierENorm_def, fourierBound_congr_of_finrank_eq h]
 
 /-- Iterating the transform in each coordinate bounds the optimal constant in dimension
-`dim W` by the `dim W`-th power of the optimal constant in dimension one. -/
+$`\dim W` by the $`\dim W`-th power of the optimal constant in dimension one. -/
 theorem fourierENorm_le_pow_finrank [CompleteSpace X] (hV : finrank ℝ V = 1)
     (hpq : p ≤ q) (hp : p ≠ ∞) :
     fourierENorm X W p q ≤ fourierENorm X V p q ^ finrank ℝ W := by
@@ -159,7 +162,7 @@ theorem fourierENorm_le_mul_of_finrank_le [CompleteSpace X] (hp : p ≠ ∞)
     simpa only [ENNReal.coe_mul, ENNReal.coe_toNNReal h, ENNReal.ofNNReal_toNNReal] using hb'
 
 /-- The two-sided dimension comparison for optimal Fourier type constants, including when
-the constants are infinite. The endpoint `p = 1`, `q = ∞` uses `∞ ^ (1 / ∞) = 1`. -/
+the constants are infinite. The endpoint $`p = 1`, $`q = \infty` uses $`\infty^{1 / \infty} = 1`. -/
 theorem fourierENorm_euclideanSpace_dimension [CompleteSpace X] {d : ℕ} (hd : 0 < d)
     (hp : p ≤ 2) (hpq : p⁻¹ + q⁻¹ = 1) :
     ENNReal.ofReal ((p.toReal ^ (p⁻¹).toReal / q.toReal ^ (q⁻¹).toReal) ^

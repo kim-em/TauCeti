@@ -11,29 +11,35 @@ import TauCeti.Algebra.Ring.Basic
 import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic Sobolev norms through Fourier coefficients
 
-For `u : ℝ → ℂ` with Fourier coefficients `cₖ(u) = (2π)⁻¹ ∫₀^{2π} exp (-i k x) u x dx`
-(Mathlib's `AddCircle.fourierCoeffOn` on `[0, 2π]`), the periodic Sobolev seminorm and norm are
-`|u|_m = (∑ₖ |k|^{2m} |cₖ(u)|²)^{1/2}` (`TauCeti.fourierSobolevSeminorm`) and
-`‖u‖_l = (∑ₖ (1 + |k|^{2l}) |cₖ(u)|²)^{1/2}` (`TauCeti.fourierSobolevNorm`), with values in
-`ℝ≥0∞`.
+For $`u : \mathbb{R} \to \mathbb{C}` with Fourier coefficients
+$`c_k(u) = (2\pi)^{-1} \int_0^{2\pi} \exp(-i k x) u(x)\, dx` (Mathlib's
+{name}`AddCircle.fourierCoeffOn` on $`[0, 2\pi]`), the periodic Sobolev seminorm and norm are
+$`|u|_m = \left(\sum_k |k|^{2m} |c_k(u)|^2\right)^{1/2}` ({forward}`TauCeti.fourierSobolevSeminorm`)
+and $`\|u\|_l = \left(\sum_k (1 + |k|^{2l}) |c_k(u)|^2\right)^{1/2}`
+({forward}`TauCeti.fourierSobolevNorm`), with values in $`\mathbb{R}\ge0\infty`.
 
-For a `2π`-periodic `u` of class `C^m`, `|u|_m² = (2π)⁻¹ ∫₀^{2π} |u⁽ᵐ⁾|²`: the coefficients of
-`u⁽ᵐ⁾` are `(i k)^m cₖ(u)` (`TauCeti.fourierCoeffOn_iteratedDeriv_two_pi`), and Parseval's identity
-(`AddCircle.hasSum_sq_fourierCoeffOn`) applies to `u⁽ᵐ⁾`.
+For a $`2\pi`-periodic $`u` of class $`C^m`, $`|u|_m^2 = (2\pi)^{-1} \int_0^{2\pi} |u^{(m)}|^2`: the
+coefficients of $`u^{(m)}` are $`(i k)^m c_k(u)`
+({name}`TauCeti.fourierCoeffOn_iteratedDeriv_two_pi`), and Parseval's identity
+({name}`AddCircle.hasSum_sq_fourierCoeffOn`) applies to $`u^{(m)}`.
 
-The norm `‖u‖_l` is finite exactly when the coefficients form an element `a` of the Sobolev space
-`TauCeti.CircleSobolev l ℂ`, whose weights are `(1 + |k|)^l`, and then `‖u‖_l ≤ √2 ‖a‖` and
-`‖a‖ ≤ 2^l ‖u‖_l`. The proof compares the weights termwise:
-`1 + |k|^{2l} ≤ 2 (1 + |k|)^{2l}` and `(1 + |k|)^{2l} ≤ 2^{2l - 1} (1 + |k|^{2l})`.
+The norm $`\|u\|_l` is finite exactly when the coefficients form an element $`a` of the Sobolev
+space {forward_lean}`TauCeti.CircleSobolev l ℂ`, whose weights are $`(1 + |k|)^l`, and then
+$`\|u\|_l \le \sqrt{2} \|a\|` and $`\|a\| \le 2^l \|u\|_l`. The proof compares the weights termwise:
+$`1 + |k|^{2l} \le 2 (1 + |k|)^{2l}` and $`(1 + |k|)^{2l} \le 2^{2l - 1} (1 + |k|^{2l})`.
 
 ## Main results
 
-* `TauCeti.fourierSobolevSeminorm_sq_eq_integral`: the seminorm on the physical side.
-* `TauCeti.fourierSobolevNorm_comparable_circleSobolev`: comparison with `CircleSobolev`.
+* {forward}`TauCeti.fourierSobolevSeminorm_sq_eq_integral`: the seminorm on the physical side.
+* {forward}`TauCeti.fourierSobolevNorm_comparable_circleSobolev`: comparison with
+  {forward_lean (ns := TauCeti)}`CircleSobolev`.
 
 ## References
 
@@ -50,15 +56,15 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The periodic Sobolev seminorm `|u|_m = (∑ₖ |k|^{2m} |cₖ(u)|²)^{1/2}`, in `ℝ≥0∞`, with the
-Fourier coefficients `cₖ(u)` of `u` on `[0, 2π]`. -/
+/-- The periodic Sobolev seminorm $`|u|_m = \left(\sum_k |k|^{2m} |c_k(u)|^2\right)^{1/2}`, in
+$`\mathbb{R}\ge0\infty`, with the Fourier coefficients $`c_k(u)` of {lean}`u` on $`[0, 2\pi]`. -/
 def fourierSobolevSeminorm (m : ℕ) (u : ℝ → ℂ) : ℝ≥0∞ :=
   (∑' k : ℤ, ((‖(k : ℂ)‖₊ : ℝ≥0∞) ^ (2 * m) *
     (‖AddCircle.fourierCoeffOn Real.two_pi_pos u k‖₊ : ℝ≥0∞) ^ 2)) ^ (1 / 2 : ℝ)
 
-/-- The periodic Sobolev norm `‖u‖_l = (∑ₖ (1 + |k|^{2l}) |cₖ(u)|²)^{1/2}`, in `ℝ≥0∞`, with the
-Fourier coefficients `cₖ(u)` of `u` on `[0, 2π]`. At `k = 0` the weight is `1 + 0^{2l}`, which
-is `2` for `l = 0`. -/
+/-- The periodic Sobolev norm $`\|u\|_l = \left(\sum_k (1 + |k|^{2l}) |c_k(u)|^2\right)^{1/2}`, in
+$`\mathbb{R}\ge0\infty`, with the Fourier coefficients $`c_k(u)` of {lean}`u` on $`[0, 2\pi]`. At
+$`k = 0` the weight is $`1 + 0^{2l}`, which is $`2` for $`l = 0`. -/
 def fourierSobolevNorm (l : ℕ) (u : ℝ → ℂ) : ℝ≥0∞ :=
   (∑' k : ℤ, ((1 + (‖(k : ℂ)‖₊ : ℝ≥0∞) ^ (2 * l)) *
     (‖AddCircle.fourierCoeffOn Real.two_pi_pos u k‖₊ : ℝ≥0∞) ^ 2)) ^ (1 / 2 : ℝ)
@@ -79,7 +85,7 @@ theorem fourierSobolevNorm_sq (l : ℕ) (u : ℝ → ℂ) :
   unfold fourierSobolevNorm
   simpa [one_div] using ENNReal.rpow_inv_natCast_pow two_ne_zero _
 
-/-- The periodic Sobolev seminorm with real summands embedded in `ℝ≥0∞`. -/
+/-- The periodic Sobolev seminorm with real summands embedded in $`\mathbb{R}\ge0\infty`. -/
 theorem fourierSobolevSeminorm_eq_rpow_tsum (m : ℕ) (u : ℝ → ℂ) :
     fourierSobolevSeminorm m u = (∑' k : ℤ, ENNReal.ofReal (|(k : ℝ)| ^ (2 * m) *
       ‖AddCircle.fourierCoeffOn Real.two_pi_pos u k‖ ^ 2)) ^ (1 / 2 : ℝ) := by
@@ -90,7 +96,7 @@ theorem fourierSobolevSeminorm_eq_rpow_tsum (m : ℕ) (u : ℝ → ℂ) :
   push_cast
   rw [Complex.norm_intCast]
 
-/-- The periodic Sobolev norm with real summands embedded in `ℝ≥0∞`. -/
+/-- The periodic Sobolev norm with real summands embedded in $`\mathbb{R}\ge0\infty`. -/
 theorem fourierSobolevNorm_eq_rpow_tsum (l : ℕ) (u : ℝ → ℂ) :
     fourierSobolevNorm l u = (∑' k : ℤ, ENNReal.ofReal ((1 + |(k : ℝ)| ^ (2 * l)) *
       ‖AddCircle.fourierCoeffOn Real.two_pi_pos u k‖ ^ 2)) ^ (1 / 2 : ℝ) := by
@@ -101,8 +107,8 @@ theorem fourierSobolevNorm_eq_rpow_tsum (l : ℕ) (u : ℝ → ℂ) :
   push_cast
   rw [Complex.norm_intCast]
 
-/-- **The seminorm on the physical side.** For a `2π`-periodic `u` of class `C^m`,
-`|u|_m² = (2π)⁻¹ ∫₀^{2π} |u⁽ᵐ⁾|²`. -/
+/-- *The seminorm on the physical side.* For a $`2\pi`-periodic {lean}`u` of class $`C^m`,
+$`|u|_m^2 = (2\pi)^{-1} \int_0^{2\pi} |u^{(m)}|^2`. -/
 theorem fourierSobolevSeminorm_sq_eq_integral (m : ℕ) (u : ℝ → ℂ) (hu : ContDiff ℝ m u)
     (hper : Periodic u (2 * π)) :
     fourierSobolevSeminorm m u ^ 2 =
@@ -120,14 +126,14 @@ theorem fourierSobolevSeminorm_sq_eq_integral (m : ℕ) (u : ℝ → ℂ) (hu : 
   congr 1
   simp [norm_pow, mul_pow, ← pow_mul, mul_comm m]
 
-/-- `(1 + |k|^{2l}) |z|² ≤ 2 ((1 + |k|)^l |z|)²`. -/
+/-- $`(1 + |k|^{2l}) |z|^2 \le 2 ((1 + |k|)^l |z|)^2`. -/
 private theorem fourierTerm_le_circleTerm (l : ℕ) (k : ℤ) (z : ℂ) :
     (1 + |(k : ℝ)| ^ (2 * l)) * ‖z‖ ^ 2 ≤ 2 * (CircleSobolev.weight l k * ‖z‖) ^ 2 := by
   rw [CircleSobolev.weight_natCast, mul_pow, ← pow_mul, mul_comm l, ← mul_assoc]
   refine mul_le_mul_of_nonneg_right ?_ (by positivity)
   simpa only [one_pow] using pow_add_pow_le' (n := 2 * l) zero_le_one (abs_nonneg (k : ℝ))
 
-/-- `((1 + |k|)^l |z|)² ≤ 4^l (1 + |k|^{2l}) |z|²`. -/
+/-- $`((1 + |k|)^l |z|)^2 \le 4^l (1 + |k|^{2l}) |z|^2`. -/
 private theorem circleTerm_le_fourierTerm (l : ℕ) (k : ℤ) (z : ℂ) :
     (CircleSobolev.weight l k * ‖z‖) ^ 2 ≤ 4 ^ l * ((1 + |(k : ℝ)| ^ (2 * l)) * ‖z‖ ^ 2) := by
   rw [CircleSobolev.weight_natCast, mul_pow, ← pow_mul, mul_comm l, ← mul_assoc]
@@ -138,7 +144,7 @@ private theorem circleTerm_le_fourierTerm (l : ℕ) (k : ℤ) (z : ℂ) :
   · norm_num
   · omega
 
-/-- When the squared norm is a convergent real series, `‖u‖_l` is its real square root. -/
+/-- When the squared norm is a convergent real series, $`\|u\|_l` is its real square root. -/
 private theorem fourierSobolevNorm_eq_ofReal_sqrt (l : ℕ) (u : ℝ → ℂ)
     (hs : Summable fun k : ℤ ↦ (1 + |(k : ℝ)| ^ (2 * l)) *
       ‖AddCircle.fourierCoeffOn Real.two_pi_pos u k‖ ^ 2) :
@@ -149,9 +155,9 @@ private theorem fourierSobolevNorm_eq_ofReal_sqrt (l : ℕ) (u : ℝ → ℂ)
     ENNReal.ofReal_rpow_of_nonneg (tsum_nonneg fun _ ↦ by positivity) (by norm_num),
     ← Real.sqrt_eq_rpow]
 
-/-- **Comparison with the Sobolev space on the circle.** The norm `‖u‖_l` is finite exactly when
-the Fourier coefficients of `u` form an element `a` of `CircleSobolev l ℂ`, and then
-`‖u‖_l ≤ √2 ‖a‖` and `‖a‖ ≤ 2^l ‖u‖_l`. -/
+/-- *Comparison with the Sobolev space on the circle.* The norm $`\|u\|_l` is finite exactly when
+the Fourier coefficients of {lean}`u` form an element $`a` of {lean}`CircleSobolev l ℂ`, and then
+$`\|u\|_l \le \sqrt{2} \|a\|` and $`\|a\| \le 2^l \|u\|_l`. -/
 theorem fourierSobolevNorm_comparable_circleSobolev (l : ℕ) (u : ℝ → ℂ) :
     (fourierSobolevNorm l u < ∞ ↔
         ∃ a : CircleSobolev l ℂ, a.coeff = AddCircle.fourierCoeffOn Real.two_pi_pos u) ∧

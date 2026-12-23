@@ -6,24 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Fourier.LittlewoodPaley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of the tails of a Littlewood–Paley decomposition
 
-Let `Pⱼ`, `j ∈ ℤ`, be the `L²` Fourier multipliers whose symbols are the homogeneous
-Littlewood–Paley cutoffs `ψⱼ` built from a bump function `φ`, and let the cutoffs whose indices
-differ by at least `L` have disjoint supports. For `f ∈ L²` with blocks `y j = Pⱼ f` and a finite
-set `s` of scales, the block `Pₖ` of the tail `f - ∑_{j ∈ s} y j` sees only the blocks `y j` with
-`j ∉ s` and `|k - j| < L`:
+Let $`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers whose symbols are the homogeneous
+Littlewood–Paley cutoffs $`\psi_j` built from a bump function $`\varphi`, and let the cutoffs whose
+indices differ by at least $`L` have disjoint supports. For $`f \in L^2` with blocks $`y j = P_j f`
+and a finite set $`s` of scales, the block $`P_k` of the tail $`f - \sum_{j \in s} y j` sees only
+the blocks $`y j` with $`j \notin s` and $`|k - j| < L`:
 
-`Pₖ (f - ∑_{j ∈ s} y j) = ∑_{|k - j| < L, j ∉ s} Pₖ (y j)`
+$`P_k (f - \sum_{j \in s} y j) = \sum_{|k - j| < L,\ j \notin s} P_k (y j)`
 
-(`ContDiffBump.fourierMultiplierCLM_sub_sum_eq_sum_sdiff`). Indeed `Pₖ f` is the sum of
-`Pⱼ Pₖ f = Pₖ (y j)` over `|k - j| < L`
-(`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley`), and the other
-`Pₖ (y j)` vanish
-(`ContDiffBump.fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley_eq_zero`). This is how the
-tails of a dyadic series are controlled by the tails of the dyadic norms of the blocks.
+({forward}`ContDiffBump.fourierMultiplierCLM_sub_sum_eq_sum_sdiff`). Indeed $`P_k f` is the sum of
+$`P_j P_k f = P_k (y j)` over $`|k - j| < L`
+({name}`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley`), and the other
+$`P_k (y j)` vanish
+({name}`ContDiffBump.fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley_eq_zero`). This is
+how the tails of a dyadic series are controlled by the tails of the dyadic norms of the blocks.
 -/
 
 public section
@@ -37,9 +40,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] (φ : ContDiffBump (0 : V))
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Tails of the blocks of an `L²` function.** Let `y j = Pⱼ f` be the `L²` blocks of `f`, and let
-the cutoffs whose indices differ by at least `L` have disjoint supports. Then
-`Pₖ (f - ∑_{j ∈ s} y j)` is the sum of `Pₖ (y j)` over the scales `j ∉ s` with `|k - j| < L`. -/
+/-- *Tails of the blocks of an $`L^2` function.* Let $`y j = P_j f` be the $`L^2` blocks of
+{lean}`f`, and let the cutoffs whose indices differ by at least {lean}`L` have disjoint supports.
+Then $`P_k (f - \sum_{j \in s} y j)` is the sum of $`P_k (y j)` over the scales $`j \notin s` with
+$`|k - j| < L`. -/
 theorem fourierMultiplierCLM_sub_sum_eq_sum_sdiff {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : V, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)

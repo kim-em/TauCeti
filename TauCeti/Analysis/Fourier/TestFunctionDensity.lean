@@ -22,70 +22,83 @@ import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.Convolution.Decay
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Joint density of test functions in `Lᵖ ∩ 𝓕⁻¹(L¹)`
+# Joint density of test functions in $`L^p \cap \mathcal{F}^{-1}(L^1)`
 
-Let `V` be a finite-dimensional real inner product space, `E` a complex Banach space and
-`1 ≤ p < ∞`. The inverse Fourier transform `𝓕⁻ v` of an integrable `v : V → E` determines `v`
-up to almost-everywhere equality (`Real.Lp.fourierTransformInvCLM_injective`), so the functions
-`𝓕⁻ v` lying in `Lᵖ(V; E)` form a space normed by the *joint norm* `‖v‖₁ + ‖𝓕⁻ v‖_p`. This file
-proves that smooth compactly supported functions are dense in it for both descriptions of its
-elements:
+Let $`V` be a finite-dimensional real inner product space, $`E` a complex Banach space and
+$`1 \le p < \infty`. The inverse Fourier transform $`\mathcal{F}^- v` of an integrable
+$`v : V \to E` determines $`v` up to almost-everywhere equality
+({name (scope := "TauCeti.Analysis.Fourier.IntegrableUniqueness")}`Real.Lp.fourierTransformInvCLM_injective`),
+so the functions $`\mathcal{F}^- v` lying in $`L^p(V; E)` form a space normed by the _joint norm_
+$`\|v\|_1 + \|\mathcal{F}^- v\|_p`. This file proves that smooth compactly supported functions are
+dense in it for both descriptions of its elements:
 
 * inverse Fourier transforms of smooth compactly supported data are dense: there is a smooth
-  compactly supported `ψ` with `‖v - ψ‖₁ + ‖𝓕⁻ v - 𝓕⁻ ψ‖_p < ε`
-  (`exists_contDiff_hasCompactSupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt`);
-* smooth compactly supported functions are dense: there is a smooth compactly supported `φ` with
-  `‖v - 𝓕 φ‖₁ + ‖𝓕⁻ v - φ‖_p < ε`
-  (`exists_contDiff_hasCompactSupport_eLpNorm_sub_fourier_add_eLpNorm_fourierInv_sub_lt`).
+  compactly supported $`\psi` with
+  $`\|v - \psi\|_1 + \|\mathcal{F}^- v - \mathcal{F}^- \psi\|_p < \varepsilon`
+  ({forward (full := MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt)}`exists_contDiff_hasCompactSupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt`);
+* smooth compactly supported functions are dense: there is a smooth compactly supported $`\varphi`
+  with $`\|v - \mathcal{F} \varphi\|_1 + \|\mathcal{F}^- v - \varphi\|_p < \varepsilon`
+  ({forward (full := MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_eLpNorm_sub_fourier_add_eLpNorm_fourierInv_sub_lt)}`exists_contDiff_hasCompactSupport_eLpNorm_sub_fourier_add_eLpNorm_fourierInv_sub_lt`).
 
-For `1 < p < ∞` on a nonzero space, the data may moreover vanish near the zero frequency: there is
-a smooth compactly supported `ψ` with `0 ∉ tsupport ψ` and `‖v - ψ‖₁ + ‖𝓕⁻ v - 𝓕⁻ ψ‖_p < ε`, by
-`exists_contDiff_hasCompactSupport_zero_notMem_tsupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt`.
-This fails for `p = 1`: every `L¹` limit of such inverse transforms has integral zero
-(`TauCeti.integral_eq_zero_of_tendsto_eLpNorm_fourierInv_sub`).
+For $`1 < p < \infty` on a nonzero space, the data may moreover vanish near the zero frequency:
+there is a smooth compactly supported $`\psi` with $`0 \notin \operatorname{tsupport}(\psi)` and
+$`\|v - \psi\|_1 + \|\mathcal{F}^- v - \mathcal{F}^- \psi\|_p < \varepsilon`, by
+{forward (full := MeasureTheory.Integrable.exists_contDiff_hasCompactSupport_zero_notMem_tsupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt)}`exists_contDiff_hasCompactSupport_zero_notMem_tsupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt`.
+This fails for $`p = 1`: every $`L^1` limit of such inverse transforms has integral zero
+({name (scope := "TauCeti.Analysis.Fourier.Inversion")}`TauCeti.integral_eq_zero_of_tendsto_eLpNorm_fourierInv_sub`).
 
 All three theorems, and the three convergence lemmas below, are in the namespace
-`MeasureTheory.Integrable`, for dot notation on the integrability of `v`.
+{name}`MeasureTheory.Integrable`, for dot notation on the integrability of $`v`.
 
-Since smooth compactly supported functions are Schwartz functions, Schwartz functions are dense
-as well. The sequential form is
-`exists_schwartzMap_tendsto_eLpNorm_sub_and_fourierInv_sub`. In the spatial picture,
-`exists_integrable_fourierInv_approximation` approximates any function in `L¹ ∩ Lᵖ`
-simultaneously in both norms by integrable inverse Fourier core functions. These joint
-approximations allow integral pairings to pass from Fourier-core tests to simple functions.
+Since smooth compactly supported functions are Schwartz functions, Schwartz functions are dense as
+well. The sequential form is
+{forward (full := MeasureTheory.Integrable.exists_schwartzMap_tendsto_eLpNorm_sub_and_fourierInv_sub)}`exists_schwartzMap_tendsto_eLpNorm_sub_and_fourierInv_sub`.
+In the spatial picture,
+{forward (full := MeasureTheory.Integrable.exists_integrable_fourierInv_approximation)}`exists_integrable_fourierInv_approximation`
+approximates any function in $`L^1 \cap L^p` simultaneously in both norms by integrable inverse
+Fourier core functions. These joint approximations allow integral pairings to pass from Fourier-core
+tests to simple functions.
 
-The first statement is proved by two operations on the datum `v`, each of which converges in the
+The first statement is proved by two operations on the datum $`v`, each of which converges in the
 joint norm.
 
-* *Mollification of the datum.* Convolving `v` with the dilations `η_δ = δ⁻ᵈ η (δ⁻¹ •)` of an
-  integrable real kernel of integral one converges to `v` in `L¹`. On the other side it multiplies
-  `𝓕⁻ v` by `𝓕⁻ η_δ`, which is bounded by `∫ |η|` and tends to `1` pointwise, so dominated
-  convergence gives convergence in `Lᵖ` (`MeasureTheory.Integrable.tendsto_fourierInv_comp_inv_smul`
-  and `Integrable.tendsto_eLpNorm_convolution_sub_add_eLpNorm_fourierInv_convolution_sub`).
-* *Frequency cutoff.* Multiplying `v` by `𝓕 k (ε •)`, for an integrable kernel `k` of integral
-  one, converges to `v` in `L¹` by dominated convergence, since `𝓕 k` is continuous, bounded by
-  `∫ ‖k‖` and equal to `1` at `0`. On the other side it convolves `𝓕⁻ v` with the dilations of `k`,
-  and these form an approximate identity on `Lᵖ`
-  (`MeasureTheory.Integrable.tendsto_eLpNorm_smul_sub_add_eLpNorm_fourierInv_smul_sub`).
+* _Mollification of the datum._ Convolving $`v` with the dilations
+  $`\eta_{\delta} = \delta^{-d} \eta (\delta^{-1} \cdot)` of an integrable real kernel of integral
+  one converges to $`v` in $`L^1`. On the other side it multiplies $`\mathcal{F}^- v` by
+  $`\mathcal{F}^- \eta_{\delta}`, which is bounded by $`\int |\eta|` and tends to $`1` pointwise, so
+  dominated convergence gives convergence in $`L^p`
+  ({name}`MeasureTheory.Integrable.tendsto_fourierInv_comp_inv_smul` and
+  {forward (full := MeasureTheory.Integrable.tendsto_eLpNorm_convolution_sub_add_eLpNorm_fourierInv_convolution_sub)}`Integrable.tendsto_eLpNorm_convolution_sub_add_eLpNorm_fourierInv_convolution_sub`).
+* _Frequency cutoff._ Multiplying $`v` by $`\mathcal{F} k (\varepsilon \cdot)`, for an integrable
+  kernel $`k` of integral one, converges to $`v` in $`L^1` by dominated convergence, since
+  $`\mathcal{F} k` is continuous, bounded by $`\int \|k\|` and equal to $`1` at $`0`. On the other
+  side it convolves $`\mathcal{F}^- v` with the dilations of $`k`, and these form an approximate
+  identity on $`L^p`
+  ({forward}`MeasureTheory.Integrable.tendsto_eLpNorm_smul_sub_add_eLpNorm_fourierInv_smul_sub`).
 
 Mollifying with a smooth compactly supported kernel and then cutting off with a bump function
-`χ = 𝓕 (𝓕⁻ χ)` gives a smooth compactly supported datum. For the second statement, the inverse
-transform of such a datum is a Schwartz function. Compactly supported Schwartz functions are dense
-in the Schwartz space (`SchwartzMap.dense_hasCompactSupport`), and the Schwartz topology controls
-both the `Lᵖ` norm of a function and the `L¹` norm of its Fourier transform.
+$`\chi = \mathcal{F} (\mathcal{F}^- \chi)` gives a smooth compactly supported datum. For the second
+statement, the inverse transform of such a datum is a Schwartz function. Compactly supported
+Schwartz functions are dense in the Schwartz space ({name}`SchwartzMap.dense_hasCompactSupport`),
+and the Schwartz topology controls both the $`L^p` norm of a function and the $`L^1` norm of its
+Fourier transform.
 
-For the third statement, subtract from a smooth compactly supported datum `v` its low-frequency
-part `χ (R •) • v`, where `χ` equals one near zero. As `R → ∞` this part tends to zero in `L¹` by
-dominated convergence and the Riemann–Lebesgue lemma. Its inverse transform is the convolution of
-`𝓕⁻ v` with the broad dilation `R⁻ᵈ (𝓕⁻ χ) (R⁻¹ •)`, and convolution with these dilations tends
-strongly to zero on `Lᵖ` for `1 < p < ∞`
-(`MeasureTheory.Integrable.tendsto_eLpNorm_smul_add_eLpNorm_fourierInv_smul_atTop`).
+For the third statement, subtract from a smooth compactly supported datum $`v` its low-frequency
+part $`\chi (R \cdot) \cdot v`, where $`\chi` equals one near zero. As $`R \to \infty` this part
+tends to zero in $`L^1` by dominated convergence and the Riemann–Lebesgue lemma. Its inverse
+transform is the convolution of $`\mathcal{F}^- v` with the broad dilation
+$`R^{-d} (\mathcal{F}^- \chi) (R^{-1} \cdot)`, and convolution with these dilations tends strongly
+to zero on $`L^p` for $`1 < p < \infty`
+({forward}`MeasureTheory.Integrable.tendsto_eLpNorm_smul_add_eLpNorm_fourierInv_smul_atTop`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Section 2.4.
 -/
 
@@ -103,10 +116,11 @@ variable {V E : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 
 namespace MeasureTheory.Integrable
 
-/-- **Mollifying an integrable datum converges in the joint norm.** Let `v` be integrable with
-`𝓕⁻ v ∈ Lᵖ` for a finite exponent `p`, and let `η` be an integrable real kernel with `∫ η = 1`.
-The convolutions of `v` with the dilations `η_δ = δ⁻ᵈ η (δ⁻¹ •)` converge to `v` in `L¹`, and
-their inverse Fourier transforms converge to `𝓕⁻ v` in `Lᵖ`, as `δ → 0⁺`. -/
+/-- *Mollifying an integrable datum converges in the joint norm.* Let {lean}`v` be integrable with
+$`\mathcal{F}^- v \in L^p` for a finite exponent {lean}`p`, and let {lean}`η` be an integrable real
+kernel with {lean}`∫ ξ, η ξ = 1`. The convolutions of {lean}`v` with the dilations
+$`\eta_{\delta} = \delta^{-d} \eta (\delta^{-1} \cdot)` converge to {lean}`v` in $`L^1`, and their
+inverse Fourier transforms converge to $`\mathcal{F}^- v` in $`L^p`, as $`\delta \to 0^+`. -/
 theorem tendsto_eLpNorm_convolution_sub_add_eLpNorm_fourierInv_convolution_sub
     (hv : Integrable v) (hp : p ≠ ⊤) (hvp : MemLp (𝓕⁻ v) p) {η : V → ℝ} (hη : Integrable η)
     (hη1 : ∫ ξ, η ξ = 1) :
@@ -142,11 +156,12 @@ theorem tendsto_eLpNorm_convolution_sub_add_eLpNorm_fourierInv_convolution_sub
         hηc.tendsto_fourierInv_comp_inv_smul x
   simpa only [hmul, add_zero] using h₁.add h₂
 
-/-- **A frequency cutoff converges in the joint norm.** Let `v` be integrable with `𝓕⁻ v ∈ Lᵖ`,
-`1 ≤ p < ∞`, and let `k` be an integrable complex kernel with `∫ k = 1`, so that its Fourier
-transform `𝓕 k` is continuous, bounded and equal to `1` at `0`. The products `𝓕 k (ε •) • v`
-converge to `v` in `L¹`, and their inverse Fourier transforms converge to `𝓕⁻ v` in `Lᵖ`, as
-`ε → 0⁺`. -/
+/-- *A frequency cutoff converges in the joint norm.* Let {lean}`v` be integrable with
+$`\mathcal{F}^- v \in L^p`, $`1 \le p < \infty`, and let {lean}`k` be an integrable complex kernel
+with {lean}`∫ y, k y = 1`, so that its Fourier transform {lean}`𝓕 k` is continuous, bounded and
+equal to $`1` at $`0`. The products $`\mathcal{F} k (\varepsilon \cdot) \cdot v` converge to
+{lean}`v` in $`L^1`, and their inverse Fourier transforms converge to $`\mathcal{F}^- v` in $`L^p`,
+as $`\varepsilon \to 0^+`. -/
 theorem tendsto_eLpNorm_smul_sub_add_eLpNorm_fourierInv_smul_sub [Fact (1 ≤ p)] (hv : Integrable v)
     (hp : p ≠ ⊤) (hvp : MemLp (𝓕⁻ v) p) {k : V → ℂ} (hk : Integrable k) (hk1 : ∫ y, k y = 1) :
     Tendsto (fun ε : ℝ ↦ eLpNorm ((fun ξ ↦ 𝓕 k (ε • ξ) • v ξ) - v) 1 volume +
@@ -176,9 +191,10 @@ theorem tendsto_eLpNorm_smul_sub_add_eLpNorm_fourierInv_smul_sub [Fact (1 ≤ p)
     simp only [lsmul_apply, TauCeti.fourier_inv_pow_finrank_smul_comp_inv_smul k hε]
   simpa only [add_zero] using h₁.add h₂'
 
-/-- **Inverse Fourier transforms of test functions are jointly dense.** Let `v : V → E` be
-integrable with `𝓕⁻ v ∈ Lᵖ`, `1 ≤ p < ∞`. For every `ε > 0` there is a smooth compactly supported
-`ψ` with `‖v - ψ‖₁ + ‖𝓕⁻ v - 𝓕⁻ ψ‖_p < ε`. -/
+/-- *Inverse Fourier transforms of test functions are jointly dense.* Let $`v : V \to E` be
+integrable with $`\mathcal{F}^- v \in L^p`, $`1 \le p < \infty`. For every $`\varepsilon > 0` there
+is a smooth compactly supported $`\psi` with
+$`\|v - \psi\|_1 + \|\mathcal{F}^- v - \mathcal{F}^- \psi\|_p < \varepsilon`. -/
 theorem exists_contDiff_hasCompactSupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt
     [Fact (1 ≤ p)] (hv : Integrable v) (hp : p ≠ ⊤) (hvp : MemLp (𝓕⁻ v) p) {ε : ℝ≥0∞}
     (hε : ε ≠ 0) :
@@ -224,10 +240,10 @@ theorem exists_contDiff_hasCompactSupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub
     _ ≤ ε / 2 + ε / 2 := add_le_add (min_le_left _ _) (min_le_left _ _)
     _ = ε := ENNReal.add_halves ε
 
-/-- **Removing low frequencies converges in the joint norm.** Let `v` be integrable with
-`𝓕⁻ v ∈ Lᵖ`, `1 < p < ∞`, on a nonzero space, and let `k` be an integrable complex kernel. The
-products `𝓕 k (R •) • v` tend to zero in `L¹`, and their inverse Fourier transforms tend to zero
-in `Lᵖ`, as `R → ∞`. -/
+/-- *Removing low frequencies converges in the joint norm.* Let {lean}`v` be integrable with
+$`\mathcal{F}^- v \in L^p`, $`1 < p < \infty`, on a nonzero space, and let {lean}`k` be an
+integrable complex kernel. The products $`\mathcal{F} k (R \cdot) \cdot v` tend to zero in $`L^1`,
+and their inverse Fourier transforms tend to zero in $`L^p`, as $`R \to \infty`. -/
 theorem tendsto_eLpNorm_smul_add_eLpNorm_fourierInv_smul_atTop [Nontrivial V] (hv : Integrable v)
     (hp : 1 < p) (hp_top : p ≠ ⊤) (hvp : MemLp (𝓕⁻ v) p) {k : V → ℂ} (hk : Integrable k) :
     Tendsto (fun R : ℝ ↦ eLpNorm (fun ξ ↦ 𝓕 k (R • ξ) • v ξ) 1 volume +
@@ -264,9 +280,10 @@ theorem tendsto_eLpNorm_smul_add_eLpNorm_fourierInv_smul_atTop [Nontrivial V] (h
     simp only [lsmul_apply, TauCeti.fourier_inv_pow_finrank_smul_comp_inv_smul k hR]
   simpa only [Pi.sub_def, Pi.zero_apply, sub_zero, add_zero] using h₁.add h₂
 
-/-- **Test functions are jointly dense.** Let `v : V → E` be integrable with `𝓕⁻ v ∈ Lᵖ`,
-`1 ≤ p < ∞`. For every `ε > 0` there is a smooth compactly supported `φ` with
-`‖v - 𝓕 φ‖₁ + ‖𝓕⁻ v - φ‖_p < ε`. -/
+/-- *Test functions are jointly dense.* Let $`v : V \to E` be integrable with
+$`\mathcal{F}^- v \in L^p`, $`1 \le p < \infty`. For every $`\varepsilon > 0` there is a smooth
+compactly supported $`\varphi` with
+$`\|v - \mathcal{F} \varphi\|_1 + \|\mathcal{F}^- v - \varphi\|_p < \varepsilon`. -/
 theorem exists_contDiff_hasCompactSupport_eLpNorm_sub_fourier_add_eLpNorm_fourierInv_sub_lt
     [Fact (1 ≤ p)] (hv : Integrable v) (hp : p ≠ ⊤) (hvp : MemLp (𝓕⁻ v) p) {ε : ℝ≥0∞}
     (hε : ε ≠ 0) :
@@ -309,10 +326,11 @@ theorem exists_contDiff_hasCompactSupport_eLpNorm_sub_fourier_add_eLpNorm_fourie
     _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hψε hgF
     _ = ε := ENNReal.add_halves ε
 
-/-- **Inverse Fourier transforms of test functions vanishing near zero are jointly dense.** Let
-`v : V → E` be integrable with `𝓕⁻ v ∈ Lᵖ`, `1 < p < ∞`, on a nonzero space. For every `ε > 0`
-there is a smooth compactly supported `ψ` vanishing on a neighbourhood of `0` with
-`‖v - ψ‖₁ + ‖𝓕⁻ v - 𝓕⁻ ψ‖_p < ε`. -/
+/-- *Inverse Fourier transforms of test functions vanishing near zero are jointly dense.* Let
+$`v : V \to E` be integrable with $`\mathcal{F}^- v \in L^p`, $`1 < p < \infty`, on a nonzero space.
+For every $`\varepsilon > 0` there is a smooth compactly supported $`\psi` vanishing on a
+neighbourhood of $`0` with
+$`\|v - \psi\|_1 + \|\mathcal{F}^- v - \mathcal{F}^- \psi\|_p < \varepsilon`. -/
 theorem
     exists_contDiff_hasCompactSupport_zero_notMem_tsupport_eLpNorm_sub_add_eLpNorm_fourierInv_sub_lt
     [Nontrivial V] (hv : Integrable v) (hp : 1 < p) (hp_top : p ≠ ⊤) (hvp : MemLp (𝓕⁻ v) p)
@@ -358,7 +376,7 @@ theorem
       _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hψε hRε
       _ = ε := ENNReal.add_halves ε
 
-/-- An integrable `Lᵖ` function can be approximated simultaneously in `L¹` and `Lᵖ` by inverse
+/-- An integrable $`L^p` function can be approximated simultaneously in $`L^1` and $`L^p` by inverse
 Fourier transforms of integrable data whose inverse transforms are themselves integrable.
 This provides Fourier-core tests for integral duality arguments. -/
 theorem exists_integrable_fourierInv_approximation [Fact (1 ≤ p)] {f : V → E}
@@ -406,7 +424,7 @@ theorem exists_integrable_fourierInv_approximation [Fact (1 ≤ p)] {f : V → E
   · simpa only [heq, hk1, one_smul, K, Function.comp_def] using
       (TauCeti.tendsto_eLpNorm_convolution_comp_inv_smul_sub hp hk hfp).comp hδlim
 
-/-- Schwartz data approximate integrable frequency data jointly in `L¹` and in the `Lᵖ` norm
+/-- Schwartz data approximate integrable frequency data jointly in $`L^1` and in the $`L^p` norm
 of their inverse Fourier transforms. -/
 theorem exists_schwartzMap_tendsto_eLpNorm_sub_and_fourierInv_sub [Fact (1 ≤ p)]
     (hv : Integrable v) (hp : p ≠ (∞ : ℝ≥0∞)) (hvp : MemLp (𝓕⁻ v) p volume) :

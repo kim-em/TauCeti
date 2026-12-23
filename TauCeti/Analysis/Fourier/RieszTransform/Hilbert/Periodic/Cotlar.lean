@@ -14,50 +14,55 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Cotangent.Sign
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotlar's identity and the doubling of exponents for the periodic Hilbert transform
 
-For a mean-zero trigonometric polynomial `f`, the polynomial `f + i H f` has only positive
+For a mean-zero trigonometric polynomial $`f`, the polynomial $`f + i H f` has only positive
 frequencies, and bilinear products of such polynomials again have only positive frequencies.
-This gives **Cotlar's identity**
+This gives *Cotlar's identity*
 
-`B (H f) (H g) = B f g + H (B (H f) g + B f (H g))`
+$`B(H f, H g) = B(f, g) + H(B(H f, g) + B(f, H g))`
 
-for every continuous bilinear pairing `B` with values in a complete space `Z`, with the product
-on the frequency sums `s + t`
-(`ContinuousLinearMap.apply_periodicHilbertSum_eq_add_periodicHilbertSum`). On frequencies it
-is the symbol identity `σ m σ n = 1 + σ (m + n) (σ m + σ n)` for `n ≠ 0`
-(`Int.periodicHilbertSymbol_mul_periodicHilbertSymbol`), so only `g` needs mean zero. A
-sesquilinear pairing `B` is conjugate-linear in its first argument, which reverses the
-frequencies of that argument:
-`conj e_m = e_{-m}`, and `conj (σ m) = σ (-m)` since the symbol is odd and purely imaginary.
-The symbol identity at `-m` then gives the same identity for every continuous sesquilinear
-pairing `B` with values in a complete space `Z`, with the product on the frequency differences
-`t - s` (`ContinuousLinearMap.apply_periodicHilbertSum_eq_add_periodicHilbertSumₛₗ`).
+for every continuous bilinear pairing $`B` with values in a complete space $`Z`, with the product on
+the frequency sums $`s + t`
+({forward}`ContinuousLinearMap.apply_periodicHilbertSum_eq_add_periodicHilbertSum`). On frequencies
+it is the symbol identity $`\sigma m \sigma n = 1 + \sigma (m + n) (\sigma m + \sigma n)` for
+$`n \ne 0` ({name}`Int.periodicHilbertSymbol_mul_periodicHilbertSymbol`), so only $`g` needs mean
+zero. A sesquilinear pairing $`B` is conjugate-linear in its first argument, which reverses the
+frequencies of that argument: $`\operatorname{conj}(e_m) = e_{-m}`, and
+$`\operatorname{conj}(\sigma(m)) = \sigma(-m)` since the symbol is odd and purely imaginary. The
+symbol identity at $`-m` then gives the same identity for every continuous sesquilinear pairing $`B`
+with values in a complete space $`Z`, with the product on the frequency differences $`t - s`
+({forward}`ContinuousLinearMap.apply_periodicHilbertSum_eq_add_periodicHilbertSumₛₗ`).
 
-Suppose a sesquilinear `B` satisfies `‖B x y‖ ≤ ‖x‖ ‖y‖` and `‖x‖² ≤ ‖B x x‖`. Taking
-`g = f`, Hölder's inequality turns the identity into
-`‖H f‖₂ₚ² ≤ ‖f‖₂ₚ² + 2 h ‖f‖₂ₚ ‖H f‖₂ₚ`, where `h` bounds the Hilbert transform on mean-zero
-`Z`-valued polynomials in `Lᵖ`. Solving the quadratic inequality
-(`Real.le_add_sqrt_sq_add_one_mul_of_sq_le`) gives the bound `h + √(h² + 1)` on mean-zero
-`X`-valued polynomials in `L²ᵖ` (`ContinuousLinearMap.eLpNorm_periodicHilbertSum_two_mul_le`).
-This is Cotlar's doubling recursion. Both conditions hold for the inner product of a Hilbert
-space, with values in `ℂ`, and, by Hölder's inequality for Schatten norms, for `(x, y) ↦ x⋆ y`
-from `S²ᵖ` to `Sᵖ`.
+Suppose a sesquilinear $`B` satisfies $`\|B x y\| \le \|x\| \|y\|` and $`\|x\|^2 \le \|B x x\|`.
+Taking $`g = f`, Hölder's inequality turns the identity into
+$`\|H f\|_{2p}^2 \le \|f\|_{2p}^2 + 2 h \|f\|_{2p} \|H f\|_{2p}`, where $`h` bounds the Hilbert
+transform on mean-zero $`Z`-valued polynomials in $`L^p`. Solving the quadratic inequality
+({name}`Real.le_add_sqrt_sq_add_one_mul_of_sq_le`) gives the bound $`h + \sqrt{h^2 + 1}` on
+mean-zero $`X`-valued polynomials in $`L^{2p}`
+({forward}`ContinuousLinearMap.eLpNorm_periodicHilbertSum_two_mul_le`). This is Cotlar's doubling
+recursion. Both conditions hold for the inner product of a Hilbert space, with values in
+$`\mathbb{C}`, and, by Hölder's inequality for Schatten norms, for $`(x, y) \mapsto x^\star y` from
+$`S^{2p}` to $`S^p`.
 
-With the inner product the recursion starts at `L²`, where the transform is an isometry on
-mean-zero polynomials (`TauCeti.eLpNorm_periodicHilbertSum_two_eq`). Since
-`cot (x / 2) = cot x + √(cot² x + 1)` whenever `sin x > 0`, it yields the bound
-`cot (π / 2ⁿ⁺¹)` on mean-zero polynomials with values in a complex inner product space, in
-`L^{2ⁿ}` (`TauCeti.eLpNorm_periodicHilbertSum_two_pow_le_cot_mul`). Pichorides showed that
-`cot (π / 2p)` is the optimal constant on scalar `Lᵖ` for `p ≥ 2`.
+With the inner product the recursion starts at $`L^2`, where the transform is an isometry on
+mean-zero polynomials ({forward}`TauCeti.eLpNorm_periodicHilbertSum_two_eq`). Since
+$`\operatorname{cot}(x / 2) = \operatorname{cot}(x) + \sqrt{\operatorname{cot}^2(x) + 1}` whenever
+$`\sin x > 0`, it yields the bound $`\operatorname{cot}(\pi / 2^{n+1})` on mean-zero polynomials
+with values in a complex inner product space, in $`L^{2^n}`
+({forward}`TauCeti.eLpNorm_periodicHilbertSum_two_pow_le_cot_mul`). Pichorides showed that
+$`\operatorname{cot}(\pi / 2p)` is the optimal constant on scalar $`L^p` for $`p \ge 2`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.4.
-* M. Cotlar, *A unified theory of Hilbert transforms and ergodic theorems*,
+* M. Cotlar, _A unified theory of Hilbert transforms and ergodic theorems_,
   Rev. Mat. Cuyana 1 (1955), 105–167.
 * S. K. Pichorides, *On the best values of the constants in the theorems of M. Riesz,
   Zygmund and Kolmogorov*, Studia Math. 44 (1972), 165–179.
@@ -77,15 +82,15 @@ variable {T : ℝ} {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
   [NormedAddCommGroup Y] [NormedSpace ℂ Y] [NormedAddCommGroup Z] [NormedSpace ℂ Z]
   {σ : ℂ →+* ℂ} {φ : ℤ → ℤ}
 
-/-- The Fourier coefficients of `B (H f) g + B f (H g)`, for a pairing `B` that sends the
-frequency `m` of its first argument to `φ m`. -/
+/-- The Fourier coefficients of $`B(H f, g) + B(f, H g)`, for a pairing {lean}`B` that sends the
+frequency $`m` of its first argument to $`\varphi m`. -/
 private def cotlarCoeff (B : X →SL[σ] Y →L[ℂ] Z) (φ : ℤ → ℤ) (s t : Finset ℤ) (a : ℤ → X)
     (b : ℤ → Y) (k : ℤ) : Z :=
   ∑ m ∈ s, ∑ n ∈ t, if φ m + n = k then
     (periodicHilbertSymbol (φ m) + periodicHilbertSymbol n) • B (a m) (b n) else 0
 
-/-- The product `B (H f) g + B f (H g)` is the trigonometric polynomial with coefficients
-`cotlarCoeff`, on any set `u` of frequencies containing the sums `φ m + n`. -/
+/-- The product $`B(H f, g) + B(f, H g)` is the trigonometric polynomial with coefficients
+{name}`cotlarCoeff`, on any set {lean}`u` of frequencies containing the sums $`\varphi m + n`. -/
 private theorem apply_periodicHilbertSum_add_apply_periodicHilbertSum
     (hφ : ∀ m (x : AddCircle T), σ (AddCircle.fourier m x) = AddCircle.fourier (φ m) x)
     (hσ : ∀ m, σ (periodicHilbertSymbol m) = periodicHilbertSymbol (φ m))
@@ -102,7 +107,7 @@ private theorem apply_periodicHilbertSum_add_apply_periodicHilbertSum
   simp only [map_smulₛₗ, smul_apply, hσ, RingHom.id_apply]
   module
 
-/-- The paired polynomial `B (H f) g + B f (H g)` has mean zero. -/
+/-- The paired polynomial $`B(H f, g) + B(f, H g)` has mean zero. -/
 private theorem cotlarCoeff_zero (B : X →SL[σ] Y →L[ℂ] Z) (φ : ℤ → ℤ) (s t : Finset ℤ)
     (a : ℤ → X) (b : ℤ → Y) : cotlarCoeff B φ s t a b 0 = 0 := by
   refine Finset.sum_eq_zero fun m _ ↦ Finset.sum_eq_zero fun n _ ↦ ?_
@@ -111,11 +116,11 @@ private theorem cotlarCoeff_zero (B : X →SL[σ] Y →L[ℂ] Z) (φ : ℤ → �
   · rfl
 
 /-- With the first frequency reversed, the frequencies of a sesquilinear product lie in the
-differences `t - s`. -/
+differences $`t - s`. -/
 private theorem neg_add_mem_sub {s t : Finset ℤ} : ∀ m ∈ s, ∀ n ∈ t, -m + n ∈ t - s :=
   fun _ hm _ hn ↦ by simpa only [neg_add_eq_sub] using Finset.sub_mem_sub hn hm
 
-/-- Cotlar's identity with the product polynomial given by its coefficients `cotlarCoeff`. -/
+/-- Cotlar's identity with the product polynomial given by its coefficients {name}`cotlarCoeff`. -/
 private theorem apply_periodicHilbertSum_eq_add_periodicHilbertSum_cotlarCoeff
     (hφ : ∀ m (x : AddCircle T), σ (AddCircle.fourier m x) = AddCircle.fourier (φ m) x)
     (hσ : ∀ m, σ (periodicHilbertSymbol m) = periodicHilbertSymbol (φ m))
@@ -143,9 +148,9 @@ private theorem apply_periodicHilbertSum_eq_add_periodicHilbertSum_cotlarCoeff
   congr 1
   linear_combination AddCircle.fourier (φ m + n) x * hσmn
 
-/-- Cotlar's identity for a pairing `B` that sends the frequency `m` of its first argument to
-`φ m`, with the product polynomial on any set `u` of frequencies containing the sums
-`φ m + n`. -/
+/-- Cotlar's identity for a pairing {lean}`B` that sends the frequency $`m` of its first argument to
+$`\varphi m`, with the product polynomial on any set {lean}`u` of frequencies containing the sums
+$`\varphi m + n`. -/
 private theorem apply_periodicHilbertSum_eq_add_periodicHilbertSum_of_mapsTo [Fact (0 < T)]
     [CompleteSpace Z]
     (hφ : ∀ m (x : AddCircle T), σ (AddCircle.fourier m x) = AddCircle.fourier (φ m) x)
@@ -168,11 +173,11 @@ private theorem apply_periodicHilbertSum_eq_add_periodicHilbertSum_of_mapsTo [Fa
   congr 1
   exact Finset.sum_congr rfl fun k hk ↦ by rw [Set.indicator_of_mem (Finset.mem_coe.2 hk)]
 
-/-- **Cotlar's identity** for a bilinear pairing `B`, with values in a complete space `Z`, of a
-trigonometric polynomial `f = ∑ a m e_m` and a mean-zero trigonometric polynomial `g = ∑ b n e_n`:
-`B (H f) (H g) = B f g + H (B (H f) g + B f (H g))`, where `H` is the periodic Hilbert
-transform. The product polynomial on the right is synthesized from its Fourier coefficients on
-the frequency sums `s + t`. -/
+/-- *Cotlar's identity* for a bilinear pairing {lean}`B`, with values in a complete space {lean}`Z`,
+of a trigonometric polynomial $`f = \sum a(m) e_m` and a mean-zero trigonometric polynomial
+$`g = \sum b(n) e_n`: $`B(H f, H g) = B(f, g) + H(B(H f, g) + B(f, H g))`, where $`H` is the
+periodic Hilbert transform. The product polynomial on the right is synthesized from its Fourier
+coefficients on the frequency sums $`s + t`. -/
 theorem apply_periodicHilbertSum_eq_add_periodicHilbertSum [Fact (0 < T)] [CompleteSpace Z]
     (B : X →L[ℂ] Y →L[ℂ] Z) (s t : Finset ℤ) {a : ℤ → X} {b : ℤ → Y} (hb : b 0 = 0)
     (x : AddCircle T) :
@@ -184,12 +189,11 @@ theorem apply_periodicHilbertSum_eq_add_periodicHilbertSum [Fact (0 < T)] [Compl
   apply_periodicHilbertSum_eq_add_periodicHilbertSum_of_mapsTo (φ := id) (fun _ _ ↦ rfl)
     (fun _ ↦ rfl) B (fun _ hm _ hn ↦ Finset.add_mem_add hm hn) hb x
 
-/-- **Cotlar's identity** for a sesquilinear pairing `B`, with values in a complete space `Z`,
-of a trigonometric polynomial `f = ∑ a m e_m` and a mean-zero trigonometric polynomial
-`g = ∑ b n e_n`:
-`B (H f) (H g) = B f g + H (B (H f) g + B f (H g))`, where `H` is the periodic Hilbert
-transform. The product polynomial on the right is synthesized from its Fourier coefficients on
-the frequency differences `t - s`. -/
+/-- *Cotlar's identity* for a sesquilinear pairing {lean}`B`, with values in a complete space
+{lean}`Z`, of a trigonometric polynomial $`f = \sum a(m) e_m` and a mean-zero trigonometric
+polynomial $`g = \sum b(n) e_n`: $`B(H f, H g) = B(f, g) + H(B(H f, g) + B(f, H g))`, where $`H` is
+the periodic Hilbert transform. The product polynomial on the right is synthesized from its Fourier
+coefficients on the frequency differences $`t - s`. -/
 theorem apply_periodicHilbertSum_eq_add_periodicHilbertSumₛₗ [Fact (0 < T)] [CompleteSpace Z]
     (B : X →L⋆[ℂ] Y →L[ℂ] Z) (s t : Finset ℤ) {a : ℤ → X} {b : ℤ → Y} (hb : b 0 = 0)
     (x : AddCircle T) :
@@ -205,8 +209,9 @@ section Doubling
 
 variable [Fact (0 < T)]
 
-/-- The first stage of Cotlar's doubling: with `F` a mean-zero polynomial and `G = H F`,
-Cotlar's identity and `‖x‖² ≤ ‖B x x‖` give `‖G‖₂ₚ² ≤ ‖B F F‖ₚ + h ‖B G F + B F G‖ₚ`. -/
+/-- The first stage of Cotlar's doubling: with $`F` a mean-zero polynomial and $`G = H F`, Cotlar's
+identity and $`\|x\|^2 \le \|B x x\|` give
+$`\|G\|_{2p}^2 \le \|B(F, F)\|_p + h \|B(G, F) + B(F, G)\|_p`. -/
 private theorem sq_eLpNorm_periodicHilbertSum_le_add (B : X →L⋆[ℂ] X →L[ℂ] Z)
     (hBsq : ∀ x, ‖x‖ ^ 2 ≤ ‖B x x‖) {p : ℝ≥0∞} (hp : 1 ≤ p) {h : ℝ≥0}
     (hZ : ∀ (s : Finset ℤ) (c : ℤ → Z), c 0 = 0 →
@@ -254,8 +259,8 @@ private theorem sq_eLpNorm_periodicHilbertSum_le_add (B : X →L⋆[ℂ] X →L[
           (g := periodicHilbertSum (s - s) (cotlarCoeff B Neg.neg s s c c)) hp
     _ ≤ _ := by gcongr
 
-/-- The quadratic inequality behind Cotlar's doubling: with `F` a mean-zero polynomial and
-`G = H F`, `‖G‖₂ₚ² ≤ ‖F‖₂ₚ² + 2 h ‖F‖₂ₚ ‖G‖₂ₚ`. -/
+/-- The quadratic inequality behind Cotlar's doubling: with $`F` a mean-zero polynomial and
+$`G = H F`, $`\|G\|_{2p}^2 \le \|F\|_{2p}^2 + 2 h \|F\|_{2p} \|G\|_{2p}`. -/
 private theorem sq_eLpNorm_periodicHilbertSum_le (B : X →L⋆[ℂ] X →L[ℂ] Z)
     (hB : ∀ x y, ‖B x y‖ ≤ ‖x‖ * ‖y‖) (hBsq : ∀ x, ‖x‖ ^ 2 ≤ ‖B x x‖) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {h : ℝ≥0}
@@ -299,10 +304,11 @@ private theorem sq_eLpNorm_periodicHilbertSum_le (B : X →L⋆[ℂ] X →L[ℂ]
             hp).trans (add_le_add (hHolder hG hF) (hHolder hF hG))
     _ = _ := by ring
 
-/-- **Cotlar's doubling recursion.** Let `B` be a sesquilinear pairing with
-`‖B x y‖ ≤ ‖x‖ ‖y‖` and `‖x‖² ≤ ‖B x x‖`. If the periodic Hilbert transform is bounded by `h`
-on mean-zero `Z`-valued trigonometric polynomials in `Lᵖ`, then it is bounded by
-`h + √(h² + 1)` on mean-zero `X`-valued trigonometric polynomials in `L²ᵖ`. -/
+/-- *Cotlar's doubling recursion.* Let {lean}`B` be a sesquilinear pairing with
+$`\|B x y\| \le \|x\| \|y\|` and $`\|x\|^2 \le \|B x x\|`. If the periodic Hilbert transform is
+bounded by {lean}`h` on mean-zero {lean}`Z`-valued trigonometric polynomials in $`L^p`, then it is
+bounded by $`h + \sqrt{h^2 + 1}` on mean-zero {lean}`X`-valued trigonometric polynomials in
+$`L^{2p}`. -/
 theorem eLpNorm_periodicHilbertSum_two_mul_le (B : X →L⋆[ℂ] X →L[ℂ] Z)
     (hB : ∀ x y, ‖B x y‖ ≤ ‖x‖ * ‖y‖) (hBsq : ∀ x, ‖x‖ ^ 2 ≤ ‖B x x‖) {p : ℝ≥0∞} (hp : 1 ≤ p)
     {h : ℝ≥0}
@@ -340,7 +346,7 @@ namespace TauCeti
 variable {T : ℝ} [Fact (0 < T)] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-- On mean-zero trigonometric polynomials with values in a complex inner product space, the
-periodic Hilbert transform is an `L²` isometry. -/
+periodic Hilbert transform is an $`L^2` isometry. -/
 theorem eLpNorm_periodicHilbertSum_two_eq {s : Finset ℤ} {c : ℤ → E} (hc : c 0 = 0) :
     eLpNorm (periodicHilbertSum (T := T) s c) 2 haarAddCircle =
       eLpNorm (fun x : AddCircle T ↦ ∑ n ∈ s, AddCircle.fourier n x • c n) 2 haarAddCircle := by
@@ -372,7 +378,8 @@ theorem eLpNorm_periodicHilbertSum_two_eq {s : Finset ℤ} {c : ℤ → E} (hc :
     hsq]
 
 /-- One step of Cotlar's recursion for inner product spaces: the scalar bound
-`cot (π / 2ᵐ⁺¹)` in `L^{2ᵐ}` gives the bound `cot (π / 2ᵐ⁺²)` in `L^{2ᵐ⁺¹}`. -/
+$`\operatorname{cot}(\pi / 2^{m+1})` in $`L^{2^m}` gives the bound
+$`\operatorname{cot}(\pi / 2^{m+2})` in $`L^{2^{m+1}}`. -/
 private theorem eLpNorm_periodicHilbertSum_two_pow_succ_le {m : ℕ} (hm : 1 ≤ m)
     (hZ : ∀ (s : Finset ℤ) (c : ℤ → ℂ), c 0 = 0 →
       eLpNorm (periodicHilbertSum (T := T) s c) (2 ^ m) haarAddCircle ≤
@@ -408,7 +415,8 @@ private theorem eLpNorm_periodicHilbertSum_two_pow_succ_le {m : ℕ} (hm : 1 ≤
   rw [← pow_succ', hconst] at hstep
   exact hstep
 
-/-- The start of Cotlar's recursion: `cot (π / 4) = 1` bounds the transform in `L²`. -/
+/-- The start of Cotlar's recursion: $`\operatorname{cot}(\pi / 4) = 1` bounds the transform in
+$`L^2`. -/
 private theorem eLpNorm_periodicHilbertSum_two_pow_one_le {s : Finset ℤ} {c : ℤ → E}
     (hc : c 0 = 0) :
     eLpNorm (periodicHilbertSum (T := T) s c) (2 ^ 1) haarAddCircle ≤
@@ -433,9 +441,9 @@ private theorem eLpNorm_periodicHilbertSum_two_pow_le_cot_mul_complex {n : ℕ} 
   | base => exact eLpNorm_periodicHilbertSum_two_pow_one_le hc
   | succ m hm ih => exact eLpNorm_periodicHilbertSum_two_pow_succ_le hm ih hc
 
-/-- **Cotlar's dyadic bound.** For `n ≥ 1`, the periodic Hilbert transform of a mean-zero
+/-- *Cotlar's dyadic bound.* For $`n \ge 1`, the periodic Hilbert transform of a mean-zero
 trigonometric polynomial with values in a complex inner product space satisfies
-`‖H f‖_{2ⁿ} ≤ cot (π / 2ⁿ⁺¹) ‖f‖_{2ⁿ}`. -/
+$`\|H f\|_{2^n} \le \operatorname{cot}(\pi / 2^{n+1}) \|f\|_{2^n}`. -/
 theorem eLpNorm_periodicHilbertSum_two_pow_le_cot_mul {n : ℕ} (hn : 1 ≤ n) {s : Finset ℤ}
     {c : ℤ → E} (hc : c 0 = 0) :
     eLpNorm (periodicHilbertSum (T := T) s c) (2 ^ n) haarAddCircle ≤

@@ -12,22 +12,25 @@ import Mathlib.Analysis.Fourier.PoissonSummation
 import TauCeti.Analysis.SpecialFunctions.Exp.LatticeSum
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Probability.Distributions.Cauchy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson summation for the Cauchy kernel
 
-For `y > 0`, Poisson summation identifies the two-sided exponential lattice
+For $`y > 0`, Poisson summation identifies the two-sided exponential lattice
 sum with the lattice sum of its Cauchy Fourier transform. Combined with the
 geometric lattice series, this evaluates the full Cauchy lattice sum.
 
 ## Main results
 
-* `TauCeti.tsum_exp_neg_mul_abs_int_eq_tsum_div`: the real-valued Poisson identity.
-* `TauCeti.tsum_int_inv_sq_add_sq`: the Cauchy lattice sum in exponential form.
+* {forward}`TauCeti.tsum_exp_neg_mul_abs_int_eq_tsum_div`: the real-valued Poisson identity.
+* {forward}`TauCeti.tsum_int_inv_sq_add_sq`: the Cauchy lattice sum in exponential form.
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/Fourier/Poisson/CauchyLattice.lean`
+Adapted from ForTauCeti/Analysis/Fourier/Poisson/CauchyLattice.lean
 in AIQ-Kitware/aiq-dkps-formalization (Apache-2.0; Jon Crall and GPT 5.6 High).
 -/
 
@@ -40,8 +43,8 @@ open scoped BigOperators FourierTransform
 
 noncomputable section
 
-/-- **Poisson summation for the Cauchy lattice.** For `y > 0`, the lattice sum of
-`exp (-2π y |n|)` is the sum of its sampled Cauchy Fourier transform. -/
+/-- *Poisson summation for the Cauchy lattice.* For $`y > 0`, the lattice sum of
+$`\exp (-2\pi y |n|)` is the sum of its sampled Cauchy Fourier transform. -/
 private theorem tsum_cexp_neg_mul_abs_int_eq_tsum_div {y : ℝ} (hy : 0 < y) :
     (∑' n : ℤ,
       Complex.exp ((-(2 * Real.pi * y * |(n : ℝ)|) : ℝ) : ℂ)) =
@@ -83,8 +86,8 @@ private theorem tsum_cexp_neg_mul_abs_int_eq_tsum_div {y : ℝ} (hy : 0 < y) :
   simpa only [f, zero_add, hFourier, Int.cast_zero, QuotientAddGroup.mk_zero,
     AddCircle.fourier_eval_zero, mul_one] using hPoisson
 
-/-- **Real Cauchy Poisson identity.** For `y > 0`, the sum over integers of
-`exp (-2π y |n|)` equals the sum of `y / (π (y² + n²))`. -/
+/-- *Real Cauchy Poisson identity.* For $`y > 0`, the sum over integers of
+$`\exp (-2\pi y |n|)` equals the sum of $`y / (\pi (y^2 + n^2))`. -/
 theorem tsum_exp_neg_mul_abs_int_eq_tsum_div {y : ℝ} (hy : 0 < y) :
     (∑' n : ℤ, Real.exp (-(2 * Real.pi * y * |(n : ℝ)|))) =
       ∑' n : ℤ, y / (Real.pi * (y ^ 2 + (n : ℝ) ^ 2)) := by
@@ -92,8 +95,8 @@ theorem tsum_exp_neg_mul_abs_int_eq_tsum_div {y : ℝ} (hy : 0 < y) :
   simpa only [Complex.ofReal_tsum, Complex.ofReal_exp] using
     (tsum_cexp_neg_mul_abs_int_eq_tsum_div hy)
 
-/-- **Cauchy lattice sum.** For `y > 0`, the sum over integers of
-`1 / (y² + n²)` equals `(π / y) * (1 + exp (-2πy)) / (1 - exp (-2πy))`. -/
+/-- *Cauchy lattice sum.* For $`y > 0`, the sum over integers of
+$`1 / (y^2 + n^2)` equals $`(\pi / y) \cdot (1 + \exp(-2\pi y)) / (1 - \exp(-2\pi y))`. -/
 theorem tsum_int_inv_sq_add_sq {y : ℝ} (hy : 0 < y) :
     (∑' n : ℤ, (y ^ 2 + (n : ℝ) ^ 2)⁻¹) =
       (Real.pi / y) *

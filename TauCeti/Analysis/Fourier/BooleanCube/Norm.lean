@@ -9,32 +9,39 @@ public import TauCeti.Analysis.Fourier.BooleanCube.Walsh
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.MeanInequalitiesPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L^p` norms on the Boolean cube
+# $`L^p` norms on the Boolean cube
 
-For a real exponent `p` and a real function `f` on a finite cube `ι → ZMod 2` with the uniform
-probability measure, `cubeNorm p f = (𝔼 x, |f x| ^ p) ^ p⁻¹` is the `L^p` norm of `f`. These
-normalized norms are the ones in which the noise operator contracts and in which the
+For a real exponent $`p` and a real function $`f` on a finite cube {forward_lean}`ι → ZMod 2` with
+the uniform probability measure,
+$`\operatorname{cubeNorm}(p, f) = \left(\mathbb{E}_x |f(x)|^p\right)^{p^{-1}}` is the $`L^p` norm of
+$`f`. These normalized norms are the ones in which the noise operator contracts and in which the
 hypercontractive inequality on the cube is stated.
 
 ## Main definitions
 
-* `TauCeti.cubeNorm p f`: the `L^p` norm of a real function on the cube.
+* {forward}`TauCeti.cubeNorm` $`p` $`f`: the $`L^p` norm of a real function on the cube.
 
 ## Main results
 
-* `TauCeti.cubeNorm_le_cubeNorm`: for `0 < p ≤ q`, `cubeNorm p f ≤ cubeNorm q f`, because the
-  measure is a probability measure.
-* `TauCeti.cubeNorm_add_le`: Minkowski's inequality `cubeNorm p (f + g) ≤ cubeNorm p f +
-  cubeNorm p g` for `1 ≤ p`.
-* `TauCeti.cubeNorm_walsh`: Walsh characters have norm `1`.
-* `TauCeti.expect_mul_le_cubeNorm_mul_cubeNorm`: Hölder's inequality
-  `𝔼 x, f x * g x ≤ cubeNorm p f * cubeNorm q g` for conjugate exponents `p` and `q`.
+* {forward}`TauCeti.cubeNorm_le_cubeNorm`: for $`0 < p \le q`,
+  $`\operatorname{cubeNorm}(p, f) \le \operatorname{cubeNorm}(q, f)`, because the measure is a
+  probability measure.
+* {forward}`TauCeti.cubeNorm_add_le`: Minkowski's inequality
+  $`\operatorname{cubeNorm}(p, f + g) \le \operatorname{cubeNorm}(p, f) + \operatorname{cubeNorm}(p, g)`
+  for $`1 \le p`.
+* {forward}`TauCeti.cubeNorm_walsh`: Walsh characters have norm $`1`.
+* {forward}`TauCeti.expect_mul_le_cubeNorm_mul_cubeNorm`: Hölder's inequality
+  $`\mathbb{E}(x), f(x) \cdot g(x) \le \operatorname{cubeNorm}(p, f) \cdot \operatorname{cubeNorm}(q, g)`
+  for conjugate exponents $`p` and $`q`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014
   (arXiv:2105.10386), Section 1.4.
 -/
 
@@ -47,8 +54,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The `L^p` norm `(𝔼 x, |f x| ^ p) ^ p⁻¹` of a real function on the cube, for the uniform
-probability measure. It is a norm for `1 ≤ p`. -/
+/-- The $`L^p` norm {lean}`(𝔼 x, |f x| ^ p) ^ p⁻¹` of a real function on the cube, for the uniform
+probability measure. It is a norm for $`1 \le p`. -/
 noncomputable def cubeNorm (p : ℝ) (f : (ι → ZMod 2) → ℝ) : ℝ :=
   (𝔼 x, |f x| ^ p) ^ p⁻¹
 
@@ -65,19 +72,20 @@ lemma cubeNorm_mono {p : ℝ} (hp : 0 ≤ p) {f g : (ι → ZMod 2) → ℝ}
   exact rpow_le_rpow (expect_nonneg fun _ _ ↦ rpow_nonneg (abs_nonneg _) _)
     (expect_le_expect fun x _ ↦ rpow_le_rpow (abs_nonneg _) (h x) hp) (inv_nonneg.2 hp)
 
-/-- The `L^2` norm squared is the mean square. -/
+/-- The $`L^2` norm squared is the mean square. -/
 lemma cubeNorm_two_sq (f : (ι → ZMod 2) → ℝ) : cubeNorm 2 f ^ 2 = 𝔼 x, f x ^ 2 := by
   have h : 0 ≤ 𝔼 x, f x ^ 2 := expect_nonneg fun _ _ ↦ sq_nonneg _
   simp_rw [cubeNorm_def, rpow_two, sq_abs]
   exact_mod_cast rpow_inv_natCast_pow h two_ne_zero
 
-/-- The `p`-th power of the `L^p` norm is the mean of `|f| ^ p`. -/
+/-- The {lean}`p`-th power of the $`L^p` norm is the mean of $`|f|^p`. -/
 lemma cubeNorm_rpow (p : ℝ) (f : (ι → ZMod 2) → ℝ) : cubeNorm p f ^ p = 𝔼 x, |f x| ^ p := by
   rcases eq_or_ne p 0 with rfl | hp
   · simp
   exact rpow_inv_rpow (expect_nonneg fun _ _ ↦ rpow_nonneg (abs_nonneg _) _) hp
 
-/-- The `L^r` norm of `|f| ^ p` is the `p`-th power of the `L^(p * r)` norm of `f`. -/
+/-- The $`L^r` norm of $`|f|^p` is the {lean}`p`-th power of the $`L^{p \cdot r}` norm of {lean}`f`.
+-/
 lemma cubeNorm_abs_rpow (p r : ℝ) (f : (ι → ZMod 2) → ℝ) :
     cubeNorm r (fun x ↦ |f x| ^ p) = cubeNorm (p * r) f ^ p := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -87,7 +95,7 @@ lemma cubeNorm_abs_rpow (p r : ℝ) (f : (ι → ZMod 2) → ℝ) :
     ← rpow_mul (abs_nonneg _), ← rpow_mul hA, mul_inv, mul_comm p⁻¹, mul_assoc,
     inv_mul_cancel₀ hp, mul_one]
 
-/-- A Walsh character has norm `1` in every `L^p`. -/
+/-- A Walsh character has norm $`1` in every $`L^p`. -/
 @[simp] lemma cubeNorm_walsh (p : ℝ) (S : Finset ι) : cubeNorm p (walsh S) = 1 := by
   simp [cubeNorm_def]
 
@@ -100,8 +108,8 @@ lemma cubeNorm_smul {p : ℝ} (hp : p ≠ 0) (c : ℝ) (f : (ι → ZMod 2) → 
       (expect_nonneg fun _ _ ↦ rpow_nonneg (abs_nonneg _) _),
     rpow_rpow_inv (abs_nonneg _) hp]
 
-/-- **Monotonicity in the exponent.** On the cube with its uniform probability measure, the
-`L^p` norm increases with `p`. -/
+/-- *Monotonicity in the exponent.* On the cube with its uniform probability measure, the
+$`L^p` norm increases with {lean}`p`. -/
 theorem cubeNorm_le_cubeNorm {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) (f : (ι → ZMod 2) → ℝ) :
     cubeNorm p f ≤ cubeNorm q f := by
   have hq : 0 < q := hp.trans_le hpq
@@ -119,7 +127,7 @@ theorem cubeNorm_le_cubeNorm {p q : ℝ} (hp : 0 < p) (hpq : p ≤ q) (f : (ι �
         rw [cubeNorm_def, ← rpow_mul hA, div_mul_eq_mul_div, mul_inv_cancel₀ hq.ne', one_div]
     _ ≤ cubeNorm q f := rpow_le_rpow (rpow_nonneg hA _) hJ (inv_nonneg.2 hq.le)
 
-/-- **Minkowski's inequality** on the cube: for `1 ≤ p`, the `L^p` norm satisfies the triangle
+/-- *Minkowski's inequality* on the cube: for $`1 \le p`, the $`L^p` norm satisfies the triangle
 inequality. -/
 theorem cubeNorm_add_le {p : ℝ} (hp : 1 ≤ p) (f g : (ι → ZMod 2) → ℝ) :
     cubeNorm p (f + g) ≤ cubeNorm p f + cubeNorm p g := by
@@ -129,8 +137,8 @@ theorem cubeNorm_add_le {p : ℝ} (hp : 1 ≤ p) (f g : (ι → ZMod 2) → ℝ)
     div_rpow (sum_nonneg fun _ _ ↦ rpow_nonneg (abs_nonneg _) _) hN.le, ← add_div, ← one_div]
   gcongr
 
-/-- **Hölder's inequality** on the cube: for conjugate exponents `p` and `q`, the mean of the
-product of two functions is at most the product of their norms. -/
+/-- *Hölder's inequality* on the cube: for conjugate exponents {lean}`p` and {lean}`q`, the mean of
+the product of two functions is at most the product of their norms. -/
 theorem expect_mul_le_cubeNorm_mul_cubeNorm {p q : ℝ} (hpq : p.HolderConjugate q)
     (f g : (ι → ZMod 2) → ℝ) : 𝔼 x, f x * g x ≤ cubeNorm p f * cubeNorm q g := by
   simp_rw [cubeNorm_def, Fintype.expect_eq_sum_div_card]

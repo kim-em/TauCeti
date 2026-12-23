@@ -11,23 +11,26 @@ public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Truncation
 import TauCeti.Analysis.Fourier.Multiplier.Measure
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Hilbert principal values on the inverse Fourier core
 
-For integrable complex Banach-valued frequency data `a`, the annular Hilbert integrals of `𝓕⁻ a`
-converge uniformly on the whole real line to `𝓕⁻ (fun ξ ↦ rieszSymbol 1 ξ • a ξ)`.
-The inner cutoff tends to zero through positive values and the outer cutoff tends to infinity,
-independently. Thus the principal value on this core has symbol `-i sign ξ`, including the
-normalizing factor `1 / π` and the sign of the Hilbert transform.
+For integrable complex Banach-valued frequency data $`a`, the annular Hilbert integrals of
+$`\mathcal{F}^- a` converge uniformly on the whole real line to
+$`\mathcal{F}^-\bigl(\xi \mapsto \operatorname{rieszSymbol}(1, \xi) \cdot a(\xi)\bigr)`. The inner
+cutoff tends to zero through positive values and the outer cutoff tends to infinity, independently.
+Thus the principal value on this core has symbol $`-i \operatorname{sign} \xi`, including the
+normalizing factor $`1 / \pi` and the sign of the Hilbert transform.
 
-No spatial integrability, UMD assumption, or bounded extension on `Lᵖ` is needed. The frequency
-data multiplied by the truncated symbols converge in `L¹`; the Fourier integral then gives
+No spatial integrability, UMD assumption, or bounded extension on $`L^p` is needed. The frequency
+data multiplied by the truncated symbols converge in $`L^1`; the Fourier integral then gives
 uniform spatial convergence. The finite-cutoff identity uses the closed annulus and real
 scalar multiplication, as in the annular-limit estimates. Cutoff endpoints have measure zero.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.1–5.2.
 -/
 
@@ -63,8 +66,8 @@ theorem integral_hilbertKernel_fourierInv_eq {ε R : ℝ} (hε : 0 < ε)
     integral_smul_fourierInv_eq (integrable_truncatedHilbertKernel hε) ha x
 
 omit [CompleteSpace E] in
-/-- Multiplication of integrable frequency data by the truncated Hilbert symbols converges
-in `L¹` to multiplication by `-i sign ξ`, with independent inner and outer cutoffs. -/
+/-- Multiplication of integrable frequency data by the truncated Hilbert symbols converges in $`L^1`
+to multiplication by $`-i \operatorname{sign} \xi`, with independent inner and outer cutoffs. -/
 theorem tendsto_eLpNorm_fourier_truncatedHilbertKernel_smul_sub (ha : Integrable a) :
     Tendsto (fun q : ℝ × ℝ ↦ eLpNorm
       ((fun ξ ↦ 𝓕 (truncatedHilbertKernel q.1 q.2) ξ • a ξ) -
@@ -89,9 +92,9 @@ theorem tendsto_eLpNorm_fourier_truncatedHilbertKernel_smul_sub (ha : Integrable
   · simpa only [rieszSymbol_real, one_mul] using
       (tendsto_fourier_truncatedHilbertKernel ξ).smul_const (a ξ)
 
-/-- The principal-value Hilbert transform of an inverse transform of integrable Banach-valued
-data is its multiplier with symbol `-i sign ξ`. Convergence is uniform in the spatial variable,
-as the two cutoffs tend independently to zero and infinity. -/
+/-- The principal-value Hilbert transform of an inverse transform of integrable Banach-valued data
+is its multiplier with symbol $`-i \operatorname{sign} \xi`. Convergence is uniform in the spatial
+variable, as the two cutoffs tend independently to zero and infinity. -/
 theorem tendstoUniformly_integral_hilbertKernel_fourierInv (ha : Integrable a) :
     TendstoUniformly (fun q : ℝ × ℝ ↦ fun x : ℝ ↦
       ∫ t in {t | q.1 ≤ |t| ∧ |t| ≤ q.2},

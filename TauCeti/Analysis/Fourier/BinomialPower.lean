@@ -11,12 +11,15 @@ public import Mathlib.RingTheory.Binomial
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import TauCeti.Analysis.Analytic.Binomial
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier coefficients of a complex binomial power
 
-`AddCircle.fourierCoeff_one_add_mul_cpow_of_norm_lt_one` reads the coefficients from the
-complex binomial series, and `AddCircle.continuous_one_add_mul_fourier_cpow_of_norm_lt_one`
+{forward}`AddCircle.fourierCoeff_one_add_mul_cpow_of_norm_lt_one` reads the coefficients from the
+complex binomial series, and {forward}`AddCircle.continuous_one_add_mul_fourier_cpow_of_norm_lt_one`
 gives continuity by keeping the base in the slit plane.
 -/
 
@@ -24,8 +27,10 @@ public section
 
 open Complex MeasureTheory TauCeti
 
-/-- For `‖z‖ < 1`, the Fourier coefficients of `(1 + z e^{iθ})^a` at natural frequency `n`
-are `Ring.multichoose (-a) n * (-z)^n`, and are extended by zero to negative frequencies. -/
+/-- For $`\|z\| < 1`, the Fourier coefficients of $`(1 + z e^{i\theta})^a` at natural frequency $`n`
+are {forward_lean}`Ring.multichoose (-a) n * (-z)^n`, and are extended by zero to negative
+frequencies.
+-/
 theorem AddCircle.fourierCoeff_one_add_mul_cpow_of_norm_lt_one {T : ℝ} [Fact (0 < T)]
     (a : ℂ) {z : ℂ} (hz : ‖z‖ < 1) (m : ℤ) :
     AddCircle.fourierCoeff (fun x : AddCircle T ↦ (1 + z * AddCircle.fourier 1 x) ^ a) m =
@@ -58,7 +63,8 @@ theorem AddCircle.fourierCoeff_one_add_mul_cpow_of_norm_lt_one {T : ℝ} [Fact (
     simp only [hj.extend_apply]
   · simp only [Function.extend_apply' _ _ _ hm, Pi.zero_apply, smul_zero]
 
-/-- If `‖u‖ < 1`, then the principal power `(1 + u * fourier 1 x)^r` is continuous in `x`. -/
+/-- If $`\|u\| < 1`, then the principal power {forward_lean}`(1 + u * fourier 1 x)^r` is continuous
+in $`x`. -/
 theorem AddCircle.continuous_one_add_mul_fourier_cpow_of_norm_lt_one {T : ℝ}
     (r : ℂ) {u : ℂ} (hu : ‖u‖ < 1) :
     Continuous (fun x : AddCircle T ↦ (1 + u * AddCircle.fourier 1 x) ^ r) := by

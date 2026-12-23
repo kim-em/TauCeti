@@ -8,13 +8,15 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.WeightedSkewAdjoint
 
+set_option doc.verso true
+
 /-!
 # Spectral reduction for the weighted cosecant inequality
 
 To bound the quadratic cosecant sum by a weighted coefficient norm, it suffices to
 control the squared row norms at normalized solutions of the weighted imaginary
 eigenvector equations. This is the extremal-vector step in Montgomery and Vaughan,
-*Hilbert's inequality*, J. London Math. Soc. (2) **8** (1974), 73–82, §3.
+_Hilbert's inequality_, J. London Math. Soc. (2) *8* (1974), 73–82, §3.
 -/
 
 public section

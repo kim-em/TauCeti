@@ -9,33 +9,38 @@ public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Basic
 public import Mathlib.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplier `ξ (1 + ξ²)^{-1/2}` and the Hilbert transform
+# The multiplier $`\xi (1 + \xi^2)^{-1/2}` and the Hilbert transform
 
-On the line, the derivative composed with the Bessel potential of order `-1` is
-`∂ J^{-1} = 2πi T`, where `T` is the Fourier multiplier with the bounded symbol
-`ξ (1 + ξ²)^{-1/2}` (`TauCeti.besselDerivSymbol`). At high frequencies this symbol tends to
-`sign ξ`, the symbol of `i H` with `H` the Hilbert transform, and the difference
-`ξ (1 + ξ²)^{-1/2} - sign ξ` (`TauCeti.besselDerivSymbolSubSign`) is at most `(1 + ξ²)⁻¹` in
-absolute value (`TauCeti.norm_besselDerivSymbolSubSign_le`). So it is integrable, square
-integrable and bounded, and on `L²`
+On the line, the derivative composed with the Bessel potential of order $`-1` is
+$`\partial J^{-1} = 2\pi i T`, where $`T` is the Fourier multiplier with the bounded symbol
+$`\xi (1 + \xi^2)^{-1/2}` ({forward}`TauCeti.besselDerivSymbol`). At high frequencies this symbol
+tends to $`\operatorname{sign}(\xi)`, the symbol of $`i H` with $`H` the Hilbert transform, and the
+difference $`\xi (1 + \xi^2)^{-1/2} - \operatorname{sign}(\xi)`
+({forward}`TauCeti.besselDerivSymbolSubSign`) is at most $`(1 + \xi^2)^{-1}` in absolute value
+({forward}`TauCeti.norm_besselDerivSymbolSubSign_le`). So it is integrable, square integrable and
+bounded, and on $`L^2`
 
-`T = i H + S`
+$`T = i H + S`
 
-where `S` is the multiplier with this difference as symbol
-(`TauCeti.fourierMultiplierCLM_besselDerivSymbol_eq`). This is how the endpoint behaviour of `H`
-transfers to `∂ J^{-1}`: `S` maps `L¹ ∩ L²` and `L²` into `L^∞`
-(`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one`,
-`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_two`).
+where $`S` is the multiplier with this difference as symbol
+({forward}`TauCeti.fourierMultiplierCLM_besselDerivSymbol_eq`). This is how the endpoint behaviour
+of $`H` transfers to $`\partial J^{-1}`: $`S` maps $`L^1 \cap L^2` and $`L^2` into $`L^{\infty}`
+({name (scope := "TauCeti.Analysis.Fourier.L2Multiplier.IntegrableSymbol")}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_one`,
+{name (scope := "TauCeti.Analysis.Fourier.L2Multiplier.SquareIntegrableSymbol")}`MeasureTheory.Lp.eLpNorm_fourierMultiplierCLM_top_le_of_memLp_two`).
 
-Since `J = J^{-1} (1 - (2π)⁻² ∂²)` on the line, the Bessel potential `J` of order one of a
-tempered distribution `U` whose derivative is an `L²` function `G` is
-`J U = J^{-1} U - (2π)⁻² (2πi) T G` (`TauCeti.besselPotential_one_eq_of_lineDerivOp_eq`).
+Since $`J = J^{-1} (1 - (2\pi)^{-2} \partial^2)` on the line, the Bessel potential $`J` of order one
+of a tempered distribution $`U` whose derivative is an $`L^2` function $`G` is
+$`J U = J^{-1} U - (2\pi)^{-2} (2\pi i) T G`
+({forward}`TauCeti.besselPotential_one_eq_of_lineDerivOp_eq`).
 
 ## References
 
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter V, §3
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter V, §3
   (Bessel potentials), and Chapter II, §1 (the Hilbert transform).
 -/
 
@@ -48,26 +53,28 @@ open scoped ENNReal Real LineDeriv Laplacian SchwartzMap
 
 namespace TauCeti
 
-/-- The symbol `ξ (1 + ξ²)^{-1/2}` of `(2πi)⁻¹ ∂ J^{-1}` on the line, in the form in which
-`TemperedDistribution.besselPotential_neg_one_lineDerivOp_eq` writes it. -/
+/-- The symbol $`\xi (1 + \xi^2)^{-1/2}` of $`(2\pi i)^{-1} \partial J^{-1}` on the line, in the
+form in which {name}`TemperedDistribution.besselPotential_neg_one_lineDerivOp_eq` writes it. -/
 abbrev besselDerivSymbol (ξ : ℝ) : ℂ :=
   ((inner ℝ ξ (1 : ℝ) * (1 + ‖ξ‖ ^ 2) ^ (-1 / 2 : ℝ) : ℝ) : ℂ)
 
-/-- The symbol `ξ (1 + ξ²)^{-1/2}` is bounded by `1`. -/
+/-- The symbol $`\xi (1 + \xi^2)^{-1/2}` is bounded by $`1`. -/
 theorem memLp_top_besselDerivSymbol : MemLp besselDerivSymbol ∞ volume :=
   (memLp_top_inner_mul_one_add_norm_sq_rpow_neg_half (1 : ℝ) volume).ofReal
 
-/-- The difference `ξ (1 + ξ²)^{-1/2} - sign ξ` between `TauCeti.besselDerivSymbol` and the symbol
-`sign ξ` of `i H`, where `H` is the Hilbert transform. -/
+/-- The difference $`\xi (1 + \xi^2)^{-1/2} - \operatorname{sign}(\xi)` between
+{name}`TauCeti.besselDerivSymbol` and the symbol $`\operatorname{sign}(\xi)` of $`i H`, where $`H`
+is the Hilbert transform. -/
 def besselDerivSymbolSubSign (ξ : ℝ) : ℂ := besselDerivSymbol ξ - Real.sign ξ
 
-/-- `TauCeti.besselDerivSymbolSubSign` is `TauCeti.besselDerivSymbol` minus `sign ξ`. -/
+/-- {name}`TauCeti.besselDerivSymbolSubSign` is {name}`TauCeti.besselDerivSymbol` minus
+$`\operatorname{sign}(\xi)`. -/
 theorem besselDerivSymbolSubSign_apply (ξ : ℝ) :
     besselDerivSymbolSubSign ξ = besselDerivSymbol ξ - Real.sign ξ :=
   (rfl)
 
-/-- `TauCeti.besselDerivSymbolSubSign` is the complexification of the real function estimated in
-`TauCeti.abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le` at `v = 1`. -/
+/-- {name}`TauCeti.besselDerivSymbolSubSign` is the complexification of the real function estimated
+in {name}`TauCeti.abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le` at $`v = 1`. -/
 private theorem besselDerivSymbolSubSign_eq_ofReal (ξ : ℝ) :
     besselDerivSymbolSubSign ξ =
       ((inner ℝ ξ (1 : ℝ) * (1 + ‖ξ‖ ^ 2) ^ (-1 / 2 : ℝ) - 1 * Real.sign ξ : ℝ) : ℂ) := by
@@ -75,25 +82,26 @@ private theorem besselDerivSymbolSubSign_eq_ofReal (ξ : ℝ) :
   push_cast
   ring
 
-/-- The symbol `ξ (1 + ξ²)^{-1/2}` differs from `sign ξ` by at most `(1 + ξ²)⁻¹`. -/
+/-- The symbol $`\xi (1 + \xi^2)^{-1/2}` differs from $`\operatorname{sign}(\xi)` by at most
+$`(1 + \xi^2)^{-1}`. -/
 theorem norm_besselDerivSymbolSubSign_le (ξ : ℝ) :
     ‖besselDerivSymbolSubSign ξ‖ ≤ (1 + ξ ^ 2)⁻¹ := by
   rw [besselDerivSymbolSubSign_eq_ofReal, Complex.norm_real, Real.norm_eq_abs]
   simpa using abs_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign_le 1 ξ
 
-/-- The difference `ξ (1 + ξ²)^{-1/2} - sign ξ` is integrable. -/
+/-- The difference $`\xi (1 + \xi^2)^{-1/2} - \operatorname{sign}(\xi)` is integrable. -/
 theorem memLp_one_besselDerivSymbolSubSign : MemLp besselDerivSymbolSubSign 1 volume := by
   rw [funext besselDerivSymbolSubSign_eq_ofReal]
   exact memLp_one_iff_integrable.2
     (integrable_inner_mul_one_add_norm_sq_rpow_neg_half_sub_mul_sign 1).ofReal
 
-/-- The difference `ξ (1 + ξ²)^{-1/2} - sign ξ` is bounded by `1`. -/
+/-- The difference $`\xi (1 + \xi^2)^{-1/2} - \operatorname{sign}(\xi)` is bounded by $`1`. -/
 theorem memLp_top_besselDerivSymbolSubSign : MemLp besselDerivSymbolSubSign ∞ volume :=
   memLp_top_of_bound memLp_one_besselDerivSymbolSubSign.aestronglyMeasurable 1
     (ae_of_all _ fun ξ ↦ (norm_besselDerivSymbolSubSign_le ξ).trans
       (inv_le_one_of_one_le₀ (by nlinarith [sq_nonneg ξ])))
 
-/-- The difference `ξ (1 + ξ²)^{-1/2} - sign ξ` is square integrable. -/
+/-- The difference $`\xi (1 + \xi^2)^{-1/2} - \operatorname{sign}(\xi)` is square integrable. -/
 theorem memLp_two_besselDerivSymbolSubSign : MemLp besselDerivSymbolSubSign 2 volume := by
   refine (memLp_two_iff_integrable_sq_norm
     memLp_one_besselDerivSymbolSubSign.aestronglyMeasurable).2
@@ -105,9 +113,9 @@ theorem memLp_two_besselDerivSymbolSubSign : MemLp besselDerivSymbolSubSign 2 vo
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity), sq]
   exact (mul_le_of_le_one_left (norm_nonneg _) (h.trans h₁)).trans h
 
-/-- **`T = i H + S`.** On `L²(ℝ)`, the multiplier with symbol `ξ (1 + ξ²)^{-1/2}` is `i` times the
-Hilbert transform plus the multiplier with the integrable symbol
-`TauCeti.besselDerivSymbolSubSign`. -/
+/-- *$`T = i H + S`.* On $`L^2(\mathbb{R})`, the multiplier with symbol $`\xi (1 + \xi^2)^{-1/2}` is
+$`i` times the Hilbert transform plus the multiplier with the integrable symbol
+{name}`TauCeti.besselDerivSymbolSubSign`. -/
 theorem fourierMultiplierCLM_besselDerivSymbol_eq (f : Lp ℂ 2 (volume : Measure ℝ)) :
     Lp.fourierMultiplierCLM ℂ (memLp_top_besselDerivSymbol.toLp _) f =
       Complex.I • rieszTransform ℂ (1 : ℝ) f +
@@ -126,10 +134,11 @@ theorem fourierMultiplierCLM_besselDerivSymbol_eq (f : Lp ℂ 2 (volume : Measur
   rw [hσ, Lp.fourierMultiplierCLM_add, Lp.fourierMultiplierCLM_smul, rieszTransform_def,
     add_apply, smul_apply]
 
-/-- **`J` through `J^{-1}` and `T` on the line.** If the derivative of a tempered distribution `U`
-on `ℝ` is an `L²` function `G`, then `J U = J^{-1} U - (2π)⁻² (2πi) T G`, where `J` is the Bessel
-potential of order one and `T` is the multiplier with symbol `ξ (1 + ξ²)^{-1/2}`: on the line
-`J = J^{-1} (1 - (2π)⁻² ∂²)` and `J^{-1} ∂ = 2πi T`. -/
+/-- *$`J` through $`J^{-1}` and $`T` on the line.* If the derivative of a tempered distribution
+{lean}`U` on $`\mathbb{R}` is an $`L^2` function {lean}`G`, then
+$`J U = J^{-1} U - (2\pi)^{-2} (2\pi i) T G`, where $`J` is the Bessel potential of order one and
+$`T` is the multiplier with symbol $`\xi (1 + \xi^2)^{-1/2}`: on the line
+$`J = J^{-1} (1 - (2\pi)^{-2} \partial^2)` and $`J^{-1} \partial = 2\pi i T`. -/
 theorem besselPotential_one_eq_of_lineDerivOp_eq {U : 𝓢'(ℝ, ℂ)}
     {G : Lp ℂ 2 (volume : Measure ℝ)} (hU : ∂_{(1 : ℝ)} U = G) :
     besselPotential ℝ ℂ 1 U = besselPotential ℝ ℂ (-1) U - ((2 * π) ^ 2)⁻¹ •

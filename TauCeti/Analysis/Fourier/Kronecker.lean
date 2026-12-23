@@ -9,43 +9,49 @@ public import Mathlib.Analysis.Fourier.AddCircleMulti
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kronecker's theorem for linear flows on tori
 
-For a finite index type `ι`, a line `t ↦ θ + t ν` in the torus `(ℝ / pℤ)^ι` is an orbit of a
-linear flow. Its velocity `ν` is *nonresonant* if no nonzero integer vector `k` satisfies
-`∑ i, k i * ν i = 0`. Kronecker's theorem (`TauCeti.AddCircle.denseRange_coe_add_mul_iff`)
-states that the line is dense exactly when `ν` is nonresonant. For a resonance `k`, the character
-`x ↦ exp (2πi ⟪k, x⟫ / p)` is constant along the line but not on the torus, so the line is not
-dense.
+For a finite index type $`\iota`, a line $`t \mapsto \theta + t \nu` in the torus
+$`(\mathbb{R} / p\mathbb{Z})^\iota` is an orbit of a linear flow. Its velocity $`\nu` is
+_nonresonant_ if no nonzero integer vector $`k` satisfies $`\sum_i k_i \nu_i = 0`. Kronecker's
+theorem ({forward}`TauCeti.AddCircle.denseRange_coe_add_mul_iff`) states that the line is dense
+exactly when $`\nu` is nonresonant. For a resonance $`k`, the character
+$`x \mapsto \exp(2\pi i \langle k, x\rangle / p)` is constant along the line but not on the torus,
+so the line is not dense.
 
 Density of a nonresonant line follows from Weyl's equidistribution theorem for linear flows
-(`TauCeti.UnitAddTorus.tendsto_inv_smul_intervalIntegral`): on the unit torus, the time averages
-`T⁻¹ ∫₀ᵀ f (θ + t ν) dt` of a continuous function `f` tend to its integral `∫ f`. For a monomial
-`mFourier n` this is a direct computation: along the line it is a constant multiple of
-`t ↦ exp (2πi ⟪n, ν⟫ t)` (`TauCeti.UnitAddTorus.mFourier_coe_add_mul`), and its integral
-vanishes for `n ≠ 0` (`TauCeti.UnitAddTorus.integral_mFourier`). It extends to every continuous
-function because the trigonometric polynomials are uniformly dense. A continuous bump function
-supported in an open set missed by the line has positive integral but vanishing time averages, so
-no such open set exists.
+({forward}`TauCeti.UnitAddTorus.tendsto_inv_smul_intervalIntegral`): on the unit torus, the time
+averages $`T^{-1} \int_0^T f(\theta + t \nu)\,dt` of a continuous function $`f` tend to its integral
+$`\int f`. For a monomial $`\operatorname{mFourier}(n)` this is a direct computation: along the line
+it is a constant multiple of $`t \mapsto \exp(2\pi i \langle n, \nu\rangle t)`
+({forward}`TauCeti.UnitAddTorus.mFourier_coe_add_mul`), and its integral vanishes for $`n \ne 0`
+({forward}`TauCeti.UnitAddTorus.integral_mFourier`). It extends to every continuous function because
+the trigonometric polynomials are uniformly dense. A continuous bump function supported in an open
+set missed by the line has positive integral but vanishing time averages, so no such open set
+exists.
 
 These statements decide when an orbit of a completely integrable system, which is a line on an
 invariant torus in action–angle coordinates, fills that torus densely.
 
 ## Main results
 
-* `TauCeti.UnitAddTorus.integral_mFourier`: `∫ mFourier n` is `1` for `n = 0` and `0` otherwise.
-* `TauCeti.UnitAddTorus.tendsto_inv_smul_intervalIntegral`: Weyl's theorem, time averages along a
-  nonresonant line tend to the space average.
-* `TauCeti.AddCircle.denseRange_coe_add_mul_iff`: Kronecker's theorem, a line in `(ℝ / pℤ)^ι` is
-  dense exactly when its velocity is nonresonant.
+* {forward}`TauCeti.UnitAddTorus.integral_mFourier`: $`\int \operatorname{mFourier}(n)` is $`1` for
+  $`n = 0` and $`0` otherwise.
+* {forward}`TauCeti.UnitAddTorus.tendsto_inv_smul_intervalIntegral`: Weyl's theorem, time averages
+  along a nonresonant line tend to the space average.
+* {forward}`TauCeti.AddCircle.denseRange_coe_add_mul_iff`: Kronecker's theorem, a line in
+  $`(\mathbb{R} / p\mathbb{Z})^\iota` is dense exactly when its velocity is nonresonant.
 
 ## References
 
-* H. Weyl, *Über die Gleichverteilung von Zahlen mod. Eins*, Mathematische Annalen 77 (1916),
+* H. Weyl, _Über die Gleichverteilung von Zahlen mod. Eins_, Mathematische Annalen 77 (1916),
   313–352.
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Section 51 (time and space averages on the torus).
 -/
 
@@ -62,8 +68,8 @@ namespace UnitAddTorus
 
 variable {d : Type*} [Fintype d]
 
-/-- The integral of the monomial `mFourier n` over the unit torus is `1` for `n = 0` and `0`
-otherwise. -/
+/-- The integral of the monomial {lean}`mFourier n` over the unit torus is $`1` for $`n = 0` and
+$`0` otherwise. -/
 @[simp]
 theorem integral_mFourier (n : d → ℤ) : ∫ x, mFourier n x = if n = 0 then 1 else 0 := by
   have h := (orthonormal_iff_ite.mp orthonormal_mFourier) 0 n
@@ -74,8 +80,9 @@ theorem integral_mFourier (n : d → ℤ) : ∫ x, mFourier n x = if n = 0 then 
   -- `volume = haarAddCircle` on `UnitAddCircle`, whose product measure is the measure above.
   rfl
 
-/-- Along the line `t ↦ θ + t ν` of the unit torus, the monomial `mFourier n` is the product of its
-value at `θ` with the exponential `exp (2πi ⟪n, ν⟫ t)`. -/
+/-- Along the line $`t \mapsto \theta + t \nu` of the unit torus, the monomial {lean}`mFourier n` is
+the product of its value at {lean}`θ` with the exponential $`\exp(2\pi i \langle n, \nu\rangle t)`.
+-/
 theorem mFourier_coe_add_mul (n : d → ℤ) (θ ν : d → ℝ) (t : ℝ) :
     mFourier n (fun i ↦ ((θ i + ν i * t : ℝ) : UnitAddCircle)) =
       Complex.exp (2 * π * Complex.I * ∑ i, (n i : ℂ) * θ i) *
@@ -87,7 +94,8 @@ theorem mFourier_coe_add_mul (n : d → ℤ) (θ ν : d → ℝ) (t : ℝ) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- Weyl's theorem for the trigonometric polynomials, the span of the monomials `mFourier n`. -/
+/-- Weyl's theorem for the trigonometric polynomials, the span of the monomials
+$`\operatorname{mFourier}(n)`. -/
 private theorem tendsto_inv_smul_intervalIntegral_of_mem_span {ν : d → ℝ}
     (hν : ∀ k : d → ℤ, ∑ i, (k i : ℝ) * ν i = 0 → k = 0) (θ : d → ℝ) {g : C(UnitAddTorus d, ℂ)}
     (hg : g ∈ Submodule.span ℂ (range (mFourier (d := d)))) :
@@ -132,10 +140,11 @@ private theorem tendsto_inv_smul_intervalIntegral_of_mem_span {ν : d → ℝ}
     simp only [smul_apply, intervalIntegral.integral_smul, integral_smul]
     exact (hg.const_smul c).congr fun T ↦ smul_comm c T⁻¹ _
 
-/-- **Weyl's equidistribution theorem for linear flows.** If the velocity `ν` is nonresonant, that
-is `⟪k, ν⟫ ≠ 0` for every nonzero `k ∈ ℤ^d`, then along every line `t ↦ θ + t ν` of the unit
-torus the time averages `T⁻¹ ∫₀ᵀ f (θ + t ν) dt` of a continuous function `f` tend to its space
-average `∫ f`. -/
+/-- *Weyl's equidistribution theorem for linear flows.* If the velocity {lean}`ν` is nonresonant,
+that is $`\langle k, \nu\rangle \ne 0` for every nonzero $`k \in \mathbb{Z}^d`, then along every
+line $`t \mapsto \theta + t \nu` of the unit torus the time averages
+$`T^{-1} \int_0^T f(\theta + t \nu)\,dt` of a continuous function {lean}`f` tend to its space
+average $`\int f`. -/
 theorem tendsto_inv_smul_intervalIntegral {ν : d → ℝ}
     (hν : ∀ k : d → ℤ, ∑ i, (k i : ℝ) * ν i = 0 → k = 0) (θ : d → ℝ) (f : C(UnitAddTorus d, ℂ)) :
     Tendsto (fun T : ℝ ↦ T⁻¹ • ∫ t in 0..T, f (fun i ↦ ((θ i + ν i * t : ℝ) : UnitAddCircle)))
@@ -189,8 +198,8 @@ theorem tendsto_inv_smul_intervalIntegral {ν : d → ℝ}
           ‖∫ x, (f - g) x‖ := norm_sub_le_of_le (norm_add_le _ _) le_rfl
     _ < ε := by linarith
 
-/-- Kronecker's theorem on the unit torus; `AddCircle.denseRange_coe_add_mul_iff` states it for
-every period. -/
+/-- Kronecker's theorem on the unit torus; {forward}`AddCircle.denseRange_coe_add_mul_iff` states it
+for every period. -/
 private theorem denseRange_coe_add_mul_iff (θ ν : d → ℝ) :
     DenseRange (fun t : ℝ ↦ fun i ↦ ((θ i + ν i * t : ℝ) : UnitAddCircle)) ↔
       ∀ k : d → ℤ, ∑ i, (k i : ℝ) * ν i = 0 → k = 0 := by
@@ -233,9 +242,9 @@ end UnitAddTorus
 
 namespace AddCircle
 
-/-- **Kronecker's theorem for linear flows on tori.** A line `t ↦ θ + t ν` in the torus
-`(ℝ / pℤ)^ι` is dense exactly when its velocity `ν` is nonresonant: `∑ i, k i * ν i ≠ 0` for every
-nonzero integer vector `k`. -/
+/-- *Kronecker's theorem for linear flows on tori.* A line $`t \mapsto \theta + t \nu` in the torus
+$`(\mathbb{R} / p\mathbb{Z})^\iota` is dense exactly when its velocity {lean}`ν` is nonresonant:
+$`\sum_i k_i \nu_i \ne 0` for every nonzero integer vector $`k`. -/
 theorem denseRange_coe_add_mul_iff {ι : Type*} [Fintype ι] {p : ℝ} (hp : p ≠ 0) (θ ν : ι → ℝ) :
     DenseRange (fun t : ℝ ↦ fun i ↦ ((θ i + ν i * t : ℝ) : AddCircle p)) ↔
       ∀ k : ι → ℤ, ∑ i, (k i : ℝ) * ν i = 0 → k = 0 := by

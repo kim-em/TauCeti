@@ -9,21 +9,23 @@ public import TauCeti.Analysis.Fourier.RieszTransform.Hilbert.Interval
 public import TauCeti.Analysis.Fourier.Multiplier.Prod
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Rectangular frequency projections from Hilbert transforms
 
 A projection onto a bounded open frequency rectangle is a product of coordinate interval
 projections. Away from the boundary hyperplanes, it is an alternating sum of modulations
-of the tensor Hilbert symbol, with coefficient `(i / 2)^d`.
+of the tensor Hilbert symbol, with coefficient $`(i / 2)^d`.
 
-A line Hilbert multiplier bound `C` gives the rectangular projection bound `C^d` on
+A line Hilbert multiplier bound $`C` gives the rectangular projection bound $`C^d` on
 arbitrary complex Banach fibres. The estimate is independent of the rectangle's location
 and side lengths, and includes empty rectangles and the zero-dimensional identity.
 These are the sharp localization operators used in higher-dimensional frequency decompositions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.5.
 -/
 
@@ -38,7 +40,7 @@ variable {d X : Type*}
   [NormedAddCommGroup X] [NormedSpace ℂ X]
 
 /-- The operator-valued Fourier symbol projecting onto the rectangle with coordinate
-intervals `(a i, b i)`. In dimension zero it is the identity. -/
+intervals $`(a(i), b(i))`. In dimension zero it is the identity. -/
 def rectangleProjectionSymbol (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X]
     (a b : d → ℝ) : EuclideanSpace ℝ d → X →L[ℂ] X :=
   {ξ | ∀ i, a i < ξ i ∧ ξ i < b i}.indicator (fun _ ↦ ContinuousLinearMap.id ℂ X)
@@ -108,7 +110,7 @@ theorem stronglyMeasurable_rectangleProjectionSymbol [Countable d] (a b : d → 
 variable [Fintype d]
 
 /-- Rectangular projection symbols are uniformly essentially bounded and measurable on
-each vector, whether or not the projection is bounded on the chosen `Lᵖ` space. -/
+each vector, whether or not the projection is bounded on the chosen $`L^p` space. -/
 theorem isFourierSymbol_rectangleProjectionSymbol (a b : d → ℝ) :
     IsFourierSymbol volume (rectangleProjectionSymbol X a b) := by
   refine isFourierSymbol_iff.mpr ⟨⟨1, .of_forall fun ξ ↦ ?_⟩, fun x ↦ ?_⟩

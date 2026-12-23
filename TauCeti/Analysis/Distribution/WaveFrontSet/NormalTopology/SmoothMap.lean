@@ -12,97 +12,123 @@ public import TauCeti.Analysis.Distribution.WaveFrontSet.NormalTopology.Submersi
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Pullback.SmoothMap
 import TauCeti.Analysis.Calculus.FDeriv.Basic
 import TauCeti.Analysis.Calculus.ProjectionGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the pullback and the pushforward along a smooth map in the normal topology
 
-Let `f` be smooth on an open set `Ω` of a finite-dimensional real inner product space `E`, with
-values in an open set `Ω'` of `E'`, and let `Γ` be a cone of nonzero covectors over `Ω'`, closed in
-`Ω' × (E' \ {0})`, which does not meet the normal set of `f`: no `(f x, η) ∈ Γ` with `x ∈ Ω` has
-`Df(x)ᵀ η = 0`. Every distribution `T` with wave front set in `Γ` then has a pullback `f^* T`
-(`Distribution.pullback`), whose wave front set lies in the fixed cone
+Let $`f` be smooth on an open set $`\Omega` of a finite-dimensional real inner product space $`E`,
+with values in an open set $`\Omega'` of $`E'`, and let $`\Gamma` be a cone of nonzero covectors
+over $`\Omega'`, closed in $`\Omega' \times (E' \setminus \{0\})`, which does not meet the normal
+set of $`f`: no $`(f x, \eta) \in \Gamma` with $`x \in \Omega` has $`Df(x)^T \eta = 0`. Every
+distribution $`T` with wave front set in $`\Gamma` then has a pullback $`f^* T`
+({name}`Distribution.pullback`), whose wave front set lies in the fixed cone
 
-`f^* Γ = {(x, Df(x)ᵀ η) | x ∈ Ω, (f x, η) ∈ Γ}` (`TauCeti.covectorPullback`).
+$`f^* \Gamma = \{(x, Df(x)^T \eta) \mid x \in \Omega, (f(x), \eta) \in \Gamma\}`
+({name}`TauCeti.covectorPullback`).
 
 This file proves that the pullback is continuous for the normal topologies of Hörmander's spaces
-(`TauCeti.WaveFrontSpace.pullbackCLM`):
+({forward}`TauCeti.WaveFrontSpace.pullbackCLM`):
 
-`f^* : 𝓓'_Γ(Ω') →L[ℂ] 𝓓'_{f^* Γ}(Ω)`
+$`f^*`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(\Omega')` to
+$`\mathcal{D}'_{f^* \Gamma}(\Omega)`
 
 (Brouder, Dang and Hélein, Theorem 6.3). It is assembled from the continuity of the pullback to
-`E × {0}`, along surjective linear maps and along changes of variables.
+$`E \times \{0\}`, along surjective linear maps and along changes of variables.
 
 ## The argument
 
-The pullback is `f^* T = ι^* (g^* T)`, where `g (x, y) = f x + y` (`TauCeti.addSnd`) is a
-submersion on the open set `W = {(x, y) | x ∈ Ω, f x + y ∈ Ω'}` and `ι x = (x, 0)`
-(`Distribution.pullback_eq_pullbackInl`). The submersion factors as `g = π ∘ Φ` through the shear
-`Φ (x, y) = (x, f x + y)`, a smooth change of variables of `E × E'` over `Ω` with inverse
-`(x, z) ↦ (x, z - f x)` (the inverse of the graph chart
-`ContinuousLinearMap.projectionGraphChart`), and the projection `π (x, z) = z`. So `g^* = Φ^* π^*`
-(`Distribution.compCLMOfSubmersion_comp`), and `f^*` is the composition of three maps already known
-to be continuous in the normal topology, with fixed cones in between:
+The pullback is $`f^* T = \iota^* (g^* T)`, where $`g(x, y) = f(x) + y` ({name}`TauCeti.addSnd`) is
+a submersion on the open set $`W = \{(x, y) \mid x \in \Omega, f(x) + y \in \Omega'\}` and
+$`\iota x = (x, 0)` ({name}`Distribution.pullback_eq_pullbackInl`). The submersion factors as
+$`g = \pi \circ \Phi` through the shear $`\Phi (x, y) = (x, f x + y)`, a smooth change of variables
+of $`E \times E'` over $`\Omega` with inverse $`(x, z) \mapsto (x, z - f x)` (the inverse of the
+graph chart {name}`ContinuousLinearMap.projectionGraphChart`), and the projection $`\pi (x, z) = z`.
+So $`g^* = \Phi^* \pi^*` ({name}`Distribution.compCLMOfSubmersion_comp`), and $`f^*` is the
+composition of three maps already known to be continuous in the normal topology, with fixed cones in
+between:
 
-* `π^* : 𝓓'_Γ(Ω') →L[ℂ] 𝓓'_{πᵀ Γ}(E × Ω')` (`TauCeti.WaveFrontSpace.pullbackLinearCLM`);
-* `Φ^* : 𝓓'_{πᵀ Γ}(E × Ω') →L[ℂ] 𝓓'_{Φ^* πᵀ Γ}(W)`
-  (`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`), with
-  `Φ^* πᵀ Γ ⊆ g^* Γ` by the chain rule;
-* `ι^* : 𝓓'_{g^* Γ}(W) →L[ℂ] 𝓓'_{ιᵀ g^* Γ}(Ω)` (`TauCeti.WaveFrontSpace.pullbackInlCLM`), with
-  `ιᵀ g^* Γ ⊆ f^* Γ`.
+* $`\pi^*`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(\Omega')` to
+  $`\mathcal{D}'_{\pi^T \Gamma}(E \times \Omega')`
+  ({name}`TauCeti.WaveFrontSpace.pullbackLinearCLM`);
+* $`\Phi^*`, a continuous $`\mathbb{C}`-linear map from
+  $`\mathcal{D}'_{\pi^T \Gamma}(E \times \Omega')` to $`\mathcal{D}'_{\Phi^* \pi^T \Gamma}(W)`
+  ({name}`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`), with
+  $`\Phi^* \pi^T \Gamma \subseteq g^* \Gamma` by the chain rule;
+* $`\iota^*`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{g^* \Gamma}(W)` to
+  $`\mathcal{D}'_{\iota^T g^* \Gamma}(\Omega)` ({name}`TauCeti.WaveFrontSpace.pullbackInlCLM`), with
+  $`\iota^T g^* \Gamma \subseteq f^* \Gamma`.
 
-Each step needs its source cone closed. A pulled-back cone is closed when the transposed
-derivatives have continuous left inverses (`TauCeti.isOpen_diff_covectorPullback_of_leftInverse`).
-For `πᵀ Γ` this holds for every surjective linear map (`TauCeti.isOpen_diff_pullbackLinearCone`).
-For `g^* Γ` it holds since `Dg(x, y)ᵀ η = (Df(x)ᵀ η, η)` recovers `η` as the second component.
-The restriction `ι^*` also needs `g^* Γ` to contain no conormal covector `((x, 0), (0, η))` of
-`E × {0}`: such a covector comes from some `(f x, η) ∈ Γ` with `Df(x)ᵀ η = 0`, which the hypothesis
-on the normal set of `f` excludes (`TauCeti.notMem_covectorPullback_addSnd`).
+Each step needs its source cone closed. A pulled-back cone is closed when the transposed derivatives
+have continuous left inverses ({name}`TauCeti.isOpen_diff_covectorPullback_of_leftInverse`). For
+$`\pi^T \Gamma` this holds for every surjective linear map
+({name}`TauCeti.isOpen_diff_pullbackLinearCone`). For $`g^* \Gamma` it holds since
+$`Dg(x, y)^T \eta = (Df(x)^T \eta, \eta)` recovers $`\eta` as the second component. The restriction
+$`\iota^*` also needs $`g^* \Gamma` to contain no conormal covector $`((x, 0), (0, \eta))` of
+$`E \times \{0\}`: such a covector comes from some $`(f x, \eta) \in \Gamma` with
+$`Df(x)^T \eta = 0`, which the hypothesis on the normal set of $`f` excludes
+({name}`TauCeti.notMem_covectorPullback_addSnd`).
 
 ## The pushforward
 
-Now let `Φ` be smooth on `Ω`, with values in `E'`, let `χ` be a test function on `Ω`, and let `Γ`
-be a cone of nonzero covectors over `Ω`, closed in `Ω × (E \ {0})`. The pushforward
-`Φ_* (χ T) : g ↦ T (χ (g ∘ Φ))` (`Distribution.cutoffPushforwardCLM`) of a distribution `T` with
-wave front set in `Γ` has wave front set in the fixed set
+Now let $`\Phi` be smooth on $`\Omega`, with values in $`E'`, let $`\chi` be a test function on
+$`\Omega`, and let $`\Gamma` be a cone of nonzero covectors over $`\Omega`, closed in
+$`\Omega \times (E \setminus \{0\})`. The pushforward
+$`\Phi_* (\chi T) : g \mapsto T(\chi (g \circ \Phi))` ({name}`Distribution.cutoffPushforwardCLM`) of
+a distribution $`T` with wave front set in $`\Gamma` has wave front set in the fixed set
 
-`Φ_* Γ = {(Φ x, η) | x ∈ supp χ, η ≠ 0, (x, DΦ(x)ᵀ η) ∈ Γ ∪ (supp χ × {0})}`
-(`TauCeti.covectorPushforward`)
+$`\Phi_* \Gamma = \{(\Phi(x), \eta) \mid x \in \operatorname{supp}(\chi), \eta \neq 0, (x, D\Phi(x)^T \eta) \in \Gamma \cup (\operatorname{supp}(\chi) \times \{0\})\}`
+({name}`TauCeti.covectorPushforward`)
 
-(`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`). This file also
+({name}`Distribution.waveFrontSet_cutoffPushforwardCLM_subset_covectorPushforward`). This file also
 proves that the pushforward is continuous for the normal topologies
-(`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`):
+({forward}`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`):
 
-`Φ_* (χ ·) : 𝓓'_Γ(Ω) →L[ℂ] 𝓓'_{Φ_* Γ}(Ω')`.
+$`\Phi_* (\chi \cdot)`, a continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(\Omega)`
+to $`\mathcal{D}'_{\Phi_* \Gamma}(\Omega')`.
 
-The argument dualizes the one for the pullback. The map factors as `Φ = π ∘ S ∘ ι` through
-`ι x = (x, 0)`, the shear `S (x, y) = (x, Φ x + y)` above (for `f = Φ`) and `π (x, z) = z`. The
-shear has unit Jacobian, so pushing forward along `S` is pulling back along `S⁻¹`. With a test
-function `χ'` on `Ω × E'` equal to one near the graph `S (supp χ × {0})` of `Φ` over `supp χ`,
-`Φ_* (χ T) = π_* (χ' (S⁻¹)^* (ι_* (χ T)))`, a composition of three maps already known to be
-continuous in the normal topology:
+The argument dualizes the one for the pullback. The map factors as $`\Phi = \pi \circ S \circ \iota`
+through $`\iota x = (x, 0)`, the shear $`S (x, y) = (x, \Phi x + y)` above (for $`f = \Phi`) and
+$`\pi (x, z) = z`. The shear has unit Jacobian, so pushing forward along $`S` is pulling back along
+$`S^{-1}`. With a test function $`\chi'` on $`\Omega \times E'` equal to one near the graph
+$`S(\operatorname{supp}(\chi) \times \{0\})` of $`\Phi` over $`\operatorname{supp}(\chi)`,
+$`\Phi_* (\chi T) = \pi_* (\chi' (S^{-1})^* (\iota_* (\chi T)))`, a composition of three maps
+already known to be continuous in the normal topology:
 
-* `ι_* (χ ·) : 𝓓'_Γ(Ω) →L[ℂ] 𝓓'_{ι_* Γ}(Ω × E')`
-  (`TauCeti.WaveFrontSpace.cutoffPushforwardLinearCLM`);
-* `(S⁻¹)^* : 𝓓'_{ι_* Γ}(Ω × E') →L[ℂ] 𝓓'_{(S⁻¹)^* ι_* Γ}(Ω × E')`
-  (`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`), which needs `ι_* Γ` closed: it is,
-  since `supp χ` is compact (`TauCeti.isOpen_diff_pushforwardCone`);
-* `π_* (χ' ·) : 𝓓'_{(S⁻¹)^* ι_* Γ}(Ω × E') →L[ℂ] 𝓓'_{π_* (S⁻¹)^* ι_* Γ}(Ω')`, again
-  `TauCeti.WaveFrontSpace.cutoffPushforwardLinearCLM`, with `π_* (S⁻¹)^* ι_* Γ ⊆ Φ_* Γ` by the
-  chain rule: a covector `(0, η)` over `(x, Φ x)` comes from `(DΦ(x)ᵀ η, η)` over `(x, 0)`.
+* $`\iota_* (\chi \cdot)`, a continuous $`\mathbb{C}`-linear map from
+  $`\mathcal{D}'_{\Gamma}(\Omega)` to $`\mathcal{D}'_{\iota_* \Gamma}(\Omega \times E')`
+  ({name}`TauCeti.WaveFrontSpace.cutoffPushforwardLinearCLM`);
+* $`(S^{-1})^*`, a continuous $`\mathbb{C}`-linear map from
+  $`\mathcal{D}'_{\iota_* \Gamma}(\Omega \times E')` to
+  $`\mathcal{D}'_{(S^{-1})^* \iota_* \Gamma}(\Omega \times E')`
+  ({name}`TauCeti.WaveFrontSpace.compCLMOfOpenPartialHomeomorph`), which needs $`\iota_* \Gamma`
+  closed: it is, since $`\operatorname{supp}(\chi)` is compact
+  ({name}`TauCeti.isOpen_diff_pushforwardCone`);
+* $`\pi_* (\chi' \cdot)`, a continuous $`\mathbb{C}`-linear map from
+  $`\mathcal{D}'_{(S^{-1})^* \iota_* \Gamma}(\Omega \times E')` to
+  $`\mathcal{D}'_{\pi_* (S^{-1})^* \iota_* \Gamma}(\Omega')`, again
+  {name}`TauCeti.WaveFrontSpace.cutoffPushforwardLinearCLM`, with
+  $`\pi_* (S^{-1})^* \iota_* \Gamma \subseteq \Phi_* \Gamma` by the chain rule: a covector
+  $`(0, \eta)` over $`(x, \Phi x)` comes from $`(D\Phi(x)^T \eta, \eta)` over $`(x, 0)`.
 
 ## Main declarations
 
-* `TauCeti.WaveFrontSpace.pullbackCLM`: the pullback `f^* : 𝓓'_Γ(Ω') →L[ℂ] 𝓓'_{f^* Γ}(Ω)`.
-* `TauCeti.WaveFrontSpace.toDistribution_pullbackCLM`: it is `Distribution.pullback`.
-* `TauCeti.WaveFrontSpace.cutoffPushforwardCLM`: the pushforward
-  `Φ_* (χ ·) : 𝓓'_Γ(Ω) →L[ℂ] 𝓓'_{Φ_* Γ}(Ω')`.
-* `TauCeti.WaveFrontSpace.toDistribution_cutoffPushforwardCLM`: it is
-  `Distribution.cutoffPushforwardCLM`.
+* {forward}`TauCeti.WaveFrontSpace.pullbackCLM`: the pullback $`f^*`, a continuous
+  $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(\Omega')` to
+  $`\mathcal{D}'_{f^* \Gamma}(\Omega)`.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_pullbackCLM`: it is {name}`Distribution.pullback`.
+* {forward}`TauCeti.WaveFrontSpace.cutoffPushforwardCLM`: the pushforward $`\Phi_* (\chi \cdot)`, a
+  continuous $`\mathbb{C}`-linear map from $`\mathcal{D}'_{\Gamma}(\Omega)` to
+  $`\mathcal{D}'_{\Phi_* \Gamma}(\Omega')`.
+* {forward}`TauCeti.WaveFrontSpace.toDistribution_cutoffPushforwardCLM`: it is
+  {name}`Distribution.cutoffPushforwardCLM`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
-  Springer, 1990, Theorem 8.2.4 (the pullback and its sequential continuity on `𝓓'_Γ`) and
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition, Springer,
+  1990, Theorem 8.2.4 (the pullback and its sequential continuity on $`\mathcal{D}'_{\Gamma}`) and
   Theorem 8.2.13 (the wave front set of a pushforward).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
   having a specified wave front set (with a counterexample by Semyon Alesker)*, Studia Math. 232
@@ -121,7 +147,7 @@ namespace TauCeti
 variable {E E' : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
 
-/-! ### The shear `(x, y) ↦ (x, f x + y)` -/
+/-! ### The shear $`(x, y) \mapsto (x, f x + y)` -/
 
 section Shear
 
@@ -131,16 +157,17 @@ private theorem differentiableAt_of_mem (hf : ContDiffOn ℝ ∞ f Ω) {x : E} (
     DifferentiableAt ℝ f x :=
   (hf.contDiffAt (Ω.isOpen.mem_nhds hx)).differentiableAt (by simp)
 
-/-- The displacement `(x, y) ↦ (0, f x)` of the shear is continuous where `x ∈ Ω`. -/
+/-- The displacement $`(x, y) \mapsto (0, f x)` of the shear is continuous where $`x \in \Omega`. -/
 private theorem continuousOn_shearDisp (hf : ContinuousOn f Ω) :
     ContinuousOn (fun p : WithLp 2 (E × E') ↦ inrL2 ℝ E E' (f p.fst))
       ((inlL2 ℝ E E' ∘L fstL 2 ℝ E E').range ∩ fstL 2 ℝ E E' ⁻¹' Ω) :=
   (inrL2 ℝ E E').continuous.comp_continuousOn
     (hf.comp (fstL 2 ℝ E E').continuous.continuousOn fun _ hp ↦ hp.2)
 
-/-- The shear `Φ (x, y) = (x, f x + y)` over `Ω`, with inverse `(x, z) ↦ (x, z - f x)`: the inverse
-of the chart straightening the graph of `x ↦ (0, f x)` over the range `E × {0}` of the projection
-`(x, y) ↦ (x, 0)`. It factors the submersion `g (x, y) = f x + y` as `g = π ∘ Φ`. -/
+/-- The shear $`\Phi (x, y) = (x, f x + y)` over {lean}`Ω`, with inverse
+$`(x, z) \mapsto (x, z - f x)`: the inverse of the chart straightening the graph of
+$`x \mapsto (0, f x)` over the range $`E \times \{0\}` of the projection $`(x, y) \mapsto (x, 0)`.
+It factors the submersion $`g(x, y) = f(x) + y` as $`g = \pi \circ \Phi`. -/
 private def shear (hf : ContinuousOn f Ω) :
     OpenPartialHomeomorph (WithLp 2 (E × E')) (WithLp 2 (E × E')) :=
   ((inlL2 ℝ E E' ∘L fstL 2 ℝ E E').projectionGraphChart (fun p ↦ inrL2 ℝ E E' (f p.fst))
@@ -159,7 +186,7 @@ private theorem mem_shear_target {hf : ContinuousOn f Ω} {p : WithLp 2 (E × E'
     p ∈ (shear hf).target ↔ p.fst ∈ Ω := by
   simp [shear]
 
-/-- The displacement `(x, y) ↦ (0, f x)` is smooth at points with `x ∈ Ω`. -/
+/-- The displacement $`(x, y) \mapsto (0, f x)` is smooth at points with $`x \in \Omega`. -/
 private theorem contDiffAt_shearDisp (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp 2 (E × E')}
     (hp : p.fst ∈ Ω) :
     ContDiffAt ℝ ∞ (fun q : WithLp 2 (E × E') ↦ inrL2 ℝ E E' (f q.fst)) p :=
@@ -176,7 +203,8 @@ private theorem contDiffOn_shear_symm (hf : ContDiffOn ℝ ∞ f Ω) :
   fun p hp ↦ (ContinuousLinearMap.contDiffAt_projectionGraphChart _ _ _ _ _
     (contDiffAt_shearDisp hf (by simpa using mem_shear_target.1 hp))).contDiffWithinAt
 
-/-- The derivative of the displacement `(x, y) ↦ (0, f x)` is `(u, v) ↦ (0, Df(x) u)`. -/
+/-- The derivative of the displacement $`(x, y) \mapsto (0, f x)` is $`(u, v) \mapsto (0, Df(x) u)`.
+-/
 private theorem hasFDerivAt_shearDisp (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp 2 (E × E')}
     (hp : p.fst ∈ Ω) :
     HasFDerivAt (fun q : WithLp 2 (E × E') ↦ inrL2 ℝ E E' (f q.fst))
@@ -185,7 +213,7 @@ private theorem hasFDerivAt_shearDisp (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp
     simpa using (differentiableAt_of_mem hf hp).hasFDerivAt
   exact (inrL2 ℝ E E').hasFDerivAt.comp _ (hfd.comp _ (fstL 2 ℝ E E').hasFDerivAt)
 
-/-- The derivative of the shear is `(u, v) ↦ (u, Df(x) u + v)`. -/
+/-- The derivative of the shear is $`(u, v) \mapsto (u, Df(x) u + v)`. -/
 private theorem hasFDerivAt_shear (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp 2 (E × E')}
     (hp : p.fst ∈ Ω) :
     HasFDerivAt (shear hf.continuousOn)
@@ -199,13 +227,13 @@ private theorem surjective_fderiv_shear (hf : ContDiffOn ℝ ∞ f Ω) {p : With
     rw [(hasFDerivAt_shear hf hp).fderiv]
     simp⟩
 
-/-- The submersion `g (x, y) = f x + y` is the projection `(x, z) ↦ z` after the shear. -/
+/-- The submersion $`g(x, y) = f(x) + y` is the projection $`(x, z) \mapsto z` after the shear. -/
 private theorem sndL_comp_shear (hf : ContinuousOn f Ω) :
     ⇑(sndL 2 ℝ E E') ∘ shear hf = addSnd f := by
   ext p
   simp [shear_apply, add_comm]
 
-/-- The open set `E × Ω'` on which `(x, z) ↦ z` maps into `Ω'`. -/
+/-- The open set $`E \times \Omega'` on which $`(x, z) \mapsto z` maps into {lean}`Ω'`. -/
 private def sndPreimage (Ω' : Opens E') : Opens (WithLp 2 (E × E')) :=
   ⟨sndL 2 ℝ E E' ⁻¹' Ω', Ω'.isOpen.preimage (sndL 2 ℝ E E').continuous⟩
 
@@ -227,12 +255,12 @@ private theorem mapsTo_shear_addSndDomain (hf : ContinuousOn f Ω) :
   rw [SetLike.mem_coe, mem_sndPreimage, ← comp_apply (f := ⇑(sndL 2 ℝ E E')), sndL_comp_shear]
   exact mapsTo_addSnd hf hp
 
-/-- The inverse shear is `(x, z) ↦ (x, z - f x)`. -/
+/-- The inverse shear is $`(x, z) \mapsto (x, z - f x)`. -/
 private theorem shear_symm_apply (hf : ContinuousOn f Ω) (p : WithLp 2 (E × E')) :
     (shear hf).symm p = p - inrL2 ℝ E E' (f p.fst) := by
   simp [shear]
 
-/-- The derivative of the inverse shear is `(u, w) ↦ (u, w - Df(x) u)`. -/
+/-- The derivative of the inverse shear is $`(u, w) \mapsto (u, w - Df(x) u)`. -/
 private theorem hasFDerivAt_shear_symm (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp 2 (E × E')}
     (hp : p.fst ∈ Ω) :
     HasFDerivAt (shear hf.continuousOn).symm
@@ -240,8 +268,8 @@ private theorem hasFDerivAt_shear_symm (hf : ContDiffOn ℝ ∞ f Ω) {p : WithL
   ((inlL2 ℝ E E' ∘L fstL 2 ℝ E E').hasFDerivAt_projectionGraphChart _ _ _ _
     (hasFDerivAt_shearDisp hf hp)).congr_fderiv (by ext; simp)
 
-/-- **The shear preserves volume**: its derivative `(u, v) ↦ (u, Df(x) u + v)` has
-determinant `1`. -/
+/-- *The shear preserves volume*: its derivative $`(u, v) \mapsto (u, Df(x) u + v)` has
+determinant $`1`. -/
 private theorem det_fderiv_shear [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
     (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp 2 (E × E')} (hp : p.fst ∈ Ω) :
     (fderiv ℝ (shear hf.continuousOn) p).det = 1 :=
@@ -259,7 +287,8 @@ private theorem contDiffOn_shear_symm_symm (hf : ContDiffOn ℝ ∞ f Ω) :
       (shear hf.continuousOn).symm.target := by
   simpa using contDiffOn_shear hf
 
-/-- The open set `Ω × E'` of `(x, z)` with `x ∈ Ω`, the source and the target of the shear. -/
+/-- The open set $`\Omega \times E'` of $`(x, z)` with $`x \in \Omega`, the source and the target of
+the shear. -/
 private def fstPreimage (Ω : Opens E) : Opens (WithLp 2 (E × E')) :=
   ⟨fstL 2 ℝ E E' ⁻¹' Ω, Ω.isOpen.preimage (fstL 2 ℝ E E').continuous⟩
 
@@ -278,21 +307,23 @@ private theorem mapsTo_shear_symm_fstPreimage (hf : ContinuousOn f Ω) :
 
 end Shear
 
-/-! ### The cone `g^* Γ` of the submersion `(x, y) ↦ f x + y` -/
+/-! ### The cone $`g^* \Gamma` of the submersion $`(x, y) \mapsto f x + y` -/
 
 section AddSndCone
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] {Ω : Opens E} {Ω' : Opens E'}
   {f : E → E'} {Γ : Set (E' × E')}
 
-/-- The second component `(x, y) ↦ y` recovers `η` from `Dg(x, y)ᵀ η = (Df(x)ᵀ η, η)`. -/
+/-- The second component $`(x, y) \mapsto y` recovers {lean}`η` from
+$`Dg(x, y)^T \eta = (Df(x)^T \eta, \eta)`.
+-/
 private theorem sndL_adjoint_fderiv_addSnd (hf : ContDiffOn ℝ ∞ f Ω) {p : WithLp 2 (E × E')}
     (hp : p ∈ addSndDomain hf.continuousOn Ω') (η : E') :
     sndL 2 ℝ E E' ((fderiv ℝ (addSnd f) p).adjoint η) = η := by
   simp [adjoint_fderiv_addSnd_apply (differentiableAt_of_mem hf (mem_addSndDomain.1 hp).1)]
 
-/-- **The cone `g^* Γ` is closed** in `W × ((E × E') \ {0})`, since the transpose of
-`Dg(x, y)` has the continuous left inverse `(x, y) ↦ y`. -/
+/-- *The cone $`g^* \Gamma` is closed* in $`W \times ((E \times E') \setminus \{0\})`, since the
+transpose of $`Dg(x, y)` has the continuous left inverse $`(x, y) \mapsto y`. -/
 private theorem isOpen_diff_covectorPullback_addSnd (hf : ContDiffOn ℝ ∞ f Ω)
     (hΓ : IsOpen (((Ω' : Set E') ×ˢ {0}ᶜ) \ Γ)) :
     IsOpen (((addSndDomain hf.continuousOn Ω' : Set (WithLp 2 (E × E'))) ×ˢ {0}ᶜ) \
@@ -302,15 +333,16 @@ private theorem isOpen_diff_covectorPullback_addSnd (hf : ContDiffOn ℝ ∞ f �
     ((contDiffOn_addSnd hf).continuousOn_fderiv_of_isOpen (addSndDomain _ _).isOpen (by simp))
     (fun _ ↦ sndL 2 ℝ E E') continuousOn_const (fun _ hp ↦ sndL_adjoint_fderiv_addSnd hf hp) hΓ
 
-/-- The cone `g^* Γ` contains no zero covector, since the transpose of `Dg(x, y)` is injective. -/
+/-- The cone $`g^* \Gamma` contains no zero covector, since the transpose of $`Dg(x, y)` is
+injective. -/
 private theorem ne_zero_of_mem_covectorPullback_addSnd (hf : ContDiffOn ℝ ∞ f Ω)
     (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) {q : WithLp 2 (E × E') × WithLp 2 (E × E')}
     (hq : q ∈ covectorPullback (addSnd f) (addSndDomain hf.continuousOn Ω') Γ) : q.2 ≠ 0 :=
   ne_zero_of_mem_covectorPullback
     (fun _ hp ↦ LeftInverse.injective (sndL_adjoint_fderiv_addSnd hf hp)) hΓ0 hq
 
-/-- **The chain rule for the cones.** Pulling `Γ` back along the projection `π (x, z) = z` and
-then along the shear `Φ` gives covectors of `g^* Γ`, since `g = π ∘ Φ`. -/
+/-- *The chain rule for the cones.* Pulling {lean}`Γ` back along the projection $`\pi (x, z) = z`
+and then along the shear $`\Phi` gives covectors of $`g^* \Gamma`, since $`g = \pi \circ \Phi`. -/
 private theorem covectorPullback_shear_subset (hf : ContDiffOn ℝ ∞ f Ω) :
     covectorPullback (shear hf.continuousOn) (addSndDomain hf.continuousOn Ω')
         (pullbackLinearCone (sndL 2 ℝ E E') Γ) ⊆
@@ -327,8 +359,8 @@ private theorem covectorPullback_shear_subset (hf : ContDiffOn ℝ ∞ f Ω) :
   refine mem_covectorPullback.2 ⟨hp, η, by rwa [← hg], ?_⟩
   rw [hd, adjoint_comp, ContinuousLinearMap.comp_apply, hηζ₁, hζ₁ζ]
 
-/-- Restricting `g^* Γ` to `E × {0}` gives covectors of `f^* Γ`, since
-`Dg(x, 0)ᵀ η = (Df(x)ᵀ η, η)`. -/
+/-- Restricting $`g^* \Gamma` to $`E \times \{0\}` gives covectors of $`f^* \Gamma`, since
+$`Dg(x, 0)^T \eta = (Df(x)^T \eta, \eta)`. -/
 private theorem pullbackInlCone_covectorPullback_addSnd_subset (hf : ContDiffOn ℝ ∞ f Ω) :
     pullbackInlCone (covectorPullback (addSnd f) (addSndDomain hf.continuousOn Ω') Γ) ⊆
       covectorPullback f Ω Γ := by
@@ -349,9 +381,9 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [MeasurableSpace E
   [MeasurableSpace E'] [BorelSpace E'] {Ω : Opens E} {Ω' : Opens E'} {f : E → E'}
   {Γ : Set (E' × E')}
 
-/-- **The submersion `g` factors through the shear.** The pullback along `g (x, y) = f x + y` is
-the pullback along the projection `π (x, z) = z` followed by the pullback along the shear
-`Φ (x, y) = (x, f x + y)`. -/
+/-- *The submersion $`g` factors through the shear.* The pullback along $`g(x, y) = f(x) + y` is
+the pullback along the projection $`\pi (x, z) = z` followed by the pullback along the shear
+$`\Phi (x, y) = (x, f x + y)`. -/
 private theorem addSndPullback_eq (hf : ContDiffOn ℝ ∞ f Ω) (T : 𝓓'(Ω', ℂ)) :
     Distribution.addSndPullback hf T =
       Distribution.compCLMOfOpenPartialHomeomorph (shear hf.continuousOn) (contDiffOn_shear hf)
@@ -385,12 +417,14 @@ namespace WaveFrontSpace
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [MeasurableSpace E] [BorelSpace E]
   [MeasurableSpace E'] [BorelSpace E'] {Ω : Opens E} {Ω' : Opens E'} {Γ : Set (E' × E')}
 
-/-- **Continuity of the pullback along a smooth map in the normal topology.** Let `f` be smooth on
-`Ω`, mapping `Ω` into `Ω'`, and let `Γ` be a cone of nonzero covectors over `Ω'`, closed in
-`Ω' × (E' \ {0})`, which does not meet the normal set of `f`: no `(f x, η) ∈ Γ` with `x ∈ Ω` has
-`Df(x)ᵀ η = 0`. Then the pullback `f^* T` (`Distribution.pullback`) is a continuous linear map from
-`𝓓'_Γ(Ω')` to `𝓓'_{f^* Γ}(Ω)`, where `f^* Γ = {(x, Df(x)ᵀ η) | x ∈ Ω, (f x, η) ∈ Γ}`
-(`TauCeti.covectorPullback`) (Brouder, Dang and Hélein, Theorem 6.3). -/
+/-- *Continuity of the pullback along a smooth map in the normal topology.* Let {lean}`f` be smooth
+on {lean}`Ω`, mapping {lean}`Ω` into {lean}`Ω'`, and let {lean}`Γ` be a cone of nonzero covectors
+over {lean}`Ω'`, closed in $`\Omega' \times (E' \setminus \{0\})`, which does not meet the normal
+set of {lean}`f`: no $`(f x, \eta) \in \Gamma` with $`x \in \Omega` has $`Df(x)^T \eta = 0`. Then
+the pullback $`f^* T` ({name}`Distribution.pullback`) is a continuous linear map from
+$`\mathcal{D}'_{\Gamma}(\Omega')` to $`\mathcal{D}'_{f^* \Gamma}(\Omega)`, where
+$`f^* \Gamma = \{(x, Df(x)^T \eta) \mid x \in \Omega, (f(x), \eta) \in \Gamma\}`
+({name}`TauCeti.covectorPullback`) (Brouder, Dang and Hélein, Theorem 6.3). -/
 def pullbackCLM (f : E → E') (hf : ContDiffOn ℝ ∞ f Ω) (hfΩ : MapsTo f Ω Ω')
     (hΓ : IsOpen (((Ω' : Set E') ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0)
@@ -436,8 +470,9 @@ section Pushforward
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] {Ω : Opens E} {Ω' : Opens E'}
   {Φ : E → E'} {Γ : Set (E × E)}
 
-/-- A test function on `Ω × E'` equal to one near the graph `{(x, Φ x) | x ∈ supp χ}`, the image
-of `supp χ × {0}` under the shear. -/
+/-- A test function on $`\Omega \times E'` equal to one near the graph
+$`\{(x, \Phi(x)) \mid x \in \operatorname{supp}(\chi)\}`, the image of
+$`\operatorname{supp}(\chi) \times \{0\}` under the shear. -/
 private theorem exists_graphCutoff (hΦ : ContDiffOn ℝ ∞ Φ Ω) (χ : 𝓓(Ω, ℝ)) :
     ∃ χ' : 𝓓(fstPreimage (E' := E') Ω, ℝ),
       ∀ x ∈ tsupport χ, χ' (shear hΦ.continuousOn (inlL2 ℝ E E' x)) = 1 := by
@@ -450,7 +485,7 @@ private theorem exists_graphCutoff (hΦ : ContDiffOn ℝ ∞ Φ Ω) (χ : 𝓓(�
     exact mem_fstPreimage.2 (by simpa [shear_apply] using χ.tsupport_subset hx))
   exact ⟨χ', fun x hx ↦ hχ'.self_of_nhdsSet _ ⟨x, hx, rfl⟩⟩
 
-/-- The cutoff of `TauCeti.exists_graphCutoff`. -/
+/-- The cutoff of {name}`TauCeti.exists_graphCutoff`. -/
 private def graphCutoff (hΦ : ContDiffOn ℝ ∞ Φ Ω) (χ : 𝓓(Ω, ℝ)) :
     𝓓(fstPreimage (E' := E') Ω, ℝ) :=
   (exists_graphCutoff hΦ χ).choose
@@ -460,11 +495,12 @@ private theorem graphCutoff_shear_inlL2 (hΦ : ContDiffOn ℝ ∞ Φ Ω) {χ : �
     graphCutoff (E' := E') hΦ χ (shear hΦ.continuousOn (inlL2 ℝ E E' x)) = 1 :=
   (exists_graphCutoff hΦ χ).choose_spec x hx
 
-/-- **The pushforward along `Φ` factors through the shear.** Write `Φ = π ∘ S ∘ ι` with
-`ι x = (x, 0)`, the shear `S (x, y) = (x, Φ x + y)` and `π (x, z) = z`. Pushing `χ T` forward
-along `ι`, then along `S`, which is the pullback along `S⁻¹` since `S` preserves volume, and
-then along `π`, with a cutoff `χ'` equal to one near the graph of `Φ` over `supp χ`, gives
-`Φ_* (χ T)`. -/
+/-- *The pushforward along {lean}`Φ` factors through the shear.* Write
+$`\Phi = \pi \circ S \circ \iota` with $`\iota x = (x, 0)`, the shear $`S (x, y) = (x, \Phi x + y)`
+and $`\pi (x, z) = z`. Pushing $`\chi T` forward along $`\iota`, then along $`S`, which is the
+pullback along $`S^{-1}` since $`S` preserves volume, and then along $`\pi`, with a cutoff $`\chi'`
+equal to one near the graph of {lean}`Φ` over $`\operatorname{supp}(\chi)`, gives
+$`\Phi_* (\chi T)`. -/
 private theorem cutoffPushforwardCLM_graphCutoff_comp (hΦ : ContDiffOn ℝ ∞ Φ Ω) (χ : 𝓓(Ω, ℝ))
     (T : 𝓓'(Ω, ℂ)) :
     Distribution.cutoffPushforwardCLM (Ω' := Ω') (graphCutoff hΦ χ) (sndL 2 ℝ E E')
@@ -492,10 +528,10 @@ private theorem cutoffPushforwardCLM_graphCutoff_comp (hΦ : ContDiffOn ℝ ∞ 
     simp [shear_apply]
   · rw [image_eq_zero_of_notMem_tsupport hx, zero_smul, zero_smul]
 
-/-- **The chain rule for the cones.** Pushing `Γ` forward along `ι x = (x, 0)`, then along the
-shear `S` and then along `π (x, z) = z` gives covectors of `Φ_* Γ`: a covector `(0, η)` over
-`(x, Φ x)` comes from the covector `(DΦ(x)ᵀ η, η)` over `(x, 0)`, which restricts to
-`DΦ(x)ᵀ η` on `E × {0}`. -/
+/-- *The chain rule for the cones.* Pushing {lean}`Γ` forward along $`\iota x = (x, 0)`, then along
+the shear $`S` and then along $`\pi (x, z) = z` gives covectors of $`\Phi_* \Gamma`: a covector
+$`(0, \eta)` over $`(x, \Phi x)` comes from the covector $`(D\Phi(x)^T \eta, \eta)` over $`(x, 0)`,
+which restricts to $`D\Phi(x)^T \eta` on $`E \times \{0\}`. -/
 private theorem pushforwardCone_covectorPullback_shear_symm_subset (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (χ : 𝓓(Ω, ℝ)) (K : Set (WithLp 2 (E × E'))) :
     pushforwardCone K (sndL 2 ℝ E E')
@@ -535,14 +571,18 @@ private theorem pushforwardCone_covectorPullback_shear_symm_subset (hΦ : ContDi
 
 namespace WaveFrontSpace
 
-/-- **Continuity of the pushforward along a smooth map in the normal topology.** Let `Φ` be smooth
-on `Ω`, let `χ` be a test function on `Ω`, and let `Γ` be a cone of nonzero covectors over `Ω`,
-closed in `Ω × (E \ {0})`. Then the pushforward `T ↦ Φ_* (χ T)`, `f ↦ T (χ (f ∘ Φ))`
-(`Distribution.cutoffPushforwardCLM`), is a continuous linear map from `𝓓'_Γ(Ω)` to `𝓓'_{Γ'}(Ω')`
-for the fixed cone `Γ' = covectorPushforward (supp χ) Φ Γ` of the nonzero covectors `(Φ x, η)`,
-`x ∈ supp χ`, with `(x, DΦ(x)ᵀ η) ∈ Γ ∪ (supp χ × {0})`, which contains the wave front set of
-every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). When `χ` is equal to one
-near the support of `T`, `Φ_* (χ T)` is the pushforward `Φ_* T`. -/
+/-- *Continuity of the pushforward along a smooth map in the normal topology.* Let {lean}`Φ` be
+smooth on {lean}`Ω`, let {lean}`χ` be a test function on {lean}`Ω`, and let {lean}`Γ` be a cone of
+nonzero covectors over {lean}`Ω`, closed in $`\Omega \times (E \setminus \{0\})`. Then the
+pushforward $`T \mapsto \Phi_* (\chi T)`, $`f \mapsto T (\chi (f \circ \Phi))`
+({name}`Distribution.cutoffPushforwardCLM`), is a continuous linear map from
+$`\mathcal{D}'_{\Gamma}(\Omega)` to $`\mathcal{D}'_{\Gamma'}(\Omega')` for the fixed cone
+$`\Gamma' = \operatorname{covectorPushforward}(\operatorname{supp}(\chi), \Phi, \Gamma)` of the
+nonzero covectors $`(\Phi x, \eta)`, $`x \in \operatorname{supp}(\chi)`, with
+$`(x, D\Phi(x)^T \eta) \in \Gamma \cup (\operatorname{supp}(\chi) \times \{0\})`, which contains the
+wave front set of every such pushforward by Hörmander's bound (Hörmander, Theorem 8.2.13). When
+{lean}`χ` is equal to one near the support of $`T`, $`\Phi_* (\chi T)` is the pushforward
+$`\Phi_* T`. -/
 def cutoffPushforwardCLM (χ : 𝓓(Ω, ℝ)) (Φ : E → E') (hΦ : ContDiffOn ℝ ∞ Φ Ω)
     (hΓ : IsOpen (((Ω : Set E) ×ˢ {0}ᶜ) \ Γ))
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) (hΓ0 : ∀ p ∈ Γ, p.2 ≠ 0) :

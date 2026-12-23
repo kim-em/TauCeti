@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Fourier.Haar.Grid.Shift
 public import TauCeti.Analysis.Fourier.Haar.HilbertBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert transform on UMD spaces
@@ -15,19 +18,19 @@ Averaging Petermichl's dyadic shift over random dyadic grids of the line turns t
 bound for the shift into a bound for consecutive dyadic sums of dilates of the Petermichl
 correlation kernel, with the same constant: the product of the lower and upper real-sign
 randomized martingale constants. Through the logarithmic averaging of these kernels, this
-bounds the line Hilbert transform on Bochner `Lᵖ(ℝ; X)` by twice that product, for every
-complex Banach space `X` whose two one-sided randomized constants are finite.
+bounds the line Hilbert transform on Bochner $`L^p(\mathbb{R}; X)` by twice that product, for every
+complex Banach space $`X` whose two one-sided randomized constants are finite.
 
 ## Main results
 
-* `TauCeti.norm_sum_addConvolutionL_petermichlCorrelation_le`: the dyadic Petermichl
+* {forward}`TauCeti.norm_sum_addConvolutionL_petermichlCorrelation_le`: the dyadic Petermichl
   convolution bound.
-* `TauCeti.fourierMultiplierBound_hilbert_two_mul_of_randomBound`: the Hilbert transform has
-  multiplier norm at most `2 βₓ⁻ βₓ⁺`.
+* {forward}`TauCeti.fourierMultiplierBound_hilbert_two_mul_of_randomBound`: the Hilbert transform
+  has multiplier norm at most $`2 \beta_x^- \beta_x^+`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.1, Theorem 5.1.13.
 -/
 
@@ -41,9 +44,9 @@ namespace TauCeti
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- Consecutive dyadic sums of the `L¹`-normalized dilates of the Petermichl correlation
-kernel are bounded on Bochner `Lᵖ(ℝ; X)` by the product of the lower and upper real-sign
-randomized martingale constants, at every base scale `r > 0`. -/
+/-- Consecutive dyadic sums of the $`L^1`-normalized dilates of the Petermichl correlation
+kernel are bounded on Bochner $`L^p(\mathbb{R}; X)` by the product of the lower and upper real-sign
+randomized martingale constants, at every base scale $`r > 0`. -/
 theorem norm_sum_addConvolutionL_petermichlCorrelation_le {A B : ℝ≥0}
     (hA : UMD.RandomBound X false p A) (hB : UMD.RandomBound X true p B) (hp : p ≠ ∞)
     (f : Lp X p (volume : Measure ℝ)) (m n : ℤ) {r : ℝ} (hr : 0 < r) :
@@ -80,9 +83,10 @@ theorem norm_sum_addConvolutionL_petermichlCorrelation_le {A B : ℝ≥0}
         ENNReal.toReal_mono (by finiteness) hbound
     _ = _ := by rw [ENNReal.toReal_mul, ENNReal.coe_toReal]
 
-/-- **The Hilbert transform on UMD spaces.** On Bochner `Lᵖ(ℝ; X)` for a complex Banach space
-`X` and finite `p ≥ 1`, the Hilbert multiplier `-i sgn ξ` is bounded by twice the product of
-the lower and upper real-sign randomized martingale constants of `X`. -/
+/-- *The Hilbert transform on UMD spaces.* On Bochner $`L^p(\mathbb{R}; X)` for a complex Banach
+space {lean}`X` and finite $`p \ge 1`, the Hilbert multiplier $`-i \operatorname{sgn} \xi` is
+bounded by twice the product of the lower and upper real-sign randomized martingale constants of
+{lean}`X`. -/
 theorem fourierMultiplierBound_hilbert_two_mul_of_randomBound {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℂ X] [CompleteSpace X] {A B : ℝ≥0} (hA : UMD.RandomBound X false p A)
     (hB : UMD.RandomBound X true p B) (hp : p ≠ ∞) :

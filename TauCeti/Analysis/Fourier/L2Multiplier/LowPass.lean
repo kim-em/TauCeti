@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 public import TauCeti.Analysis.Fourier.L2Multiplier.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Low-pass truncations of `L²` functions
+# Low-pass truncations of $`L^2` functions
 
-For a bump function `φ` centred at `0`, the low-pass Schwartz symbols `φ (R⁻¹ •)`
-(`ContDiffBump.lowPassSchwartz`) tend to `1` as `R → ∞`, boundedly. The corresponding `L²`
-Fourier multipliers therefore converge strongly to the identity on `L²(V; H)`
-(`ContDiffBump.tendsto_fourierMultiplierCLM_lowPassSchwartz`). Each of them is convolution with
-the `L¹`-normalised dilate of the kernel `𝓕⁻ φ`, whose integral is `φ 0 = 1`, so they form an
-approximate identity and also converge in `Lᵖ`, `1 ≤ p < ∞`, on `L² ∩ Lᵖ`
-(`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_lowPassSchwartz_sub`). The truncations have
-compactly supported, hence integrable, Fourier transforms, so they approximate a function of
-`L² ∩ Lᵖ` in both norms by functions on which Fourier integrals converge absolutely.
+For a bump function $`\varphi` centred at $`0`, the low-pass Schwartz symbols
+$`\varphi (R^{-1} \cdot)` ({name}`ContDiffBump.lowPassSchwartz`) tend to $`1` as $`R \to \infty`,
+boundedly. The corresponding $`L^2` Fourier multipliers therefore converge strongly to the identity
+on $`L^2(V; H)` ({forward}`ContDiffBump.tendsto_fourierMultiplierCLM_lowPassSchwartz`). Each of them
+is convolution with the $`L^1`-normalised dilate of the kernel $`\mathcal{F}^- \varphi`, whose
+integral is $`\varphi 0 = 1`, so they form an approximate identity and also converge in $`L^p`,
+$`1 \le p < \infty`, on $`L^2 \cap L^p`
+({forward}`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_lowPassSchwartz_sub`). The truncations
+have compactly supported, hence integrable, Fourier transforms, so they approximate a function of
+$`L^2 \cap L^p` in both norms by functions on which Fourier integrals converge absolutely.
 -/
 
 public section
@@ -37,8 +41,9 @@ namespace ContDiffBump
 
 open MeasureTheory.Lp
 
-/-- **Low-pass truncations converge in `L²`.** For a bump function `φ` centred at `0`, the
-multipliers with the symbols `φ ((n + 1)⁻¹ •)` converge strongly to the identity on `L²`. -/
+/-- *Low-pass truncations converge in $`L^2`.* For a bump function {lean}`φ` centred at $`0`, the
+multipliers with the symbols $`\varphi ((n + 1)^{-1} \cdot)` converge strongly to the identity on
+$`L^2`. -/
 theorem tendsto_fourierMultiplierCLM_lowPassSchwartz (φ : ContDiffBump (0 : V))
     (f : Lp H 2 (volume : Measure V)) :
     Tendsto (fun n : ℕ ↦ fourierMultiplierCLM H
@@ -62,9 +67,10 @@ theorem tendsto_fourierMultiplierCLM_lowPassSchwartz (φ : ContDiffBump (0 : V))
     simpa only [Function.comp_def, hφ0, Complex.ofReal_one] using
       ((Complex.continuous_ofReal.comp φ.continuous).tendsto 0).comp h0
 
-/-- **Low-pass truncations converge in `Lᵖ`.** For a bump function `φ` centred at `0` and a finite
-exponent `p`, the truncations `T_{φ ((n + 1)⁻¹ •)} f` of an `L²` function `f` lying in `Lᵖ`
-converge to `f` in `Lᵖ`: they are convolutions of `f` with an approximate identity. -/
+/-- *Low-pass truncations converge in $`L^p`.* For a bump function {lean}`φ` centred at $`0` and a
+finite exponent {lean}`p`, the truncations $`T_{\varphi ((n + 1)^{-1} \cdot)} f` of an $`L^2`
+function {lean}`f` lying in $`L^p` converge to {lean}`f` in $`L^p`: they are convolutions of
+{lean}`f` with an approximate identity. -/
 theorem tendsto_eLpNorm_fourierMultiplierCLM_lowPassSchwartz_sub (φ : ContDiffBump (0 : V))
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {f : Lp H 2 (volume : Measure V)}
     (hf : MemLp f p volume) :

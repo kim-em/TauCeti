@@ -16,85 +16,99 @@ import TauCeti.Analysis.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
 import TauCeti.MeasureTheory.Function.Lp.SquareFunction
 import TauCeti.MeasureTheory.Function.SimpleFunc.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Littlewood–Paley square function theorem on the torus
 
-Let `φ` be a smooth bump function on `ℝᵈ = EuclideanSpace ℝ d` and let `Δⱼ` be the periodic
-Littlewood–Paley blocks on `L²(𝕋ᵈ)`, `𝕋ᵈ = UnitAddTorus d`
-(`TauCeti.UnitAddTorus.littlewoodPaleyBlock`): the Fourier multipliers `(Δⱼ f)^(n) = ψⱼ(n) f̂(n)`
-with the pieces `ψⱼ` of the inhomogeneous Littlewood–Paley partition built from `φ`. For
-`1 < p < ∞` there is a constant `C`, depending on `φ` and `p`, such that for every `f ∈ L²(𝕋ᵈ)`
+Let $`\varphi` be a smooth bump function on $`\mathbb{R}^d` =
+{forward_lean (ns := TauCeti.UnitAddTorus)}`EuclideanSpace ℝ d` and let $`\Delta_j` be the periodic
+Littlewood–Paley blocks on $`L^2(\mathbb{T}^d)`, $`\mathbb{T}^d` =
+{forward_lean (ns := TauCeti.UnitAddTorus)}`UnitAddTorus d`
+({name}`TauCeti.UnitAddTorus.littlewoodPaleyBlock`): the Fourier multipliers
+$`(\Delta_j f)^n = \psi_j(n) \hat{f}(n)` with the pieces $`\psi_j` of the inhomogeneous
+Littlewood–Paley partition built from $`\varphi`. For $`1 < p < \infty` there is a constant $`C`,
+depending on $`\varphi` and $`p`, such that for every $`f \in L^2(\mathbb{T}^d)`
 
-`‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p ≤ C ‖f‖_p` and `‖f‖_p ≤ C ‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p`
+$`\|(\sum_j |\Delta_j f|^2)^{1/2}\|_p \le C \|f\|_p` and
+$`\|f\|_p \le C \|(\sum_j |\Delta_j f|^2)^{1/2}\|_p`
 
-(`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le` and
-`TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow`).
-Neither side is assumed finite, so `f ∈ Lᵖ(𝕋ᵈ)` exactly when its square function is. This is the
-periodic counterpart of the Littlewood–Paley theorem on `ℝᵈ`
-(`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le`), and the `L²` case is
-`TauCeti.UnitAddTorus.exists_tsum_norm_sq_littlewoodPaleyBlock_le`.
+({forward}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le` and
+{forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow`).
+Neither side is assumed finite, so $`f \in L^p(\mathbb{T}^d)` exactly when its square function is.
+This is the periodic counterpart of the Littlewood–Paley theorem on $`\mathbb{R}^d`
+({name}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le`), and the $`L^2` case is
+{name}`TauCeti.UnitAddTorus.exists_tsum_norm_sq_littlewoodPaleyBlock_le`.
 
-For `p < 2` a function in `Lᵖ(𝕋ᵈ)` need not lie in `L²(𝕋ᵈ)`, and its blocks are those of its
-Fourier coefficients, the trigonometric polynomials
-`Δⱼ f = TauCeti.UnitAddTorus.littlewoodPaleyBlockLp φ p j (mFourierCoeff f)`. Both inequalities hold
-for every `f ∈ Lᵖ(𝕋ᵈ)`, `1 < p < ∞`
-(`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le` and
-`TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow`), so
-the `Lᵖ` norm of the square function of `f` is comparable to that of `f`.
+For $`p < 2` a function in $`L^p(\mathbb{T}^d)` need not lie in $`L^2(\mathbb{T}^d)`, and its blocks
+are those of its Fourier coefficients, the trigonometric polynomials $`\Delta_j f` =
+{forward_lean (ns := TauCeti.UnitAddTorus)}`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp φ p j (mFourierCoeff f)`.
+Both inequalities hold for every $`f \in L^p(\mathbb{T}^d)`, $`1 < p < \infty`
+({forward}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le` and
+{forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow`),
+so the $`L^p` norm of the square function of $`f` is comparable to that of $`f`.
 
 ## The argument
 
-The direct inequality is transferred from `ℝᵈ` rather than proved again by Calderón–Zygmund theory
-on the torus.
+The direct inequality is transferred from $`\mathbb{R}^d` rather than proved again by
+Calderón–Zygmund theory on the torus.
 
-* **Trigonometric polynomials.** Let `f = ∑_{n ∈ s} f̂(n) eₙ` be a trigonometric polynomial. Its
-  lift `F x = ∑_{n ∈ s} f̂(n) 𝐞 ⟪x, n⟫` to `ℝᵈ` is bounded but not in `Lᵖ(ℝᵈ)`, so it is cut off
-  to the cube `(-2r, 2r]ᵈ`. The Euclidean blocks are convolutions with the Schwartz kernels
-  `𝓕⁻ ψⱼ`, which reproduce characters exactly: `𝓕⁻ ψⱼ ⋆ 𝐞 ⟪·, n⟫ = ψⱼ(n) 𝐞 ⟪·, n⟫`. A point of
-  the cube `(-r, r]ᵈ` is at distance at least `r` from the outside of `(-2r, 2r]ᵈ`, so there the
-  Euclidean blocks of the cut-off lift are the lifts of the periodic blocks `Δⱼ f`, up to the tails
-  `∫_{‖z‖ ≥ r} |𝓕⁻ ψⱼ|` of the kernels. The cube `(-r, r]ᵈ` covers the torus `(2r)ᵈ` times when
-  `r` is an integer, so the Euclidean inequality gives
-  `‖(∑_{j < J} |Δⱼ f|²)^{1/2}‖_p ≤ 2^{d/p} C ‖f‖_p + error`, and for finitely many blocks the error
-  vanishes as `r → ∞`.
-* **All of `L²(𝕋ᵈ)`.** The low-pass truncation `∑_{k ≤ N} Δₖ f` is a trigonometric polynomial with
-  the same blocks `Δⱼ`, `j < J`, once `N` is large, and it is bounded on `Lᵖ` uniformly in `N`
-  (`TauCeti.UnitAddTorus.eLpNorm_sum_littlewoodPaleyBlock_range_le`). Monotone convergence in `J`
-  gives the full square function.
-* **The reverse inequality** follows from the direct one at the conjugate exponent by duality, as on
-  `ℝᵈ` (`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`): the blocks are self-adjoint
-  (`TauCeti.UnitAddTorus.isSelfAdjoint_littlewoodPaleyBlock`) and the pieces whose indices differ
-  by at least `L` have disjoint supports, so `⟪f, g⟫ = ∑ⱼ ∑_{|k - j| < L} ⟪Δⱼ f, Δₖ g⟫`, which
+* *Trigonometric polynomials.* Let $`f = \sum_{n \in s} \hat{f}(n) e_n` be a trigonometric
+  polynomial. Its lift $`F(x) = \sum_{n \in s} \hat{f}(n) \mathbf{e}(\langle x, n \rangle)` to
+  $`\mathbb{R}^d` is bounded but not in $`L^p(\mathbb{R}^d)`, so it is cut off to the cube
+  $`(-2r, 2r]^d`. The Euclidean blocks are convolutions with the Schwartz kernels
+  $`\mathcal{F}^- \psi_j`, which reproduce characters exactly:
+  $`\mathcal{F}^- \psi_j \star \mathbf{e}(\langle \cdot, n \rangle) = \psi_j(n) \mathbf{e}(\langle \cdot, n \rangle)`.
+  A point of the cube $`(-r, r]^d` is at distance at least $`r` from the outside of $`(-2r, 2r]^d`,
+  so there the Euclidean blocks of the cut-off lift are the lifts of the periodic blocks
+  $`\Delta_j f`, up to the tails $`\int_{\|z\| \ge r} |\mathcal{F}^- \psi_j|` of the kernels. The
+  cube $`(-r, r]^d` covers the torus $`(2r)^d` times when $`r` is an integer, so the Euclidean
+  inequality gives
+  $`\|(\sum_{j < J} |\Delta_j f|^2)^{1/2}\|_p \le 2^{d/p} C \|f\|_p + \text{error}`, and for
+  finitely many blocks the error vanishes as $`r \to \infty`.
+* *All of $`L^2(\mathbb{T}^d)`.* The low-pass truncation $`\sum_{k \le N} \Delta_k f` is a
+  trigonometric polynomial with the same blocks $`\Delta_j`, $`j < J`, once $`N` is large, and it is
+  bounded on $`L^p` uniformly in $`N`
+  ({name}`TauCeti.UnitAddTorus.eLpNorm_sum_littlewoodPaleyBlock_range_le`). Monotone convergence in
+  $`J` gives the full square function.
+* *The reverse inequality* follows from the direct one at the conjugate exponent by duality, as on
+  $`\mathbb{R}^d` ({name}`TauCeti.eLpNorm_le_mul_eLpNorm_tsum_enorm_sq_rpow`): the blocks are
+  self-adjoint ({name}`TauCeti.UnitAddTorus.isSelfAdjoint_littlewoodPaleyBlock`) and the pieces
+  whose indices differ by at least $`L` have disjoint supports, so
+  $`\langle f, g \rangle = \sum_j \sum_{|k - j| < L} \langle \Delta_j f, \Delta_k g \rangle`, which
   Cauchy–Schwarz for the banded double sum and Hölder's inequality bound by a multiple of
-  `‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p ‖g‖_q`.
-* **All of `Lᵖ(𝕋ᵈ)`.** The functions of `Lᵖ(𝕋ᵈ)` that also lie in `L²(𝕋ᵈ)` are dense in `Lᵖ(𝕋ᵈ)`
-  (`MeasureTheory.Lp.dense_setOf_memLp`). For `f ∈ Lᵖ(𝕋ᵈ)` and such a `g`, the truncated
-  square function of `f = g + (f - g)` is at most the square function of `g` plus
-  `∑_{j < J} |Δⱼ (f - g)|`, by Minkowski's inequality in `ℓ²`; each block is bounded on `Lᵖ(𝕋ᵈ)`
-  (`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le`), so letting
-  `g → f` gives the direct inequality for the truncations, and then for `f`. The reverse
-  inequality follows in the same way from `g = f + (g - f)` and the direct inequality for `g - f`.
+  $`\|(\sum_j |\Delta_j f|^2)^{1/2}\|_p \|g\|_q`.
+* *All of $`L^p(\mathbb{T}^d)`.* The functions of $`L^p(\mathbb{T}^d)` that also lie in
+  $`L^2(\mathbb{T}^d)` are dense in $`L^p(\mathbb{T}^d)`
+  ({name}`MeasureTheory.Lp.dense_setOf_memLp`). For $`f \in L^p(\mathbb{T}^d)` and such a $`g`, the
+  truncated square function of $`f = g + (f - g)` is at most the square function of $`g` plus
+  $`\sum_{j < J} |\Delta_j (f - g)|`, by Minkowski's inequality in $`\mathcal{l}^2`; each block is
+  bounded on $`L^p(\mathbb{T}^d)`
+  ({name}`TauCeti.UnitAddTorus.exists_norm_littlewoodPaleyBlockLp_mFourierCoeff_le`), so letting
+  $`g \to f` gives the direct inequality for the truncations, and then for $`f`. The reverse
+  inequality follows in the same way from $`g = f + (g - f)` and the direct inequality for $`g - f`.
 
-As in `TauCeti.Analysis.Fourier.Torus.LittlewoodPaley`, `Lᵖ(𝕋ᵈ)` is taken for the product of the
-Haar probability measures on the circle factors.
+As in {module}`TauCeti.Analysis.Fourier.Torus.LittlewoodPaley`, $`L^p(\mathbb{T}^d)` is taken for
+the product of the Haar probability measures on the circle factors.
 
 ## Main declarations
 
-* `TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le`: the square
-  function is bounded on `Lᵖ(𝕋ᵈ)`, `1 < p < ∞`.
-* `TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow`: the
-  reverse inequality.
-* `TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le` and
-  `TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow`:
-  both inequalities for every `f ∈ Lᵖ(𝕋ᵈ)`.
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le`: the
+  square function is bounded on $`L^p(\mathbb{T}^d)`, $`1 < p < \infty`.
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow`:
+  the reverse inequality.
+* {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le` and
+  {forward}`TauCeti.UnitAddTorus.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow`:
+  both inequalities for every $`f \in L^p(\mathbb{T}^d)`.
 
 ## References
 
-* E. M. Stein and G. Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, Princeton
-  University Press, 1971, Chapter VII, Section 3 (the transference of multipliers from `ℝᵈ` to the
-  torus).
-* L. Grafakos, *Classical Fourier Analysis*, third edition, Graduate Texts in Mathematics 249,
+* E. M. Stein and G. Weiss, _Introduction to Fourier Analysis on Euclidean Spaces_, Princeton
+  University Press, 1971, Chapter VII, Section 3 (the transference of multipliers from
+  $`\mathbb{R}^d` to the torus).
+* L. Grafakos, _Classical Fourier Analysis_, third edition, Graduate Texts in Mathematics 249,
   Springer, 2014, Section 4.3 (multipliers on the torus and transference) and Section 6.1
   (Littlewood–Paley theory).
 -/
@@ -118,7 +132,7 @@ local notation "L²(" α ")" => Lp ℂ 2 (volume : Measure α)
 
 /-! ### Integer cubes cover the torus evenly -/
 
-/-- The cube `(-r, r]ᵈ` of `EuclideanSpace ℝ d`, in coordinates. -/
+/-- The cube $`(-r, r]^d` of {lean}`EuclideanSpace ℝ d`, in coordinates. -/
 private def cube (r : ℝ) : Set (EuclideanSpace ℝ d) :=
   WithLp.ofLp ⁻¹' univ.pi fun _ ↦ Ioc (-r) r
 
@@ -128,8 +142,8 @@ private theorem measurableSet_cube [Finite d] (r : ℝ) : MeasurableSet (cube (d
   exact (MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioc).preimage
     (PiLp.continuous_ofLp 2 _).measurable
 
-/-- **The cube `(-N, N]ᵈ` covers the torus `(2N)ᵈ` times**: Lebesgue measure on it, pushed to the
-torus, is `(2N)ᵈ` times the Haar probability measure. -/
+/-- *The cube $`(-N, N]^d` covers the torus $`(2N)^d` times*: Lebesgue measure on it, pushed to the
+torus, is $`(2N)^d` times the Haar probability measure. -/
 private theorem map_proj_restrict_cube (N : ℕ) :
     (volume.restrict (cube (d := d) N)).map proj =
       ((2 * N : ℝ≥0) ^ Fintype.card d) • (volume : Measure (UnitAddTorus d)) := by
@@ -149,10 +163,10 @@ private theorem map_proj_restrict_cube (N : ℕ) :
   rw [h2, ← Measure.map_map (by fun_prop) (PiLp.continuous_ofLp 2 _).measurable, h1, h3, hvol]
   exact_mod_cast map_coe_restrict_pi_Ioc (fun _ ↦ -(N : ℝ)) (2 * N)
 
-/-! ### Trigonometric polynomials and their lifts to `ℝᵈ` -/
+/-! ### Trigonometric polynomials and their lifts to $`\mathbb{R}^d` -/
 
-/-- The lift to `ℝᵈ` of the trigonometric polynomial with coefficients `c` on `s`:
-`x ↦ ∑_{n ∈ s} c n 𝐞 ⟪x, n⟫`. -/
+/-- The lift to $`\mathbb{R}^d` of the trigonometric polynomial with coefficients {lean}`c` on
+{lean}`s`: $`x \mapsto \sum_{n \in s} c(n) \mathbf{e}(\langle x, n \rangle)`. -/
 private def lift (s : Finset (d → ℤ)) (c : (d → ℤ) → ℂ) (x : EuclideanSpace ℝ d) : ℂ :=
   ∑ n ∈ s, c n * 𝐞 ⟪x, latticePoint n⟫_ℝ
 
@@ -172,8 +186,8 @@ private theorem norm_lift_le (s : Finset (d → ℤ)) (c : (d → ℤ) → ℂ) 
     ‖lift s c x‖ ≤ ∑ n ∈ s, ‖c n‖ :=
   (norm_sum_le _ _).trans_eq (Finset.sum_congr rfl fun n _ ↦ by simp)
 
-/-- Convolution with the kernel `𝓕⁻ σ` multiplies the coefficients of the lift of a
-trigonometric polynomial by the values of `σ` at the lattice points. -/
+/-- Convolution with the kernel $`\mathcal{F}^- \sigma` multiplies the coefficients of the lift of a
+trigonometric polynomial by the values of {lean}`σ` at the lattice points. -/
 private theorem integral_fourierInv_sub_mul_lift (σ : 𝓢(EuclideanSpace ℝ d, ℂ))
     (s : Finset (d → ℤ)) (c : (d → ℤ) → ℂ) (x : EuclideanSpace ℝ d) :
     ∫ y, 𝓕⁻ σ (x - y) * lift s c y = lift s (fun n ↦ σ (latticePoint n) * c n) x := by
@@ -189,7 +203,7 @@ private theorem integral_fourierInv_sub_mul_lift (σ : 𝓢(EuclideanSpace ℝ d
 
 /-! ### Cutting off the lift to a cube -/
 
-/-- The cube `(-r, r]ᵈ` has volume `(2r)ᵈ`. -/
+/-- The cube $`(-r, r]^d` has volume $`(2r)^d`. -/
 private theorem volume_cube (N : ℕ) :
     volume (cube (d := d) N) = ((2 * N : ℝ≥0) ^ Fintype.card d : ℝ≥0) := by
   have h := congrArg (fun μ : Measure (UnitAddTorus d) ↦ μ univ) (map_proj_restrict_cube (d := d) N)
@@ -198,8 +212,8 @@ private theorem volume_cube (N : ℕ) :
     mul_one] at h
   exact h
 
-/-- The `Lᵖ` norm on the cube `(-N, N]ᵈ` of a lifted function `g ∘ proj` is `((2N)ᵈ)^{1/p}` times
-the `Lᵖ` norm of `g` on the torus. -/
+/-- The $`L^p` norm on the cube $`(-N, N]^d` of a lifted function {lean}`g ∘ proj` is
+$`((2N)^d)^{1/p}` times the $`L^p` norm of {lean}`g` on the torus. -/
 private theorem eLpNorm_comp_proj_restrict_cube {ε : Type*} [TopologicalSpace ε] [ContinuousENorm ε]
     {g : UnitAddTorus d → ε} (hg : AEStronglyMeasurable g volume) {p : ℝ≥0∞} (hp : p ≠ ∞)
     (N : ℕ) :
@@ -216,8 +230,8 @@ private theorem eLpNorm_comp_proj_restrict_cube {ε : Type*} [TopologicalSpace �
     map_proj_restrict_cube, hsmul, eLpNorm_smul_measure_of_ne_top hp _ _ hg, smul_eq_mul,
     ENNReal.coe_pow]
 
-/-- A point of `(-r, r]ᵈ` is at distance at least `r` from every point outside
-`(-2r, 2r]ᵈ`. -/
+/-- A point of $`(-r, r]^d` is at distance at least {lean}`r` from every point outside
+$`(-2r, 2r]^d`. -/
 private theorem le_norm_sub_of_mem_cube {r : ℝ} {x y : EuclideanSpace ℝ d} (hx : x ∈ cube r)
     (hy : y ∉ cube (2 * r)) : r ≤ ‖x - y‖ := by
   simp only [cube, mem_preimage, mem_univ_pi, mem_Ioc, not_forall] at hx hy
@@ -231,9 +245,9 @@ private theorem le_norm_sub_of_mem_cube {r : ℝ} {x y : EuclideanSpace ℝ d} (
       exact le_abs.2 (Or.inr (by linarith))
   exact h.trans (by simpa using PiLp.norm_apply_le (x - y) i)
 
-/-- **The cut-off error.** For `x ∈ (-r, r]ᵈ`, convolving a kernel `K` with a function bounded by
-`M` and supported outside `(-2r, 2r]ᵈ` gives at most `M` times the tail `∫_{‖z‖ ≥ r} ‖K‖` of
-the kernel. -/
+/-- *The cut-off error.* For $`x \in (-r, r]^d`, convolving a kernel {lean}`K` with a function
+bounded by {lean}`M` and supported outside $`(-2r, 2r]^d` gives at most {lean}`M` times the tail
+$`\int_{\|z\| \ge r} \|K\|` of the kernel. -/
 private theorem enorm_integral_mul_indicator_compl_le {K g : EuclideanSpace ℝ d → ℂ}
     {M : ℝ≥0∞} (hM : M ≠ ∞) (hg : ∀ y, ‖g y‖ₑ ≤ M) {r : ℝ}
     {x : EuclideanSpace ℝ d} (hx : x ∈ cube r) :
@@ -251,7 +265,8 @@ private theorem enorm_integral_mul_indicator_compl_le {K g : EuclideanSpace ℝ 
     _ = M * ∫⁻ z, {z | r ≤ ‖z‖}.indicator (fun z ↦ ‖K z‖ₑ) z := by
         rw [lintegral_const_mul' _ _ hM, lintegral_sub_left_eq_self]
 
-/-- The tail `∫_{‖z‖ ≥ r} ‖𝓕⁻ σ‖` of the kernel of a Schwartz symbol `σ` tends to zero. -/
+/-- The tail $`\int_{\|z\| \ge r} \|\mathcal{F}^- \sigma\|` of the kernel of a Schwartz symbol
+{lean}`σ` tends to zero. -/
 private theorem tendsto_lintegral_indicator_enorm_fourierInv (σ : 𝓢(EuclideanSpace ℝ d, ℂ)) :
     Tendsto (fun N : ℕ ↦ ∫⁻ z, {z | (N : ℝ) ≤ ‖z‖}.indicator (fun z ↦ ‖𝓕⁻ σ z‖ₑ) z) atTop
       (𝓝 0) := by
@@ -267,10 +282,10 @@ private theorem tendsto_lintegral_indicator_enorm_fourierInv (σ : 𝓢(Euclidea
         (indicator_of_notMem (by simpa using hN) _).symm)
   simpa using h
 
-/-- **Convolving the cut-off lift.** For `x ∈ (-r, r]ᵈ`, convolving the lift of a trigonometric
-polynomial, cut off to `(-2r, 2r]ᵈ`, with the kernel `𝓕⁻ σ` gives the lift with coefficients
-multiplied by `σ`, up to `M` times the tail of the kernel, where `M` bounds the coefficients'
-`ℓ¹` norm. -/
+/-- *Convolving the cut-off lift.* For $`x \in (-r, r]^d`, convolving the lift of a trigonometric
+polynomial, cut off to $`(-2r, 2r]^d`, with the kernel $`\mathcal{F}^- \sigma` gives the lift with
+coefficients multiplied by {lean}`σ`, up to $`M` times the tail of the kernel, where $`M` bounds the
+coefficients' $`\mathcal{l}^1` norm. -/
 private theorem enorm_lift_sub_integral_le (σ : 𝓢(EuclideanSpace ℝ d, ℂ)) (s : Finset (d → ℤ))
     (c : (d → ℤ) → ℂ) {r : ℝ} {x : EuclideanSpace ℝ d} (hx : x ∈ cube r) :
     ‖lift s (fun n ↦ σ (latticePoint n) * c n) x -
@@ -295,10 +310,10 @@ private theorem enorm_lift_sub_integral_le (σ : 𝓢(EuclideanSpace ℝ d, ℂ)
   rw [eNorm_mul]
   simp
 
-/-- **The square function on the cube.** Let `σⱼ` be Schwartz symbols. On `(-r, r]ᵈ`, the square
-function of the lifts of the blocks `∑_{n ∈ s} σⱼ(n) c n eₙ`, `j < J`, is at most the square
-function of the `L²` multipliers `T_{σⱼ}` applied to the lift cut off to `(-2r, 2r]ᵈ`, plus the
-square sum of the cut-off errors. -/
+/-- *The square function on the cube.* Let $`\sigma_j` be Schwartz symbols. On $`(-r, r]^d`, the
+square function of the lifts of the blocks $`\sum_{n \in s} \sigma_j(n) c n e_n`, $`j < J`, is at
+most the square function of the $`L^2` multipliers $`T_{\sigma_j}` applied to the lift cut off to
+$`(-2r, 2r]^d`, plus the square sum of the cut-off errors. -/
 private theorem ae_sum_enorm_lift_sq_rpow_le (σ : ℕ → 𝓢(EuclideanSpace ℝ d, ℂ))
     (s : Finset (d → ℤ)) (c : (d → ℤ) → ℂ) {r : ℝ}
     (hu : MemLp ((cube (2 * r)).indicator (lift s c)) 2 volume) (J : ℕ) :
@@ -345,8 +360,8 @@ private theorem memLp_indicator_cube_lift (s : Finset (d → ℤ)) (c : (d → �
   refine (memLp_indicator_iff_restrict (measurableSet_cube _).nullMeasurableSet).2 ?_
   exact MemLp.of_bound (continuous_lift s c).aestronglyMeasurable _ (.of_forall (norm_lift_le s c))
 
-/-- The factor `((4N)ᵈ)^{1/p}` by which the cube `(-2N, 2N]ᵈ` covers the torus is `(2ᵈ)^{1/p}` times
-the factor `((2N)ᵈ)^{1/p}` of the cube `(-N, N]ᵈ`. -/
+/-- The factor $`((4N)^d)^{1/p}` by which the cube $`(-2N, 2N]^d` covers the torus is $`(2^d)^{1/p}`
+times the factor $`((2N)^d)^{1/p}` of the cube $`(-N, N]^d`. -/
 private theorem rpow_two_mul_cube_factor (N : ℕ) (q : ℝ) (hq : 0 ≤ q) :
     (((2 * (2 * N : ℕ) : ℝ≥0) : ℝ≥0∞) ^ Fintype.card d) ^ q =
       ((2 : ℝ≥0∞) ^ Fintype.card d) ^ q * (((2 * N : ℝ≥0) : ℝ≥0∞) ^ Fintype.card d) ^ q := by
@@ -354,16 +369,18 @@ private theorem rpow_two_mul_cube_factor (N : ℕ) (q : ℝ) (hq : 0 ≤ q) :
   push_cast
   ring_nf
 
-/-- **Transference on one cube.** Let `σⱼ` be Schwartz symbols whose `L²` multipliers `T_{σⱼ}` have
-a square function bounded on `Lᵖ(ℝᵈ)` with constant `C`, and let `N > 0`. For the trigonometric
-polynomials `g = ∑_{n ∈ s} c n eₙ` and `gⱼ = ∑_{n ∈ s} σⱼ(n) c n eₙ`,
+/-- *Transference on one cube.* Let $`\sigma_j` be Schwartz symbols whose $`L^2` multipliers
+$`T_{\sigma_j}` have a square function bounded on $`L^p(\mathbb{R}^d)` with constant {lean}`C`, and
+let $`N > 0`. For the trigonometric polynomials $`g = \sum_{n \in s} c n e_n` and
+$`g_j = \sum_{n \in s} \sigma_j(n) c n e_n`,
 
-`‖(∑_{j < J} |gⱼ|²)^{1/2}‖_p ≤ 2^{d/p} C ‖g‖_p + E_N`,
+$`\|(\sum_{j < J} |g_j|^2)^{1/2}\|_p \le 2^{d/p} C \|g\|_p + E_N`,
 
-where `E_N` is the square sum over `j < J` of the tails `∫_{‖z‖ ≥ N} |𝓕⁻ σⱼ|`, times the `ℓ¹`
-norm of `c`. The lift of `g` is cut off to the cube `(-2N, 2N]ᵈ`; on the cube `(-N, N]ᵈ` its
-Euclidean blocks are the lifts of the `gⱼ` up to those tails, and the two cubes cover the torus
-`(4N)ᵈ` and `(2N)ᵈ` times. -/
+where $`E_N` is the square sum over $`j < J` of the tails
+$`\int_{\|z\| \ge N} |\mathcal{F}^- \sigma_j|`, times the $`\mathcal{l}^1` norm of {lean}`c`. The
+lift of $`g` is cut off to the cube $`(-2N, 2N]^d`; on the cube $`(-N, N]^d` its Euclidean blocks
+are the lifts of the $`g_j` up to those tails, and the two cubes cover the torus $`(4N)^d` and
+$`(2N)^d` times. -/
 private theorem eLpNorm_sum_sq_rpow_le_add (σ : ℕ → 𝓢(EuclideanSpace ℝ d, ℂ)) {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hp_top : p ≠ ∞) {C : ℝ≥0∞}
     (hC : ∀ u : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ d)),
@@ -420,11 +437,12 @@ private theorem eLpNorm_sum_sq_rpow_le_add (σ : ℕ → 𝓢(EuclideanSpace ℝ
 
 variable (φ : ContDiffBump (0 : EuclideanSpace ℝ d))
 
-/-- **The square function inequality for trigonometric polynomials**, transferred from `ℝᵈ`. If the
-Littlewood–Paley square function on `ℝᵈ` is bounded on `Lᵖ` with constant `C`, then for every
-`f ∈ L²(𝕋ᵈ)` with finitely many nonzero Fourier coefficients and every `J`,
-`‖(∑_{j < J} |Δⱼ f|²)^{1/2}‖_p ≤ 2^{d/p} C ‖f‖_p`: the error of
-`eLpNorm_sum_sq_rpow_le_add` vanishes as `N → ∞`. -/
+/-- *The square function inequality for trigonometric polynomials*, transferred from
+$`\mathbb{R}^d`. If the Littlewood–Paley square function on $`\mathbb{R}^d` is bounded on $`L^p`
+with constant {lean}`C`, then for every $`f \in L^2(\mathbb{T}^d)` with finitely many nonzero
+Fourier coefficients and every {lean}`J`,
+$`\|(\sum_{j < J} |\Delta_j f|^2)^{1/2}\|_p \le 2^{d/p} C \|f\|_p`: the error of
+{name}`eLpNorm_sum_sq_rpow_le_add` vanishes as $`N \to \infty`. -/
 private theorem eLpNorm_sum_littlewoodPaleyBlock_le_of_mFourierCoeff_eq_zero {p : ℝ≥0∞}
     (hp : 1 ≤ p) (hp_top : p ≠ ∞) {C : ℝ≥0∞}
     (hC : ∀ u : Lp ℂ 2 (volume : Measure (EuclideanSpace ℝ d)),
@@ -470,8 +488,9 @@ private theorem eLpNorm_sum_littlewoodPaleyBlock_le_of_mFourierCoeff_eq_zero {p 
 
 /-! ### The square function inequality on the torus -/
 
-/-- The low-pass truncation `∑_{k ≤ N} Δₖ` leaves the block `Δⱼ` unchanged once `j + L ≤ N + 1`,
-where pieces of the partition whose indices differ by at least `L` have disjoint supports. -/
+/-- The low-pass truncation $`\sum_{k \le N} \Delta_k` leaves the block $`\Delta_j` unchanged once
+$`j + L \le N + 1`, where pieces of the partition whose indices differ by at least {lean}`L` have
+disjoint supports. -/
 private theorem littlewoodPaleyBlock_sum_range {L : ℕ}
     (hL : ∀ j k : ℕ, j + L ≤ k → ∀ ξ : EuclideanSpace ℝ d,
       φ.inhomogeneousLittlewoodPaley j ξ * φ.inhomogeneousLittlewoodPaley k ξ = 0)
@@ -494,12 +513,13 @@ private theorem littlewoodPaleyBlock_sum_range {L : ℕ}
     · exact hL j k hk _
   rw [← mul_assoc, ← Complex.ofReal_mul, h, Complex.ofReal_zero, zero_mul]
 
-/-- **The Littlewood–Paley square function inequality on the torus.** Let `φ` be a smooth bump
-function on `ℝᵈ`, let `Δⱼ` be the periodic Littlewood–Paley blocks on `L²(𝕋ᵈ)`, the Fourier
-multipliers with the pieces `ψⱼ` of the inhomogeneous partition built from `φ` sampled on `ℤᵈ`, and
-let `1 < p < ∞`. There is a constant `C` such that for every `f ∈ L²(𝕋ᵈ)`,
+/-- *The Littlewood–Paley square function inequality on the torus.* Let {lean}`φ` be a smooth bump
+function on $`\mathbb{R}^d`, let $`\Delta_j` be the periodic Littlewood–Paley blocks on
+$`L^2(\mathbb{T}^d)`, the Fourier multipliers with the pieces $`\psi_j` of the inhomogeneous
+partition built from {lean}`φ` sampled on $`\mathbb{Z}^d`, and let $`1 < p < \infty`. There is a
+constant $`C` such that for every $`f \in L^2(\mathbb{T}^d)`,
 
-`‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p ≤ C ‖f‖_p`.
+$`\|(\sum_j |\Delta_j f|^2)^{1/2}\|_p \le C \|f\|_p`.
 
 Neither side is assumed finite. -/
 theorem exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le {p : ℝ≥0∞} (hp : 1 < p)
@@ -543,8 +563,10 @@ theorem exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le {p : ℝ≥0�
 
 /-! ### The reverse inequality -/
 
-/-- The block `Δⱼ f` only sees the blocks `Δₖ g` with `k` within `L` of `j`:
-`⟪Δⱼ f, g⟫ = ∑_{|k - j| < L} ⟪Δⱼ f, Δₖ g⟫`, where `L` separates the supports of the pieces. -/
+/-- The block $`\Delta_j f` only sees the blocks $`\Delta_k g` with $`k` within {lean}`L` of
+{lean}`j`:
+$`\langle \Delta_j f, g \rangle = \sum_{|k - j| < L} \langle \Delta_j f, \Delta_k g \rangle`, where
+{lean}`L` separates the supports of the pieces. -/
 private theorem inner_littlewoodPaleyBlock_eq_sum {L : ℕ}
     (hL : ∀ j k : ℕ, j + L ≤ k → ∀ ξ : EuclideanSpace ℝ d,
       φ.inhomogeneousLittlewoodPaley j ξ * φ.inhomogeneousLittlewoodPaley k ξ = 0)
@@ -555,14 +577,14 @@ private theorem inner_littlewoodPaleyBlock_eq_sum {L : ℕ}
   rw [sum_inner]
   exact Finset.sum_congr rfl fun k _ ↦ (isSelfAdjoint_littlewoodPaleyBlock φ k).isSymmetric _ _
 
-/-- **The reverse Littlewood–Paley inequality on the torus.** With the notation of
-`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le`, for
-`1 < p < ∞` there is a constant `C` such that for every `f ∈ L²(𝕋ᵈ)`,
+/-- *The reverse Littlewood–Paley inequality on the torus.* With the notation of
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le`, for
+$`1 < p < \infty` there is a constant $`C` such that for every $`f \in L^2(\mathbb{T}^d)`,
 
-`‖f‖_p ≤ C ‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p`.
+$`\|f\|_p \le C \|(\sum_j |\Delta_j f|^2)^{1/2}\|_p`.
 
-Neither side is assumed finite, so together with the direct inequality, `f ∈ Lᵖ(𝕋ᵈ)` exactly when
-its square function is. -/
+Neither side is assumed finite, so together with the direct inequality, $`f \in L^p(\mathbb{T}^d)`
+exactly when its square function is. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow {p : ℝ≥0∞}
     (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : L²(UnitAddTorus d),
@@ -586,19 +608,20 @@ theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow {p
     (inner_littlewoodPaleyBlock_eq_sum φ hL) hC (fun N ↦ Finset.range N)
     (tendsto_sum_littlewoodPaleyBlock φ f)
 
-/-! ### Functions in `Lᵖ(𝕋ᵈ)`
+/-! ### Functions in $`L^p(\mathbb{T}^d)`
 
-For `f ∈ Lᵖ(𝕋ᵈ)` the blocks are those of its Fourier coefficients,
-`TauCeti.UnitAddTorus.littlewoodPaleyBlockLp φ p j (mFourierCoeff f)`. For `p < 2` such an `f` need
-not lie in `L²(𝕋ᵈ)`, and the inequalities are extended to it from `Lᵖ(𝕋ᵈ) ∩ L²(𝕋ᵈ)`, which is
-dense in `Lᵖ(𝕋ᵈ)`. -/
+For $`f \in L^p(\mathbb{T}^d)` the blocks are those of its Fourier coefficients,
+$`\operatorname{littlewoodPaleyBlockLp}(\varphi, p, j, \operatorname{mFourierCoeff}(f))`. For
+$`p < 2` such an $`f` need not lie in $`L^2(\mathbb{T}^d)`, and the inequalities are extended to it
+from $`L^p(\mathbb{T}^d) \cap L^2(\mathbb{T}^d)`, which is dense in $`L^p(\mathbb{T}^d)`. -/
 
 section Lp
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Approximation by `L²` functions.** For `p < ∞`, every `f ∈ Lᵖ(𝕋ᵈ)` lies within any positive
-distance `δ` of some `g ∈ Lᵖ(𝕋ᵈ)` that is also a function `g₂ ∈ L²(𝕋ᵈ)`. -/
+/-- *Approximation by $`L^2` functions.* For $`p < \infty`, every $`f \in L^p(\mathbb{T}^d)` lies
+within any positive distance {lean}`δ` of some $`g \in L^p(\mathbb{T}^d)` that is also a function
+$`g_2 \in L^2(\mathbb{T}^d)`. -/
 private theorem exists_ae_eq_L2_eNorm_sub_le (hp_top : p ≠ ∞)
     (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) {δ : ℝ≥0∞} (hδ : 0 < δ) :
     ∃ (g : Lp ℂ p (volume : Measure (UnitAddTorus d))) (g₂ : L²(UnitAddTorus d)),
@@ -606,8 +629,9 @@ private theorem exists_ae_eq_L2_eNorm_sub_le (hp_top : p ≠ ∞)
   obtain ⟨g, hg₂, hfg⟩ := EMetric.mem_closure_iff.1 (Lp.dense_setOf_memLp hp_top 2 f) δ hδ
   exact ⟨g, hg₂.toLp g, hg₂.coeFn_toLp.symm, ((eDist_eq_eNorm_sub f g).symm.trans_lt hfg).le⟩
 
-/-- **The triangle inequality for the blocks.** At almost every point, every block of the Fourier
-coefficients of `f + g ∈ Lᵖ(𝕋ᵈ)` is at most the sum of those of `f` and of `g`. -/
+/-- *The triangle inequality for the blocks.* At almost every point, every block of the Fourier
+coefficients of $`f + g \in L^p(\mathbb{T}^d)` is at most the sum of those of {lean}`f` and of
+{lean}`g`. -/
 private theorem ae_forall_enorm_littlewoodPaleyBlockLp_add_le
     (f g : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     ∀ᵐ z ∂volume, ∀ j, ‖littlewoodPaleyBlockLp φ p j (mFourierCoeff ⇑(f + g)) z‖ₑ ≤
@@ -618,10 +642,11 @@ private theorem ae_forall_enorm_littlewoodPaleyBlockLp_add_le
   rw [littlewoodPaleyBlockLp_mFourierCoeff_add, hz j]
   exact eNorm_add_le _ _
 
-/-- **Splitting off an `L²` part, truncated.** Write `f ∈ Lᵖ(𝕋ᵈ)` as `g + (f - g)` with `g` also a
-function `g₂ ∈ L²(𝕋ᵈ)`. Then the truncated square function of `f` is at most the square function of
-`g₂` plus the norms of the blocks of `f - g`: by Minkowski's inequality in `ℓ²` and since an `ℓ²`
-norm is at most the `ℓ¹` norm. -/
+/-- *Splitting off an $`L^2` part, truncated.* Write $`f \in L^p(\mathbb{T}^d)` as $`g + (f - g)`
+with {lean}`g` also a function $`g_2 \in L^2(\mathbb{T}^d)`. Then the truncated square function of
+{lean}`f` is at most the square function of {lean}`g₂` plus the norms of the blocks of $`f - g`: by
+Minkowski's inequality in $`\mathcal{l}^2` and since an $`\mathcal{l}^2` norm is at most the
+$`\mathcal{l}^1` norm. -/
 private theorem eLpNorm_sum_littlewoodPaleyBlockLp_le (J : ℕ)
     (f g : Lp ℂ p (volume : Measure (UnitAddTorus d))) {g₂ : L²(UnitAddTorus d)}
     (hg : g =ᵐ[volume] g₂) :
@@ -660,9 +685,9 @@ private theorem eLpNorm_sum_littlewoodPaleyBlockLp_le (J : ℕ)
     (add_le_add le_rfl ((eLpNorm_sum_le Fact.out).trans_eq ?_)))
   exact Finset.sum_congr rfl fun j _ ↦ eLpNorm_eNorm _ (Lp.aestronglyMeasurable _)
 
-/-- **Splitting off an `L²` part.** Write `g ∈ Lᵖ(𝕋ᵈ)`, which is also a function `g₂ ∈ L²(𝕋ᵈ)`, as
-`f + (g - f)`. Then the square function of `g₂` is at most that of `f` plus that of `g - f`, by
-Minkowski's inequality in `ℓ²`. -/
+/-- *Splitting off an $`L^2` part.* Write $`g \in L^p(\mathbb{T}^d)`, which is also a function
+$`g_2 \in L^2(\mathbb{T}^d)`, as $`f + (g - f)`. Then the square function of {lean}`g₂` is at most
+that of {lean}`f` plus that of $`g - f`, by Minkowski's inequality in $`\mathcal{l}^2`. -/
 private theorem eLpNorm_tsum_littlewoodPaleyBlock_le
     (f g : Lp ℂ p (volume : Measure (UnitAddTorus d))) {g₂ : L²(UnitAddTorus d)}
     (hg : g =ᵐ[volume] g₂) :
@@ -687,15 +712,16 @@ private theorem eLpNorm_tsum_littlewoodPaleyBlock_le
   rw [← hz₂ j]
   exact hz j
 
-/-- **The Littlewood–Paley square function inequality on `Lᵖ(𝕋ᵈ)`.** Let `φ` be a smooth bump
-function on `ℝᵈ` and `1 < p < ∞`. There is a constant `C` such that for every `f ∈ Lᵖ(𝕋ᵈ)`, with
-`Δⱼ f` the periodic Littlewood–Paley blocks of its Fourier coefficients,
+/-- *The Littlewood–Paley square function inequality on $`L^p(\mathbb{T}^d)`.* Let {lean}`φ` be a
+smooth bump function on $`\mathbb{R}^d` and $`1 < p < \infty`. There is a constant $`C` such that
+for every $`f \in L^p(\mathbb{T}^d)`, with $`\Delta_j f` the periodic Littlewood–Paley blocks of its
+Fourier coefficients,
 
-`‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p ≤ C ‖f‖_p`.
+$`\|(\sum_j |\Delta_j f|^2)^{1/2}\|_p \le C \|f\|_p`.
 
-For `f ∈ L²(𝕋ᵈ)` this is
-`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le`; for `p < 2` the
-functions in `Lᵖ(𝕋ᵈ)` need not lie in `L²(𝕋ᵈ)`. -/
+For $`f \in L^2(\mathbb{T}^d)` this is
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlock_sq_rpow_le`; for $`p < 2`
+the functions in $`L^p(\mathbb{T}^d)` need not lie in $`L^2(\mathbb{T}^d)`. -/
 theorem exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : Lp ℂ p (volume : Measure (UnitAddTorus d)),
@@ -730,14 +756,14 @@ theorem exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le (hp : 1 < p)
     _ = C * ‖f‖ₑ + K * (ε / K) := by ring
     _ ≤ C * ‖f‖ₑ + ε := by gcongr; exact ENNReal.mul_div_le
 
-/-- **The reverse Littlewood–Paley inequality on `Lᵖ(𝕋ᵈ)`.** With the notation of
-`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le`, for
-`1 < p < ∞` there is a constant `C` such that for every `f ∈ Lᵖ(𝕋ᵈ)`,
+/-- *The reverse Littlewood–Paley inequality on $`L^p(\mathbb{T}^d)`.* With the notation of
+{name}`TauCeti.UnitAddTorus.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le`, for
+$`1 < p < \infty` there is a constant $`C` such that for every $`f \in L^p(\mathbb{T}^d)`,
 
-`‖f‖_p ≤ C ‖(∑ⱼ |Δⱼ f|²)^{1/2}‖_p`.
+$`\|f\|_p \le C \|(\sum_j |\Delta_j f|^2)^{1/2}\|_p`.
 
-With the direct inequality, the `Lᵖ` norm of the square function of `f` is comparable to that of
-`f`. -/
+With the direct inequality, the $`L^p` norm of the square function of $`f` is comparable to that of
+$`f`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : Lp ℂ p (volume : Measure (UnitAddTorus d)),

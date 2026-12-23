@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Fourier.BooleanCube.Walsh
 import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution on the Boolean cube
 
-The convolution of two real functions on `ι → ZMod 2` is discrete additive convolution
+The convolution of two real functions on {forward_lean}`ι → ZMod 2` is discrete additive convolution
 divided by the size of the cube. Walsh coefficients take this convolution to pointwise
 multiplication. Convolving with a Walsh character extracts the part of the Walsh expansion
 supported on that character.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014, Theorem 1.27.
-* R. de Wolf, *A Brief Introduction to Fourier Analysis on the Boolean Cube*, Theory of
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press, 2014, Theorem 1.27.
+* R. de Wolf, _A Brief Introduction to Fourier Analysis on the Boolean Cube_, Theory of
   Computing Library, Graduate Surveys 1 (2008), Section 2.3.
 -/
 
@@ -37,8 +40,8 @@ size of the cube. -/
 noncomputable def cubeConvolution (f g : (ι → ZMod 2) → ℝ) : (ι → ZMod 2) → ℝ :=
   (Fintype.card (ι → ZMod 2) : ℝ)⁻¹ • addRingConvolution f g
 
-/-- Convolution at `x` is the uniform average of `f y * g (x - y)`.
-The addition formula follows by rewriting the subtraction with `ZModModule.sub_eq_add`. -/
+/-- Convolution at {lean}`x` is the uniform average of $`f(y) \cdot g(x - y)`.
+The addition formula follows by rewriting the subtraction with {name}`ZModModule.sub_eq_add`. -/
 lemma cubeConvolution_apply (f g : (ι → ZMod 2) → ℝ) (x : ι → ZMod 2) :
     cubeConvolution f g x = 𝔼 y, f y * g (x - y) := by
   simp only [cubeConvolution, addRingConvolution_eq_tsum_neg_add, tsum_fintype, Pi.smul_apply,
@@ -90,13 +93,13 @@ theorem cubeConvolution_assoc (f g h : (ι → ZMod 2) → ℝ) :
     addRingConvolution_assoc_of_summable_norm
       (f := f) (g := g) (h := h) Summable.of_finite Summable.of_finite Summable.of_finite]
 
-/-- Convolution with the constant function `1` returns the constant mean. -/
+/-- Convolution with the constant function $`1` returns the constant mean. -/
 @[simp] theorem cubeConvolution_one (f : (ι → ZMod 2) → ℝ) :
     cubeConvolution f 1 = fun _ ↦ 𝔼 y, f y := by
   ext x
   simp [cubeConvolution_apply]
 
-/-- Convolution with the constant function `1` in the first argument returns the constant mean. -/
+/-- Convolution with the constant function $`1` in the first argument returns the constant mean. -/
 @[simp] theorem one_cubeConvolution (f : (ι → ZMod 2) → ℝ) :
     cubeConvolution 1 f = fun _ ↦ 𝔼 y, f y :=
   (cubeConvolution_comm _ _).trans (cubeConvolution_one f)

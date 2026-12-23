@@ -14,18 +14,20 @@ import TauCeti.Analysis.Asymptotics.Sum.EulerMaclaurin
 import TauCeti.Analysis.Fourier.Bernoulli
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.DirichletSineSum
 
+set_option doc.verso true
+
 /-!
 # Poisson summation on a finite interval
 
-For a differentiable function truncated to `[a, b]` with `0 ≤ a` and noninteger endpoints,
+For a differentiable function truncated to $`[a, b]` with $`0 \le a` and noninteger endpoints,
 the symmetrically paired Fourier sums converge to the finite sum of its natural-number
 samples minus its integral. The proof uses the uniform bound on the partial sine series of
 the first periodic Bernoulli function.
 
 ## References
 
-* The integration-by-parts decomposition follows Axiom Math's `PrimeNumberTheoremAnd`,
-  [`IEANTN/ZetaAppendix.lean`](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L3364-L3415).
+* The integration-by-parts decomposition follows Axiom Math's the PrimeNumberTheoremAnd project,
+  [the file IEANTN/ZetaAppendix.lean](https://github.com/AxiomMath/PrimeNumberTheoremAnd/blob/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13/PrimeNumberTheoremAnd/IEANTN/ZetaAppendix.lean#L3364-L3415).
 -/
 
 public section

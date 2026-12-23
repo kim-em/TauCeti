@@ -18,20 +18,23 @@ import TauCeti.Analysis.Fourier.Multiplier.AffineChangeOfVariables
 import TauCeti.Analysis.Fourier.Torus.Averaging.Continuous
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Covering.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting Euclidean Fourier multipliers to the torus
 
-Let `m : ℝᵈ → 𝓛(X, Y)` satisfy a Fourier multiplier bound with constant `C` on Bochner `Lᵖ`,
-`1 ≤ p < ∞`. At lattice points `k ∈ ℤᵈ` that are Lebesgue points of the tested orbits
-`ξ ↦ m ξ x`, the values `m k` act on trigonometric polynomials on the torus `𝕋ᵈ` with the same
-constant:
+Let $`m : \mathbb{R}^d \to \mathcal{L}(X, Y)` satisfy a Fourier multiplier bound with constant $`C`
+on Bochner $`L^p`, $`1 \le p < \infty`. At lattice points $`k \in \mathbb{Z}^d` that are Lebesgue
+points of the tested orbits $`\xi \mapsto m \xi x`, the values $`m(k)` act on trigonometric
+polynomials on the torus $`\mathbb{T}^d` with the same constant:
 
-`‖∑ₖ eₖ ⊗ m k xₖ‖_{Lᵖ(𝕋ᵈ; Y)} ≤ C ‖∑ₖ eₖ ⊗ xₖ‖_{Lᵖ(𝕋ᵈ; X)}`
+$`\left\| \sum_k e_k \otimes m(k) x_k \right\|_{L^p(\mathbb{T}^d; Y)} \le C \left\| \sum_k e_k \otimes x_k \right\|_{L^p(\mathbb{T}^d; X)}`
 
-(`TauCeti.FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le`). The symbol
-need not be continuous, each lattice point need only be a Lebesgue point for the vector tested
-there, and no reflexivity, separability or UMD property of the fibres is assumed. This is the
+({forward}`TauCeti.FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le`). The
+symbol need not be continuous, each lattice point need only be a Lebesgue point for the vector
+tested there, and no reflexivity, separability or UMD property of the fibres is assumed. This is the
 restriction half of the transference between Euclidean and periodic multipliers.
 
 The same bound holds on any invertible affine image of the integer lattice, written in
@@ -42,16 +45,19 @@ are transported through the linear map rather than replaced by continuity assump
 
 ## Implementation notes
 
-The multiplier is tested on the windowed polynomials `x ↦ φ x • P (R • x)`, where `φ` is a
-compactly supported smooth window and `R → ∞`. Dilating the symbol by `R⁻¹` turns the output into
-a sum of packets `𝐞 ⟪R • k, x⟫ • 𝓕⁻ (η ↦ m (k + R⁻¹ • η) (ψ η • xₖ)) x`, `ψ = 𝓕 φ`, which differ
-from `𝐞 ⟪R • k, x⟫ • φ x • m k xₖ` uniformly by the weighted oscillation of the symbol about `k`.
-Multiplying by a cutoff that is one on the support of `φ` localizes this error to a set of fixed
-measure, and periodic averaging identifies the limits of both sides.
+The multiplier is tested on the windowed polynomials $`x \mapsto \varphi x \cdot P (R \cdot x)`,
+where $`\varphi` is a compactly supported smooth window and $`R \to \infty`. Dilating the symbol by
+$`R^{-1}` turns the output into a sum of packets
+$`\mathbf{e}(\langle R \cdot k, x \rangle) \cdot \mathcal{F}^-(\eta \mapsto m(k + R^{-1} \cdot \eta)(\psi(\eta) \cdot x_k))(x)`,
+$`\psi = \mathcal{F} \varphi`, which differ from
+$`\mathbf{e}(\langle R \cdot k, x \rangle) \cdot \varphi(x) \cdot m(k)(x_k)` uniformly by the
+weighted oscillation of the symbol about $`k`. Multiplying by a cutoff that is one on the support of
+$`\varphi` localizes this error to a set of fixed measure, and periodic averaging identifies the
+limits of both sides.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Section 5.7.
 -/
 
@@ -89,8 +95,8 @@ private theorem fourierInv_symbol_sum_comp_sub_smul_const {n : V → X →L[ℂ]
     fourierInv_comp_sub_const (fun η ↦ n (η + b k) (ψ η • c k)) (b k) x
 
 omit [CompleteSpace X] in
-/-- A Schwartz packet of a translated symbol differs from the packet with constant amplitude `y`
-by at most the weighted oscillation of the symbol about `y`, uniformly in space. -/
+/-- A Schwartz packet of a translated symbol differs from the packet with constant amplitude
+{lean}`y` by at most the weighted oscillation of the symbol about {lean}`y`, uniformly in space. -/
 private theorem norm_fourierInv_symbol_comp_add_sub_le {n : V → X →L[ℂ] Y}
     (hn : IsFourierSymbol volume n) (ψ : 𝓢(V, ℂ)) (b : V) (c : X) (y : Y) (x : V) :
     ‖𝓕⁻ (fun η ↦ n (η + b) (ψ η • c)) x - 𝓕⁻ (ψ : V → ℂ) x • y‖ ≤
@@ -105,10 +111,12 @@ private theorem norm_fourierInv_symbol_comp_add_sub_le {n : V → X →L[ℂ] Y}
     (integral_congr_ae (.of_forall fun η ↦ ?_))
   simp only [Pi.sub_apply, map_smul, ← smul_sub, norm_smul]
 
-/-- The packet estimate behind the restriction theorem. A multiplier bound for `n`, tested on the
-modulated packets `x ↦ 𝐞 ⟪b k, x⟫ • 𝓕⁻ ψ x • c k`, controls the packets with amplitudes `y k`,
-up to the weighted oscillation of `n` about the frequencies `b k`, localized by a cutoff `χ` that
-is one on the support of `𝓕⁻ ψ`. -/
+/-- The packet estimate behind the restriction theorem. A multiplier bound for {lean}`n`, tested on
+the modulated packets
+$`x \mapsto \mathbf{e}(\langle b(k), x \rangle) \cdot \mathcal{F}^- \psi(x) \cdot c(k)`, controls
+the packets with amplitudes $`y(k)`, up to the weighted oscillation of {lean}`n` about the
+frequencies $`b(k)`, localized by a cutoff {lean}`χ` that is one on the support of
+$`\mathcal{F}^- \psi`. -/
 private theorem lpNorm_smul_sum_le_of_fourierMultiplierBound {n : V → X →L[ℂ] Y}
     (h : FourierMultiplierBound p n C) (hp : 1 ≤ p) (ψ : 𝓢(V, ℂ)) {χ : V → ℂ}
     (hχ : MemLp χ p volume) (hχ1 : ∀ x, ‖χ x‖ ≤ 1)
@@ -165,8 +173,8 @@ private theorem lpNorm_smul_sum_le_of_fourierMultiplierBound {n : V → X →L[�
         lpNorm_norm hχ.aestronglyMeasurable]
       gcongr
 
-/-- A Schwartz window `𝓕⁻ ψ` with nonzero `Lᵖ` norm, and a cutoff `χ` of modulus at most one in
-`Lᵖ` that is one on the support of the window. -/
+/-- A Schwartz window $`\mathcal{F}^- \psi` with nonzero $`L^p` norm, and a cutoff $`\chi` of
+modulus at most one in $`L^p` that is one on the support of the window. -/
 private theorem exists_window_cutoff (hp : p ≠ 0) :
     ∃ (ψ : 𝓢(V, ℂ)) (χ : V → ℂ), MemLp χ p volume ∧ (∀ x, ‖χ x‖ ≤ 1) ∧
       (∀ x, χ x * 𝓕⁻ (ψ : V → ℂ) x = 𝓕⁻ (ψ : V → ℂ) x) ∧
@@ -200,15 +208,15 @@ private theorem exists_window_cutoff (hp : p ≠ 0) :
 
 variable {d : Type*} [Fintype d] {m : EuclideanSpace ℝ d → X →L[ℂ] Y}
 
-/-- The Fourier mode `eₖ` evaluated at the projection of `R • x` is the plane wave
-`𝐞 ⟪R • k, x⟫`. -/
+/-- The Fourier mode $`e_k` evaluated at the projection of $`R \cdot x` is the plane wave
+$`\mathbf{e}(\langle R \cdot k, x \rangle)`. -/
 private theorem mFourier_smul_coe (R : ℝ) (x : EuclideanSpace ℝ d) (k : d → ℤ) :
     mFourier k (fun i ↦ ((R • x) i : UnitAddCircle)) = (𝐞 ⟪R • latticePoint k, x⟫ : ℂ) := by
   rw [← UnitAddTorus.proj_eq_coe, UnitAddTorus.mFourier_proj, real_inner_smul_left,
     real_inner_smul_left, real_inner_comm]
 
-/-- The packet estimate at the scale `R`, for the symbol dilated by `R⁻¹` and the frequencies
-`R • k`, written on the dilated trigonometric polynomials. -/
+/-- The packet estimate at the scale {lean}`R`, for the symbol dilated by $`R^{-1}` and the
+frequencies $`R \cdot k`, written on the dilated trigonometric polynomials. -/
 private theorem lpNorm_smul_sum_mFourier_le (h : FourierMultiplierBound p m C) (hp : 1 ≤ p)
     (ψ : 𝓢(EuclideanSpace ℝ d, ℂ)) {χ : EuclideanSpace ℝ d → ℂ} (hχ : MemLp χ p volume)
     (hχ1 : ∀ x, ‖χ x‖ ≤ 1)
@@ -230,8 +238,8 @@ private theorem lpNorm_smul_sum_mFourier_le (h : FourierMultiplierBound p m C) (
   simpa only [hsym, mFourier_smul_coe] using hb
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-/-- At a Lebesgue point `k` of the orbit `ξ ↦ m ξ x` of a Fourier symbol, the weighted
-oscillation of the dilated symbol against a Schwartz weight tends to zero. -/
+/-- At a Lebesgue point {lean}`k` of the orbit $`\xi \mapsto m \xi x` of a Fourier symbol, the
+weighted oscillation of the dilated symbol against a Schwartz weight tends to zero. -/
 private theorem tendsto_integral_norm_mul_norm_symbol_sub (h : IsFourierSymbol volume m)
     (ψ : 𝓢(EuclideanSpace ℝ d, ℂ)) {k : EuclideanSpace ℝ d} {x : X}
     (hk : Tendsto (fun r ↦ ⨍ ξ in ball k r, ‖m ξ x - m k x‖) (𝓝[>] 0) (𝓝 0)) :
@@ -240,10 +248,11 @@ private theorem tendsto_integral_norm_mul_norm_symbol_sub (h : IsFourierSymbol v
     (h.memLp_top_apply x)
     hk).comp tendsto_inv_atTop_nhdsGT_zero
 
-/-- **Restriction of Euclidean multipliers to the torus.** Let `m` satisfy a Fourier multiplier
-bound with constant `C` on Bochner `Lᵖ(ℝᵈ)`, `1 ≤ p < ∞`. If each lattice point `k ∈ s` is a
-Lebesgue point of the orbit `ξ ↦ m ξ (c k)`, with value `m k (c k)`, then the lattice values of
-the symbol satisfy the same bound on the trigonometric polynomial `∑ₖ eₖ ⊗ c k` of `Lᵖ(𝕋ᵈ; X)`. -/
+/-- *Restriction of Euclidean multipliers to the torus.* Let {lean}`m` satisfy a Fourier multiplier
+bound with constant {lean}`C` on Bochner $`L^p(\mathbb{R}^d)`, $`1 \le p < \infty`. If each lattice
+point $`k \in s` is a Lebesgue point of the orbit $`\xi \mapsto m(\xi)(c(k))`, with value
+$`m(k)(c(k))`, then the lattice values of the symbol satisfy the same bound on the trigonometric
+polynomial $`\sum_k e_k \otimes c(k)` of $`L^p(\mathbb{T}^d; X)`. -/
 theorem FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le
     (h : FourierMultiplierBound p m C) (hp : 1 ≤ p) (hp' : p ≠ ∞) (s : Finset (d → ℤ))
     (c : (d → ℤ) → X)
@@ -278,10 +287,10 @@ theorem FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_latticePoint_le
     ← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_mul (by positivity)]
   exact ENNReal.ofReal_le_ofReal (le_of_mul_le_mul_left (by linarith) hφ)
 
-/-- **Restriction to an affine lattice in period coordinates.** Sampling at `A k + b`, where
-`A` is any invertible linear frequency map, preserves a Euclidean multiplier bound on finite
-torus polynomials. Each sampled point need only be a Lebesgue point on the vector tested there.
-For a period basis with matrix `B`, take `A = B⁻ᵀ` and `b = 0` to obtain the dual-lattice bound
+/-- *Restriction to an affine lattice in period coordinates.* Sampling at $`A k + b`, where
+{lean}`A` is any invertible linear frequency map, preserves a Euclidean multiplier bound on finite
+torus polynomials. Each sampled point need only be a Lebesgue point on the vector tested there. For
+a period basis with matrix $`B`, take $`A = B^{-T}` and $`b = 0` to obtain the dual-lattice bound
 with Haar probability in period coordinates. -/
 theorem FourierMultiplierBound.eLpNorm_sum_mFourier_smul_symbol_affine_latticePoint_le
     (h : FourierMultiplierBound p m C) (hp : 1 ≤ p) (hp' : p ≠ ∞)

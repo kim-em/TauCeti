@@ -15,36 +15,40 @@ import TauCeti.Analysis.Fourier.FourierCoeffOn
 import TauCeti.Analysis.Fourier.Interval
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling and reconstruction of band-limited signals
 
-A signal in `TauCeti.IsBandLimited B` is a pointwise inverse Fourier transform. Its spectrum
-is square-integrable and vanishes outside `[-B, B]`. For `B > 0`, the critical grid consists
-of the points `n / (2 * B)`. The cardinal sine is normalized as `Real.sinc (π * x)`.
+A signal in {forward_lean}`TauCeti.IsBandLimited B` is a pointwise inverse Fourier transform. Its
+spectrum is square-integrable and vanishes outside $`[-B, B]`. For $`B > 0`, the critical grid
+consists of the points $`n / (2 \cdot B)`. The cardinal sine is normalized as
+{forward_lean}`Real.sinc (π * x)`.
 
 ## Main results
 
-* `TauCeti.IsBandLimited.memLp_and_hasSum_norm_sq`: the sample energy is the sampling
+* {forward}`TauCeti.IsBandLimited.memLp_and_hasSum_norm_sq`: the sample energy is the sampling
   rate times the signal energy.
-* `TauCeti.IsBandLimited.mul_integral_norm_sub_samplingSum_sq` and
-  `TauCeti.IsBandLimited.norm_sub_samplingSum_sq_le`: the energy in the omitted samples
-  gives the exact squared error in `L²` after scaling, and bounds the squared error
+* {forward}`TauCeti.IsBandLimited.mul_integral_norm_sub_samplingSum_sq` and
+  {forward}`TauCeti.IsBandLimited.norm_sub_samplingSum_sq_le`: the energy in the omitted samples
+  gives the exact squared error in $`L^2` after scaling, and bounds the squared error
   pointwise. Apply the energy identity to the residual and to its translates.
-* `TauCeti.IsBandLimited.tendstoUniformly_samplingSum` and
-  `TauCeti.IsBandLimited.tendsto_eLpNorm_samplingSum`: convergence of the cardinal sine
+* {forward}`TauCeti.IsBandLimited.tendstoUniformly_samplingSum` and
+  {forward}`TauCeti.IsBandLimited.tendsto_eLpNorm_samplingSum`: convergence of the cardinal sine
   series over arbitrary finite sets of indices follows from these two estimates.
-* `TauCeti.existsUnique_isBandLimited`: every square-summable sequence is the sequence
-  of critical samples of a unique signal for each prescribed `B > 0`.
-* `TauCeti.IsBandLimited.hasSum_oversampling`: faster sampling allows a Schwartz kernel.
+* {forward}`TauCeti.existsUnique_isBandLimited`: every square-summable sequence is the sequence
+  of critical samples of a unique signal for each prescribed $`B > 0`.
+* {forward}`TauCeti.IsBandLimited.hasSum_oversampling`: faster sampling allows a Schwartz kernel.
   Poisson summation gives a reconstruction formula for each frequency separately;
-  `TauCeti.hasSum_fourierInv_of_no_alias` integrates it against an integrable spectrum.
+  {forward}`TauCeti.hasSum_fourierInv_of_no_alias` integrates it against an integrable spectrum.
 
 ## References
 
-* M. Vetterli, J. Kovačević and V. K. Goyal, *Foundations of Signal Processing* (2014),
+* M. Vetterli, J. Kovačević and V. K. Goyal, _Foundations of Signal Processing_ (2014),
   Theorems 5.11, 5.14 and 5.15.
-* M. Unser, *Sampling—50 years after Shannon*, Proceedings of the IEEE 88 (2000), Theorem 1.
+* M. Unser, _Sampling—50 years after Shannon_, Proceedings of the IEEE 88 (2000), Theorem 1.
 -/
 
 public noncomputable section
@@ -54,7 +58,7 @@ open scoped FourierTransform Real SchwartzMap RealInnerProductSpace
 
 namespace TauCeti
 
-/-- A signal is band-limited to `[-B,B]` if it is the pointwise inverse Fourier transform
+/-- A signal is band-limited to $`[-B,B]` if it is the pointwise inverse Fourier transform
 of a square-integrable spectrum vanishing outside this interval. -/
 def IsBandLimited (B : ℝ) (f : ℝ → ℂ) : Prop :=
   ∃ G : ℝ → ℂ, MemLp G 2 ∧ (∀ ξ, B < |ξ| → G ξ = 0) ∧ f = 𝓕⁻ G
@@ -78,7 +82,7 @@ theorem fourierInv {G : ℝ → ℂ} (hG : MemLp G 2) (hs : ∀ ξ, B < |ξ| →
     IsBandLimited B (𝓕⁻ G) :=
   isBandLimited_iff.mpr ⟨G, hG, hs, rfl⟩
 
-/-- A signal with band limit `B` also has band limit `B'` whenever `B ≤ B'`. -/
+/-- A signal with band limit {lean}`B` also has band limit {lean}`B'` whenever $`B \le B'`. -/
 theorem mono {B' : ℝ} (hf : IsBandLimited B f) (h : B ≤ B') : IsBandLimited B' f := by
   obtain ⟨G, hG, hs, rfl⟩ := isBandLimited_iff.mp hf
   exact fourierInv hG fun ξ hξ => hs ξ (h.trans_lt hξ)
@@ -105,8 +109,8 @@ theorem eq_zero_of_nonpos (hf : IsBandLimited B f) (hB : B ≤ 0) : f = 0 := by
   rw [Real.fourierInv_congr_ae hz, Real.fourierInv_eq]
   simp
 
-/-- **Sampling energy identity.** At sampling rate `2 B`, the sum of the squared sample
-norms is `2 B` times the squared `L²` norm of the signal. -/
+/-- *Sampling energy identity.* At sampling rate {lean}`2 * B`, the sum of the squared sample
+norms is {lean}`2 * B` times the squared $`L^2` norm of the signal. -/
 theorem memLp_and_hasSum_norm_sq (hf : IsBandLimited B f) :
     MemLp f 2 ∧ HasSum (fun n : ℤ => ‖f (n / (2 * B))‖ ^ 2) (2 * B * ∫ t, ‖f t‖ ^ 2) := by
   obtain ⟨G, hG, hs, rfl⟩ := isBandLimited_iff.mp hf
@@ -153,8 +157,8 @@ theorem comp_add_right (hf : IsBandLimited B f) (a : ℝ) :
   simpa only [Real.fourierInv_eq_fourier_neg, neg_add, sub_eq_add_neg] using
     (fourier_fourierChar_smul G a (-t)).symm
 
-/-- At every time, the squared norm of a band-limited signal is at most `2 * B` times
-its squared `L²` norm. -/
+/-- At every time, the squared norm of a band-limited signal is at most $`2 \cdot B` times
+its squared $`L^2` norm. -/
 theorem norm_sq_le (hf : IsBandLimited B f) (t : ℝ) :
     ‖f t‖ ^ 2 ≤ 2 * B * ∫ x, ‖f x‖ ^ 2 := by
   have h := (hf.comp_add_right t).memLp_and_hasSum_norm_sq.2
@@ -178,13 +182,14 @@ theorem sinc (hB : 0 < B) :
 
 end IsBandLimited
 
-/-- Finite cardinal sine reconstruction from the samples indexed by `S`, at rate `2 B`. -/
+/-- Finite cardinal sine reconstruction from the samples indexed by {lean}`S`, at rate
+{lean}`2 * B`. -/
 def samplingSum (B : ℝ) (f : ℝ → ℂ) (S : Finset ℤ) (t : ℝ) : ℂ :=
   ∑ n ∈ S, f (n / (2 * B)) * (Real.sinc (π * (2 * B * t - n)) : ℂ)
 
 variable {B : ℝ} {f : ℝ → ℂ}
 
-/-- Evaluate the finite reconstruction at a time `t`. -/
+/-- Evaluate the finite reconstruction at a time {lean}`t`. -/
 theorem samplingSum_apply (B : ℝ) (f : ℝ → ℂ) (S : Finset ℤ) (t : ℝ) :
     samplingSum B f S t =
       ∑ n ∈ S, f (n / (2 * B)) * (Real.sinc (π * (2 * B * t - n)) : ℂ) := (rfl)
@@ -234,7 +239,7 @@ theorem isBandLimited_samplingSum (hB : 0 < B) (f : ℝ → ℂ) (S : Finset ℤ
 
 namespace IsBandLimited
 
-/-- The sampling rate times the squared error in `L²` equals the energy in the omitted
+/-- The sampling rate times the squared error in $`L^2` equals the energy in the omitted
 samples. This holds for every finite set of indices, not just intervals. -/
 theorem mul_integral_norm_sub_samplingSum_sq (hf : IsBandLimited B f) (S : Finset ℤ) :
     2 * B * (∫ t, ‖(f - samplingSum B f S) t‖ ^ 2) =
@@ -270,7 +275,7 @@ private theorem tendsto_mul_integral_norm_sub_samplingSum_sq (hf : IsBandLimited
   rw [← sub_self (2 * B * ∫ t, ‖f t‖ ^ 2)]
   exact tendsto_const_nhds.sub h
 
-/-- **Whittaker–Shannon sampling theorem**, unconditional uniform convergence on `ℝ`. -/
+/-- *Whittaker–Shannon sampling theorem*, unconditional uniform convergence on $`\mathbb{R}`. -/
 theorem tendstoUniformly_samplingSum (hf : IsBandLimited B f) :
     TendstoUniformly (samplingSum B f) f atTop := by
   rw [Metric.tendstoUniformly_iff]
@@ -283,7 +288,7 @@ theorem tendstoUniformly_samplingSum (hf : IsBandLimited B f) :
   have h := (hf.norm_sub_samplingSum_sq_le S t).trans_lt hS
   nlinarith
 
-/-- **Whittaker–Shannon sampling theorem**, unconditional convergence in `L²(ℝ)`. -/
+/-- *Whittaker–Shannon sampling theorem*, unconditional convergence in $`L^2(\mathbb{R})`. -/
 theorem tendsto_eLpNorm_samplingSum (hf : IsBandLimited B f) :
     Tendsto (fun S => eLpNorm (f - samplingSum B f S) 2) atTop (𝓝 0) := by
   rcases le_or_gt B 0 with hB | hB
@@ -337,8 +342,8 @@ theorem existsUnique_isBandLimited (hB : 0 < B) (c : ℤ → ℂ)
 
 variable {T : ℝ}
 
-/-- Poisson summation for a single frequency: if the kernel passes `ξ` and rejects its
-nonzero aliases, its weighted translates reproduce the character of frequency `ξ`. -/
+/-- Poisson summation for a single frequency: if the kernel passes {lean}`ξ` and rejects its
+nonzero aliases, its weighted translates reproduce the character of frequency {lean}`ξ`. -/
 theorem tsum_fourierChar_smul_of_no_alias (hT : 0 ≤ T) (φ : 𝓢(ℝ, ℂ)) (t ξ : ℝ)
     (h1 : 𝓕 (φ : ℝ → ℂ) ξ = 1)
     (h0 : ∀ n : ℤ, n ≠ 0 → 𝓕 (φ : ℝ → ℂ) (ξ - n / T) = 0) :
@@ -424,8 +429,8 @@ theorem hasSum_fourierInv_of_no_alias (hT : 0 ≤ T) (φ : 𝓢(ℝ, ℂ)) {G : 
   simp_rw [he] at h
   simpa only [F, integral_mul_const, integral_const_mul, Real.fourierInv_eq] using h
 
-/-- **Oversampling.** A kernel with a flat pass band and a stop band starting at
-`1 / T - B` reconstructs the signal unconditionally from its samples at spacing `T`.
+/-- *Oversampling.* A kernel with a flat pass band and a stop band starting at
+$`1 / T - B` reconstructs the signal unconditionally from its samples at spacing {lean}`T`.
 For positive bandwidth the two kernel conditions force positive spacing. -/
 theorem IsBandLimited.hasSum_oversampling (hf : IsBandLimited B f)
     (φ : 𝓢(ℝ, ℂ)) (h1 : ∀ ξ, |ξ| ≤ B → 𝓕 (φ : ℝ → ℂ) ξ = 1)

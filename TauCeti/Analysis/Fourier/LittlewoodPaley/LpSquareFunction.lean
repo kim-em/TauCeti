@@ -12,48 +12,52 @@ import TauCeti.Analysis.Normed.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.SequenceValued
 import TauCeti.MeasureTheory.Function.Lp.SquareFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Littlewood–Paley square function theorem on `Lᵖ`
+# The Littlewood–Paley square function theorem on $`L^p`
 
-Let `φ` be a smooth bump function on a finite-dimensional real inner product space `E`, let
-`ψ₀ = φ, ψ₁, ψ₂, …` be the inhomogeneous Littlewood–Paley partition built from it, and let
-`Δⱼ` be the Littlewood–Paley blocks, the Fourier multipliers with symbols `ψⱼ` on tempered
-distributions. On `Lᵖ`, `1 ≤ p ≤ ∞`, they are the bounded operators
-`TemperedDistribution.littlewoodPaleyBlockLp`. This file proves the Littlewood–Paley theorem for
-every function in `Lᵖ`: for a complex Hilbert space `H` and `1 < p < ∞` there is a constant `C`,
-depending on `φ`, `p` and `H`, such that the square function
-`S f = (∑ⱼ ‖Δⱼ f‖²)^{1/2}` satisfies
+Let $`\varphi` be a smooth bump function on a finite-dimensional real inner product space $`E`, let
+$`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` be the inhomogeneous Littlewood–Paley partition built
+from it, and let $`\Delta_j` be the Littlewood–Paley blocks, the Fourier multipliers with symbols
+$`\psi_j` on tempered distributions. On $`L^p`, $`1 \le p \le \infty`, they are the bounded
+operators {name}`TemperedDistribution.littlewoodPaleyBlockLp`. This file proves the Littlewood–Paley
+theorem for every function in $`L^p`: for a complex Hilbert space $`H` and $`1 < p < \infty` there
+is a constant $`C`, depending on $`\varphi`, $`p` and $`H`, such that the square function
+$`S f = \left(\sum_j \|\Delta_j f\|^2\right)^{1/2}` satisfies
 
-`‖S f‖_p ≤ C ‖f‖_p` and `‖f‖_p ≤ C ‖S f‖_p`
+$`\|S f\|_p \le C \|f\|_p` and $`\|f\|_p \le C \|S f\|_p`
 
-for every `f ∈ Lᵖ(E, H)`
-(`TemperedDistribution.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le` and
-`TemperedDistribution.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow`).
-So `‖f‖_p` and `‖S f‖_p` are equivalent norms on `Lᵖ`.
+for every $`f \in L^p(E, H)`
+({forward}`TemperedDistribution.exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le` and
+{forward}`TemperedDistribution.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow`).
+So $`\|f\|_p` and $`\|S f\|_p` are equivalent norms on $`L^p`.
 
-The two inequalities are known for `f ∈ L²` with the blocks taken as `L²` Fourier multipliers
-(`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le` and
-`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`). On a function
-in `Lᵖ ∩ L²` the two kinds of blocks agree almost everywhere
-(`TemperedDistribution.littlewoodPaleyBlockLp_ae_eq_fourierMultiplierCLM`): both are the Fourier
-multiplier with symbol `ψⱼ` applied to the same tempered distribution. The theorems for `Lᵖ`
-follow by density of the Schwartz functions in `Lᵖ`, `p < ∞`.
+The two inequalities are known for $`f \in L^2` with the blocks taken as $`L^2` Fourier multipliers
+({name}`TauCeti.exists_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow_le` and
+{name}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_sq_rpow`). On a
+function in $`L^p \cap L^2` the two kinds of blocks agree almost everywhere
+({name}`TemperedDistribution.littlewoodPaleyBlockLp_ae_eq_fourierMultiplierCLM`): both are the
+Fourier multiplier with symbol $`\psi_j` applied to the same tempered distribution. The theorems for
+$`L^p` follow by density of the Schwartz functions in $`L^p`, $`p < \infty`.
 
-* **`‖S f‖_p ≤ C ‖f‖_p`.** For a finite set `s` of indices, the truncated square function
-  `(∑_{j ∈ s} ‖Δⱼ f‖²)^{1/2}` is the pointwise norm of the `ℓ²`-valued function `(Δⱼ f)_{j ∈ s}`
-  (`MeasureTheory.Lp.lpPi`), which depends continuously on `f ∈ Lᵖ`. So the inequality for it
-  passes from the Schwartz functions to all of `Lᵖ`, and the full square function is the
-  increasing limit of the truncated ones.
-* **`‖f‖_p ≤ C ‖S f‖_p`.** The square function is subadditive, by Minkowski's inequality in `ℓ²`,
-  so `‖S g‖_p ≤ ‖S f‖_p + C ‖g - f‖_p` by the first inequality. For Schwartz functions `g`
-  converging to `f` in `Lᵖ`, the inequality for `g` gives the one for `f` in the limit.
+* *$`\|S f\|_p \le C \|f\|_p`.* For a finite set $`s` of indices, the truncated square function
+  $`\left(\sum_{j \in s} \|\Delta_j f\|^2\right)^{1/2}` is the pointwise norm of the
+  $`\mathcal{l}^2`-valued function $`(\Delta_j f)_{j \in s}` ({name}`MeasureTheory.Lp.lpPi`), which
+  depends continuously on $`f \in L^p`. So the inequality for it passes from the Schwartz functions
+  to all of $`L^p`, and the full square function is the increasing limit of the truncated ones.
+* *$`\|f\|_p \le C \|S f\|_p`.* The square function is subadditive, by Minkowski's inequality in
+  $`\mathcal{l}^2`, so $`\|S g\|_p \le \|S f\|_p + C \|g - f\|_p` by the first inequality. For
+  Schwartz functions $`g` converging to $`f` in $`L^p`, the inequality for $`g` gives the one for
+  $`f` in the limit.
 
 ## References
 
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Graduate Texts in Mathematics 249,
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Graduate Texts in Mathematics 249,
   Springer, 2014, Theorem 6.1.2.
-* E. M. Stein, *Singular Integrals and Differentiability Properties of Functions*, Chapter IV,
+* E. M. Stein, _Singular Integrals and Differentiability Properties of Functions_, Chapter IV,
   Section 1.
 -/
 
@@ -71,8 +75,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 private theorem ne_zero_of_fact_one_le (q : ℝ≥0∞) [Fact (1 ≤ q)] : q ≠ 0 :=
   (zero_lt_one.trans_le Fact.out).ne'
 
-/-- On a Schwartz function, the blocks in `Lᵖ` agree almost everywhere, simultaneously for all `j`,
-with the `L²` Fourier multipliers. -/
+/-- On a Schwartz function, the blocks in $`L^p` agree almost everywhere, simultaneously for all
+$`j`, with the $`L^2` Fourier multipliers. -/
 private theorem ae_littlewoodPaleyBlockLp_toLp_eq (g : 𝓢(E, H)) :
     ∀ᵐ x ∂(volume : Measure E), ∀ j, littlewoodPaleyBlockLp H φ p j (g.toLp p) x =
       Lp.fourierMultiplierCLM H ((φ.memLp_top_ofReal_inhomogeneousLittlewoodPaley j volume).toLp _)
@@ -99,13 +103,14 @@ private theorem exists_eLpNorm_sum_toLp_le (hp : 1 < p) (hp_top : p ≠ ∞) :
   simp only [eNorm_eq_self, hx]
   exact ENNReal.rpow_le_rpow (_root_.sum_le_tsum s) (by norm_num)
 
-/-- **The Littlewood–Paley square function inequality on `Lᵖ`.** Let `E` be a finite-dimensional
-real inner product space, let `φ` be a smooth bump function on `E`, let `1 < p < ∞`, and let `Δⱼ`
-be the Littlewood–Paley blocks on `Lᵖ` with the pieces `ψ₀ = φ`,
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` of the inhomogeneous partition as symbols. For every complex
-Hilbert space `H` there is a constant `C` such that for every `f ∈ Lᵖ(E, H)`,
+/-- *The Littlewood–Paley square function inequality on $`L^p`.* Let {lean}`E` be a
+finite-dimensional real inner product space, let {lean}`φ` be a smooth bump function on {lean}`E`,
+let $`1 < p < \infty`, and let $`\Delta_j` be the Littlewood–Paley blocks on $`L^p` with the pieces
+$`\psi_0 = \varphi`, $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` of the
+inhomogeneous partition as symbols. For every complex Hilbert space {lean}`H` there is a constant
+$`C` such that for every $`f \in L^p(E, H)`,
 
-`‖(∑ⱼ ‖Δⱼ f‖²)^{1/2}‖_p ≤ C ‖f‖_p`. -/
+$`\left\|\left(\sum_j \|\Delta_j f\|^2\right)^{1/2}\right\|_p \le C \|f\|_p`. -/
 theorem exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : Lp H p (volume : Measure E),
@@ -136,9 +141,10 @@ theorem exists_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow_le (hp : 1 < p)
   rw [TauCeti.eLpNorm_tsum_enorm_sq_rpow_eq_iSup fun j ↦ Lp.aestronglyMeasurable _]
   exact iSup_le hG
 
-/-- **The Littlewood–Paley square function is subadditive.** Almost everywhere,
-`S v ≤ S u + S (v - u)` for the square function `S = (∑ⱼ ‖Δⱼ ·‖²)^{1/2}`, by Minkowski's
-inequality in `ℓ²`. -/
+/-- *The Littlewood–Paley square function is subadditive.* Almost everywhere,
+$`S v \le S u + S (v - u)` for the square function
+$`S = \left(\sum_j \|\Delta_j \cdot\|^2\right)^{1/2}`, by Minkowski's inequality in
+$`\mathcal{l}^2`. -/
 private theorem ae_tsum_enorm_sq_rpow_le_add (u v : Lp H p (volume : Measure E)) :
     ∀ᵐ x ∂(volume : Measure E),
       (∑' j, ‖littlewoodPaleyBlockLp H φ p j v x‖ₑ ^ 2) ^ (2⁻¹ : ℝ) ≤
@@ -155,8 +161,8 @@ private theorem ae_tsum_enorm_sq_rpow_le_add (u v : Lp H p (volume : Measure E))
   exact (eNorm_add_le _ _).trans_eq' (by rw [add_sub_cancel])
 
 /-- The reverse square function inequality holds up to an error controlled by the distance to a
-Schwartz function: `‖f‖_p ≤ C ‖S f‖_p + K ‖f - g‖_p` for every `f ∈ Lᵖ` and every Schwartz
-function `g`. -/
+Schwartz function: $`\|f\|_p \le C \|S f\|_p + K \|f - g\|_p` for every $`f \in L^p` and every
+Schwartz function $`g`. -/
 private theorem exists_eLpNorm_le_add_mul_eNorm_sub (hp : 1 < p) (hp_top : p ≠ ∞) :
     ∃ C K : ℝ≥0, ∀ (f : Lp H p (volume : Measure E)) (g : 𝓢(E, H)),
       eLpNorm f p volume ≤ C *
@@ -200,13 +206,14 @@ private theorem exists_eLpNorm_le_add_mul_eNorm_sub (hp : 1 < p) (hp_top : p ≠
     _ ≤ ‖f - G‖ₑ + C₂ * (eLpNorm (S f) p volume + C₁ * ‖f - G‖ₑ) := by grw [hg, hS]
     _ = C₂ * eLpNorm (S f) p volume + ↑(1 + C₂ * C₁) * ‖f - G‖ₑ := by push_cast; ring
 
-/-- **The reverse Littlewood–Paley square function inequality on `Lᵖ`.** Let `E` be a
-finite-dimensional real inner product space, let `φ` be a smooth bump function on `E`, let
-`1 < p < ∞`, and let `Δⱼ` be the Littlewood–Paley blocks on `Lᵖ` with the pieces `ψ₀ = φ`,
-`ψⱼ = φ (2^{-j} ·) - φ (2^{1-j} ·)` of the inhomogeneous partition as symbols. For every complex
-Hilbert space `H` there is a constant `C` such that for every `f ∈ Lᵖ(E, H)`,
+/-- *The reverse Littlewood–Paley square function inequality on $`L^p`.* Let {lean}`E` be a
+finite-dimensional real inner product space, let {lean}`φ` be a smooth bump function on {lean}`E`,
+let $`1 < p < \infty`, and let $`\Delta_j` be the Littlewood–Paley blocks on $`L^p` with the pieces
+$`\psi_0 = \varphi`, $`\psi_j = \varphi (2^{-j} \cdot) - \varphi (2^{1-j} \cdot)` of the
+inhomogeneous partition as symbols. For every complex Hilbert space {lean}`H` there is a constant
+$`C` such that for every $`f \in L^p(E, H)`,
 
-`‖f‖_p ≤ C ‖(∑ⱼ ‖Δⱼ f‖²)^{1/2}‖_p`. -/
+$`\|f\|_p \le C \left\|\left(\sum_j \|\Delta_j f\|^2\right)^{1/2}\right\|_p`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_littlewoodPaleyBlockLp_sq_rpow (hp : 1 < p)
     (hp_top : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : Lp H p (volume : Measure E),

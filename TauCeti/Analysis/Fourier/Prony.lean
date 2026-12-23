@@ -15,38 +15,43 @@ import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import TauCeti.Algebra.Polynomial.Eval.Degree
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.InjOn
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prony's method
 
-For nodes `zⱼ` and weights `cⱼ`, `j < M`, in an integral domain, write `h k = ∑ⱼ cⱼ zⱼ ^ k` for
-the samples of the exponential sum. Prony's method recovers the nodes and the weights from the
-`2 M` samples `h 0, …, h (2 M - 1)`: the nodes are the roots of the Prony polynomial, whose
-coefficients solve a Hankel system, and the weights solve a Vandermonde system.
+For nodes $`z_j` and weights $`c_j`, $`j < M`, in an integral domain, write
+$`h(k) = \sum_j c_j z_j^k` for the samples of the exponential sum. Prony's method recovers the nodes
+and the weights from the $`2M` samples $`h 0, \ldots, h (2 M - 1)`: the nodes are the roots of the
+Prony polynomial, whose coefficients solve a Hankel system, and the weights solve a Vandermonde
+system.
 
 ## Main results
 
-* `TauCeti.prony`: for distinct nodes and nonzero weights, the `M × M` Hankel matrix
-  `TauCeti.hankelMatrix h M = (h (k + l))` factors as `V diag(c) Vᵀ`, where `V` has entry `zₖ ^ j`
-  in row `j` and column `k`, its determinant `TauCeti.hankelDet h M` is nonzero, the Hankel
-  system `∑ₖ pₖ h (k + l) = -h (M + l)` has exactly one solution, every solution gives the Prony
-  polynomial `X ^ M + ∑ₖ pₖ X ^ k = ∏ⱼ (X - zⱼ)`, and `c` is the unique solution of
-  `V c = (h 0, …, h (M - 1))`.
-* `TauCeti.exists_perm_eq_of_sum_mul_pow_eq`: an exponential sum `∑ⱼ dⱼ wⱼ ^ k` with `M`
-  distinct nodes and nonzero weights is determined, up to relabelling, by its samples at
-  `k < 2 M`, among all sums of `M` terms.
-* `TauCeti.exists_perm_eq_of_expSum_eq`: the same for `∑ⱼ dⱼ exp (ψⱼ x)` sampled at
-  `x = 0, 1, …, 2 M - 1`, with exponents whose imaginary parts lie in `[-π, π)`.
+* {forward}`TauCeti.prony`: for distinct nodes and nonzero weights, the $`M \times M` Hankel matrix
+  {forward}`TauCeti.hankelMatrix`, $`\operatorname{hankelMatrix}(h, M) = (h(k + l))` factors as
+  $`V \operatorname{diag}(c) V^T`, where $`V` has entry $`z_k^j` in row $`j` and column $`k`, its
+  determinant {forward}`TauCeti.hankelDet`, $`\operatorname{hankelDet}(h, M)` is nonzero, the Hankel
+  system $`\sum_k p_k h(k + l) = -h(M + l)` has exactly one solution, every solution gives the Prony
+  polynomial $`X^M + \sum_k p_k X^k = \prod_j (X - z_j)`, and $`c` is the unique solution of
+  $`V c = (h 0, \ldots, h (M - 1))`.
+* {forward}`TauCeti.exists_perm_eq_of_sum_mul_pow_eq`: an exponential sum $`\sum_j d_j w_j^k` with
+  $`M` distinct nodes and nonzero weights is determined, up to relabelling, by its samples at
+  $`k < 2M`, among all sums of $`M` terms.
+* {forward}`TauCeti.exists_perm_eq_of_expSum_eq`: the same for $`\sum_j d_j \exp(\psi_j x)` sampled
+  at $`x = 0, 1, \ldots, 2 M - 1`, with exponents whose imaginary parts lie in $`[-\pi, \pi)`.
 
 The Hankel factorization and the Prony polynomial are adapted from lean-NASC
-(https://github.com/bjbraams/lean-NASC), file `NASC/DiscreteFourier/SamplingAndTransforms.lean`
-(`existsUnique_prony_annihilator`); the uniqueness of the parameters is proved here by testing the
-samples against products of linear factors, and for exponential sums it uses the injectivity of
-`exp` on a strip, `Complex.exp_injOn_im_mem_Ico`.
+(https://github.com/bjbraams/lean-NASC), file NASC/DiscreteFourier/SamplingAndTransforms.lean
+(the lemma there on the unique Prony annihilator); the uniqueness of the parameters is proved
+here by testing the samples against products of linear factors, and for exponential sums it uses
+the injectivity of $`\exp` on a strip, {name}`Complex.exp_injOn_im_mem_Ico`.
 
 ## References
 
-* G. Plonka, D. Potts, G. Steidl, M. Tasche, *Numerical Fourier Analysis*, 2nd ed.,
+* G. Plonka, D. Potts, G. Steidl, M. Tasche, _Numerical Fourier Analysis_, 2nd ed.,
   Birkhäuser, 2023, §10.1, (10.1)–(10.9) and Algorithm 10.1.
 -/
 
@@ -58,13 +63,14 @@ open Polynomial Matrix Function Finset Lagrange
 
 namespace TauCeti
 
-/-- **Prony's method.** For distinct nodes `z` and nonzero weights `c` in an integral domain,
-with samples `h k = ∑ⱼ cⱼ zⱼ ^ k`: the Hankel matrix `hankelMatrix h M = (h (k + l))` factors as
-`V diag(c) Vᵀ` with `V` the transposed Vandermonde matrix, with entry `zₖ ^ j` in row `j` and
-column `k`, its determinant `hankelDet h M` is nonzero, the Hankel system
-`∑ₖ pₖ h (k + l) = -h (M + l)` has exactly one solution, every solution gives the Prony
-polynomial `X ^ M + ∑ₖ pₖ X ^ k = ∏ⱼ (X - zⱼ)`, and `c` is the unique solution of
-`V c = (h 0, …, h (M - 1))`. -/
+/-- *Prony's method.* For distinct nodes {lean}`z` and nonzero weights {lean}`c` in an integral
+domain, with samples $`h(k) = \sum_j c_j z_j^k`: the Hankel matrix
+$`\operatorname{hankelMatrix}(h, M) = (h(k + l))` factors as $`V \operatorname{diag}(c) V^T` with
+$`V` the transposed Vandermonde matrix, with entry $`z_k^j` in row $`j` and column $`k`, its
+determinant $`\operatorname{hankelDet}(h, M)` is nonzero, the Hankel system
+$`\sum_k p_k h(k + l) = -h(M + l)` has exactly one solution, every solution gives the Prony
+polynomial $`X^M + \sum_k p_k X^k = \prod_j (X - z_j)`, and {lean}`c` is the unique solution of
+$`V c = (h 0, \ldots, h (M - 1))`. -/
 theorem prony {R : Type*} [CommRing R] [IsDomain R] {M : ℕ} (z c : Fin M → R) (hz : Injective z)
     (hc : ∀ j, c j ≠ 0) :
     let h : ℕ → R := fun k => ∑ j, c j * z j ^ k
@@ -115,10 +121,11 @@ theorem prony {R : Type*} [CommRing R] [IsDomain R] {M : ℕ} (z c : Fin M → R
     rw [← hcV]
     exact (mulVec_injective_of_det_ne_zero hVdet).eq_iff
 
-/-- **Uniqueness of the parameters of an exponential sum.** In an integral domain, let `w` be
-`M` distinct nodes with nonzero weights `d`. If an arbitrary sum of `M` terms `∑ⱼ cⱼ zⱼ ^ k` has
-the same samples as `∑ⱼ dⱼ wⱼ ^ k` for `k < 2 M`, then the two sums agree up to relabelling: the
-nodes `z` are distinct as well and `zⱼ = w (e j)`, `cⱼ = d (e j)` for a permutation `e`. -/
+/-- *Uniqueness of the parameters of an exponential sum.* In an integral domain, let {lean}`w` be
+{lean}`M` distinct nodes with nonzero weights {lean}`d`. If an arbitrary sum of {lean}`M` terms
+$`\sum_j c_j z_j^k` has the same samples as $`\sum_j d_j w_j^k` for $`k < 2M`, then the two sums
+agree up to relabelling: the nodes {lean}`z` are distinct as well and $`z_j = w(e(j))`,
+$`c_j = d(e(j))` for a permutation $`e`. -/
 theorem exists_perm_eq_of_sum_mul_pow_eq {R : Type*} [CommRing R] [IsDomain R] {M : ℕ}
     {z w c d : Fin M → R} (hw : Injective w) (hd : ∀ j, d j ≠ 0)
     (h : ∀ k < 2 * M, ∑ j, c j * z j ^ k = ∑ j, d j * w j ^ k) :
@@ -164,11 +171,12 @@ theorem exists_perm_eq_of_sum_mul_pow_eq {R : Type*} [CommRing R] [IsDomain R] {
   exact mul_right_cancel₀ (hne (e j)) this
 
 open _root_.Complex Real in
-/-- **Uniqueness of the parameters of an exponential sum.** An exponential sum
-`∑ⱼ dⱼ exp (ψⱼ x)` with `M` distinct exponents `ψⱼ` and nonzero coefficients `dⱼ` is determined,
-up to relabelling, by its values at `x = 0, 1, …, 2 M - 1`, among all exponential sums of `M`
-terms, provided all exponents have imaginary part in `[-π, π)`: a sum `∑ⱼ cⱼ exp (φⱼ x)` with the
-same samples has `φⱼ = ψ (e j)` and `cⱼ = d (e j)` for a permutation `e`. -/
+/-- *Uniqueness of the parameters of an exponential sum.* An exponential sum
+$`\sum_j d_j \exp(\psi_j x)` with {lean}`M` distinct exponents $`\psi_j` and nonzero coefficients
+$`d_j` is determined, up to relabelling, by its values at $`x = 0, 1, \ldots, 2 M - 1`, among all
+exponential sums of {lean}`M` terms, provided all exponents have imaginary part in $`[-\pi, \pi)`: a
+sum $`\sum_j c_j \exp(\varphi_j x)` with the same samples has $`\varphi_j = \psi(e(j))` and
+$`c_j = d(e(j))` for a permutation $`e`. -/
 theorem exists_perm_eq_of_expSum_eq {M : ℕ} (φ ψ c d : Fin M → ℂ) (hψ : Injective ψ)
     (hd : ∀ j, d j ≠ 0) (hφim : ∀ j, (φ j).im ∈ Set.Ico (-π) π)
     (hψim : ∀ j, (ψ j).im ∈ Set.Ico (-π) π)

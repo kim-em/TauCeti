@@ -12,71 +12,84 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of the Sobolev wave front set
 
-A complex distribution `T` is microlocally `H^s` at `(x, ξ)` if *one* cutoff `φ` with `φ x ≠ 0`
-makes the weighted localized Fourier transform `η ↦ ⟨η⟩ ^ s T (φ e_η)` square integrable on an
-open cone around `ξ`, where `⟨η⟩ ^ s = (1 + ‖η‖ ^ 2) ^ (s / 2)`. This file shows that the choice
-of cutoff does not matter near `x`: multiplying `φ` by a smooth function keeps square
-integrability, at the price of shrinking the cone. This is the `L²` form of Hörmander's
-Lemma 8.1.1, and it gives the `H^s` wave front set the same calculus as the wave front set: the
-`H^s` wave front set of a sum lies in the union of the `H^s` wave front sets, multiplication by a
-smooth function `g` does not enlarge it and leaves it unchanged where `g ≠ 0`, and restriction to
-an open subset keeps exactly the part over that subset.
+A complex distribution $`T` is microlocally $`H^s` at $`(x, \xi)` if _one_ cutoff $`\varphi` with
+$`\varphi x \ne 0` makes the weighted localized Fourier transform
+$`\eta \mapsto \langle\eta\rangle^s T(\varphi e_\eta)` square integrable on an open cone around
+$`\xi`, where $`\langle\eta\rangle^s = (1 + \|\eta\|^2)^{s / 2}`. This file shows that the choice of
+cutoff does not matter near $`x`: multiplying $`\varphi` by a smooth function keeps square
+integrability, at the price of shrinking the cone. This is the $`L^2` form of Hörmander's Lemma
+8.1.1, and it gives the $`H^s` wave front set the same calculus as the wave front set: the $`H^s`
+wave front set of a sum lies in the union of the $`H^s` wave front sets, multiplication by a smooth
+function $`g` does not enlarge it and leaves it unchanged where $`g \ne 0`, and restriction to an
+open subset keeps exactly the part over that subset.
 
 The proof starts from the discrete convolution formula
-`T (φ g e_η) = ∑ m, a_m T (φ e_(η - m))` of `Distribution.exists_hasSum_localFourier_of_eq_mul`,
-with coefficients `a_m` rapidly decreasing in `‖m‖`. On a cone `Γ'` whose conic neighbourhoods
-`closedBall η (c ‖η‖)` lie in `Γ`, each translate is controlled pointwise:
+$`T(\varphi g e_\eta) = \sum_m a_m T(\varphi e_{\eta - m})` of
+{name}`Distribution.exists_hasSum_localFourier_of_eq_mul`, with coefficients $`a_m` rapidly
+decreasing in $`\|m\|`. On a cone $`\Gamma'` whose conic neighbourhoods
+$`\operatorname{closedBall}(\eta, c \|\eta\|)` lie in $`\Gamma`, each translate is controlled
+pointwise:
 
-* if `‖m‖ ≤ c ‖η‖`, then `η - m ∈ Γ`, and Peetre's inequality
-  `⟨η⟩ ^ s ≤ 2 ^ (|s| / 2) ⟨m⟩ ^ |s| ⟨η - m⟩ ^ s` bounds the weighted translate by
-  `⟨m⟩ ^ |s|` times the translate of the weighted transform on `Γ`, a fixed `L²` function;
-* if `‖m‖ > c ‖η‖`, then `‖η‖` is at most a multiple of `‖m‖`, and the polynomial growth of the
-  localized Fourier transform bounds the weighted translate by a power of `1 + ‖m‖` times the
-  fixed square integrable function `(1 + ‖η‖) ^ (-r)`, `2 r > dim E`.
+* if $`\|m\| \le c \|\eta\|`, then $`\eta - m \in \Gamma`, and Peetre's inequality
+  $`\langle\eta\rangle^s \le 2^{|s| / 2} \langle m\rangle^{|s|} \langle\eta - m\rangle^s` bounds the
+  weighted translate by $`\langle m\rangle^{|s|}` times the translate of the weighted transform on
+  $`\Gamma`, a fixed $`L^2` function;
+* if $`\|m\| > c \|\eta\|`, then $`\|\eta\|` is at most a multiple of $`\|m\|`, and the polynomial
+  growth of the localized Fourier transform bounds the weighted translate by a power of $`1 + \|m\|`
+  times the fixed square integrable function $`(1 + \|\eta\|)^{-r}`, $`2 r > \dim E`.
 
-So each weighted translate lies in `L²` with norm at most a power of `1 + ‖m‖`, and the series
-converges absolutely in `L²` (`TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum`).
+So each weighted translate lies in $`L^2` with norm at most a power of $`1 + \|m\|`, and the series
+converges absolutely in $`L^2` ({forward}`TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum`).
 
 ## Main results
 
-* `TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum`: square integrability with weight
-  `⟨η⟩ ^ s` on `Γ'` of a superposition of translates of a function of polynomial growth, with
-  rapidly decreasing coefficients, which is square integrable with that weight on `Γ`.
-* `Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_of_eq_mul`: weighted square
-  integrability of the localized Fourier transform on `Γ` survives multiplication of the cutoff
-  by a smooth function, on `Γ'`.
-* `Distribution.IsMicrolocallySobolevAt.exists_nhds_cone`: at a point where `T` is microlocally
-  `H^s` there are a neighbourhood `U` of `x` and an open cone `Γ` around `ξ` such that every
-  cutoff supported in `U` has weighted localized Fourier transform square integrable on `Γ`.
-* `Distribution.IsMicrolocallySobolevAt.add`, `Distribution.IsMicrolocallySobolevAt.sum`,
-  `Distribution.sobolevWaveFrontSet_add_subset`, `Distribution.sobolevWaveFrontSet_sub_subset`,
-  `Distribution.sobolevWaveFrontSet_sum_subset`: the `H^s` wave front set of a sum lies in the
-  union of the `H^s` wave front sets.
-* `Distribution.IsMicrolocallySobolevAt.re`: the real part of `T` is microlocally `H^s` at
-  `(x, ξ)` when `T` is at `(x, ±ξ)`.
-* `Distribution.IsMicrolocallySobolevAt.smulLeftCLM`,
-  `Distribution.isMicrolocallySobolevAt_smulLeftCLM_iff`,
-  `Distribution.sobolevWaveFrontSet_smulLeftCLM_subset`,
-  `Distribution.mem_sobolevWaveFrontSet_smulLeftCLM_iff`,
-  `Distribution.sobolevWaveFrontSet_smulLeftCLM_of_ne_zero`: the `H^s` wave front set of a smooth
-  multiple `g T` lies in that of `T` over `tsupport g`, with equality where `g ≠ 0`.
-* `Distribution.isMicrolocallySobolevAt_restrictCLM_iff`,
-  `Distribution.sobolevWaveFrontSet_restrictCLM`,
-  `Distribution.sobolevWaveFrontSet_inter_eq_of_restrictCLM_eq`: for an open subset `Ω' ≤ Ω`,
-  `WF_s(T|_{Ω'}) = WF_s(T) ∩ (Ω' × E)`, so the `H^s` wave front set over an open set depends only
-  on the restriction to it.
+* {forward}`TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum`: square integrability with weight
+  $`\langle\eta\rangle^s` on $`\Gamma'` of a superposition of translates of a function of polynomial
+  growth, with rapidly decreasing coefficients, which is square integrable with that weight on
+  $`\Gamma`.
+* {forward}`Distribution.memLp_one_add_norm_sq_rpow_smul_localFourier_of_eq_mul`: weighted square
+  integrability of the localized Fourier transform on $`\Gamma` survives multiplication of the
+  cutoff by a smooth function, on $`\Gamma'`.
+* {forward}`Distribution.IsMicrolocallySobolevAt.exists_nhds_cone`: at a point where $`T` is
+  microlocally $`H^s` there are a neighbourhood $`U` of $`x` and an open cone $`\Gamma` around
+  $`\xi` such that every cutoff supported in $`U` has weighted localized Fourier transform square
+  integrable on $`\Gamma`.
+* {forward}`Distribution.IsMicrolocallySobolevAt.add`,
+  {forward}`Distribution.IsMicrolocallySobolevAt.sum`,
+  {forward}`Distribution.sobolevWaveFrontSet_add_subset`,
+  {forward}`Distribution.sobolevWaveFrontSet_sub_subset`,
+  {forward}`Distribution.sobolevWaveFrontSet_sum_subset`: the $`H^s` wave front set of a sum lies in
+  the union of the $`H^s` wave front sets.
+* {forward}`Distribution.IsMicrolocallySobolevAt.re`: the real part of $`T` is microlocally $`H^s`
+  at $`(x, \xi)` when $`T` is at $`(x, \pm\xi)`.
+* {forward}`Distribution.IsMicrolocallySobolevAt.smulLeftCLM`,
+  {forward}`Distribution.isMicrolocallySobolevAt_smulLeftCLM_iff`,
+  {forward}`Distribution.sobolevWaveFrontSet_smulLeftCLM_subset`,
+  {forward}`Distribution.mem_sobolevWaveFrontSet_smulLeftCLM_iff`,
+  {forward}`Distribution.sobolevWaveFrontSet_smulLeftCLM_of_ne_zero`: the $`H^s` wave front set of a
+  smooth multiple $`g T` lies in that of $`T` over $`\operatorname{tsupport}(g)`, with equality
+  where $`g \ne 0`.
+* {forward}`Distribution.isMicrolocallySobolevAt_restrictCLM_iff`,
+  {forward}`Distribution.sobolevWaveFrontSet_restrictCLM`,
+  {forward}`Distribution.sobolevWaveFrontSet_inter_eq_of_restrictCLM_eq`: for an open subset
+  $`\Omega' \le \Omega`,
+  $`\operatorname{WF}_s(T|_{\Omega'}) = \operatorname{WF}_s(T) \cap (\Omega' \times E)`, so the
+  $`H^s` wave front set over an open set depends only on the restriction to it.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Lemma 8.1.1 (the rapid decay version, whose splitting of the convolution is
   followed here).
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997, §11.1
-  (the `H^s` wave front set).
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997, §11.1
+  (the $`H^s` wave front set).
 -/
 
 public section
@@ -92,9 +105,10 @@ section Pointwise
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The pointwise bound for one weighted translate. On `Γ'`, the weighted translate
-`⟨η⟩ ^ s F (η - v)` is at most `D (1 + ‖v‖) ^ (k + N + r)` times the sum of the translate by `v` of
-`⟨ζ⟩ ^ s F ζ` cut off to `Γ` and of `(1 + ‖η‖) ^ (-r)`, with `D` independent of `v` and `η`. -/
+/-- The pointwise bound for one weighted translate. On {lean}`Γ'`, the weighted translate
+$`\langle\eta\rangle^s F (\eta - v)` is at most $`D (1 + \|v\|)^{k + N + r}` times the sum of the
+translate by {lean}`v` of $`\langle\zeta\rangle^s F \zeta` cut off to {lean}`Γ` and of
+$`(1 + \|\eta\|)^{-r}`, with $`D` independent of {lean}`v` and {lean}`η`. -/
 private theorem norm_one_add_norm_sq_rpow_smul_le {F : E → ℂ} {C₀ : ℝ} {k : ℕ}
     (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) {Γ Γ' : Set E} {c : ℝ} (hc : 0 < c)
     (hΓ' : ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ) {s : ℝ} {N : ℕ} (hN : |s| ≤ N) (r : ℕ)
@@ -170,8 +184,8 @@ end Pointwise
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The countable case of `TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum`, where the series
-can be summed in `L²`. -/
+/-- The countable case of {forward}`TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum`, where the
+series can be summed in $`L^2`. -/
 private theorem memLp_one_add_norm_sq_rpow_smul_of_hasSum_of_countable {ι : Type*} [Countable ι]
     {v : ι → E} {a : ι → ℂ} (ha : ∀ j : ℕ, Summable fun i ↦ (1 + ‖v i‖) ^ j * ‖a i‖)
     {F : E → ℂ} (hFc : Continuous F) {C₀ : ℝ} {k : ℕ} (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k)
@@ -249,12 +263,13 @@ private theorem memLp_one_add_norm_sq_rpow_smul_of_hasSum_of_countable {ι : Typ
   simp only [h2η, g]
   exact ((hG η).const_smul (w η)).tsum_eq
 
-/-- **Square integrability of a discrete convolution on a smaller cone.** Let `F` be a continuous
-function of polynomial growth, and `a i` coefficients rapidly decreasing in `‖v i‖`. Suppose
-`⟨η⟩ ^ s F η` is square integrable on a measurable set `Γ`, where
-`⟨η⟩ ^ s = (1 + ‖η‖ ^ 2) ^ (s / 2)`, and that for some `c > 0` the closed ball of radius `c ‖η‖`
-about every point `η` of a measurable set `Γ'` lies in `Γ`. Then the superposition of translates
-`G η = ∑ i, a i F (η - v i)` makes `⟨η⟩ ^ s G η` square integrable on `Γ'`. -/
+/-- *Square integrability of a discrete convolution on a smaller cone.* Let {lean}`F` be a
+continuous function of polynomial growth, and $`a(i)` coefficients rapidly decreasing in $`\|v i\|`.
+Suppose $`\langle\eta\rangle^s F \eta` is square integrable on a measurable set {lean}`Γ`, where
+$`\langle\eta\rangle^s = (1 + \|\eta\|^2)^{s / 2}`, and that for some $`c > 0` the closed ball of
+radius $`c \|\eta\|` about every point $`\eta` of a measurable set {lean}`Γ'` lies in {lean}`Γ`.
+Then the superposition of translates $`G(\eta) = \sum_i a(i) F(\eta - v(i))` makes
+$`\langle\eta\rangle^s G \eta` square integrable on {lean}`Γ'`. -/
 theorem memLp_one_add_norm_sq_rpow_smul_of_hasSum {ι : Type*} {v : ι → E} {a : ι → ℂ}
     (ha : ∀ j : ℕ, Summable fun i ↦ (1 + ‖v i‖) ^ j * ‖a i‖) {F : E → ℂ} (hFc : Continuous F)
     {C₀ : ℝ} {k : ℕ} (hF : ∀ ζ, ‖F ζ‖ ≤ C₀ * (1 + ‖ζ‖) ^ k) {Γ Γ' : Set E}
@@ -278,13 +293,14 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E}
 
-/-- **Localization of weighted square integrability** (the `L²` form of Hörmander I,
-Lemma 8.1.1). Suppose `⟨η⟩ ^ s` times the localized Fourier transform of `T` with cutoff `φ` is
-square integrable on a measurable set `Γ`, and `Γ'` is a measurable set such that for some `c > 0`
-the closed ball of radius `c ‖η‖` about every `η ∈ Γ'` lies in `Γ`. Then for every cutoff
-`ψ = φ g` with `g` smooth on `Ω`, `⟨η⟩ ^ s` times the localized Fourier transform of `T` with
-cutoff `ψ` is square integrable on `Γ'`. Each point `ξ` of an open cone `Γ` lies in an open cone
-`Γ'` of this kind (`IsOpen.exists_cone_closedBall_subset`). -/
+/-- *Localization of weighted square integrability* (the $`L^2` form of Hörmander I, Lemma 8.1.1).
+Suppose $`\langle\eta\rangle^s` times the localized Fourier transform of {lean}`T` with cutoff
+{lean}`φ` is square integrable on a measurable set {lean}`Γ`, and {lean}`Γ'` is a measurable set
+such that for some $`c > 0` the closed ball of radius $`c \|\eta\|` about every $`\eta \in \Gamma'`
+lies in {lean}`Γ`. Then for every cutoff $`\psi = \varphi g` with {lean}`g` smooth on {lean}`Ω`,
+$`\langle\eta\rangle^s` times the localized Fourier transform of {lean}`T` with cutoff {lean}`ψ` is
+square integrable on {lean}`Γ'`. Each point $`\xi` of an open cone {lean}`Γ` lies in an open cone
+{lean}`Γ'` of this kind ({name}`IsOpen.exists_cone_closedBall_subset`). -/
 theorem memLp_one_add_norm_sq_rpow_smul_localFourier_of_eq_mul {T : 𝓓'(Ω, ℂ)}
     {φ ψ : 𝓓(Ω, ℂ)} {g : E → ℂ} (hg : ContDiffOn ℝ ∞ g Ω) (hψ : ∀ x, ψ x = φ x * g x)
     {Γ Γ' : Set E} (hΓ : MeasurableSet Γ) (hΓ'm : MeasurableSet Γ') {c : ℝ} (hc : 0 < c)
@@ -296,10 +312,10 @@ theorem memLp_one_add_norm_sq_rpow_smul_localFourier_of_eq_mul {T : 𝓓'(Ω, �
   exact TauCeti.memLp_one_add_norm_sq_rpow_smul_of_hasSum (v := fun m : L ↦ (m : E)) ha
     (T.continuous_localFourier φ) hF hΓ hΓ'm hc hΓ' hL hsum
 
-/-- **Independence of the cutoff.** If `T` is microlocally `H^s` at `(x, ξ)`, then there are a
-neighbourhood `U` of `x` and an open cone `Γ` containing `ξ` such that for *every* test function
-`ψ` supported in `U`, `⟨η⟩ ^ s` times the localized Fourier transform of `T` with cutoff `ψ` is
-square integrable on `Γ`. -/
+/-- *Independence of the cutoff.* If {lean}`T` is microlocally $`H^s` at $`(x, \xi)`, then there are
+a neighbourhood $`U` of {lean}`x` and an open cone $`\Gamma` containing {lean}`ξ` such that for
+_every_ test function $`\psi` supported in $`U`, $`\langle\eta\rangle^s` times the localized Fourier
+transform of {lean}`T` with cutoff $`\psi` is square integrable on $`\Gamma`. -/
 theorem IsMicrolocallySobolevAt.exists_nhds_cone {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) :
     ∃ U ∈ 𝓝 x, ∃ Γ : Set E, IsOpen Γ ∧ ξ ∈ Γ ∧ (∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) ∧
@@ -315,7 +331,7 @@ theorem IsMicrolocallySobolevAt.exists_nhds_cone {s : ℝ} {T : 𝓓'(Ω, ℂ)} 
   exact memLp_one_add_norm_sq_rpow_smul_localFourier_of_eq_mul g.contDiff.contDiffOn hψg
     hΓ.measurableSet hΓ'o.measurableSet hc hΓ' hL
 
-/-- The sum of two distributions microlocally `H^s` at `(x, ξ)` is microlocally `H^s` there. -/
+/-- The sum of two distributions microlocally $`H^s` at $`(x, \xi)` is microlocally $`H^s` there. -/
 theorem IsMicrolocallySobolevAt.add {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hS : S.IsMicrolocallySobolevAt s x ξ) (hT : T.IsMicrolocallySobolevAt s x ξ) :
     (S + T).IsMicrolocallySobolevAt s x ξ := by
@@ -334,24 +350,24 @@ theorem IsMicrolocallySobolevAt.add {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {x ξ : E}
   ext η
   simp [smul_add]
 
-/-- A finite sum of distributions microlocally `H^s` at `(x, ξ)`, for `x ∈ Ω`, is microlocally
-`H^s` there. -/
+/-- A finite sum of distributions microlocally $`H^s` at $`(x, \xi)`, for $`x \in \Omega`, is
+microlocally $`H^s` there. -/
 theorem IsMicrolocallySobolevAt.sum {s : ℝ} {ι : Type*} (t : Finset ι) {T : ι → 𝓓'(Ω, ℂ)}
     {x ξ : E} (hx : x ∈ Ω) (h : ∀ i ∈ t, (T i).IsMicrolocallySobolevAt s x ξ) :
     (∑ i ∈ t, T i).IsMicrolocallySobolevAt s x ξ :=
   Finset.sum_induction _ (fun S : 𝓓'(Ω, ℂ) ↦ S.IsMicrolocallySobolevAt s x ξ) (fun _ _ ↦ .add)
     ((isMicrolocallySmoothAt_zero hx ξ).isMicrolocallySobolevAt s) h
 
-/-- The real part of a distribution `T` is microlocally `H^s` at `(x, ξ)` if `T` is microlocally
-`H^s` at `(x, ξ)` and at `(x, -ξ)`: it is the average of `T` and its complex conjugate, and
-conjugation reflects the frequency. -/
+/-- The real part of a distribution {lean}`T` is microlocally $`H^s` at $`(x, \xi)` if {lean}`T` is
+microlocally $`H^s` at $`(x, \xi)` and at $`(x, -\xi)`: it is the average of {lean}`T` and its
+complex conjugate, and conjugation reflects the frequency. -/
 theorem IsMicrolocallySobolevAt.re {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) (h' : T.IsMicrolocallySobolevAt s x (-ξ)) :
     (mapCLM (ofRealCLM ∘L reCLM) T).IsMicrolocallySobolevAt s x ξ := by
   rw [mapCLM_ofRealCLM_comp_reCLM]
   exact (h.add (isMicrolocallySobolevAt_conj_iff.2 h')).smul _
 
-/-- The `H^s` wave front set of a sum lies in the union of the `H^s` wave front sets. -/
+/-- The $`H^s` wave front set of a sum lies in the union of the $`H^s` wave front sets. -/
 theorem sobolevWaveFrontSet_add_subset (s : ℝ) (S T : 𝓓'(Ω, ℂ)) :
     (S + T).sobolevWaveFrontSet s ⊆ S.sobolevWaveFrontSet s ∪ T.sobolevWaveFrontSet s := by
   rintro ⟨x, ξ⟩ hp
@@ -360,12 +376,12 @@ theorem sobolevWaveFrontSet_add_subset (s : ℝ) (S T : 𝓓'(Ω, ℂ)) :
   simp only [mem_union, mem_sobolevWaveFrontSet_iff, not_or, not_and, not_not] at hST
   exact h ((hST.1 hx hξ).add (hST.2 hx hξ))
 
-/-- The `H^s` wave front set of a difference lies in the union of the `H^s` wave front sets. -/
+/-- The $`H^s` wave front set of a difference lies in the union of the $`H^s` wave front sets. -/
 theorem sobolevWaveFrontSet_sub_subset (s : ℝ) (S T : 𝓓'(Ω, ℂ)) :
     (S - T).sobolevWaveFrontSet s ⊆ S.sobolevWaveFrontSet s ∪ T.sobolevWaveFrontSet s := by
   simpa [sub_eq_add_neg, sobolevWaveFrontSet_neg] using sobolevWaveFrontSet_add_subset s S (-T)
 
-/-- The `H^s` wave front set of a finite sum lies in the union of the `H^s` wave front sets. -/
+/-- The $`H^s` wave front set of a finite sum lies in the union of the $`H^s` wave front sets. -/
 theorem sobolevWaveFrontSet_sum_subset (s : ℝ) {ι : Type*} (t : Finset ι) (T : ι → 𝓓'(Ω, ℂ)) :
     (∑ i ∈ t, T i).sobolevWaveFrontSet s ⊆ ⋃ i ∈ t, (T i).sobolevWaveFrontSet s := by
   classical
@@ -379,8 +395,8 @@ section SmulLeft
 
 variable {g : E → ℝ}
 
-/-- A smooth multiple `g T` of a distribution microlocally `H^s` at `(x, ξ)` is microlocally
-`H^s` there. -/
+/-- A smooth multiple $`g T` of a distribution microlocally $`H^s` at $`(x, \xi)` is microlocally
+$`H^s` there. -/
 theorem IsMicrolocallySobolevAt.smulLeftCLM {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (h : T.IsMicrolocallySobolevAt s x ξ) (hg : ContDiff ℝ ∞ g) :
     (smulLeftCLM Ω ℂ ⊤ g T).IsMicrolocallySobolevAt s x ξ := by
@@ -394,8 +410,8 @@ theorem IsMicrolocallySobolevAt.smulLeftCLM {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ
     (ofRealCLM.contDiff.comp hg).contDiffOn (fun y ↦ by simp [hg, mul_comm]) hΓ.measurableSet
     hΓ'o.measurableSet hc hΓ' hL
 
-/-- Where `g` does not vanish, a smooth multiple `g T` is microlocally `H^s` exactly where `T`
-is. -/
+/-- Where {lean}`g` does not vanish, a smooth multiple $`g T` is microlocally $`H^s` exactly where
+{lean}`T` is. -/
 theorem isMicrolocallySobolevAt_smulLeftCLM_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hg : ContDiff ℝ ∞ g) (hx : g x ≠ 0) :
     (smulLeftCLM Ω ℂ ⊤ g T).IsMicrolocallySobolevAt s x ξ ↔ T.IsMicrolocallySobolevAt s x ξ := by
@@ -406,8 +422,8 @@ theorem isMicrolocallySobolevAt_smulLeftCLM_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {
     ⟨TestFunction.smulLeftCLM _ _ _ g φ, by simp [hg, hx, hφx], Γ, hΓ, hξ, hcone, ?_⟩
   simpa [localFourier_smulLeftCLM T hg] using hL
 
-/-- **Smooth multiplication.** The `H^s` wave front set of a smooth multiple `g T` lies in the
-`H^s` wave front set of `T`, over the support of `g`. -/
+/-- *Smooth multiplication.* The $`H^s` wave front set of a smooth multiple $`g T` lies in the
+$`H^s` wave front set of {lean}`T`, over the support of {lean}`g`. -/
 theorem sobolevWaveFrontSet_smulLeftCLM_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) (hg : ContDiff ℝ ∞ g) :
     (smulLeftCLM Ω ℂ ⊤ g T).sobolevWaveFrontSet s ⊆
       T.sobolevWaveFrontSet s ∩ tsupport g ×ˢ univ := by
@@ -416,15 +432,15 @@ theorem sobolevWaveFrontSet_smulLeftCLM_subset (s : ℝ) (T : 𝓓'(Ω, ℂ)) (h
   exact ⟨mem_sobolevWaveFrontSet_iff.2 ⟨hx, hξ, fun h ↦ hT (h.smulLeftCLM hg)⟩,
     (waveFrontSet_smulLeftCLM_subset T hg (sobolevWaveFrontSet_subset_waveFrontSet s _ hp)).2⟩
 
-/-- Over the points where `g` does not vanish, a smooth multiple `g T` has the same `H^s` wave
-front set as `T`. -/
+/-- Over the points where {lean}`g` does not vanish, a smooth multiple $`g T` has the same $`H^s`
+wave front set as {lean}`T`. -/
 theorem mem_sobolevWaveFrontSet_smulLeftCLM_iff {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hg : ContDiff ℝ ∞ g) (hx : g x ≠ 0) :
     (x, ξ) ∈ (smulLeftCLM Ω ℂ ⊤ g T).sobolevWaveFrontSet s ↔ (x, ξ) ∈ T.sobolevWaveFrontSet s := by
   simp [isMicrolocallySobolevAt_smulLeftCLM_iff hg hx]
 
-/-- Multiplying by a smooth function that vanishes nowhere on `Ω` does not change the `H^s` wave
-front set. -/
+/-- Multiplying by a smooth function that vanishes nowhere on {lean}`Ω` does not change the $`H^s`
+wave front set. -/
 theorem sobolevWaveFrontSet_smulLeftCLM_of_ne_zero (s : ℝ) (T : 𝓓'(Ω, ℂ))
     (hg : ContDiff ℝ ∞ g) (hg0 : ∀ x ∈ Ω, g x ≠ 0) :
     (smulLeftCLM Ω ℂ ⊤ g T).sobolevWaveFrontSet s = T.sobolevWaveFrontSet s := by
@@ -439,8 +455,8 @@ section Restriction
 
 variable {Ω' : Opens E}
 
-/-- At a point of an open subset `Ω' ≤ Ω`, the restriction `T|_{Ω'}` is microlocally `H^s`
-exactly where `T` is. -/
+/-- At a point of an open subset $`\Omega' \le \Omega`, the restriction $`T|_{\Omega'}` is
+microlocally $`H^s` exactly where {lean}`T` is. -/
 theorem isMicrolocallySobolevAt_restrictCLM_iff (h : Ω' ≤ Ω) {s : ℝ} {T : 𝓓'(Ω, ℂ)} {x ξ : E}
     (hx : x ∈ Ω') :
     (restrictCLM T : 𝓓'(Ω', ℂ)).IsMicrolocallySobolevAt s x ξ ↔
@@ -459,8 +475,8 @@ theorem isMicrolocallySobolevAt_restrictCLM_iff (h : Ω' ≤ Ω) {s : ℝ} {T : 
     simp only [localFourier_restrictCLM]
     exact hL _ (by simpa [h] using hφ)
 
-/-- **Restriction** to an open subset `Ω' ≤ Ω` cuts the `H^s` wave front set down to the points
-of `Ω'`. -/
+/-- *Restriction* to an open subset $`\Omega' \le \Omega` cuts the $`H^s` wave front set down to the
+points of {lean}`Ω'`. -/
 theorem sobolevWaveFrontSet_restrictCLM (h : Ω' ≤ Ω) (s : ℝ) (T : 𝓓'(Ω, ℂ)) :
     (restrictCLM T : 𝓓'(Ω', ℂ)).sobolevWaveFrontSet s =
       T.sobolevWaveFrontSet s ∩ (Ω' : Set E) ×ˢ univ := by
@@ -472,8 +488,8 @@ theorem sobolevWaveFrontSet_restrictCLM (h : Ω' ≤ Ω) (s : ℝ) (T : 𝓓'(Ω
   · rintro ⟨⟨-, hξ, hT⟩, hx⟩
     exact ⟨hx, hξ, fun h' ↦ hT ((isMicrolocallySobolevAt_restrictCLM_iff h hx).1 h')⟩
 
-/-- The `H^s` wave front set is local: two distributions with the same restriction to an open set
-`U ≤ Ω` have the same `H^s` wave front set over `U`. -/
+/-- The $`H^s` wave front set is local: two distributions with the same restriction to an open set
+$`U \le \Omega` have the same $`H^s` wave front set over {lean}`U`. -/
 theorem sobolevWaveFrontSet_inter_eq_of_restrictCLM_eq {s : ℝ} {S T : 𝓓'(Ω, ℂ)} {U : Opens E}
     (hU : U ≤ Ω) (h : (restrictCLM S : 𝓓'(U, ℂ)) = restrictCLM T) :
     S.sobolevWaveFrontSet s ∩ (U : Set E) ×ˢ univ =

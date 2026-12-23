@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Fourier.Torus.Projection
 import TauCeti.Analysis.Normed.Lp.MeasurableSpace
 import TauCeti.MeasureTheory.Integral.Dilation
 
+set_option doc.verso true
+
 /-!
 # Uniform window bounds and the density criterion for periodic averaging
 
@@ -18,11 +20,11 @@ lattice cells. A shared lower-integral criterion gives integrability and an inte
 bound for measurable windows. A uniform integral-norm bound then extends continuous periodic
 averaging to arbitrary integrable torus inputs by approximation.
 Integrability and norm limits for polynomially decaying windows are developed in
-`Averaging.DecayWindow`.
+the sibling module on decaying windows (DecayWindow).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 5.2 and 5.7.
 -/
 

@@ -14,6 +14,9 @@ public import TauCeti.Algebra.Group.InwardDifference
 import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 import TauCeti.Algebra.BigOperators.Finset.Superset
 import TauCeti.Algebra.Order.Floor.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rademacher bounds for lattice hat extensions
@@ -28,31 +31,37 @@ Thus the circle symbol's order-zero and order-one difference bounds control the 
 families needed for its piecewise affine Euclidean extension, including the value at
 zero.
 
-In dimension `n`, off the coordinate hyperplanes through the lattice, a mixed partial
-derivative `∂ᴬ` of the hat extension in distinct coordinates is a combination of the mixed
-inward differences `Δᴮa(k)` at the corner `k` of the cell of `ξ` farthest from the coordinate
-hyperplanes `kᵢ = 0`. Only the sets `B ⊇ A` occur, and every coefficient has modulus at most
-one (`exists_coordinateDeriv_interp_eq_sum_smul_inwardDifference`). Since `|ξ| ≤ |k|`, the
-weighted derivatives `|ξ|^|A| ∂ᴬ` have Rademacher bound at most the sum over `B ⊇ A` of the
-bounds of the weighted differences `|k|^|B| Δᴮa(k)`. Summing over `A` counts the bound of
-each `B` once for each of its `2^|B| ≤ 2ⁿ` subsets, which gives the bound `M ≤ 2ⁿD` for the
-Mihlin constant of the hat extension in terms of its discrete counterpart
-(`exists_radBound_weighted_coordinateDeriv_interp`). Here `|·|` is the Euclidean norm on both
-sides; it dominates the maximum norm.
+In dimension $`n`, off the coordinate hyperplanes through the lattice, a mixed partial derivative
+$`\partial^A` of the hat extension in distinct coordinates is a combination of the mixed inward
+differences $`\Delta^B a(k)` at the corner $`k` of the cell of $`\xi` farthest from the coordinate
+hyperplanes $`k_i = 0`. Only the sets $`B \supseteq A` occur, and every coefficient has modulus at
+most one
+({forward (full := TauCeti.exists_coordinateDeriv_interp_eq_sum_smul_inwardDifference)}`exists_coordinateDeriv_interp_eq_sum_smul_inwardDifference`).
+Since $`|\xi| \le |k|`, the weighted derivatives $`|\xi|^{|A|} \partial^A` have Rademacher bound at
+most the sum over $`B \supseteq A` of the bounds of the weighted differences
+$`|k|^{|B|} \Delta^B a(k)`. Summing over $`A` counts the bound of each $`B` once for each of its
+$`2^{|B|} \le 2^n` subsets, which gives the bound $`M \le 2^nD` for the Mihlin constant of the hat
+extension in terms of its discrete counterpart
+({forward (full := TauCeti.exists_radBound_weighted_coordinateDeriv_interp)}`exists_radBound_weighted_coordinateDeriv_interp`).
+Here $`|\cdot|` is the Euclidean norm on both sides; it dominates the maximum norm.
 
-The interpolator is `SymmetricHyperbolic.LatticeGrid.interp`; its continuity,
-nodal values, and hat-function representation are supplied by the existing interpolation
-API. The Rademacher bounds here use independent unit-circle phases, as in `RadBound`.
-Their preservation uses `radBound_of_closedAbsConvexHull_image`. On the line the inward
-difference is the existing backward difference `bwdDiff (Int.sign k) a k`; in any dimension
-the mixed inward differences are `inwardDifference`. The mixed derivatives are
-`coordinateDeriv`, computed on each open cell by `coordinateDeriv_interp`, and their
-regrouping into mixed differences is
-`Fintype.sum_prod_ite_smul_eq_sum_prod_ite_smul_sum_powerset`.
+The interpolator is
+{name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp)}`SymmetricHyperbolic.LatticeGrid.interp`;
+its continuity, nodal values, and hat-function representation are supplied by the existing
+interpolation API. The Rademacher bounds here use independent unit-circle phases, as in
+{forward_lean (ns := TauCeti.RadBound)}`RadBound`. Their preservation uses
+{name (full := TauCeti.radBound_of_closedAbsConvexHull_image)}`radBound_of_closedAbsConvexHull_image`.
+On the line the inward difference is the existing backward difference
+$`\operatorname{bwdDiff}(\operatorname{sign}(k), a, k)`; in any dimension the mixed inward
+differences are {name (full := TauCeti.inwardDifference)}`inwardDifference`. The mixed derivatives
+are {name (full := TauCeti.coordinateDeriv)}`coordinateDeriv`, computed on each open cell by
+{name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.coordinateDeriv_interp)}`coordinateDeriv_interp`,
+and their regrouping into mixed differences is
+{name}`Fintype.sum_prod_ite_smul_eq_sum_prod_ite_smul_sum_powerset`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 5.7.11 and Theorem 5.7.9.
 -/
 
@@ -114,9 +123,10 @@ section MixedDerivative
 
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The corners `m + 1_s` of the unit cell with lower corner `m`, indexed by the set
-`J = P ∆ s` of coordinates in which they differ from the corner farthest from zero,
-`m + 1_P` with `P = {i | 0 ≤ mᵢ}`, are the points of that corner moved toward zero in `J`. -/
+/-- The corners $`m + 1_s` of the unit cell with lower corner {lean}`m`, indexed by the set
+$`J = P \mathbin{\Delta} s` of coordinates in which they differ from the corner farthest from zero,
+$`m + 1_P` with {forward_lean}`P = {i | 0 ≤ mᵢ}`, are the points of that corner moved toward zero in
+{lean}`J`. -/
 private theorem add_latticeIndicator_symmDiff (m : Fin n → ℤ) (J : Finset (Fin n)) :
     m + latticeIndicator (({i | 0 ≤ m i} : Finset (Fin n)) ∆ J) =
       inwardPoint (m + latticeIndicator {i | 0 ≤ m i}) J := by
@@ -127,11 +137,11 @@ private theorem add_latticeIndicator_symmDiff (m : Fin n → ℤ) (J : Finset (F
   · have hs : (m i).sign = -1 := Int.sign_eq_neg_one_of_neg (by omega)
     by_cases hiJ : i ∈ J <;> simp [hi, hiJ, Finset.mem_symmDiff, hs]
 
-/-- Off the coordinate hyperplanes through the lattice, a mixed derivative of the hat
-extension in distinct coordinates is a combination of the mixed inward differences at a
-lattice point `k` with `|ξᵢ| ≤ |kᵢ|` in every coordinate (the corner of the cell of `ξ`
-farthest from zero). Only the coordinate sets containing the differentiated ones occur, and
-every coefficient has modulus at most one. -/
+/-- Off the coordinate hyperplanes through the lattice, a mixed derivative of the hat extension in
+distinct coordinates is a combination of the mixed inward differences at a lattice point $`k` with
+$`|\xi_i| \le |k_i|` in every coordinate (the corner of the cell of {lean}`ξ` farthest from zero).
+Only the coordinate sets containing the differentiated ones occur, and every coefficient has modulus
+at most one. -/
 theorem exists_coordinateDeriv_interp_eq_sum_smul_inwardDifference (a : (Fin n → ℤ) → E)
     {α : List (Fin n)} (hα : α.Nodup) {ξ : EuclideanSpace ℝ (Fin n)}
     (hξ : ∀ i, ξ i ∉ range (Int.cast : ℤ → ℝ)) :
@@ -230,10 +240,10 @@ theorem RadBound.weighted_deriv_interp_one (hp : 1 ≤ p) {a : ℤ → X →L[�
   exact (absConvex_convexClosedHull (𝕜 := ℂ)).1.smul_mem
     (by simpa using hc) (subset_closedAbsConvexHull ⟨_, ⟨k, rfl⟩, rfl⟩)
 
-/-- The mixed inward differences of a lattice symbol, weighted by `|k|^|B|`, control the
-Rademacher bound of the weighted mixed derivatives `|ξ|^|A| ∂ᴬ` of its hat extension off the
-coordinate hyperplanes through the lattice: the bound for the coordinates `A` of `α` is the
-sum of the bounds for the sets `B ⊇ A`. -/
+/-- The mixed inward differences of a lattice symbol, weighted by $`|k|^{|B|}`, control the
+Rademacher bound of the weighted mixed derivatives $`|\xi|^{|A|} \partial^A` of its hat extension
+off the coordinate hyperplanes through the lattice: the bound for the coordinates $`A` of {lean}`α`
+is the sum of the bounds for the sets $`B \supseteq A`. -/
 theorem RadBound.weighted_coordinateDeriv_interp (hp : 1 ≤ p) {n : ℕ}
     {a : (Fin n → ℤ) → X →L[ℂ] Y} {C : Finset (Fin n) → ℝ≥0}
     (ha : ∀ B, RadBound p (range fun k : Fin n → ℤ ↦
@@ -286,10 +296,11 @@ theorem RadBound.weighted_coordinateDeriv_interp (hp : 1 ≤ p) {n : ℕ}
       by_contra h
       simp [hc0 B h] at hB
 
-/-- **Mihlin bound of a hat extension.** If the weighted mixed inward differences
-`|k|^|B| Δᴮa(k)` of a lattice symbol have Rademacher bounds `C B`, then the weighted mixed
-derivatives `|ξ|^|A| ∂ᴬ` of its hat extension, in the coordinates `A` of any list of distinct
-coordinates, have Rademacher bounds `C' A` with `∑ A, C' A ≤ 2ⁿ ∑ B, C B`. -/
+/-- *Mihlin bound of a hat extension.* If the weighted mixed inward differences
+$`|k|^{|B|} \Delta^B a(k)` of a lattice symbol have Rademacher bounds $`C(B)`, then the weighted
+mixed derivatives $`|\xi|^{|A|} \partial^A` of its hat extension, in the coordinates $`A` of any
+list of distinct coordinates, have Rademacher bounds $`C'(A)` with
+$`\sum_A C'(A) \le 2^n \sum_B C(B)`. -/
 theorem exists_radBound_weighted_coordinateDeriv_interp (hp : 1 ≤ p) {n : ℕ}
     {a : (Fin n → ℤ) → X →L[ℂ] Y} {C : Finset (Fin n) → ℝ≥0}
     (ha : ∀ B, RadBound p (range fun k : Fin n → ℤ ↦

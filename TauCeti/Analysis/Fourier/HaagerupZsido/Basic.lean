@@ -10,42 +10,46 @@ public import Mathlib.MeasureTheory.Integral.Prod
 public import TauCeti.Analysis.SpecialFunctions.Artanh
 public import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Haagerup–Zsidó kernel
 
-The Haagerup–Zsidó kernel is an integrable function `k : ℝ → ℂ` whose Fourier integral
-`∫ k(t) e^{itx} dt` equals `1 / x` for every `|x| ≥ 1`, and whose `L¹` norm is exactly `π / 2`.
-Integrating a bounded operator-valued function against it is what gives the sharp constant `π / 2`
-in the norm bound for the solution of the Sylvester equation `AX - XB = C` when the spectra of the
-self-adjoint operators `A` and `B` are separated pairwise, and hence in the corresponding
-Davis–Kahan `sin Θ` theorem. Those two identities are not proved in this file, which sets up the
-kernel and its elementary properties.
+The Haagerup–Zsidó kernel is an integrable function $`k : \mathbb{R} \to \mathbb{C}` whose Fourier
+integral $`\int k(t) e^{itx} \, dt` equals $`1 / x` for every $`|x| \ge 1`, and whose $`L^1` norm is
+exactly $`\pi / 2`. Integrating a bounded operator-valued function against it is what gives the
+sharp constant $`\pi / 2` in the norm bound for the solution of the Sylvester equation
+$`AX - XB = C` when the spectra of the self-adjoint operators $`A` and $`B` are separated pairwise,
+and hence in the corresponding Davis–Kahan $`\sin \Theta` theorem. Those two identities are not
+proved in this file, which sets up the kernel and its elementary properties.
 
-The kernel is built in four steps from the hyperbolic weight `w(y) = tanh (π y / 2)`:
+The kernel is built in four steps from the hyperbolic weight
+$`w(y) = \operatorname{tanh}(\pi(y) / 2)`:
 
-* `TauCeti.HaagerupZsido.weight`: the weight `w(y) = tanh (π y / 2)`;
-* `TauCeti.HaagerupZsido.weightLaplaceTransform`: its Laplace transform at `|t|`,
-  `L(t) = ∫_{y > 0} w(y) e^{-|t| y} dy`;
-* `TauCeti.HaagerupZsido.realKernel`: the real kernel `r(t) = (sin t / 2) L(t)`;
-* `TauCeti.HaagerupZsido.reciprocalKernel`: the kernel `k(t) = -i r(t)`.
+* {forward}`TauCeti.HaagerupZsido.weight`: the weight $`w(y) = \operatorname{tanh}(\pi(y) / 2)`;
+* {forward}`TauCeti.HaagerupZsido.weightLaplaceTransform`: its Laplace transform at $`|t|`,
+  $`L(t) = \int_{y > 0} w(y) e^{-|t| y} dy`;
+* {forward}`TauCeti.HaagerupZsido.realKernel`: the real kernel $`r(t) = (\sin(t) / 2) L(t)`;
+* {forward}`TauCeti.HaagerupZsido.reciprocalKernel`: the kernel $`k(t) = -i \, r(t)`.
 
 This file proves the elementary properties of these objects: the weight is continuous, odd,
-nonnegative on `[0, ∞)` and bounded there by `min 1 (π y / 2)`; the Laplace transform is a
-genuine (absolutely convergent) integral for `t ≠ 0`, is even, nonnegative, measurable, and
-satisfies `L(t) ≤ 1 / |t|` and `L(t) ≤ π / (2 t²)`; the two kernels are measurable and odd, with
-`‖k(t)‖ = |r(t)|`. The two bounds on `L` give `|r(t)| ≤ π / (2 (1 + t²))`
-(`TauCeti.HaagerupZsido.abs_realKernel_le`): near the origin `|sin t| ≤ |t|` cancels the
-`1 / |t|` growth of `L`, and at infinity `L` decays like `1 / t²` because `w(y) ≤ π y / 2`
-near `y = 0`. Hence both kernels are integrable on `ℝ`.
+nonnegative on $`[0, \infty)` and bounded there by $`\min 1 (\pi y / 2)`; the Laplace transform is a
+genuine (absolutely convergent) integral for $`t \ne 0`, is even, nonnegative, measurable, and
+satisfies $`L(t) \le 1 / |t|` and $`L(t) \le \pi / (2 t^2)`; the two kernels are measurable and odd,
+with $`\|k(t)\| = |r(t)|`. The two bounds on $`L` give $`|r(t)| \le \pi / (2 (1 + t^2))`
+({forward}`TauCeti.HaagerupZsido.abs_realKernel_le`): near the origin $`|\sin t| \le |t|` cancels
+the $`1 / |t|` growth of $`L`, and at infinity $`L` decays like $`1 / t^2` because
+$`w(y) \le \pi y / 2` near $`y = 0`. Hence both kernels are integrable on $`\mathbb{R}`.
 
 ## References
 
-* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant `π / 2`; see the account in
-  S. Albeverio, K. A. Makarov, A. K. Motovilov, *Graph subspaces and the spectral shift function*,
-  Canad. J. Math. **55** (2003), 449–503.
+* U. Haagerup, L. Zsidó, the extremal kernel attaining the constant $`\pi / 2`; see the account in
+  S. Albeverio, K. A. Makarov, A. K. Motovilov, _Graph subspaces and the spectral shift function_,
+  Canad. J. Math. *55* (2003), 449–503.
 * R. Bhatia, C. Davis, A. McIntosh, *Perturbation of spectral subspaces and solution of linear
-  operator equations*, Linear Algebra Appl. **52/53** (1983), 45–67.
+  operator equations*, Linear Algebra Appl. *52/53* (1983), 45–67.
 -/
 
 public section
@@ -57,7 +61,8 @@ namespace TauCeti.HaagerupZsido
 
 /-! ### The hyperbolic weight -/
 
-/-- The hyperbolic weight `w(y) = tanh (π y / 2)` of the Haagerup–Zsidó construction. -/
+/-- The hyperbolic weight $`w(y) = \operatorname{tanh}(\pi(y) / 2)` of the Haagerup–Zsidó
+construction. -/
 noncomputable def weight (y : ℝ) : ℝ :=
   Real.tanh (π * y / 2)
 
@@ -73,7 +78,7 @@ theorem weight_neg (y : ℝ) : weight (-y) = -weight y := by
   rw [weight_def, weight_def, ← Real.tanh_neg]
   ring_nf
 
-/-- The weight is nonnegative on `[0, ∞)`. -/
+/-- The weight is nonnegative on $`[0, \infty)`. -/
 theorem weight_nonneg {y : ℝ} (hy : 0 ≤ y) : 0 ≤ weight y :=
   Real.tanh_nonneg_iff.2 (by positivity)
 
@@ -81,11 +86,11 @@ theorem weight_nonneg {y : ℝ} (hy : 0 ≤ y) : 0 ≤ weight y :=
 theorem weight_strictMono : StrictMono weight := fun x y hxy ↦
   Real.tanh_strictMono (by have := Real.pi_pos; nlinarith)
 
-/-- The weight is less than `1`. -/
+/-- The weight is less than $`1`. -/
 theorem weight_lt_one (y : ℝ) : weight y < 1 :=
   Real.tanh_lt_one _
 
-/-- On `[0, ∞)` the weight lies below its tangent line `π y / 2` at the origin. -/
+/-- On $`[0, \infty)` the weight lies below its tangent line $`\pi y / 2` at the origin. -/
 theorem weight_le_pi_mul_div_two {y : ℝ} (hy : 0 ≤ y) : weight y ≤ π * y / 2 :=
   Real.tanh_le_self (by positivity)
 
@@ -101,17 +106,18 @@ theorem measurable_weight : Measurable weight :=
 
 /-! ### The Laplace transform of the weight -/
 
-/-- The Laplace transform of the weight at `|t|`,
-`L(t) = ∫_{y > 0} tanh (π y / 2) e^{-|t| y} dy`. The integral converges absolutely for `t ≠ 0`
-(`integrableOn_weight_mul_exp`); at `t = 0` it diverges and the Bochner integral is `0`. -/
+/-- The Laplace transform of the weight at $`|t|`,
+$`L(t) = \int_{y > 0} \tanh(\pi y / 2) e^{-|t| y} \, dy`. The integral converges absolutely for
+$`t \ne 0` ({forward}`integrableOn_weight_mul_exp`); at $`t = 0` it diverges and the Bochner
+integral is $`0`. -/
 noncomputable def weightLaplaceTransform (t : ℝ) : ℝ :=
   ∫ y in Ioi (0 : ℝ), weight y * Real.exp (-(|t| * y))
 
 theorem weightLaplaceTransform_def (t : ℝ) :
     weightLaplaceTransform t = ∫ y in Ioi (0 : ℝ), weight y * Real.exp (-(|t| * y)) := (rfl)
 
-/-- For `t ≠ 0` the integrand of the Laplace transform is integrable on `(0, ∞)`: it is
-dominated by `e^{-|t| y}`. -/
+/-- For $`t \ne 0` the integrand of the Laplace transform is integrable on $`(0, \infty)`: it is
+dominated by $`e^{-|t| y}`. -/
 theorem integrableOn_weight_mul_exp {t : ℝ} (ht : t ≠ 0) :
     IntegrableOn (fun y ↦ weight y * Real.exp (-(|t| * y))) (Ioi 0) := by
   have hexp : IntegrableOn (fun y : ℝ ↦ Real.exp (-(|t| * y))) (Ioi 0) := by
@@ -141,8 +147,8 @@ theorem measurable_weightLaplaceTransform : Measurable weightLaplaceTransform :=
       |>.stronglyMeasurable
   exact hf.integral_prod_right' (ν := volume.restrict (Ioi 0)) |>.measurable
 
-/-- At `t = 0` the integrand of the Laplace transform of the weight is not integrable on `(0, ∞)`,
-so the Bochner integral is `0`. -/
+/-- At $`t = 0` the integrand of the Laplace transform of the weight is not integrable on
+$`(0, \infty)`, so the Bochner integral is $`0`. -/
 @[simp]
 theorem weightLaplaceTransform_zero : weightLaplaceTransform 0 = 0 := by
   have hnint : ¬ IntegrableOn (fun y ↦ weight y * Real.exp (-(|(0 : ℝ)| * y))) (Ioi 0) := by
@@ -153,8 +159,8 @@ theorem weightLaplaceTransform_zero : weightLaplaceTransform 0 = 0 := by
       weight_strictMono.monotone hy
   rw [weightLaplaceTransform_def, integral_undef hnint]
 
-/-- Since the weight is less than `1`, `L(t) ≤ ∫_{y > 0} e^{-|t| y} dy = 1 / |t|`. At `t = 0` both
-sides are `0`, the integral diverging. -/
+/-- Since the weight is less than $`1`, $`L(t) \le \int_{y > 0} e^{-|t| y} dy = 1 / |t|`. At
+$`t = 0` both sides are $`0`, the integral diverging. -/
 theorem weightLaplaceTransform_le_inv_abs (t : ℝ) :
     weightLaplaceTransform t ≤ |t|⁻¹ := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -168,9 +174,9 @@ theorem weightLaplaceTransform_le_inv_abs (t : ℝ) :
     (by simpa using integrableOn_pow_mul_exp_neg_mul_Ioi 0 ht') measurableSet_Ioi fun y _ ↦ ?_
   exact mul_le_of_le_one_left (Real.exp_pos _).le (weight_lt_one y).le
 
-/-- Since the weight lies below `π y / 2`,
-`L(t) ≤ (π / 2) ∫_{y > 0} y e^{-|t| y} dy = π / (2 t²)`. At `t = 0` both sides are `0`, the
-integral diverging. -/
+/-- Since the weight lies below $`\pi y / 2`,
+$`L(t) \le (\pi / 2) \int_{y > 0} y e^{-|t| y} dy = \pi / (2 t^2)`. At $`t = 0` both sides are $`0`,
+the integral diverging. -/
 theorem weightLaplaceTransform_le_pi_div_two_mul_sq (t : ℝ) :
     weightLaplaceTransform t ≤ π / (2 * t ^ 2) := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -192,16 +198,16 @@ theorem weightLaplaceTransform_le_pi_div_two_mul_sq (t : ℝ) :
 
 /-! ### The real and reciprocal kernels -/
 
-/-- The real Haagerup–Zsidó kernel `r(t) = (sin t / 2) L(t)`. -/
+/-- The real Haagerup–Zsidó kernel $`r(t) = (\sin(t) / 2) L(t)`. -/
 noncomputable def realKernel (t : ℝ) : ℝ :=
   Real.sin t / 2 * weightLaplaceTransform t
 
 theorem realKernel_def (t : ℝ) : realKernel t = Real.sin t / 2 * weightLaplaceTransform t :=
   (rfl)
 
-/-- The Haagerup–Zsidó kernel `k(t) = -i r(t)`. For `|x| ≥ 1`, the rotation by `-i` turns the
-Fourier integral `∫ r(t) e^{itx} dt = i / x` of the odd real kernel into
-`∫ k(t) e^{itx} dt = 1 / x`. -/
+/-- The Haagerup–Zsidó kernel $`k(t) = -i \, r(t)`. For $`|x| \ge 1`, the rotation by $`-i` turns
+the Fourier integral $`\int r(t) e^{itx} \, dt = i / x` of the odd real kernel into
+$`\int k(t) e^{itx} \, dt = 1 / x`. -/
 noncomputable def reciprocalKernel (t : ℝ) : ℂ :=
   -Complex.I * realKernel t
 
@@ -234,9 +240,9 @@ theorem reciprocalKernel_neg (t : ℝ) : reciprocalKernel (-t) = -reciprocalKern
 theorem norm_reciprocalKernel (t : ℝ) : ‖reciprocalKernel t‖ = |realKernel t| := by
   simp [reciprocalKernel_def]
 
-/-- **The decay bound for the real kernel.** For every `t`, `|r(t)| ≤ π / (2 (1 + t²))`. For
-`|t| ≤ 1` this combines `|sin t| ≤ |t|` with `L(t) ≤ 1 / |t|`; for `|t| ≥ 1` it combines
-`|sin t| ≤ 1` with `L(t) ≤ π / (2 t²)`. -/
+/-- *The decay bound for the real kernel.* For every {lean}`t`, $`|r(t)| \le \pi / (2 (1 + t^2))`.
+For $`|t| \le 1` this combines $`|\sin t| \le |t|` with $`L(t) \le 1 / |t|`; for $`|t| \ge 1` it
+combines $`|\sin t| \le 1` with $`L(t) \le \pi / (2 t^2)`. -/
 theorem abs_realKernel_le (t : ℝ) : |realKernel t| ≤ π / (2 * (1 + t ^ 2)) := by
   rcases eq_or_ne t 0 with rfl | ht
   · simpa [realKernel_def] using div_nonneg Real.pi_pos.le zero_le_two
@@ -271,7 +277,7 @@ theorem abs_realKernel_le (t : ℝ) : |realKernel t| ≤ π / (2 * (1 + t ^ 2)) 
         rw [div_div, div_le_div_iff_of_pos_left Real.pi_pos (by positivity) (by positivity)]
         nlinarith
 
-/-- The real kernel is integrable on `ℝ`: it is dominated by `π / (2 (1 + t²))`. -/
+/-- The real kernel is integrable on $`\mathbb{R}`: it is dominated by $`\pi / (2 (1 + t^2))`. -/
 theorem integrable_realKernel : Integrable realKernel := by
   refine ((integrable_inv_one_add_sq).const_mul (π / 2)).mono'
     measurable_realKernel.aestronglyMeasurable (Filter.Eventually.of_forall fun t ↦ ?_)
@@ -284,7 +290,7 @@ theorem integrable_realKernel_mul_sin (x : ℝ) :
   integrable_realKernel.mul_bdd (c := 1) (by fun_prop)
     (.of_forall fun t ↦ by simpa using Real.abs_sin_le_one _)
 
-/-- The Haagerup–Zsidó kernel is integrable on `ℝ`. -/
+/-- The Haagerup–Zsidó kernel is integrable on $`\mathbb{R}`. -/
 theorem integrable_reciprocalKernel : Integrable reciprocalKernel := by
   refine integrable_realKernel.norm.mono' measurable_reciprocalKernel.aestronglyMeasurable
     (Filter.Eventually.of_forall fun t ↦ ?_)

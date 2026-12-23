@@ -6,42 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Distribution.WaveFrontSet.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a product in a fixed cone
 
-Let `Γ₁` and `Γ₂` be sets of covectors `(x, ξ)` over a real normed space `E`. The product cone
+Let $`\Gamma_1` and $`\Gamma_2` be sets of covectors $`(x, \xi)` over a real normed space $`E`. The
+product cone
 
-`Γ₁ + Γ₂ = {(x, ξ + η) ≠ (x, 0) | ξ = 0 or (x, ξ) ∈ Γ₁, η = 0 or (x, η) ∈ Γ₂}`
-(`TauCeti.productCone`)
+$`\Gamma_1 + \Gamma_2 = \{(x, \xi + \eta) \ne (x, 0) \mid \xi = 0 \text{ or } (x, \xi) \in \Gamma_1,\ \eta = 0 \text{ or } (x, \eta) \in \Gamma_2\}`
+({forward}`TauCeti.productCone`)
 
-contains the wave front set of the product `S T` (`Distribution.product`) whenever `WF(S) ⊆ Γ₁` and
-`WF(T) ⊆ Γ₂` (`Distribution.waveFrontSet_product_subset_productCone`, Hörmander I,
-Theorem 8.2.10). Unlike the bound of `Distribution.waveFrontSet_product_subset`, it depends only on
-`Γ₁` and `Γ₂`, so it is the fixed target cone of the product on Hörmander's spaces `𝓓'_Γ(Ω)`.
+contains the wave front set of the product $`S T` ({name}`Distribution.product`) whenever
+$`\operatorname{WF}(S) \subseteq \Gamma_1` and $`\operatorname{WF}(T) \subseteq \Gamma_2`
+({forward}`Distribution.waveFrontSet_product_subset_productCone`, Hörmander I, Theorem 8.2.10).
+Unlike the bound of {name}`Distribution.waveFrontSet_product_subset`, it depends only on $`\Gamma_1`
+and $`\Gamma_2`, so it is the fixed target cone of the product on Hörmander's spaces
+$`\mathcal{D}'_{\Gamma}(\Omega)`.
 
-If `Γ₁` and `Γ₂` are cones closed in `Ω × (E \ {0})` over an open set `Ω`, with no covector
-`(x, ξ)` of `Γ₁` opposite to a covector `(x, -ξ)` of `Γ₂` at a point of `Ω`, then `Γ₁ + Γ₂` is
-again closed in `Ω × (E \ {0})` (`TauCeti.isOpen_diff_productCone`). The proof is a compactness
-argument. If covectors `(x, ξ + η)` of the cone converge to `(x₀, ζ₀)` with `x₀ ∈ Ω` and
-`ζ₀ ≠ 0`, normalize the pairs `(ξ, η)` to the unit sphere of `E × E` and pass to a limit `(a, b)`
-along an ultrafilter. Since `Γ₁` and `Γ₂` are closed cones, `a` and `b` are `0` or frequencies of
-`Γ₁` and `Γ₂` at `x₀`. They are not opposite, so `a + b ≠ 0`, the normalizing factors converge, and
-`ζ₀` is a positive multiple of `a + b`.
+If $`\Gamma_1` and $`\Gamma_2` are cones closed in $`\Omega \times (E \setminus \{0\})` over an open
+set $`\Omega`, with no covector $`(x, \xi)` of $`\Gamma_1` opposite to a covector $`(x, -\xi)` of
+$`\Gamma_2` at a point of $`\Omega`, then $`\Gamma_1 + \Gamma_2` is again closed in
+$`\Omega \times (E \setminus \{0\})` ({forward}`TauCeti.isOpen_diff_productCone`). The proof is a
+compactness argument. If covectors $`(x, \xi + \eta)` of the cone converge to $`(x_0, \zeta_0)` with
+$`x_0 \in \Omega` and $`\zeta_0 \ne 0`, normalize the pairs $`(\xi, \eta)` to the unit sphere of
+$`E \times E` and pass to a limit $`(a, b)` along an ultrafilter. Since $`\Gamma_1` and $`\Gamma_2`
+are closed cones, $`a` and $`b` are $`0` or frequencies of $`\Gamma_1` and $`\Gamma_2` at $`x_0`.
+They are not opposite, so $`a + b \ne 0`, the normalizing factors converge, and $`\zeta_0` is a
+positive multiple of $`a + b`.
 
 ## Main declarations
 
-* `TauCeti.productCone`: the cone `Γ₁ + Γ₂`, with `mem_productCone`, `productCone_mono`,
-  `productCone_comm`, the cone properties `ne_zero_of_mem_productCone` and
-  `smul_mem_productCone`, and its closedness `isOpen_diff_productCone`.
-* `TauCeti.add_ne_zero_of_eq_zero_or_mem`: a sum of two frequencies, each `0` or in its cone and
-  not both `0`, is nonzero when the cones have no opposite covectors.
-* `Distribution.waveFrontSet_product_subset_productCone`: Hörmander's bound for the wave front set
-  of the product, with the fixed cone `Γ₁ + Γ₂`.
+* {forward}`TauCeti.productCone`: the cone $`\Gamma_1 + \Gamma_2`, with
+  {forward (full := TauCeti.mem_productCone)}`mem_productCone`,
+  {forward (full := TauCeti.productCone_mono)}`productCone_mono`,
+  {forward (full := TauCeti.productCone_comm)}`productCone_comm`, the cone properties
+  {forward (full := TauCeti.ne_zero_of_mem_productCone)}`ne_zero_of_mem_productCone` and
+  {forward (full := TauCeti.smul_mem_productCone)}`smul_mem_productCone`, and its closedness
+  {forward (full := TauCeti.isOpen_diff_productCone)}`isOpen_diff_productCone`.
+* {forward}`TauCeti.add_ne_zero_of_eq_zero_or_mem`: a sum of two frequencies, each $`0` or in its
+  cone and not both $`0`, is nonzero when the cones have no opposite covectors.
+* {forward}`Distribution.waveFrontSet_product_subset_productCone`: Hörmander's bound for the wave
+  front set of the product, with the fixed cone $`\Gamma_1 + \Gamma_2`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.2.10 (the product of distributions and its wave front set).
 -/
 
@@ -56,10 +68,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The cone `Γ₁ + Γ₂` of the nonzero covectors `(x, ξ + η)` with `ξ` either `0` or a frequency
-of `Γ₁` at `x`, and `η` either `0` or a frequency of `Γ₂` at `x`. When `Γ₁` and `Γ₂` contain the
-wave front sets of `S` and `T`, it contains that of the product `S T`
-(`Distribution.waveFrontSet_product_subset_productCone`), and it depends only on `Γ₁` and `Γ₂`. -/
+/-- The cone $`\Gamma_1 + \Gamma_2` of the nonzero covectors $`(x, \xi + \eta)` with $`\xi` either
+$`0` or a frequency of {lean}`Γ₁` at $`x`, and $`\eta` either $`0` or a frequency of {lean}`Γ₂` at
+$`x`. When {lean}`Γ₁` and {lean}`Γ₂` contain the wave front sets of $`S` and $`T`, it contains that
+of the product $`S T` ({forward}`Distribution.waveFrontSet_product_subset_productCone`), and it
+depends only on {lean}`Γ₁` and {lean}`Γ₂`. -/
 def productCone (Γ₁ Γ₂ : Set (E × E)) : Set (E × E) :=
   {p | p.2 ≠ 0 ∧ ∃ ξ η, (ξ = 0 ∨ (p.1, ξ) ∈ Γ₁) ∧ (η = 0 ∨ (p.1, η) ∈ Γ₂) ∧ ξ + η = p.2}
 
@@ -71,29 +84,29 @@ theorem mem_productCone {p : E × E} :
       p.2 ≠ 0 ∧ ∃ ξ η, (ξ = 0 ∨ (p.1, ξ) ∈ Γ₁) ∧ (η = 0 ∨ (p.1, η) ∈ Γ₂) ∧ ξ + η = p.2 :=
   Iff.rfl
 
-/-- `productCone Γ₁ Γ₂` is monotone in `Γ₁` and in `Γ₂`. -/
+/-- {lean}`productCone Γ₁ Γ₂` is monotone in {lean}`Γ₁` and in {lean}`Γ₂`. -/
 theorem productCone_mono {Γ₁' Γ₂' : Set (E × E)} (h₁ : Γ₁ ⊆ Γ₁') (h₂ : Γ₂ ⊆ Γ₂') :
     productCone Γ₁ Γ₂ ⊆ productCone Γ₁' Γ₂' :=
   fun _ ⟨h0, ξ, η, hξ, hη, hξη⟩ ↦ ⟨h0, ξ, η, hξ.imp_right (@h₁ _), hη.imp_right (@h₂ _), hξη⟩
 
-/-- `productCone` is symmetric in its two cones. -/
+/-- {name}`productCone` is symmetric in its two cones. -/
 theorem productCone_comm : productCone Γ₂ Γ₁ = productCone Γ₁ Γ₂ := by
   ext p
   simp only [mem_productCone]
   refine and_congr_right fun _ ↦ ⟨?_, ?_⟩ <;>
     exact fun ⟨ξ, η, hξ, hη, hξη⟩ ↦ ⟨η, ξ, hη, hξ, by rw [add_comm, hξη]⟩
 
-/-- The covectors of `productCone Γ₁ Γ₂` are nonzero. -/
+/-- The covectors of {lean}`productCone Γ₁ Γ₂` are nonzero. -/
 theorem ne_zero_of_mem_productCone {p : E × E} (hp : p ∈ productCone Γ₁ Γ₂) : p.2 ≠ 0 :=
   hp.1
 
-/-- Being `0` or a frequency of a cone `Γ` at `x` is preserved by positive scaling. -/
+/-- Being $`0` or a frequency of a cone {lean}`Γ` at {lean}`x` is preserved by positive scaling. -/
 private theorem smul_eq_zero_or_mem [Module ℝ E] {Γ : Set (E × E)}
     (hcone : ∀ p ∈ Γ, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ) {x a : E} (h : a = 0 ∨ (x, a) ∈ Γ)
     {t : ℝ} (ht : 0 < t) : t • a = 0 ∨ (x, t • a) ∈ Γ :=
   h.imp (fun h ↦ by rw [h, smul_zero]) fun h ↦ hcone _ h t ht
 
-/-- `productCone Γ₁ Γ₂` is a cone when `Γ₁` and `Γ₂` are. -/
+/-- {lean}`productCone Γ₁ Γ₂` is a cone when {lean}`Γ₁` and {lean}`Γ₂` are. -/
 theorem smul_mem_productCone [Module ℝ E]
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁)
     (hcone₂ : ∀ p ∈ Γ₂, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₂) {p : E × E}
@@ -102,8 +115,9 @@ theorem smul_mem_productCone [Module ℝ E]
   exact ⟨smul_ne_zero ht.ne' h0, t • ξ, t • η, smul_eq_zero_or_mem hcone₁ hξ ht,
     smul_eq_zero_or_mem hcone₂ hη ht, by rw [← smul_add, hξη]⟩
 
-/-- If no covector of `Γ₁` is opposite to a covector of `Γ₂` at `x`, and `a` and `b` are `0` or
-frequencies of `Γ₁` and `Γ₂` at `x`, not both `0`, then `a + b ≠ 0`. -/
+/-- If no covector of {lean}`Γ₁` is opposite to a covector of {lean}`Γ₂` at {lean}`x`, and {lean}`a`
+and {lean}`b` are $`0` or frequencies of {lean}`Γ₁` and {lean}`Γ₂` at {lean}`x`, not both $`0`, then
+$`a + b \ne 0`. -/
 theorem add_ne_zero_of_eq_zero_or_mem {G : Type*} [AddGroup G] {Γ₁ Γ₂ : Set (G × G)} {x a b : G}
     (hopp : ∀ ξ, (x, ξ) ∈ Γ₁ → (x, -ξ) ∉ Γ₂) (ha : a = 0 ∨ (x, a) ∈ Γ₁)
     (hb : b = 0 ∨ (x, b) ∈ Γ₂) (hab : (a, b) ≠ 0) : a + b ≠ 0 := by
@@ -114,9 +128,9 @@ theorem add_ne_zero_of_eq_zero_or_mem {G : Type*} [AddGroup G] {Γ₁ Γ₂ : Se
     exact hab (by simp)
   exact hopp a (ha.resolve_left ha0) (hb.resolve_left (neg_ne_zero.2 ha0))
 
-/-- If `a i` is `0` or a frequency of `Γ` at `x i`, and `(x i, a i)` tends to `(x₀, a₀)` with
-`x₀ ∈ Ω`, then `a₀` is `0` or a frequency of `Γ` at `x₀`, when `Γ` is closed in
-`Ω × (E \ {0})`. -/
+/-- If $`a(i)` is $`0` or a frequency of {lean}`Γ` at $`x(i)`, and $`(x(i), a(i))` tends to
+$`(x_0, a_0)` with $`x_0 \in \Omega`, then {lean}`a₀` is $`0` or a frequency of {lean}`Γ` at
+{lean}`x₀`, when {lean}`Γ` is closed in $`\Omega \times (E \setminus \{0\})`. -/
 private theorem eq_zero_or_mem_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {Γ : Set (E × E)}
     {Ω : Set E} (hΓ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ)) {x a : ι → E} {x₀ a₀ : E} (hx₀ : x₀ ∈ Ω)
     (hx : Tendsto x l (𝓝 x₀)) (ha : Tendsto a l (𝓝 a₀))
@@ -128,10 +142,11 @@ private theorem eq_zero_or_mem_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
   · exact hi.1.2 h0
   · exact hi.2 hΓi
 
-/-- **Limits of covectors of the product cone.** Let `x i → x₀ ∈ Ω` and let `w i → c ≠ 0` be pairs
-whose components are `0` or frequencies of `Γ₁` and `Γ₂` at `x i`. If the rescaled sums
-`s i • ((w i).1 + (w i).2)` with `s i > 0` tend to `ζ₀ ≠ 0`, then `(x₀, ζ₀) ∈ productCone Γ₁ Γ₂`:
-the components of `c` cannot be opposite, so the scales `s i` converge to a positive limit. -/
+/-- *Limits of covectors of the product cone.* Let $`x i \to x_0 \in \Omega` and let
+$`w i \to c \ne 0` be pairs whose components are $`0` or frequencies of {lean}`Γ₁` and {lean}`Γ₂` at
+$`x(i)`. If the rescaled sums {lean}`fun i => s i • ((w i).1 + (w i).2)` with {lean}`∀ i, s i > 0`
+tend to $`\zeta_0 \ne 0`, then {lean}`(x₀, ζ₀) ∈ productCone Γ₁ Γ₂`: the components of {lean}`c`
+cannot be opposite, so the scales $`s(i)` converge to a positive limit. -/
 private theorem mem_productCone_of_tendsto [NormedSpace ℝ E] {Ω : Set E}
     (hΓ₁ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ₁)) (hΓ₂ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ₂))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁)
@@ -164,9 +179,9 @@ private theorem mem_productCone_of_tendsto [NormedSpace ℝ E] {Ω : Set E}
   · exact smul_eq_zero_or_mem hcone₁ hc₁ hs₀
   · exact smul_eq_zero_or_mem hcone₂ hc₂ hs₀
 
-/-- **The product cone is closed.** If `Γ₁` and `Γ₂` are cones closed in `Ω × (E \ {0})` without
-opposite covectors at any point of the open set `Ω`, then `productCone Γ₁ Γ₂` is closed in
-`Ω × (E \ {0})`. -/
+/-- *The product cone is closed.* If {lean}`Γ₁` and {lean}`Γ₂` are cones closed in
+$`\Omega \times (E \setminus \{0\})` without opposite covectors at any point of the open set
+{lean}`Ω`, then {lean}`productCone Γ₁ Γ₂` is closed in $`\Omega \times (E \setminus \{0\})`. -/
 theorem isOpen_diff_productCone [NormedSpace ℝ E] [ProperSpace E] {Ω : Set E}
     (hΩ : IsOpen Ω) (hΓ₁ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ₁)) (hΓ₂ : IsOpen ((Ω ×ˢ {0}ᶜ) \ Γ₂))
     (hcone₁ : ∀ p ∈ Γ₁, ∀ t : ℝ, 0 < t → (p.1, t • p.2) ∈ Γ₁)
@@ -216,9 +231,9 @@ namespace Distribution
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {Ω : Opens E} {S T : 𝓓'(Ω, ℂ)} {Γ₁ Γ₂ : Set (E × E)}
 
-/-- **The wave front set of a product in a fixed cone.** If `WF(S) ⊆ Γ₁` and `WF(T) ⊆ Γ₂`, then
-the wave front set of the product `S T` lies in the cone `productCone Γ₁ Γ₂`, which does not
-depend on `S` and `T`. -/
+/-- *The wave front set of a product in a fixed cone.* If $`\operatorname{WF}(S) \subseteq \Gamma_1`
+and $`\operatorname{WF}(T) \subseteq \Gamma_2`, then the wave front set of the product $`S T` lies
+in the cone {lean}`TauCeti.productCone Γ₁ Γ₂`, which does not depend on {lean}`S` and {lean}`T`. -/
 theorem waveFrontSet_product_subset_productCone (h : ∀ x, NoOppositeCovectorsOn S T {x})
     (hS : S.waveFrontSet ⊆ Γ₁) (hT : T.waveFrontSet ⊆ Γ₂) :
     (S.product T h).waveFrontSet ⊆ TauCeti.productCone Γ₁ Γ₂ := by

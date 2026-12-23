@@ -10,17 +10,19 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.Real.Pi.Bounds
 
+set_option doc.verso true
+
 /-!
 # Derivative bound for the reciprocal Haar cutoff
 
 The reciprocal of the Fourier transform of the even Haar correlation has derivative
-bounded by `2π` on the reference band `[1/2, 1]`. Together with its bound `π²/4`, this
+bounded by $`2\pi` on the reference band $`[1/2, 1]`. Together with its bound $`\pi^2/4`, this
 controls the smooth factor used to recover sharp frequency projections from Haar
 convolutions.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Lemmas 5.3.21–5.3.23.
 -/
 
@@ -144,7 +146,7 @@ theorem differentiableAt_inv_fourier_shiftCorrelation_haarStep {ξ : ℝ}
     (by nlinarith [Real.pi_pos, hξ.2])).ne'
 
 /-- The first derivative of the reciprocal even Haar Fourier cutoff has modulus at most
-`2π` throughout `[1/2, 1]`. -/
+$`2\pi` throughout $`[1/2, 1]`. -/
 theorem norm_deriv_inv_fourier_shiftCorrelation_haarStep_le {ξ : ℝ}
     (hξ : ξ ∈ Icc (1 / 2) 1) :
     ‖deriv
