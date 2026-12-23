@@ -9,25 +9,29 @@ public import TauCeti.Analysis.InnerProductSpace.CenteredScatter
 public import TauCeti.Analysis.Matrix.EuclideanLin.QuadraticForm
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scatter matrices of finite samples
 
-`TauCeti.scatterMatrix x` is the matrix of the centered scatter operator
-`TauCeti.centeredScatter ℝ x`. It is the sum of the outer products of the centered observations,
-and is symmetric and positive semidefinite. The uncentered, normalized analogue is
-`TauCeti.sampleSecondMoment`.
+{forward}`TauCeti.scatterMatrix` applied to $`x` is the matrix of the centered scatter operator
+{name}`TauCeti.centeredScatter` of $`x` over $`\mathbb{R}`. It is the sum of the outer products of
+the centered observations, and is symmetric and positive semidefinite. The uncentered, normalized
+analogue is
+{name (scope := "TauCeti.Analysis.Matrix.SampleSecondMoment")}`TauCeti.sampleSecondMoment`.
 
-`TauCeti.scatterMatrix_eq_sum_sub` expresses scatter using uncentered outer products and the
-sample mean. `TauCeti.sum_euclideanQuadForm_sub` centers a sum of quadratic forms at that mean;
-this identity is used in Gaussian maximum likelihood estimation.
+{forward}`TauCeti.scatterMatrix_eq_sum_sub` expresses scatter using uncentered outer products and
+the sample mean. {forward}`TauCeti.sum_euclideanQuadForm_sub` centers a sum of quadratic forms at
+that mean; this identity is used in Gaussian maximum likelihood estimation.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Lemma 3.2.1 and Lemma 3.2.2, pp. 68-69.
 
-Adapted from B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD).
+Adapted from B. Braams, lean-CKSD (https://github.com/bjbraams/lean-CKSD).
 -/
 
 public section
@@ -39,9 +43,9 @@ namespace TauCeti
 
 variable {ι d : Type*} [Fintype ι] [Fintype d] [DecidableEq d]
 
-/-- The scatter matrix `∑ᵢ (xᵢ - a) (xᵢ - a)ᵀ` of a finite sample in Euclidean space, where
-`a` is the sample mean: the matrix of the centered scatter operator. Divided by the sample size
-it is the maximum likelihood estimate of the covariance. -/
+/-- The scatter matrix $`\sum_i (x_i - a) (x_i - a)^\top` of a finite sample in Euclidean space,
+where $`a` is the sample mean: the matrix of the centered scatter operator. Divided by the sample
+size it is the maximum likelihood estimate of the covariance. -/
 noncomputable def scatterMatrix (x : ι → EuclideanSpace ℝ d) : Matrix d d ℝ :=
   (toEuclideanCLM (𝕜 := ℝ)).symm (centeredScatter ℝ x)
 
@@ -98,8 +102,8 @@ theorem sum_vecMulVec_sub_eq_scatterMatrix_add (x : ι → EuclideanSpace ℝ d)
     star_trivial] at h
   rwa [← scatterMatrix_eq_sum_vecMulVec] at h
 
-/-- The scatter matrix of a sample is the sum of the rank-one matrices `xᵢ xᵢᵀ` less the sample
-size times the rank-one matrix `a aᵀ` of the sample mean `a`. -/
+/-- The scatter matrix of a sample is the sum of the rank-one matrices $`x_i x_i^T` less the sample
+size times the rank-one matrix $`a a^T` of the sample mean $`a`. -/
 theorem scatterMatrix_eq_sum_sub (x : ι → EuclideanSpace ℝ d) :
     scatterMatrix x = ∑ i, vecMulVec (x i).ofLp (x i).ofLp -
       (Fintype.card ι : ℝ) • vecMulVec (finiteMean ℝ x).ofLp (finiteMean ℝ x).ofLp := by
@@ -117,9 +121,10 @@ theorem scatterMatrix_of_subsingleton [Subsingleton ι] (x : ι → EuclideanSpa
   rw [scatterMatrix_eq_sum_vecMulVec]
   simp [h]
 
-/-- **Centering a sum of quadratic forms.** The sum of the quadratic forms of `B` at the
-deviations of a sample from a point `m` is the trace pairing of the scatter matrix with `B`,
-plus the sample size times the quadratic form at the deviation of the sample mean from `m`. -/
+/-- *Centering a sum of quadratic forms.* The sum of the quadratic forms of {lean}`B` at the
+deviations of a sample from a point {lean}`m` is the trace pairing of the scatter matrix with
+{lean}`B`, plus the sample size times the quadratic form at the deviation of the sample mean from
+{lean}`m`. -/
 theorem sum_euclideanQuadForm_sub (x : ι → EuclideanSpace ℝ d) (m : EuclideanSpace ℝ d)
     (B : Matrix d d ℝ) :
     ∑ i, euclideanQuadForm B (x i - m) =

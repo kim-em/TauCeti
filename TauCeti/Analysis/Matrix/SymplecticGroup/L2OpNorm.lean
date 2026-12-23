@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ²` operator norm and the canonical skew-symmetric matrix
+# The $`\mathcal{l}^2` operator norm and the canonical skew-symmetric matrix
 
-The canonical skew-symmetric matrix `J` is unitary (`Matrix.J_mem_unitaryGroup`), so multiplying
-by it preserves Mathlib's scoped `ℓ²` operator norm (`Matrix.Norms.L2Operator`).
+The canonical skew-symmetric matrix $`J` is unitary ({name}`Matrix.J_mem_unitaryGroup`), so
+multiplying by it preserves Mathlib's scoped $`\mathcal{l}^2` operator norm
+({name}`Matrix.instL2OpNormedAddCommGroup`, scoped in Matrix.Norms.L2Operator).
 
 ## Main results
 
-* `Matrix.l2_opNorm_J_mul`: `‖J S‖ = ‖S‖` in the `ℓ²` operator norm.
+* {forward}`Matrix.l2_opNorm_J_mul`: $`\|J S\| = \|S\|` in the $`\mathcal{l}^2` operator norm.
 -/
 
 public section
@@ -25,8 +29,8 @@ open scoped Matrix.Norms.L2Operator
 
 namespace Matrix
 
-/-- Multiplying by the canonical skew-symmetric matrix `J` preserves the `ℓ²` operator norm, as `J`
-is unitary. -/
+/-- Multiplying by the canonical skew-symmetric matrix {name}`J` preserves the $`\mathcal{l}^2`
+operator norm, as {name}`J` is unitary. -/
 @[simp]
 theorem l2_opNorm_J_mul {l 𝕜 : Type*} [Fintype l] [DecidableEq l] [RCLike 𝕜]
     (S : Matrix (l ⊕ l) (l ⊕ l) 𝕜) : ‖J l 𝕜 * S‖ = ‖S‖ :=

@@ -8,24 +8,27 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise exponentials of positive-semidefinite matrices
 
 A matrix, read as a kernel on its (possibly infinite) index type, stays positive semidefinite
 after applying the complex exponential to every entry. The entrywise exponential is the sum of
-the Schur powers `K ^ k / k!`, each of which is positive semidefinite by the Schur product
+the Schur powers $`K^k / k!`, each of which is positive semidefinite by the Schur product
 theorem. This is the analytic input to Schoenberg's theorem on conditionally negative
 semidefinite kernels.
 
 ## Main declarations
 
-* `Matrix.PosSemidef.map_cexp`: the entrywise exponential of a positive-semidefinite kernel is
-  positive semidefinite.
+* {forward}`Matrix.PosSemidef.map_cexp`: the entrywise exponential of a positive-semidefinite kernel
+  is positive semidefinite.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3, §1.
 -/
 
@@ -38,7 +41,7 @@ namespace Matrix
 variable {n : Type*}
 
 /-- The entrywise exponential of a positive-semidefinite kernel is positive semidefinite: it is
-the sum of the Schur powers `K ^ k / k!`. -/
+the sum of the Schur powers $`K^k / k!`. -/
 theorem PosSemidef.map_cexp {K : Matrix n n ℂ} (hK : K.PosSemidef) :
     (K.map Complex.exp).PosSemidef := by
   have hsum : HasSum (fun k : ℕ ↦ (k ! : ℂ)⁻¹ • (of fun a b ↦ K a b ^ k)) (K.map Complex.exp) := by

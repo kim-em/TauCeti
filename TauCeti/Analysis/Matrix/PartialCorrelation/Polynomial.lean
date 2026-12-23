@@ -9,17 +9,19 @@ public import TauCeti.Analysis.Matrix.PartialCorrelation.Basic
 public import Mathlib.Algebra.MvPolynomial.Eval
 import TauCeti.LinearAlgebra.Matrix.Triangular
 
+set_option doc.verso true
+
 /-!
 # Polynomial expansion of the partial-correlation Gram construction
 
 Regard partial correlations and residual square roots as separate formal variables. The
 Cholesky and Gram constructions then become polynomial matrices. Evaluating the left
-variables at `z` and the right variables at `√(1 - z²)` recovers the actual matrices, even
+variables at $`z` and the right variables at $`\sqrt{1 - z^2}` recovers the actual matrices, even
 outside the partial-correlation cube. Polynomial coefficients therefore give finite
 expansions suitable for computing mixed correlation-entry moments.
 
 The underlying construction is that of Lewandowski, Kurowicka and Joe,
-*Generating random correlation matrices based on vines and extended onion method* (2009).
+_Generating random correlation matrices based on vines and extended onion method_ (2009).
 -/
 
 public section
@@ -126,9 +128,10 @@ theorem eval_partialCorrelationGramPolynomial (z : strictLowerTriangle p → ℝ
       (partialCorrelationGramPolynomial p i j) = partialCorrelationGram z i j := by
   simp [partialCorrelationGramPolynomial_def, partialCorrelationGram_def, Matrix.mul_apply]
 
-/-- Expand the entry monomial with ordered-pair exponents `n` through the formal partial-correlation
-Gram matrix. Its left variables are partial correlations and its right variables are residual
-square roots. Its coefficients are obtained by ordinary finite polynomial arithmetic. -/
+/-- Expand the entry monomial with ordered-pair exponents {lean}`n` through the formal
+partial-correlation Gram matrix. Its left variables are partial correlations and its right variables
+are residual square roots. Its coefficients are obtained by ordinary finite polynomial arithmetic.
+-/
 def partialCorrelationGramMonomialPolynomial (p : ℕ) (n : Fin p × Fin p → ℕ) :
     MvPolynomial (strictLowerTriangle p ⊕ strictLowerTriangle p) ℝ :=
   ∏ ij, partialCorrelationGramPolynomial p ij.1 ij.2 ^ n ij

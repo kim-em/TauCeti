@@ -10,60 +10,68 @@ public import TauCeti.LinearAlgebra.TotallyReal.Euclidean
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.Index
 public import TauCeti.LinearAlgebra.TotallyReal.Maslov.RealImage
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graph of a loop of symplectic matrices and its Maslov index
 
-Identify `ℝ^{n ⊕ n}` with `ℂⁿ` by `φ (x, y) = x + i y`, the convention of `Matrix.realify`, so that
-the standard symplectic form and complex structure of `ℝ^{n ⊕ n}` are those of `ℂⁿ`. The graph of
-a symplectic matrix `A` is a Lagrangian subspace of `ℝ^{n ⊕ n} × ℝ^{n ⊕ n}` with the symplectic
-form `(-ω) ⊕ ω`. Its first factor carries the complex structure `-J`, which `conj ∘ φ` turns into
-multiplication by `i`. So in `ℂⁿ × ℂⁿ = ℂ^{n ⊕ n}` the graph is the real subspace
+Identify $`\mathbb{R}^{n \oplus n}` with $`\mathbb{C}^n` by $`\varphi (x, y) = x + i y`, the
+convention of {name}`Matrix.realify`, so that the standard symplectic form and complex structure of
+$`\mathbb{R}^{n \oplus n}` are those of $`\mathbb{C}^n`. The graph of a symplectic matrix $`A` is a
+Lagrangian subspace of $`\mathbb{R}^{n \oplus n} \times \mathbb{R}^{n \oplus n}` with the symplectic
+form $`(-\omega) \oplus \omega`. Its first factor carries the complex structure $`-J`, which
+$`\operatorname{conj} \circ \varphi` turns into multiplication by $`i`. So in
+$`\mathbb{C}^n \times \mathbb{C}^n = \mathbb{C}^{n \oplus n}` the graph is the real subspace
 
-`Γ(A) = {(conj (φ x), φ (A x)) | x ∈ ℝ^{n ⊕ n}}`
+$`\Gamma(A) = \{(\operatorname{conj}(\varphi(x)), \varphi(A(x))) \mid x \in \mathbb{R}^{n \oplus n}\}`
 
-(`Matrix.graphSubspace`, characterized by `Matrix.mem_graphSubspace_iff`). It is the image
-`Matrix.realImage` of the real points `TauCeti.realSubspace` of `ℂ^{n ⊕ n}` under the complex
-matrix `Matrix.graphFrame A`, whose columns are the images of the real basis vectors. That matrix
-is invertible when `A` is symplectic (`Matrix.isUnit_det_graphFrame`). Its Gram matrix is
-`(1 + Aᵀ A) + i (J - Aᵀ J A)` (`Matrix.conjTranspose_graphFrame_mul_graphFrame`), so the graph of a
-symplectic matrix is Lagrangian for the symplectic form `Im ⟪·, ·⟫`
-(`Matrix.map_im_conjTranspose_graphFrame_mul_graphFrame`). The graphs
-of a loop `γ` of symplectic matrices form a loop of maximal totally real subspaces with a continuous
-frame (`TauCeti.GLSymplectic.graphLoop`). The graph of the inverse of `A` is the image of the graph
-of `A` under the involution `(u, v) ↦ (conj v, conj u)` of `ℂⁿ × ℂⁿ`, which exchanges the two
-factors (`Matrix.graphFrame_mul_map_ofReal_of_mul_eq_one`).
+({forward}`Matrix.graphSubspace`, characterized by {forward}`Matrix.mem_graphSubspace_iff`). It is
+the image {name}`Matrix.realImage` of the real points {name}`TauCeti.realSubspace` of
+$`\mathbb{C}^{n \oplus n}` under the complex matrix {forward}`Matrix.graphFrame` of $`A`, whose
+columns are the images of the real basis vectors. That matrix is invertible when $`A` is symplectic
+({forward}`Matrix.isUnit_det_graphFrame`). Its Gram matrix is $`(1 + A^T A) + i (J - A^T J A)`
+({forward}`Matrix.conjTranspose_graphFrame_mul_graphFrame`), so the graph of a symplectic matrix is
+Lagrangian for the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle`
+({forward}`Matrix.map_im_conjTranspose_graphFrame_mul_graphFrame`). The graphs of a loop $`\gamma`
+of symplectic matrices form a loop of maximal totally real subspaces with a continuous frame
+({forward}`TauCeti.GLSymplectic.graphLoop`). The graph of the inverse of $`A` is the image of the
+graph of $`A` under the involution
+$`(u, v) \mapsto (\operatorname{conj}(v), \operatorname{conj}(u))` of
+$`\mathbb{C}^n \times \mathbb{C}^n`, which exchanges the two factors
+({forward}`Matrix.graphFrame_mul_map_ofReal_of_mul_eq_one`).
 
-The main result is that **the Maslov index of the graph loop is twice the Maslov index of the
-loop**, `μ(Γ ∘ γ) = 2 μ(γ)` (`TauCeti.GLSymplectic.maslovIndex_graphLoop`). Here `μ(γ)` is the
-degree of `t ↦ ρ(γ t)` (`TauCeti.GLSymplectic.maslovIndex`) and `μ(Γ ∘ γ)` is the native Maslov
-index of loops of totally real subspaces (`TauCeti.TotallyRealLoop.maslovIndex`), the degree of the
-determinant phase `det / conj det` of a frame. This fixes the factor two between the Maslov index of
-a loop of symplectic matrices, which measures the winding of a symplectic trivialization along a
-loop, and the Maslov index of its graph. Graphs relative to the diagonal are also how the
-Conley–Zehnder index of symplectic paths is expressed as a Robbin–Salamon index: the graph of `A`
-meets the diagonal, the graph of `1`, in the image of the fixed vectors of `A`
-(`Matrix.realImage_graphFrame_inf_realImage_graphFrame_one`).
+The main result is that *the Maslov index of the graph loop is twice the Maslov index of the loop*,
+$`\mu(\Gamma \circ \gamma) = 2 \mu(\gamma)` ({forward}`TauCeti.GLSymplectic.maslovIndex_graphLoop`).
+Here $`\mu(\gamma)` is the degree of $`t \mapsto \rho(\gamma t)`
+({name}`TauCeti.GLSymplectic.maslovIndex`) and $`\mu(\Gamma \circ \gamma)` is the native Maslov
+index of loops of totally real subspaces ({name}`TauCeti.TotallyRealLoop.maslovIndex`), the degree
+of the determinant phase $`\det / \operatorname{conj}(\det)` of a frame. This fixes the factor two
+between the Maslov index of a loop of symplectic matrices, which measures the winding of a
+symplectic trivialization along a loop, and the Maslov index of its graph. Graphs relative to the
+diagonal are also how the Conley–Zehnder index of symplectic paths is expressed as a Robbin–Salamon
+index: the graph of $`A` meets the diagonal, the graph of $`1`, in the image of the fixed vectors of
+$`A` ({forward}`Matrix.realImage_graphFrame_inf_realImage_graphFrame_one`).
 
 ## Proof
 
-The determinant of the frame is `det ((A₁₂ - A₂₁) + i (A₁₁ + A₂₂))` by a Schur complement
-(`Matrix.det_graphFrame`), and its phase is the Maslov phase of the graph
-(`TauCeti.GLSymplectic.coe_graphPhase_eq_maslovPhase`). The realification of
-`(A₁₂ - A₂₁) + i (A₁₁ + A₂₂)` is `A J + J A`, which is invertible when `A` is symplectic
-(`SymplecticGroup.isUnit_det_mul_J_add_J_mul`), so the frame is invertible. For a realified
-unitary matrix `A = U_ℝ` the complex matrix is `2 i U`, so the graph phase is
-`(-1)ⁿ (det U)² = (-1)ⁿ ρ(A)²`
-(`TauCeti.GLSymplectic.coe_graphPhase_inclusion`). A general loop is deformed to its loop of
-orthogonal polar factors through symplectic matrices, which changes no degree
-(`TauCeti.GLSymplectic.degree_map_inclusion_polarUnitary`).
+The determinant of the frame is $`\det ((A_{12} - A_{21}) + i (A_{11} + A_{22}))` by a Schur
+complement ({forward}`Matrix.det_graphFrame`), and its phase is the Maslov phase of the graph
+({forward}`TauCeti.GLSymplectic.coe_graphPhase_eq_maslovPhase`). The realification of
+$`(A_{12} - A_{21}) + i (A_{11} + A_{22})` is $`A J + J A`, which is invertible when $`A` is
+symplectic ({name}`SymplecticGroup.isUnit_det_mul_J_add_J_mul`), so the frame is invertible. For a
+realified unitary matrix $`A = U_{\mathbb{R}}` the complex matrix is $`2 i U`, so the graph phase is
+$`(-1)^n (\det U)^2 = (-1)^n \rho(A)^2` ({forward}`TauCeti.GLSymplectic.coe_graphPhase_inclusion`).
+A general loop is deformed to its loop of orthogonal polar factors through symplectic matrices,
+which changes no degree ({name}`TauCeti.GLSymplectic.degree_map_inclusion_polarUnitary`).
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford Graduate
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford Graduate
   Texts in Mathematics 27, Oxford University Press, 2017, Section 2.3 (the Maslov index of loops
   of Lagrangian subspaces and of loops of symplectic matrices).
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (graphs of symplectic paths and the Conley–Zehnder index).
 -/
 
@@ -80,9 +88,11 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### The graph frame -/
 
-/-- The **graph frame** of a real matrix `A` on `ℝ^{n ⊕ n}`: the complex matrix sending the real
-point `x` of `ℂ^{n ⊕ n}` to `(conj (φ x), φ (A x))`, where `φ (x, y) = x + i y`. Its columns are the
-images of the real basis vectors, so it frames the graph `Matrix.graphSubspace A`. -/
+/-- The *graph frame* of a real matrix {lean}`A` on $`\mathbb{R}^{n \oplus n}`: the complex matrix
+sending the real point $`x` of $`\mathbb{C}^{n \oplus n}` to
+$`(\operatorname{conj}(\varphi(x)), \varphi(A(x)))`, where $`\varphi (x, y) = x + i y`. Its columns
+are the images of the real basis vectors, so it frames the graph {forward}`Matrix.graphSubspace` of
+{lean}`A`. -/
 noncomputable def graphFrame (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℂ :=
   fromBlocks 1 (-(Complex.I • 1))
     (A.toBlocks₁₁.map (↑) + Complex.I • A.toBlocks₂₁.map (↑))
@@ -97,8 +107,9 @@ theorem graphFrame_def (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
   (rfl)
 
 omit [Fintype n] in
-/-- The graph frame of a symplectic direct sum is the symplectic direct sum of the graph frames:
-the graph of `A ⊕ B` is the product of the graphs of `A` and `B`, in regrouped coordinates. -/
+/-- The graph frame of a symplectic direct sum is the symplectic direct sum of the graph frames: the
+graph of $`A \oplus B` is the product of the graphs of {lean}`A` and {lean}`B`, in regrouped
+coordinates. -/
 theorem graphFrame_symplecticSum {m : Type*} [DecidableEq m]
     (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) (B : Matrix (m ⊕ m) (m ⊕ m) ℝ) :
     graphFrame (symplecticSum A B) = symplecticSum (graphFrame A) (graphFrame B) := by
@@ -107,8 +118,8 @@ theorem graphFrame_symplecticSum {m : Type*} [DecidableEq m]
       toBlocks₂₂, ← fromBlocks_one]
 
 omit [Fintype n] in
-/-- The graph frame of a matrix reindexed along an equivalence `e`, acting on both summands of the
-coordinates `n ⊕ n`, is the reindexed graph frame. -/
+/-- The graph frame of a matrix reindexed along an equivalence {lean}`e`, acting on both summands of
+the coordinates $`n \oplus n`, is the reindexed graph frame. -/
 theorem graphFrame_submatrix {m : Type*} [DecidableEq m] (A : Matrix (n ⊕ n) (n ⊕ n) ℝ)
     (e : m ≃ n) :
     graphFrame (A.submatrix (e.sumCongr e) (e.sumCongr e)) =
@@ -117,7 +128,8 @@ theorem graphFrame_submatrix {m : Type*} [DecidableEq m] (A : Matrix (n ⊕ n) (
     simp [graphFrame, toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂, Matrix.one_apply,
       e.injective.eq_iff]
 
-/-- The graph frame sends the real point `x` to `(conj (φ x), φ (A x))`, where `φ (x, y) = x + i y`.
+/-- The graph frame sends the real point {lean}`x` to
+$`(\operatorname{conj}(\varphi(x)), \varphi(A(x)))`, where $`\varphi (x, y) = x + i y`.
 -/
 theorem graphFrame_mulVec (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) (x : n ⊕ n → ℝ) :
     graphFrame A *ᵥ (fun k => (x k : ℂ)) =
@@ -133,10 +145,13 @@ theorem graphFrame_mulVec (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) (x : n ⊕ n → 
     simp only [add_mul, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
     ring
 
-/-- **The graph of the inverse.** If `B A = 1`, the graph of `B` is the image of the graph of `A`
-under the anti-symplectic involution `(u, v) ↦ (conj v, conj u)` of `ℂⁿ × ℂⁿ`, which exchanges the
-two factors: `graphFrame B * A` is the complex conjugate of `graphFrame A` with its two row blocks
-exchanged, since both send the real point `x` to `(conj (φ (A x)), φ x)`. -/
+/-- *The graph of the inverse.* If {lean}`B * A = 1`, the graph of {lean}`B` is the image of the
+graph of {lean}`A` under the anti-symplectic involution
+$`(u, v) \mapsto (\operatorname{conj}(v), \operatorname{conj}(u))` of
+$`\mathbb{C}^n \times \mathbb{C}^n`, which exchanges the two factors:
+{lean}`graphFrame B * A.map ((↑) : ℝ → ℂ)` is the complex conjugate of {lean}`graphFrame A` with its
+two row blocks exchanged, since both send the real point $`x` to
+$`(\operatorname{conj}(\varphi(A(x))), \varphi(x))`. -/
 theorem graphFrame_mul_map_ofReal_of_mul_eq_one {A B : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (h : B * A = 1) :
     graphFrame B * A.map ((↑) : ℝ → ℂ) = ((graphFrame A).map star).submatrix Sum.swap id := by
@@ -159,13 +174,13 @@ theorem graphFrame_mul_map_ofReal_of_mul_eq_one {A B : Matrix (n ⊕ n) (n ⊕ n
     graphFrame_mulVec]
   rcases i with i | i <;> simp
 
-/-- The complex `n × n` matrix `(A₁₂ - A₂₁) + i (A₁₁ + A₂₂)`, whose determinant is that of the
-graph frame and whose realification is `A J + J A`. -/
+/-- The complex $`n \times n` matrix $`(A_{12} - A_{21}) + i (A_{11} + A_{22})`, whose determinant
+is that of the graph frame and whose realification is $`A J + J A`. -/
 private noncomputable def graphCore (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) : Matrix n n ℂ :=
   (A.toBlocks₁₂ - A.toBlocks₂₁).map ((↑) : ℝ → ℂ) +
     Complex.I • (A.toBlocks₁₁ + A.toBlocks₂₂).map ((↑) : ℝ → ℂ)
 
-/-- The determinant of the graph frame is that of `(A₁₂ - A₂₁) + i (A₁₁ + A₂₂)`. -/
+/-- The determinant of the graph frame is that of $`(A_{12} - A_{21}) + i (A_{11} + A_{22})`. -/
 private theorem det_graphFrame_eq_det_graphCore (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (graphFrame A).det = (graphCore A).det := by
   rw [graphFrame, graphCore, det_fromBlocks_one₁₁]
@@ -176,14 +191,14 @@ private theorem det_graphFrame_eq_det_graphCore (A : Matrix (n ⊕ n) (n ⊕ n) 
     ofReal_add]
   linear_combination (A.toBlocks₂₁ i j : ℂ) * I_sq
 
-/-- The determinant of the graph frame is `det ((A₁₂ - A₂₁) + i (A₁₁ + A₂₂))`. -/
+/-- The determinant of the graph frame is $`\det ((A_{12} - A_{21}) + i (A_{11} + A_{22}))`. -/
 theorem det_graphFrame (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (graphFrame A).det =
       ((A.toBlocks₁₂ - A.toBlocks₂₁).map ((↑) : ℝ → ℂ) +
     Complex.I • (A.toBlocks₁₁ + A.toBlocks₂₂).map ((↑) : ℝ → ℂ)).det :=
   det_graphFrame_eq_det_graphCore A
 
-/-- The realification of `(A₁₂ - A₂₁) + i (A₁₁ + A₂₂)` is `A J + J A`. -/
+/-- The realification of $`(A_{12} - A_{21}) + i (A_{11} + A_{22})` is $`A J + J A`. -/
 private theorem realify_graphCore (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (graphCore A).realify = A * J n ℝ + J n ℝ * A := by
   ext (i | i) (j | j) <;>
@@ -191,7 +206,8 @@ private theorem realify_graphCore (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
       toBlocks₁₂, toBlocks₂₁, toBlocks₂₂] <;> ring
 
 omit [Fintype n] [DecidableEq n] in
-/-- On a realified complex matrix `U`, the matrix `(A₁₂ - A₂₁) + i (A₁₁ + A₂₂)` is `2 i U`. -/
+/-- On a realified complex matrix {lean}`U`, the matrix $`(A_{12} - A_{21}) + i (A_{11} + A_{22})`
+is $`2 i U`. -/
 private theorem graphCore_realify (U : Matrix n n ℂ) :
     graphCore U.realify = (2 * Complex.I) • U := by
   ext i j
@@ -199,9 +215,9 @@ private theorem graphCore_realify (U : Matrix n n ℂ) :
     simp [graphCore, toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂, realify_apply_inl_inl,
       realify_apply_inl_inr, realify_apply_inr_inl, realify_apply_inr_inr] <;> ring
 
-/-- The **Gram matrix of the graph frame**: for real vectors `x`, `y`,
-`⟪F x, F y⟫ = ⟪x, y⟫ + ⟪A x, A y⟫ + i (ω(x, y) - ω(A x, A y))` with `ω(x, y) = xᵀ J y`, that is,
-`Fᴴ F = (1 + Aᵀ A) + i (J - Aᵀ J A)`. -/
+/-- The *Gram matrix of the graph frame*: for real vectors $`x`, $`y`,
+$`\langle F x, F y \rangle = \langle x, y \rangle + \langle A x, A y \rangle + i (\omega(x, y) - \omega(A x, A y))`
+with $`\omega(x, y) = x^T J y`, that is, $`F^H F = (1 + A^T A) + i (J - A^T J A)`. -/
 theorem conjTranspose_graphFrame_mul_graphFrame (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (graphFrame A)ᴴ * graphFrame A =
       (1 + Aᵀ * A).map ((↑) : ℝ → ℂ) +
@@ -212,8 +228,9 @@ theorem conjTranspose_graphFrame_mul_graphFrame (A : Matrix (n ⊕ n) (n ⊕ n) 
     Finset.sum_neg_distrib, Ne.symm, *] <;>
   ring
 
-/-- **The graph of a symplectic matrix is Lagrangian**: the Gram matrix of its graph frame is real,
-so the columns of the frame are pairwise orthogonal for the symplectic form `Im ⟪·, ·⟫`. -/
+/-- *The graph of a symplectic matrix is Lagrangian*: the Gram matrix of its graph frame is real, so
+the columns of the frame are pairwise orthogonal for the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 theorem map_im_conjTranspose_graphFrame_mul_graphFrame {A : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hA : A ∈ symplecticGroup n ℝ) :
     ((graphFrame A)ᴴ * graphFrame A).map Complex.im = 0 := by
@@ -222,7 +239,8 @@ theorem map_im_conjTranspose_graphFrame_mul_graphFrame {A : Matrix (n ⊕ n) (n 
   simp
 
 omit [Fintype n] in
-/-- The graph frame of the realification of a complex matrix `W` is `[[1, -i], [W, i W]]`. -/
+/-- The graph frame of the realification of a complex matrix {lean}`W` is
+$`\begin{pmatrix} 1 & -i \\ W & i W \end{pmatrix}`. -/
 theorem graphFrame_realify (W : Matrix n n ℂ) :
     graphFrame W.realify = fromBlocks 1 (-(Complex.I • 1)) W (Complex.I • W) := by
   rw [graphFrame]
@@ -230,7 +248,7 @@ theorem graphFrame_realify (W : Matrix n n ℂ) :
     simp [toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂, realify_apply_inl_inl,
       realify_apply_inl_inr, realify_apply_inr_inl, realify_apply_inr_inr]
 
-/-- **The graph frame of a symplectic matrix is invertible.** -/
+/-- *The graph frame of a symplectic matrix is invertible.* -/
 theorem isUnit_det_graphFrame {A : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hA : A ∈ symplecticGroup n ℝ) :
     IsUnit (graphFrame A).det := by
   have h := SymplecticGroup.isUnit_det_mul_J_add_J_mul hA
@@ -251,15 +269,17 @@ theorem continuous_graphFrame : Continuous (graphFrame : Matrix (n ⊕ n) (n ⊕
 
 /-! ### The graph subspace -/
 
-/-- The **graph** of a real matrix `A` on `ℝ^{n ⊕ n}`, as a real subspace of
-`ℂ^{n ⊕ n} = ℂⁿ × ℂⁿ`: the image `Matrix.realImage` of the real points under the graph frame, that
-is, the set of `(conj (φ x), φ (A x))` (`Matrix.mem_graphSubspace_iff`). -/
+/-- The *graph* of a real matrix {lean}`A` on $`\mathbb{R}^{n \oplus n}`, as a real subspace of
+$`\mathbb{C}^{n \oplus n} = \mathbb{C}^n \times \mathbb{C}^n`: the image {name}`Matrix.realImage` of
+the real points under the graph frame, that is, the set of
+$`(\operatorname{conj}(\varphi(x)), \varphi(A(x)))` ({forward}`Matrix.mem_graphSubspace_iff`). -/
 noncomputable def graphSubspace (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     Submodule ℝ (EuclideanSpace ℂ (n ⊕ n)) :=
   (graphFrame A).realImage
 
-/-- A vector of `ℂⁿ × ℂⁿ = ℂ^{n ⊕ n}` lies on the graph of `A` exactly when it is
-`(conj (φ x), φ (A x))` for a real vector `x`, where `φ (x, y) = x + i y`. -/
+/-- A vector of $`\mathbb{C}^n \times \mathbb{C}^n = \mathbb{C}^{n \oplus n}` lies on the graph of
+{lean}`A` exactly when it is $`(\operatorname{conj}(\varphi(x)), \varphi(A(x)))` for a real vector
+$`x`, where $`\varphi (x, y) = x + i y`. -/
 theorem mem_graphSubspace_iff {A : Matrix (n ⊕ n) (n ⊕ n) ℝ} {w : EuclideanSpace ℂ (n ⊕ n)} :
     w ∈ graphSubspace A ↔ ∃ x : n ⊕ n → ℝ,
       WithLp.toLp 2 (Sum.elim (fun i => conj ((x (.inl i) : ℂ) + x (.inr i) * Complex.I))
@@ -267,7 +287,8 @@ theorem mem_graphSubspace_iff {A : Matrix (n ⊕ n) (n ⊕ n) ℝ} {w : Euclidea
   rw [graphSubspace, mem_realImage_iff_exists_mulVec]
   simp_rw [graphFrame_mulVec]
 
-/-- The graph frame of `A`, as a real-linear map on the real vectors: `x ↦ (conj (φ x), φ (A x))`.
+/-- The graph frame of {lean}`A`, as a real-linear map on the real vectors:
+$`x \mapsto (\operatorname{conj}(\varphi(x)), \varphi(A(x)))`.
 -/
 noncomputable def graphFrameLin (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (n ⊕ n → ℝ) →ₗ[ℝ] EuclideanSpace ℂ (n ⊕ n) where
@@ -283,14 +304,15 @@ noncomputable def graphFrameLin (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     ext k
     simp
 
-/-- The graph frame map applies the graph frame to `x` viewed as a complex vector. -/
+/-- The graph frame map applies the graph frame to {lean}`x` viewed as a complex vector. -/
 @[simp]
 theorem graphFrameLin_apply (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) (x : n ⊕ n → ℝ) :
     graphFrameLin A x = WithLp.toLp 2 (graphFrame A *ᵥ fun k ↦ (x k : ℂ)) :=
   (rfl)
 
-/-- Graph frames agree on real vectors `x` and `y` exactly when `x = y` and `A x = B y`: the first
-factor `conj (φ x)` recovers `x`, and the second is `φ (A x)`. -/
+/-- Graph frames agree on real vectors {lean}`x` and {lean}`y` exactly when $`x = y` and
+{lean}`A *ᵥ x = B *ᵥ y`: the first factor $`\operatorname{conj}(\varphi(x))` recovers {lean}`x`, and
+the second is $`\varphi(A(x))`. -/
 theorem graphFrame_mulVec_eq_iff (A B : Matrix (n ⊕ n) (n ⊕ n) ℝ) (x y : n ⊕ n → ℝ) :
     (graphFrame A *ᵥ fun k ↦ (x k : ℂ)) = (graphFrame B *ᵥ fun k ↦ (y k : ℂ)) ↔
       x = y ∧ A *ᵥ x = B *ᵥ y := by
@@ -304,13 +326,13 @@ theorem graphFrame_mulVec_eq_iff (A B : Matrix (n ⊕ n) (n ⊕ n) ℝ) (x y : n
   · rintro ⟨rfl, h⟩
     rw [h]
 
-/-- The graph frame of `A` is injective on real vectors. -/
+/-- The graph frame of {lean}`A` is injective on real vectors. -/
 theorem graphFrameLin_injective (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     Function.Injective (graphFrameLin A) := fun x y h ↦
   ((graphFrame_mulVec_eq_iff A A x y).1 (by simpa [graphFrameLin_apply] using h)).1
 
-/-- The graph of `A` meets the diagonal, the graph of `1`, in the image of the fixed vectors of
-`A`. -/
+/-- The graph of {lean}`A` meets the diagonal, the graph of $`1`, in the image of the fixed vectors
+of {lean}`A`. -/
 theorem realImage_graphFrame_inf_realImage_graphFrame_one (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (graphFrame A).realImage ⊓ (graphFrame 1).realImage =
       (Module.End.eigenspace (toLin' A) 1).map (graphFrameLin A) := by
@@ -346,7 +368,8 @@ theorem det_graphFrame_ne_zero (A : GLSymplectic n ℝ) :
     (graphFrame ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0 :=
   (isUnit_det_graphFrame (mem_iff_mem_symplecticGroup.1 A.property)).ne_zero
 
-/-- The graph frame of a symplectic matrix, as a complex-linear automorphism of `ℂ^{n ⊕ n}`. -/
+/-- The graph frame of a symplectic matrix, as a complex-linear automorphism of
+$`\mathbb{C}^{n \oplus n}`. -/
 noncomputable def graphFrameEquiv (A : GLSymplectic n ℝ) :
     EuclideanSpace ℂ (n ⊕ n) ≃L[ℂ] EuclideanSpace ℂ (n ⊕ n) :=
   (graphFrame (A : GL (n ⊕ n) ℝ)).toEuclideanCLE (det_graphFrame_ne_zero A)
@@ -376,21 +399,22 @@ theorem continuous_graphFrameEquiv :
 
 /-! ### The graph phase -/
 
-/-- The **graph phase** of a symplectic matrix `A`: the determinant phase `det F / conj (det F)` of
-its graph frame `F`, which is the Maslov phase of the graph of `A` relative to the real points. -/
+/-- The *graph phase* of a symplectic matrix {lean}`A`: the determinant phase
+$`\det F / \operatorname{conj}(\det F)` of its graph frame $`F`, which is the Maslov phase of the
+graph of {lean}`A` relative to the real points. -/
 noncomputable def graphPhase (A : GLSymplectic n ℝ) : Circle :=
   Circle.ofConjDivSelf (conj (graphFrame ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det)
     ((map_ne_zero _).2 (det_graphFrame_ne_zero A))
 
-/-- The graph phase is `det F / conj (det F)` for the graph frame `F`. -/
+/-- The graph phase is $`\det F / \operatorname{conj}(\det F)` for the graph frame $`F`. -/
 theorem coe_graphPhase (A : GLSymplectic n ℝ) :
     (graphPhase A : ℂ) =
       (graphFrame ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det /
         conj (graphFrame ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det := by
   simp [graphPhase]
 
-/-- **The graph phase is the Maslov phase of the graph** relative to the real points of
-`ℂ^{n ⊕ n}`. -/
+/-- *The graph phase is the Maslov phase of the graph* relative to the real points of
+$`\mathbb{C}^{n \oplus n}`. -/
 theorem coe_graphPhase_eq_maslovPhase (A : GLSymplectic n ℝ) :
     (graphPhase A : ℂ) = isMaximalTotallyReal_realSubspace.maslovPhase
       (isMaximalTotallyReal_graphSubspace (mem_iff_mem_symplecticGroup.1 A.property)) := by
@@ -407,8 +431,9 @@ theorem continuous_graphPhase : Continuous (graphPhase : GLSymplectic n ℝ → 
   refine (hd.div (continuous_conj.comp hd) fun A => ?_).congr fun A => (coe_graphPhase A).symm
   exact (map_ne_zero _).2 (det_graphFrame_ne_zero A)
 
-/-- On an orthogonal symplectic matrix, the realification of a unitary matrix `U`, the graph phase
-is `(-1)ⁿ (det U)² = (-1)ⁿ ρ²`: the graph frame has determinant `det (2 i U) = (2 i)ⁿ det U`. -/
+/-- On an orthogonal symplectic matrix, the realification of a unitary matrix {lean}`U`, the graph
+phase is $`(-1)^n (\det U)^2 = (-1)^n \rho^2`: the graph frame has determinant
+$`\det (2 i U) = (2 i)^n \det U`. -/
 theorem coe_graphPhase_inclusion (U : ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ))) :
     (graphPhase (Subgroup.inclusion inf_le_left U) : ℂ) =
       (-1) ^ Fintype.card n * (maslovPhase (Subgroup.inclusion inf_le_left U) : ℂ) ^ 2 := by
@@ -444,8 +469,9 @@ theorem coe_graphPhase_inclusion (U : ↥(GLSymplectic n ℝ ⊓ unitarySubgroup
 
 /-! ### The Maslov index of the graph loop -/
 
-/-- The **graph loop** of a loop `γ` of symplectic matrices: the loop `t ↦ Γ(γ t)` of graphs, as a
-loop of maximal totally real subspaces of `ℂⁿ × ℂⁿ = ℂ^{n ⊕ n}`, framed by the graph frames. -/
+/-- The *graph loop* of a loop {lean}`γ` of symplectic matrices: the loop
+$`t \mapsto \Gamma(\gamma t)` of graphs, as a loop of maximal totally real subspaces of
+$`\mathbb{C}^n \times \mathbb{C}^n = \mathbb{C}^{n \oplus n}`, framed by the graph frames. -/
 noncomputable def graphLoop {A : GLSymplectic n ℝ} (γ : Path A A) :
     TotallyRealLoop (EuclideanSpace ℂ (n ⊕ n)) where
   toFun t := graphSubspace (γ t : GL (n ⊕ n) ℝ)
@@ -453,15 +479,15 @@ noncomputable def graphLoop {A : GLSymplectic n ℝ} (γ : Path A A) :
     continuous_graphFrameEquiv.comp γ.continuous, fun t => graphSubspace_eq_map (γ t)⟩
   toFun_zero_eq_toFun_one := by simp
 
-/-- The graph loop at time `t` is the graph of `γ t`. -/
+/-- The graph loop at time {lean}`t` is the graph of {lean}`γ t`. -/
 @[simp]
 theorem graphLoop_apply {A : GLSymplectic n ℝ} (γ : Path A A) (t : I) :
     graphLoop γ t = graphSubspace (γ t : GL (n ⊕ n) ℝ) :=
   (rfl)
 
-/-- **The Maslov index of the graph loop is twice the Maslov index of the loop.** For a loop `γ`
-of symplectic matrices, the loop of graphs `t ↦ Γ(γ t)` in `ℂⁿ × ℂⁿ` has native Maslov index
-`2 μ(γ)`. -/
+/-- *The Maslov index of the graph loop is twice the Maslov index of the loop.* For a loop {lean}`γ`
+of symplectic matrices, the loop of graphs $`t \mapsto \Gamma(\gamma t)` in
+$`\mathbb{C}^n \times \mathbb{C}^n` has native Maslov index $`2 \mu(\gamma)`. -/
 theorem maslovIndex_graphLoop {A : GLSymplectic n ℝ} (γ : Path A A) :
     (graphLoop γ).maslovIndex = 2 * maslovIndex γ := by
   have hL₀ := isMaximalTotallyReal_realSubspace (n := n ⊕ n)

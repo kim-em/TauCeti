@@ -15,52 +15,59 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Ring.Units
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local sections of the Gram map
 
-Let `A` be an invertible Hermitian complex matrix of size `n`, for instance a Hermitian involution
-`J = diag(1, …, 1, -1, …, -1)`. The **Gram map** of `A` sends a square matrix `Y`, read as the
-tuple of its columns, to the Hermitian matrix `Yᴴ * A * Y` of the values of the form of `A` on
-those columns. It is constant on the orbits of the unitary group `Matrix.unitaryGroupOf A`
-acting on the left, and its value at `Y = 1` is `A`.
+Let $`A` be an invertible Hermitian complex matrix of size $`n`, for instance a Hermitian involution
+$`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`. The *Gram map* of $`A` sends a square
+matrix $`Y`, read as the tuple of its columns, to the Hermitian matrix $`Y^{\mathsf{H}} A Y` of the
+values of the form of $`A` on those columns. It is constant on the orbits of the unitary group
+$`U(A)` acting on the left, and its value at $`Y = 1` is $`A`.
 
-A **section of the Gram map over an open set `V` of Hermitian matrices**
-(`Matrix.IsGramSection A V σ`) is a measurable map `σ` from the Hermitian matrices to the square
-matrices which on `V` is differentiable, takes invertible values, and satisfies
-`(σ T)ᴴ * A * σ T = T`. Such a section, together with the action of `U(A)`, parametrises the
-bases whose Gram matrix lies in `V`; this is how the polar formula for the Gram map is set up.
+A *section of the Gram map over an open set $`V` of Hermitian matrices*
+({forward_lean}`Matrix.IsGramSection A V σ`) is a measurable map $`\sigma` from the Hermitian
+matrices to the square matrices which on $`V` is differentiable, takes invertible values,
+and satisfies $`\sigma(T)^{\mathsf{H}} A \sigma(T) = T`. Such a section, together with the action
+of $`U(A)`, parametrises the bases whose Gram matrix lies in $`V`; this is how the polar formula
+for the Gram map is set up.
 
-The main result, `Matrix.exists_isGramSection`, is that a section exists over a neighbourhood
-of `A`, with value `1` at `A`. On the matrices `1 + A⁻¹ X / 2`, `X` Hermitian, the Gram map is
-`X ↦ A + X + X A⁻¹ X / 4`, whose derivative at `X = 0` is the identity, so the inverse function
-theorem inverts it near `A`; outside a small open set the section is extended by `1`, which keeps
-it measurable.
+The main result, {forward}`Matrix.exists_isGramSection`, is that a section exists over a
+neighbourhood of $`A`, with value $`1` at $`A`. On the matrices $`1 + A^{-1} X / 2`, $`X` Hermitian,
+the Gram map is $`X \mapsto A + X + X A^{-1} X / 4`, whose derivative at $`X = 0` is the identity,
+so the inverse function theorem inverts it near $`A`; outside a small open set the section is
+extended by $`1`, which keeps it measurable.
 
 Derivatives are taken for the Frobenius norm on matrices, as in
-`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley`; the norm is only a scoped instance.
+{module -checked}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley`; the norm is only a scoped
+instance.
 
 ## Main definitions
 
-* `Matrix.IsGramSection A V σ`: `σ` is a measurable section of the Gram map of `A` over the open
-  set `V`, differentiable with invertible values there.
+* {forward_lean}`Matrix.IsGramSection A V σ`: $`\sigma` is a measurable section of the Gram map of
+  $`A` over the open set $`V`, differentiable with invertible values there.
 
 ## Main results
 
-* `Matrix.exists_isGramSection`: for an invertible Hermitian `A`, there is a section of the Gram
-  map of `A` over an open neighbourhood of `A`, with value `1` at `A`.
-* `Matrix.IsGramSection.conjTranspose_mul_mul_fderiv_add`: the derivative of a section in a
-  Hermitian direction `X` satisfies `(σ T)ᴴ A dσ(X) + dσ(X)ᴴ A σ T = X`.
+* {forward}`Matrix.exists_isGramSection`: for an invertible Hermitian $`A`, there is a section of
+  the Gram map of $`A` over an open neighbourhood of $`A`, with value $`1` at $`A`.
+* {forward}`Matrix.IsGramSection.conjTranspose_mul_mul_fderiv_add`: the derivative of a section in a
+  Hermitian direction $`X` satisfies
+  $`\sigma(T)^{\mathsf{H}} A \, d\sigma(X) + d\sigma(X)^{\mathsf{H}} A \, \sigma(T) = X`.
 
 ## Provenance
 
-`Matrix.IsGramSection` and `Matrix.exists_isGramSection` are adapted from `New.IsGramSection` and
-`New.exists_isGramSection` in `src/Lib/DiscreteSeries/Haar/GramPolar.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There the
-section is indexed by real coordinates of Hermitian matrices and `A` is a Hermitian involution;
-here it is indexed by the Hermitian submodule and `A` is any invertible Hermitian matrix. The
-underlying measure on tuples of vectors with prescribed Gram matrix goes back to C. L. Siegel,
-*Über die analytische Theorie der quadratischen Formen*, Ann. of Math. 36 (1935).
+{forward}`Matrix.IsGramSection` and {forward}`Matrix.exists_isGramSection` are adapted from the
+source's Gram-section structure and the source's existence lemma for Gram sections in
+[src/Lib/DiscreteSeries/Haar/GramPolar.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Haar/GramPolar.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There
+the section is indexed by real coordinates of Hermitian matrices and $`A` is a Hermitian involution;
+here it is indexed by the Hermitian submodule and $`A` is any invertible Hermitian matrix. The
+underlying measure on tuples of vectors with prescribed Gram matrix goes back to C. L. Siegel, _Über
+die analytische Theorie der quadratischen Formen_, Ann. of Math. 36 (1935).
 -/
 
 public section
@@ -76,21 +83,22 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 open scoped Matrix.Norms.Frobenius
 
-/-- `σ` is a **section of the Gram map** `Y ↦ Yᴴ * A * Y` over the set `V` of Hermitian
-matrices: `V` is open, `σ` is measurable, and on `V` it is differentiable, takes invertible
-values, and satisfies `(σ T)ᴴ * A * σ T = T`. Derivatives are for the Frobenius norm. -/
+/-- {lean}`σ` is a *section of the Gram map* {lean}`fun Y : Matrix n n ℂ => Yᴴ * A * Y` over the set
+{lean}`V` of Hermitian matrices: {lean}`V` is open, {lean}`σ` is measurable, and on {lean}`V` it is
+differentiable, takes invertible values, and satisfies $`\sigma(T)^{\mathsf{H}} A \sigma(T) = T`.
+Derivatives are for the Frobenius norm. -/
 structure IsGramSection (A : Matrix n n ℂ) (V : Set (selfAdjoint.submodule ℝ (Matrix n n ℂ)))
     (σ : selfAdjoint.submodule ℝ (Matrix n n ℂ) → Matrix n n ℂ) : Prop where
-  /-- The set `V` is open. -/
+  /-- The set {lean}`V` is open. -/
   isOpen : IsOpen V
   /-- The section is measurable on all Hermitian matrices. -/
   measurable : Measurable σ
-  /-- The section is differentiable on `V`. -/
+  /-- The section is differentiable on {lean}`V`. -/
   differentiableAt {T : selfAdjoint.submodule ℝ (Matrix n n ℂ)} : T ∈ V → DifferentiableAt ℝ σ T
-  /-- On `V`, the Gram matrix of `σ T` is `T`. -/
+  /-- On {lean}`V`, the Gram matrix of {lean}`σ T` is {lean}`T`. -/
   conjTranspose_mul_mul {T : selfAdjoint.submodule ℝ (Matrix n n ℂ)} :
     T ∈ V → (σ T)ᴴ * A * σ T = T
-  /-- On `V`, the values of the section are invertible. -/
+  /-- On {lean}`V`, the values of the section are invertible. -/
   isUnit {T : selfAdjoint.submodule ℝ (Matrix n n ℂ)} : T ∈ V → IsUnit (σ T)
 
 namespace IsGramSection
@@ -98,13 +106,15 @@ namespace IsGramSection
 variable {A : Matrix n n ℂ} {V S : Set (selfAdjoint.submodule ℝ (Matrix n n ℂ))}
   {σ : selfAdjoint.submodule ℝ (Matrix n n ℂ) → Matrix n n ℂ}
 
-/-- A section of the Gram map over `V` restricts to a section over every open subset of `V`. -/
+/-- A section of the Gram map over {lean}`V` restricts to a section over every open subset of
+{lean}`V`. -/
 theorem mono (hσ : IsGramSection A V σ) (hS : IsOpen S) (hSV : S ⊆ V) : IsGramSection A S σ :=
   ⟨hS, hσ.measurable, fun hT ↦ hσ.differentiableAt (hSV hT),
     fun hT ↦ hσ.conjTranspose_mul_mul (hSV hT), fun hT ↦ hσ.isUnit (hSV hT)⟩
 
-/-- The identity `(σ T)ᴴ * A * σ T = T` of a section, differentiated at `T ∈ V` in the
-direction `X`: the Hermitian matrix `X` is `(σ T)ᴴ A dσ(X) + dσ(X)ᴴ A σ T`. -/
+/-- The identity {lean}`(σ T)ᴴ * A * σ T = T` of a section, differentiated at $`T \in V` in the
+direction {lean}`X`: the Hermitian matrix {lean}`X` is
+$`\sigma(T)^{\mathsf{H}} A \, d\sigma(X) + d\sigma(X)^{\mathsf{H}} A \, \sigma(T)`. -/
 theorem conjTranspose_mul_mul_fderiv_add (hσ : IsGramSection A V σ)
     {T : selfAdjoint.submodule ℝ (Matrix n n ℂ)} (hT : T ∈ V)
     (X : selfAdjoint.submodule ℝ (Matrix n n ℂ)) :
@@ -130,13 +140,13 @@ section Existence
 
 variable {A : Matrix n n ℂ}
 
-/-- The slice `X ↦ 1 + A⁻¹ X / 2` of square matrices through `1`, on which the Gram map has
-derivative the identity at `X = 0`. -/
+/-- The slice $`X \mapsto 1 + A^{-1} X / 2` of square matrices through $`1`, on which the Gram map
+has derivative the identity at $`X = 0`. -/
 private def gramSlice (A : Matrix n n ℂ) (X : selfAdjoint.submodule ℝ (Matrix n n ℂ)) :
     Matrix n n ℂ :=
   1 + (2 : ℂ)⁻¹ • (A⁻¹ * (X : Matrix n n ℂ))
 
-/-- The derivative of the slice `gramSlice A`. -/
+/-- The derivative of the slice {lean}`gramSlice A`. -/
 private def gramSliceDeriv (A : Matrix n n ℂ) :
     selfAdjoint.submodule ℝ (Matrix n n ℂ) →L[ℝ] Matrix n n ℂ :=
   (((2 : ℂ)⁻¹ • A⁻¹ : Matrix n n ℂ) • (ContinuousLinearMap.id ℝ (Matrix n n ℂ))).comp
@@ -155,7 +165,8 @@ private theorem contDiff_gramSlice : ContDiff ℝ 1 (gramSlice A) := by
   rw [h]
   exact contDiff_const.add (gramSliceDeriv A).contDiff
 
-/-- The Gram map of `A` on the slice `gramSlice A`, projected to the Hermitian matrices. -/
+/-- The Gram map of {lean}`A` on the slice {lean}`gramSlice A`, projected to the Hermitian matrices.
+-/
 private def gramOnSlice (A : Matrix n n ℂ) (X : selfAdjoint.submodule ℝ (Matrix n n ℂ)) :
     selfAdjoint.submodule ℝ (Matrix n n ℂ) :=
   selfAdjointPart ℝ (star (gramSlice A X) * A * gramSlice A X)
@@ -176,7 +187,7 @@ private theorem contDiff_gramOnSlice : ContDiff ℝ 1 (gramOnSlice A) := by
       selfAdjointPartL ℝ (Matrix n n ℂ)).contDiff.comp
     ((h_star.mul contDiff_const).mul contDiff_gramSlice)
 
-/-- At `X = 0` the Gram map on the slice has derivative the identity. -/
+/-- At $`X = 0` the Gram map on the slice has derivative the identity. -/
 private theorem hasFDerivAt_gramOnSlice_zero (hA : A.IsHermitian) (hA' : IsUnit A) :
     HasFDerivAt (gramOnSlice A)
       ((ContinuousLinearEquiv.refl ℝ (selfAdjoint.submodule ℝ (Matrix n n ℂ)) :
@@ -211,9 +222,9 @@ private theorem hasFDerivAt_gramOnSlice_zero (hA : A.IsHermitian) (hA' : IsUnit 
     star (gramSliceDeriv A X) * A * gramSlice A 0) : Matrix n n ℂ) = X
   rw [hsum, X.property.coe_selfAdjointPart_apply ℝ]
 
-/-- **Local sections of the Gram map.** For an invertible Hermitian matrix `A`, there are an open
-set `V` of Hermitian matrices containing `A` and a section `σ` of the Gram map `Y ↦ Yᴴ * A * Y`
-over `V` with `σ A = 1`. -/
+/-- *Local sections of the Gram map.* For an invertible Hermitian matrix {lean}`A`, there are an
+open set $`V` of Hermitian matrices containing {lean}`A` and a section $`\sigma` of the Gram map
+{lean}`fun Y : Matrix n n ℂ => Yᴴ * A * Y` over $`V` with $`\sigma A = 1`. -/
 theorem exists_isGramSection (hA : A.IsHermitian) (hA' : IsUnit A) :
     ∃ (V : Set (selfAdjoint.submodule ℝ (Matrix n n ℂ)))
       (σ : selfAdjoint.submodule ℝ (Matrix n n ℂ) → Matrix n n ℂ),

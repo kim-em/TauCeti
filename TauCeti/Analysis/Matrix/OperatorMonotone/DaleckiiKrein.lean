@@ -18,48 +18,55 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.LinearAlgebra.HermiteInterpolation
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loewner matrices and the Daleckii–Krein formula
 
-The **Loewner matrix** of a real function `f` at points `x : n → ℝ` is the matrix of first divided
-differences `dslope f (x i) (x j)`: the difference quotient `(f (x j) - f (x i)) / (x j - x i)`
-off the diagonal and the derivative `deriv f (x i)` where the points coincide
-(`TauCeti.loewnerMatrix`). It is Hermitian, and it depends only on the values and the
-derivatives of `f` at the points.
+The *Loewner matrix* of a real function $`f` at points $`x : n \to \mathbb{R}` is the matrix of
+first divided differences $`\operatorname{dslope}(f, x(i), x(j))`: the difference quotient
+$`(f(x(j)) - f(x(i))) / (x(j) - x(i))` off the diagonal and the derivative
+$`\operatorname{deriv}(f, x(i))` where the points coincide ({forward}`TauCeti.loewnerMatrix`). It is
+Hermitian, and it depends only on the values and the derivatives of $`f` at the points.
 
-The **Daleckii–Krein formula** computes the derivative of a matrix function along a line. Let
-`A`, `H` be Hermitian, let `A = U diag(λ) Uᴴ` with `U = hA.eigenvectorUnitary` and
-`λ = hA.eigenvalues`, and let `f` be differentiable at every eigenvalue of `A`. Then
+The *Daleckii–Krein formula* computes the derivative of a matrix function along a line. Let $`A`,
+$`H` be Hermitian, let $`A = U \operatorname{diag}(\lambda) U^{\mathsf{H}}` with $`U` given by
+{name}`Matrix.IsHermitian.eigenvectorUnitary` applied to hA and $`\lambda` given by
+{name}`Matrix.IsHermitian.eigenvalues` applied to hA, and let $`f` be differentiable at every
+eigenvalue of $`A`. Then
 
-`d/dt cfc f (A + t • H) |_{t = 0} = U (L ⊙ (Uᴴ H U)) Uᴴ`,
+$`\frac{d}{dt} \operatorname{cfc}(f, A + t \cdot H) \big|_{t = 0} = U (L \odot (U^{\mathsf{H}} H U)) U^{\mathsf{H}}`,
 
-where `L` is the Loewner matrix of `f` at `λ` and `⊙` is the Hadamard product
-(`Matrix.IsHermitian.hasDerivAt_cfc_add_smul`). At a diagonal matrix `diag(x)` with arbitrary,
-not necessarily sorted, real points `x`, the derivative is `L ⊙ H` with `L` the Loewner matrix of
-`f` at `x` (`Matrix.IsHermitian.hasDerivAt_cfc_diagonal_add_smul`). This is the first-order input to
+where $`L` is the Loewner matrix of $`f` at $`\lambda` and $`\odot` is the Hadamard product
+({forward}`Matrix.IsHermitian.hasDerivAt_cfc_add_smul`). At a diagonal matrix
+$`\operatorname{diag}(x)` with arbitrary, not necessarily sorted, real points $`x`, the derivative
+is $`L \odot H` with $`L` the Loewner matrix of $`f` at $`x`
+({forward}`Matrix.IsHermitian.hasDerivAt_cfc_diagonal_add_smul`). This is the first-order input to
 Loewner's characterization of matrix monotone functions by positivity of their Loewner matrices.
 
 ## The argument
 
-For a polynomial `p`, the formula follows from the product rule: in the eigenbasis of `A`,
-multiplying by `X` multiplies the `(i, j)` entry of the derivative by `λ j` and adds
-`p (λ i) • (Uᴴ H U) i j`, which is the product rule `TauCeti.dslope_mul` for divided
-differences. For general `f`, Hermite interpolation gives a polynomial `p` with the same values
-and derivatives as `f` at the eigenvalues of `A`, so `f` and `p` have the same Loewner matrix,
-and `g = f - p` vanishes to first order at each eigenvalue. By Weyl's perturbation bound the
-eigenvalues of `A + t • H` move by `O(t)`, so `g` is `o(t)` at each of them, and since the
-entries of unitary matrices are bounded by `1`, `cfc g (A + t • H) = o(t)`. This only uses the
-differentiability of `f` at the eigenvalues of `A`, which is weaker than the usual hypothesis
-that `f` is `C¹` on an open interval containing the spectrum.
+For a polynomial $`p`, the formula follows from the product rule: in the eigenbasis of $`A`,
+multiplying by $`X` multiplies the $`(i, j)` entry of the derivative by $`\lambda(j)` and adds
+$`p(\lambda(i)) \cdot (U^{\mathsf{H}} H U)(i, j)`, which is the product rule
+{name}`TauCeti.dslope_mul` for divided differences. For general $`f`, Hermite interpolation gives a
+polynomial $`p` with the same values and derivatives as $`f` at the eigenvalues of $`A`, so $`f` and
+$`p` have the same Loewner matrix, and $`g = f - p` vanishes to first order at each eigenvalue. By
+Weyl's perturbation bound the eigenvalues of $`A + t \cdot H` move by $`O(t)`, so $`g` is $`o(t)` at
+each of them, and since the entries of unitary matrices are bounded by $`1`,
+$`\operatorname{cfc}(g, A + t \cdot H) = o(t)`. This only uses the differentiability of $`f` at the
+eigenvalues of $`A`, which is weaker than the usual hypothesis that $`f` is $`C^1` on an open
+interval containing the spectrum.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), Section V.3,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), Section V.3,
   Theorem V.3.3.
-* R. A. Horn, C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press (1991),
+* R. A. Horn, C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press (1991),
   Section 6.6, Theorem 6.6.30.
-* B. Simon, *Loewner's Theorem on Monotone Matrix Functions*, Grundlehren der mathematischen
+* B. Simon, _Loewner's Theorem on Monotone Matrix Functions_, Grundlehren der mathematischen
   Wissenschaften 354, Springer (2019), Chapter 5, Theorem 5.6.
 -/
 
@@ -74,9 +81,10 @@ namespace TauCeti
 
 variable {n 𝕜 : Type*} [RCLike 𝕜]
 
-/-- The **Loewner matrix** of `f : ℝ → ℝ` at the points `x : n → ℝ`: the matrix of first divided
-differences `dslope f (x i) (x j)`. Off the diagonal of coincidences this is the difference
-quotient `(f (x j) - f (x i)) / (x j - x i)`, and where `x i = x j` it is `deriv f (x i)`. -/
+/-- The *Loewner matrix* of $`f : \mathbb{R} \to \mathbb{R}` at the points $`x : n \to \mathbb{R}`:
+the matrix of first divided differences $`\operatorname{dslope}(f, x(i), x(j))`. Off the diagonal of
+coincidences this is the difference quotient $`(f(x(j)) - f(x(i))) / (x(j) - x(i))`, and where
+$`x(i) = x(j)` it is $`\operatorname{deriv}(f, x(i))`. -/
 def loewnerMatrix (f : ℝ → ℝ) (x : n → ℝ) : Matrix n n 𝕜 :=
   Matrix.of fun i j ↦ ((dslope f (x i) (x j) : ℝ) : 𝕜)
 
@@ -91,8 +99,8 @@ theorem isHermitian_loewnerMatrix (f : ℝ → ℝ) (x : n → ℝ) :
   ext i j
   simp [dslope_comm f (x i) (x j)]
 
-/-- The Loewner matrix of `f` at `x` depends only on the values and the derivatives of `f` at the
-points `x i`. -/
+/-- The Loewner matrix of {lean}`f` at {lean}`x` depends only on the values and the derivatives of
+{lean}`f` at the points $`x(i)`. -/
 theorem loewnerMatrix_congr {f g : ℝ → ℝ} {x : n → ℝ} (h : ∀ i, f (x i) = g (x i))
     (hd : ∀ i, deriv f (x i) = deriv g (x i)) :
     (loewnerMatrix f x : Matrix n n 𝕜) = loewnerMatrix g x := by
@@ -182,8 +190,8 @@ private theorem hasDerivAt_aeval_add_smul {A : Matrix n n 𝕜} (hA : A.IsHermit
   exact h.congr_of_eventuallyEq (Eventually.of_forall hconj)
 
 open scoped Matrix.Norms.Elementwise in
-/-- If `g` vanishes to first order at every eigenvalue of `A`, then `t ↦ cfc g (A + t • H)` has
-derivative zero at `0`. -/
+/-- If {lean}`g` vanishes to first order at every eigenvalue of {lean}`A`, then
+{lean}`fun t : ℝ ↦ cfc g (A + t • H)` has derivative zero at $`0`. -/
 private theorem hasDerivAt_cfc_add_smul_of_eq_zero {A H : Matrix n n 𝕜} (hA : A.IsHermitian)
     (hH : H.IsHermitian) {g : ℝ → ℝ} (hg0 : ∀ i, g (hA.eigenvalues i) = 0)
     (hg : ∀ i, HasDerivAt g 0 (hA.eigenvalues i)) :
@@ -224,8 +232,8 @@ private theorem hasDerivAt_cfc_add_smul_of_eq_zero {A H : Matrix n n 𝕜} (hA :
     IsLittleO.of_norm_left (by simpa using (ho k).norm_left)
   simpa [mul_right_comm] using hb.mul_isLittleO hs
 
-/-- Along `A + t • H`, the functional calculus of `f` has at `0` the derivative of any polynomial
-that agrees with `f` to first order at the eigenvalues of `A`. -/
+/-- Along $`A + t \cdot H`, the functional calculus of {lean}`f` has at $`0` the derivative of any
+polynomial that agrees with {lean}`f` to first order at the eigenvalues of {lean}`A`. -/
 private theorem hasDerivAt_cfc_add_smul_of_hasDerivAt_aeval {A H : Matrix n n 𝕜} {f : ℝ → ℝ}
     {p : ℝ[X]} {D : Matrix n n 𝕜} (hA : A.IsHermitian) (hH : H.IsHermitian)
     (hf : ∀ x ∈ spectrum ℝ A, DifferentiableAt ℝ f x)
@@ -254,10 +262,11 @@ private theorem hasDerivAt_cfc_add_smul_of_hasDerivAt_aeval {A H : Matrix n n �
   open scoped Matrix.Norms.Elementwise in
   exact ((hD.fun_add hrem).congr_deriv (add_zero _)).congr_of_eventuallyEq (.of_forall hsplit)
 
-/-- **The Daleckii–Krein formula.** Let `A` and `H` be Hermitian and let `f` be differentiable at
-every eigenvalue of `A`. Then `t ↦ cfc f (A + t • H)` is differentiable at `0`, with derivative
-`U (L ⊙ (Uᴴ H U)) Uᴴ`, where `U` is the eigenvector unitary of `A` and `L` is the Loewner matrix
-of `f` at the eigenvalues of `A`. -/
+/-- *The Daleckii–Krein formula.* Let {lean}`A` and {lean}`H` be Hermitian and let {lean}`f` be
+differentiable at every eigenvalue of {lean}`A`. Then {lean}`fun t : ℝ ↦ cfc f (A + t • H)` is
+differentiable at $`0`, with derivative $`U (L \odot (U^{\mathsf{H}} H U)) U^{\mathsf{H}}`, where
+$`U` is the eigenvector unitary of {lean}`A` and $`L` is the Loewner matrix of {lean}`f` at the
+eigenvalues of {lean}`A`. -/
 theorem _root_.Matrix.IsHermitian.hasDerivAt_cfc_add_smul {A H : Matrix n n 𝕜} {f : ℝ → ℝ}
     (hA : A.IsHermitian) (hH : H.IsHermitian) (hf : ∀ x ∈ spectrum ℝ A, DifferentiableAt ℝ f x) :
     HasDerivAt (fun t : ℝ ↦ cfc f (A + t • H))
@@ -273,11 +282,12 @@ theorem _root_.Matrix.IsHermitian.hasDerivAt_cfc_add_smul {A H : Matrix n n 𝕜
     fun i ↦ by rw [Polynomial.deriv, (hp i).2]]
   exact hasDerivAt_cfc_add_smul_of_hasDerivAt_aeval hA hH hf hp (hasDerivAt_aeval_add_smul hA H p)
 
-/-- **The Daleckii–Krein formula at a diagonal matrix.** Let `x : n → ℝ`, let `H` be Hermitian, and
-let `f` be differentiable at every `x i`. Then `t ↦ cfc f (diagonal x + t • H)` is differentiable
-at `0`, with derivative the Hadamard product `L ⊙ H` of the Loewner matrix `L` of `f` at `x`
-with `H`. Unlike `Matrix.IsHermitian.hasDerivAt_cfc_add_smul`, the points `x` are arbitrary rather
-than the sorted eigenvalues. -/
+/-- *The Daleckii–Krein formula at a diagonal matrix.* Let $`x : n \to \mathbb{R}`, let {lean}`H` be
+Hermitian, and let {lean}`f` be differentiable at every $`x(i)`. Then
+{lean}`fun t : ℝ ↦ cfc f (diagonal (RCLike.ofReal ∘ x) + t • H)` is differentiable at $`0`, with
+derivative the Hadamard product $`L \odot H` of the Loewner matrix $`L` of {lean}`f` at {lean}`x`
+with {lean}`H`. Unlike {name}`Matrix.IsHermitian.hasDerivAt_cfc_add_smul`, the points {lean}`x` are
+arbitrary rather than the sorted eigenvalues. -/
 theorem _root_.Matrix.IsHermitian.hasDerivAt_cfc_diagonal_add_smul {x : n → ℝ}
     {H : Matrix n n 𝕜} {f : ℝ → ℝ} (hH : H.IsHermitian) (hf : ∀ i, DifferentiableAt ℝ f (x i)) :
     HasDerivAt (fun t : ℝ ↦ cfc f (diagonal (RCLike.ofReal ∘ x) + t • H))

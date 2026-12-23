@@ -8,43 +8,51 @@ module
 public import TauCeti.Analysis.Matrix.Coherence
 public import TauCeti.Analysis.Matrix.RestrictedIsometry
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted isometry constants from coherence
 
-For a real matrix `A` with columns `a_j` and a set `S` of column indices, let `G = A_Sᵀ A_S` be
-the Gram matrix of the columns in `S`, with entries `G j k = ⟪a_j, a_k⟫`. The Gram deviation of
-`S` is the operator norm `‖G - 1‖` of the difference of `G` from the identity, and the restricted
-isometry constant `δₛ` is the largest Gram deviation over the sets `S` of at most `s` columns. The
-coherence is `μ = max_{j ≠ k} |⟪a_j, a_k⟫|`, and `μ₁` is the `ℓ¹`-coherence function.
+For a real matrix $`A` with columns $`a_j` and a set $`S` of column indices, let $`G = A_S^T A_S` be
+the Gram matrix of the columns in $`S`, with entries $`G_{jk} = \langle a_j, a_k \rangle`. The Gram
+deviation of $`S` is the operator norm $`\|G - 1\|` of the difference of $`G` from the identity, and
+the restricted isometry constant $`\delta_s` is the largest Gram deviation over the sets $`S` of at
+most $`s` columns. The coherence is $`\mu = \max_{j \ne k} |\langle a_j, a_k \rangle|`, and $`\mu_1`
+is the $`\mathcal{l}^1`-coherence function.
 
-For unit columns `G` has diagonal `1`, so `G - 1` is a symmetric matrix with zero diagonal and
-off-diagonal entries `⟪a_j, a_k⟫`, whose absolute row sums are at most `μ₁(|S| - 1)`; by the
-Schur test `‖G - 1‖ ≤ μ₁(|S| - 1)`, which gives `δₛ ≤ μ₁(s - 1)`, `δ₁ = 0` and `δ₂ ≤ μ`.
-Conversely, for every matrix and distinct `j, k ∈ S`, the inner product `⟪a_j, a_k⟫` is the
-off-diagonal entry `(G - 1) j k`, and an entry of a matrix is at most its operator norm in
-absolute value, so `|⟪a_j, a_k⟫| ≤ ‖G - 1‖`; taking `S = {j, k}` gives `μ ≤ δ₂`.
+For unit columns $`G` has diagonal $`1`, so $`G - 1` is a symmetric matrix with zero diagonal and
+off-diagonal entries $`\langle a_j, a_k \rangle`, whose absolute row sums are at most
+$`\mu_1(|S| - 1)`; by the Schur test $`\|G - 1\| \le \mu_1(|S| - 1)`, which gives
+$`\delta_s \le \mu_1(s - 1)`, $`\delta_1 = 0` and $`\delta_2 \le \mu`. Conversely, for every matrix
+and distinct $`j, k \in S`, the inner product $`\langle a_j, a_k \rangle` is the off-diagonal entry
+$`(G - 1)_{jk}`, and an entry of a matrix is at most its operator norm in absolute value, so
+$`|\langle a_j, a_k \rangle| \le \|G - 1\|`; taking $`S = \{j, k\}` gives $`\mu \le \delta_2`.
 
 ## Main results
 
-* `Matrix.norm_inner_designCol_le_restrictedGramDeviation`: `|⟪a_j, a_k⟫|` is at most the Gram
-  deviation of any set containing the distinct columns `j` and `k`.
-* `Matrix.coherence_le_restrictedIsometryConstant_two`: `μ ≤ δ₂`, for every matrix.
-* `Matrix.coherence_le_restrictedIsometryConstant`: `μ ≤ δₛ` for every `s ≥ 2`, for every matrix.
-* `Matrix.restrictedGramDeviation_le_coherenceFunction`: for unit columns, the Gram deviation of
-  `S` is at most `μ₁(|S| - 1)`.
-* `Matrix.restrictedIsometryConstant_le_coherenceFunction_sub_one`: for unit columns,
-  `δₛ ≤ μ₁(s - 1)`.
-* `Matrix.hasRIP_coherenceFunction`: for unit columns, `A` has the restricted isometry property
-  of order `s` with constant `μ₁(s - 1)`.
-* `Matrix.restrictedIsometryConstant_one`, `Matrix.restrictedIsometryConstant_two`: for unit
-  columns, `δ₁ = 0` and `δ₂ = μ`.
-* `Matrix.restrictedIsometryConstant_le_coherenceFunction`: the three statements together
+* {forward}`Matrix.norm_inner_designCol_le_restrictedGramDeviation`: $`|\langle a_j, a_k \rangle|`
+  is at most the Gram deviation of any set containing the distinct columns $`j` and $`k`.
+* {forward}`Matrix.coherence_le_restrictedIsometryConstant_two`: $`\mu \le \delta_2`, for every
+  matrix.
+* {forward}`Matrix.coherence_le_restrictedIsometryConstant`: $`\mu \le \delta_s` for every
+  $`s \ge 2`, for every matrix.
+* {forward}`Matrix.restrictedGramDeviation_le_coherenceFunction`: for unit columns, the Gram
+  deviation of $`S` is at most $`\mu_1(|S| - 1)`.
+* {forward}`Matrix.restrictedIsometryConstant_le_coherenceFunction_sub_one`: for unit columns,
+  $`\delta_s \le \mu_1(s - 1)`.
+* {forward}`Matrix.hasRIP_coherenceFunction`: for unit columns, $`A` has the restricted isometry
+  property of order $`s` with constant $`\mu_1(s - 1)`.
+* {forward}`Matrix.restrictedIsometryConstant_one`,
+  {forward}`Matrix.restrictedIsometryConstant_two`: for unit columns, $`\delta_1 = 0` and
+  $`\delta_2 = \mu`.
+* {forward}`Matrix.restrictedIsometryConstant_le_coherenceFunction`: the three statements together
   (Foucart–Rauhut, Theorem 5.3 and Proposition 6.2).
 
 ## References
 
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, Theorem 5.3, p. 112, and Proposition 6.2, p. 134.
 -/
 
@@ -58,9 +66,9 @@ namespace Matrix
 variable {m ι : Type*} [Fintype m] [Fintype ι] [DecidableEq ι]
 
 omit [Fintype ι] in
-/-- The `(j, k)` entry of `G - 1`, the difference of the Gram matrix `G = A_Sᵀ A_S` of the
-columns in `S` from the identity: the inner product `⟪a_j, a_k⟫` of the columns, minus `1` on the
-diagonal. -/
+/-- The $`(j, k)` entry of $`G - 1`, the difference of the Gram matrix $`G = A_S^T A_S` of the
+columns in {lean}`S` from the identity: the inner product $`\langle a_j, a_k \rangle` of the
+columns, minus $`1` on the diagonal. -/
 theorem transpose_submatrix_mul_submatrix_sub_one_apply (A : Matrix m ι ℝ) (S : Finset ι)
     (j k : S) :
     ((A.submatrix id (Subtype.val : S → ι))ᵀ * A.submatrix id (Subtype.val : S → ι) -
@@ -74,9 +82,9 @@ theorem transpose_submatrix_mul_submatrix_sub_one_apply (A : Matrix m ι ℝ) (S
     conjTranspose_eq_transpose_of_trivial]
 
 omit [Fintype ι] in
-/-- The inner product of two distinct columns in `S` is at most the Gram deviation `‖G - 1‖` of
-`S` in absolute value, for the Gram matrix `G = A_Sᵀ A_S`: it is the off-diagonal entry of
-`G - 1` at these columns. -/
+/-- The inner product of two distinct columns in {lean}`S` is at most the Gram deviation
+$`\|G - 1\|` of {lean}`S` in absolute value, for the Gram matrix $`G = A_S^T A_S`: it is the
+off-diagonal entry of $`G - 1` at these columns. -/
 theorem norm_inner_designCol_le_restrictedGramDeviation (A : Matrix m ι ℝ) {S : Finset ι}
     {j k : ι} (hj : j ∈ S) (hk : k ∈ S) (hjk : j ≠ k) :
     ‖⟪A.designCol j, A.designCol k⟫‖ ≤ A.restrictedGramDeviation S := by
@@ -87,9 +95,10 @@ theorem norm_inner_designCol_le_restrictedGramDeviation (A : Matrix m ι ℝ) {S
     one_apply_ne fun h ↦ hjk (congrArg Subtype.val h), sub_zero,
     ← coe_restrictedGramDeviation] at h
 
-/-- **The coherence is at most `δ₂`**: the inner product of two distinct columns `a_j`, `a_k` is
-an off-diagonal entry of `G - 1` for the Gram matrix `G` of the two columns, so it is at most the
-Gram deviation `‖G - 1‖ ≤ δ₂` in absolute value. No normalization of the columns is needed. -/
+/-- *The coherence is at most $`\delta_2`*: the inner product of two distinct columns $`a_j`, $`a_k`
+is an off-diagonal entry of $`G - 1` for the Gram matrix $`G` of the two columns, so it is at most
+the Gram deviation $`\|G - 1\| \le \delta_2` in absolute value. No normalization of the columns is
+needed. -/
 theorem coherence_le_restrictedIsometryConstant_two (A : Matrix m ι ℝ) :
     A.coherence ≤ A.restrictedIsometryConstant 2 := by
   refine (A.coherence_le_iff (A.restrictedIsometryConstant_nonneg 2)).2 fun j k hjk ↦ ?_
@@ -97,14 +106,15 @@ theorem coherence_le_restrictedIsometryConstant_two (A : Matrix m ι ℝ) :
     (mem_insert_of_mem (mem_singleton_self k)) hjk).trans ?_
   exact A.restrictedGramDeviation_le_restrictedIsometryConstant (card_le_two)
 
-/-- The coherence is at most the restricted isometry constant `δₛ` of every order `s ≥ 2`, since
-`μ ≤ δ₂` and `δₛ` is monotone in `s`. No normalization of the columns is needed. -/
+/-- The coherence is at most the restricted isometry constant $`\delta_s` of every order $`s \ge 2`,
+since $`\mu \le \delta_2` and $`\delta_s` is monotone in {lean}`s`. No normalization of the columns
+is needed. -/
 theorem coherence_le_restrictedIsometryConstant (A : Matrix m ι ℝ) {s : ℕ} (hs : 2 ≤ s) :
     A.coherence ≤ A.restrictedIsometryConstant s :=
   A.coherence_le_restrictedIsometryConstant_two.trans (A.restrictedIsometryConstant_mono hs)
 
-/-- If the columns of `A` indexed by `S` are unit vectors, their Gram deviation satisfies
-`‖A_Sᵀ A_S - 1‖ ≤ μ₁(|S| - 1)`. -/
+/-- If the columns of {lean}`A` indexed by {lean}`S` are unit vectors, their Gram deviation
+satisfies $`\|A_S^T A_S - 1\| \le \mu_1(|S| - 1)`. -/
 theorem restrictedGramDeviation_le_coherenceFunction {A : Matrix m ι ℝ} (S : Finset ι)
     (hcol : ∀ j ∈ S, ‖A.designCol j‖ = 1) :
     (A.restrictedGramDeviation S : ℝ) ≤ A.coherenceFunction (S.card - 1) := by
@@ -128,8 +138,8 @@ theorem restrictedGramDeviation_le_coherenceFunction {A : Matrix m ι ℝ} (S : 
   rw [coe_restrictedGramDeviation]
   exact hM_herm.l2_opNorm_le_of_row_sum_le (A.coherenceFunction_nonneg _) hrow
 
-/-- **Restricted isometry constants from the coherence function** (Foucart–Rauhut, Theorem 5.3):
-for unit columns, `δₛ ≤ μ₁(s - 1)`. -/
+/-- *Restricted isometry constants from the coherence function* (Foucart–Rauhut, Theorem 5.3):
+for unit columns, $`\delta_s \le \mu_1(s - 1)`. -/
 theorem restrictedIsometryConstant_le_coherenceFunction_sub_one {A : Matrix m ι ℝ}
     (hcol : ∀ j, ‖A.designCol j‖ = 1) (s : ℕ) :
     A.restrictedIsometryConstant s ≤ A.coherenceFunction (s - 1) :=
@@ -137,28 +147,29 @@ theorem restrictedIsometryConstant_le_coherenceFunction_sub_one {A : Matrix m ι
     (restrictedGramDeviation_le_coherenceFunction S fun j _ ↦ hcol j).trans
       (A.coherenceFunction_mono (Nat.sub_le_sub_right hS 1))
 
-/-- For unit columns, `A` has the restricted isometry property of order `s` with constant
-`μ₁(s - 1)`: `(1 - μ₁(s - 1)) ‖x‖² ≤ ‖A x‖² ≤ (1 + μ₁(s - 1)) ‖x‖²` for every `s`-sparse `x`
-(Foucart–Rauhut, Theorem 5.3). -/
+/-- For unit columns, {lean}`A` has the restricted isometry property of order {lean}`s` with
+constant $`\mu_1(s - 1)`: $`(1 - \mu_1(s - 1)) \|x\|^2 \le \|A x\|^2 \le (1 + \mu_1(s - 1)) \|x\|^2`
+for every {lean}`s`-sparse {lean}`x` (Foucart–Rauhut, Theorem 5.3). -/
 theorem hasRIP_coherenceFunction {A : Matrix m ι ℝ} (hcol : ∀ j, ‖A.designCol j‖ = 1) (s : ℕ) :
     A.HasRIP s (A.coherenceFunction (s - 1)) :=
   (A.hasRIP_restrictedIsometryConstant s).mono le_rfl
     (restrictedIsometryConstant_le_coherenceFunction_sub_one hcol s)
 
-/-- For unit columns, `δ₁ = 0`: a single unit column is an isometry. -/
+/-- For unit columns, $`\delta_1 = 0`: a single unit column is an isometry. -/
 theorem restrictedIsometryConstant_one {A : Matrix m ι ℝ} (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     A.restrictedIsometryConstant 1 = 0 :=
   le_antisymm ((restrictedIsometryConstant_le_coherenceFunction_sub_one hcol 1).trans_eq
     A.coherenceFunction_zero) (A.restrictedIsometryConstant_nonneg 1)
 
-/-- For unit columns, `δ₂ = μ` (Foucart–Rauhut, Proposition 6.2). -/
+/-- For unit columns, $`\delta_2 = \mu` (Foucart–Rauhut, Proposition 6.2). -/
 theorem restrictedIsometryConstant_two {A : Matrix m ι ℝ} (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     A.restrictedIsometryConstant 2 = A.coherence :=
   le_antisymm ((restrictedIsometryConstant_le_coherenceFunction_sub_one hcol 2).trans_eq
     A.coherenceFunction_one) A.coherence_le_restrictedIsometryConstant_two
 
-/-- **Restricted isometry constants from coherence** (Foucart–Rauhut, Theorem 5.3 and
-Proposition 6.2): for unit columns, `δ₁ = 0`, `δ₂ = μ` and `δₛ ≤ μ₁(s - 1)` for every `s`. -/
+/-- *Restricted isometry constants from coherence* (Foucart–Rauhut, Theorem 5.3 and Proposition
+6.2): for unit columns, $`\delta_1 = 0`, $`\delta_2 = \mu` and $`\delta_s \le \mu_1(s - 1)` for
+every $`s`. -/
 theorem restrictedIsometryConstant_le_coherenceFunction {A : Matrix m ι ℝ}
     (hcol : ∀ j, ‖A.designCol j‖ = 1) :
     A.restrictedIsometryConstant 1 = 0 ∧ A.restrictedIsometryConstant 2 = A.coherence ∧

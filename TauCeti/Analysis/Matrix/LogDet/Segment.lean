@@ -15,14 +15,17 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Analysis.Matrix.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-determinant along a positive definite segment
 
-`Matrix.log_det_sub_eq_integral_trace_of_posDef` integrates Jacobi's formula for the
-log-determinant along the segment joining two real positive definite matrices. For Hessians at
-two points, the integral supplies the coefficients in the Monge–Ampère difference equation.
-This is the matrix identity in Gilbarg–Trudinger (2001), (17.56), as formalized in
+{forward}`Matrix.log_det_sub_eq_integral_trace_of_posDef` integrates Jacobi's formula for the
+log-determinant along the segment joining two real positive definite matrices. For Hessians at two
+points, the integral supplies the coefficients in the Monge–Ampère difference equation. This is the
+matrix identity in Gilbarg–Trudinger (2001), (17.56), as formalized in
 [KLS](https://github.com/human-ai-mathematics/kls-lean/blob/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix/LogDet/Segment.lean).
 -/
 

@@ -12,52 +12,57 @@ import TauCeti.Algebra.Star.Projection.Conjugate
 import TauCeti.Analysis.CStarAlgebra.Projection.Orthogonal
 import TauCeti.Analysis.Matrix.EuclideanLin.Projection
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dilations of an isotropic subspace close to the identity in `U(J)`
+# Dilations of an isotropic subspace close to the identity in $`U(J)`
 
-Let `J` be a hermitian involution over `ℝ` or `ℂ` (any `RCLike` field) and `A` a matrix whose
-columns span a totally isotropic subspace for the form `⟨u, v⟩ = star u ⬝ᵥ J *ᵥ v`, that is
-`Aᴴ * J * A = 0`. For every `c ≥ 0` and every `x` in the unitary group
-`U(J) = Matrix.unitaryGroupOf J` (an orthogonal group `O(p, q)` over `ℝ`), this file constructs
-`y ∈ U(J)` with `‖y - 1‖ ≤ c` in the operator norm such that the conjugate `g = x * y * x⁻¹` is a
-dilation along the columns of `A`:
+Let $`J` be a hermitian involution over $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field)
+and $`A` a matrix whose columns span a totally isotropic subspace for the form
+$`\langle u, v\rangle = \operatorname{star}(u) \cdot (J v)`, that is $`A^{\mathsf{H}} J A = 0`. For
+every $`c \ge 0` and every $`x` in the unitary group $`U(J) =` {name}`Matrix.unitaryGroupOf` $`J`
+(an orthogonal group $`O(p, q)` over $`\mathbb{R}`), this file constructs $`y \in U(J)` with
+$`\|y - 1\| \le c` in the operator norm such that the conjugate $`g = x \cdot y \cdot x^{-1}` is a
+dilation along the columns of $`A`:
 
-* `g * A = (1 + c) • A`;
-* `g` preserves the form on the `J`-orthogonal of the columns: `⟨w, g v⟩ = ⟨w, v⟩` whenever
-  `Aᴴ * J *ᵥ v = 0` and `Aᴴ * J *ᵥ w = 0`.
+* $`g \cdot A = (1 + c) \cdot A`;
+* $`g` preserves the form on the $`J`-orthogonal of the columns:
+  $`\langle w, g v\rangle = \langle w, v\rangle` whenever $`A^{\mathsf{H}} J v = 0` and
+  $`A^{\mathsf{H}} J w = 0`.
 
-So, for every `c ≥ 0` and every `x`, the elements of `U(J)` that dilate the columns of `A` by
-`1 + c` and preserve the form on their `J`-orthogonal include a conjugate `x * y * x⁻¹` with
-`‖y - 1‖ ≤ c`; the factor `1 + c` does not depend on `x`. This is the hypothesis on dilations
-under which idempotent kernels kill the functions invariant under the unipotent radical
-(`TauCeti.rightRegularIntegral_apply_eq_zero`).
+So, for every $`c \ge 0` and every $`x`, the elements of $`U(J)` that dilate the columns of $`A` by
+$`1 + c` and preserve the form on their $`J`-orthogonal include a conjugate
+$`x \cdot y \cdot x^{-1}` with $`\|y - 1\| \le c`; the factor $`1 + c` does not depend on $`x`. This
+is the hypothesis on dilations under which idempotent kernels kill the functions invariant under the
+unipotent radical
+({name (scope := "TauCeti.MeasureTheory.Group.Convolution.IdempotentKernel.Vanishing")}`TauCeti.rightRegularIntegral_apply_eq_zero`).
 
-The element `y` is written down from the orthogonal projector `P` onto the column space of
-`B = x⁻¹ * A` (`Matrix.rangeProj`) and from `Q = J * P * J`, the orthogonal projector onto the
-image of that space under `J`:
+The element $`y` is written down from the orthogonal projector $`P` onto the column space of
+$`B = x^{-1} \cdot A` ({name}`Matrix.rangeProj`) and from $`Q = J \cdot P \cdot J`, the orthogonal
+projector onto the image of that space under $`J`:
 
-```text
-y = 1 + c • P - (c / (1 + c)) • Q.
-```
+$$`y = 1 + c \cdot P - (c / (1 + c)) \cdot Q.`
 
-As the column space of `B` is totally isotropic, `P * J * P = 0`, so `P` and `Q` are orthogonal
-projectors with `P * Q = Q * P = 0` (`IsStarProjection.conjugate`,
-`IsSelfAdjoint.isStarOrtho_conjugate`). Then `J * y = y' * J` with
-`y' = 1 - (c / (1 + c)) • P + c • Q` and `y * y' = 1`, so that `star y * J * y = J`. For the norm,
-`y - 1 = (c / (1 + c)) • (P - Q) + (c - c / (1 + c)) • P`, where `(P - Q)² = P + Q` is a projector,
-so `‖P - Q‖ ≤ 1` by the C⋆-identity (`IsStarProjection.norm_sub_le_one`).
+As the column space of $`B` is totally isotropic, $`P \cdot J \cdot P = 0`, so $`P` and $`Q` are
+orthogonal projectors with $`P \cdot Q = Q \cdot P = 0` ({name}`IsStarProjection.conjugate`,
+{name}`IsSelfAdjoint.isStarOrtho_conjugate`). Then $`J \cdot y = y' \cdot J` with
+$`y' = 1 - (c / (1 + c)) \cdot P + c \cdot Q` and $`y \cdot y' = 1`, so that
+$`\operatorname{star}(y) \cdot J \cdot y = J`. For the norm,
+$`y - 1 = (c / (1 + c)) \cdot (P - Q) + (c - c / (1 + c)) \cdot P`, where $`(P - Q)^2 = P + Q` is a
+projector, so $`\|P - Q\| \le 1` by the C⋆-identity ({name}`IsStarProjection.norm_sub_le_one`).
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.exists_norm_sub_one_le_and_conj_dilates`: the construction above.
+* {forward}`Matrix.unitaryGroupOf.exists_norm_sub_one_le_and_conj_dilates`: the construction above.
 
 ## Provenance
 
-The construction of `y` from the orthogonal projector onto the column space of `x⁻¹ * A` and from
-its image under conjugation by `J` is that of `New.DiscreteSeries.exists_conj_mem_dilationGroup`
-(file `src/Lib/DiscreteSeries/CuspKernel.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The construction of $`y` from the orthogonal projector onto the column space of $`x^{-1} \cdot A`
+and from its image under conjugation by $`J` is that of
+the source's lemma on conjugates in the dilation group (file src/Lib/DiscreteSeries/CuspKernel.lean)
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -71,12 +76,14 @@ variable {𝕜 n m : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
 variable {J : Matrix n n 𝕜}
 
-/-- The dilation `1 + c • P - (c / (1 + c)) • (J * P * J)` along the range of `P`. -/
+/-- The dilation $`1 + c \cdot P - (c / (1 + c)) \cdot (J \cdot P \cdot J)` along the range of
+{lean}`P`. -/
 private noncomputable def dilation (J P : Matrix n n 𝕜) (c : ℝ) : Matrix n n 𝕜 :=
   1 + (c : 𝕜) • P - ((c / (1 + c) : ℝ) : 𝕜) • (J * P * J)
 
-/-- The projector `Q = J * P * J` is a star projection orthogonal to `P`, when the range of the
-star projection `P` is totally isotropic for the hermitian involution `J`. -/
+/-- The projector $`Q = J \cdot P \cdot J` is a star projection orthogonal to {lean}`P`, when the
+range of the star projection {lean}`P` is totally isotropic for the hermitian involution {name}`J`.
+-/
 private theorem isStarProjection_mul_mul (hJ : J.IsHermitian) (hJJ : J * J = 1) {P : Matrix n n 𝕜}
     (hP : IsStarProjection P) (hPJP : P * J * P = 0) :
     IsStarProjection (J * P * J) ∧ P * (J * P * J) = 0 ∧ J * P * J * P = 0 := by
@@ -86,7 +93,7 @@ private theorem isStarProjection_mul_mul (hJ : J.IsHermitian) (hJJ : J * J = 1) 
   rw [hJs] at hQ hPQ
   exact ⟨hQ, hPQ.mul_eq_zero' hQ.isSelfAdjoint, hPQ.mul_eq_zero hQ.isSelfAdjoint⟩
 
-/-- The dilation preserves the form of `J`: `star y * J * y = J`. -/
+/-- The dilation preserves the form of {name}`J`: $`\operatorname{star}(y) \cdot J \cdot y = J`. -/
 private theorem star_dilation_mul_mul (hJ : J.IsHermitian) (hJJ : J * J = 1) {P : Matrix n n 𝕜}
     (hP : IsStarProjection P) (hPJP : P * J * P = 0) {c : ℝ} (hc : 0 ≤ c) :
     star (dilation J P c) * J * dilation J P c = J := by
@@ -117,7 +124,7 @@ private theorem star_dilation_mul_mul (hJ : J.IsHermitian) (hJJ : J * J = 1) {P 
     linear_combination (norm := module) (-1 : 𝕜) • (hc' • (P + Q))
   rw [hstar, Matrix.mul_assoc, hJy, ← Matrix.mul_assoc, hyy, Matrix.one_mul]
 
-/-- The dilation is within `c` of `1` in the operator norm. -/
+/-- The dilation is within {lean}`c` of $`1` in the operator norm. -/
 private theorem norm_dilation_sub_one_le (hJ : J.IsHermitian) (hJJ : J * J = 1)
     {P : Matrix n n 𝕜} (hP : IsStarProjection P) (hPJP : P * J * P = 0) {c : ℝ} (hc : 0 ≤ c) :
     ‖dilation J P c - 1‖ ≤ c := by
@@ -140,7 +147,8 @@ private theorem norm_dilation_sub_one_le (hJ : J.IsHermitian) (hJJ : J * J = 1)
           (mul_le_mul_of_nonneg_left hP.norm_le (by linarith))
     _ = c := by ring
 
-/-- The case `x = 1` of `Matrix.unitaryGroupOf.exists_norm_sub_one_le_and_conj_dilates`. -/
+/-- The case $`x = 1` of {forward}`Matrix.unitaryGroupOf.exists_norm_sub_one_le_and_conj_dilates`.
+-/
 private theorem exists_star_mul_mul_eq_and_norm_sub_one_le [Finite m] (hJ : J.IsHermitian)
     (hJJ : J * J = 1) {B : Matrix n m 𝕜} (hB : Bᴴ * J * B = 0) {c : ℝ} (hc : 0 ≤ c) :
     ∃ Y : Matrix n n 𝕜, star Y * J * Y = J ∧ ‖Y - 1‖ ≤ c ∧ Y * B = (1 + (c : 𝕜)) • B ∧
@@ -182,12 +190,14 @@ private theorem exists_star_mul_mul_eq_and_norm_sub_one_le [Finite m] (hJ : J.Is
 
 namespace unitaryGroupOf
 
-/-- **Dilations of an isotropic subspace, conjugated close to `1`.** Let `J` be a hermitian
-involution and `A` a matrix whose columns span a totally isotropic subspace for the form
-`⟨u, v⟩ = star u ⬝ᵥ J *ᵥ v`, that is `Aᴴ * J * A = 0`. For `c ≥ 0` and `x ∈ U(J)` there is
-`y ∈ U(J)` with `‖y - 1‖ ≤ c` in the operator norm such that `g = x * y * x⁻¹` dilates the columns
-of `A` by `1 + c`, `g * A = (1 + c) • A`, and preserves the form on their `J`-orthogonal:
-`⟨w, g v⟩ = ⟨w, v⟩` whenever `Aᴴ * J *ᵥ v = 0` and `Aᴴ * J *ᵥ w = 0`. -/
+/-- *Dilations of an isotropic subspace, conjugated close to $`1`.* Let {name}`J` be a hermitian
+involution and {lean}`A` a matrix whose columns span a totally isotropic subspace for the form
+$`\langle u, v\rangle = \operatorname{star}(u) \cdot (J v)`, that is {lean}`Aᴴ * J * A = 0`. For
+$`c \ge 0` and $`x \in U(J)` there is $`y \in U(J)` with $`\|y - 1\| \le c` in the operator norm
+such that $`g = x \cdot y \cdot x^{-1}` dilates the columns of {lean}`A` by $`1 + c`,
+$`g \cdot A = (1 + c) \cdot A`, and preserves the form on their {name}`J`-orthogonal:
+$`\langle w, g v\rangle = \langle w, v\rangle` whenever $`A^{\mathsf{H}} J v = 0` and
+$`A^{\mathsf{H}} J w = 0`. -/
 theorem exists_norm_sub_one_le_and_conj_dilates [Finite m] (hJ : J.IsHermitian) (hJJ : J * J = 1)
     {A : Matrix n m 𝕜} (hA : Aᴴ * J * A = 0) {c : ℝ} (hc : 0 ≤ c) (x : unitaryGroupOf J) :
     ∃ y : unitaryGroupOf J, ‖((y : GL n 𝕜) : Matrix n n 𝕜) - 1‖ ≤ c ∧

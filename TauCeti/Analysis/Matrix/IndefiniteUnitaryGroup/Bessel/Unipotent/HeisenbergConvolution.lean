@@ -10,49 +10,65 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Unipotent.Du
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Unipotent.Volume
 import TauCeti.MeasureTheory.Measure.Lebesgue.GaussianBall
 
+set_option doc.verso true
+
 /-!
-# The floor Heisenberg measures at `ℂ` convolve to the measure of the unipotent Bessel group
+# The floor Heisenberg measures at {lean}`ℂ` convolve to the measure of the unipotent Bessel group
 
-Let `G = Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)` for `T = TauCeti.middleGram 1`: the unitary
-group of the split form with basis `e_a`, `x_i`, `z`, `e*_a` and `h(z, z) = -1`. Let
-`U = TauCeti.besselU ϱ T` be its unipotent Bessel group, with the measure
-`μ_U = TauCeti.besselUVolume ϱ κ 1`, Lebesgue measure in the free entries of `U`. At the place `ℂ`
-the floor Heisenberg measures `η_l = TauCeti.HermitianPlace.floorHeisenbergMeasureAt` are Lebesgue
+Let $`G = \operatorname{unitaryGroupOf}(\operatorname{splitGram}(\varrho, T))` for
+$`T = \operatorname{middleGram}(1)` ({name}`Matrix.unitaryGroupOf`, {name}`TauCeti.splitGram`,
+{name}`TauCeti.middleGram`): the unitary group of the split form with basis $`e_a`, $`x_i`, $`z`,
+$`e^*_a` and $`h(z, z) = -1`. Let $`U = \operatorname{besselU}(\varrho, T)`
+({name}`TauCeti.besselU`) be its unipotent Bessel group, with the measure
+$`\mu_U = \operatorname{besselUVolume}(\varrho, \kappa, 1)` ({name}`TauCeti.besselUVolume`),
+Lebesgue measure in the free entries of $`U`. At the place {lean}`ℂ` the floor Heisenberg measures
+$`\eta_l` ({name}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt`) are Lebesgue
 measure on the Heisenberg groups of the floors, and their ascending convolution
-`η_0 ∗ₘ ⋯ ∗ₘ η_{ϱ-1}` is `μ_U`, carried to `G` by the inclusion
-(`TauCeti.ascConv_floorHeisenbergMeasureAt_eq_map_besselUVolume`).
+$`\eta_0 \ast_m \cdots \ast_m \eta_{\varrho-1}` is $`\mu_U`, carried to $`G` by the inclusion
+({forward}`TauCeti.ascConv_floorHeisenbergMeasureAt_eq_map_besselUVolume`).
 
-The convolution is supported on `U`
-(`TauCeti.HermitianPlace.ae_ascConv_floorHeisenbergMeasureAt_mem_unipotentBelow`) and invariant
-under right translation by `U`
-(`TauCeti.HermitianPlace.ascConv_floorHeisenbergMeasureAt_mconv_dirac`), so its pull-back to `U` is
-a scalar multiple of the unimodular Haar measure `μ_U`
-(`MeasureTheory.Measure.exists_eq_smul_of_isMulRightInvariant`). Evaluating both sides on
-`TauCeti.dualColumnGaussian` gives integral one against the convolution
-(`Matrix.IsHermitian.lintegral_dualColumnGaussian_ascConv`) and against `μ_U` (by inversion
-invariance of `μ_U` together with `TauCeti.dualColumnSq_inv` and
-`TauCeti.lintegral_dualColumnGaussian_inv_besselUVolume`), forcing the scalar to be `1`.
+The convolution is supported on $`U`
+({name}`TauCeti.HermitianPlace.ae_ascConv_floorHeisenbergMeasureAt_mem_unipotentBelow`) and
+invariant under right translation by $`U`
+({name}`TauCeti.HermitianPlace.ascConv_floorHeisenbergMeasureAt_mconv_dirac`), so its pull-back to
+$`U` is a scalar multiple of the unimodular Haar measure $`\mu_U`
+({name}`MeasureTheory.Measure.exists_eq_smul_of_isMulRightInvariant`). Evaluating both sides on
+{name}`TauCeti.dualColumnGaussian` gives integral one against the convolution
+({name}`Matrix.IsHermitian.lintegral_dualColumnGaussian_ascConv`) and against $`\mu_U` (by
+inversion invariance of $`\mu_U` together with {forward}`TauCeti.dualColumnSq_inv` and
+{forward}`TauCeti.lintegral_dualColumnGaussian_inv_besselUVolume`), forcing the scalar to be $`1`.
 
 ## Main results
 
-* `TauCeti.dualColumnSq_inv`: at `y⁻¹ = J y* J`, `dualColumnSq ϱ y⁻¹` is the sum of squares of the
-  free entries of `y`.
-* `TauCeti.lintegral_dualColumnGaussian_inv_besselUVolume`: `y ↦ dualColumnGaussian ϱ y.val⁻¹` has
-  integral one against `TauCeti.besselUVolume ϱ κ 1`.
-* `TauCeti.ascConv_floorHeisenbergMeasureAt_eq_map_besselUVolume`: the ascending convolution of the
-  floor Heisenberg measures at `ℂ` is `μ_U`.
+* {forward}`TauCeti.dualColumnSq_inv`: at $`y^{-1} = J y^* J`,
+  $`\operatorname{dualColumnSq}_\varrho(y^{-1})` is the sum of squares of the free entries of $`y`.
+* {forward}`TauCeti.lintegral_dualColumnGaussian_inv_besselUVolume`:
+  $`y \mapsto \operatorname{dualColumnGaussian}_\varrho(y^{-1})` has integral one against
+  $`\operatorname{besselUVolume}(\varrho, \kappa, 1)`.
+* {forward}`TauCeti.ascConv_floorHeisenbergMeasureAt_eq_map_besselUVolume`: the ascending
+  convolution of the floor Heisenberg measures at {lean}`ℂ` is $`\mu_U`.
 
 ## Provenance
 
-Adapted from [ShortProof], file `grh/src/New/Spanning/Frames/RealPlaceGauge.lean`, declarations
-`New.Floors.dualColumnGaussian_inv`, `New.Floors.lintegral_dualColumnGaussian_inv_besselHaar`, and
-`New.Floors.ascConv_heisenbergMeasure_eq_besselHaar`. There the measure of `U` is
-`New.Shape.besselHaar`; here it is `TauCeti.besselUVolume`.
+Adapted from \[ShortProof\], file
+[grh/src/New/Spanning/Frames/RealPlaceGauge.lean][RealPlaceGauge], declarations
+[New.Floors.dualColumnGaussian\_inv][RealPlaceGauge-197],
+[New.Floors.lintegral\_dualColumnGaussian\_inv\_besselHaar][RealPlaceGauge-214], and
+[New.Floors.ascConv\_heisenbergMeasure\_eq\_besselHaar][RealPlaceGauge-234]. There the measure
+of $`U` is [New.Shape.besselHaar][Basic-624]; here it is {name}`TauCeti.besselUVolume`.
 
 ## References
 
-* [ShortProof]: `lsernau/grh-lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* \[ShortProof\]: [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026
+  Anthropic, PBC).
+
+[RealPlaceGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean
+[RealPlaceGauge-197]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean#L197
+[RealPlaceGauge-214]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean#L214
+[RealPlaceGauge-234]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean#L234
+[Basic-624]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/Basic.lean#L624
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -64,9 +80,10 @@ namespace TauCeti
 
 variable {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **At `y⁻¹` the free entries of the columns `e*_b` are those of the rows `e_b` of `y`**: as
-`y⁻¹ = J y* J`, the entry of `y⁻¹` at `(i, e*_b)` is `± conj (y (e_b, i'))` for the index `i'`
-opposite to `i`, and the entry at `(e_b, e*_b)` is `conj (y (e_b, e*_b))`. -/
+/-- *At $`y^{-1}` the free entries of the columns $`e^*_b` are those of the rows $`e_b` of
+{lean}`y`*: as $`y^{-1} = J y^* J`, the entry of $`y^{-1}` at $`(i, e^*_b)` is
+$`\pm \operatorname{conj}(y(e_b, i'))` for the index $`i'` opposite to $`i`, and the entry at
+$`(e_b, e^*_b)` is $`\operatorname{conj}(y(e_b, e^*_b))`. -/
 theorem dualColumnSq_inv (y : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ)))) :
     dualColumnSq ϱ y⁻¹ = ∑ x, ‖(besselUFreeEntries y.val.val).1 x‖ ^ 2 +
       ∑ b, (besselUFreeEntries y.val.val).2 b ^ 2 := by
@@ -105,8 +122,10 @@ theorem dualColumnSq_inv (y : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ
   · refine sum_congr rfl fun b _ ↦ ?_
     rw [hdiag, neg_sq, besselUFreeEntries_snd_apply]
 
-/-- **The function `y ↦ dualColumnGaussian ϱ y⁻¹` has integral one against `μ_U`**: it is the
-standard Gaussian in the free entries of `y`, which `μ_U` carries to Lebesgue measure. -/
+/-- *The function
+{lean}`fun y : besselU ϱ (middleGram (κ := κ) (1 : ℂ)) => dualColumnGaussian ϱ y.val⁻¹` has integral
+one against $`\mu_U`*: it is the standard Gaussian in the free entries of $`y`, which $`\mu_U`
+carries to Lebesgue measure. -/
 theorem lintegral_dualColumnGaussian_inv_besselUVolume :
     ∫⁻ y : besselU ϱ (middleGram (κ := κ) (1 : ℂ)), dualColumnGaussian ϱ y.val⁻¹
       ∂besselUVolume ϱ κ 1 = 1 := by
@@ -126,9 +145,10 @@ theorem lintegral_dualColumnGaussian_inv_besselUVolume :
   refine lintegral_congr fun y ↦ ?_
   rw [dualColumnGaussian_def, dualColumnSq_inv, besselUFreeEntriesMeasurableEquiv_apply]
 
-/-- **The ascending convolution of the floor Heisenberg measures at `ℂ` is the measure of the
-unipotent Bessel group**: `η_0 ∗ₘ ⋯ ∗ₘ η_{ϱ-1}` is `TauCeti.besselUVolume ϱ κ 1`, Lebesgue measure
-in the free entries of `U`, carried to `G` by the inclusion. -/
+/-- *The ascending convolution of the floor Heisenberg measures at $`\mathbb{C}` is the measure of
+the unipotent Bessel group*: $`\eta_0 \ast_m \cdots \ast_m \eta_{\varrho-1}` is
+{lean}`TauCeti.besselUVolume ϱ κ 1`, Lebesgue measure in the free entries of $`U`, carried to $`G`
+by the inclusion. -/
 theorem ascConv_floorHeisenbergMeasureAt_eq_map_besselUVolume :
     ascConv (HermitianPlace.complex.floorHeisenbergMeasureAt ϱ
         (isHermitian_middleGram (κ := κ) (star_one ℂ))) ϱ =

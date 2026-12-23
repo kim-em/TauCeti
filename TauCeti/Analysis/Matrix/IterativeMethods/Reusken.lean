@@ -8,25 +8,30 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.Analysis.Normed.Algebra.Reusken
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reusken's smoothing bound for matrix iterations
 
-For an invertible matrix `W` and a matrix `A`, the damped iteration `x ↦ x - W⁻¹ (A x - b)` has
-iteration matrix `I - W⁻¹ A`. In the spectral norm, if `‖I - 2 W⁻¹ A‖ ≤ 1` and `‖W‖ ≤ C ‖A‖`, then
-`‖A (I - W⁻¹ A) ^ ν‖ ≤ C √(2 / (π ν)) ‖A‖` for `ν ≥ 1` (`TauCeti.norm_mul_smoother_pow_le_reusken`).
-This is the smoothing property, with smoothing function `ν ↦ C √(2 / (π ν))`, of smoothers that
-need not be symmetric, such as damped Jacobi or Gauss–Seidel iterations.
+For an invertible matrix $`W` and a matrix $`A`, the damped iteration
+$`x \mapsto x - W^{-1} (A x - b)` has iteration matrix $`I - W^{-1} A`. In the spectral norm, if
+$`\|I - 2 W^{-1} A\| \le 1` and $`\|W\| \le C \|A\|`, then
+$`\|A (I - W^{-1} A)^{\nu}\| \le C \sqrt{2 / (\pi \nu)} \|A\|` for $`\nu \ge 1`
+({forward}`TauCeti.norm_mul_smoother_pow_le_reusken`). This is the smoothing property, with
+smoothing function $`\nu \mapsto C \sqrt{2 / (\pi \nu)}`, of smoothers that need not be symmetric,
+such as damped Jacobi or Gauss–Seidel iterations.
 
 The bound follows from Reusken's lemma
-`TauCeti.norm_mul_one_sub_pow_le_of_norm_one_sub_two_mul_le` applied to `X = W⁻¹ A`, since
-`A (I - W⁻¹ A) ^ ν = W (X (I - X) ^ ν)`.
+{name}`TauCeti.norm_mul_one_sub_pow_le_of_norm_one_sub_two_mul_le` applied to $`X = W^{-1} A`, since
+$`A (I - W^{-1} A)^{\nu} = W (X (I - X)^{\nu})`.
 
 ## References
 
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed., Springer,
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed., Springer,
   2016, Theorem 11.30, stated there for any operator norm.
-* A. Reusken, *A new lemma in multigrid convergence theory*, Report RANA 91-07, Eindhoven
+* A. Reusken, _A new lemma in multigrid convergence theory_, Report RANA 91-07, Eindhoven
   University of Technology, 1991.
 -/
 
@@ -39,9 +44,9 @@ namespace TauCeti
 
 variable {m 𝕜 : Type*} [Fintype m] [DecidableEq m] [RCLike 𝕜]
 
-/-- **Reusken's smoothing bound** in the spectral norm: if `W` is invertible,
-`‖I - 2 W⁻¹ A‖ ≤ 1` and `‖W‖ ≤ C ‖A‖`, then `‖A (I - W⁻¹ A) ^ ν‖ ≤ C √(2 / (π ν)) ‖A‖` for every
-`ν ≥ 1`. -/
+/-- *Reusken's smoothing bound* in the spectral norm: if {lean}`W` is invertible,
+$`\|I - 2 W^{-1} A\| \le 1` and $`\|W\| \le C \|A\|`, then
+$`\|A (I - W^{-1} A)^{\nu}\| \le C \sqrt{2 / (\pi \nu)} \|A\|` for every $`\nu \ge 1`. -/
 theorem norm_mul_smoother_pow_le_reusken {A W : Matrix m m 𝕜} {C : ℝ} (hW : IsUnit W)
     (h1 : ‖1 - (2 : 𝕜) • (W⁻¹ * A)‖ ≤ 1) (h2 : ‖W‖ ≤ C * ‖A‖) {ν : ℕ} (hν : 1 ≤ ν) :
     ‖A * (1 - W⁻¹ * A) ^ ν‖ ≤ C * √(2 / (π * ν)) * ‖A‖ := by

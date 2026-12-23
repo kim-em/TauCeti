@@ -7,45 +7,52 @@ module
 
 public import TauCeti.Analysis.Matrix.EckartYoung
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted proper orthogonal decomposition
 
-For a snapshot matrix `S` with `nₛ` columns `uᵢ ∈ ℝ^{N_h}`, a weight `X` and a basis matrix `W`
-with `N` columns, `Matrix.podError X S W` is the weighted residual trace `trace(Dᵀ X D)` with
-`D = S − W Wᵀ X S`. For positive definite `X` it is the sum `∑ᵢ ‖uᵢ − W Wᵀ X uᵢ‖²_X` of squared
-`X`-norms, and for `X`-orthonormal `W` (`Wᵀ X W = 1`) the matrix `W Wᵀ X` is the `X`-orthogonal
-projection onto the column space of `W`, so that `podError X S W` is the snapshot projection
-error. For `X = Rᵀ R` with `R` invertible and `N ≤ N_h`, the least error over `X`-orthonormal `W`
-is the squared singular-value tail `∑_{i ≥ N} σᵢ(R S)²`. For `R` invertible and `N ≤ rank S` it
-is attained by the POD basis `Matrix.podBasis R S`, which applies `R⁻¹` to the first `N` left
-singular vectors of `R S`.
+For a snapshot matrix $`S` with $`n_s` columns $`u_i \in \mathbb{R}^{N_h}`, a weight $`X` and a
+basis matrix $`W` with $`N` columns, {forward_lean}`Matrix.podError X S W` is the weighted residual
+trace $`\operatorname{trace}(D^T(X, D))` with $`D = S - W W^T X S`. For positive definite $`X` it is
+the sum $`\sum_i \|u_i - W W^T X u_i\|_X^2` of squared $`X`-norms, and for $`X`-orthonormal $`W`
+($`W^T X W = 1`) the matrix $`W W^T X` is the $`X`-orthogonal projection onto the column space of
+$`W`, so that {forward_lean (ns := Matrix)}`podError X S W` is the snapshot projection error. For
+$`X = R^T R` with $`R` invertible and $`N \le N_h`, the least error over $`X`-orthonormal $`W` is
+the squared singular-value tail $`\sum_{i \ge N} \sigma_i(R S)^2`. For $`R` invertible and
+$`N \le \operatorname{rank} S` it is attained by the POD basis {forward_lean}`Matrix.podBasis R S`,
+which applies $`R^{-1}` to the first $`N` left singular vectors of $`R S`.
 
 ## Main results
 
-* `Matrix.podError`, `Matrix.podBasis`: the weighted residual trace and the POD basis, with
-  `Matrix.podError_def` and `Matrix.podBasis_apply`.
-* `Matrix.podError_transpose_mul_self_eq`: `podError (Rᵀ R) S W = ‖R S − (R W)(R W)ᵀ (R S)‖_F²`,
-  for any (also rectangular) `R`.
-* `Matrix.tailSq_le_podError`: the lower bound `∑_{i ≥ N} σᵢ(R S)² ≤ podError (Rᵀ R) S W`, for
-  every `R` and every `W`.
-* `Matrix.isLeast_podError`: **weighted POD**, for `R` invertible and `N ≤ N_h` the least error
-  over `X`-orthonormal `W` is `Matrix.tailSq (R * S) N`.
-* `Matrix.podBasis_spec`: for `R` invertible and `N ≤ rank S`, the POD basis is `X`-orthonormal
-  and attains the least error.
+* {forward}`Matrix.podError`, {forward}`Matrix.podBasis`: the weighted residual trace and the POD
+  basis, with {forward}`Matrix.podError_def` and {forward}`Matrix.podBasis_apply`.
+* {forward}`Matrix.podError_transpose_mul_self_eq`:
+  $`\operatorname{podError}(R^T R, S, W) = \|R S - (R W)(R W)^T (R S)\|_F^2`, for any (also
+  rectangular) $`R`.
+* {forward}`Matrix.tailSq_le_podError`: the lower bound
+  $`\sum_{i \ge N} \sigma_i(R S)^2 \le \operatorname{podError}(R^T R, S, W)`, for every $`R` and
+  every $`W`.
+* {forward}`Matrix.isLeast_podError`: *weighted POD*, for $`R` invertible and $`N \le N_h` the least
+  error over $`X`-orthonormal $`W` is {name}`Matrix.tailSq` of $`R S` and $`N`.
+* {forward}`Matrix.podBasis_spec`: for $`R` invertible and $`N \le \operatorname{rank} S`, the POD
+  basis is $`X`-orthonormal and attains the least error.
 
 ## Implementation notes
 
-Since `R (S − W Wᵀ X S) = R S − (R W)(R W)ᵀ (R S)`, the error is a squared Frobenius distance
-from `R S` to a matrix of rank at most `N`, so Eckart–Young–Mirsky
-(`Matrix.isLeast_rankApproximation_frobenius_sq`) gives the lower bound, for every `W`. For the
-attainment, a matrix `Q` with `N` orthonormal columns adapted to the left singular vectors of
-`R S` has `Q Qᵀ (R S) = truncSVD (R S) N` (`Matrix.exists_columns_leftSingularVector`), and
-`W = R⁻¹ Q` is `X`-orthonormal with `R W = Q`. Below the rank of `S` the POD basis is this `W`.
+Since $`R (S - W W^T X S) = R S - (R W)(R W)^T (R S)`, the error is a squared Frobenius distance
+from $`R S` to a matrix of rank at most $`N`, so Eckart–Young–Mirsky
+({name}`Matrix.isLeast_rankApproximation_frobenius_sq`) gives the lower bound, for every $`W`. For
+the attainment, a matrix $`Q` with $`N` orthonormal columns adapted to the left singular vectors of
+$`R S` has $`Q(Q^T, R(S)) = \operatorname{truncSVD}(R(S), N)`
+({name}`Matrix.exists_columns_leftSingularVector`), and $`W = R^{-1} Q` is $`X`-orthonormal with
+$`R W = Q`. Below the rank of $`S` the POD basis is this $`W`.
 
-The unweighted statement and its proof through Eckart–Young–Mirsky follow
-`NASC/ModelReduction/ReducedModels.lean` of B. Braams, `lean-NASC`
-(<https://github.com/bjbraams/lean-NASC>).
+The unweighted statement and its proof through Eckart–Young–Mirsky follow the file
+NASC/ModelReduction/ReducedModels.lean of B. Braams,
+[lean-NASC](https://github.com/bjbraams/lean-NASC) ({url}`https://github.com/bjbraams/lean-NASC`).
 
 ## References
 
@@ -64,29 +71,31 @@ namespace Matrix
 
 variable {Nh ns N : ℕ}
 
-/-- The weighted residual trace `trace(Dᵀ X D)`, `D = S − W Wᵀ X S`, of a basis matrix `W` for the
-snapshot matrix `S` and the weight `X`. For positive definite `X` and `X`-orthonormal `W` it is
-the snapshot projection error `∑ᵢ ‖uᵢ − W Wᵀ X uᵢ‖²_X` over the columns `uᵢ` of `S`. -/
+/-- The weighted residual trace {tactic}`trace(Dᵀ X D)`, $`D = S - W W^T X S`, of a basis matrix
+{lean}`W` for the snapshot matrix {lean}`S` and the weight {lean}`X`. For positive definite
+{lean}`X` and {lean}`X`-orthonormal {lean}`W` it is the snapshot projection error
+$`\sum_i \|u_i - W W^T X u_i\|_X^2` over the columns $`u_i` of {lean}`S`. -/
 def podError (X : Matrix (Fin Nh) (Fin Nh) ℝ) (S : Matrix (Fin Nh) (Fin ns) ℝ)
     (W : Matrix (Fin Nh) (Fin N) ℝ) : ℝ :=
   ((S - W * Wᵀ * X * S)ᵀ * X * (S - W * Wᵀ * X * S)).trace
 
-/-- Unfolds `podError` to its trace formula, for any weight `X` and basis matrix `W`. -/
+/-- Unfolds {name}`podError` to its trace formula, for any weight {lean}`X` and basis matrix
+{lean}`W`. -/
 theorem podError_def (X : Matrix (Fin Nh) (Fin Nh) ℝ) (S : Matrix (Fin Nh) (Fin ns) ℝ)
     (W : Matrix (Fin Nh) (Fin N) ℝ) :
     podError X S W = ((S - W * Wᵀ * X * S)ᵀ * X * (S - W * Wᵀ * X * S)).trace :=
   (rfl)
 
-/-- The POD basis `R⁻¹ [ζ₀ | ⋯ | ζ_{N−1}]`, from the left singular vectors `ζᵢ` of `R S` (zero
-at the indices with zero singular value). For `R` invertible and `N ≤ rank S` it attains the
-least weighted error (`Matrix.podBasis_spec`). -/
+/-- The POD basis $`R^{-1} [\zeta_0 | \cdots | \zeta_{N-1}]`, from the left singular vectors
+$`\zeta_i` of $`R S` (zero at the indices with zero singular value). For {lean}`R` invertible and
+{lean}`N ≤ rank S` it attains the least weighted error ({forward}`Matrix.podBasis_spec`). -/
 def podBasis (R : Matrix (Fin Nh) (Fin Nh) ℝ) (S : Matrix (Fin Nh) (Fin ns) ℝ) (hN : N ≤ ns) :
     Matrix (Fin Nh) (Fin N) ℝ :=
   Matrix.of fun a i ↦ (R⁻¹ *ᵥ (fun b ↦ (toEuclideanLin (R * S)).leftSingularVector
     ((Fin.castLE hN i).cast (finrank_euclideanSpace_fin (𝕜 := ℝ)).symm) b)) a
 
-/-- The `i`-th column of the POD basis is `R⁻¹` applied to the `i`-th left singular vector
-of `R S`. -/
+/-- The {lean}`i`-th column of the POD basis is $`R^{-1}` applied to the {lean}`i`-th left singular
+vector of $`R S`. -/
 theorem podBasis_apply (R : Matrix (Fin Nh) (Fin Nh) ℝ) (S : Matrix (Fin Nh) (Fin ns) ℝ)
     (hN : N ≤ ns) (a : Fin Nh) (i : Fin N) :
     podBasis R S hN a i = (R⁻¹ *ᵥ (fun b ↦ (toEuclideanLin (R * S)).leftSingularVector
@@ -94,8 +103,9 @@ theorem podBasis_apply (R : Matrix (Fin Nh) (Fin Nh) ℝ) (S : Matrix (Fin Nh) (
   (rfl)
 
 open scoped Matrix.Norms.Frobenius in
-/-- The weighted residual trace for the weight `Rᵀ R` is a squared Frobenius distance:
-`podError (Rᵀ R) S W = ‖R S − (R W)(R W)ᵀ (R S)‖_F²`, for any (also rectangular) `R`. -/
+/-- The weighted residual trace for the weight $`R^T R` is a squared Frobenius distance:
+$`\operatorname{podError}(R^T R, S, W) = \|R S - (R W)(R W)^T (R S)\|_F^2`, for any (also
+rectangular) {lean}`R`. -/
 theorem podError_transpose_mul_self_eq {p : ℕ} (R : Matrix (Fin p) (Fin Nh) ℝ)
     (S : Matrix (Fin Nh) (Fin ns) ℝ) (W : Matrix (Fin Nh) (Fin N) ℝ) :
     podError (Rᵀ * R) S W = ‖R * S - (R * W) * (R * W)ᵀ * (R * S)‖ ^ 2 := by
@@ -107,9 +117,9 @@ theorem podError_transpose_mul_self_eq {p : ℕ} (R : Matrix (Fin p) (Fin Nh) �
   rw [podError, ← hD, h, transpose_mul]
   simp only [Matrix.mul_assoc]
 
-/-- The lower bound of weighted POD holds for every factor `R` and every basis matrix `W`,
-orthonormal or not: the weighted residual trace for the weight `Rᵀ R` is at least the squared
-singular-value tail of `R S` from index `N`. -/
+/-- The lower bound of weighted POD holds for every factor {lean}`R` and every basis matrix
+{lean}`W`, orthonormal or not: the weighted residual trace for the weight $`R^T R` is at least the
+squared singular-value tail of $`R S` from index {lean}`N`. -/
 theorem tailSq_le_podError {p : ℕ} (S : Matrix (Fin Nh) (Fin ns) ℝ)
     (R : Matrix (Fin p) (Fin Nh) ℝ) (W : Matrix (Fin Nh) (Fin N) ℝ) :
     tailSq (R * S) N ≤ podError (Rᵀ * R) S W := by
@@ -119,9 +129,9 @@ theorem tailSq_le_podError {p : ℕ} (S : Matrix (Fin Nh) (Fin ns) ℝ)
   exact podError_transpose_mul_self_eq R S W ▸
     (isLeast_rankApproximation_frobenius_sq (R * S) N).2 ⟨_, hr, rfl⟩
 
-/-- For `R` invertible and a matrix `Q` with orthonormal columns that projects `R S` onto its
-truncated singular value expansion, `W = R⁻¹ Q` is `Rᵀ R`-orthonormal and attains the squared
-singular-value tail. -/
+/-- For {lean}`R` invertible and a matrix {lean}`Q` with orthonormal columns that projects $`R S`
+onto its truncated singular value expansion, $`W = R^{-1} Q` is $`R^T R`-orthonormal and attains the
+squared singular-value tail. -/
 private theorem inv_mul_isOrthonormal_and_podError_eq (S : Matrix (Fin Nh) (Fin ns) ℝ)
     {R : Matrix (Fin Nh) (Fin Nh) ℝ} (hR : IsUnit R) {Q : Matrix (Fin Nh) (Fin N) ℝ}
     (hQ : Qᴴ * Q = 1) (hQA : Q * Qᴴ * (R * S) = truncSVD (R * S) N) :
@@ -136,9 +146,9 @@ private theorem inv_mul_isOrthonormal_and_podError_eq (S : Matrix (Fin Nh) (Fin 
   open scoped Matrix.Norms.Frobenius in
   rw [podError_transpose_mul_self_eq, hW, hQA, frobenius_norm_sub_truncSVD_sq]
 
-/-- **Weighted POD** (Quarteroni–Manzoni–Negri, Proposition 6.2): for `X = Rᵀ R` with `R`
-invertible and `N ≤ N_h`, the least snapshot projection error over `X`-orthonormal `W` is the
-squared singular-value tail of `R S` from index `N`. -/
+/-- *Weighted POD* (Quarteroni–Manzoni–Negri, Proposition 6.2): for $`X = R^T R` with {lean}`R`
+invertible and $`N \le N_h`, the least snapshot projection error over $`X`-orthonormal $`W` is the
+squared singular-value tail of $`R S` from index {lean}`N`. -/
 theorem isLeast_podError (S : Matrix (Fin Nh) (Fin ns) ℝ) (R : Matrix (Fin Nh) (Fin Nh) ℝ)
     (hR : IsUnit R) (hN : N ≤ Nh) :
     IsLeast {e : ℝ | ∃ W : Matrix (Fin Nh) (Fin N) ℝ, Wᵀ * (Rᵀ * R) * W = 1 ∧
@@ -151,8 +161,8 @@ theorem isLeast_podError (S : Matrix (Fin Nh) (Fin ns) ℝ) (R : Matrix (Fin Nh)
   · rintro _ ⟨W, -, rfl⟩
     exact tailSq_le_podError S R W
 
-/-- The POD basis is `X`-orthonormal and attains the least error, for `X = Rᵀ R` with `R`
-invertible and `N` at most the rank of `S`. -/
+/-- The POD basis is $`X`-orthonormal and attains the least error, for $`X = R^T R` with {lean}`R`
+invertible and {lean}`N` at most the rank of {lean}`S`. -/
 theorem podBasis_spec (S : Matrix (Fin Nh) (Fin ns) ℝ) (R : Matrix (Fin Nh) (Fin Nh) ℝ)
     (hR : IsUnit R) (hN : N ≤ S.rank) :
     (podBasis R S (hN.trans (S.rank_le_width)))ᵀ * (Rᵀ * R) *

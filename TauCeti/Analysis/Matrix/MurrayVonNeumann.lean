@@ -10,25 +10,30 @@ public import TauCeti.LinearAlgebra.Matrix.MurrayVonNeumann
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Murray–von Neumann equivalence of matrix projections over `ℝ` and `ℂ`
+# Murray–von Neumann equivalence of matrix projections over $`\mathbb{R}` and $`\mathbb{C}`
 
-Over `𝕜 = ℝ` or `ℂ`, two matrix projections, possibly of different sizes, are Murray–von Neumann
-equivalent exactly when they have the same rank (`Matrix.isMurrayVonNeumannEquivalent_iff_rank_eq`).
-A projection `p` of rank `r` is the orthogonal projection onto its range, so the columns of an
-orthonormal basis of that range form a rectangular matrix `W` with `Wᴴ W = 1_r` and `W Wᴴ = p`
-(`IsStarProjection.isMurrayVonNeumannEquivalent_one`). The rank is therefore a complete invariant
-of matrix projections over `ℂ` up to equivalence, which is the computation behind
-`K₀(Mₙ(ℂ)) = ℤ`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, two matrix projections, possibly of different
+sizes, are Murray–von Neumann equivalent exactly when they have the same rank
+({forward}`Matrix.isMurrayVonNeumannEquivalent_iff_rank_eq`). A projection $`p` of rank $`r` is the
+orthogonal projection onto its range, so the columns of an orthonormal basis of that range form a
+rectangular matrix $`W` with $`W^\mathsf{H} W = 1_r` and $`W W^\mathsf{H} = p`
+({forward}`IsStarProjection.isMurrayVonNeumannEquivalent_one`). The rank is therefore a complete
+invariant of matrix projections over $`\mathbb{C}` up to equivalence, which is the computation
+behind $`K_0(M_n(\mathbb{C})) = \mathbb{Z}`.
 
 Over any commutative star ring with the strong rank condition, equivalent projections still have
-equal rank (`Matrix.IsMurrayVonNeumannEquivalent.rank_eq`); the converse uses orthonormal bases.
+equal rank ({name}`Matrix.IsMurrayVonNeumannEquivalent.rank_eq`); the converse uses orthonormal
+bases.
 
 ## References
 
-* M. Rørdam, F. Larsen and N. Laustsen, *An Introduction to K-Theory for C⋆-Algebras*,
-  Cambridge University Press (2000), Chapters 2 and 3 (`K₀` of `Mₙ(ℂ)`).
+* M. Rørdam, F. Larsen and N. Laustsen, _An Introduction to K-Theory for C⋆-Algebras_,
+  Cambridge University Press (2000), Chapters 2 and 3 ($`K_0` of $`M_n(\mathbb{C})`).
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace Matrix
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Fintype n]
 
-/-- A matrix projection of rank `r` over `ℝ` or `ℂ` is Murray–von Neumann equivalent to the
-identity matrix of size `r`. -/
+/-- A matrix projection of rank {lean}`r` over $`\mathbb{R}` or $`\mathbb{C}` is Murray–von Neumann
+equivalent to the identity matrix of size {lean}`r`. -/
 theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_one {p : Matrix m m 𝕜}
     (hp : IsStarProjection p) {r : ℕ} (hr : p.rank = r) :
     IsMurrayVonNeumannEquivalent p (1 : Matrix (Fin r) (Fin r) 𝕜) := by
@@ -73,8 +78,8 @@ theorem _root_.IsStarProjection.isMurrayVonNeumannEquivalent_one {p : Matrix m m
   exact ⟨hp, .one _, Wᴴ, by rw [conjTranspose_conjTranspose, hWW],
     by rw [conjTranspose_conjTranspose, hWW']⟩
 
-/-- Over `ℝ` or `ℂ`, matrix projections of any sizes are Murray–von Neumann equivalent exactly
-when they have the same rank. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, matrix projections of any sizes are Murray–von Neumann
+equivalent exactly when they have the same rank. -/
 theorem isMurrayVonNeumannEquivalent_iff_rank_eq {p : Matrix m m 𝕜} {q : Matrix n n 𝕜}
     (hp : IsStarProjection p) (hq : IsStarProjection q) :
     IsMurrayVonNeumannEquivalent p q ↔ p.rank = q.rank :=

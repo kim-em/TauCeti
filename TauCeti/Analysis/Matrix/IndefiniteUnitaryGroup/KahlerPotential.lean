@@ -11,31 +11,35 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Complex.NegLogOneSubNormSq
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Biholomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Kähler metric of the ball is invariant under `U(1, n)`
+# The Kähler metric of the ball is invariant under $`U(1, n)`
 
-The invariant Kähler form of complex hyperbolic space on the open unit ball `B` of `ℂⁿ` is
-`ω = -i ∂\bar∂ log (1 - ‖w‖²)`: its Hermitian metric is the Levi form of the potential
-`-log (1 - ‖w‖²)`, computed in closed form in `TauCeti.leviForm_neg_log_one_sub_norm_sq_apply`.
+The invariant Kähler form of complex hyperbolic space on the open unit ball $`B` of $`\mathbb{C}^n`
+is $`\omega = -i \partial\bar\partial \log(1 - \|w\|^2)`: its Hermitian metric is the Levi form of
+the potential $`-\log(1 - \|w\|^2)`, computed in closed form in
+{name}`TauCeti.leviForm_neg_log_one_sub_norm_sq_apply`.
 
-An element `g = [[a, bᵀ], [c, D]]` of `U(1, n)` acts on `B` by the fractional linear map
-`ballMap g w = (c + D w) / (a + bᵀ w)`, and the transformation rule
-`1 - ‖g · w‖² = (1 - ‖w‖²) / ‖a + bᵀ w‖²` shows that the pullback of the potential differs from the
-potential by `log ‖a + bᵀ w‖²`, which is pluriharmonic because `a + bᵀ w` is holomorphic and does
-not vanish on `B`. Since the Levi form transforms as a Hermitian form under holomorphic maps, the
-metric is invariant: `ω` is `U(1, n)`-invariant.
+An element $`g = [[a, b^T], [c, D]]` of $`U(1, n)` acts on $`B` by the fractional linear map
+$`\operatorname{ballMap}(g, w) = (c + D(w)) / (a + b^T(w))`, and the transformation rule
+$`1 - \|g \cdot w\|^2 = (1 - \|w\|^2) / \|a + b^T w\|^2` shows that the pullback of the potential
+differs from the potential by $`\log \|a + b^T w\|^2`, which is pluriharmonic because $`a + b^T w`
+is holomorphic and does not vanish on $`B`. Since the Levi form transforms as a Hermitian form under
+holomorphic maps, the metric is invariant: $`\omega` is $`U(1, n)`-invariant.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.log_one_sub_norm_ballMap_sq`: the transformation rule
-  `log (1 - ‖g · w‖²) = log (1 - ‖w‖²) - log ‖a + bᵀ w‖²` on the open ball.
-* `Matrix.GeneralLinearGroup.leviForm_neg_log_one_sub_norm_sq_ballMap`: the Levi form of
-  `-log (1 - ‖w‖²)` is invariant under the maps of `U(1, n)`.
+* {forward}`Matrix.GeneralLinearGroup.log_one_sub_norm_ballMap_sq`: the transformation rule
+  $`\log(1 - \|g \cdot w\|^2) = \log(1 - \|w\|^2) - \log \|a + b^T w\|^2` on the open ball.
+* {forward}`Matrix.GeneralLinearGroup.leviForm_neg_log_one_sub_norm_sq_ballMap`: the Levi form of
+  $`-\log(1 - \|w\|^2)` is invariant under the maps of $`U(1, n)`.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford Mathematical Monographs, Oxford University
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford Mathematical Monographs, Oxford University
   Press (1999), Chapter 3.
 -/
 
@@ -47,8 +51,8 @@ namespace Matrix.GeneralLinearGroup
 
 variable {q : Type*} [Fintype q] [DecidableEq q]
 
-/-- **The transformation rule of the Kähler potential**: for `g ∈ U(1, q)` and `w` in the open
-unit ball, `log (1 - ‖g · w‖²) = log (1 - ‖w‖²) - log ‖a + bᵀ w‖²`. -/
+/-- *The transformation rule of the Kähler potential*: for $`g \in U(1, q)` and {lean}`w` in the
+open unit ball, $`\log(1 - \|g \cdot w\|^2) = \log(1 - \|w\|^2) - \log \|a + b^T w\|^2`. -/
 theorem log_one_sub_norm_ballMap_sq {𝕜 : Type*} [RCLike 𝕜] {g : GL (Fin 1 ⊕ q) 𝕜}
     {w : EuclideanSpace 𝕜 q} (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜) (hw : ‖w‖ < 1) :
     Real.log (1 - ‖ballMap g w‖ ^ 2) =
@@ -59,10 +63,10 @@ theorem log_one_sub_norm_ballMap_sq {𝕜 : Type*} [RCLike 𝕜] {g : GL (Fin 1 
 
 variable {g : GL (Fin 1 ⊕ q) ℂ} {w : EuclideanSpace ℂ q}
 
-/-- **The Kähler metric of the ball is `U(1, q)`-invariant.** For `g ∈ U(1, q)` and `w` in the
-open unit ball, the Levi form of the potential `-log (1 - ‖z‖²)` at `g · w`, evaluated on the
-images of `v` and `v'` under the derivative of `g` at `w`, is its Levi form at `w` evaluated on
-`v` and `v'`. -/
+/-- *The Kähler metric of the ball is $`U(1, q)`-invariant.* For $`g \in U(1, q)` and {lean}`w` in
+the open unit ball, the Levi form of the potential $`-\log(1 - \|z\|^2)` at $`g \cdot w`, evaluated
+on the images of {lean}`v` and {lean}`v'` under the derivative of {lean}`g` at {lean}`w`, is its
+Levi form at {lean}`w` evaluated on {lean}`v` and {lean}`v'`. -/
 theorem leviForm_neg_log_one_sub_norm_sq_ballMap (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q ℂ)
     (hw : ‖w‖ < 1) (v v' : EuclideanSpace ℂ q) :
     leviForm (fun z ↦ -Real.log (1 - ‖z‖ ^ 2)) (ballMap g w) (fderiv ℂ (ballMap g) w v)

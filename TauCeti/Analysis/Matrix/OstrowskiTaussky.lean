@@ -9,33 +9,40 @@ public import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ostrowski–Taussky determinant inequality
 
-The determinant of the positive-semidefinite Hermitian part of a complex matrix is bounded
-by the modulus of its determinant. More generally, `Matrix.PosSemidef.norm_det_le_two_pow_mul`
-bounds the determinant of any positive-semidefinite lower bound for `A + Aᴴ`.
-Both results include singular matrices and the empty index type. The frame-difference
-corollary `Matrix.IsHermitian.norm_det_one_add_mul_conjTranspose_le_of_frame_difference`
-bounds `det(1 + D Dᴴ)` by `2^m` times the modulus of the pairing determinant, where `D`
+The determinant of the positive-semidefinite Hermitian part of a complex matrix is bounded by the
+modulus of its determinant. More generally, {forward}`Matrix.PosSemidef.norm_det_le_two_pow_mul`
+bounds the determinant of any positive-semidefinite lower bound for $`A + A^{\mathsf{H}}`. Both
+results include singular matrices and the empty index type. The frame-difference corollary
+{forward}`Matrix.IsHermitian.norm_det_one_add_mul_conjTranspose_le_of_frame_difference` bounds
+$`\det(1 + D D^{\mathsf{H}})` by $`2^m` times the modulus of the pairing determinant, where $`D`
 realizes the Gram matrix of the difference of the two frames.
 
 ## Provenance
 
-`Matrix.PosSemidef.norm_det_le_two_pow_mul` and its private eigenvalue estimate are adapted from
-`New.ostrowski_taussky` and `New.one_le_re_of_mem_roots_charpoly_inv_mul` in
-`src/Lib/General/Analysis/GaussianIntegral.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The normalized Hermitian-part formulation
-`Matrix.PosSemidef.norm_det_le_norm_det_of_two_smul_eq` is derived here from that comparison.
-The frame-difference corollary adapts the determinant comparison in
-`New.RealPlace.IsTriangularBasis.norm_det_mul_le_volumeRatio` (grh-lean, revision `72fead1`).
+{forward}`Matrix.PosSemidef.norm_det_le_two_pow_mul` and its private eigenvalue estimate are adapted
+from the source's Ostrowski–Taussky lemma and the source's auxiliary lemma on the real parts of the
+roots of the characteristic polynomial of an inverse product in
+[src/Lib/General/Analysis/GaussianIntegral.lean][GaussianIntegral] in grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). The normalized
+Hermitian-part formulation {forward}`Matrix.PosSemidef.norm_det_le_norm_det_of_two_smul_eq` is
+derived here from that comparison. The frame-difference corollary adapts the determinant comparison
+in the source's volume-ratio bound for triangular bases at a real place (grh-lean, revision
+[72fead1][grhlean-72fead1]).
 
 ## References
 
 * A. M. Ostrowski and O. Taussky, *On the variation of the determinant of a positive
   definite matrix*, Indagationes Mathematicae 13 (1951), 383–385.
+
+[GaussianIntegral]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/GaussianIntegral.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,8 +52,8 @@ open scoped ComplexOrder
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The relative matrix `H⁻¹ (A + A)` has its eigenvalues to the right of `1` when
-`H` is positive definite and `A + Aᴴ - H` is positive semidefinite. -/
+/-- The relative matrix $`H^{-1} (A + A)` has its eigenvalues to the right of $`1` when
+{lean}`H` is positive definite and {lean}`A + Aᴴ - H` is positive semidefinite. -/
 private lemma Matrix.PosDef.one_le_re_of_mem_roots_charpoly_inv_mul {A H : Matrix ι ι ℂ}
     (hH : H.PosDef) (hsub : (A + Aᴴ - H).PosSemidef) {z : ℂ}
     (hz : z ∈ (H⁻¹ * (A + A)).charpoly.roots) : 1 ≤ z.re := by
@@ -65,8 +72,8 @@ private lemma Matrix.PosDef.one_le_re_of_mem_roots_charpoly_inv_mul {A H : Matri
       two_mul] using hsub.re_dotProduct_nonneg v
   exact le_of_mul_le_mul_right (by rwa [one_mul, hre]) hpos
 
-/-- **Ostrowski–Taussky comparison.** If `H` and `A + Aᴴ - H` are positive semidefinite,
-then `‖det H‖ ≤ 2ⁿ ‖det A‖`. -/
+/-- *Ostrowski–Taussky comparison.* If {lean}`H` and {lean}`A + Aᴴ - H` are positive semidefinite,
+then $`\|\det H\| \le 2^n \|\det A\|`. -/
 theorem Matrix.PosSemidef.norm_det_le_two_pow_mul {A H : Matrix ι ι ℂ}
     (hH : H.PosSemidef) (hsub : (A + Aᴴ - H).PosSemidef) :
     ‖H.det‖ ≤ 2 ^ Fintype.card ι * ‖A.det‖ := by
@@ -85,8 +92,8 @@ theorem Matrix.PosSemidef.norm_det_le_two_pow_mul {A H : Matrix ι ι ℂ}
     simp [M, ← two_smul ℂ, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
   rwa [hnorm, one_le_div (norm_pos_iff.2 hdet)] at hprod
 
-/-- **Ostrowski–Taussky inequality.** If `H` is a positive-semidefinite Hermitian part of
-`A`, given by `2 • H = A + Aᴴ`, then `‖det H‖ ≤ ‖det A‖`. -/
+/-- *Ostrowski–Taussky inequality.* If {lean}`H` is a positive-semidefinite Hermitian part of
+{lean}`A`, given by {lean}`2 • H = A + Aᴴ`, then {lean}`‖det H‖ ≤ ‖det A‖`. -/
 theorem Matrix.PosSemidef.norm_det_le_norm_det_of_two_smul_eq {A H : Matrix ι ι ℂ}
     (hH : H.PosSemidef) (h2 : (2 : ℂ) • H = A + Aᴴ) : ‖H.det‖ ≤ ‖A.det‖ := by
   have hsum : (A + Aᴴ).PosSemidef := by
@@ -98,14 +105,18 @@ theorem Matrix.PosSemidef.norm_det_le_norm_det_of_two_smul_eq {A H : Matrix ι �
   norm_num only [Complex.norm_ofNat] at h
   exact le_of_mul_le_mul_left h (by positivity : (0 : ℝ) < 2 ^ Fintype.card ι)
 
-/-- For a negative orthonormal frame `U` and a nonpositive frame `V`, the determinant
-of `1 + D Dᴴ` is at most `2^m` times the absolute determinant of their pairing. Here
-`D` realizes the Gram matrix of the difference in positive definite coordinates.
+/-- For a negative orthonormal frame {lean}`U` and a nonpositive frame {lean}`V`, the determinant
+of {lean}`1 + D * Dᴴ` is at most $`2^m` times the absolute determinant of their pairing. Here
+{lean}`D` realizes the Gram matrix of the difference in positive definite coordinates.
 
 This is the determinant comparison in the matrix argument of
-`New.RealPlace.IsTriangularBasis.norm_det_mul_le_volumeRatio` in
-`grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`). -/
+the source's volume-ratio bound for triangular bases at a real place in
+[grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean][OneRealPlace] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[OneRealPlace]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+-/
 theorem Matrix.IsHermitian.norm_det_one_add_mul_conjTranspose_le_of_frame_difference
     {n m k : Type*} [Fintype n] [Fintype m] [DecidableEq m] [Fintype k] [DecidableEq k]
     {J : Matrix n n ℂ} (hJ : J.IsHermitian) {U V : Matrix n m ℂ} {D : Matrix k m ℂ}

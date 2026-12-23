@@ -14,44 +14,48 @@ public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
 import Mathlib.Analysis.InnerProductSpace.NormDet
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Singular values and two-sided unitary matrix orbits
 
 Rectangular matrices lie in the same two-sided unitary orbit exactly when their singular values
-agree. The singular values are Mathlib's `LinearMap.singularValues`, applied through
-`Matrix.toEuclideanLin`; no second enumeration is introduced.
-The estimate `Matrix.abs_sq_singularValues_sub_le` controls squared singular values by the
+agree. The singular values are Mathlib's {name}`LinearMap.singularValues`, applied through
+{name}`Matrix.toEuclideanLin`; no second enumeration is introduced.
+The estimate {forward}`Matrix.abs_sq_singularValues_sub_le` controls squared singular values by the
 operator-norm distance of the source Gram matrix from a scalar matrix.
 
 For a square matrix, the norm of the determinant is the product of the singular values,
 so the determinant is nonzero exactly when all singular values in the finite list are nonzero.
 
-`Matrix.exists_unitary_mul_diagonal_mul_unitary` reads the operator singular value decomposition
-in the standard orthonormal basis. The orbit characterization then identifies the diagonal
-entries as complete invariants, including for singular matrices and in dimension zero.
+{forward}`Matrix.exists_unitary_mul_diagonal_mul_unitary` reads the operator singular value
+decomposition in the standard orthonormal basis. The orbit characterization then identifies the
+diagonal entries as complete invariants, including for singular matrices and in dimension zero.
 
-For the special unitary group the determinant is a second invariant, and together with the
-singular values it is complete:
-`Matrix.exists_specialUnitary_mul_mul_specialUnitary_iff_singularValues_eq_and_det_eq`.
-The reason is that the two-sided stabilizer of a square matrix over a nonempty index type contains
+For the special unitary group the determinant is a second invariant, and together with the singular
+values it is complete:
+{forward}`Matrix.exists_specialUnitary_mul_mul_specialUnitary_iff_singularValues_eq_and_det_eq`. The
+reason is that the two-sided stabilizer of a square matrix over a nonempty index type contains
 unitary pairs with arbitrary prescribed determinants whose product is one, and, for a singular
 matrix, with independently prescribed determinants
-(`Matrix.exists_unitary_mul_mul_unitary_eq_self`). Both come from rescaling one diagonal entry of
-the singular value decomposition.
+({forward}`Matrix.exists_unitary_mul_mul_unitary_eq_self`). Both come from rescaling one diagonal
+entry of the singular value decomposition.
 
-The singular values of an `m × n` matrix vanish from index `min (card m) (card n)` on
-(`Matrix.singularValues_toEuclideanLin_eq_zero_of_min_le`), and they agree with those of its
-conjugate transpose (`Matrix.singularValues_toEuclideanLin_conjTranspose`). The rank is the
-number of nonzero singular values (`Matrix.rank_eq_card_support_singularValues`), the squared
-Frobenius norm is the sum of the squared singular values
-(`Matrix.frobenius_norm_sq_eq_sum_sq_singularValues`), and the singular values of a Hermitian
-matrix are the absolute values of its eigenvalues
-(`Matrix.IsHermitian.singularValues_eq_abs_eigenvalues₀`).
+The singular values of an $`m \times n` matrix vanish from index
+$`\min(\operatorname{card} m, \operatorname{card} n)` on
+({forward}`Matrix.singularValues_toEuclideanLin_eq_zero_of_min_le`), and they agree with those of
+its conjugate transpose ({forward}`Matrix.singularValues_toEuclideanLin_conjTranspose`). The rank is
+the number of nonzero singular values ({forward}`Matrix.rank_eq_card_support_singularValues`), the
+squared Frobenius norm is the sum of the squared singular values
+({forward}`Matrix.frobenius_norm_sq_eq_sum_sq_singularValues`), and the singular values of a
+Hermitian matrix are the absolute values of its eigenvalues
+({forward}`Matrix.IsHermitian.singularValues_eq_abs_eigenvalues₀`).
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Section 2.6.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Section 2.6.
 -/
 
 public section
@@ -64,21 +68,21 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- The norm of the determinant of a square matrix is the product of its singular values.
-This is the matrix form of `LinearMap.normDet_eq_prod_singularValues`. -/
+This is the matrix form of {name}`LinearMap.normDet_eq_prod_singularValues`. -/
 theorem norm_det_eq_prod_singularValues (A : Matrix ι ι 𝕜) :
     ‖A.det‖ = ∏ i : Fin (Fintype.card ι), (toEuclideanLin A).singularValues i := by
   rw [← LinearMap.det_toLpLin 2 A, ← LinearMap.normDet_eq_norm_det,
     LinearMap.normDet_eq_prod_singularValues, finrank_euclideanSpace, Fin.prod_univ_eq_prod_range]
 
 /-- A square matrix has nonzero determinant exactly when all singular values indexed by
-`Fin (Fintype.card ι)` are nonzero. -/
+{lean}`Fin (Fintype.card ι)` are nonzero. -/
 theorem det_ne_zero_iff_forall_singularValues_ne_zero (A : Matrix ι ι 𝕜) :
     A.det ≠ 0 ↔ ∀ i : Fin (Fintype.card ι), (toEuclideanLin A).singularValues i ≠ 0 := by
   rw [← norm_ne_zero_iff, A.norm_det_eq_prod_singularValues]
   simp [Finset.prod_ne_zero_iff]
 
 omit [DecidableEq ι] in
-/-- A matrix of rank at most `k` has zero singular values from index `k` on. -/
+/-- A matrix of rank at most {lean}`k` has zero singular values from index {lean}`k` on. -/
 theorem singularValues_toEuclideanLin_eq_zero_of_rank_le {B : Matrix ι κ 𝕜} {k i : ℕ}
     (hB : B.rank ≤ k) (hi : k ≤ i) : (toEuclideanLin B).singularValues i = 0 := by
   rw [LinearMap.singularValues_eq_zero_iff_le_finrank_range, ← rank_eq_finrank_range_toEuclideanLin]
@@ -140,9 +144,10 @@ theorem exists_unitary_mul_diagonal_mul_unitary (A : Matrix (Fin n) (Fin n) 𝕜
     mul_assoc] using
     congrArg (LinearMap.toMatrix e.toBasis e.toBasis) h
 
-/-- **The shape of the singular value decomposition, for any finite index type.** Every square
-matrix indexed by a finite type `ι` is `U * diagonal d * V` with `U` and `V` unitary. It is
-`exists_unitary_mul_diagonal_mul_unitary` transported along an enumeration of `ι`. -/
+/-- *The shape of the singular value decomposition, for any finite index type.* Every square matrix
+indexed by a finite type {lean}`ι` is $`U \cdot \operatorname{diagonal}(d) \cdot V` with $`U` and
+$`V` unitary. It is {name}`exists_unitary_mul_diagonal_mul_unitary` transported along an enumeration
+of {lean}`ι`. -/
 theorem exists_unitary_mul_diagonal_mul_unitary_of_fintype (A : Matrix ι ι 𝕜) :
     ∃ (d : ι → 𝕜) (U V : unitaryGroup ι 𝕜), A = (U : Matrix ι ι 𝕜) * diagonal d * V := by
   let e := Fintype.equivFin ι
@@ -171,7 +176,7 @@ theorem singularValues_toEuclideanLin_of_unitary_mul_diagonal_mul_unitary
       (by simpa only [Equiv.refl_apply, hnorm] using hanti) i
 
 /-- Singular values classify two-sided unitary orbits of rectangular matrices. This is the matrix
-form of `LinearMap.mem_twoSidedUnitaryOrbit_iff_singularValues_eq`. -/
+form of {name}`LinearMap.mem_twoSidedUnitaryOrbit_iff_singularValues_eq`. -/
 theorem exists_unitary_mul_mul_unitary_iff_singularValues_eq
     (A B : Matrix ι κ 𝕜) :
     (∃ (U : unitaryGroup ι 𝕜) (V : unitaryGroup κ 𝕜),
@@ -205,8 +210,8 @@ theorem exists_unitary_mul_mul_unitary_iff_singularValues_eq
       Matrix.mul_assoc] using
       congrArg (LinearMap.toMatrix eκ.toBasis eι.toBasis) hUV.symm
 
-/-- The case `ι = Fin n` of `Matrix.exists_unitary_mul_mul_unitary_eq_self`, where the singular
-value decomposition is available. -/
+/-- The case {forward_lean}`ι = Fin n` of {forward}`Matrix.exists_unitary_mul_mul_unitary_eq_self`,
+where the singular value decomposition is available. -/
 private theorem exists_unitary_mul_mul_unitary_eq_self_fin [NeZero n]
     (A : Matrix (Fin n) (Fin n) 𝕜) {a b : 𝕜} (ha : a ∈ unitary 𝕜) (hb : b ∈ unitary 𝕜)
     (hab : A.det = 0 ∨ a * b = 1) :
@@ -256,9 +261,9 @@ private theorem exists_unitary_mul_mul_unitary_eq_self_fin [NeZero n]
           simp only [Matrix.mul_one, Matrix.mul_assoc]
       _ = A := by rw [hD, hA]
 
-/-- The two-sided stabilizer of a square matrix over a nonempty index type contains pairs of
-unitary matrices with any prescribed unitary determinants `a` and `b` such that `a * b = 1`. If
-the matrix is singular, `a` and `b` are arbitrary. -/
+/-- The two-sided stabilizer of a square matrix over a nonempty index type contains pairs of unitary
+matrices with any prescribed unitary determinants {lean}`a` and {lean}`b` such that
+$`a \cdot b = 1`. If the matrix is singular, {lean}`a` and {lean}`b` are arbitrary. -/
 theorem exists_unitary_mul_mul_unitary_eq_self [Nonempty ι] (A : Matrix ι ι 𝕜) {a b : 𝕜}
     (ha : a ∈ unitary 𝕜) (hb : b ∈ unitary 𝕜) (hab : A.det = 0 ∨ a * b = 1) :
     ∃ X Y : unitaryGroup ι 𝕜, (X : Matrix ι ι 𝕜).det = a ∧ (Y : Matrix ι ι 𝕜).det = b ∧
@@ -356,7 +361,8 @@ namespace Matrix
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [Fintype m] [Fintype n] [DecidableEq n]
 
-/-- The singular values of an `m × n` matrix vanish from index `min (card m) (card n)` on. -/
+/-- The singular values of an $`m \times n` matrix vanish from index
+$`\min(\operatorname{card} m, \operatorname{card} n)` on. -/
 theorem singularValues_toEuclideanLin_eq_zero_of_min_le (A : Matrix m n 𝕜) {i : ℕ}
     (hi : min (Fintype.card m) (Fintype.card n) ≤ i) : (toEuclideanLin A).singularValues i = 0 := by
   rcases min_le_iff.mp hi with hm | hn
@@ -375,7 +381,7 @@ theorem singularValues_toEuclideanLin_transpose [DecidableEq m] (A : Matrix m n 
     (toEuclideanLin Aᵀ).singularValues = (toEuclideanLin A).singularValues := by
   rw [← conjTranspose_eq_transpose_of_trivial, singularValues_toEuclideanLin_conjTranspose]
 
-/-- The rank of `A` is the number of its nonzero singular values. -/
+/-- The rank of {lean}`A` is the number of its nonzero singular values. -/
 theorem rank_eq_card_support_singularValues (A : Matrix m n 𝕜) :
     A.rank = (toEuclideanLin A).singularValues.support.card := by
   rw [LinearMap.card_support_singularValues, Matrix.rank_eq_finrank_range_toEuclideanLin]
@@ -384,8 +390,8 @@ section Frobenius
 
 open scoped Matrix.Norms.Frobenius
 
-/-- The squared Frobenius norm of `A` is the sum of its first `k` squared singular values
-whenever `k` is at least the smaller matrix dimension. -/
+/-- The squared Frobenius norm of {lean}`A` is the sum of its first {lean}`k` squared singular
+values whenever {lean}`k` is at least the smaller matrix dimension. -/
 theorem frobenius_norm_sq_eq_sum_sq_singularValues_of_min_le (A : Matrix m n 𝕜) {k : ℕ}
     (hk : min (Fintype.card m) (Fintype.card n) ≤ k) :
     ‖A‖ ^ 2 = ∑ i ∈ Finset.range k, (toEuclideanLin A).singularValues i ^ 2 := by
@@ -397,8 +403,8 @@ theorem frobenius_norm_sq_eq_sum_sq_singularValues_of_min_le (A : Matrix m n �
   exact (Finsupp.mem_support_iff.mp hi) (singularValues_toEuclideanLin_eq_zero_of_min_le A
     (hk.trans (by simpa only [Finset.mem_range, not_lt] using hik)))
 
-/-- **Frobenius norm.** The squared Frobenius norm of `A` is the sum of its squared singular
-values `σ₀² + ⋯ + σ_{min m n - 1}²`. -/
+/-- *Frobenius norm.* The squared Frobenius norm of {lean}`A` is the sum of its squared singular
+values $`\sigma_0^2 + \cdots + \sigma_{\min m n - 1}^2`. -/
 theorem frobenius_norm_sq_eq_sum_sq_singularValues (A : Matrix m n 𝕜) :
     ‖A‖ ^ 2 = ∑ i ∈ Finset.range (min (Fintype.card m) (Fintype.card n)),
       (toEuclideanLin A).singularValues i ^ 2 :=
@@ -406,7 +412,7 @@ theorem frobenius_norm_sq_eq_sum_sq_singularValues (A : Matrix m n 𝕜) :
 
 end Frobenius
 
-/-- **Singular values of a Hermitian matrix.** The singular values of a Hermitian matrix are the
+/-- *Singular values of a Hermitian matrix.* The singular values of a Hermitian matrix are the
 absolute values of its eigenvalues, as multisets. -/
 theorem IsHermitian.singularValues_eq_abs_eigenvalues₀ {A : Matrix n n 𝕜} (hA : A.IsHermitian) :
     (Finset.univ.val.map fun i : Fin (Fintype.card n) ↦ (toEuclideanLin A).singularValues i) =

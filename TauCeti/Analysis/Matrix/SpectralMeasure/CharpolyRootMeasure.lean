@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.Analysis.Polynomial.RootMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic polynomial root measures
 
-`Matrix.IsHermitian.rootMeasure_charpoly` identifies `Polynomial.rootMeasure` of the
-characteristic polynomial of a real Hermitian matrix with `Matrix.spectralMeasure`.
+{forward}`Matrix.IsHermitian.rootMeasure_charpoly` identifies {name}`Polynomial.rootMeasure` of the
+characteristic polynomial of a real Hermitian matrix with {name}`Matrix.spectralMeasure`.
 -/
 
 public section

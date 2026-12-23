@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.Resolvent.SampleCovariance
 import TauCeti.Analysis.Matrix.Resolvent.RankBound
 
+set_option doc.verso true
+
 /-!
 # Self-consistency of the sample covariance resolvent
 
@@ -19,7 +21,7 @@ trace. A sup-norm form applies to simultaneous concentration of the column error
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2.
 -/
 

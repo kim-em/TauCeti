@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Rank bounds for changes to sample covariance data
 
-Changing the data matrix by rank `r` changes its sample covariance by rank at most `2r`.
+Changing the data matrix by rank $`r` changes its sample covariance by rank at most $`2r`.
 In particular, subtracting any common vector from the columns gives a rank-two change.
 Empirical centering is sharper: the covariance correction is the outer product of the
 empirical mean, so has rank at most one. These bounds need neither moment nor norm estimates
@@ -21,7 +23,7 @@ covariance spectrum.
 
 ## References
 
-* Z. Bai, J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices* (2010),
+* Z. Bai, J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_ (2010),
   §3.3 and Theorem A.43.
 -/
 

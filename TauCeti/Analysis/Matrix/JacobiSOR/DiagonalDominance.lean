@@ -12,76 +12,84 @@ import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Matrix.Gershgorin
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Analysis.Normed.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi and Gauss–Seidel iterations under diagonal dominance
 
-A square matrix `A` over a normed field is strictly diagonally dominant by rows if
-`∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖` for every row `i`; this is the hypothesis of Mathlib's
-`det_ne_zero_of_sum_row_lt_diag`, which makes such a matrix invertible. This file proves that for
-such `A` the Jacobi iterates and the Gauss–Seidel iterates (the SOR iterates with `ω = 1`)
-converge to the solution `A⁻¹ *ᵥ b` of `A *ᵥ x = b`, for every right-hand side `b` and every
-starting vector `x₀`.
+A square matrix $`A` over a normed field is strictly diagonally dominant by rows if
+$`\sum_{j \in \operatorname{univ} \setminus \{i\}} \|A(i, j)\| < \|A(i, i)\|` for every row $`i`;
+this is the hypothesis of Mathlib's {name}`det_ne_zero_of_sum_row_lt_diag`, which makes such a
+matrix invertible. This file proves that for such $`A` the Jacobi iterates and the Gauss–Seidel
+iterates (the SOR iterates with $`\omega = 1`) converge to the solution $`A^{-1} b` of $`A x = b`,
+for every right-hand side $`b` and every starting vector $`x_0`.
 
-Both iteration matrices contract the maximum norm `‖v‖ = max i, ‖v i‖` on vectors by a factor
-`q < 1`. For the Jacobi matrix, row `i` gives the factor `∑ j ≠ i, ‖A i j‖ / ‖A i i‖`. For the
-Gauss–Seidel matrix, if `w = sorMatrix A 1 *ᵥ v` then `(D + L) *ᵥ w = -(U *ᵥ v)`, and row `i` of
-this equation at an index where `‖w i‖ = ‖w‖` gives
-`‖w‖ (‖A i i‖ - ∑ j < i, ‖A i j‖) ≤ (∑ j > i, ‖A i j‖) ‖v‖`. A matrix contracting the maximum
-norm is topologically nilpotent (`Matrix.isTopologicallyNilpotent_of_norm_mulVec_le`), and the
-iterates of a stationary iteration with topologically nilpotent iteration matrix tend to its fixed
-point (`Matrix.tendsto_stationaryIterate_of_isFixedPt`), which is the solution of the system by
-`Matrix.isFixedPt_jacobiMatrix_iff` and `Matrix.isFixedPt_sorMatrix_iff`.
+Both iteration matrices contract the maximum norm $`\|v\| = \max i, \|v i\|` on vectors by a factor
+$`q < 1`. For the Jacobi matrix, row $`i` gives the factor
+$`\sum_{j \ne i} \|A(i, j)\| / \|A(i, i)\|`. For the Gauss–Seidel matrix, if
+$`w = \operatorname{sorMatrix}(A, 1) v` then $`(D + L) w = -(U v)`, and row $`i` of this equation at
+an index where $`\|w i\| = \|w\|` gives
+$`\|w\| \left(\|A(i, i)\| - \sum_{j < i} \|A(i, j)\|\right) \le \left(\sum_{j > i} \|A(i, j)\|\right) \|v\|`.
+A matrix contracting the maximum norm is topologically nilpotent
+({name}`Matrix.isTopologicallyNilpotent_of_norm_mulVec_le`), and the iterates of a stationary
+iteration with topologically nilpotent iteration matrix tend to its fixed point
+({name}`Matrix.tendsto_stationaryIterate_of_isFixedPt`), which is the solution of the system by
+{name}`Matrix.isFixedPt_jacobiMatrix_iff` and {name}`Matrix.isFixedPt_sorMatrix_iff`.
 
-Strictness is needed: `!![1, 1; 1, 1]` is diagonally dominant with equality and singular.
+Strictness is needed: {lean}`!![1, 1; 1, 1]` is diagonally dominant with equality and singular.
 
 The file also proves that the Jacobi and the Gauss–Seidel matrices have spectral radius less than
-one when `A` is irreducibly diagonally dominant (`Matrix.IsIrreduciblyDiagDominant`: weakly
+one when $`A` is irreducibly diagonally dominant ({name}`Matrix.IsIrreduciblyDiagDominant`: weakly
 dominant by rows, strictly in at least one row, with an irreducible matrix of norms), when its
-transpose is, or when `A` is strictly diagonally dominant by columns. Here the diagonal entries
-are nonzero, and for `‖μ‖ ≥ 1` the factorizations
-`D * (μ - jacobiMatrix A) = μ • D + L + U` and `(D + L) * (μ - sorMatrix A 1) = μ • (D + L) + U`
-show that `μ` is not an eigenvalue. Indeed, compared with `A`, both right-hand sides have the
-diagonal multiplied by `μ` and the off-diagonal entries multiplied by `μ` or by `1`, so they
-inherit each of these forms of dominance (scaled by `‖μ‖`) and are nonsingular, by Taussky's
-theorem `Matrix.det_ne_zero_of_isIrreduciblyDiagDominant` or by Mathlib's
-`det_ne_zero_of_sum_col_lt_diag`. The spectrum of a matrix is finite, so the spectral radius is
-less than one.
+transpose is, or when $`A` is strictly diagonally dominant by columns. Here the diagonal entries are
+nonzero, and for $`\|\mu\| \ge 1` the factorizations
+$`D \cdot (\mu - \operatorname{jacobiMatrix}(A)) = \mu \cdot D + L + U` and
+$`(D + L) \cdot (\mu - \operatorname{sorMatrix}(A, 1)) = \mu \cdot (D + L) + U` show that $`\mu` is
+not an eigenvalue. Indeed, compared with $`A`, both right-hand sides have the diagonal multiplied by
+$`\mu` and the off-diagonal entries multiplied by $`\mu` or by $`1`, so they inherit each of these
+forms of dominance (scaled by $`\|\mu\|`) and are nonsingular, by Taussky's theorem
+{name}`Matrix.det_ne_zero_of_isIrreduciblyDiagDominant` or by Mathlib's
+{name}`det_ne_zero_of_sum_col_lt_diag`. The spectrum of a matrix is finite, so the spectral radius
+is less than one.
 
-Weak dominance without a strict row is not enough: for `!![1, 1; 1, 1]`, which is irreducible,
-the Jacobi matrix has the eigenvalue `-1` and the Gauss–Seidel matrix the eigenvalue `1`.
+Weak dominance without a strict row is not enough: for {lean}`!![1, 1; 1, 1]`, which is irreducible,
+the Jacobi matrix has the eigenvalue $`-1` and the Gauss–Seidel matrix the eigenvalue $`1`.
 
 ## Main declarations
 
-* `Matrix.diag_ne_zero_of_sum_row_lt_diag`, `Matrix.diag_ne_zero_of_sum_col_lt_diag`: the
-  diagonal entries of a matrix strictly diagonally dominant by rows or by columns are nonzero.
-* `Matrix.exists_norm_jacobiMatrix_mulVec_le_of_sum_row_lt_diag`,
-  `Matrix.exists_norm_sorMatrix_one_mulVec_le_of_sum_row_lt_diag`: the Jacobi and the
-  Gauss–Seidel matrices contract the maximum norm by a factor `q < 1`.
-* `Matrix.isTopologicallyNilpotent_jacobiMatrix_of_sum_row_lt_diag`,
-  `Matrix.isTopologicallyNilpotent_sorMatrix_one_of_sum_row_lt_diag`: their powers tend to `0`.
-* `Matrix.tendsto_jacobiIterate_of_sum_row_lt_diag`,
-  `Matrix.tendsto_sorIterate_one_of_sum_row_lt_diag`: the Jacobi and the Gauss–Seidel iterates
-  tend to `A⁻¹ *ᵥ b`.
-* `Matrix.IsIrreduciblyDiagDominant.spectralRadius_jacobiMatrix_lt_one`,
-  `Matrix.IsIrreduciblyDiagDominant.spectralRadius_sorMatrix_one_lt_one`: the Jacobi and the
-  Gauss–Seidel matrices of an irreducibly diagonally dominant matrix have spectral radius less
+* {forward}`Matrix.diag_ne_zero_of_sum_row_lt_diag`,
+  {forward}`Matrix.diag_ne_zero_of_sum_col_lt_diag`: the diagonal entries of a matrix strictly
+  diagonally dominant by rows or by columns are nonzero.
+* {forward}`Matrix.exists_norm_jacobiMatrix_mulVec_le_of_sum_row_lt_diag`,
+  {forward}`Matrix.exists_norm_sorMatrix_one_mulVec_le_of_sum_row_lt_diag`: the Jacobi and the
+  Gauss–Seidel matrices contract the maximum norm by a factor $`q < 1`.
+* {forward}`Matrix.isTopologicallyNilpotent_jacobiMatrix_of_sum_row_lt_diag`,
+  {forward}`Matrix.isTopologicallyNilpotent_sorMatrix_one_of_sum_row_lt_diag`: their powers tend to
+  $`0`.
+* {forward}`Matrix.tendsto_jacobiIterate_of_sum_row_lt_diag`,
+  {forward}`Matrix.tendsto_sorIterate_one_of_sum_row_lt_diag`: the Jacobi and the Gauss–Seidel
+  iterates tend to $`A^{-1} b`.
+* {forward}`Matrix.IsIrreduciblyDiagDominant.spectralRadius_jacobiMatrix_lt_one`,
+  {forward}`Matrix.IsIrreduciblyDiagDominant.spectralRadius_sorMatrix_one_lt_one`: the Jacobi and
+  the Gauss–Seidel matrices of an irreducibly diagonally dominant matrix have spectral radius less
   than one.
-* `Matrix.spectralRadius_jacobiMatrix_lt_one_of_isIrreduciblyDiagDominant_transpose`,
-  `Matrix.spectralRadius_sorMatrix_one_lt_one_of_isIrreduciblyDiagDominant_transpose`: the same
-  when the transpose is irreducibly diagonally dominant.
-* `Matrix.spectralRadius_jacobiMatrix_lt_one_of_sum_col_lt_diag`,
-  `Matrix.spectralRadius_sorMatrix_one_lt_one_of_sum_col_lt_diag`: the same for a matrix strictly
-  diagonally dominant by columns.
+* {forward}`Matrix.spectralRadius_jacobiMatrix_lt_one_of_isIrreduciblyDiagDominant_transpose`,
+  {forward}`Matrix.spectralRadius_sorMatrix_one_lt_one_of_isIrreduciblyDiagDominant_transpose`: the
+  same when the transpose is irreducibly diagonally dominant.
+* {forward}`Matrix.spectralRadius_jacobiMatrix_lt_one_of_sum_col_lt_diag`,
+  {forward}`Matrix.spectralRadius_sorMatrix_one_lt_one_of_sum_col_lt_diag`: the same for a matrix
+  strictly diagonally dominant by columns.
 
 ## References
 
-* Yousef Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
+* Yousef Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
   Theorem 4.9, p. 121. Saad's Definition 4.5 states dominance with sums over a column, while the
   proof of Theorem 4.9 uses sums over a row; the contraction statements here are in the row
   form, and the spectral radius statements cover irreducible dominance by rows and by columns and
   strict dominance by columns.
-* W. Auzinger and J. M. Melenk, *Iterative Solution of Large Linear Systems*, lecture notes,
+* W. Auzinger and J. M. Melenk, _Iterative Solution of Large Linear Systems_, lecture notes,
   TU Wien, 2023: Theorem 5.5, p. 37, for the Jacobi and Gauss–Seidel matrices of an irreducibly
   diagonally dominant matrix.
 -/
@@ -105,7 +113,7 @@ theorem diag_ne_zero_of_sum_col_lt_diag {α : Type*} [NormedAddCommGroup α] [De
     {M : Matrix ι ι α} (h : ∀ i, ∑ j ∈ univ.erase i, ‖M j i‖ < ‖M i i‖) (i : ι) : M i i ≠ 0 :=
   diag_ne_zero_of_sum_row_lt_diag (M := Mᵀ) (by simpa only [transpose_apply] using h) i
 
-/-- Finitely many reals below `1` have a common bound `q` with `0 ≤ q < 1`. -/
+/-- Finitely many reals below $`1` have a common bound $`q` with $`0 \le q < 1`. -/
 private theorem exists_nonneg_lt_one_forall_le {β : Type*} [Finite β] {f : β → ℝ}
     (h : ∀ i, f i < 1) : ∃ q, 0 ≤ q ∧ q < 1 ∧ ∀ i, f i ≤ q := by
   obtain ⟨⟨q, hq⟩, hfq⟩ := Finite.exists_le fun i ↦ (⟨f i, h i⟩ : Set.Iio (1 : ℝ))
@@ -116,8 +124,8 @@ section Jacobi
 
 variable [DecidableEq ι]
 
-/-- Row `i` of the Jacobi matrix applied to `v` is bounded by
-`(∑ j ∈ univ.erase i, ‖A i j‖) / ‖A i i‖` times the maximum norm of `v`. -/
+/-- Row {lean}`i` of the Jacobi matrix applied to {lean}`v` is bounded by
+{lean}`(∑ j ∈ univ.erase i, ‖A i j‖) / ‖A i i‖` times the maximum norm of {lean}`v`. -/
 private theorem norm_jacobiMatrix_mulVec_apply_le (hA : ∀ i, A i i ≠ 0) (v : ι → 𝕜) (i : ι) :
     ‖(jacobiMatrix A *ᵥ v) i‖ ≤ (∑ j ∈ univ.erase i, ‖A i j‖) / ‖A i i‖ * ‖v‖ := by
   have hJ (j : ι) : jacobiMatrix A i j = (1 : Matrix ι ι 𝕜) i j - (A i i)⁻¹ * A i j := by
@@ -129,9 +137,10 @@ private theorem norm_jacobiMatrix_mulVec_apply_le (hA : ∀ i, A i i ≠ 0) (v :
   rw [norm_mul, hJj]
   exact mul_le_mul_of_nonneg_left (norm_le_pi_norm v j) (by positivity)
 
-/-- The Jacobi matrix of a matrix that is strictly diagonally dominant by rows contracts the
-maximum norm on vectors: `‖jacobiMatrix A *ᵥ v‖ ≤ q * ‖v‖` for some `q < 1` and every `v`. One
-can take `q` to be the largest of the ratios `(∑ j ∈ univ.erase i, ‖A i j‖) / ‖A i i‖`. -/
+/-- The Jacobi matrix of a matrix that is strictly diagonally dominant by rows contracts the maximum
+norm on vectors: $`\|\operatorname{jacobiMatrix}(A) v\| \le q \|v\|` for some $`q < 1` and every
+$`v`. One can take $`q` to be the largest of the ratios
+$`\left(\sum_{j \in \operatorname{univ} \setminus \{i\}} \|A(i, j)\|\right) / \|A(i, i)\|`. -/
 theorem exists_norm_jacobiMatrix_mulVec_le_of_sum_row_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖) :
     ∃ q < 1, ∀ v, ‖jacobiMatrix A *ᵥ v‖ ≤ q * ‖v‖ := by
@@ -143,15 +152,16 @@ theorem exists_norm_jacobiMatrix_mulVec_le_of_sum_row_lt_diag
     (mul_le_mul_of_nonneg_right (hfq i) (norm_nonneg v))
 
 /-- The Jacobi matrix of a matrix that is strictly diagonally dominant by rows is topologically
-nilpotent: its powers tend to `0`. -/
+nilpotent: its powers tend to $`0`. -/
 theorem isTopologicallyNilpotent_jacobiMatrix_of_sum_row_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖) :
     IsTopologicallyNilpotent (jacobiMatrix A) :=
   let ⟨_, hq, hv⟩ := exists_norm_jacobiMatrix_mulVec_le_of_sum_row_lt_diag h
   isTopologicallyNilpotent_of_norm_mulVec_le hq hv
 
-/-- If `A` is strictly diagonally dominant by rows, the Jacobi iterates for `A *ᵥ x = b` converge
-to the solution `A⁻¹ *ᵥ b` from every starting vector `x₀` (Saad, Theorem 4.9). -/
+/-- If {lean}`A` is strictly diagonally dominant by rows, the Jacobi iterates for $`A x = b`
+converge to the solution {lean}`A⁻¹ *ᵥ b` from every starting vector {lean}`x₀` (Saad, Theorem 4.9).
+-/
 theorem tendsto_jacobiIterate_of_sum_row_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖) (b x₀ : ι → 𝕜) :
     Tendsto (jacobiIterate A b x₀) atTop (𝓝 (A⁻¹ *ᵥ b)) := by
@@ -168,9 +178,9 @@ section GaussSeidel
 
 variable [LinearOrder ι]
 
-/-- For `i ≠ j`, the entry `A i j` lies in exactly one of the strictly lower and the strictly
-upper triangular parts of `A`, so the off-diagonal row sum of norms splits into the row sums of
-norms of the two parts. -/
+/-- For $`i \ne j`, the entry $`A(i, j)` lies in exactly one of the strictly lower and the strictly
+upper triangular parts of {lean}`A`, so the off-diagonal row sum of norms splits into the row sums
+of norms of the two parts. -/
 private theorem sum_norm_strictLowerPart_add_sum_norm_strictUpperPart (A : Matrix ι ι 𝕜)
     (i : ι) :
     ∑ j, ‖strictLowerPart A i j‖ + ∑ j, ‖strictUpperPart A i j‖ = ∑ j ∈ univ.erase i, ‖A i j‖ := by
@@ -180,8 +190,8 @@ private theorem sum_norm_strictLowerPart_add_sum_norm_strictUpperPart (A : Matri
   · simp [hji, hji.not_gt]
   · simp [hij, hij.not_gt]
 
-/-- Row `i` of the Gauss–Seidel equation `(D + L) *ᵥ w = -(U *ᵥ v)` for
-`w = sorMatrix A 1 *ᵥ v`, in norms. -/
+/-- Row {lean}`i` of the Gauss–Seidel equation $`(D + L) w = -(U v)` for
+$`w = \operatorname{sorMatrix}(A, 1) v`, in norms. -/
 private theorem norm_mul_norm_sorMatrix_one_mulVec_apply_le (hA : ∀ i, A i i ≠ 0)
     (v : ι → 𝕜) (i : ι) :
     ‖A i i‖ * ‖(sorMatrix A 1 *ᵥ v) i‖ ≤
@@ -199,10 +209,10 @@ private theorem norm_mul_norm_sorMatrix_one_mulVec_apply_le (hA : ∀ i, A i i �
   exact (norm_add_le _ _).trans
     (add_le_add (norm_mulVec_apply_le _ _ _) (norm_mulVec_apply_le _ _ _))
 
-/-- The Gauss–Seidel matrix `sorMatrix A 1` of a matrix that is strictly diagonally dominant by
-rows contracts the maximum norm on vectors: `‖sorMatrix A 1 *ᵥ v‖ ≤ q * ‖v‖` for some `q < 1` and
-every `v`. One can take `q` to be the largest of the ratios
-`(∑ j > i, ‖A i j‖) / (‖A i i‖ - ∑ j < i, ‖A i j‖)`. -/
+/-- The Gauss–Seidel matrix {lean}`sorMatrix A 1` of a matrix that is strictly diagonally dominant
+by rows contracts the maximum norm on vectors: $`\|\operatorname{sorMatrix}(A, 1) v\| \le q \|v\|`
+for some $`q < 1` and every $`v`. One can take $`q` to be the largest of the ratios
+$`\left(\sum_{j > i} \|A(i, j)\|\right) / \left(\|A(i, i)\| - \sum_{j < i} \|A(i, j)\|\right)`. -/
 theorem exists_norm_sorMatrix_one_mulVec_le_of_sum_row_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖) :
     ∃ q < 1, ∀ v, ‖sorMatrix A 1 *ᵥ v‖ ≤ q * ‖v‖ := by
@@ -229,17 +239,17 @@ theorem exists_norm_sorMatrix_one_mulVec_le_of_sum_row_lt_diag
     linarith
   exact hle.trans (mul_le_mul_of_nonneg_right (hfq i) (norm_nonneg v))
 
-/-- The Gauss–Seidel matrix `sorMatrix A 1` of a matrix that is strictly diagonally dominant by
-rows is topologically nilpotent: its powers tend to `0`. -/
+/-- The Gauss–Seidel matrix {lean}`sorMatrix A 1` of a matrix that is strictly diagonally dominant
+by rows is topologically nilpotent: its powers tend to $`0`. -/
 theorem isTopologicallyNilpotent_sorMatrix_one_of_sum_row_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖) :
     IsTopologicallyNilpotent (sorMatrix A 1) :=
   let ⟨_, hq, hv⟩ := exists_norm_sorMatrix_one_mulVec_le_of_sum_row_lt_diag h
   isTopologicallyNilpotent_of_norm_mulVec_le hq hv
 
-/-- If `A` is strictly diagonally dominant by rows, the Gauss–Seidel iterates (the SOR iterates
-with `ω = 1`) for `A *ᵥ x = b` converge to the solution `A⁻¹ *ᵥ b` from every starting vector
-`x₀` (Saad, Theorem 4.9). -/
+/-- If {lean}`A` is strictly diagonally dominant by rows, the Gauss–Seidel iterates (the SOR
+iterates with $`\omega = 1`) for $`A x = b` converge to the solution {lean}`A⁻¹ *ᵥ b` from every
+starting vector {lean}`x₀` (Saad, Theorem 4.9). -/
 theorem tendsto_sorIterate_one_of_sum_row_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A i j‖ < ‖A i i‖) (b x₀ : ι → 𝕜) :
     Tendsto (sorIterate A 1 b x₀) atTop (𝓝 (A⁻¹ *ᵥ b)) := by
@@ -258,10 +268,11 @@ section SpectralRadius
 
 variable [DecidableEq ι]
 
-/-- `A` is nonsingular under scaling: every matrix `B` whose diagonal entries are at least `r`
-times those of `A` in norm, and whose off-diagonal entries are at most `r` times those of `A` in
-norm and vanish only where those of `A` do, for some `r > 0`, has nonzero determinant. The
-matrices `μ D + L + U` and `μ (D + L) + U` with `1 ≤ ‖μ‖` are of this form, with `r = ‖μ‖`. -/
+/-- {lean}`A` is nonsingular under scaling: every matrix $`B` whose diagonal entries are at least
+$`r` times those of {lean}`A` in norm, and whose off-diagonal entries are at most $`r` times those
+of {lean}`A` in norm and vanish only where those of {lean}`A` do, for some $`r > 0`, has nonzero
+determinant. The matrices $`\mu D + L + U` and $`\mu (D + L) + U` with $`1 \le \|\mu\|` are of this
+form, with $`r = \|\mu\|`. -/
 private def ScaledNonsingular (A : Matrix ι ι 𝕜) : Prop :=
   ∀ (B : Matrix ι ι 𝕜) (r : ℝ), 0 < r → (∀ i, r * ‖A i i‖ ≤ ‖B i i‖) →
     (∀ i j, i ≠ j → ‖B i j‖ ≤ r * ‖A i j‖) → (∀ i j, i ≠ j → A i j ≠ 0 → B i j ≠ 0) →
@@ -291,9 +302,10 @@ private theorem scaledNonsingular_of_sum_col_lt_diag
     _ < r * ‖A i i‖ := mul_lt_mul_of_pos_left (h i) hr
     _ ≤ ‖B i i‖ := hdiag i
 
-/-- The Jacobi matrix of `A` has spectral radius less than one when the diagonal entries of `A`
-are nonzero and `A` is nonsingular under scaling: for `1 ≤ ‖μ‖`, the matrix
-`D * (μ - jacobiMatrix A) = A + (μ - 1) • D` is nonsingular, hence so is `μ - jacobiMatrix A`. -/
+/-- The Jacobi matrix of {lean}`A` has spectral radius less than one when the diagonal entries of
+{lean}`A` are nonzero and {lean}`A` is nonsingular under scaling: for $`1 \le \|\mu\|`, the matrix
+$`D \cdot (\mu - \operatorname{jacobiMatrix}(A)) = A + (\mu - 1) \cdot D` is nonsingular, hence so
+is $`\mu - \operatorname{jacobiMatrix}(A)`. -/
 private theorem spectralRadius_jacobiMatrix_lt_one_of_scaledNonsingular (hA : ∀ i, A i i ≠ 0)
     (hdet : ScaledNonsingular A) : spectralRadius 𝕜 (jacobiMatrix A) < 1 := by
   have hu (i : ι) : IsUnit (A i i) := (hA i).isUnit
@@ -341,10 +353,10 @@ section SpectralRadiusGaussSeidel
 
 variable [LinearOrder ι]
 
-/-- The Gauss–Seidel matrix of `A` has spectral radius less than one when the diagonal entries
-of `A` are nonzero and `A` is nonsingular under scaling: for `1 ≤ ‖μ‖`, the matrix
-`(D + L) * (μ - sorMatrix A 1) = μ • (D + L) + U` is nonsingular, hence so is
-`μ - sorMatrix A 1`. -/
+/-- The Gauss–Seidel matrix of {lean}`A` has spectral radius less than one when the diagonal entries
+of {lean}`A` are nonzero and {lean}`A` is nonsingular under scaling: for $`1 \le \|\mu\|`, the
+matrix $`(D + L) \cdot (\mu - \operatorname{sorMatrix}(A, 1)) = \mu \cdot (D + L) + U` is
+nonsingular, hence so is $`\mu - \operatorname{sorMatrix}(A, 1)`. -/
 private theorem spectralRadius_sorMatrix_one_lt_one_of_scaledNonsingular (hA : ∀ i, A i i ≠ 0)
     (hdet : ScaledNonsingular A) : spectralRadius 𝕜 (sorMatrix A 1) < 1 := by
   have hu (i : ι) : IsUnit (A i i) := (hA i).isUnit
@@ -374,23 +386,23 @@ private theorem spectralRadius_sorMatrix_one_lt_one_of_scaledNonsingular (hA : �
       split_ifs <;> simp [hμ0, hA]
   exact isUnit_of_mul_isUnit_right (hB ▸ (isUnit_iff_isUnit_det B).mpr hBdet.isUnit)
 
-/-- The Gauss–Seidel matrix `sorMatrix A 1` of an irreducibly diagonally dominant matrix has
+/-- The Gauss–Seidel matrix {lean}`sorMatrix A 1` of an irreducibly diagonally dominant matrix has
 spectral radius less than one (Auzinger and Melenk, Theorem 5.5). -/
 theorem IsIrreduciblyDiagDominant.spectralRadius_sorMatrix_one_lt_one
     (hA : A.IsIrreduciblyDiagDominant) : spectralRadius 𝕜 (sorMatrix A 1) < 1 :=
   spectralRadius_sorMatrix_one_lt_one_of_scaledNonsingular hA.diag_ne_zero hA.scaledNonsingular
 
-/-- The Gauss–Seidel matrix `sorMatrix A 1` of a matrix whose transpose is irreducibly diagonally
-dominant (that is, irreducibly diagonally dominant by columns) has spectral radius less than one
-(Saad, Theorem 4.9). -/
+/-- The Gauss–Seidel matrix {lean}`sorMatrix A 1` of a matrix whose transpose is irreducibly
+diagonally dominant (that is, irreducibly diagonally dominant by columns) has spectral radius less
+than one (Saad, Theorem 4.9). -/
 theorem spectralRadius_sorMatrix_one_lt_one_of_isIrreduciblyDiagDominant_transpose
     (hA : Aᵀ.IsIrreduciblyDiagDominant) : spectralRadius 𝕜 (sorMatrix A 1) < 1 :=
   spectralRadius_sorMatrix_one_lt_one_of_scaledNonsingular
     (fun i ↦ by simpa only [transpose_apply] using hA.diag_ne_zero i)
     (scaledNonsingular_of_isIrreduciblyDiagDominant_transpose hA)
 
-/-- The Gauss–Seidel matrix `sorMatrix A 1` of a matrix that is strictly diagonally dominant by
-columns has spectral radius less than one (Saad, Theorem 4.9). -/
+/-- The Gauss–Seidel matrix {lean}`sorMatrix A 1` of a matrix that is strictly diagonally dominant
+by columns has spectral radius less than one (Saad, Theorem 4.9). -/
 theorem spectralRadius_sorMatrix_one_lt_one_of_sum_col_lt_diag
     (h : ∀ i, ∑ j ∈ univ.erase i, ‖A j i‖ < ‖A i i‖) : spectralRadius 𝕜 (sorMatrix A 1) < 1 :=
   spectralRadius_sorMatrix_one_lt_one_of_scaledNonsingular (diag_ne_zero_of_sum_col_lt_diag h)

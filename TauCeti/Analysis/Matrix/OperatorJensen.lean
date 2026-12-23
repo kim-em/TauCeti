@@ -18,65 +18,72 @@ import TauCeti.Analysis.Matrix.Order
 import TauCeti.LinearAlgebra.Matrix.Block.Congruence
 import TauCeti.LinearAlgebra.Matrix.Block.Spectrum
 import TauCeti.LinearAlgebra.Matrix.StarProjection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator Jensen and Davis isometry compression
 
-Let `V` be an isometry, a rectangular matrix with `Vᴴ * V = 1`, and let `f` be operator concave:
-`A ↦ cfc f A` is concave on a set `S` of square matrices closed under unitary conjugation. Then
-compressing by `V` lowers the functional calculus,
+Let $`V` be an isometry, a rectangular matrix with $`V^{H} \cdot V = 1`, and let $`f` be operator
+concave: $`A \mapsto \operatorname{cfc}(f, A)` is concave on a set $`S` of square matrices closed
+under unitary conjugation. Then compressing by $`V` lowers the functional calculus,
 
-`Vᴴ * cfc f A * V ≤ cfc f (Vᴴ * A * V)` for Hermitian `A ∈ S`,
+$`V^{H} \cdot \operatorname{cfc}(f, A) \cdot V \le \operatorname{cfc}(f, V^{H} \cdot A \cdot V)` for
+Hermitian $`A \in S`,
 
-`Matrix.conjTranspose_mul_cfc_mul_le_cfc_conjTranspose_mul_mul`. For the logarithm, which Mathlib
-proves operator concave on the strictly positive elements (`CFC.concaveOn_log`), this is the
-compression inequality `-log (Vᴴ * A * V) ≤ Vᴴ * (-log A) * V` for positive definite `A`,
-`Matrix.PosDef.conjTranspose_mul_log_mul_le_log`. Applied to the partial-trace isometry and the
-relative modular operator, this compression inequality is the operator inequality behind the
-monotonicity of the relative entropy under partial traces, and so behind the strong subadditivity
-of the von Neumann entropy.
+{forward}`Matrix.conjTranspose_mul_cfc_mul_le_cfc_conjTranspose_mul_mul`. For the logarithm, which
+Mathlib proves operator concave on the strictly positive elements ({name}`CFC.concaveOn_log`), this
+is the compression inequality $`-\log(V^{H} \cdot A \cdot V) \le V^{H} \cdot (-\log A) \cdot V` for
+positive definite $`A`, {forward}`Matrix.PosDef.conjTranspose_mul_log_mul_le_log`. Applied to the
+partial-trace isometry and the relative modular operator, this compression inequality is the
+operator inequality behind the monotonicity of the relative entropy under partial traces, and so
+behind the strong subadditivity of the von Neumann entropy.
 
 For the native operator-convex predicate, the same reflection gives the reversed inequality.
 Davis's criterion is the converse, obtained by compressing a two-block diagonal matrix
 by the column formed by the two square roots of the scalar interpolation weights.
 Stacking a finite family of Kraus operators extends the inequality to their sum.
-Adding the square root of the defect `1 - Kᴴ * K` gives the contraction inequality with
-its explicit `f 0` term and hence the Hansen–Pedersen inequality.
+Adding the square root of the defect $`1 - K^{H} \cdot K` gives the contraction inequality with
+its explicit $`f(0)` term and hence the Hansen–Pedersen inequality.
 
 ## Main results
 
-* `TauCeti.isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le` is
+* {forward}`TauCeti.isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le` is
   Davis's isometry criterion.
-* `TauCeti.IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le`: finite Kraus Jensen.
-* `TauCeti.IsOperatorConvexOn.cfc_conjTranspose_mul_mul_le_add_of_conjTranspose_mul_self_le_one`
+* {forward}`TauCeti.IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le`: finite Kraus Jensen.
+* {forward}`TauCeti.IsOperatorConvexOn.cfc_conjTranspose_mul_mul_le_add_of_conjTranspose_mul_self_le_one`
   gives the inequality with its correction term.
-* `TauCeti.IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_add_le_of_conjTranspose_mul_self_le_one`
-  gives the concave inequality with its correction term, for either sign of `f 0`.
-* `TauCeti.IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_le_cfc_of_conjTranspose_mul_self_le_one`
-  gives the concave Hansen–Pedersen inequality when `0 ≤ f 0`.
-* `TauCeti.isOperatorConvexOn_and_apply_zero_nonpos_iff_forall_cfc_conjTranspose_mul_mul_le`
+* {forward}`TauCeti.IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_add_le_of_conjTranspose_mul_self_le_one`
+  gives the concave inequality with its correction term, for either sign of $`f(0)`.
+* {forward}`TauCeti.IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_le_cfc_of_conjTranspose_mul_self_le_one`
+  gives the concave Hansen–Pedersen inequality when $`0 \le f 0`.
+* {forward}`TauCeti.isOperatorConvexOn_and_apply_zero_nonpos_iff_forall_cfc_conjTranspose_mul_mul_le`
   gives the contraction criterion.
 
 ## The argument
 
-Let `P = V * Vᴴ` be the projection onto the range of `V` and `U = 2 • P - 1` the reflection
-across it, a self-adjoint unitary with `U * V = V`. The pinching `C = (A + U * A * U) / 2` of `A`
-is `P * A * P + (1 - P) * A * (1 - P)`, so the range of `V` is invariant,
-`C * V = V * (Vᴴ * A * V)`. The functional calculus preserves intertwiners
-(`Matrix.IsHermitian.cfc_mul_eq_mul_cfc`), hence `Vᴴ * cfc f C * V = cfc f (Vᴴ * A * V)` and
-`cfc f (U * A * U) = U * cfc f A * U`. Concavity at the midpoint gives
-`(cfc f A + U * cfc f A * U) / 2 ≤ cfc f C`, and compressing both sides by `V` gives the
-inequality, since `U * V = V`.
+Let $`P = V \cdot V^{H}` be the projection onto the range of $`V` and $`U = 2 \cdot P - 1` the
+reflection across it, a self-adjoint unitary with $`U \cdot V = V`. The pinching
+$`C = (A + U \cdot A \cdot U) / 2` of $`A` is $`P \cdot A \cdot P + (1 - P) \cdot A \cdot (1 - P)`,
+so the range of $`V` is invariant, $`C \cdot V = V \cdot (V^{H} \cdot A \cdot V)`. The functional
+calculus preserves intertwiners ({name}`Matrix.IsHermitian.cfc_mul_eq_mul_cfc`), hence
+$`V^{H} \cdot \operatorname{cfc}(f, C) \cdot V = \operatorname{cfc}(f, V^{H} \cdot A \cdot V)` and
+$`\operatorname{cfc}(f, U \cdot A \cdot U) = U \cdot \operatorname{cfc}(f, A) \cdot U`. Concavity at
+the midpoint gives
+$`(\operatorname{cfc}(f, A) + U \cdot \operatorname{cfc}(f, A) \cdot U) / 2 \le \operatorname{cfc}(f, C)`,
+and compressing both sides by $`V` gives the inequality, since $`U \cdot V = V`.
 
 ## References
 
-* F. Hansen, G. K. Pedersen, *Jensen's inequality for operators and Löwner's theorem*, Math. Ann.
-  **258** (1982), 229–241.
-* F. Hansen, G. K. Pedersen, *Jensen's operator inequality*, Bull. London Math. Soc. **35**
+* F. Hansen, G. K. Pedersen, _Jensen's inequality for operators and Löwner's theorem_, Math. Ann.
+  *258* (1982), 229–241.
+* F. Hansen, G. K. Pedersen, _Jensen's operator inequality_, Bull. London Math. Soc. *35*
   (2003), 553–564.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), Section V.2
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), Section V.2
   (operator convex functions and Jensen's inequality for compressions).
-* Axiom Math, [square root in a stacked matrix congruence](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Matrix/OperatorJensen.lean#L74-L92)
+* Axiom Math, [square root in a stacked matrix
+  congruence](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Matrix/OperatorJensen.lean#L74-L92)
   (Apache-2.0 proof-method reference for the contraction block calculation).
 -/
 
@@ -138,10 +145,11 @@ private theorem exists_reflected_cfc_compression (f : ℝ → ℝ)
   simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, hBcomp]
   module
 
-/-- **Jensen's operator inequality for isometries.** Let `f` be operator concave on a set `S` of
-matrices closed under unitary conjugation, in the sense that `A ↦ cfc f A` is concave on `S`. For
-a Hermitian `A ∈ S` and an isometry `V`, that is `Vᴴ * V = 1`, compressing by `V` lowers the
-functional calculus: `Vᴴ * cfc f A * V ≤ cfc f (Vᴴ * A * V)`. -/
+/-- *Jensen's operator inequality for isometries.* Let {lean}`f` be operator concave on a set
+{lean}`S` of matrices closed under unitary conjugation, in the sense that
+$`A \mapsto \operatorname{cfc}(f, A)` is concave on {lean}`S`. For a Hermitian $`A \in S` and an
+isometry {lean}`V`, that is {lean}`Vᴴ * V = 1`, compressing by {lean}`V` lowers the functional
+calculus: {lean}`Vᴴ * cfc f A * V ≤ cfc f (Vᴴ * A * V)`. -/
 theorem conjTranspose_mul_cfc_mul_le_cfc_conjTranspose_mul_mul {f : ℝ → ℝ}
     {S : Set (Matrix m m 𝕜)} (hf : ConcaveOn ℝ S (cfc f))
     (hS : ∀ a ∈ S, ∀ u ∈ unitary (Matrix m m 𝕜), u * a * star u ∈ S)
@@ -155,9 +163,10 @@ theorem conjTranspose_mul_cfc_mul_le_cfc_conjTranspose_mul_mul {f : ℝ → ℝ}
 
 -- the C⋆-algebra structure of `Matrix m m ℂ`, needed for `CFC.concaveOn_log`, is scoped
 open scoped Matrix.Norms.L2Operator in
-/-- **The compression inequality for the logarithm.** For a positive definite complex matrix `A`
-and an isometry `V`, that is `Vᴴ * V = 1`, `Vᴴ * log A * V ≤ log (Vᴴ * A * V)`; equivalently,
-`-log (Vᴴ * A * V) ≤ Vᴴ * (-log A) * V`. -/
+/-- *The compression inequality for the logarithm.* For a positive definite complex matrix {lean}`A`
+and an isometry {lean}`V`, that is {lean}`Vᴴ * V = 1`,
+{lean}`Vᴴ * CFC.log A * V ≤ CFC.log (Vᴴ * A * V)`; equivalently,
+$`-\log(V^{H} \cdot A \cdot V) \le V^{H} \cdot (-\log A) \cdot V`. -/
 theorem PosDef.conjTranspose_mul_log_mul_le_log {A : Matrix m m ℂ} (hA : A.PosDef)
     {V : Matrix m n ℂ} (hV : Vᴴ * V = 1) :
     Vᴴ * CFC.log A * V ≤ CFC.log (Vᴴ * A * V) :=
@@ -197,8 +206,8 @@ private theorem real_smul_one_compress (r : ℝ) (A : Matrix n n ℂ) :
     (r • (1 : Matrix n n ℂ))ᴴ * A * (r • (1 : Matrix n n ℂ)) = (r * r) • A := by
   simp [conjTranspose_smul, smul_smul]
 
-/-- The isometry inequality for finite Hermitian matrices with spectrum in `I` characterizes
-operator convexity on `I`. -/
+/-- The isometry inequality for finite Hermitian matrices with spectrum in {lean}`I` characterizes
+operator convexity on {lean}`I`. -/
 theorem isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le :
     IsOperatorConvexOn f I ↔
       ∀ {m n : Type} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
@@ -228,7 +237,7 @@ theorem isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le :
   exact H
 
 /-- Jensen's inequality for a finite family of rectangular Kraus matrices with
-`∑ j, (K j)ᴴ * K j = 1`. -/
+{lean}`∑ j, (K j)ᴴ * K j = 1`. -/
 theorem IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le {f : ℝ → ℝ} {I : Set ℝ}
     (hf : IsOperatorConvexOn f I) {m n ι : Type*}
     [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] [Fintype ι]
@@ -246,8 +255,8 @@ theorem IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le {f : ℝ → ℝ} {I
     using H
 
 /-- For an operator-convex function on a spectral set containing zero and a contraction
-`K` with `Kᴴ * K ≤ 1`,
-`cfc f (Kᴴ * A * K) ≤ Kᴴ * cfc f A * K + f 0 • (1 - Kᴴ * K)`. -/
+{lean}`K` with {lean}`Kᴴ * K ≤ 1`,
+{lean}`cfc f (Kᴴ * A * K) ≤ Kᴴ * cfc f A * K + f 0 • (1 - Kᴴ * K)`. -/
 theorem IsOperatorConvexOn.cfc_conjTranspose_mul_mul_le_add_of_conjTranspose_mul_self_le_one
     {f : ℝ → ℝ} {I : Set ℝ} (hf : IsOperatorConvexOn f I) (h0 : 0 ∈ I)
     {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
@@ -278,9 +287,9 @@ theorem IsOperatorConvexOn.cfc_conjTranspose_mul_mul_le_add_of_conjTranspose_mul
     conjTranspose_fromRows_mul_fromBlocks_mul_fromRows, Matrix.mul_zero, Matrix.zero_mul, add_zero,
     hzero] using H
 
-/-- The Hansen–Pedersen inequality for an operator-convex function on a spectral set `I`.
-If `0 ∈ I`, `f 0 ≤ 0`, and `Kᴴ * K ≤ 1`, then for Hermitian `A` with spectrum in `I`,
-`cfc f (Kᴴ * A * K) ≤ Kᴴ * cfc f A * K`. -/
+/-- The Hansen–Pedersen inequality for an operator-convex function on a spectral set {lean}`I`. If
+$`0 \in I`, {lean}`f 0 ≤ 0`, and {lean}`Kᴴ * K ≤ 1`, then for Hermitian {lean}`A` with spectrum in
+{lean}`I`, {lean}`cfc f (Kᴴ * A * K) ≤ Kᴴ * cfc f A * K`. -/
 theorem IsOperatorConvexOn.cfc_conjTranspose_mul_mul_le_of_conjTranspose_mul_self_le_one
     {f : ℝ → ℝ} {I : Set ℝ} (hf : IsOperatorConvexOn f I) (h0 : 0 ∈ I) (hf0 : f 0 ≤ 0)
     {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
@@ -290,9 +299,9 @@ theorem IsOperatorConvexOn.cfc_conjTranspose_mul_mul_le_of_conjTranspose_mul_sel
   exact (hf.cfc_conjTranspose_mul_mul_le_add_of_conjTranspose_mul_self_le_one h0 hA hAI hK).trans
     (add_le_of_nonpos_right (smul_nonpos_of_nonpos_of_nonneg hf0 (sub_nonneg.mpr hK)))
 
-/-- For an operator-concave function on a spectral set containing zero and a contraction
-`K` with `Kᴴ * K ≤ 1`,
-`Kᴴ * cfc f A * K + f 0 • (1 - Kᴴ * K) ≤ cfc f (Kᴴ * A * K)`, whatever the sign of `f 0`. -/
+/-- For an operator-concave function on a spectral set containing zero and a contraction {lean}`K`
+with {lean}`Kᴴ * K ≤ 1`, {lean}`Kᴴ * cfc f A * K + f 0 • (1 - Kᴴ * K) ≤ cfc f (Kᴴ * A * K)`,
+whatever the sign of {lean}`f 0`. -/
 theorem IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_add_le_of_conjTranspose_mul_self_le_one
     {f : ℝ → ℝ} {I : Set ℝ} (hf : IsOperatorConcaveOn f I) (h0 : 0 ∈ I)
     {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
@@ -304,9 +313,9 @@ theorem IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_add_le_of_conjTranspose_mu
   simp only [cfc_neg, Matrix.mul_neg, Matrix.neg_mul, neg_smul, ← neg_add] at h
   exact neg_le_neg_iff.1 h
 
-/-- The Hansen–Pedersen inequality for an operator-concave function on a spectral set `I`.
-If `0 ∈ I`, `0 ≤ f 0`, and `Kᴴ * K ≤ 1`, then for Hermitian `A` with spectrum in `I`,
-`Kᴴ * cfc f A * K ≤ cfc f (Kᴴ * A * K)`. -/
+/-- The Hansen–Pedersen inequality for an operator-concave function on a spectral set {lean}`I`. If
+$`0 \in I`, {lean}`0 ≤ f 0`, and {lean}`Kᴴ * K ≤ 1`, then for Hermitian {lean}`A` with spectrum in
+{lean}`I`, {lean}`Kᴴ * cfc f A * K ≤ cfc f (Kᴴ * A * K)`. -/
 theorem IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_le_cfc_of_conjTranspose_mul_self_le_one
     {f : ℝ → ℝ} {I : Set ℝ} (hf : IsOperatorConcaveOn f I) (h0 : 0 ∈ I) (hf0 : 0 ≤ f 0)
     {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
@@ -316,9 +325,10 @@ theorem IsOperatorConcaveOn.conjTranspose_mul_cfc_mul_le_cfc_of_conjTranspose_mu
   (le_add_of_nonneg_right (smul_nonneg hf0 (sub_nonneg.mpr hK))).trans
     (hf.conjTranspose_mul_cfc_mul_add_le_of_conjTranspose_mul_self_le_one h0 hA hAI hK)
 
-/-- For a spectral set containing zero, operator convexity with `f 0 ≤ 0` is equivalent to
-`cfc f (Kᴴ * A * K) ≤ Kᴴ * cfc f A * K` for all rectangular `K` with `Kᴴ * K ≤ 1` and
-finite Hermitian `A` with spectrum in the set. -/
+/-- For a spectral set containing zero, operator convexity with {lean}`f 0 ≤ 0` is equivalent to
+$`\operatorname{cfc}(f, K^{H} \cdot A \cdot K) \le K^{H} \cdot \operatorname{cfc}(f, A) \cdot K` for
+all rectangular $`K` with $`K^{H} \cdot K \le 1` and finite Hermitian $`A` with spectrum in the set.
+-/
 theorem isOperatorConvexOn_and_apply_zero_nonpos_iff_forall_cfc_conjTranspose_mul_mul_le
     {f : ℝ → ℝ} {I : Set ℝ} (h0 : 0 ∈ I) :
     IsOperatorConvexOn f I ∧ f 0 ≤ 0 ↔

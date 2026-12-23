@@ -18,70 +18,79 @@ import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Crossing
 import TauCeti.Geometry.Lie.Subgroup.Symplectic
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalization of the Conley–Zehnder index
 
-The Conley–Zehnder index `TauCeti.GLSymplectic.conleyZehnderIndex` of a path of symplectic matrices
-is minus the Robbin–Salamon index of its graphs relative to the diagonal. This file computes it for
-paths that never meet the eigenvalue `-1`, and proves the normalization (signature) axiom: for a
-nondegenerate symmetric matrix `S` with `‖S‖ < 2π` in the `ℓ²` operator norm, the path
-`t ↦ exp (t J S)`, `t ∈ [0, 1]`, has index `-signature(S) / 2`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two`). Its filter form, for every
-sufficiently small nondegenerate symmetric `S`, is
-`TauCeti.GLSymplectic.eventually_conleyZehnderIndex_eq_neg_signature_div_two`; for a fixed
-nondegenerate `S`, the paths `t ↦ exp (t J (ε S))` have this index for small `ε > 0`
-(`TauCeti.GLSymplectic.eventually_conleyZehnderIndex_exp_smul_eq_neg_signature_div_two`). For
-nondegenerate `S = diag (α, α)` this agrees with the computation on rotations
-`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation`; here `S` is an
-arbitrary nondegenerate symmetric matrix, in particular a Hessian that is not diagonalized by a
-symplectic basis.
+The Conley–Zehnder index {name}`TauCeti.GLSymplectic.conleyZehnderIndex` of a path of symplectic
+matrices is minus the Robbin–Salamon index of its graphs relative to the diagonal. This file
+computes it for paths that never meet the eigenvalue $`-1`, and proves the normalization (signature)
+axiom: for a nondegenerate symmetric matrix $`S` with $`\|S\| < 2\pi` in the $`\mathcal{l}^2`
+operator norm, the path $`t \mapsto \exp(t J S)`, $`t \in [0, 1]`, has index
+$`-\operatorname{signature}(S) / 2`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two`). Its filter form, for
+every sufficiently small nondegenerate symmetric $`S`, is
+{forward}`TauCeti.GLSymplectic.eventually_conleyZehnderIndex_eq_neg_signature_div_two`; for a fixed
+nondegenerate $`S`, the paths $`t \mapsto \exp(t J (\varepsilon S))` have this index for small
+$`\varepsilon > 0`
+({forward}`TauCeti.GLSymplectic.eventually_conleyZehnderIndex_exp_smul_eq_neg_signature_div_two`).
+For nondegenerate $`S = \operatorname{diag}(\alpha, \alpha)` this agrees with the computation on
+rotations {name}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation`;
+here $`S` is an arbitrary nondegenerate symmetric matrix, in particular a Hessian that is not
+diagonalized by a symplectic basis.
 
-For the form `ω(x, y) = xᵀ J y`, `exp (t J S)` is the linearized flow of the quadratic Hamiltonian
-`H(x) = xᵀ S x / 2` with `ι_{X_H} ω = dH`. Since `J` is unitary, `‖J S‖ = ‖S‖`
-(`Matrix.l2_opNorm_J_mul`), which is how the bound on `S` controls `exp (t J S)`.
+For the form $`\omega(x, y) = x^T J y`, $`\exp(t(J, S))` is the linearized flow of the quadratic
+Hamiltonian $`H(x) = x^T S x / 2` with $`\iota_{X_H} \omega = dH`. Since $`J` is unitary,
+$`\|J S\| = \|S\|` ({name}`Matrix.l2_opNorm_J_mul`), which is how the bound on $`S` controls
+$`\exp(t(J, S))`.
 
-## Paths avoiding `-1`
+## Paths avoiding $`-1`
 
-The diagonal straightening `T` sends the graph of a real matrix `Ψ` to the real span of
-`(Ψ + 1) + i (-J (Ψ - 1))`. If `Ψ` is symplectic and `Ψ + 1` is invertible, this is the graph
-`{x + i A x}` of the symmetric matrix
+The diagonal straightening $`T` sends the graph of a real matrix $`\Psi` to the real span of
+$`(\Psi + 1) + i (-J (\Psi - 1))`. If $`\Psi` is symplectic and $`\Psi + 1` is invertible, this is
+the graph $`\{x + i A x\}` of the symmetric matrix
 
-`A = (Ψ + 1)⁻ᵀ (Ψᵀ J - J Ψ) (Ψ + 1)⁻¹`,
+$`A = (\Psi + 1)^{-T} (\Psi^T J - J \Psi) (\Psi + 1)^{-1}`,
 
-the Cayley transform of `Ψ`, since `Ψᵀ J Ψ = J` gives `(Ψ + 1)ᵀ (-J (Ψ - 1)) = Ψᵀ J - J Ψ`. The
-localization axiom `Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_souriau_eq_cayley` then
-computes the index of a path `γ` none of whose matrices has eigenvalue `-1` from its endpoints,
-and Sylvester's law of inertia removes the congruence by `(Ψ + 1)⁻¹`:
+the Cayley transform of $`\Psi`, since $`\Psi^T J \Psi = J` gives
+$`(\Psi + 1)^T (-J (\Psi - 1)) = \Psi^T J - J \Psi`. The localization axiom
+{name}`Matrix.UnitaryGroup.maslovIndex_eq_signature_sub_of_souriau_eq_cayley` then computes the
+index of a path $`\gamma` none of whose matrices has eigenvalue $`-1` from its endpoints, and
+Sylvester's law of inertia removes the congruence by $`(\Psi + 1)^{-1}`:
 
-`CZ(γ) = (signature (Ψ₀ᵀ J - J Ψ₀) - signature (Ψ₁ᵀ J - J Ψ₁)) / 2`, `Ψᵢ = γ i`
+$`\operatorname{CZ}(\gamma) = (\operatorname{signature}(\Psi_0^T J - J \Psi_0) - \operatorname{signature}(\Psi_1^T J - J \Psi_1)) / 2`,
+$`\Psi_i = \gamma i`
 
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`). At `Ψ = 1` the
-matrix `Ψᵀ J - J Ψ` vanishes.
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`). At
+$`\Psi = 1` the matrix $`\Psi^T J - J \Psi` vanishes.
 
-## The path `exp (t J S)`
+## The path $`\exp(t(J, S))`
 
-A symplectic matrix `A` without eigenvalue `-1` has the symmetric symplectic Cayley transform
-`B = J (1 - A) (1 + A)⁻¹` (`Matrix.isSymm_symplecticCayley`), and the straightened graph `T Γ(A)`
-is the graph `{x + i B x}` of `B`, so its Souriau map is the Cayley transform of `B`
-(`TauCeti.GLSymplectic.coe_souriau_graphUnitaryFrame_eq_cayley`). Along `t ↦ exp (t J S)` with
-`‖S‖ < π` there is no eigenvalue `-1` (`Matrix.isUnit_exp_add_one_real`), and the crossing form
-formula `Matrix.UnitaryGroup.maslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley` applies to
-`B t = J (1 - exp (t J S)) (1 + exp (t J S))⁻¹`. Its only crossing is at `t = 0`, since
-`exp (t J S)` has no eigenvalue `1` for `0 < t ≤ 1` (`Matrix.isUnit_exp_sub_one_real`). There
-`B 0 = 0` and `B' 0 = S / 2`, so the crossing contributes half the signature of `S`. For
-`‖S‖ < 2π` the path is the catenation of the path of `S / 2` with a path along which
-`exp (t J S)` has no eigenvalue `1`, whose index vanishes by the zero axiom
-`TauCeti.GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`.
+A symplectic matrix $`A` without eigenvalue $`-1` has the symmetric symplectic Cayley transform
+$`B = J (1 - A) (1 + A)^{-1}` ({name}`Matrix.isSymm_symplecticCayley`), and the straightened graph
+$`T \Gamma(A)` is the graph $`\{x + i B x\}` of $`B`, so its Souriau map is the Cayley transform of
+$`B` ({name}`TauCeti.GLSymplectic.coe_souriau_graphUnitaryFrame_eq_cayley`). Along
+$`t \mapsto \exp(t J S)` with $`\|S\| < \pi` there is no eigenvalue $`-1`
+({name}`Matrix.isUnit_exp_add_one_real`), and the crossing form formula
+{name}`Matrix.UnitaryGroup.maslovIndex_eq_crossingForm_add_finsum_of_souriau_eq_cayley` applies to
+$`B t = J (1 - \exp (t J S)) (1 + \exp (t J S))^{-1}`. Its only crossing is at $`t = 0`, since
+$`\exp(t(J, S))` has no eigenvalue $`1` for $`0 < t \le 1` ({name}`Matrix.isUnit_exp_sub_one_real`).
+There $`B(0) = 0` and $`B'(0) = S / 2`, so the crossing contributes half the signature of $`S`. For
+$`\|S\| < 2\pi` the path is the catenation of the path of $`S / 2` with a path along which
+$`\exp(t(J, S))` has no eigenvalue $`1`, whose index vanishes by the zero axiom
+{name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (the Conley–Zehnder index as the index of graphs relative to the diagonal, and its
-  normalization on `exp (t J S)`).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2, Theorem 2.3 (the axioms of the Conley–Zehnder index,
-  including the normalization for symmetric `S` with `‖S‖ < 2π`).
+  normalization on $`\exp(t(J, S))`).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2, Theorem 2.3 (the axioms of the Conley–Zehnder index,
+  including the normalization for symmetric $`S` with $`\|S\| < 2\pi`).
 -/
 
 public section
@@ -96,8 +105,8 @@ namespace GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The straightened graph frame of a real matrix `Ψ` is
-`(1/√2) ((Ψ + 1) + i (-J (Ψ - 1)))`. -/
+/-- The straightened graph frame of a real matrix {lean}`Ψ` is
+$`(1/\sqrt{2}) ((\Psi + 1) + i (-J (\Psi - 1)))`. -/
 private theorem diagonalStraightening_mul_graphFrame_eq (Ψ : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     diagonalStraightening n * graphFrame Ψ = ((√2 : ℝ) : ℂ)⁻¹ •
       ((Ψ + 1).map ((↑) : ℝ → ℂ) + Complex.I • (-(J n ℝ * (Ψ - 1))).map ((↑) : ℝ → ℂ)) := by
@@ -122,8 +131,8 @@ private theorem diagonalStraightening_mul_graphFrame_eq (Ψ : Matrix (n ⊕ n) (
   · ring
   · linear_combination (-(x (Sum.inr i) : ℂ) - ((Ψ *ᵥ x) (Sum.inr i) : ℂ)) * I_sq
 
-/-- The symmetric matrix `(Ψ + 1)⁻ᵀ (Ψᵀ J - J Ψ) (Ψ + 1)⁻¹` whose graph is the straightened graph
-of `Ψ`, when `Ψ` is symplectic and `Ψ + 1` is invertible. -/
+/-- The symmetric matrix $`(\Psi + 1)^{-T} (\Psi^T J - J \Psi) (\Psi + 1)^{-1}` whose graph is the
+straightened graph of {lean}`Ψ`, when {lean}`Ψ` is symplectic and $`\Psi + 1` is invertible. -/
 private noncomputable def graphSymm (Ψ : Matrix (n ⊕ n) (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ :=
   ((Ψ + 1)⁻¹)ᵀ * (Ψᵀ * J n ℝ - J n ℝ * Ψ) * (Ψ + 1)⁻¹
 
@@ -146,8 +155,8 @@ private theorem signature_graphSymm {Ψ : Matrix (n ⊕ n) (n ⊕ n) ℝ} (h : I
 
 
 
-/-- The straightened graph of a symplectic matrix `Ψ` with `Ψ + 1` invertible is the graph
-`{x + i A x}` of the symmetric matrix `A = graphSymm Ψ`. -/
+/-- The straightened graph of a symplectic matrix {lean}`Ψ` with $`\Psi + 1` invertible is the graph
+$`\{x + i A x\}` of the symmetric matrix $`A = \operatorname{graphSymm}(\Psi)`. -/
 private theorem realImage_diagonalStraightening_mul_graphFrame {Ψ : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hΨ : Ψ ∈ symplecticGroup n ℝ) (h : IsUnit (Ψ + 1).det) :
     (diagonalStraightening n * graphFrame Ψ).realImage =
@@ -167,9 +176,10 @@ private theorem realImage_diagonalStraightening_mul_graphFrame {Ψ : Matrix (n �
     module
   rw [heq, realImage_mul_map_ofReal _ hu]
 
-/-- **The Conley–Zehnder index of a path avoiding the eigenvalue `-1`.** If no matrix of the path
-`γ` of symplectic matrices has eigenvalue `-1`, its Conley–Zehnder index is half the drop of the
-signature of the symmetric matrix `Ψᵀ J - J Ψ` from `Ψ = γ 0` to `Ψ = γ 1`. -/
+/-- *The Conley–Zehnder index of a path avoiding the eigenvalue $`-1`.* If no matrix of the path
+{lean}`γ` of symplectic matrices has eigenvalue $`-1`, its Conley–Zehnder index is half the drop of
+the signature of the symmetric matrix $`\Psi^T J - J \Psi` from $`\Psi = \gamma 0` to
+$`\Psi = \gamma 1`. -/
 theorem conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one {A B : GLSymplectic n ℝ}
     (γ : Path A B)
     (hγ : ∀ t, IsUnit (((γ t : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) + 1).det) :
@@ -212,17 +222,18 @@ open scoped Matrix.Norms.L2Operator
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-/-- Since `J` is unitary, `‖t J S‖ = |t| ‖S‖`. -/
+/-- Since {name}`J` is unitary, $`\|t J S\| = |t| \|S\|`. -/
 private theorem norm_smul_J_mul (t : ℝ) (S : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     ‖t • (J n ℝ * S)‖ = |t| * ‖S‖ := by
   rw [norm_smul, Real.norm_eq_abs, l2_opNorm_J_mul]
 
-/-- The symplectic Cayley transform `J (1 - exp (t J S)) (1 + exp (t J S))⁻¹` of `exp (t J S)`. -/
+/-- The symplectic Cayley transform $`J (1 - \exp (t J S)) (1 + \exp (t J S))^{-1}` of
+$`\exp(t(J, S))`. -/
 private noncomputable def cayleyGen (S : Matrix (n ⊕ n) (n ⊕ n) ℝ) (t : ℝ) :
     Matrix (n ⊕ n) (n ⊕ n) ℝ :=
   symplecticCayley (exp (t • (J n ℝ * S)))
 
-/-- The Cayley generator `cayleyGen S` has derivative `S / 2` at `t = 0`. -/
+/-- The Cayley generator {lean}`cayleyGen S` has derivative $`S / 2` at $`t = 0`. -/
 private theorem hasDerivAt_cayleyGen (S : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     HasDerivAt (cayleyGen S) ((2⁻¹ : ℝ) • S) 0 := by
   unfold cayleyGen
@@ -252,7 +263,8 @@ private theorem hasDerivAt_cayleyGen (S : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
   rw [hz, hi]
   simp [hX, ← Matrix.mul_assoc, J_squared]
 
-/-- The Cayley generator `cayleyGen S` is continuous where `1 + exp (t J S)` is invertible. -/
+/-- The Cayley generator {lean}`cayleyGen S` is continuous where $`1 + \exp(t(J, S))` is invertible.
+-/
 private theorem continuousOn_cayleyGen (S : Matrix (n ⊕ n) (n ⊕ n) ℝ) {s : Set ℝ}
     (hs : ∀ t ∈ s, IsUnit (1 + exp (t • (J n ℝ * S)))) :
     ContinuousOn (cayleyGen S) s := by
@@ -266,7 +278,7 @@ private theorem continuousOn_cayleyGen (S : Matrix (n ⊕ n) (n ⊕ n) ℝ) {s :
   exact ((NormedRing.inverse_continuousAt (hs t ht).unit).comp_of_eq
     (continuous_const.add hE).continuousAt (hs t ht).unit_spec.symm).continuousWithinAt
 
-/-- For `‖S‖ < π` and `0 ≤ t ≤ 1`, `exp (t J S)` has no eigenvalue `-1`. -/
+/-- For $`\|S\| < \pi` and $`0 \le t \le 1`, $`\exp(t(J, S))` has no eigenvalue $`-1`. -/
 private theorem isUnit_one_add_exp_smul_J_mul {S : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hSπ : ‖S‖ < Real.pi) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     IsUnit (1 + exp (t • (J n ℝ * S))) := by
@@ -275,15 +287,16 @@ private theorem isUnit_one_add_exp_smul_J_mul {S : Matrix (n ⊕ n) (n ⊕ n) �
   rw [norm_smul_J_mul, abs_of_nonneg ht.1]
   exact mul_le_of_le_one_left (norm_nonneg S) ht.2
 
-/-- For `S` invertible, `0 < t` and `t ‖S‖ < 2π`, `exp (t J S)` has no eigenvalue `1`. -/
+/-- For {lean}`S` invertible, $`0 < t` and $`t \|S\| < 2\pi`, $`\exp(t(J, S))` has no eigenvalue
+$`1`. -/
 private theorem isUnit_exp_smul_J_mul_sub_one {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hdet : S.det ≠ 0)
     {t : ℝ} (ht : 0 < t) (hb : t * ‖S‖ < 2 * Real.pi) :
     IsUnit (exp (t • (J n ℝ * S)) - 1) := by
   refine isUnit_exp_sub_one_real ((isUnit_iff_isUnit_det _).2 (by simp [ht.ne', hdet])) ?_
   rwa [norm_smul_J_mul, abs_of_pos ht]
 
-/-- For `S` symmetric with `‖S‖ < π`, the Cayley generator `cayleyGen S t` is symmetric for
-`0 ≤ t ≤ 1`. -/
+/-- For {lean}`S` symmetric with $`\|S\| < \pi`, the Cayley generator {lean}`cayleyGen S t` is
+symmetric for $`0 \le t \le 1`. -/
 private theorem isSymm_cayleyGen {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hS : S.IsSymm)
     (hSπ : ‖S‖ < Real.pi) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : (cayleyGen S t).IsSymm :=
   isSymm_symplecticCayley
@@ -291,8 +304,8 @@ private theorem isSymm_cayleyGen {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hS : S.Is
       ((LieAlgebra.Symplectic.sp n ℝ).smul_mem t (LieAlgebra.Symplectic.J_mul_mem_sp hS)))
     ((isUnit_iff_isUnit_det _).1 (isUnit_one_add_exp_smul_J_mul hSπ ht))
 
-/-- For `S` invertible with `‖S‖ < π`, the Cayley generator `cayleyGen S t` is invertible for
-`0 < t ≤ 1`. -/
+/-- For {lean}`S` invertible with $`\|S\| < \pi`, the Cayley generator {lean}`cayleyGen S t` is
+invertible for $`0 < t \le 1`. -/
 private theorem det_cayleyGen_ne_zero {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hdet : S.det ≠ 0)
     (hSπ : ‖S‖ < Real.pi) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (ht0 : t ≠ 0) :
     (cayleyGen S t).det ≠ 0 := by
@@ -305,8 +318,8 @@ private theorem det_cayleyGen_ne_zero {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hdet
     ((isUnit_iff_isUnit_det _).1 (isUnit_nonsing_inv_iff.2
       (isUnit_one_add_exp_smul_J_mul hSπ ht))).ne_zero
 
-/-- The signature axiom for `‖S‖ < π`, where `exp (t J S)` has no eigenvalue `-1` and the crossing
-form formula applies to the whole path. -/
+/-- The signature axiom for $`\|S\| < \pi`, where $`\exp(t(J, S))` has no eigenvalue $`-1` and the
+crossing form formula applies to the whole path. -/
 private theorem conleyZehnderIndex_expPath_J_mul_of_norm_lt_pi {S : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hS : S.IsSymm) (hdet : S.det ≠ 0) (hSπ : ‖S‖ < Real.pi) :
     conleyZehnderIndex (expPath (J n ℝ * S) (LieAlgebra.Symplectic.J_mul_mem_sp hS)) =
@@ -347,8 +360,9 @@ private theorem conleyZehnderIndex_expPath_J_mul_of_norm_lt_pi {S : Matrix (n �
   push_cast
   ring
 
-/-- The signature axiom for the path `TauCeti.GLSymplectic.expPath` of `J S`, with `‖S‖ < 2π`: the
-path of `S / 2` followed by a path along which `exp (t J S)` has no eigenvalue `1`. -/
+/-- The signature axiom for the path {name}`TauCeti.GLSymplectic.expPath` of {forward_lean}`J S`,
+with $`\|S\| < 2\pi`: the path of $`S / 2` followed by a path along which $`\exp(t(J, S))` has no
+eigenvalue $`1`. -/
 private theorem conleyZehnderIndex_expPath_J_mul_eq_neg_signature_div_two
     {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hS : S.IsSymm) (hdet : S.det ≠ 0) (hS2π : ‖S‖ < 2 * Real.pi) :
     conleyZehnderIndex (expPath (J n ℝ * S) (LieAlgebra.Symplectic.J_mul_mem_sp hS)) =
@@ -401,9 +415,10 @@ private theorem conleyZehnderIndex_expPath_J_mul_eq_neg_signature_div_two
     signature_smul_of_pos (by norm_num), conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq δ
     (k := 0) fun s ↦ finrank_eigenspace_toLin'_eq_zero (hδ1 s), add_zero]
 
-/-- **Normalization of the Conley–Zehnder index (the signature axiom).** If `S` is a nondegenerate
-symmetric matrix with `‖S‖ < 2π` for the `ℓ²` operator norm, the path `t ↦ exp (t J S)`,
-`t ∈ [0, 1]`, of symplectic matrices has Conley–Zehnder index `-signature(S) / 2`. -/
+/-- *Normalization of the Conley–Zehnder index (the signature axiom).* If {lean}`S` is a
+nondegenerate symmetric matrix with $`\|S\| < 2\pi` for the $`\mathcal{l}^2` operator norm, the path
+$`t \mapsto \exp(t J S)`, $`t \in [0, 1]`, of symplectic matrices has Conley–Zehnder index
+$`-\operatorname{signature}(S) / 2`. -/
 theorem conleyZehnderIndex_eq_neg_signature_div_two {S : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hS : S.IsHermitian) (hSdet : IsUnit S.det) (hS2π : ‖S‖ < 2 * Real.pi)
     {A B : GLSymplectic n ℝ} (γ : Path A B)
@@ -418,10 +433,10 @@ theorem conleyZehnderIndex_eq_neg_signature_div_two {S : Matrix (n ⊕ n) (n ⊕
   obtain rfl : γ = expPath (J n ℝ * S) hXsp := Path.ext (funext hγ')
   exact conleyZehnderIndex_expPath_J_mul_eq_neg_signature_div_two hS.isSymm hSdet.ne_zero hS2π
 
-/-- **Normalization of the Conley–Zehnder index near `0`.** For every sufficiently small
-nondegenerate symmetric matrix `S`, the path `t ↦ exp (t J S)`, `t ∈ [0, 1]`, of symplectic
-matrices has Conley–Zehnder index `-signature(S) / 2`. The explicit bound `‖S‖ < 2π` is
-`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two`. -/
+/-- *Normalization of the Conley–Zehnder index near $`0`.* For every sufficiently small
+nondegenerate symmetric matrix $`S`, the path $`t \mapsto \exp(t J S)`, $`t \in [0, 1]`, of
+symplectic matrices has Conley–Zehnder index $`-\operatorname{signature}(S) / 2`. The explicit bound
+$`\|S\| < 2\pi` is {name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two`. -/
 theorem eventually_conleyZehnderIndex_eq_neg_signature_div_two :
     ∀ᶠ S in 𝓝 (0 : Matrix (n ⊕ n) (n ⊕ n) ℝ), S.IsHermitian → IsUnit S.det →
       ∀ {A B : GLSymplectic n ℝ} (γ : Path A B),
@@ -435,9 +450,10 @@ theorem eventually_conleyZehnderIndex_eq_neg_signature_div_two :
 
 end SignatureAxiom
 
-/-- **Normalization of the Conley–Zehnder index for small multiples.** For a nondegenerate
-symmetric matrix `S` and every small `ε > 0`, the path `t ↦ exp (t J (ε S))`, `t ∈ [0, 1]`, of
-symplectic matrices has Conley–Zehnder index `-signature(S) / 2`. -/
+/-- *Normalization of the Conley–Zehnder index for small multiples.* For a nondegenerate symmetric
+matrix {lean}`S` and every small $`\varepsilon > 0`, the path
+$`t \mapsto \exp(t J (\varepsilon S))`, $`t \in [0, 1]`, of symplectic matrices has Conley–Zehnder
+index $`-\operatorname{signature}(S) / 2`. -/
 theorem eventually_conleyZehnderIndex_exp_smul_eq_neg_signature_div_two
     {S : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hS : S.IsHermitian) (hSdet : IsUnit S.det) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ {A B : GLSymplectic n ℝ} (γ : Path A B),

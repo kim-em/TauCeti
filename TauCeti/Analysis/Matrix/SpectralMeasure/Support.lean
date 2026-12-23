@@ -11,13 +11,17 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of a scalar matrix spectral measure
 
-`Matrix.IsHermitian.mem_support_vectorSpectralMeasure_iff` characterizes the support of
-`Matrix.IsHermitian.vectorSpectralMeasure` as the eigenvalues whose eigenspaces are not orthogonal
-to the given vector. Its finite support counts the contributing eigenvalues without multiplicity.
+{forward}`Matrix.IsHermitian.mem_support_vectorSpectralMeasure_iff` characterizes the support of
+{name}`Matrix.IsHermitian.vectorSpectralMeasure` as the eigenvalues whose eigenspaces are not
+orthogonal to the given vector. Its finite support counts the contributing eigenvalues without
+multiplicity.
 -/
 
 public section
@@ -30,7 +34,7 @@ namespace Matrix.IsHermitian
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A : Matrix ι ι 𝕜}
 
 /-- A point belongs to the support of the scalar spectral measure exactly when it is an
-eigenvalue with a nonzero coordinate of `b` in the corresponding part of the eigenbasis. -/
+eigenvalue with a nonzero coordinate of {lean}`b` in the corresponding part of the eigenbasis. -/
 theorem mem_support_vectorSpectralMeasure_iff_exists_eigenvectorBasis_repr_ne_zero
     (hA : A.IsHermitian) (b : ι → 𝕜) {t : ℝ} :
     t ∈ (hA.vectorSpectralMeasure b).support ↔
@@ -46,8 +50,8 @@ theorem mem_support_vectorSpectralMeasure_iff_exists_eigenvectorBasis_repr_ne_ze
     rw [Measure.support_smul_measure _ _ hweight, Measure.support_dirac, closure_singleton]
     simp [hi, eq_comm]
 
-/-- The support of the scalar spectral measure consists of the real eigenvalues of `A`
-whose eigenspaces are not orthogonal to `b`. -/
+/-- The support of the scalar spectral measure consists of the real eigenvalues of {lean}`A`
+whose eigenspaces are not orthogonal to {lean}`b`. -/
 theorem mem_support_vectorSpectralMeasure_iff (hA : A.IsHermitian) (b : ι → 𝕜) {t : ℝ} :
     t ∈ (hA.vectorSpectralMeasure b).support ↔
       ∃ v : ι → 𝕜, A *ᵥ v = (t : 𝕜) • v ∧ star v ⬝ᵥ b ≠ 0 := by

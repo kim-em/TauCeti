@@ -8,43 +8,55 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.NormBall
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.MeasureTheory.Integral.Bochner.ReCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volumes of norm balls bounded by an integral
 
-Let `ν` be a right-invariant measure on a group `S` and `j : S →* unitaryGroupOf Q` a continuous
-homomorphism into the unitary group of a unitary matrix `Q` of size `n ≥ 1`, with the operator
-norm, such that the ball `{s | ‖j s - 1‖ ≤ 1}` has finite measure. Write `N = n²`. Let
-`f : S → ℂ` be a.e. strongly measurable and bounded by `(2 / ‖j s‖) ^ (9 N)`, with values in the
-cone `‖f s‖ ≤ 2 Re (f s) + 6 β ^ (-50 N) (2 / ‖j s‖) ^ (9 N)`, and of modulus at least `1 / 4` on
-the ball `‖j s - 1‖ ≤ (200 β⁵)⁻¹`, where `β ≥ 10¹²`. Then `f` is integrable and the volume of
-the ball `{s | ‖j s‖ ≤ β + 1}` is at most `β ^ (20 N) ‖∫ f‖`.
+Let $`\nu` be a right-invariant measure on a group $`S` and $`j`, a monoid homomorphism from $`S` to
+{name}`Matrix.unitaryGroupOf` $`Q`, which is a continuous homomorphism into the unitary group of a
+unitary matrix $`Q` of size $`n \ge 1`, with the operator norm, such that the ball
+$`\{s \mid \|j(s) - 1\| \le 1\}` has finite measure. Write $`N = n^2`. Let $`f : S \to \mathbb{C}`
+be a.e. strongly measurable and bounded by $`(2 / \|j s\|)^{9 N}`, with values in the cone
+$`\|f s\| \le 2 \operatorname{Re} (f s) + 6 \beta^{-50 N} (2 / \|j s\|)^{9 N}`, and of modulus at
+least $`1 / 4` on the ball $`\|j s - 1\| \le (200 \beta^5)^{-1}`, where $`\beta \ge 10^{12}`. Then
+$`f` is integrable and the volume of the ball $`\{s \mid \|j(s)\| \le \beta + 1\}` is at most
+$`\beta^{20 N} \|\int f\|`.
 
-The real part of `∫ f` bounds the volume of the small ball from below, up to an error controlled
-by the integral of `(2 / ‖j s‖) ^ (9 N)`
-(`MeasureTheory.mul_measureReal_le_mul_norm_integral_add` with `k = 2`). That integral is bounded
-by `Matrix.unitaryGroupOf.integral_div_norm_pow_le_of_isMulRightInvariant`. The covering bound
-`Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le_of_isMulRightInvariant` compares the large
-ball with the small one, and the error is at most half the volume of the large ball.
+The real part of $`\int f` bounds the volume of the small ball from below, up to an error controlled
+by the integral of $`(2 / \|j s\|)^{9 N}`
+({name}`MeasureTheory.mul_measureReal_le_mul_norm_integral_add` with $`k = 2`). That integral is
+bounded by {name}`Matrix.unitaryGroupOf.integral_div_norm_pow_le_of_isMulRightInvariant`. The
+covering bound {name}`Matrix.unitaryGroupOf.measure_setOf_norm_mul_le_le_of_isMulRightInvariant`
+compares the large ball with the small one, and the error is at most half the volume of the large
+ball.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.integrable_and_measure_setOf_norm_le_le_pow_mul_norm_integral`: the
-  bound on the volume of the large ball described above.
+* {forward}`Matrix.unitaryGroupOf.integrable_and_measure_setOf_norm_le_le_pow_mul_norm_integral`:
+  the bound on the volume of the large ball described above.
 
 ## Provenance
 
-Adapted from `New.DiscreteSeries.measure_large_ball_le_pow_mul_small_ball`,
-`New.DiscreteSeries.integrable_and_measure_ball_le` and `New.DiscreteSeries.le_pow_mul_of_le`
-in `src/New/Appendix/DiscreteSeries/Periods.lean` of
-https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0;
-descended from https://github.com/lsernau/grh-lean). The source works with the groups `U(ζ)` of
-sign matrices, takes a proper homomorphism and uses its own covering and decay bounds with the
-constant `16 ^ c`. Here `Q` is any unitary matrix, the ball `{s | ‖j s - 1‖ ≤ 1}` is assumed to
-have finite measure, and the covering and decay bounds are those of
-`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.NormBall`. The integration step
-`New.DiscreteSeries.measureReal_div_four_le` is generalized in
-`TauCeti.MeasureTheory.Integral.Bochner.ReCone`.
+Adapted from the source's lemma bounding the large ball by a power times the small ball,
+[`New.DiscreteSeries.integrable_and_measure_ball_le`][Periods-519] and the source's power comparison
+lemma (adapted here as {forward}`Matrix.unitaryGroupOf.le_pow_mul_of_le`) in
+[src/New/Appendix/DiscreteSeries/Periods.lean][Periods] of
+https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
+https://github.com/lsernau/grh-lean). The source works with the groups $`U(\zeta)` of sign matrices,
+takes a proper homomorphism and uses its own covering and decay bounds with the constant $`16^c`.
+Here $`Q` is any unitary matrix, the ball $`\{s \mid \|j(s) - 1\| \le 1\}` is assumed to have finite
+measure, and the covering and decay bounds are those of
+{module}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.NormBall`. The integration step of the
+source (its auxiliary lemma bounding a quarter of the measure) is generalized in
+{module}`TauCeti.MeasureTheory.Integral.Bochner.ReCone`.
+
+[Periods]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Appendix/DiscreteSeries/Periods.lean
+[Periods-519]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Appendix/DiscreteSeries/Periods.lean#L519
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -58,8 +70,8 @@ variable {S : Type*} [Group S] [MeasurableSpace S] [MeasurableMul S] (ν : Measu
   [ν.IsMulRightInvariant] [TopologicalSpace S] [OpensMeasurableSpace S] {n : Type*} [Fintype n]
   [DecidableEq n] [Nonempty n] {Q : Matrix n n ℂ}
 
-/-- The covering factor for the radii `β + 1` and `(200 β⁵)⁻¹`: for `β ≥ 10¹²`,
-`(1 + 2 (β + 1)² / (200 β⁵)⁻¹) ^ (2 d) ≤ β ^ (16 d)`. -/
+/-- The covering factor for the radii $`\beta + 1` and $`(200 \beta^5)^{-1}`: for
+$`\beta \ge 10^{12}`, $`(1 + 2 (\beta + 1)^2 / (200 \beta^5)^{-1})^{2 d} \le \beta^{16 d}`. -/
 private theorem covering_factor_le {β : ℝ} (hβ : 10 ^ 12 ≤ β) (d : ℕ) :
     (1 + 2 * (β + 1) ^ 2 / (200 * β ^ 5)⁻¹) ^ (2 * d) ≤ β ^ (16 * d) := by
   have hβ1 : 1 ≤ β := le_trans (by norm_num) hβ
@@ -75,8 +87,8 @@ private theorem covering_factor_le {β : ℝ} (hβ : 10 ^ 12 ≤ β) (d : ℕ) :
   rw [show 16 * d = 8 * (2 * d) by ring, pow_mul β]
   gcongr
 
-/-- The constant of the decay integral for `c = 9 N` and real dimension `2 N`:
-`2 ^ (9 N) 3 ^ (2 N) (9 N) / (9 N - 4 N) ≤ 16 ^ (9 N)`. For `N = 0` the left side is `0`. -/
+/-- The constant of the decay integral for $`c = 9 N` and real dimension $`2 N`:
+$`2^{9 N} 3^{2 N} (9 N) / (9 N - 4 N) \le 16^{9 N}`. For $`N = 0` the left side is $`0`. -/
 private theorem decay_constant_le (N : ℕ) :
     (2 : ℝ) ^ (9 * N) * (3 ^ (2 * N) * ((9 * N : ℕ) : ℝ) /
       ((9 * N : ℕ) - 2 * ((2 * N : ℕ) : ℝ))) ≤ 16 ^ (9 * N) := by
@@ -96,8 +108,8 @@ private theorem decay_constant_le (N : ℕ) :
     _ ≤ (8 ^ 9) ^ N := pow_le_pow_left₀ (by norm_num) (by norm_num) N
     _ = 8 ^ (9 * N) := by rw [← pow_mul, mul_comm]
 
-/-- Let `β ≥ 16`, `N ≥ 1` and `I ≥ 0`. If `V ≤ β ^ (16 N) W` and
-`W / 4 ≤ 2 I + 6 β ^ (-50 N) 16 ^ (9 N) V`, then `V ≤ β ^ (20 N) I`. -/
+/-- Let $`\beta \ge 16`, $`N \ge 1` and $`I \ge 0`. If $`V \le \beta^{16 N} W` and
+$`W / 4 \le 2 I + 6 \beta^{-50 N} 16^{9 N} V`, then $`V \le \beta^{20 N} I`. -/
 private theorem le_pow_mul_of_le {β V W I : ℝ} {N : ℕ} (hβ : 16 ≤ β) (hN : 1 ≤ N)
     (hI : 0 ≤ I) (h_cover : V ≤ β ^ (16 * N) * W)
     (h_int : 1 / 4 * W ≤ 2 * I + 6 * β⁻¹ ^ (50 * N) * (16 ^ (9 * N) * V)) :
@@ -133,15 +145,17 @@ private theorem le_pow_mul_of_le {β V W I : ℝ} {N : ℕ} (hβ : 16 ≤ β) (h
       _ ≤ 8 * β ^ (16 * N) * I + 1 / 2 * V := by gcongr
   linarith [mul_le_mul_of_nonneg_right h_main hI]
 
-/-- **Volume of a norm ball bounded by an integral.** Let `Q` be a unitary matrix of size
-`n ≥ 1`, `ν` a right-invariant measure on a group `S` and `j : S →* unitaryGroupOf Q`
-continuous, such that the ball `{s | ‖j s - 1‖ ≤ 1}` has finite measure. Let `β ≥ 10¹²` and
-`N = n²`, and let `f : S → ℂ` be a.e. strongly measurable with, in the operator norm,
-* `‖f s‖ ≤ (2 / ‖j s‖) ^ (9 N)` for all `s`;
-* `‖f s‖ ≤ 2 Re (f s) + 6 β ^ (-50 N) (2 / ‖j s‖) ^ (9 N)` for all `s`;
-* `1 / 4 ≤ ‖f s‖` whenever `‖j s - 1‖ ≤ (200 β⁵)⁻¹`.
+/-- *Volume of a norm ball bounded by an integral.* Let {lean}`Q` be a unitary matrix of size
+$`n \ge 1`, {lean}`ν` a right-invariant measure on a group {lean}`S` and
+{lean}`j : S →* unitaryGroupOf Q` continuous, such that the ball $`\{s \mid \|j(s) - 1\| \le 1\}`
+has finite measure. Let $`\beta \ge 10^{12}` and $`N = n^2`, and let $`f : S \to \mathbb{C}` be a.e.
+strongly measurable with, in the operator norm,
+* $`\|f s\| \le (2 / \|j s\|)^{9 N}` for all $`s`;
+* $`\|f s\| \le 2 \operatorname{Re} (f s) + 6 \beta^{-50 N} (2 / \|j s\|)^{9 N}` for all $`s`;
+* $`1 / 4 \le \|f s\|` whenever $`\|j s - 1\| \le (200 \beta^5)^{-1}`.
 
-Then `f` is integrable and `ν {s | ‖j s‖ ≤ β + 1} ≤ β ^ (20 N) ‖∫ f ∂ν‖`. -/
+Then {lean}`f` is integrable and
+$`\nu(\{s \mid \|j(s)\| \le \beta + 1\}) \le \beta^{20 N} \|\int f \, d\nu\|`. -/
 theorem integrable_and_measure_setOf_norm_le_le_pow_mul_norm_integral
     (hQ : Q ∈ unitary (Matrix n n ℂ)) {j : S →* unitaryGroupOf Q} (hj : Continuous j)
     (hν : ν {s | ‖(((j s : unitaryGroupOf Q) : GL n ℂ) : Matrix n n ℂ) - 1‖ ≤ 1} ≠ ⊤)

@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Analysis.Matrix.Resolvent.Basic
 public import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leave-one-out formula for Hermitian resolvents
 
-For a Hermitian matrix `A` and an index `i`, write `A⁽ⁱ⁾` for the principal submatrix of `A` on the
-indices other than `i` and `aᵢ` for the `i`-th column of `A` with the entry `A i i` removed. With
-the sign convention `R(z) = (A - z • 1)⁻¹`, the diagonal resolvent entry satisfies
-`R(z) i i = (A i i - z - aᵢᴴ (A⁽ⁱ⁾ - z • 1)⁻¹ aᵢ)⁻¹` at every non-real `z`. Both shifted matrices
-are invertible there, so no invertibility hypothesis is needed. The formula is the specialization of
-the Schur complement identity `Matrix.inv_inv_apply_self_eq_sub`; the determinant lemma is already
-Mathlib's `Matrix.det_add_replicateCol_mul_replicateRow`.
+For a Hermitian matrix $`A` and an index $`i`, write $`A^{(i)}` for the principal submatrix of $`A`
+on the indices other than $`i` and $`a_i` for the $`i`-th column of $`A` with the entry $`A(i, i)`
+removed. With the sign convention $`R(z) = (A - z \cdot 1)^{-1}`, the diagonal resolvent entry
+satisfies
+$`R(z)(i, i) = \left(A(i, i) - z - a_i^{\mathsf{H}} (A^{(i)} - z \cdot 1)^{-1} a_i\right)^{-1}` at
+every non-real $`z`. Both shifted matrices are invertible there, so no invertibility hypothesis is
+needed. The formula is the specialization of the Schur complement identity
+{name}`Matrix.inv_inv_apply_self_eq_sub`; the determinant lemma is already Mathlib's
+{name}`Matrix.det_add_replicateCol_mul_replicateRow`.
 
 ## Main results
 
-* `Matrix.IsHermitian.inv_sub_smul_one_apply_self_eq`: the leave-one-out formula for the diagonal
-  entries of the resolvent of a Hermitian matrix.
-* `Matrix.IsHermitian.inv_inv_sub_smul_one_apply_self`: the equivalent formula for the reciprocal.
+* {forward}`Matrix.IsHermitian.inv_sub_smul_one_apply_self_eq`: the leave-one-out formula for the
+  diagonal entries of the resolvent of a Hermitian matrix.
+* {forward}`Matrix.IsHermitian.inv_inv_sub_smul_one_apply_self`: the equivalent formula for the
+  reciprocal.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An introduction to random matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An introduction to random matrices_, Cambridge
   University Press, 2010, Appendix A and §2.4.
 -/
 
@@ -45,7 +51,7 @@ section
 
 variable [CommRing 𝕜]
 
-/-- The resolvent of the principal submatrix obtained by deleting row and column `i`.
+/-- The resolvent of the principal submatrix obtained by deleting row and column {lean}`i`.
 The inverse is totalized: the result is zero if the shifted minor has nonunit determinant. -/
 def minorResolvent (A : Matrix n n 𝕜) (i : n) (z : 𝕜) :
     Matrix {j // j ≠ i} {j // j ≠ i} 𝕜 :=
@@ -115,9 +121,9 @@ theorem l2_opNorm_minorResolvent_le {z : 𝕜} (hz : RCLike.im z ≠ 0) (i : n) 
   rw [minorResolvent_def]
   exact (hA.submatrix (Subtype.val : {j // j ≠ i} → n)).l2_opNorm_inv_sub_smul_one_le hz
 
-/-- **Leave-one-out formula.** The reciprocal of a diagonal entry of the resolvent of a Hermitian
-matrix at a non-real point is the diagonal entry of `A - z • 1` minus the quadratic form of the
-resolvent of the principal submatrix away from `i` in the `i`-th column. -/
+/-- *Leave-one-out formula.* The reciprocal of a diagonal entry of the resolvent of a Hermitian
+matrix at a non-real point is the diagonal entry of $`A - z \cdot 1` minus the quadratic form of the
+resolvent of the principal submatrix away from {lean}`i` in the {lean}`i`-th column. -/
 theorem inv_inv_sub_smul_one_apply_self {z : 𝕜} (hz : RCLike.im z ≠ 0) (i : n) :
     ((A - z • 1)⁻¹ i i)⁻¹ =
       A i i - z - star (fun a : {a // a ≠ i} ↦ A a i) ⬝ᵥ
@@ -141,8 +147,9 @@ theorem inv_inv_sub_smul_one_apply_self {z : 𝕜} (hz : RCLike.im z ≠ 0) (i :
   rw [hrow, hcol, minorResolvent_def]
   simp
 
-/-- **Leave-one-out formula.** The diagonal entry `R(z) i i` of the resolvent of a Hermitian matrix
-at a non-real point equals `(A i i - z - aᵢᴴ (A⁽ⁱ⁾ - z • 1)⁻¹ aᵢ)⁻¹`. -/
+/-- *Leave-one-out formula.* The diagonal entry $`R(z)(i, i)` of the resolvent of a Hermitian matrix
+at a non-real point equals
+$`\left(A(i, i) - z - a_i^{\mathsf{H}} (A^{(i)} - z \cdot 1)^{-1} a_i\right)^{-1}`. -/
 theorem inv_sub_smul_one_apply_self_eq {z : 𝕜} (hz : RCLike.im z ≠ 0) (i : n) :
     (A - z • 1)⁻¹ i i =
       (A i i - z - star (fun a : {a // a ≠ i} ↦ A a i) ⬝ᵥ

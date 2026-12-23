@@ -18,50 +18,57 @@ import TauCeti.Analysis.Matrix.SampleCovariance.Eigenvalues
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-backtracking bounds for the spectrum of a sample covariance matrix
 
-Let `Y` be a `p × n` matrix whose entries are small, whose rows have squared norms close to `1`
-and whose columns have squared norms close to `c ≤ 1`. This is the situation of `Y = X / √n` for a
-matrix `X` of standardized entries with `p / n ≈ c`, where `Y * Yᴴ` is the sample covariance
-matrix `X * Xᴴ / n`. This file shows that the spectrum of `Y * Yᴴ` then lies close to
-`[(1 - √c) ^ 2, (1 + √c) ^ 2]`, the support of the Marchenko–Pastur law of ratio `c`, as soon as
-the non-backtracking walk matrices of `Y` grow at the rate `√c`. This is the deterministic part of
-Bai and Yin's proof that the smallest eigenvalue of a sample covariance matrix tends to
-`(1 - √c) ^ 2`.
+Let $`Y` be a $`p \times n` matrix whose entries are small, whose rows have squared norms close to
+$`1` and whose columns have squared norms close to $`c \le 1`. This is the situation of
+$`Y = X / \sqrt{n}` for a matrix $`X` of standardized entries with $`p / n \approx c`, where
+$`Y \cdot Y^H` is the sample covariance matrix $`X \cdot X^H / n`. This file shows that the spectrum
+of $`Y \cdot Y^H` then lies close to $`[(1 - \sqrt{c})^2, (1 + \sqrt{c})^2]`, the support of the
+Marchenko–Pastur law of ratio $`c`, as soon as the non-backtracking walk matrices of $`Y` grow at
+the rate $`\sqrt{c}`. This is the deterministic part of Bai and Yin's proof that the smallest
+eigenvalue of a sample covariance matrix tends to $`(1 - \sqrt{c})^2`.
 
-The walks live on the Hermitian dilation `H = [[0, Y], [Yᴴ, 0]]`, the weighted bipartite graph
-between rows and columns. Let `T l` be the row block of `Matrix.nonbacktrackingPow H (2 * l)`.
-Since `H` vanishes on its diagonal blocks, only walks alternating between rows and columns carry
-weight in the walk sums of `Matrix.nonbacktrackingPow_apply`, so informally `T l` sums the products
-`Y a₀ v₁ * conj (Y a₁ v₁) * Y a₁ v₂ * ⋯ * conj (Y a_l v_l)` over the alternating paths that
-never step straight back; these are the matrices `T(l)` of Bai and Yin. The results below use
-`T l` only through its definition as a block. Applying the non-backtracking recursion
-`Matrix.nonbacktrackingPow_add_two` twice, and using that `H` exchanges the row and column blocks,
-gives for `M = Y * Yᴴ - (1 + c)` the Chebyshev recursion `M * T 0 ≈ T 1 - c • T 0` and
-`M * T (l + 1) ≈ T (l + 2) + c • T l`. Its errors come from the deviation of the squared row and
-column norms from `1` and `c`, and from the walks that traverse an edge three times in a row,
-whose contributions `Matrix.tendsto_l2_opNorm_nonbacktrackingCorrection` shows to be negligible
-when the entries are small. If `‖T l‖ ≤ C * (l + 1) ^ d * √c ^ l`, iterating the recursion bounds
-`‖M ^ k‖` by `C * (k + 1) ^ d * (2 * √c) ^ k` up to small errors, and
-`‖M‖ ^ (2 ^ m) = ‖M ^ (2 ^ m)‖` for the Hermitian matrix `M` turns this into `‖M‖ ≤ 2 * √c`
-asymptotically.
+The walks live on the Hermitian dilation $`H = \begin{pmatrix} 0 & Y \\ Y^H & 0 \end{pmatrix}`, the
+weighted bipartite graph between rows and columns. Let $`T(l)` be the row block of
+$`\operatorname{nonbacktrackingPow}(H, 2 \cdot l)`. Since $`H` vanishes on its diagonal blocks, only
+walks alternating between rows and columns carry weight in the walk sums of
+{name}`Matrix.nonbacktrackingPow_apply`, so informally $`T(l)` sums the products
+$`Y(a_0, v_1) \cdot \operatorname{conj}(Y(a_1, v_1)) \cdot Y(a_1, v_2) \cdot \cdots \cdot \operatorname{conj}(Y(a_l, v_l))`
+over the alternating paths that never step straight back; these are the matrices $`T(l)` of Bai and
+Yin. The results below use $`T(l)` only through its definition as a block. Applying the
+non-backtracking recursion {name}`Matrix.nonbacktrackingPow_add_two` twice, and using that $`H`
+exchanges the row and column blocks, gives for $`M = Y \cdot Y^H - (1 + c)` the Chebyshev recursion
+$`M \cdot T(0) \approx T(1) - c \cdot T(0)` and $`M \cdot T(l + 1) \approx T(l + 2) + c \cdot T(l)`.
+Its errors come from the deviation of the squared row and column norms from $`1` and $`c`, and from
+the walks that traverse an edge three times in a row, whose contributions
+{name}`Matrix.tendsto_l2_opNorm_nonbacktrackingCorrection` shows to be negligible when the entries
+are small. If $`\|T(l)\| \le C \cdot (l + 1)^d \cdot \sqrt{c}^l`, iterating the recursion bounds
+$`\|M^k\|` by $`C \cdot (k + 1)^d \cdot (2 \cdot \sqrt{c})^k` up to small errors, and
+$`\|M\|^{2^m} = \|M^{2^m}\|` for the Hermitian matrix $`M` turns this into
+$`\|M\| \le 2 \cdot \sqrt{c}` asymptotically.
 
 ## Main results
 
-* `Matrix.eventually_l2_opNorm_mul_conjTranspose_sub_smul_one_le`: along a filter, if the entries
-  of `Y` tend to zero and its squared row and column norms tend to `1` and `c ≤ 1` uniformly, and
-  `‖T l‖ ≤ C * (l + 1) ^ d * √c ^ l` eventually for each `l`, then
-  `‖Y * Yᴴ - (1 + c)‖ ≤ 2 * √c + ε` eventually, for every `ε > 0`.
-* `Matrix.eventually_eigenvalues₀_mul_conjTranspose_mem_Icc`: under the same hypotheses, all
-  eigenvalues of `Y * Yᴴ` eventually lie in `[(1 - √c) ^ 2 - ε, (1 + √c) ^ 2 + ε]`.
+* {forward}`Matrix.eventually_l2_opNorm_mul_conjTranspose_sub_smul_one_le`: along a filter, if the
+  entries of $`Y` tend to zero and its squared row and column norms tend to $`1` and $`c \le 1`
+  uniformly, and $`\|T(l)\| \le C \cdot (l + 1)^d \cdot \sqrt{c}^l` eventually for each $`l`, then
+  $`\|Y \cdot Y^H - (1 + c)\| \le 2 \cdot \sqrt{c} + \varepsilon` eventually, for every
+  $`\varepsilon > 0`.
+* {forward}`Matrix.eventually_eigenvalues₀_mul_conjTranspose_mem_Icc`: under the same hypotheses,
+  all eigenvalues of $`Y \cdot Y^H` eventually lie in
+  $`[(1 - \sqrt{c})^2 - \varepsilon, (1 + \sqrt{c})^2 + \varepsilon]`.
 
 ## References
 
 * Z. D. Bai and Y. Q. Yin, *Limit of the smallest eigenvalue of a large dimensional sample
   covariance matrix*, Ann. Probab. 21 (1993), 1275–1294.
-* Z. Bai and J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*, 2nd ed.,
+* Z. Bai and J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_, 2nd ed.,
   Springer, 2010, §5.2.
 -/
 
@@ -78,10 +85,10 @@ section Dilation
 
 variable (Y : Matrix p n 𝕜) (c : ℝ)
 
-/-- The two-step identity behind the even recursion: if `b₀, …, b₄` in a ring satisfy the one-step
-recursion `bⱼ₊₂ = H * bⱼ₊₁ - D * bⱼ + eⱼ`, then `H * H * b₂` is
-`b₄ + (D₀ + D₀') * b₂ + D₀' * D₀ * b₀` up to the commutator term `(H * D₀ - D₀' * H) * b₁` and
-explicit errors. -/
+/-- The two-step identity behind the even recursion: if $`b_0, \ldots, b_4` in a ring satisfy the
+one-step recursion $`b_{j+2} = H \cdot b_{j+1} - D \cdot b_j + e_j`, then $`H \cdot H \cdot b_2` is
+$`b_4 + (D_0 + D_0') \cdot b_2 + D_0' \cdot D_0 \cdot b_0` up to the commutator term
+$`(H \cdot D_0 - D_0' \cdot H) \cdot b_1` and explicit errors. -/
 private theorem mul_mul_eq_add {A : Type*} [Ring A] {H D D₀ D₀' b₀ b₁ b₂ b₃ b₄ e₀ e₁ e₂ : A}
     (h₀ : b₂ = H * b₁ - D * b₀ + e₀) (h₁ : b₃ = H * b₂ - D * b₁ + e₁)
     (h₂ : b₄ = H * b₃ - D * b₂ + e₂) :
@@ -90,8 +97,8 @@ private theorem mul_mul_eq_add {A : Type*} [Ring A] {H D D₀ D₀' b₀ b₁ b�
   subst h₂ h₁ h₀
   noncomm_ring
 
-/-- A bound on the error term of the two-step identity `mul_mul_eq_add`: the triangle inequality on
-its six summands, then submultiplicativity, with `‖D₀'‖ ≤ 1`. -/
+/-- A bound on the error term of the two-step identity {name}`mul_mul_eq_add`: the triangle
+inequality on its six summands, then submultiplicativity, with $`\|D_0'\| \le 1`. -/
 private theorem norm_sub_sub_sub_le {A : Type*} [NormedRing A] {D D₀ D₀' H b₀ b₁ b₂ e₀ e₁ e₂ : A}
     (hD₀' : ‖D₀'‖ ≤ 1) :
     ‖(D - D₀) * b₂ + D₀' * ((D - D₀) * b₀) + H * ((D - D₀) * b₁) - e₂ - D₀' * e₀ - H * e₁‖ ≤
@@ -115,19 +122,20 @@ private theorem norm_sub_sub_sub_le {A : Type*} [NormedRing A] {D D₀ D₀' H b
         · exact norm_mul_le _ _
     _ = _ := by ring
 
-/-- The diagonal matrix `diag(a, …, a, b, …, b)` with `a` on the rows and `b` on the columns. -/
+/-- The diagonal matrix $`\operatorname{diag}(a, \ldots, a, b, \ldots, b)` with {lean}`a` on the
+rows and {lean}`b` on the columns. -/
 private abbrev blockScalar (a b : 𝕜) : Matrix (p ⊕ n) (p ⊕ n) 𝕜 :=
   diagonal (Sum.elim (fun _ ↦ a) fun _ ↦ b)
 
-/-- Multiplying the dilation by `diag(a, b)` on the right is multiplying it by `diag(b, a)` on the
-left: the dilation exchanges rows and columns. -/
+/-- Multiplying the dilation by $`\operatorname{diag}(a, b)` on the right is multiplying it by
+$`\operatorname{diag}(b, a)` on the left: the dilation exchanges rows and columns. -/
 private theorem fromBlocks_zero_mul_blockScalar (a b : 𝕜) :
     fromBlocks 0 Y Yᴴ 0 * blockScalar (p := p) (n := n) a b =
       blockScalar b a * fromBlocks 0 Y Yᴴ 0 := by
   ext (x | x) (y | y) <;> simp [blockScalar, mul_comm]
 
 omit [Fintype p] [Fintype n] in
-/-- `diag(1, c) + diag(c, 1) = (1 + c) • 1`. -/
+/-- $`\operatorname{diag}(1, c) + \operatorname{diag}(c, 1) = (1 + c) \cdot 1`. -/
 private theorem blockScalar_add_blockScalar :
     blockScalar (p := p) (n := n) (1 : 𝕜) c + blockScalar (c : 𝕜) 1 =
       (1 + c) • (1 : Matrix (p ⊕ n) (p ⊕ n) 𝕜) := by
@@ -135,7 +143,7 @@ private theorem blockScalar_add_blockScalar :
     Matrix.diagonal_apply, Matrix.one_apply, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq,
     Sum.elim_inl, Sum.elim_inr] <;> split_ifs <;> simp [RCLike.real_smul_eq_coe_mul, add_comm]
 
-/-- `diag(c, 1) * diag(1, c) = c • 1`. -/
+/-- $`\operatorname{diag}(c, 1) \cdot \operatorname{diag}(1, c) = c \cdot 1`. -/
 private theorem blockScalar_mul_blockScalar :
     blockScalar (p := p) (n := n) (c : 𝕜) 1 * blockScalar (p := p) (n := n) (1 : 𝕜) c =
       c • (1 : Matrix (p ⊕ n) (p ⊕ n) 𝕜) := by
@@ -144,26 +152,27 @@ private theorem blockScalar_mul_blockScalar :
     Sum.elim_inl, Sum.elim_inr] <;> split_ifs <;> simp [RCLike.real_smul_eq_coe_mul]
 
 omit [Fintype p] [Fintype n] in
-/-- The upper left block of `diag(a, b)` is `a` times the identity. -/
+/-- The upper left block of $`\operatorname{diag}(a, b)` is {lean}`a` times the identity. -/
 private theorem toBlocks₁₁_blockScalar (a b : 𝕜) :
     (blockScalar (p := p) (n := n) a b).toBlocks₁₁ = a • 1 := by
   simp [blockScalar, smul_one_eq_diagonal]
 
-/-- `diag(c, 1)` has operator norm at most `1` for `0 ≤ c ≤ 1`. -/
+/-- $`\operatorname{diag}(c, 1)` has operator norm at most $`1` for $`0 \le c \le 1`. -/
 private theorem norm_blockScalar_le {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     ‖blockScalar (p := p) (n := n) (c : 𝕜) 1‖ ≤ 1 := by
   refine l2_opNorm_diagonal_le zero_le_one fun x ↦ ?_
   rcases x with a | v <;> simp [abs_of_nonneg hc₀, hc₁]
 
 omit [DecidableEq p] [DecidableEq n] in
-/-- The squared norms of the rows of the dilation are those of the rows and columns of `Y`. -/
+/-- The squared norms of the rows of the dilation are those of the rows and columns of {lean}`Y`. -/
 private theorem sum_norm_fromBlocks_zero_sq (x : p ⊕ n) :
     ∑ y, ‖fromBlocks 0 Y Yᴴ 0 x y‖ ^ 2 =
       Sum.elim (fun a ↦ ∑ v, ‖Y a v‖ ^ 2) (fun v ↦ ∑ a, ‖Y a v‖ ^ 2) x := by
   rcases x with a | v <;> simp [Fintype.sum_sum_type]
 
 omit [DecidableEq p] [DecidableEq n] in
-/-- The degrees `(H * H) x x = ∑ w, H x w * H w x` of the dilation are the squared row norms. -/
+/-- The degrees $`(H \cdot H)(x, x) = \sum_w H(x, w) \cdot H(w, x)` of the dilation are the squared
+row norms. -/
 private theorem diag_fromBlocks_zero_mul_self_apply (x : p ⊕ n) :
     (fromBlocks 0 Y Yᴴ 0 * fromBlocks 0 Y Yᴴ 0).diag x =
       ((∑ y, ‖fromBlocks 0 Y Yᴴ 0 x y‖ ^ 2 : ℝ) : 𝕜) := by
@@ -174,17 +183,17 @@ private theorem diag_fromBlocks_zero_mul_self_apply (x : p ⊕ n) :
   refine sum_congr rfl fun w _ ↦ ?_
   rw [← hH.apply w x, RCLike.star_def, RCLike.mul_conj]
 
-/-- `Y * Yᴴ` is the upper left block of `H * H = B 2 + D` for the dilation `H`, with
-`D = diagonal (H * H).diag`. -/
+/-- {lean}`Y * Yᴴ` is the upper left block of $`H \cdot H = B(2) + D` for the dilation $`H`, with
+$`D = \operatorname{diagonal}(\operatorname{diag}(H \cdot H))`. -/
 private theorem mul_conjTranspose_eq_toBlocks₁₁_add :
     Y * Yᴴ = (nonbacktrackingPow (fromBlocks 0 Y Yᴴ 0) 2).toBlocks₁₁ +
       (diagonal (fromBlocks 0 Y Yᴴ 0 * fromBlocks 0 Y Yᴴ 0).diag).toBlocks₁₁ := by
   rw [← toBlocks₁₁_add, nonbacktrackingPow_two, sub_add_cancel, fromBlocks_multiply,
     toBlocks_fromBlocks₁₁, Matrix.zero_mul, zero_add]
 
-/-- **The first step of the row recursion.** For `M = Y * Yᴴ - (1 + c)`, the row block `T` of the
-non-backtracking walk matrices of the dilation satisfies `M * T 0 = T 1 - c • T 0` up to the
-deviation of the degrees from `diag(1, c)`. -/
+/-- *The first step of the row recursion.* For $`M = Y \cdot Y^H - (1 + c)`, the row block $`T` of
+the non-backtracking walk matrices of the dilation satisfies $`M \cdot T(0) = T(1) - c \cdot T(0)`
+up to the deviation of the degrees from $`\operatorname{diag}(1, c)`. -/
 private theorem norm_mul_toBlocks₁₁_nonbacktrackingPow_zero_sub_le :
     ‖(Y * Yᴴ - (1 + c) • 1) * (nonbacktrackingPow (fromBlocks 0 Y Yᴴ 0) 0).toBlocks₁₁ -
         ((nonbacktrackingPow (fromBlocks 0 Y Yᴴ 0) 2).toBlocks₁₁ -
@@ -201,11 +210,12 @@ private theorem norm_mul_toBlocks₁₁_nonbacktrackingPow_zero_sub_le :
   rw [h, toBlocks₁₁_eq_submatrix]
   exact l2_opNorm_submatrix_le _ Sum.inl_injective Sum.inl_injective
 
-/-- **The later steps of the row recursion.** For `M = Y * Yᴴ - (1 + c)` and the row block `T` of
-the non-backtracking walk matrices `B` of the dilation `H`,
-`M * T (k + 2) = T (k + 4) + c • T k` up to the deviation of the degrees
-`D = diagonal (H * H).diag` from `diag(1, c)` and the corrections `E` of the non-backtracking
-recursion `Matrix.nonbacktrackingPow_add_two`, with `0 ≤ c ≤ 1`. -/
+/-- *The later steps of the row recursion.* For $`M = Y \cdot Y^H - (1 + c)` and the row block $`T`
+of the non-backtracking walk matrices $`B` of the dilation $`H`,
+$`M \cdot T(k + 2) = T(k + 4) + c \cdot T(k)` up to the deviation of the degrees
+$`D = \operatorname{diagonal}(\operatorname{diag}(H \cdot H))` from $`\operatorname{diag}(1, c)` and
+the corrections $`E` of the non-backtracking recursion {name}`Matrix.nonbacktrackingPow_add_two`,
+with $`0 \le c \le 1`. -/
 private theorem norm_mul_toBlocks₁₁_nonbacktrackingPow_add_two_sub_le {c : ℝ} (hc₀ : 0 ≤ c)
     (hc₁ : c ≤ 1) (k : ℕ) :
     ‖(Y * Yᴴ - (1 + c) • 1) * (nonbacktrackingPow (fromBlocks 0 Y Yᴴ 0) (k + 2)).toBlocks₁₁ -
@@ -249,8 +259,9 @@ private theorem norm_mul_toBlocks₁₁_nonbacktrackingPow_add_two_sub_le {c : �
   exact (l2_opNorm_submatrix_le _ Sum.inl_injective Sum.inl_injective).trans
     (norm_sub_sub_sub_le (norm_blockScalar_le hc₀ hc₁))
 
-/-- The degrees of the dilation are within `ε` of `diag(1, c)` when the squared row norms of `Y`
-are within `ε` of `1` and its squared column norms within `ε` of `c`. -/
+/-- The degrees of the dilation are within {lean}`ε` of $`\operatorname{diag}(1, c)` when the
+squared row norms of {lean}`Y` are within {lean}`ε` of $`1` and its squared column norms within
+{lean}`ε` of {lean}`c`. -/
 private theorem norm_diagonal_diag_sub_blockScalar_le {ε : ℝ} (hε : 0 ≤ ε)
     (hr : ∀ a, |∑ v, ‖Y a v‖ ^ 2 - 1| ≤ ε) (hc : ∀ v, |∑ a, ‖Y a v‖ ^ 2 - c| ≤ ε) :
     ‖diagonal (fromBlocks 0 Y Yᴴ 0 * fromBlocks 0 Y Yᴴ 0).diag - blockScalar 1 (c : 𝕜)‖ ≤ ε := by
@@ -266,8 +277,8 @@ private theorem norm_diagonal_diag_sub_blockScalar_le {ε : ℝ} (hε : 0 ≤ ε
     exact hc v
 
 omit [DecidableEq p] [DecidableEq n] in
-/-- The rows of the dilation have squared norms at most `2` when those of `Y` are at most `2` and
-the columns at most `2`. -/
+/-- The rows of the dilation have squared norms at most $`2` when those of {lean}`Y` are at most
+$`2` and the columns at most $`2`. -/
 private theorem sum_norm_fromBlocks_zero_sq_le (hr : ∀ a, ∑ v, ‖Y a v‖ ^ 2 ≤ 2)
     (hc : ∀ v, ∑ a, ‖Y a v‖ ^ 2 ≤ 2) (x : p ⊕ n) : ∑ y, ‖fromBlocks 0 Y Yᴴ 0 x y‖ ^ 2 ≤ 2 := by
   rw [sum_norm_fromBlocks_zero_sq]
@@ -275,12 +286,12 @@ private theorem sum_norm_fromBlocks_zero_sq_le (hr : ∀ a, ∑ v, ‖Y a v‖ ^
   exacts [hr a, hc v]
 
 omit [Fintype p] [Fintype n] [DecidableEq p] [DecidableEq n] in
-/-- The entries of the dilation are those of `Y`, their conjugates and zeros. -/
+/-- The entries of the dilation are those of {lean}`Y`, their conjugates and zeros. -/
 private theorem norm_fromBlocks_zero_apply_le {ε : ℝ} (hε : 0 ≤ ε) (hY : ∀ a v, ‖Y a v‖ ≤ ε)
     (x y : p ⊕ n) : ‖fromBlocks 0 Y Yᴴ 0 x y‖ ≤ ε := by
   rcases x with a | v <;> rcases y with b | w <;> simp [hε, hY]
 
-/-- A bound `K` on `‖Y * Yᴴ‖` bounds the dilation by `2 * max 1 K`. -/
+/-- A bound {lean}`K` on {lean}`‖Y * Yᴴ‖` bounds the dilation by {lean}`2 * max 1 K`. -/
 private theorem l2_opNorm_fromBlocks_zero_le_of_le {K : ℝ} (hK : ‖Y * Yᴴ‖ ≤ K) :
     ‖fromBlocks 0 Y Yᴴ 0‖ ≤ 2 * max 1 K := by
   rw [l2_opNorm_mul_conjTranspose_self] at hK
@@ -293,7 +304,8 @@ private theorem l2_opNorm_fromBlocks_zero_le_of_le {K : ℝ} (hK : ‖Y * Yᴴ�
     _ ≤ 2 * max 1 K := by rw [l2_opNorm_conjTranspose]; linarith
 
 omit [DecidableEq n] in
-/-- A bound `K` on `‖Y * Yᴴ‖` bounds `Y * Yᴴ - (1 + c)` by `K + 2` for `0 ≤ c ≤ 1`. -/
+/-- A bound {lean}`K` on {lean}`‖Y * Yᴴ‖` bounds {lean}`Y * Yᴴ - (1 + c) • 1` by $`K + 2` for
+$`0 \le c \le 1`. -/
 private theorem l2_opNorm_mul_conjTranspose_sub_smul_one_le {K : ℝ}
     (hK : ‖Y * Yᴴ‖ ≤ K) {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) :
     ‖Y * Yᴴ - (1 + c) • 1‖ ≤ K + 2 := by
@@ -310,8 +322,9 @@ section Asymptotics
 variable {ι : Type*} {F : Filter ι}
 
 omit [Fintype p] [DecidableEq p] in
-/-- One step of a three-term recursion: `M ^ (k + 1) * X` is `M ^ k * Y + s • (M ^ k * Z)` up to
-`M ^ k` applied to the error of `M * X ≈ Y + s • Z`. -/
+/-- One step of a three-term recursion: $`M^{k + 1} \cdot X` is
+$`M^k \cdot Y + s \cdot (M^k \cdot Z)` up to $`M^k` applied to the error of
+$`M \cdot X \approx Y + s \cdot Z`. -/
 private theorem l2_opNorm_pow_succ_mul_le {m : Type*} [Fintype m] [DecidableEq m]
     (M X Y Z : Matrix m m 𝕜) (s : ℝ) (k : ℕ) :
     ‖M ^ (k + 1) * X‖ ≤ ‖M ^ k * Y‖ + |s| * ‖M ^ k * Z‖ + ‖M‖ ^ k * ‖M * X - (Y + s • Z)‖ := by
@@ -323,9 +336,10 @@ private theorem l2_opNorm_pow_succ_mul_le {m : Type*} [Fintype m] [DecidableEq m
     ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (l2_opNorm_pow_le _ k) (norm_nonneg _))))
   rw [RCLike.real_smul_eq_coe_smul (K := 𝕜), norm_smul, RCLike.norm_ofReal]
 
-/-- The bound `C * (j + k + 1) ^ d * ρ ^ j * σ ^ k`, with `σ = ρ + c / ρ`, absorbs one step of the
-recursion `M * T (j + 1) ≈ T (j + 2) + c • T j`, since
-`ρ ^ (j + 2) + c * ρ ^ j = ρ ^ (j + 1) * σ`. -/
+/-- The bound $`C \cdot (j + k + 1)^d \cdot \rho^j \cdot \sigma^k`, with
+$`\sigma = \rho + c / \rho`, absorbs one step of the recursion
+$`M \cdot T(j + 1) \approx T(j + 2) + c \cdot T(j)`, since
+$`\rho^{j + 2} + c \cdot \rho^j = \rho^{j + 1} \cdot \sigma`. -/
 private theorem bound_add_two_add_mul_bound_le {C ρ c : ℝ} {d : ℕ} (hC : 0 ≤ C) (hρ : 0 < ρ)
     (hc : 0 ≤ c) (j k : ℕ) :
     C * (((j + 2 : ℕ) : ℝ) + k + 1) ^ d * ρ ^ (j + 2) * (ρ + c / ρ) ^ k +
@@ -345,8 +359,8 @@ private theorem bound_add_two_add_mul_bound_le {C ρ c : ℝ} {d : ℕ} (hC : 0 
   rw [e1, e2, e3, e4, hρσ]
   linarith
 
-/-- At `j = 0` the recursion is `M * T 0 ≈ T 1 - c • T 0`, and the bound absorbs the step because
-`ρ + c ≤ ρ + c / ρ` for `ρ ≤ 1`. -/
+/-- At $`j = 0` the recursion is $`M \cdot T(0) \approx T(1) - c \cdot T(0)`, and the bound absorbs
+the step because $`\rho + c \le \rho + c / \rho` for $`\rho \le 1`. -/
 private theorem bound_one_add_mul_bound_le {C ρ c : ℝ} {d : ℕ} (hC : 0 ≤ C) (hρ₀ : 0 < ρ)
     (hρ₁ : ρ ≤ 1) (hc : 0 ≤ c) (k : ℕ) :
     C * (((1 : ℕ) : ℝ) + k + 1) ^ d * ρ ^ 1 * (ρ + c / ρ) ^ k +
@@ -366,11 +380,13 @@ private theorem bound_one_add_mul_bound_le {C ρ c : ℝ} {d : ℕ} (hC : 0 ≤ 
   nlinarith
 
 omit [Fintype p] [DecidableEq p] in
-/-- **Powers through an approximate three-term recursion.** Let `0 ≤ c`, `0 < ρ ≤ 1` and
-`σ = ρ + c / ρ`. Suppose that, along a filter, `‖M‖` is eventually bounded, each `T j` eventually
-has norm at most `C * (j + 1) ^ d * ρ ^ j`, and the recursion `M * T 0 = T 1 - c • T 0`,
-`M * T (j + 1) = T (j + 2) + c • T j` holds up to errors tending to zero. Then for all `k` and `j`,
-eventually `‖M ^ k * T j‖ ≤ C * (j + k + 1) ^ d * ρ ^ j * σ ^ k + δ`, for every `δ > 0`. -/
+/-- *Powers through an approximate three-term recursion.* Let $`0 \le c`, $`0 < \rho \le 1` and
+$`\sigma = \rho + c / \rho`. Suppose that, along a filter, $`\|M\|` is eventually bounded, each
+$`T(j)` eventually has norm at most $`C \cdot (j + 1)^d \cdot \rho^j`, and the recursion
+$`M \cdot T(0) = T(1) - c \cdot T(0)`, $`M \cdot T(j + 1) = T(j + 2) + c \cdot T(j)` holds up to
+errors tending to zero. Then for all {lean}`k` and {lean}`j`, eventually
+$`\|M^k \cdot T(j)\| \le C \cdot (j + k + 1)^d \cdot \rho^j \cdot \sigma^k + \delta`, for every
+$`\delta > 0`. -/
 private theorem eventually_l2_opNorm_pow_mul_le {m : ι → Type*} [∀ i, Fintype (m i)]
     [∀ i, DecidableEq (m i)] {M : (i : ι) → Matrix (m i) (m i) 𝕜}
     {T : (i : ι) → ℕ → Matrix (m i) (m i) 𝕜} {c ρ C R : ℝ} {d : ℕ} (hc : 0 ≤ c) (hρ₀ : 0 < ρ)
@@ -418,8 +434,8 @@ private theorem eventually_l2_opNorm_pow_mul_le {m : ι → Type*} [∀ i, Finty
 end Asymptotics
 
 
-/-- The growth rate `ρ + c / ρ` of the recursion is below `2 * √c + ε` for
-`ρ = max √c (min 1 (ε / 4))`. -/
+/-- The growth rate $`\rho + c / \rho` of the recursion is below $`2 \cdot \sqrt{c} + \varepsilon`
+for $`\rho = \max \sqrt{c} (\min 1 (\varepsilon / 4))`. -/
 private theorem max_add_div_max_lt {c ε : ℝ} (hc : 0 ≤ c) (hε : 0 < ε) :
     max √c (min 1 (ε / 4)) + c / max √c (min 1 (ε / 4)) < 2 * √c + ε := by
   set ρ := max √c (min 1 (ε / 4))
@@ -431,10 +447,10 @@ private theorem max_add_div_max_lt {c ε : ℝ} (hc : 0 ≤ c) (hε : 0 < ε) :
     max_le (by linarith) ((min_le_right _ _).trans (by linarith [Real.sqrt_nonneg c]))
   linarith
 
-/-- If the entries of `Y` tend uniformly to zero and its squared row and column norms
-tend uniformly to `1` and `y ≠ 0`, the adjoint rescaled by the square root of the column
-count divided by the row count has the corresponding limits `0`, `1`, and `y⁻¹`,
-provided that the ratio of column count to row count tends to `y⁻¹`. -/
+/-- If the entries of {lean}`Y` tend uniformly to zero and its squared row and column norms
+tend uniformly to $`1` and $`y \ne 0`, the adjoint rescaled by the square root of the column
+count divided by the row count has the corresponding limits $`0`, $`1`, and $`y^{-1}`,
+provided that the ratio of column count to row count tends to $`y^{-1}`. -/
 theorem eventually_row_col_norm_sq_normalized_conjTranspose {ι : Type*} {F : Filter ι}
     {p n : ι → Type*} [∀ i, Fintype (p i)] [∀ i, Fintype (n i)]
     {Y : (i : ι) → Matrix (p i) (n i) 𝕜} {y : ℝ≥0} (hy : y ≠ 0)
@@ -477,8 +493,8 @@ section BaiYin
 variable {ι : Type*} {F : Filter ι} {p n : ι → Type*} [∀ i, Fintype (p i)] [∀ i, Fintype (n i)]
   [∀ i, DecidableEq (p i)] [∀ i, DecidableEq (n i)] {Y : (i : ι) → Matrix (p i) (n i) 𝕜}
 
-/-- `‖Y * Yᴴ‖` is eventually bounded when the rows and columns have squared norms at most `2` and
-the first row block `T 1` of the non-backtracking walk matrices is bounded. -/
+/-- $`\|Y \cdot Y^H\|` is eventually bounded when the rows and columns have squared norms at most
+$`2` and the first row block $`T(1)` of the non-backtracking walk matrices is bounded. -/
 private theorem eventually_l2_opNorm_mul_conjTranspose_le {K : ℝ}
     (hdeg : ∀ᶠ i in F, ∀ x, ∑ y, ‖fromBlocks 0 (Y i) (Y i)ᴴ 0 x y‖ ^ 2 ≤ 2)
     (hT1 : ∀ᶠ i in F, ‖(nonbacktrackingPow (fromBlocks 0 (Y i) (Y i)ᴴ 0) 2).toBlocks₁₁‖ ≤ K) :
@@ -498,7 +514,7 @@ private theorem eventually_l2_opNorm_mul_conjTranspose_le {K : ℝ}
 omit [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] in
 /-- The defects of the later steps of the row recursion are eventually small, given eventual
 bounds on the dilations and on the squared norms of their rows, entries tending to zero, and
-degrees close to `diag(1, c)`. -/
+degrees close to $`\operatorname{diag}(1, c)`. -/
 private theorem eventually_norm_mul_toBlocks₁₁_sub_le [∀ i, Fintype (n i)]
     [∀ i, DecidableEq (n i)] {c : ℝ} (hc₀ : 0 ≤ c) (hc₁ : c ≤ 1) {R : ℝ} (hR : 0 ≤ R)
     (hDdev : ∀ η > 0, ∀ᶠ i in F, ‖diagonal (fromBlocks 0 (Y i) (Y i)ᴴ 0 *
@@ -535,12 +551,14 @@ private theorem eventually_norm_mul_toBlocks₁₁_sub_le [∀ i, Fintype (n i)]
   have hEs := mul_le_mul hHi hE1 (norm_nonneg _) hR
   linarith
 
-/-- **Bai and Yin's non-backtracking bound.** Let `Y i` be rectangular matrices, along a filter,
-whose entries tend to zero uniformly, whose rows have squared norms tending to `1` uniformly and
-whose columns have squared norms tending to `c ∈ [0, 1]` uniformly. Suppose that the row blocks
-`T l` of the non-backtracking walk matrices of length `2 * l` of the Hermitian dilations
-`[[0, Y], [Yᴴ, 0]]` are eventually bounded by `C * (l + 1) ^ d * √c ^ l`, for constants `C` and `d`
-independent of `l`. Then `‖Y * Yᴴ - (1 + c)‖ ≤ 2 * √c + ε` eventually, for every `ε > 0`. -/
+/-- *Bai and Yin's non-backtracking bound.* Let $`Y(i)` be rectangular matrices, along a filter,
+whose entries tend to zero uniformly, whose rows have squared norms tending to $`1` uniformly and
+whose columns have squared norms tending to $`c \in [0, 1]` uniformly. Suppose that the row blocks
+$`T(l)` of the non-backtracking walk matrices of length $`2 \cdot l` of the Hermitian dilations
+$`\begin{pmatrix} 0 & Y \\ Y^H & 0 \end{pmatrix}` are eventually bounded by
+$`C \cdot (l + 1)^d \cdot \sqrt{c}^l`, for constants $`C` and $`d` independent of $`l`. Then
+$`\|Y \cdot Y^H - (1 + c)\| \le 2 \cdot \sqrt{c} + \varepsilon` eventually, for every
+$`\varepsilon > 0`. -/
 theorem eventually_l2_opNorm_mul_conjTranspose_sub_smul_one_le {c : ℝ≥0} (hc : c ≤ 1)
     (hentry : ∀ ε > 0, ∀ᶠ i in F, ∀ a v, ‖Y i a v‖ ≤ ε)
     (hrow : ∀ ε > 0, ∀ᶠ i in F, ∀ a, |∑ v, ‖Y i a v‖ ^ 2 - 1| ≤ ε)
@@ -597,10 +615,11 @@ theorem eventually_l2_opNorm_mul_conjTranspose_sub_smul_one_le {c : ℝ≥0} (hc
   · filter_upwards [hcheb k 0 hδ] with i hi
     simpa using hi
 
-/-- **Bai and Yin's non-backtracking bound for eigenvalues.** Under the hypotheses of
-`Matrix.eventually_l2_opNorm_mul_conjTranspose_sub_smul_one_le`, for every `ε > 0` all eigenvalues
-of `Y * Yᴴ` eventually lie in `[(1 - √c) ^ 2 - ε, (1 + √c) ^ 2 + ε]`, around the support of the
-Marchenko–Pastur law of ratio `c`. -/
+/-- *Bai and Yin's non-backtracking bound for eigenvalues.* Under the hypotheses of
+{name}`Matrix.eventually_l2_opNorm_mul_conjTranspose_sub_smul_one_le`, for every $`\varepsilon > 0`
+all eigenvalues of $`Y \cdot Y^H` eventually lie in
+$`[(1 - \sqrt{c})^2 - \varepsilon, (1 + \sqrt{c})^2 + \varepsilon]`, around the support of the
+Marchenko–Pastur law of ratio {lean}`c`. -/
 theorem eventually_eigenvalues₀_mul_conjTranspose_mem_Icc {c : ℝ≥0} (hc : c ≤ 1)
     (hentry : ∀ ε > 0, ∀ᶠ i in F, ∀ a v, ‖Y i a v‖ ≤ ε)
     (hrow : ∀ ε > 0, ∀ᶠ i in F, ∀ a, |∑ v, ‖Y i a v‖ ^ 2 - 1| ≤ ε)

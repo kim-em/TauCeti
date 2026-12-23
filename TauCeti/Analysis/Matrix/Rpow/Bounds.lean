@@ -11,6 +11,9 @@ import TauCeti.Analysis.Calculus.UniformJets
 import TauCeti.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform derivative bounds for positive matrix powers
@@ -22,13 +25,13 @@ used to normalize the positive time coefficient of a symmetric hyperbolic system
 
 ## Main results
 
-* `ContDiff.exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm` and
-  `ContDiff.exists_bound_iteratedFDeriv_rpow_comp` — uniform bounds on the values and derivatives
-  of a real power of a matrix field with a positive Loewner lower bound, with matrices in the
-  Euclidean operator norm and in the entrywise norm;
-* `ContDiff.exists_bound_iteratedFDeriv_sqrt_comp_l2_opNorm` and
-  `ContDiff.exists_bound_iteratedFDeriv_sqrt_comp` — the same bounds for its square root and
-  inverse square root.
+* {forward}`ContDiff.exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm` and
+  {forward}`ContDiff.exists_bound_iteratedFDeriv_rpow_comp` — uniform bounds on the values and
+  derivatives of a real power of a matrix field with a positive Loewner lower bound, with matrices
+  in the Euclidean operator norm and in the entrywise norm;
+* {forward}`ContDiff.exists_bound_iteratedFDeriv_sqrt_comp_l2_opNorm` and
+  {forward}`ContDiff.exists_bound_iteratedFDeriv_sqrt_comp` — the same bounds for its square root
+  and inverse square root.
 -/
 
 public section
@@ -51,13 +54,13 @@ private theorem isCompact_rootBoundSet (c C : ℝ) :
   (isCompact_closedBall 0 C).inter_right (isClosed_le continuous_const continuous_id)
 
 omit [Fintype ι] in
-/-- A matrix with a positive Loewner lower bound `c • 1 ≤ Q` is positive definite. -/
+/-- A matrix with a positive Loewner lower bound $`c \cdot 1 \le Q` is positive definite. -/
 private theorem posDef_of_smul_one_le {c : ℝ} {Q : Mat ι 𝕜} (hc : 0 < c)
     (hQ : c • (1 : Mat ι 𝕜) ≤ Q) : Q.PosDef :=
   (Matrix.PosDef.one.smul hc).of_le hQ
 
-/-- The square-root and inverse-square-root bounds follow from bounds on the powers `1 / 2` and
-`-(1 / 2)`, after applying any map `φ` to the matrix values. -/
+/-- The square-root and inverse-square-root bounds follow from bounds on the powers $`1 / 2` and
+$`-(1 / 2)`, after applying any map {lean}`φ` to the matrix values. -/
 private theorem exists_bound_iteratedFDeriv_sqrt_of_rpow {X F : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {A : X → Matrix ι ι 𝕜} {m : ℕ} (φ : Matrix ι ι 𝕜 → F) (hP : ∀ x, (A x).PosDef)
@@ -75,11 +78,11 @@ private theorem exists_bound_iteratedFDeriv_sqrt_of_rpow {X F : Type*}
   · simpa only [CFC.sqrt_eq_rpow] using (hB i hi x).trans (le_max_left B D)
   · simpa only [hinv] using (hD i hi x).trans (le_max_right B D)
 
-/-- If a `C^m` matrix field `A` has a positive Loewner lower bound `c • 1 ≤ A x` and `C` bounds
-its values and its derivatives of every order `i ≤ m` (order `0` included), then each real power
-of it also has uniformly bounded values and derivatives up to order `m`. Matrix values carry the
-Euclidean operator norm, and the iterated derivatives carry the induced operator norm of
-multilinear maps from `X` to these matrices. -/
+/-- If a $`C^m` matrix field {lean}`A` has a positive Loewner lower bound $`c \cdot 1 \le A x` and
+{lean}`C` bounds its values and its derivatives of every order $`i \le m` (order $`0` included),
+then each real power of it also has uniformly bounded values and derivatives up to order {lean}`m`.
+Matrix values carry the Euclidean operator norm, and the iterated derivatives carry the induced
+operator norm of multilinear maps from {lean}`X` to these matrices. -/
 theorem exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     {A : X → Matrix ι ι 𝕜} {m : ℕ} {c C : ℝ}
@@ -127,11 +130,11 @@ theorem exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm {X : Type*}
     (fun _ _ hQ ↦ hgAt (hKU hQ)) fun _ x _ ↦ hAK x).bound_all le_rfl
   exact ⟨C', fun i hi x ↦ hfg ▸ hC' i hi () x (mem_univ x)⟩
 
-/-- If a `C^m` matrix field `A` has a positive Loewner lower bound `c • 1 ≤ A x` and `C` bounds
-its values and its derivatives of every order `i ≤ m` (order `0` included), then its square root
-and its inverse square root also have uniformly bounded values and derivatives up to order `m`.
-Matrix values carry the Euclidean operator norm, and the iterated derivatives carry the induced
-operator norm of multilinear maps from `X` to these matrices. -/
+/-- If a $`C^m` matrix field {lean}`A` has a positive Loewner lower bound $`c \cdot 1 \le A x` and
+{lean}`C` bounds its values and its derivatives of every order $`i \le m` (order $`0` included),
+then its square root and its inverse square root also have uniformly bounded values and derivatives
+up to order {lean}`m`. Matrix values carry the Euclidean operator norm, and the iterated derivatives
+carry the induced operator norm of multilinear maps from {lean}`X` to these matrices. -/
 theorem exists_bound_iteratedFDeriv_sqrt_comp_l2_opNorm {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     {A : X → Matrix ι ι 𝕜} {m : ℕ} {c C : ℝ}
@@ -145,10 +148,11 @@ theorem exists_bound_iteratedFDeriv_sqrt_comp_l2_opNorm {X : Type*}
     (fun x ↦ posDef_of_smul_one_le hc (hlower x))
     (exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm hA hc hlower hC)
 
-/-- The entrywise form of `ContDiff.exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm`: if a matrix
-field `A` has a positive Loewner lower bound `c • 1 ≤ A x`, its entries are `C^m`, and `C` bounds
-their values and their derivatives of every order `i ≤ m` (order `0` included), then the entries
-of each real power of `A` have uniformly bounded values and derivatives up to order `m`. -/
+/-- The entrywise form of {name}`ContDiff.exists_bound_iteratedFDeriv_rpow_comp_l2_opNorm`: if a
+matrix field {lean}`A` has a positive Loewner lower bound $`c \cdot 1 \le A x`, its entries are
+$`C^m`, and {lean}`C` bounds their values and their derivatives of every order $`i \le m` (order
+$`0` included), then the entries of each real power of {lean}`A` have uniformly bounded values and
+derivatives up to order {lean}`m`. -/
 theorem exists_bound_iteratedFDeriv_rpow_comp {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     {A : X → Matrix ι ι 𝕜} {m : ℕ} {c C : ℝ}
@@ -175,10 +179,10 @@ theorem exists_bound_iteratedFDeriv_rpow_comp {X : Type*}
   simpa only [ContinuousLinearEquiv.coe_coe, he, Function.comp_def] using
     (e : Matrix ι ι 𝕜 →L[ℝ] (ι → ι → 𝕜)).norm_iteratedFDeriv_comp_left_le_of_forall_le hs hB
 
-/-- If a matrix field `A` has a positive Loewner lower bound `c • 1 ≤ A x`, its entries are `C^m`,
-and `C` bounds their values and their derivatives of every order `i ≤ m` (order `0` included),
-then the entries of its square root and of its inverse square root have uniformly bounded values
-and derivatives up to order `m`. -/
+/-- If a matrix field {lean}`A` has a positive Loewner lower bound $`c \cdot 1 \le A x`, its entries
+are $`C^m`, and {lean}`C` bounds their values and their derivatives of every order $`i \le m` (order
+$`0` included), then the entries of its square root and of its inverse square root have uniformly
+bounded values and derivatives up to order {lean}`m`. -/
 theorem exists_bound_iteratedFDeriv_sqrt_comp {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     {A : X → Matrix ι ι 𝕜} {m : ℕ} {c C : ℝ}

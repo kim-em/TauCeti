@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 
+set_option doc.verso true
+
 /-!
 # Scaling spectral measures and their weak limits
 
@@ -20,7 +22,7 @@ These statements allow variance normalizations to be removed in global spectral 
 
 ## References
 
-* Z. Bai, J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices* (2010),
+* Z. Bai, J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_ (2010),
   §3.3 (standardization of sample covariance entries).
 -/
 

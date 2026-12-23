@@ -8,44 +8,52 @@ module
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Analysis.SpecificLimits.SqLeMulDoubling
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic bounds for positive-semidefinite matrices
 
-This file supplements the foundational API in `TauCeti.LinearAlgebra.Matrix.PosSemidef` with
-scalar Cauchy--Schwarz and vanishing bounds for `RCLike`-valued positive-semidefinite matrices,
-together with the resulting estimate for *Hankel* matrices: a sequence bounded above whose Hankel
-matrix `(m, n) ↦ a (m + n)` is positive semidefinite cannot increase at the first step.
+This file supplements the foundational API in {module}`TauCeti.LinearAlgebra.Matrix.PosSemidef` with
+scalar Cauchy--Schwarz and vanishing bounds for {name}`RCLike`-valued positive-semidefinite
+matrices, together with the resulting estimate for _Hankel_ matrices: a sequence bounded above whose
+Hankel matrix $`(m, n) \mapsto a (m + n)` is positive semidefinite cannot increase at the first
+step.
 
 The results apply in particular to positive-definite kernels, represented directly as matrices,
 but do not depend on Tau Ceti's positive-definite-function theory. No Mathlib code is vendored.
 
 ## Main declarations
 
-* `Matrix.PosSemidef.re_apply_self_nonneg`: the diagonal entries have nonnegative real part.
-* `Matrix.IsHermitian.det_fin_two`: the determinant of a `2 × 2` Hermitian matrix is the real
-  number `re (A 0 0) * re (A 1 1) - ‖A 0 1‖ ^ 2`.
-* `Matrix.PosSemidef.normSq_le` and `Matrix.PosSemidef.normSq_star_dotProduct_mulVec_le`:
-  scalar and vector Cauchy--Schwarz.
-* `Matrix.PosSemidef.re_star_dotProduct_mulVec_le_mul_of_mul_eq_smul_one`: operator norm bound
-  for an adjoint-scaling pair `G₂ * C = Tᴴ * G₁`, `T * C = c • 1`.
-* `Matrix.PosSemidef.eq_zero_of_apply_self_eq_zero_left` and
-  `Matrix.PosSemidef.eq_zero_of_apply_self_eq_zero_right`: zero-diagonal vanishing.
-* `Matrix.PosSemidef.norm_le_one_of_apply_self_eq_one`: the normalized scalar bound.
-* `Matrix.PosSemidef.norm_le_of_norm_apply_self_le`: the diagonal bounds every entry.
-* `Matrix.IsHermitian.ofReal_re_det`, `Matrix.PosSemidef.re_det_nonneg`: the determinant of a
-  Hermitian matrix is real, and that of a positive-semidefinite matrix has nonnegative real part.
-* `Matrix.posSemidef_iff_of_apply_eq_mul_mul_conj`, `Matrix.posDef_iff_of_apply_eq_mul_mul_conj`:
-  over any index type, a congruence by an invertible diagonal matrix times a positive real
-  preserves positive semidefiniteness and positive definiteness.
-* `Matrix.PosSemidef.of_dotProduct_mulVec_nonneg_of_apply_eq_one`: a Hermitian matrix whose
-  quadratic form is nonnegative on an affine hyperplane `v i = 1` is positive semidefinite.
-* `TauCeti.sub_nonneg_of_posSemidef_hankel`: a positive-semidefinite Hankel sequence bounded above
-  does not increase at the first step.
+* {forward}`Matrix.PosSemidef.re_apply_self_nonneg`: the diagonal entries have nonnegative real
+  part.
+* {forward}`Matrix.IsHermitian.det_fin_two`: the determinant of a $`2 \times 2` Hermitian matrix is
+  the real number $`\operatorname{re}(A(0, 0)) \cdot \operatorname{re}(A(1, 1)) - \|A(0, 1)\|^2`.
+* {forward}`Matrix.PosSemidef.normSq_le` and
+  {forward}`Matrix.PosSemidef.normSq_star_dotProduct_mulVec_le`: scalar and vector Cauchy--Schwarz.
+* {forward}`Matrix.PosSemidef.re_star_dotProduct_mulVec_le_mul_of_mul_eq_smul_one`: operator norm
+  bound for an adjoint-scaling pair $`G_2 \cdot C = T^{\mathsf{H}} \cdot G_1`,
+  $`T \cdot C = c \cdot 1`.
+* {forward}`Matrix.PosSemidef.eq_zero_of_apply_self_eq_zero_left` and
+  {forward}`Matrix.PosSemidef.eq_zero_of_apply_self_eq_zero_right`: zero-diagonal vanishing.
+* {forward}`Matrix.PosSemidef.norm_le_one_of_apply_self_eq_one`: the normalized scalar bound.
+* {forward}`Matrix.PosSemidef.norm_le_of_norm_apply_self_le`: the diagonal bounds every entry.
+* {forward}`Matrix.IsHermitian.ofReal_re_det`, {forward}`Matrix.PosSemidef.re_det_nonneg`: the
+  determinant of a Hermitian matrix is real, and that of a positive-semidefinite matrix has
+  nonnegative real part.
+* {forward}`Matrix.posSemidef_iff_of_apply_eq_mul_mul_conj`,
+  {forward}`Matrix.posDef_iff_of_apply_eq_mul_mul_conj`: over any index type, a congruence by an
+  invertible diagonal matrix times a positive real preserves positive semidefiniteness and positive
+  definiteness.
+* {forward}`Matrix.PosSemidef.of_dotProduct_mulVec_nonneg_of_apply_eq_one`: a Hermitian matrix whose
+  quadratic form is nonnegative on an affine hyperplane $`v(i) = 1` is positive semidefinite.
+* {forward}`TauCeti.sub_nonneg_of_posSemidef_hankel`: a positive-semidefinite Hankel sequence
+  bounded above does not increase at the first step.
 
 ## References
 
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984),
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984),
   Chapter 3.
 -/
 
@@ -54,8 +62,8 @@ public section
 open Matrix
 open scoped ComplexConjugate ComplexOrder
 
-/-- **The determinant of a `2 × 2` Hermitian matrix** is the real number
-`re (A 0 0) * re (A 1 1) - ‖A 0 1‖ ^ 2`. -/
+/-- *The determinant of a $`2 \times 2` Hermitian matrix* is the real number
+$`\operatorname{re}(A(0, 0)) \cdot \operatorname{re}(A(1, 1)) - \|A(0, 1)\|^2`. -/
 theorem Matrix.IsHermitian.det_fin_two {𝕜 : Type*} [RCLike 𝕜] {A : Matrix (Fin 2) (Fin 2) 𝕜}
     (hA : A.IsHermitian) :
     A.det = ((RCLike.re (A 0 0) * RCLike.re (A 1 1) - ‖A 0 1‖ ^ 2 : ℝ) : 𝕜) := by
@@ -71,7 +79,7 @@ variable {α : Type v}
 
 variable {𝕜 : Type u} [RCLike 𝕜]
 
-/-- The `2 × 2` principal submatrix at two indices is positive semidefinite. -/
+/-- The $`2 \times 2` principal submatrix at two indices is positive semidefinite. -/
 private theorem finTwo_posSemidef {K : α → α → 𝕜}
     (hK : Matrix.PosSemidef K) (a b : α) :
     (Matrix.of fun i j : Fin 2 => K (![a, b] i) (![a, b] j)).PosSemidef := by
@@ -84,13 +92,13 @@ private theorem finTwo_posSemidef {K : α → α → 𝕜}
     simp only [Matrix.submatrix_apply, Matrix.of_apply]
   exact heq ▸ h
 
-/-- The diagonal entries of an `RCLike`-valued positive-semidefinite matrix have nonnegative real
-part. -/
+/-- The diagonal entries of an {name}`RCLike`-valued positive-semidefinite matrix have nonnegative
+real part. -/
 theorem re_apply_self_nonneg {K : α → α → 𝕜} (hK : Matrix.PosSemidef K) (i : α) :
     0 ≤ RCLike.re (K i i) :=
   (RCLike.nonneg_iff.mp hK.diag_nonneg).1
 
-/-- Scalar Cauchy--Schwarz for an `RCLike`-valued positive-semidefinite matrix. -/
+/-- Scalar Cauchy--Schwarz for an {name}`RCLike`-valued positive-semidefinite matrix. -/
 theorem normSq_le {K : α → α → 𝕜}
     (hK : Matrix.PosSemidef K) (a b : α) :
     RCLike.normSq (K a b) ≤ RCLike.re (K a a) * RCLike.re (K b b) := by
@@ -118,15 +126,15 @@ theorem eq_zero_of_apply_self_eq_zero_right {K : α → α → 𝕜}
   have := congrArg conj hconj
   simpa using this
 
-/-- If two diagonal entries are `1`, then the corresponding off-diagonal entry has norm at most
-`1`. -/
+/-- If two diagonal entries are $`1`, then the corresponding off-diagonal entry has norm at most
+$`1`. -/
 theorem norm_le_one_of_apply_self_eq_one {K : α → α → 𝕜}
     (hK : Matrix.PosSemidef K) {a b : α} (ha : K a a = 1) (hb : K b b = 1) :
     ‖K a b‖ ≤ 1 := by
   refine le_of_sq_le_sq ?_ zero_le_one
   simpa [RCLike.normSq_eq_def', pow_two, ha, hb] using hK.normSq_le a b
 
-/-- **The diagonal of a positive-semidefinite matrix bounds all of its entries.** Cauchy--Schwarz
+/-- *The diagonal of a positive-semidefinite matrix bounds all of its entries.* Cauchy--Schwarz
 turns a uniform bound on the (nonnegative real) diagonal entries into the same bound everywhere. -/
 theorem norm_le_of_norm_apply_self_le {K : α → α → 𝕜} {C : ℝ}
     (hK : Matrix.PosSemidef K) (hdiag : ∀ i, ‖K i i‖ ≤ C) (a b : α) : ‖K a b‖ ≤ C := by
@@ -174,8 +182,9 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [RCLike 𝕜]
 
-/-- If `N i j = r * (d i * M i j * conj (d j))` with `r > 0`, each finite principal submatrix of
-`N` is the congruence of that of `M` by the diagonal matrix of the `√r * d i`. -/
+/-- If $`N(i, j) = r \cdot (d(i) \cdot M(i, j) \cdot \operatorname{conj}(d(j)))` with $`r > 0`, each
+finite principal submatrix of {lean}`N` is the congruence of that of {lean}`M` by the diagonal
+matrix of the $`\sqrt{r} \cdot d(i)`. -/
 private theorem submatrix_eq_diagonal_mul_mul_star_of_apply_eq_mul_mul_conj [DecidableEq n]
     {M N : Matrix n n 𝕜} {r : ℝ} (hr : 0 < r) {d : n → 𝕜}
     (h : ∀ i j, N i j = r * (d i * M i j * starRingEnd 𝕜 (d j))) (s : Finset n) :
@@ -190,16 +199,17 @@ private theorem submatrix_eq_diagonal_mul_mul_star_of_apply_eq_mul_mul_conj [Dec
   simp only [Pi.star_apply, RCLike.star_def, map_mul, RCLike.conj_ofReal]
   linear_combination (d i * M i j * starRingEnd 𝕜 (d j)) * hs.symm
 
-/-- The diagonal matrix of the `√r * d i`, for `r > 0` and nonzero `d i`, is a unit. -/
+/-- The diagonal matrix of the $`\sqrt{r} \cdot d(i)`, for $`r > 0` and nonzero $`d(i)`, is a unit.
+-/
 private theorem isUnit_diagonal_sqrt_mul {s : Type*} [Fintype s] [DecidableEq s] {r : ℝ}
     (hr : 0 < r) {d : s → 𝕜} (hd : ∀ i, d i ≠ 0) :
     IsUnit (diagonal fun i : s ↦ (Real.sqrt r : 𝕜) * d i) :=
   isUnit_diagonal.mpr (Pi.isUnit_iff.mpr fun i ↦
     (mul_ne_zero (RCLike.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr hr).ne') (hd i)).isUnit)
 
-/-- If `N i j = r * (d i * M i j * conj (d j))` with `r > 0` and every `d i ≠ 0`, then `N` is
-positive semidefinite exactly when `M` is: `N` is a congruence of `M` by an invertible diagonal
-matrix. -/
+/-- If $`N(i, j) = r \cdot (d(i) \cdot M(i, j) \cdot \operatorname{conj}(d(j)))` with $`r > 0` and
+every $`d i \ne 0`, then {lean}`N` is positive semidefinite exactly when {lean}`M` is: {lean}`N` is
+a congruence of {lean}`M` by an invertible diagonal matrix. -/
 theorem posSemidef_iff_of_apply_eq_mul_mul_conj {M N : Matrix n n 𝕜} {r : ℝ} (hr : 0 < r)
     {d : n → 𝕜} (hd : ∀ i, d i ≠ 0)
     (h : ∀ i j, N i j = r * (d i * M i j * starRingEnd 𝕜 (d j))) :
@@ -210,9 +220,9 @@ theorem posSemidef_iff_of_apply_eq_mul_mul_conj {M N : Matrix n n 𝕜} {r : ℝ
   rw [submatrix_eq_diagonal_mul_mul_star_of_apply_eq_mul_mul_conj hr h]
   exact IsUnit.posSemidef_star_right_conjugate_iff (isUnit_diagonal_sqrt_mul hr fun i : s ↦ hd i)
 
-/-- If `N i j = r * (d i * M i j * conj (d j))` with `r > 0` and every `d i ≠ 0`, then `N` is
-positive definite exactly when `M` is: `N` is a congruence of `M` by an invertible diagonal
-matrix. -/
+/-- If $`N(i, j) = r \cdot (d(i) \cdot M(i, j) \cdot \operatorname{conj}(d(j)))` with $`r > 0` and
+every $`d i \ne 0`, then {lean}`N` is positive definite exactly when {lean}`M` is: {lean}`N` is a
+congruence of {lean}`M` by an invertible diagonal matrix. -/
 theorem posDef_iff_of_apply_eq_mul_mul_conj {M N : Matrix n n 𝕜} {r : ℝ} (hr : 0 < r)
     {d : n → 𝕜} (hd : ∀ i, d i ≠ 0)
     (h : ∀ i j, N i j = r * (d i * M i j * starRingEnd 𝕜 (d j))) :
@@ -231,9 +241,10 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n]
 
-/-- **Vector Cauchy--Schwarz for a positive-semidefinite matrix:** for any `RCLike`-valued
-positive-semidefinite matrix `G` and vectors `x, y`,
-`RCLike.normSq (star x ⬝ᵥ G *ᵥ y) ≤ RCLike.re (star x ⬝ᵥ G *ᵥ x) * RCLike.re (star y ⬝ᵥ G *ᵥ y)`. -/
+/-- *Vector Cauchy--Schwarz for a positive-semidefinite matrix:* for any {name}`RCLike`-valued
+positive-semidefinite matrix {lean}`G` and vectors $`x, y`,
+{lean}`RCLike.normSq (star x ⬝ᵥ G *ᵥ y) ≤ RCLike.re (star x ⬝ᵥ G *ᵥ x) * RCLike.re (star y ⬝ᵥ G *ᵥ y)`.
+-/
 theorem PosSemidef.normSq_star_dotProduct_mulVec_le
     {G : Matrix n n 𝕜} (hG : G.PosSemidef) (x y : n → 𝕜) :
     RCLike.normSq (star x ⬝ᵥ G *ᵥ y) ≤
@@ -244,10 +255,11 @@ theorem PosSemidef.normSq_star_dotProduct_mulVec_le
   simpa only [Matrix.conjTranspose_mul_mul_apply, hcol, Matrix.cons_val_zero,
     Matrix.cons_val_one] using hK
 
-/-- **Operator norm bound for positive-semidefinite forms when `G₂ * C = Tᴴ * G₁` and
-`T * C = c • 1`.** For any matrix `G₁`, positive-semidefinite `G₂`, and
-`max 0 (RCLike.re c) ≤ M`, `RCLike.re (star (T *ᵥ ξ) ⬝ᵥ G₁ *ᵥ (T *ᵥ ξ)) ≤ M * ‖ξ‖²_{G₂}` for
-every `ξ : n → 𝕜`. -/
+/-- *Operator norm bound for positive-semidefinite forms when {lean}`G₂ * C = Tᴴ * G₁` and
+$`T \cdot C = c \cdot 1`.* For any matrix {lean}`G₁`, positive-semidefinite {lean}`G₂`, and
+{lean}`max 0 (RCLike.re c) ≤ M`,
+$`\operatorname{re}(\operatorname{star}(T \xi) \cdot G_1 (T \xi)) \le M \cdot \|\xi\|^2_{G_2}` for
+every $`\xi : n \to \mathbb{k}`. -/
 theorem PosSemidef.re_star_dotProduct_mulVec_le_mul_of_mul_eq_smul_one
     {m : Type*} [Fintype m] [DecidableEq m]
     {G₁ : Matrix m m 𝕜} {G₂ : Matrix n n 𝕜} (hG₂ : G₂.PosSemidef)
@@ -283,9 +295,10 @@ theorem PosSemidef.re_star_dotProduct_mulVec_le_mul_of_mul_eq_smul_one
     exact (le_of_mul_le_mul_right hcs' hnorm_pos).trans
       (mul_le_mul_of_nonneg_right ((le_max_right 0 _).trans hM) hr)
 
-/-- A Hermitian matrix `A` is positive semidefinite as soon as `star v ⬝ᵥ (A *ᵥ v) ≥ 0` for every
-vector `v` on the affine hyperplane `v i = 1`. This is the matrix form of homogenization: the
-quadratic form scales by `conj t * t` with `t = v i`, and the hyperplane `v i = 0` is reached by
+/-- A Hermitian matrix {lean}`A` is positive semidefinite as soon as
+$`\operatorname{star}(v) \cdot (A v) \ge 0` for every vector $`v` on the affine hyperplane
+$`v(i) = 1`. This is the matrix form of homogenization: the quadratic form scales by
+$`\operatorname{conj}(t) \cdot t` with $`t = v(i)`, and the hyperplane $`v(i) = 0` is reached by
 continuity. -/
 theorem PosSemidef.of_dotProduct_mulVec_nonneg_of_apply_eq_one {A : Matrix n n 𝕜}
     (hA : A.IsHermitian) (i : n) (h : ∀ v : n → 𝕜, v i = 1 → 0 ≤ star v ⬝ᵥ (A *ᵥ v)) :
@@ -319,11 +332,11 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 /-! ## Bounded positive-semidefinite Hankel sequences -/
 
-/-- **A positive-semidefinite Hankel sequence bounded above does not increase at the first step.**
-If `(m, n) ↦ a (m + n)` is positive semidefinite and the real parts of `a` are bounded above by `D`
-— the entries are automatically real — then `a 1 ≤ a 0` in the `RCLike` order. Cauchy--Schwarz
-alone gives `a n ^ 2 ≤ a 0 * a (2 n)`, and the bound rules out a ratio `a 1 / a 0` greater
-than `1`. -/
+/-- *A positive-semidefinite Hankel sequence bounded above does not increase at the first step.* If
+$`(m, n) \mapsto a (m + n)` is positive semidefinite and the real parts of {lean}`a` are bounded
+above by {lean}`D` — the entries are automatically real — then {lean}`a 1 ≤ a 0` in the
+{name}`RCLike` order. Cauchy--Schwarz alone gives $`a(n)^2 \le a(0) \cdot a(2n)`, and the bound
+rules out a ratio {lean}`a 1 / a 0` greater than $`1`. -/
 theorem sub_nonneg_of_posSemidef_hankel {a : ℕ → 𝕜} {D : ℝ}
     (ha : Matrix.PosSemidef fun m n : ℕ => a (m + n)) (hbd : ∀ n, RCLike.re (a n) ≤ D) :
     0 ≤ a 0 - a 1 := by

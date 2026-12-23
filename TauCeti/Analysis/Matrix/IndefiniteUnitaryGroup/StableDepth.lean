@@ -7,46 +7,53 @@ module
 
 public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.StableVectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depth of a frame vector
 
-In the setting of `TauCeti.stableProducts` (a matrix `J` with form `⟨v, w⟩ = star v ⬝ᵥ J *ᵥ w`,
-a family of vectors `e₀, e₁, …` and a set `C` of close pairs), the *depth* of `e_a` at the points
-`x` and `x y` is the inverse volume `1 / μ 𝔡_a(x, y)` of the set of stable products. This is the
-depth used to compare two frames of a hermitian form at one place, with the Haar measure at
-the place replaced by an arbitrary measure `μ`. The short and stable vectors and the stable
-products are defined in `TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.StableVectors`.
+In the setting of {name}`TauCeti.stableProducts` (a matrix $`J` with form
+$`\langle v, w \rangle = \operatorname{star}(v) \cdot (J w)`, a family of vectors
+$`e_0, e_1, \ldots` and a set $`C` of close pairs), the _depth_ of $`e_a` at the points $`x` and
+$`x y` is the inverse volume $`1 / \mu \mathfrak{d}_a(x, y)` of the set of stable products. This is
+the depth used to compare two frames of a hermitian form at one place, with the Haar measure at the
+place replaced by an arbitrary measure $`\mu`. The short and stable vectors and the stable products
+are defined in {module}`TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.StableVectors`.
 
 ## Main definitions
 
-* `TauCeti.stableDepth J e C μ a x y`: the depth `(μ 𝔡_a(x, y))⁻¹` of `e_a` at `x` and `x y`.
+* {forward}`TauCeti.stableDepth` applied to J, e, C, μ, a, x, y: the depth
+  $`(\mu \mathfrak{d}_a(x, y))^{-1}` of $`e_a` at $`x` and $`x y`.
 
 ## Main results
 
-* `TauCeti.le_stableDepth_iff`: `D ≤ depth ↔ μ 𝔡_a(x, y) ≤ D⁻¹`.
-* `TauCeti.stableDepth_anti`: the depth is antitone in the set of close pairs.
-* `TauCeti.stableDepth_mul_left`: an isometry of the form fixing `e₀, …, e_a` does not change the
-  depth.
-* `TauCeti.stableDepth_le_of_isShortFrom`: if the vectors `P w`, `w ∈ W`, are short from `g` and
-  `g x` and orthogonal to the `e_b`, `b < a`, then the depth of `e_a` at `g` and `g x` is at most
-  the inverse volume of `{star u ⬝ᵥ w | w ∈ W}` for `u = (J P)ᴴ e_a`.
-* `TauCeti.stableDepth_mul_le_of_isShortFrom`: the same at the points `σ g`, `σ g x` for any
-  `σ`, with `u = (J σ P)ᴴ e_a`.
+* {forward}`TauCeti.le_stableDepth_iff`:
+  $`D \le \operatorname{depth} \iff \mu \mathfrak{d}_a(x, y) \le D^{-1}`.
+* {forward}`TauCeti.stableDepth_anti`: the depth is antitone in the set of close pairs.
+* {forward}`TauCeti.stableDepth_mul_left`: an isometry of the form fixing $`e_0, \ldots, e_a` does
+  not change the depth.
+* {forward}`TauCeti.stableDepth_le_of_isShortFrom`: if the vectors $`P w`, $`w \in W`, are short
+  from $`g` and $`g x` and orthogonal to the $`e_b`, $`b < a`, then the depth of $`e_a` at $`g` and
+  $`g x` is at most the inverse volume of $`\{ \operatorname{star}(u) \cdot w \mid w \in W \}` for
+  $`u = (J P)^{\mathsf{H}} e_a`.
+* {forward}`TauCeti.stableDepth_mul_le_of_isShortFrom`: the same at the points $`\sigma g`,
+  $`\sigma g x` for any $`\sigma`, with $`u = (J \sigma P)^{\mathsf{H}} e_a`.
 
 ## Provenance
 
 The depth and its bound by common vectors follow the Lean project grh-lean
 (Apache 2.0, Copyright 2026 Anthropic, PBC):
 * https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Levels.lean
-  (`New.Floors.PlaceData.depth`, `New.Floors.PlaceData.commonVectors`,
-  `New.Floors.PlaceData.IsCommonBound`);
+  (the source's definition of the depth, the source's definition of the common vectors, the source's
+  common-bound predicate);
 * https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Depth.lean
-  (`New.Floors.PlaceData.le_depth_iff`, `New.Floors.PlaceData.depth_mul_left`,
-  `New.Floors.PlaceData.IsCommonBound.depth_le`).
+  (the source's characterization of lower bounds on the depth, the source's invariance of the depth
+  under left multiplication, the source's bound on the depth by a common bound).
 
-There the measure is the Haar measure at a place and `W` is the set of common vectors; here the
-measure, the matrix `P` and the set `W` are arbitrary.
+There the measure is the Haar measure at a place and $`W` is the set of common vectors; here the
+measure, the matrix $`P` and the set $`W` are arbitrary.
 -/
 
 public section
@@ -59,14 +66,14 @@ variable {ι κ A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A] [StarRing 
   [MeasurableSpace A] (J : Matrix ι ι A) (e : ℕ → ι → A) (C : Set ((ι → A) × (ι → A)))
   (μ : Measure A)
 
-/-- The **depth** of the frame vector `e_a` at the points `x` and `x y`: the inverse volume
-`(μ 𝔡_a(x, y))⁻¹` of the set of stable products. -/
+/-- The *depth* of the frame vector $`e_a` at the points {lean}`x` and $`x y`: the inverse volume
+$`(\mu \mathfrak{d}_a(x, y))^{-1}` of the set of stable products. -/
 noncomputable def stableDepth (a : ℕ) (x y : GL ι A) : ℝ≥0∞ :=
   (μ (stableProducts J e C a x y))⁻¹
 
 variable {J e C μ}
 
-/-- The depth of `e_a` at `x` and `x y` is the inverse volume of the stable products. -/
+/-- The depth of $`e_a` at {lean}`x` and $`x y` is the inverse volume of the stable products. -/
 theorem stableDepth_def {a : ℕ} {x y : GL ι A} :
     stableDepth J e C μ a x y = (μ (stableProducts J e C a x y))⁻¹ := (rfl)
 
@@ -80,15 +87,16 @@ theorem stableDepth_anti {C' : Set ((ι → A) × (ι → A))} (hC : C ⊆ C') (
     stableDepth J e C' μ a x y ≤ stableDepth J e C μ a x y :=
   ENNReal.inv_le_inv.2 (measure_mono (stableProducts_mono hC a x y))
 
-/-- An isometry `h` of the form that fixes `e₀, …, e_a` does not change the depth of `e_a`. -/
+/-- An isometry {lean}`h` of the form that fixes $`e_0, \ldots, e_a` does not change the depth of
+$`e_a`. -/
 theorem stableDepth_mul_left {a : ℕ} {h : GL ι A} (hh : h ∈ unitaryGroupOf J)
     (hfix : ∀ b ≤ a, (h : Matrix ι ι A) *ᵥ e b = e b) (x y : GL ι A) :
     stableDepth J e C μ a (h * x) y = stableDepth J e C μ a x y := by
   rw [stableDepth_def, stableDepth_def, stableProducts_mul_left hh hfix]
 
-/-- If the vectors `P w`, `w ∈ W`, are short from `g` and `g x` and orthogonal to the `e_b`,
-`b < a`, then the depth of `e_a` at `g` and `g x` is at most the inverse volume of the set
-`{star u ⬝ᵥ w | w ∈ W}` for `u = (J P)ᴴ e_a`. -/
+/-- If the vectors $`P w`, $`w \in W`, are short from {lean}`g` and $`g x` and orthogonal to the
+$`e_b`, $`b < a`, then the depth of $`e_a` at {lean}`g` and $`g x` is at most the inverse volume of
+the set $`\{ \operatorname{star}(u) \cdot w \mid w \in W \}` for $`u = (J P)^{\mathsf{H}} e_a`. -/
 theorem stableDepth_le_of_isShortFrom [Fintype κ] {a : ℕ} {g x : GL ι A} {P : Matrix ι κ A}
     {W : Set (κ → A)} (hshort : ∀ w ∈ W, IsShortFrom C g (g * x) (P *ᵥ w))
     (horth : ∀ w ∈ W, ∀ b < a, star (e b) ⬝ᵥ J *ᵥ (P *ᵥ w) = 0) :
@@ -99,9 +107,10 @@ theorem stableDepth_le_of_isShortFrom [Fintype κ] {a : ℕ} {g x : GL ι A} {P 
   refine mem_stableProducts_iff.2 ⟨P *ᵥ w, (hshort w hw).isStableBelow (horth w hw), by
     simp only [star_mulVec, conjTranspose_conjTranspose, dotProduct_mulVec, vecMul_vecMul]⟩
 
-/-- If the vectors `P w`, `w ∈ W`, are short from `g` and `g x`, with `σ P w` orthogonal to the
-`e_b`, `b < a`, then the depth of `e_a` at `σ g` and `σ g x` is at most the inverse volume of the
-set `{star u ⬝ᵥ w | w ∈ W}` for `u = (J σ P)ᴴ e_a`. -/
+/-- If the vectors $`P w`, $`w \in W`, are short from {lean}`g` and $`g x`, with $`\sigma P w`
+orthogonal to the $`e_b`, $`b < a`, then the depth of $`e_a` at $`\sigma g` and $`\sigma g x` is at
+most the inverse volume of the set $`\{ \operatorname{star}(u) \cdot w \mid w \in W \}` for
+$`u = (J \sigma P)^{\mathsf{H}} e_a`. -/
 theorem stableDepth_mul_le_of_isShortFrom [Fintype κ] {a : ℕ} {σ g x : GL ι A}
     {P : Matrix ι κ A} {W : Set (κ → A)} (hshort : ∀ w ∈ W, IsShortFrom C g (g * x) (P *ᵥ w))
     (horth : ∀ w ∈ W, ∀ b < a, star (e b) ⬝ᵥ J *ᵥ ((σ : Matrix ι ι A) *ᵥ P *ᵥ w) = 0) :

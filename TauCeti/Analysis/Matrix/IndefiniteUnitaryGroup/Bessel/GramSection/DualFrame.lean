@@ -9,22 +9,29 @@ public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 public import TauCeti.Topology.Instances.Matrix
 import Mathlib.Analysis.Matrix.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual Bessel frames with prescribed Gram matrix
 
 The cross Gram against the standard frame fixes the dual isotropic rows and the negative
-row. The remaining rows realize a prescribed Hermitian matrix `T` whenever its last diagonal
-entry is at least `-1`. This gives continuous coordinates for integrating over frames.
+row. The remaining rows realize a prescribed Hermitian matrix $`T` whenever its last diagonal
+entry is at least $`-1`. This gives continuous coordinates for integrating over frames.
 The coefficient at the positive coordinate is arbitrary, so the normalized frame can
 use the same construction.
 
 ## Provenance
 
-Adapted from [ShortProof], `New.RealPlace.dualFrameOfGram` and
-`New.RealPlace.gram_dualFrameOfGram` in `grh/src/New/Spanning/Bessel/MeanValue.lean`,
-https://github.com/lsernau/grh-lean at revision `72fead102f663d5c7a407964a13dc0cf9d977207`
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from \[ShortProof\], the source's definition of the dual frame of a Gram matrix (in
+namespace New.RealPlace) and the source's lemma computing the Gram matrix of that dual frame in
+[grh/src/New/Spanning/Bessel/MeanValue.lean][MeanValue], https://github.com/lsernau/grh-lean at
+revision [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[MeanValue]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/MeanValue.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 @[expose] public section
@@ -37,10 +44,10 @@ variable {r : ℕ} {κ : Type*} [DecidableEq κ]
 
 variable (k : κ) (T : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ) (t : ℂ)
 
-/-- The frame dual to the standard Bessel frame, with arbitrary complex coefficient `t`
-at the positive coordinate `k`. The isotropic rows come from `T`, with entries outside the
-last column halved. For Hermitian `T` and `|t|² = 1 + T_{rr}`, the self-Gram is `T`
-(`besselDualFrameOfGram_gram`). -/
+/-- The frame dual to the standard Bessel frame, with arbitrary complex coefficient {lean}`t` at the
+positive coordinate {lean}`k`. The isotropic rows come from {lean}`T`, with entries outside the last
+column halved. For Hermitian {lean}`T` and $`|t|^2 = 1 + T_{rr}`, the self-Gram is {lean}`T`
+({forward}`besselDualFrameOfGram_gram`). -/
 @[no_expose] noncomputable def besselDualFrameOfGram : Matrix (BesselIndex r κ) (Fin (r + 1)) ℂ :=
   of fun i ↦ match i with
   | .inl j => lastCases (T j.castSucc (last r)) (fun l ↦ T j.castSucc l.castSucc / 2)
@@ -63,7 +70,7 @@ theorem besselDualFrameOfGram_apply (i : BesselIndex r κ) :
       if j = last r then T i.castSucc j else T i.castSucc j / 2 := by
   induction j using Fin.lastCases <;> simp [besselDualFrameOfGram]
 
-/-- The positive component is supported at `k` in the last column. -/
+/-- The positive component is supported at {lean}`k` in the last column. -/
 @[simp] theorem besselDualFrameOfGram_apply_x (i : κ) (j : Fin (r + 1)) :
     besselDualFrameOfGram k T t (.inr (.inl (.inl i))) j =
       if j = last r ∧ i = k then t else 0 := by
@@ -79,7 +86,7 @@ theorem besselDualFrameOfGram_apply (i : BesselIndex r κ) :
     besselDualFrameOfGram k T t (.inr (.inr i)) j = if j = i.castSucc then 1 else 0 := by
   simp [besselDualFrameOfGram, Pi.single_apply]
 
-/-- The dual frame depends jointly continuously on the matrix `T` and coefficient `t`. -/
+/-- The dual frame depends jointly continuously on the matrix $`T` and coefficient $`t`. -/
 @[fun_prop]
 theorem continuous_besselDualFrameOfGram :
     Continuous (fun p : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ × ℂ ↦
@@ -104,7 +111,7 @@ theorem besselDualFrameOfGram_cross :
 
 variable {T t}
 
-/-- For Hermitian `T` and `|t|² = 1 + T_{rr}`, the dual frame has self-Gram `T`. -/
+/-- For Hermitian {lean}`T` and $`|t|^2 = 1 + T_{rr}`, the dual frame has self-Gram {lean}`T`. -/
 theorem besselDualFrameOfGram_gram (hT : T.IsHermitian)
     (ht : star t * t = 1 + T (last r) (last r)) :
     (besselDualFrameOfGram k T t)ᴴ * J * besselDualFrameOfGram k T t = T := by
@@ -119,7 +126,7 @@ theorem besselDualFrameOfGram_gram (hT : T.IsHermitian)
     simp [besselDualFrameOfGram, Pi.single_apply, Matrix.one_apply, castSucc_ne_last,
       (castSucc_lt_last _).ne', ht, hc]
 
-/-- The nonnegative square root realizes any Hermitian matrix with last entry at least `-1`. -/
+/-- The nonnegative square root realizes any Hermitian matrix with last entry at least $`-1`. -/
 theorem besselDualFrameOfGram_gram_sqrt (hT : T.IsHermitian)
     (ht : 0 ≤ 1 + (T (last r) (last r)).re) :
     (besselDualFrameOfGram k T (Real.sqrt (1 + (T (last r) (last r)).re)))ᴴ * J *

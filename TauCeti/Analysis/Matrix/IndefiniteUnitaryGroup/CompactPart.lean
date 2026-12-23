@@ -9,36 +9,48 @@ public import TauCeti.Analysis.Matrix.Accretive
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.NoncompactPart
 import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strict accretivity of `a_g⁻¹ g` in an indefinite unitary group
+# Strict accretivity of $`a_g^{-1} g` in an indefinite unitary group
 
-Let `ε : n → ℤˣ` be a sign assignment and `J = diagonal (fun i ↦ (ε i : ℂ))`. For a complex
-matrix `g` preserving the hermitian form of `J` (`gᴴ * J * g = J`), the compact part
-`a_g = Matrix.compactPart ε g`, the block diagonal part of `g` for the splitting of the indices by
-sign, is invertible and `a_g⁻¹ * g` is strictly accretive. Indeed `J * g * J = g⁻¹ᴴ`, so
-`a_g = (g + J * g * J) / 2` and `g⁻¹ * a_g = (1 + (g * J)ᴴ * (g * J)) / 2` is positive definite;
-hence `a_g⁻¹ * g`, the inverse of a strictly accretive matrix, is strictly accretive.
+Let $`\varepsilon : n \to \mathbb{Z}^x` be a sign assignment and
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{C}))`. For a complex matrix $`g`
+preserving the hermitian form of $`J` ($`g^{\mathsf{H}} \cdot J \cdot g = J`), the compact part
+$`a_g = \operatorname{compactPart}(\varepsilon, g)` ({name}`Matrix.compactPart`), the block diagonal
+part of $`g` for the splitting of the indices by sign, is invertible and $`a_g^{-1} \cdot g` is
+strictly accretive. Indeed $`J \cdot g \cdot J = (g^{-1})^{\mathsf{H}}`, so
+$`a_g = (g + J \cdot g \cdot J) / 2` and
+$`g^{-1} \cdot a_g = (1 + (g \cdot J)^{\mathsf{H}} \cdot (g \cdot J)) / 2` is positive definite;
+hence $`a_g^{-1} \cdot g`, the inverse of a strictly accretive matrix, is strictly accretive.
 
-This factorization `g = a_g * (a_g⁻¹ * g)` of `g` into an invertible block diagonal matrix and a
-strictly accretive one is what makes the products of principal minors
-`Matrix.principalMinorProd (kᴴ * (a_g⁻¹ * g) * k) w`, for unitary block diagonal `k`, nonzero
-(`Matrix.IsStrictlyAccretive.principalMinorProd_ne_zero`), and it persists for matrices near `g`
-(`Matrix.IsStrictlyAccretive.eventually_nhds_mul_left`).
+This factorization $`g = a_g \cdot (a_g^{-1} \cdot g)` of $`g` into an invertible block diagonal
+matrix and a strictly accretive one is what makes the products of principal minors
+$`\operatorname{principalMinorProd}(k^{\mathsf{H}} \cdot (a_g^{-1} \cdot g) \cdot k, w)`, for
+unitary block diagonal $`k`, nonzero
+({name}`Matrix.IsStrictlyAccretive.principalMinorProd_ne_zero`), and it persists for matrices near
+$`g` ({name}`Matrix.IsStrictlyAccretive.eventually_nhds_mul_left`).
 
 ## Main results
 
-* `Matrix.isStrictlyAccretive_inv_compactPart_mul`: if `gᴴ * J * g = J`, then
-  `(compactPart ε g)⁻¹ * g` is strictly accretive.
+* {forward}`Matrix.isStrictlyAccretive_inv_compactPart_mul`: if
+  $`g^{\mathsf{H}} \cdot J \cdot g = J`, then
+  $`\operatorname{compactPart}(\varepsilon, g)^{-1} \cdot g` is strictly accretive.
 
 ## References
 
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): `Matrix.isStrictlyAccretive_inv_compactPart_mul`
-  is adapted from `New.isAccretive_blockDiagPart_inv_mul` in
-  `src/Lib/General/LinearAlgebra/PolarDecomposition.lean`, with `New.blockDiagPart` replaced by
-  `Matrix.compactPart` and `New.USign ε` by the hypothesis `gᴴ * J * g = J`.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC):
+  {forward}`Matrix.isStrictlyAccretive_inv_compactPart_mul` is adapted from the source's lemma on
+  the accretivity of the inverse block diagonal part times $`g` in
+  [src/Lib/General/LinearAlgebra/PolarDecomposition.lean][PolarDecomposition], with the source's
+  block diagonal part replaced by {name}`Matrix.compactPart` and the source's hypothesis that $`g`
+  is unitary for the signs $`\varepsilon` by the hypothesis $`g^{\mathsf{H}} \cdot J \cdot g = J`.
+
+[PolarDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PolarDecomposition.lean
 -/
 
 public section
@@ -49,9 +61,10 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- For `g` preserving `J = diagonal (fun i ↦ (ε i : ℂ))` (`gᴴ * J * g = J`) and its compact part
-`a_g = compactPart ε g`, the matrix `a_g⁻¹ * g` is strictly accretive. In particular its
-determinant is nonzero, so `a_g` is invertible. -/
+/-- For {lean}`g` preserving $`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{C}))`
+($`g^{\mathsf{H}} \cdot J \cdot g = J`) and its compact part
+$`a_g = \operatorname{compactPart}(\varepsilon, g)`, the matrix $`a_g^{-1} \cdot g` is strictly
+accretive. In particular its determinant is nonzero, so $`a_g` is invertible. -/
 theorem isStrictlyAccretive_inv_compactPart_mul (ε : n → ℤˣ) {g : Matrix n n ℂ}
     (hg : gᴴ * diagonal (fun i ↦ (ε i : ℂ)) * g = diagonal (fun i ↦ (ε i : ℂ))) :
     ((compactPart ε g)⁻¹ * g).IsStrictlyAccretive := by

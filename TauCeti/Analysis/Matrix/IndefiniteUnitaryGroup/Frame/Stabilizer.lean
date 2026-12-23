@@ -13,6 +13,8 @@ import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Rank.UnitKernel
 
+set_option doc.verso true
+
 /-!
 # Negative lines in frame stabilizers
 
@@ -22,13 +24,16 @@ unit vector orthogonal both to the moved frame and to a prescribed family of tes
 Rotating this line gives compact unitary transformations that fix the frame and the test columns.
 
 This is the linear algebra used to test fixed Fock polynomials in a frame stabilizer. The
-geometric argument follows `New.Exchange.exists_unitary_mulVec_eq_single`,
-`New.Exchange.exists_unit_dotProduct_col_eq_zero` and
-`New.Exchange.exists_mem_maxCompactU_eq_rotation` in
-[lsernau/grh-lean, `New/Determinant/Exchange/NegativeIndices.lean`][negative-indices]
+geometric argument follows [New.Exchange.exists\_unitary\_mulVec\_eq\_single][NegativeIndices-50],
+[New.Exchange.exists\_unit\_dotProduct\_col\_eq\_zero][NegativeIndices-78] and
+[New.Exchange.exists\_mem\_maxCompactU\_eq\_rotation][NegativeIndices-110] in
+[lsernau/grh-lean, file New/Determinant/Exchange/NegativeIndices.lean][negative-indices]
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [negative-indices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean
+[NegativeIndices-50]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean#L50
+[NegativeIndices-78]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean#L78
+[NegativeIndices-110]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/NegativeIndices.lean#L110
 -/
 
 public section
@@ -41,9 +46,9 @@ open scoped Matrix ComplexOrder
 namespace Matrix
 
 /-- If the Gram matrix of a frame is not negative semidefinite, a change of coordinates by an
-indefinite unitary matrix puts its stabilizer in a form that admits negative-line rotations.
-Each test matrix with at most `card q - card b` columns can be fixed by all rotations of some
-such line, using the same change of coordinates for all tests. -/
+indefinite unitary matrix puts its stabilizer in a form that admits negative-line rotations. Each
+test matrix with at most $`\operatorname{card} q - \operatorname{card} b` columns can be fixed by
+all rotations of some such line, using the same change of coordinates for all tests. -/
 theorem exists_indefiniteUnitaryGroup_forall_exists_negativeLineRotation_mul_eq_self
     {𝕜 p q b a : Type*} [RCLike 𝕜]
     [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q] [Fintype b] [Fintype a]

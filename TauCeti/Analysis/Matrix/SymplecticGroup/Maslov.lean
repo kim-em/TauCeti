@@ -10,66 +10,75 @@ public import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 public import TauCeti.Topology.Algebra.Matrix.Realify
 public import TauCeti.Topology.Algebra.SymplecticGroup
 public import TauCeti.Topology.Circle.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Maslov index of a loop of symplectic matrices
 
-Every real symplectic matrix `A` has a polar decomposition `A = P U` with `P` positive definite
-and `U` orthogonal, and both factors are again symplectic. An orthogonal symplectic matrix is the
-realification of a unique complex unitary matrix `U_ℂ`, so `A` determines the point
+Every real symplectic matrix $`A` has a polar decomposition $`A = P U` with $`P` positive definite
+and $`U` orthogonal, and both factors are again symplectic. An orthogonal symplectic matrix is the
+realification of a unique complex unitary matrix $`U_{\mathbb{C}}`, so $`A` determines the point
 
-`ρ(A) = det_ℂ U_ℂ`
+$`\rho(A) = \det_{\mathbb{C}} U_{\mathbb{C}}`
 
-of the unit circle (`TauCeti.GLSymplectic.maslovPhase`), with the orthogonal polar factor
-`TauCeti.GLSymplectic.polarUnitary`, the realification `TauCeti.GLSymplectic.ofUnitary` and the
-determinant
-`Matrix.UnitaryGroup.detCircle`. It depends continuously on `A`, and on
-the orthogonal symplectic matrices, the realified unitary group `U(n)`, it is the complex
-determinant. The **Maslov index** `μ(Ψ)` of a loop `Ψ` of symplectic matrices
-(`TauCeti.GLSymplectic.maslovIndex`) is the degree of the circle loop `t ↦ ρ(Ψ t)`.
+of the unit circle ({forward}`TauCeti.GLSymplectic.maslovPhase`), with the orthogonal polar factor
+{name}`TauCeti.GLSymplectic.polarUnitary`, the realification {name}`TauCeti.GLSymplectic.ofUnitary`
+and the determinant {name}`Matrix.UnitaryGroup.detCircle`. It depends continuously on $`A`, and on
+the orthogonal symplectic matrices, the realified unitary group $`U(n)`, it is the complex
+determinant. The *Maslov index* $`\mu(\Psi)` of a loop $`\Psi` of symplectic matrices
+({forward}`TauCeti.GLSymplectic.maslovIndex`) is the degree of the circle loop
+$`t \mapsto \rho(\Psi t)`.
 
 It satisfies the axioms of McDuff and Salamon, Theorem 2.2.12:
 
-* **homotopy:** loops homotopic through loops of symplectic matrices, with a moving base point,
-  have the same Maslov index (`TauCeti.GLSymplectic.maslovIndex_eq_of_homotopy`);
-* **product:** the pointwise product of two loops has the sum of their Maslov indices,
-  `μ(Φ Ψ) = μ(Φ) + μ(Ψ)` (`TauCeti.GLSymplectic.maslovIndex_mul`);
-* **direct sum:** the direct sum of two loops has the sum of their Maslov indices,
-  `μ(Φ ⊕ Ψ) = μ(Φ) + μ(Ψ)` (`TauCeti.GLSymplectic.maslovIndex_sum`), because `ρ` is
-  multiplicative under direct sums (`TauCeti.GLSymplectic.maslovPhase_sum`);
-* **normalization:** on loops of realified unitary matrices it is the degree of the complex
-  determinant (`TauCeti.GLSymplectic.maslovIndex_map_ofUnitary`), so the loop
-  `t ↦ e^{2π i t}` of `U(1) ⊆ Sp(2)` has Maslov index `1`, and more generally the loop of scalar
-  matrices `t ↦ e^{2π i t} I` in `U(n) ⊆ Sp(2n)` has Maslov index `n`
-  (`TauCeti.GLSymplectic.maslovIndex_scalarRotationLoop`).
+* *homotopy:* loops homotopic through loops of symplectic matrices, with a moving base point,
+  have the same Maslov index ({forward}`TauCeti.GLSymplectic.maslovIndex_eq_of_homotopy`);
+* *product:* the pointwise product of two loops has the sum of their Maslov indices,
+  $`\mu(\Phi \Psi) = \mu(\Phi) + \mu(\Psi)` ({forward}`TauCeti.GLSymplectic.maslovIndex_mul`);
+* *direct sum:* the direct sum of two loops has the sum of their Maslov indices,
+  $`\mu(\Phi \oplus \Psi) = \mu(\Phi) + \mu(\Psi)`
+  ({forward}`TauCeti.GLSymplectic.maslovIndex_sum`), because $`\rho` is multiplicative under direct
+  sums ({forward}`TauCeti.GLSymplectic.maslovPhase_sum`);
+* *normalization:* on loops of realified unitary matrices it is the degree of the complex
+  determinant ({forward}`TauCeti.GLSymplectic.maslovIndex_map_ofUnitary`), so the loop
+  $`t \mapsto e^{2\pi i t}` of $`U(1) \subseteq \operatorname{Sp}(2)` has Maslov index $`1`, and
+  more generally the loop of scalar matrices $`t \mapsto e^{2\pi i t} I` in
+  $`U(n) \subseteq \operatorname{Sp}(2n)` has Maslov index $`n`
+  ({forward}`TauCeti.GLSymplectic.maslovIndex_scalarRotationLoop`).
 
 Concatenation adds Maslov indices, reversal and pointwise inversion negate them, conjugation by a
-fixed symplectic matrix keeps them (`TauCeti.GLSymplectic.maslovIndex_map_conj`), and a loop has
-the Maslov index of its loop of orthogonal polar factors. A loop along which `ρ` takes only the
-values `1` and `-1` has Maslov index zero
-(`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_forall_maslovPhase_sq_eq_one`).
+fixed symplectic matrix keeps them ({forward}`TauCeti.GLSymplectic.maslovIndex_map_conj`), and a
+loop has the Maslov index of its loop of orthogonal polar factors. A loop along which $`\rho` takes
+only the values $`1` and $`-1` has Maslov index zero
+({forward}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_forall_maslovPhase_sq_eq_one`).
 
-The map `ρ` is not multiplicative on the whole symplectic group, so the product axiom is proved
+The map $`\rho` is not multiplicative on the whole symplectic group, so the product axiom is proved
 by a homotopy: contracting the positive factors of both loops through symplectic matrices
-(`Matrix.GeneralLinearGroup.polarDeformation`) deforms `Φ Ψ` into the product of their orthogonal
-factors, on which `ρ` is the multiplicative determinant, without changing the degree.
+({name}`Matrix.GeneralLinearGroup.polarDeformation`) deforms $`\Phi \Psi` into the product of their
+orthogonal factors, on which $`\rho` is the multiplicative determinant, without changing the degree.
 
-The Maslov index of loops of symplectic matrices measures the change of symplectic
-trivialization along a loop. It enters the loop law of the Conley--Zehnder index of symplectic
-paths, `CZ(Φ Ψ) = CZ(Ψ) - 2 μ(Φ)` for a loop `Φ` based at the identity
-(`TauCeti.GLSymplectic.conleyZehnderIndex_mul`), and the definition of the relative first Chern
-number of a symplectic bundle over a surface by clutching.
+The Maslov index of loops of symplectic matrices measures the change of symplectic trivialization
+along a loop. It enters the loop law of the Conley--Zehnder index of symplectic paths,
+$`\operatorname{CZ}(\Phi \Psi) = \operatorname{CZ}(\Psi) - 2 \mu(\Phi)` for a loop $`\Phi` based at
+the identity
+({name (scope := "TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder")}`TauCeti.GLSymplectic.conleyZehnderIndex_mul`),
+and the definition of the relative first Chern number of a symplectic bundle over a surface by
+clutching.
 
 ## Main definitions
 
-* `TauCeti.GLSymplectic.maslovPhase`: the map `ρ : Sp(2n, ℝ) → S¹`.
-* `TauCeti.GLSymplectic.maslovIndex`: the Maslov index of a loop of symplectic matrices.
-* `TauCeti.GLSymplectic.scalarRotationLoop`: the loop `t ↦ e^{2π i t} I` in `U(n)`.
+* {forward}`TauCeti.GLSymplectic.maslovPhase`: the map
+  $`\rho : \operatorname{Sp}(2n, \mathbb{R}) \to S^1`.
+* {forward}`TauCeti.GLSymplectic.maslovIndex`: the Maslov index of a loop of symplectic matrices.
+* {forward}`TauCeti.GLSymplectic.scalarRotationLoop`: the loop $`t \mapsto e^{2\pi i t} I` in
+  $`U(n)`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
-  Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the map `ρ`,
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
+  Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the map $`\rho`,
   Proposition 2.2.11 for the polar decomposition, and Theorem 2.2.12 for the Maslov index of
   loops of symplectic matrices and its axioms).
 -/
@@ -86,44 +95,44 @@ open Matrix.UnitaryGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-! ### The map `ρ` -/
+/-! ### The map $`\rho` -/
 
-/-- The map `ρ : Sp(2n, ℝ) → S¹` of McDuff and Salamon: for a symplectic matrix `A = P U` with
-`P` positive definite and `U` orthogonal, `ρ(A)` is the complex determinant of the unitary matrix
-whose realification is `U`. -/
+/-- The map $`\rho : \operatorname{Sp}(2n, \mathbb{R}) \to S^1` of McDuff and Salamon: for a
+symplectic matrix $`A = P U` with $`P` positive definite and $`U` orthogonal, $`\rho(A)` is the
+complex determinant of the unitary matrix whose realification is $`U`. -/
 noncomputable def maslovPhase (A : GLSymplectic n ℝ) : Circle :=
   detCircle (unitaryGroupEquivSymplecticInfOrthogonal.symm (polarUnitary A))
 
-/-- The map `ρ` is continuous. -/
+/-- The map $`\rho` is continuous. -/
 theorem continuous_maslovPhase : Continuous (maslovPhase : GLSymplectic n ℝ → Circle) :=
   continuous_detCircle.comp
     (unitaryGroupEquivSymplecticInfOrthogonal.symm.continuous.comp continuous_polarUnitary)
 
-/-- On an orthogonal symplectic matrix, the realification of a unitary matrix `U`, the map `ρ` is
-the complex determinant of `U`. -/
+/-- On an orthogonal symplectic matrix, the realification of a unitary matrix {lean}`U`, the map
+$`\rho` is the complex determinant of {lean}`U`. -/
 @[simp]
 theorem maslovPhase_inclusion (U : ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ))) :
     maslovPhase (Subgroup.inclusion inf_le_left U) =
       detCircle (unitaryGroupEquivSymplecticInfOrthogonal.symm U) := by
   rw [maslovPhase, polarUnitary_inclusion]
 
-/-- On realified unitary matrices `ρ` is the complex determinant. -/
+/-- On realified unitary matrices $`\rho` is the complex determinant. -/
 @[simp]
 theorem maslovPhase_ofUnitary (U : unitaryGroup n ℂ) :
     maslovPhase (ofUnitary U) = detCircle U := by
   rw [ofUnitary_apply, maslovPhase_inclusion, ContinuousMulEquiv.symm_apply_apply]
 
-/-- `ρ` sends the identity to `1`. -/
+/-- $`\rho` sends the identity to $`1`. -/
 @[simp]
 theorem maslovPhase_one : maslovPhase (1 : GLSymplectic n ℝ) = 1 := by
   simpa using maslovPhase_ofUnitary (1 : unitaryGroup n ℂ)
 
-/-- `ρ` only depends on the orthogonal polar factor. -/
+/-- $`\rho` only depends on the orthogonal polar factor. -/
 theorem maslovPhase_inclusion_polarUnitary (A : GLSymplectic n ℝ) :
     maslovPhase (Subgroup.inclusion inf_le_left (polarUnitary A)) = maslovPhase A := by
   rw [maslovPhase_inclusion, maslovPhase]
 
-/-- `ρ` is multiplicative on the orthogonal symplectic matrices. -/
+/-- $`\rho` is multiplicative on the orthogonal symplectic matrices. -/
 theorem maslovPhase_inclusion_mul (U V : ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ))) :
     maslovPhase (Subgroup.inclusion inf_le_left U * Subgroup.inclusion inf_le_left V) =
       maslovPhase (Subgroup.inclusion inf_le_left U) *
@@ -133,12 +142,12 @@ theorem maslovPhase_inclusion_mul (U V : ↥(GLSymplectic n ℝ ⊓ unitarySubgr
 
 /-! ### The Maslov index of a loop -/
 
-/-- The **Maslov index** of a loop `γ` of real symplectic matrices: the degree of the circle loop
-`t ↦ ρ(γ t)`, where `ρ` is `TauCeti.GLSymplectic.maslovPhase`. -/
+/-- The *Maslov index* of a loop {lean}`γ` of real symplectic matrices: the degree of the circle
+loop $`t \mapsto \rho(\gamma t)`, where $`\rho` is {name}`TauCeti.GLSymplectic.maslovPhase`. -/
 noncomputable def maslovIndex {A : GLSymplectic n ℝ} (γ : Path A A) : ℤ :=
   Circle.degree (γ.map continuous_maslovPhase)
 
-/-- The Maslov index is the degree of the loop `t ↦ ρ(γ t)` in the circle. -/
+/-- The Maslov index is the degree of the loop $`t \mapsto \rho(\gamma t)` in the circle. -/
 theorem maslovIndex_def {A : GLSymplectic n ℝ} (γ : Path A A) :
     maslovIndex γ = Circle.degree (γ.map continuous_maslovPhase) :=
   (rfl)
@@ -149,9 +158,9 @@ theorem maslovIndex_congr {A B : GLSymplectic n ℝ} (γ : Path A A) (γ' : Path
     (h : ∀ t, γ t = γ' t) : maslovIndex γ = maslovIndex γ' :=
   Circle.degree_congr _ _ fun t ↦ by simp [h t]
 
-/-- **Homotopy invariance.** If `F` is a homotopy from the loop `γ₀` to the loop `γ₁` through
-loops of symplectic matrices (`F (s, 0) = F (s, 1)` for every `s`; the base point may move), the
-two loops have the same Maslov index. -/
+/-- *Homotopy invariance.* If {lean}`F` is a homotopy from the loop {lean}`γ₀` to the loop
+{lean}`γ₁` through loops of symplectic matrices ($`F(s, 0) = F(s, 1)` for every $`s`; the base point
+may move), the two loops have the same Maslov index. -/
 theorem maslovIndex_eq_of_homotopy {A B : GLSymplectic n ℝ} (γ₀ : Path A A) (γ₁ : Path B B)
     (F : C(I × I, GLSymplectic n ℝ)) (h₀ : ∀ t, F (0, t) = γ₀ t) (h₁ : ∀ t, F (1, t) = γ₁ t)
     (hF : ∀ s, F (s, 0) = F (s, 1)) :
@@ -171,8 +180,9 @@ theorem maslovIndex_eq_of_homotopic {A : GLSymplectic n ℝ} {γ₀ γ₁ : Path
 theorem maslovIndex_refl (A : GLSymplectic n ℝ) : maslovIndex (Path.refl A) = 0 :=
   (Circle.degree_congr _ (Path.refl (maslovPhase A)) fun _ ↦ by simp).trans (Circle.degree_refl _)
 
-/-- **A loop with `ρ = ±1` has Maslov index zero.** If `ρ` takes only the values `1` and `-1`
-along a loop of symplectic matrices, the loop `t ↦ ρ(γ t)` avoids `i`, so it has degree zero. -/
+/-- *A loop with $`\rho = \pm1` has Maslov index zero.* If $`\rho` takes only the values $`1` and
+$`-1` along a loop of symplectic matrices, the loop $`t \mapsto \rho(\gamma t)` avoids $`i`, so it
+has degree zero. -/
 theorem maslovIndex_eq_zero_of_forall_maslovPhase_sq_eq_one {A : GLSymplectic n ℝ}
     (γ : Path A A) (h : ∀ t, maslovPhase (γ t) ^ 2 = 1) : maslovIndex γ = 0 := by
   rw [maslovIndex_def]
@@ -195,7 +205,7 @@ theorem maslovIndex_symm {A : GLSymplectic n ℝ} (γ : Path A A) :
     maslovIndex γ.symm = -maslovIndex γ := by
   rw [maslovIndex, ← Path.map_symm, Circle.degree_symm, maslovIndex]
 
-/-- **Normalization on the unitary group.** The Maslov index of a loop of realified unitary
+/-- *Normalization on the unitary group.* The Maslov index of a loop of realified unitary
 matrices is the degree of the loop of their complex determinants. -/
 theorem maslovIndex_map_ofUnitary {U : unitaryGroup n ℂ} (γ : Path U U) :
     maslovIndex (γ.map continuous_ofUnitary) = Circle.degree (γ.map continuous_detCircle) :=
@@ -206,9 +216,10 @@ theorem maslovIndex_map_polarUnitary {A : GLSymplectic n ℝ} (γ : Path A A) :
     maslovIndex (γ.map continuous_inclusion_polarUnitary) = maslovIndex γ :=
   Circle.degree_congr _ _ fun t ↦ maslovPhase_inclusion_polarUnitary (γ t)
 
-/-- **Deforming a loop to its orthogonal polar factors.** For every continuous map `g` from the
-symplectic group to the circle, the loop `g ∘ γ` has the degree of the loop of `g` on the
-orthogonal polar factors of `γ`: the polar deformation `P^{1-s} U` of `A = P U` stays symplectic. -/
+/-- *Deforming a loop to its orthogonal polar factors.* For every continuous map {lean}`g` from the
+symplectic group to the circle, the loop $`g \circ \gamma` has the degree of the loop of {lean}`g`
+on the orthogonal polar factors of {lean}`γ`: the polar deformation $`P^{1-s} U` of $`A = P U` stays
+symplectic. -/
 theorem degree_map_inclusion_polarUnitary {A : GLSymplectic n ℝ} (γ : Path A A)
     {g : GLSymplectic n ℝ → Circle} (hg : Continuous g) :
     Circle.degree ((γ.map continuous_inclusion_polarUnitary).map hg) =
@@ -223,7 +234,7 @@ theorem degree_map_inclusion_polarUnitary {A : GLSymplectic n ℝ} (γ : Path A 
   · simp [F]
   · simp [F]
 
-/-- **The product axiom.** The pointwise product of two loops of symplectic matrices has the sum
+/-- *The product axiom.* The pointwise product of two loops of symplectic matrices has the sum
 of their Maslov indices. -/
 theorem maslovIndex_mul {A B : GLSymplectic n ℝ} (γ₁ : Path A A) (γ₂ : Path B B) :
     maslovIndex (γ₁.mul γ₂) = maslovIndex γ₁ + maslovIndex γ₂ := by
@@ -254,9 +265,9 @@ theorem maslovIndex_inv {A : GLSymplectic n ℝ} (γ : Path A A) :
     (Circle.degree_congr _ (Path.refl 1) fun t ↦ by simp).trans (Circle.degree_refl 1)
   omega
 
-/-- **Conjugation invariance.** Conjugating a loop of symplectic matrices by a fixed symplectic
-matrix `P` does not change its Maslov index: the loop `t ↦ P γ(t) P⁻¹` is the product of `γ` with
-two constant loops. -/
+/-- *Conjugation invariance.* Conjugating a loop of symplectic matrices by a fixed symplectic matrix
+{lean}`P` does not change its Maslov index: the loop $`t \mapsto P \gamma(t) P^{-1}` is the product
+of {lean}`γ` with two constant loops. -/
 theorem maslovIndex_map_conj (P : GLSymplectic n ℝ) {A : GLSymplectic n ℝ} (γ : Path A A) :
     maslovIndex (γ.map (f := fun X ↦ P * X * P⁻¹) (by fun_prop)) = maslovIndex γ := by
   rw [maslovIndex_congr _ (((Path.refl P).mul γ).mul (Path.refl P⁻¹)) fun t ↦ by simp,
@@ -264,7 +275,7 @@ theorem maslovIndex_map_conj (P : GLSymplectic n ℝ) {A : GLSymplectic n ℝ} (
 
 /-! ### The loop of scalar rotations -/
 
-/-- The loop `t ↦ e^{2π i t} I` of scalar unitary matrices, based at the identity. -/
+/-- The loop $`t \mapsto e^{2\pi i t} I` of scalar unitary matrices, based at the identity. -/
 noncomputable def scalarRotationLoop (n : Type*) [Fintype n] [DecidableEq n] :
     Path (1 : unitaryGroup n ℂ) 1 where
   toFun t := ⟨(Circle.exp (2 * Real.pi * t) : ℂ) • (1 : Matrix n n ℂ),
@@ -275,15 +286,16 @@ noncomputable def scalarRotationLoop (n : Type*) [Fintype n] [DecidableEq n] :
   source' := Subtype.ext (by simp)
   target' := Subtype.ext (by simp)
 
-/-- The loop of scalar rotations at time `t` is the scalar matrix `e^{2π i t} I`. -/
+/-- The loop of scalar rotations at time {lean}`t` is the scalar matrix $`e^{2\pi i t} I`. -/
 @[simp]
 theorem coe_scalarRotationLoop_apply (t : I) :
     (scalarRotationLoop n t : Matrix n n ℂ) = (Circle.exp (2 * Real.pi * t) : ℂ) • 1 :=
   (rfl)
 
-/-- **Normalization.** The loop of scalar rotations `t ↦ e^{2π i t} I` in `U(n) ⊆ Sp(2n, ℝ)` has
-Maslov index `n`; for `n = 1` this is the loop `t ↦ e^{2π i t}` in `U(1) ⊆ Sp(2, ℝ)`, of Maslov
-index `1`. -/
+/-- *Normalization.* The loop of scalar rotations $`t \mapsto e^{2\pi i t} I` in
+$`U(n) \subseteq \operatorname{Sp}(2n, \mathbb{R})` has Maslov index {lean}`n`; for $`n = 1` this is
+the loop $`t \mapsto e^{2\pi i t}` in $`U(1) \subseteq \operatorname{Sp}(2, \mathbb{R})`, of Maslov
+index $`1`. -/
 theorem maslovIndex_scalarRotationLoop :
     maslovIndex ((scalarRotationLoop n).map continuous_ofUnitary) = Fintype.card n := by
   rw [maslovIndex_map_ofUnitary]
@@ -301,7 +313,7 @@ section Sum
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- `ρ` is multiplicative under direct sums: `ρ(A ⊕ B) = ρ(A) ρ(B)`. -/
+/-- $`\rho` is multiplicative under direct sums: $`\rho(A \oplus B) = \rho(A) \rho(B)`. -/
 @[simp]
 theorem maslovPhase_sum (A : GLSymplectic n ℝ) (B : GLSymplectic m ℝ) :
     maslovPhase (sum (A, B)) = maslovPhase A * maslovPhase B := by
@@ -320,7 +332,7 @@ theorem maslovPhase_sum (A : GLSymplectic n ℝ) (B : GLSymplectic m ℝ) :
   rw [maslovPhase, key, ContinuousMulEquiv.symm_apply_apply, maslovPhase, maslovPhase]
   exact detCircle_sum (V, W)
 
-/-- **The direct-sum axiom.** The direct sum of two loops of symplectic matrices has the sum of
+/-- *The direct-sum axiom.* The direct sum of two loops of symplectic matrices has the sum of
 their Maslov indices. -/
 theorem maslovIndex_sum {A : GLSymplectic n ℝ} {B : GLSymplectic m ℝ} (γ₁ : Path A A)
     (γ₂ : Path B B) :

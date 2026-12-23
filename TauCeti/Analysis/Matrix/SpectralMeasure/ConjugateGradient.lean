@@ -8,46 +8,52 @@ module
 public import TauCeti.Analysis.Matrix.IterativeMethods.ConjugateGradient
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Krylov
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact termination of conjugate gradients and the spectral measure
 
-Let `A` be a positive definite matrix, `x₀` a starting vector for `A x = b`, `r₀ = b − A x₀` the
-initial residual and `μ` the scalar spectral measure of `A` at `r₀`. The number of atoms
-`g = |supp μ|` of `μ` is the grade of `r₀` (`Matrix.IsHermitian.finrank_krylov_card`), and it
-counts the steps conjugate gradients take exactly:
+Let $`A` be a positive definite matrix, $`x_0` a starting vector for $`A x = b`, $`r_0 = b - A x_0`
+the initial residual and $`\mu` the scalar spectral measure of $`A` at $`r_0`. The number of atoms
+$`g = |\operatorname{supp} \mu|` of $`\mu` is the grade of $`r_0`
+({name}`Matrix.IsHermitian.finrank_krylov_card`), and it counts the steps conjugate gradients take
+exactly:
 
-* the `k`-th conjugate gradient iterate is the solution `A⁻¹ b` if and only if `g ≤ k`
-  (`Matrix.IsCGIterate.eq_inv_mulVec_iff`);
-* the energy norm of the error decreases strictly from the `k`-th to the `(k + 1)`-th iterate if
-  and only if `k < g` (`Matrix.IsCGIterate.energyNorm_sub_inv_mulVec_lt_iff`).
+* the $`k`-th conjugate gradient iterate is the solution $`A^{-1} b` if and only if $`g \le k`
+  ({forward}`Matrix.IsCGIterate.eq_inv_mulVec_iff`);
+* the energy norm of the error decreases strictly from the $`k`-th to the $`(k + 1)`-th iterate if
+  and only if $`k < g` ({forward}`Matrix.IsCGIterate.energyNorm_sub_inv_mulVec_lt_iff`).
 
-So the method improves at every step until it reaches the solution, at step `g` and not
-before. For the first statement, the error of the `k`-th iterate is `p(A) e₀` with `p(0) = 1`
-and `deg p ≤ k`; if it vanishes, `p` annihilates `r₀ = −A e₀`, so it vanishes on the support of
-`μ` and has at least `g` roots. For the second, an iterate whose error does not decrease is also
+So the method improves at every step until it reaches the solution, at step $`g` and not before. For
+the first statement, the error of the $`k`-th iterate is $`p(A) e_0` with $`p(0) = 1` and
+$`\deg p \le k`; if it vanishes, $`p` annihilates $`r_0 = -A e_0`, so it vanishes on the support of
+$`\mu` and has at least $`g` roots. For the second, an iterate whose error does not decrease is also
 the next iterate, so its residual lies in, and is orthogonal to, the next Krylov space; it is
-therefore `0`.
+therefore $`0`.
 
 ## Main results
 
-* `Matrix.IsCGIterate.eq_inv_mulVec_iff`: `x_k = A⁻¹ b` if and only if `|supp μ| ≤ k`.
-* `Matrix.IsCGIterate.energyNorm_sub_inv_mulVec_lt_iff`: `‖x_(k+1) − A⁻¹ b‖_A < ‖x_k − A⁻¹ b‖_A`
-  if and only if `k < |supp μ|`.
+* {forward}`Matrix.IsCGIterate.eq_inv_mulVec_iff`: $`x_k = A^{-1} b` if and only if
+  $`|\operatorname{supp} \mu| \le k`.
+* {forward}`Matrix.IsCGIterate.energyNorm_sub_inv_mulVec_lt_iff`:
+  $`\|x_{k+1} - A^{-1} b\|_A < \|x_k - A^{-1} b\|_A` if and only if
+  $`k < |\operatorname{supp} \mu|`.
 
-* `Matrix.IsCGIterate.eq_of_ncard_range_eigenvalues_le` and
-  `Matrix.PosDef.forall_isCGIterate_eq_inv_mulVec_iff`: the number of distinct eigenvalues is
-  the sharp uniform bound on the number of steps for any fixed starting vector.
+* {forward}`Matrix.IsCGIterate.eq_of_ncard_range_eigenvalues_le` and
+  {forward}`Matrix.PosDef.forall_isCGIterate_eq_inv_mulVec_iff`: the number of distinct eigenvalues
+  is the sharp uniform bound on the number of steps for any fixed starting vector.
 
 ## References
 
 * J. R. Shewchuk, *An Introduction to the Conjugate Gradient Method Without the Agonizing
   Pain*, Edition 1¼, 1994, §9.1, p. 34 (termination by the number of distinct eigenvalues).
 
-* J. Liesen, P. Tichý, *Convergence analysis of Krylov subspace methods*, GAMM-Mitteilungen
+* J. Liesen, P. Tichý, _Convergence analysis of Krylov subspace methods_, GAMM-Mitteilungen
   27 (2004), 153–173, §2: (14) and the remarks after it, the error decreases strictly up to the
-  grade of `r₀` (p. 8 of the preprint available from J. Liesen's web page).
-* J. Liesen, Z. Strakoš, *Krylov Subspace Methods: Principles and Analysis*, Oxford University
+  grade of $`r_0` (p. 8 of the preprint available from J. Liesen's web page).
+* J. Liesen, Z. Strakoš, _Krylov Subspace Methods: Principles and Analysis_, Oxford University
   Press, 2013, §2.5 and §3.5.
 -/
 
@@ -63,9 +69,9 @@ namespace IsCGIterate
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A : Matrix ι ι 𝕜}
   {b x₀ x x' : ι → 𝕜} {k : ℕ}
 
-/-- **Exact termination of conjugate gradients.** For positive definite `A`, the `k`-th conjugate
-gradient iterate is the solution `A⁻¹ b` if and only if `k` is at least the number of atoms of
-the scalar spectral measure of `A` at the initial residual `b − A x₀`. -/
+/-- *Exact termination of conjugate gradients.* For positive definite {lean}`A`, the {lean}`k`-th
+conjugate gradient iterate is the solution $`A^{-1} b` if and only if {lean}`k` is at least the
+number of atoms of the scalar spectral measure of {lean}`A` at the initial residual $`b - A x_0`. -/
 theorem eq_inv_mulVec_iff (hA : A.PosDef) (hx : IsCGIterate A b x₀ k x) :
     x = A⁻¹ *ᵥ b ↔ (hA.isHermitian.vectorSpectralMeasure (b - A *ᵥ x₀)).support.ncard ≤ k := by
   refine ⟨fun h ↦ ?_, fun h ↦ hx.eq_of_finrank_le hA (by rwa [hA.isHermitian.finrank_krylov_card])⟩
@@ -79,10 +85,10 @@ theorem eq_inv_mulVec_iff (hA : A.PosDef) (hx : IsCGIterate A b x₀ k x) :
   exact (hA.isHermitian.ncard_support_vectorSpectralMeasure_le_natDegree _
     (fun h0 ↦ by simp [h0] at hp0) hpr).trans hpk
 
-/-- **Strict decrease of the error.** For positive definite `A`, the energy norm of the error of
-the `(k + 1)`-th conjugate gradient iterate is strictly smaller than that of the `k`-th if and
-only if `k` is less than the number of atoms of the scalar spectral measure of `A` at the
-initial residual `b − A x₀`. -/
+/-- *Strict decrease of the error.* For positive definite {lean}`A`, the energy norm of the error of
+the $`(k + 1)`-th conjugate gradient iterate is strictly smaller than that of the {lean}`k`-th if
+and only if {lean}`k` is less than the number of atoms of the scalar spectral measure of {lean}`A`
+at the initial residual $`b - A x_0`. -/
 theorem energyNorm_sub_inv_mulVec_lt_iff (hA : A.PosDef) (hx : IsCGIterate A b x₀ k x)
     (hx' : IsCGIterate A b x₀ (k + 1) x') :
     energyNorm A (x' - A⁻¹ *ᵥ b) < energyNorm A (x - A⁻¹ *ᵥ b) ↔

@@ -8,35 +8,47 @@ module
 public import TauCeti.Analysis.Matrix.L2OpNorm
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.LevelDilation
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level dilations contract the unipotent Bessel group
 
-Let `𝕜` be `ℝ` or `ℂ` (any `RCLike` field) and `d = TauCeti.levelDilation ϱ μ t` the diagonal
-matrix `diag(t ^ (ϱ - level i))` on the basis of the split form, for a unit `t` with `1 ≤ ‖t‖`.
-For a matrix `u` that is block upper unitriangular for the levels, as are the elements of the
-unipotent Bessel group `TauCeti.besselU`, the entries of `d⁻¹ * (u - 1) * d` are those of
-`u - 1` multiplied by `t ^ (level i - level j)` with `level i < level j`, so each has norm at most
-`‖u‖ / ‖t‖`. Bounding the `ℓ²` operator norm by the size `r` of the basis times the largest
-entry gives
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field) and
+$`d = \operatorname{levelDilation}(\varrho, \mu, t)` the diagonal matrix
+$`\operatorname{diag}(t^{\varrho - \operatorname{level}(i)})` on the basis of the split form, for a
+unit $`t` with $`1 \le \|t\|`. For a matrix $`u` that is block upper unitriangular for the levels,
+as are the elements of the unipotent Bessel group {name}`TauCeti.besselU`, the entries of
+$`d^{-1} \cdot (u - 1) \cdot d` are those of $`u - 1` multiplied by
+$`t^{\operatorname{level}(i) - \operatorname{level}(j)}` with
+$`\operatorname{level}(i) < \operatorname{level}(j)`, so each has norm at most $`\|u\| / \|t\|`.
+Bounding the $`\mathcal{l}^2` operator norm by the size $`r` of the basis times the largest entry
+gives
 
-`‖d⁻¹ * u * d‖ ≤ 1 + r * ‖u‖ / ‖t‖`.
+$`\|d^{-1} \cdot u \cdot d\| \le 1 + r \cdot \|u\| / \|t\|`.
 
-For real `T ≥ 1` and `t = T`, which is self-adjoint, `d` lies in the unitary group of the split
+For real $`T \ge 1` and $`t = T`, which is self-adjoint, $`d` lies in the unitary group of the split
 form, and this gives the dilations of the unipotent Bessel group.
 
 ## Main results
 
-* `TauCeti.norm_inv_levelDilation_mul_mul_le`: the bound above, for block unitriangular `u`.
-* `TauCeti.exists_levelDilation`: for real `T ≥ 1` there is `d` in the unitary group of the split
-  form of any middle block `M` with `(d⁻¹ * u * d) i j = T ^ (level i - level j) * u i j` for every
-  matrix `u`, and `‖d⁻¹ * u * d‖ ≤ 1 + r * ‖u‖ / T` for `u` in the unipotent Bessel group.
+* {forward}`TauCeti.norm_inv_levelDilation_mul_mul_le`: the bound above, for block unitriangular
+  $`u`.
+* {forward}`TauCeti.exists_levelDilation`: for real $`T \ge 1` there is $`d` in the unitary group of
+  the split form of any middle block $`M` with
+  $`(d^{-1} \cdot u \cdot d)(i, j) = T^{\operatorname{level}(i) - \operatorname{level}(j)} \cdot u(i, j)`
+  for every matrix $`u`, and $`\|d^{-1} \cdot u \cdot d\| \le 1 + r \cdot \|u\| / T` for $`u` in the
+  unipotent Bessel group.
 
 ## References
 
-* the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, declaration `New.RealPlace.exists_dilation`.
-* H. Xue, *Bessel models for real unitary groups: the tempered case*, Duke Math. J. 172 (2023).
+* the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, declaration
+  [New.RealPlace.exists\_dilation][UnipotentHaarMeasure-95].
+* H. Xue, _Bessel models for real unitary groups: the tempered case_, Duke Math. J. 172 (2023).
+
+[UnipotentHaarMeasure-95]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean#L95
 -/
 
 public section
@@ -48,8 +60,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {ϱ : ℕ} {μ : Type*} [Fintype μ] [DecidableEq μ]
 
-/-- The entries of a level-unitriangular matrix minus `1`, multiplied by
-`t ^ (level i - level j)`, have norm at most `‖u‖ / ‖t‖` when `1 ≤ ‖t‖`. -/
+/-- The entries of a level-unitriangular matrix minus $`1`, multiplied by
+$`t^{\operatorname{level}(i) - \operatorname{level}(j)}`, have norm at most $`\|u\| / \|t\|` when
+$`1 \le \|t\|`. -/
 private theorem norm_zpow_mul_sub_one_apply_le {t : 𝕜ˣ} (ht : 1 ≤ ‖(t : 𝕜)‖)
     {u : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) 𝕜} (hu : u.BlockUnitriangular splitLevel)
     (i j : SplitIndex ϱ μ) :
@@ -71,10 +84,11 @@ private theorem norm_zpow_mul_sub_one_apply_le {t : 𝕜ˣ} (ht : 1 ≤ ‖(t : 
     rw [h0, mul_zero, norm_zero]
     positivity
 
-/-- **Level dilations contract the level-unitriangular matrices.** For a unit `t` with
-`1 ≤ ‖t‖` and a matrix `u` that is block upper unitriangular for the levels (for instance an
-element of the unipotent Bessel group `TauCeti.besselU`), conjugation by the level dilation `d`
-gives `‖d⁻¹ * u * d‖ ≤ 1 + r * ‖u‖ / ‖t‖`, where `r` is the size of the basis. -/
+/-- *Level dilations contract the level-unitriangular matrices.* For a unit {lean}`t` with
+$`1 \le \|t\|` and a matrix {lean}`u` that is block upper unitriangular for the levels (for instance
+an element of the unipotent Bessel group {name}`TauCeti.besselU`), conjugation by the level dilation
+$`d` gives $`\|d^{-1} \cdot u \cdot d\| \le 1 + r \cdot \|u\| / \|t\|`, where $`r` is the size of
+the basis. -/
 theorem norm_inv_levelDilation_mul_mul_le {t : 𝕜ˣ} (ht : 1 ≤ ‖(t : 𝕜)‖)
     {u : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) 𝕜} (hu : u.BlockUnitriangular splitLevel) :
     ‖(((levelDilation ϱ μ t)⁻¹ : GL (SplitIndex ϱ μ) 𝕜) :
@@ -95,11 +109,12 @@ theorem norm_inv_levelDilation_mul_mul_le {t : 𝕜ˣ} (ht : 1 ≤ ‖(t : 𝕜)
   rw [hsplit, mul_div_assoc]
   exact (norm_add_le _ _).trans (add_le_add l2_opNorm_one_le hX)
 
-/-- **Dilations of the unipotent Bessel group.** For real `T ≥ 1` and any middle block `M`, there
-is an element `d` of the unitary group of the split form of `M` (the level dilation
-`diag(T ^ (ϱ - level i))`) such that `(d⁻¹ * u * d) i j = T ^ (level i - level j) * u i j` for every
-matrix `u`, and `‖d⁻¹ * u * d‖ ≤ 1 + r * ‖u‖ / T` for every `u` in the unipotent Bessel group,
-where `r` is the size of the basis. -/
+/-- *Dilations of the unipotent Bessel group.* For real $`T \ge 1` and any middle block {lean}`M`,
+there is an element $`d` of the unitary group of the split form of {lean}`M` (the level dilation
+$`\operatorname{diag}(T^{\varrho - \operatorname{level}(i)})`) such that
+$`(d^{-1} \cdot u \cdot d)(i, j) = T^{\operatorname{level}(i) - \operatorname{level}(j)} \cdot u(i, j)`
+for every matrix $`u`, and $`\|d^{-1} \cdot u \cdot d\| \le 1 + r \cdot \|u\| / T` for every $`u` in
+the unipotent Bessel group, where $`r` is the size of the basis. -/
 theorem exists_levelDilation {κ : Type*} [Fintype κ] [DecidableEq κ]
     (M : Matrix (κ ⊕ Unit) (κ ⊕ Unit) 𝕜) {T : ℝ} (hT : 1 ≤ T) :
     ∃ d : unitaryGroupOf (splitGram ϱ M),

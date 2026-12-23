@@ -11,15 +11,18 @@ public import TauCeti.Analysis.Matrix.EnergyNorm
 public import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.Analysis.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Matrix quadratic-form and coordinate sup-norm comparisons
 
-For a square matrix `H` over an `RCLike` field, indexed by a finite type, this file compares the
-real part of the quadratic expression `star v ⬝ᵥ H *ᵥ v`, and the energy norm
-`Matrix.energyNorm H v` (its square root), with the coordinate supremum norm of `v`, under explicit
-lower and upper scalar Loewner bounds. The comparisons hold for every finite index type, including
-the empty one. They transfer bounds and convergence statements for matrix-weighted norms to
-coordinatewise statements; applications include vector-valued modular functions.
+For a square matrix $`H` over an {name}`RCLike` field, indexed by a finite type, this file compares
+the real part of the quadratic expression $`\operatorname{star}(v) \cdot_v H v`, and the energy norm
+{name}`Matrix.energyNorm` of $`H` and $`v` (its square root), with the coordinate supremum norm of
+$`v`, under explicit lower and upper scalar Loewner bounds. The comparisons hold for every finite
+index type, including the empty one. They transfer bounds and convergence statements for
+matrix-weighted norms to coordinatewise statements; applications include vector-valued modular
+functions.
 -/
 
 namespace Matrix
@@ -31,14 +34,15 @@ public noncomputable section
 
 variable {n 𝕜 : Type*} [Fintype n] [RCLike 𝕜]
 
-/-- The quadratic form of a scalar matrix `c • 1` is `c` times the squared Euclidean norm. -/
+/-- The quadratic form of a scalar matrix $`c \cdot 1` is {lean}`c` times the squared Euclidean
+norm. -/
 theorem re_star_dotProduct_smul_one_mulVec [DecidableEq n] (c : ℝ) (v : n → 𝕜) :
     re (star v ⬝ᵥ (((c : 𝕜) • (1 : Matrix n n 𝕜)) *ᵥ v)) = c * ∑ i, ‖v i‖ ^ 2 := by
   rw [smul_one_eq_diagonal, star_dotProduct_diagonal_mulVec]
   simp_rw [← ofReal_mul, ← ofReal_sum, ofReal_re, Finset.mul_sum]
 
-/-- The real quadratic form `v ↦ re (star v ⬝ᵥ H *ᵥ v)` is monotone in `H` for the Loewner
-order. -/
+/-- The real quadratic form $`v \mapsto \operatorname{re}(\operatorname{star}(v) \cdot_v H v)` is
+monotone in $`H` for the Loewner order. -/
 theorem re_star_dotProduct_mulVec_mono {A B : Matrix n n 𝕜} (h : A ≤ B) (v : n → 𝕜) :
     re (star v ⬝ᵥ (A *ᵥ v)) ≤ re (star v ⬝ᵥ (B *ᵥ v)) := by
   simpa [sub_mulVec] using (Matrix.le_iff.mp h).re_dotProduct_nonneg v
@@ -115,8 +119,8 @@ theorem norm_le_div_sqrt_of_energyNorm_le {H : Matrix n n 𝕜} {m B : ℝ}
   rw [le_div_iff₀ (Real.sqrt_pos.2 hm0)]
   simpa [mul_comm] using (sqrt_mul_norm_le_energyNorm hm v).trans hv
 
-/-- If `H ≥ m • 1` with `0 < m` and `energyNorm H (f x) → 0` along `l`, then `f → 0`
-along `l`. -/
+/-- If $`H \ge m \cdot 1` with $`0 < m` and $`\operatorname{energyNorm}(H, f(x)) \to 0` along
+{lean}`l`, then $`f \to 0` along {lean}`l`. -/
 theorem tendsto_zero_of_tendsto_energyNorm {α : Type*} {l : Filter α}
     {H : Matrix n n 𝕜} {m : ℝ} (hm0 : 0 < m) (hm : (m : 𝕜) • (1 : Matrix n n 𝕜) ≤ H)
     {f : α → n → 𝕜} (hf : Tendsto (fun x ↦ energyNorm H (f x)) l (𝓝 0)) :

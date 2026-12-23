@@ -8,28 +8,30 @@ module
 public import TauCeti.Analysis.Matrix.Resolvent.Basic
 public import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
 
+set_option doc.verso true
+
 /-!
 # Rank-one updates of Hermitian resolvents
 
-For a Hermitian matrix `A`, a real scalar `c` and a vector `u`, this file gives the resolvent
-of `A + c • u uᴴ` in terms of the resolvent of `A`. The sign convention is
-`R = (A - z • 1)⁻¹`, so the denominator is `1 + c * uᴴ R u` and the correction is subtracted.
-The denominator is nonzero at every non-real `z`: both shifted Hermitian matrices are
-invertible, and the rank-one invertibility criterion applies. In particular, no extra
+For a Hermitian matrix $`A`, a real scalar $`c` and a vector $`u`, this file gives the resolvent of
+$`A + c \cdot u u^{\mathsf{H}}` in terms of the resolvent of $`A`. The sign convention is
+$`R = (A - z \cdot 1)^{-1}`, so the denominator is $`1 + c \cdot u^{\mathsf{H}} R u` and the
+correction is subtracted. The denominator is nonzero at every non-real $`z`: both shifted Hermitian
+matrices are invertible, and the rank-one invertibility criterion applies. In particular, no extra
 nonvanishing hypothesis is needed for the update.
 
-The matrix, entrywise, trace and quadratic-form identities apply also to negative `c`, zero
-vectors and empty index types. The quadratic form of the updated resolvent along `u` is
-`q / (1 + c q)`, where `q = uᴴ R u`. For positive semidefinite `A` and `c ≥ 0` the denominator
-satisfies `|(1 + c q)⁻¹| ≤ |z| / |Im z|`.
-Trace updates and these quadratic forms are used when adding or removing one sample in a Gram
-matrix in the resolvent method for sample-covariance spectral laws.
+The matrix, entrywise, trace and quadratic-form identities apply also to negative $`c`, zero vectors
+and empty index types. The quadratic form of the updated resolvent along $`u` is $`q / (1 + c q)`,
+where $`q = u^{\mathsf{H}} R u`. For positive semidefinite $`A` and $`c \ge 0` the denominator
+satisfies $`|(1 + c q)^{-1}| \le |z| / |\operatorname{Im} z|`. Trace updates and these quadratic
+forms are used when adding or removing one sample in a Gram matrix in the resolvent method for
+sample-covariance spectral laws.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), 611–677, §2.2.
-* R. A. Horn, C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press, 2013,
+* R. A. Horn, C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press, 2013,
   §0.7.4 (the Sherman–Morrison–Woodbury formula).
 -/
 
@@ -61,8 +63,8 @@ theorem one_add_mul_dotProduct_inv_sub_smul_one_ne_zero (c : ℝ) (u : n → �
       hB.isUnit_sub_smul_one_of_im_ne_zero hz)
   simpa only [mulVec_smul, dotProduct_smul, smul_eq_mul] using hden.ne_zero
 
-/-- **Rank-one resolvent identity.** A real rank-one perturbation changes the resolvent by an
-explicit outer product. Both shifted matrices are automatically invertible at non-real `z`. -/
+/-- *Rank-one resolvent identity.* A real rank-one perturbation changes the resolvent by an
+explicit outer product. Both shifted matrices are automatically invertible at non-real {lean}`z`. -/
 theorem inv_add_smul_vecMulVec_sub_smul_one (c : ℝ) (u : n → 𝕜) {z : 𝕜}
     (hz : RCLike.im z ≠ 0) :
     (A + (c : 𝕜) • vecMulVec u (star u) - z • 1)⁻¹ = (A - z • 1)⁻¹ -
@@ -106,8 +108,9 @@ theorem trace_inv_add_smul_vecMulVec_sub_smul_one (c : ℝ) (u : n → 𝕜) {z 
   simp only [mulVec_smul, dotProduct_smul, smul_eq_mul, sq]
   ring
 
-/-- **Quadratic form of a rank-one updated resolvent.** Along the update direction `u`, the
-updated resolvent has quadratic form `q / (1 + c q)`, where `q = uᴴ (A - z • 1)⁻¹ u`. -/
+/-- *Quadratic form of a rank-one updated resolvent.* Along the update direction {lean}`u`, the
+updated resolvent has quadratic form $`q / (1 + c q)`, where
+$`q = u^{\mathsf{H}} (A - z \cdot 1)^{-1} u`. -/
 theorem dotProduct_inv_add_smul_vecMulVec_sub_smul_one_mulVec (c : ℝ) (u : n → 𝕜) {z : 𝕜}
     (hz : RCLike.im z ≠ 0) :
     star u ⬝ᵥ ((A + (c : 𝕜) • vecMulVec u (star u) - z • 1)⁻¹ *ᵥ u) =
@@ -128,8 +131,9 @@ namespace Matrix.PosSemidef
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {A : Matrix n n 𝕜}
 
-/-- For positive semidefinite `A` and `c ≥ 0`, the inverse of the denominator `1 + c uᴴ R u` of a
-rank-one resolvent update is bounded by `|z| / |Im z|`, uniformly in `A`, `c` and `u`. -/
+/-- For positive semidefinite {lean}`A` and $`c \ge 0`, the inverse of the denominator
+$`1 + c u^{\mathsf{H}} R u` of a rank-one resolvent update is bounded by
+$`|z| / |\operatorname{Im} z|`, uniformly in {lean}`A`, {lean}`c` and {lean}`u`. -/
 theorem norm_inv_one_add_mul_dotProduct_inv_sub_smul_one_mulVec_le (hA : A.PosSemidef)
     {c : ℝ} (hc : 0 ≤ c) (u : n → 𝕜) {z : 𝕜} (hz : RCLike.im z ≠ 0) :
     ‖(1 + (c : 𝕜) * (star u ⬝ᵥ ((A - z • 1)⁻¹ *ᵥ u)))⁻¹‖ ≤ ‖z‖ / |RCLike.im z| := by

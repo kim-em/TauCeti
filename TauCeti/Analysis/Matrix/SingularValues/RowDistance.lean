@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Matrix.SingularValues.Interlacing
 import Mathlib.Order.Interval.Finset.Fin
 import TauCeti.Analysis.Matrix.EuclideanLin
 
+set_option doc.verso true
+
 /-!
 # Lower bounds for singular values from row distances
 
@@ -21,9 +23,9 @@ the deterministic step used to estimate small singular values in Girko's hermiti
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), §4.3,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), §4.3,
   equation (4.10).
-* T. Tao, V. Vu, and M. Krishnapur, *Random matrices: universality of ESDs and the circular law*,
+* T. Tao, V. Vu, and M. Krishnapur, _Random matrices: universality of ESDs and the circular law_,
   Ann. Probab. 38 (2010), Appendix A, Lemmas A.1 and A.4.
 -/
 
@@ -35,9 +37,9 @@ namespace Matrix
 
 variable {𝕜 m n p : Type*} [RCLike 𝕜] [Fintype m] [Fintype n] [Fintype p] [DecidableEq n]
 
-/-- If every row is at distance at least `d` from the span of the others, the singular
-value at index `i` is at least `d √((m - i) / m)`, where `m` is the number of rows. Indices
-are zero-based and the singular values are decreasing. -/
+/-- If every row is at distance at least {lean}`d` from the span of the others, the singular value
+at index {lean}`i` is at least $`d \sqrt{(m - i) / m}`, where {lean}`m` is the number of rows.
+Indices are zero-based and the singular values are decreasing. -/
 theorem le_singularValues_of_le_infDist_row_span (A : Matrix m n 𝕜)
     (i : Fin (Fintype.card m)) {d : ℝ}
     (hrow : ∀ j, d ≤ Metric.infDist (WithLp.toLp 2 (A j))
@@ -86,9 +88,9 @@ theorem le_singularValues_of_le_infDist_row_span (A : Matrix m n 𝕜)
   rw [mul_pow, Real.sq_sqrt (by positivity), ← mul_div_assoc]
   exact (div_le_iff₀ hm).mpr (by linarith only [h])
 
-/-- To bound the `i`-th singular value counted from the bottom, discard `i / 2` rows. If
-all remaining row distances are at least `c √((i / 2 + 1) / N)`, the singular value is at
-least `c (i + 1) / (2N)`. Both indices start at zero. -/
+/-- To bound the {lean}`i`-th singular value counted from the bottom, discard $`i / 2` rows. If
+all remaining row distances are at least $`c \sqrt{(i / 2 + 1) / N}`, the singular value is at
+least $`c(i + 1) / (2N)`. Both indices start at zero. -/
 theorem le_singularValues_rev_of_le_infDist_row_span {N : ℕ} (A : Matrix (Fin N) n 𝕜)
     (i : Fin N) (e : Fin (N - (i : ℕ) / 2) ↪ Fin N) {c : ℝ}
     (hrow : ∀ j, c * Real.sqrt ((((i : ℕ) / 2 : ℕ) + 1 : ℝ) / N) ≤

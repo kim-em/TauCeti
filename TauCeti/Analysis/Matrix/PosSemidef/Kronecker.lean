@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
+set_option doc.verso true
+
 /-!
 # Order bounds for finite Kronecker products
 

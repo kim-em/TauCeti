@@ -7,29 +7,35 @@ module
 
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.LinearAlgebra.Matrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank perturbation bound for the empirical spectral measure
 
-A perturbation of rank `r` of an `n × n` Hermitian matrix moves the distribution function of its
-empirical spectral measure by at most `r / n`, uniformly in the point. This is the rank inequality
-used to truncate or modify finitely many rows and columns of a random matrix without changing its
-limiting spectral distribution.
+A perturbation of rank $`r` of an $`n \times n` Hermitian matrix moves the distribution function of
+its empirical spectral measure by at most $`r / n`, uniformly in the point. This is the rank
+inequality used to truncate or modify finitely many rows and columns of a random matrix without
+changing its limiting spectral distribution.
 
 The proof reads the distribution function of the spectral measure as the proportion of sorted
-eigenvalues in `(-∞, t]` and applies the rank perturbation bound for eigenvalue counts. For Gram
-matrices, `X Xᴴ - Y Yᴴ = (X - Y) Xᴴ + Y (X - Y)ᴴ` has rank at most twice the rank of `X - Y`.
+eigenvalues in $`(-\infty, t]` and applies the rank perturbation bound for eigenvalue counts. For
+Gram matrices,
+$`X X^{\mathsf{H}} - Y Y^{\mathsf{H}} = (X - Y) X^{\mathsf{H}} + Y (X - Y)^{\mathsf{H}}` has rank at
+most twice the rank of $`X - Y`.
 
 ## Main results
 
-* `Matrix.IsHermitian.abs_spectralMeasure_Iic_sub_le_rank_div_card`: the distribution functions of
-  the spectral measures of Hermitian `A` and `B` differ by at most `rank (A - B) / card n`;
-* `Matrix.abs_spectralMeasure_mul_conjTranspose_self_Iic_sub_le_two_mul_rank_div_card`: the
+* {forward}`Matrix.IsHermitian.abs_spectralMeasure_Iic_sub_le_rank_div_card`: the distribution
+  functions of the spectral measures of Hermitian $`A` and $`B` differ by at most
+  $`\operatorname{rank} (A - B) / \operatorname{card} n`;
+* {forward}`Matrix.abs_spectralMeasure_mul_conjTranspose_self_Iic_sub_le_two_mul_rank_div_card`: the
   corresponding bound for the spectral measures of Gram matrices.
 
 ## References
 
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices* (2010),
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_ (2010),
   Theorem A.43.
 -/
 
@@ -45,7 +51,7 @@ namespace Matrix
 variable {ι m n 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m] [Fintype n]
   [RCLike 𝕜]
 
-/-- **Rank perturbation bound for the spectral measure.** The distribution functions of the
+/-- *Rank perturbation bound for the spectral measure.* The distribution functions of the
 empirical spectral measures of two Hermitian matrices differ by at most the rank of their
 difference divided by the size. -/
 theorem IsHermitian.abs_spectralMeasure_Iic_sub_le_rank_div_card [Nonempty ι]
@@ -60,8 +66,9 @@ theorem IsHermitian.abs_spectralMeasure_Iic_sub_le_rank_div_card [Nonempty ι]
   gcongr
   exact_mod_cast h
 
-/-- **Rank perturbation bound for Gram matrices.** The distribution functions of the spectral
-measures of `X Xᴴ` and `Y Yᴴ` differ by at most `2 * rank (X - Y) / card m`. -/
+/-- *Rank perturbation bound for Gram matrices.* The distribution functions of the spectral measures
+of {lean}`X * Xᴴ` and {lean}`Y * Yᴴ` differ by at most
+$`2 \cdot \operatorname{rank} (X - Y) / \operatorname{card} m`. -/
 theorem abs_spectralMeasure_mul_conjTranspose_self_Iic_sub_le_two_mul_rank_div_card [Nonempty m]
     (X Y : Matrix m n 𝕜) (t : ℝ) :
     |((X * Xᴴ).spectralMeasure (isHermitian_mul_conjTranspose_self X) : Measure ℝ).real

@@ -9,30 +9,40 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Haar.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
 import Mathlib.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables for the Cayley measure along a parametrised piece
 
-Let `A` be an invertible Hermitian complex matrix, `U(A) = Matrix.unitaryGroupOf A`, `μ` an additive
-Haar measure on the skew-Hermitian matrices and `μ^c` the Cayley measure on `U(A)`
-(`Matrix.unitaryGroupOf.cayleyMeasure`). Let `Φ` be a map from the skew-Hermitian matrices to
-`U(A)` that is injective and differentiable on a measurable set `P`, and `L p : v ↦ Φ(p)ᴴ A dΦ_p(v)`
-its logarithmic derivative. Then `∫_P |det L p| f(Φ p) dμ(p) ≤ ∫ f dμ^c` for every `f ≥ 0`.
+Let $`A` be an invertible Hermitian complex matrix, $`U(A)` (that is, {name}`Matrix.unitaryGroupOf`
+applied to $`A`), $`\mu` an additive Haar measure on the skew-Hermitian matrices and $`\mu^c` the
+Cayley measure on $`U(A)` ({name}`Matrix.unitaryGroupOf.cayleyMeasure`). Let $`\Phi` be a map from
+the skew-Hermitian matrices to $`U(A)` that is injective and differentiable on a measurable set
+$`P`, and $`L_p : v \mapsto \Phi(p)^{\mathsf{H}} A \, d\Phi_p(v)` its logarithmic derivative. Then
+$`\int_P |\det L(p)| \, f(\Phi(p)) \, d\mu(p) \le \int f \, d\mu^c` for every $`f \ge 0`.
 
 ## Main results
 
-* `Matrix.ae_isUnit_one_add_circleMap_smul`, `Matrix.ae_ae_isUnit_one_add_circleMap_smul`:
-  `1 + e^{it} x` is invertible for almost every `t`, also for almost every value `x` of a map.
-* `Matrix.unitaryGroupOf.lintegral_abs_det_mul_le_lintegral_cayleyMeasure`: the change of
-  variables inequality along a parametrised piece of `U(A)`.
+* {forward}`Matrix.ae_isUnit_one_add_circleMap_smul`,
+  {forward}`Matrix.ae_ae_isUnit_one_add_circleMap_smul`: $`1 + e^{it} x` is invertible for almost
+  every $`t`, also for almost every value $`x` of a map.
+* {forward}`Matrix.unitaryGroupOf.lintegral_abs_det_mul_le_lintegral_cayleyMeasure`: the change of
+  variables inequality along a parametrised piece of $`U(A)`.
 
 ## Provenance
 
-Adapted from `New.Haar.lintegral_chart_rotate_le` and `New.ae_isUnit_circleScalar_mul_add_one`
-(file `src/Lib/DiscreteSeries/Haar/CayleyChart.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean at `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-stated there for a Hermitian involution and almost every rotation `e^{it}`. Here `A` is any
-invertible Hermitian matrix, `μ` any additive Haar measure, and left invariance absorbs rotations.
+Adapted from the source's change-of-variables bound for rotated charts and the source's lemma that
+the rotated circle scalar plus one is almost everywhere a unit (file
+[src/Lib/DiscreteSeries/Haar/CayleyChart.lean][CayleyChart]) in grh-lean
+(https://github.com/lsernau/grh-lean at [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), stated there for a Hermitian involution and almost every rotation $`e^{it}`. Here
+$`A` is any invertible Hermitian matrix, $`\mu` any additive Haar measure, and left invariance
+absorbs rotations.
+
+[CayleyChart]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/CayleyChart.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -44,15 +54,15 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- For every complex matrix `x`, `1 + e^{it} x` is invertible for almost every real `t`. -/
+/-- For every complex matrix {lean}`x`, $`1 + e^{it} x` is invertible for almost every real $`t`. -/
 theorem ae_isUnit_one_add_circleMap_smul (x : Matrix n n ℂ) :
     ∀ᵐ t : ℝ, IsUnit (1 + circleMap 0 1 t • x) := by
   filter_upwards [((finite_setOf_not_isUnit_one_add_smul (RingHom.id ℂ) x).countable
     |>.preimage_circleMap 0 one_ne_zero).ae_notMem volume] with t ht
   simpa using ht
 
-/-- For an almost everywhere measurable map `ψ` to the complex matrices, for almost every real `t`
-the matrix `1 + e^{it} ψ(a)` is invertible for almost every `a`. -/
+/-- For an almost everywhere measurable map {lean}`ψ` to the complex matrices, for almost every real
+$`t` the matrix $`1 + e^{it} \psi(a)` is invertible for almost every $`a`. -/
 theorem ae_ae_isUnit_one_add_circleMap_smul {α : Type*} [MeasurableSpace α] {ν : Measure α}
     [SFinite ν] {ψ : α → Matrix n n ℂ} (hψ : AEMeasurable ψ ν) :
     ∀ᵐ t : ℝ, ∀ᵐ a ∂ν, IsUnit (1 + circleMap 0 1 t • ψ a) := by
@@ -69,9 +79,11 @@ variable {A : Matrix n n ℂ} [MeasurableSpace (unitaryGroupOf A)] [BorelSpace (
   (μ : Measure (skewAdjoint.submodule ℝ (Matrix n n ℂ))) [μ.IsAddHaarMeasure]
 
 open scoped Matrix.Norms.Frobenius in
-/-- **Change of variables along a parametrised piece of `U(A)`.** If `Φ` is injective on a
-measurable `P` with derivative `dΦ p` at `p ∈ P` (Frobenius norm) and `L p : v ↦ Φ(p)ᴴ A dΦ_p(v)`,
-then `∫_P |det L p| f(Φ p) dμ ≤ ∫ f dμ^c` for every `f ≥ 0`, measurable or not. -/
+/-- *Change of variables along a parametrised piece of $`U(A)`.* If {lean}`Φ` is injective on a
+measurable {lean}`P` with derivative $`d\Phi_p` at $`p \in P` (Frobenius norm) and
+$`L_p : v \mapsto \Phi(p)^{\mathsf{H}} A \, d\Phi_p(v)`, then
+$`\int_P |\det L(p)| \, f(\Phi(p)) \, d\mu \le \int f \, d\mu^c` for every $`f \ge 0`, measurable or
+not. -/
 theorem lintegral_abs_det_mul_le_lintegral_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A)
     {P : Set (skewAdjoint.submodule ℝ (Matrix n n ℂ))} (hP : MeasurableSet P)
     {Φ : skewAdjoint.submodule ℝ (Matrix n n ℂ) → unitaryGroupOf A} (hinj : P.InjOn Φ)

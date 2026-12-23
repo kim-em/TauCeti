@@ -7,52 +7,62 @@ module
 
 public import TauCeti.Analysis.Matrix.IterativeMethods.TwoGrid
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multigrid cycle and its error recursion
 
-The multigrid method replaces the exact coarse solve of the two-grid method by `γ` recursive
-cycles on the coarse level started from `0`. On a `LevelHierarchy`, one cycle at level `ℓ` for
-`A_ℓ x = b` from `x` is an exact solve at the coarsest level `0`, and at a fine level `ℓ + 1`:
-`ν₁` pre-smoothing steps, restriction of the residual, `γ` cycles at level `ℓ` from `0` on the
-restricted residual equation, prolongation of the resulting correction, and `ν₂` post-smoothing
-steps. With `γ = 1` this is the V-cycle and with `γ = 2` the W-cycle.
+The multigrid method replaces the exact coarse solve of the two-grid method by $`\gamma` recursive
+cycles on the coarse level started from $`0`. On a
+{forward_lean (ns := TauCeti.LevelHierarchy)}`LevelHierarchy`, one cycle at level $`\mathcal{l}` for
+$`A_{\mathcal{l}} x = b` from $`x` is an exact solve at the coarsest level $`0`, and at a fine level
+$`\mathcal{l} + 1`: $`\nu_1` pre-smoothing steps, restriction of the residual, $`\gamma` cycles at
+level $`\mathcal{l}` from $`0` on the restricted residual equation, prolongation of the resulting
+correction, and $`\nu_2` post-smoothing steps. With $`\gamma = 1` this is the V-cycle and with
+$`\gamma = 2` the W-cycle.
 
-The multigrid iteration matrix is defined by the recursion `M₀ = 0` and
-`M_{ℓ+1} = S^ν₂ (I - p_ℓ (I - M_ℓ^γ) A_ℓ⁻¹ r_ℓ A_{ℓ+1}) S^ν₁`. This file proves that it is the
-error propagation matrix of the cycle: if the fine level matrices are invertible, one cycle maps
-the error `x - A_ℓ⁻¹ b` to `M_ℓ (x - A_ℓ⁻¹ b)`. It also writes `M_{ℓ+1}` as the two-grid matrix
-plus a perturbation through the coarse iteration matrix, the identity behind the convergence
-proof of the W-cycle (`γ ≥ 2`) by perturbation of the two-grid bound.
+The multigrid iteration matrix is defined by the recursion $`M_0 = 0` and
+$`M_{\mathcal{l}+1} = S^{\nu}_2 (I - p_{\mathcal{l}} (I - M_{\mathcal{l}}^{\gamma}) A_{\mathcal{l}}^{-1} r_{\mathcal{l}} A_{\mathcal{l}+1}) S^{\nu}_1`.
+This file proves that it is the error propagation matrix of the cycle: if the fine level matrices
+are invertible, one cycle maps the error $`x - A_{\mathcal{l}}^{-1} b` to
+$`M_{\mathcal{l}} (x - A_{\mathcal{l}}^{-1} b)`. It also writes $`M_{\mathcal{l}+1}` as the two-grid
+matrix plus a perturbation through the coarse iteration matrix, the identity behind the convergence
+proof of the W-cycle ($`\gamma \ge 2`) by perturbation of the two-grid bound.
 
 Everything here is algebraic. The smoothing steps make sense over any ring, and the cycle over any
-commutative ring; `A⁻¹` is Mathlib's `Matrix.inv`, which is `0` at a singular matrix.
+commutative ring; $`A^{-1}` is Mathlib's {name}`Matrix.inv`, which is $`0` at a singular matrix.
 
 ## Main definitions
 
-* `TauCeti.LevelHierarchy.smooth`: `ν` smoothing steps `x ↦ x + N_ℓ (b - A_ℓ x)` at level `ℓ`.
-* `TauCeti.LevelHierarchy.multigridMatrix`: the multigrid iteration matrix `M_ℓ` with `ν₁` pre-
-  and `ν₂` post-smoothing steps and `γ` coarse cycles.
-* `TauCeti.LevelHierarchy.multigridIterate`: the result of one multigrid cycle at level `ℓ`.
+* {forward}`TauCeti.LevelHierarchy.smooth`: $`\nu` smoothing steps
+  $`x \mapsto x + N_{\mathcal{l}} (b - A_{\mathcal{l}} x)` at level $`\mathcal{l}`.
+* {forward}`TauCeti.LevelHierarchy.multigridMatrix`: the multigrid iteration matrix
+  $`M_{\mathcal{l}}` with $`\nu_1` pre- and $`\nu_2` post-smoothing steps and $`\gamma` coarse
+  cycles.
+* {forward}`TauCeti.LevelHierarchy.multigridIterate`: the result of one multigrid cycle at level
+  $`\mathcal{l}`.
 
 ## Main results
 
-* `TauCeti.LevelHierarchy.smooth_sub_eq`: `ν` smoothing steps map the error with respect to any
-  exact solution by `S_ℓ^ν`.
-* `TauCeti.LevelHierarchy.multigridMatrix_succ_eq_twoGridMatrix_add`:
-  `M_{ℓ+1} = M^TG(ν₁, ν₂) + S^ν₂ p_ℓ M_ℓ^γ A_ℓ⁻¹ r_ℓ A_{ℓ+1} S^ν₁`.
-* `TauCeti.LevelHierarchy.multigridMatrix_one`: with at least one coarse cycle, the multigrid
-  matrix at level `1` is the two-grid matrix.
-* `TauCeti.LevelHierarchy.multigridIterate_sub_eq`: **the error recursion**. If every fine level
-  matrix is invertible, one cycle maps the error `x - A_ℓ⁻¹ b` to `M_ℓ (x - A_ℓ⁻¹ b)`.
-* `TauCeti.LevelHierarchy.iterate_multigridIterate_sub_eq`: `k` cycles map it to
-  `M_ℓ^k (x - A_ℓ⁻¹ b)`.
+* {forward}`TauCeti.LevelHierarchy.smooth_sub_eq`: $`\nu` smoothing steps map the error with respect
+  to any exact solution by $`S_{\mathcal{l}}^{\nu}`.
+* {forward}`TauCeti.LevelHierarchy.multigridMatrix_succ_eq_twoGridMatrix_add`:
+  $`M_{\mathcal{l}+1} = M^{\mathrm{TG}}(\nu_1, \nu_2) + S^{\nu_2} p_{\mathcal{l}} M_{\mathcal{l}}^{\gamma} A_{\mathcal{l}}^{-1} r_{\mathcal{l}} A_{\mathcal{l}+1} S^{\nu_1}`.
+* {forward}`TauCeti.LevelHierarchy.multigridMatrix_one`: with at least one coarse cycle, the
+  multigrid matrix at level $`1` is the two-grid matrix.
+* {forward}`TauCeti.LevelHierarchy.multigridIterate_sub_eq`: *the error recursion*. If every fine
+  level matrix is invertible, one cycle maps the error $`x - A_{\mathcal{l}}^{-1} b` to
+  $`M_{\mathcal{l}} (x - A_{\mathcal{l}}^{-1} b)`.
+* {forward}`TauCeti.LevelHierarchy.iterate_multigridIterate_sub_eq`: $`k` cycles map it to
+  $`M_{\mathcal{l}}^k (x - A_{\mathcal{l}}^{-1} b)`.
 
 ## References
 
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Applied Mathematical Sciences 95, Springer, 2016: (11.42a,b) and Theorem 11.19, p. 286.
-* Susanne C. Brenner, L. Ridgway Scott, *The Mathematical Theory of Finite Element Methods*,
+* Susanne C. Brenner, L. Ridgway Scott, _The Mathematical Theory of Finite Element Methods_,
   third edition, Texts in Applied Mathematics 15, Springer, 2008: the kth level iteration of
   §6.3, p. 160.
 -/
@@ -69,7 +79,8 @@ section Ring
 
 variable {R : Type*} [Ring R] (H : LevelHierarchy R)
 
-/-- `ν` steps of the smoother `x ↦ x + N_ℓ (b - A_ℓ x)` at level `ℓ`, started from `x`. -/
+/-- {lean}`ν` steps of the smoother $`x \mapsto x + N_{\mathcal{l}} (b - A_{\mathcal{l}} x)` at
+level {lean}`ℓ`, started from {lean}`x`. -/
 def smooth (ℓ ν : ℕ) (b x : Fin (H.size ℓ) → R) : Fin (H.size ℓ) → R :=
   (fun y ↦ y + H.N ℓ *ᵥ (b - H.A ℓ *ᵥ y))^[ν] x
 
@@ -81,8 +92,9 @@ theorem smooth_succ (ℓ ν : ℕ) (b x : Fin (H.size ℓ) → R) :
       H.smooth ℓ ν b x + H.N ℓ *ᵥ (b - H.A ℓ *ᵥ H.smooth ℓ ν b x) :=
   Function.iterate_succ_apply' _ _ _
 
-/-- `ν` smoothing steps map the error with respect to an exact solution `z` of `A_ℓ z = b` by the
-smoothing iteration matrix: `smooth ℓ ν b x - z = S_ℓ^ν (x - z)`. -/
+/-- {lean}`ν` smoothing steps map the error with respect to an exact solution {lean}`z` of
+$`A_{\mathcal{l}} z = b` by the smoothing iteration matrix:
+$`\operatorname{smooth}(\mathcal{l}, \nu, b, x) - z = S_{\mathcal{l}}^{\nu} (x - z)`. -/
 theorem smooth_sub_eq (ℓ ν : ℕ) {b z : Fin (H.size ℓ) → R} (hz : H.A ℓ *ᵥ z = b)
     (x : Fin (H.size ℓ) → R) : H.smooth ℓ ν b x - z = H.smoother ℓ ^ ν *ᵥ (x - z) := by
   -- One smoothing step multiplies the error by `S_ℓ`.
@@ -97,9 +109,11 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (H : LevelHierarchy R)
 
-/-- The multigrid iteration matrix (Hackbusch, (11.42a,b)) with `ν₁` pre-smoothing steps, `ν₂`
-post-smoothing steps and `γ` coarse cycles: `M₀ = 0`, since the coarsest level is solved
-exactly, and `M_{ℓ+1} = S^ν₂ (I - p_ℓ (I - M_ℓ^γ) A_ℓ⁻¹ r_ℓ A_{ℓ+1}) S^ν₁`. -/
+/-- The multigrid iteration matrix (Hackbusch, (11.42a,b)) with {lean}`ν₁` pre-smoothing steps,
+{lean}`ν₂` post-smoothing steps and {lean}`γ` coarse cycles: $`M_0 = 0`, since the coarsest level is
+solved exactly, and
+$`M_{\mathcal{l}+1} = S^{\nu}_2 (I - p_{\mathcal{l}} (I - M_{\mathcal{l}}^{\gamma}) A_{\mathcal{l}}^{-1} r_{\mathcal{l}} A_{\mathcal{l}+1}) S^{\nu}_1`.
+-/
 noncomputable def multigridMatrix (ν₁ ν₂ γ : ℕ) :
     (ℓ : ℕ) → Matrix (Fin (H.size ℓ)) (Fin (H.size ℓ)) R
   | 0 => 0
@@ -119,7 +133,8 @@ theorem multigridMatrix_succ (ν₁ ν₂ γ ℓ : ℕ) :
 
 /-- The multigrid matrix is the two-grid matrix perturbed through the coarse iteration matrix
 (Hackbusch, Theorem 11.19):
-`M_{ℓ+1} = M^TG(ν₁, ν₂) + S^ν₂ p_ℓ M_ℓ^γ A_ℓ⁻¹ r_ℓ A_{ℓ+1} S^ν₁`. -/
+$`M_{\mathcal{l}+1} = M^{\mathrm{TG}}(\nu_1, \nu_2) + S^{\nu_2} p_{\mathcal{l}} M_{\mathcal{l}}^{\gamma} A_{\mathcal{l}}^{-1} r_{\mathcal{l}} A_{\mathcal{l}+1} S^{\nu_1}`.
+-/
 theorem multigridMatrix_succ_eq_twoGridMatrix_add (ν₁ ν₂ γ ℓ : ℕ) :
     H.multigridMatrix ν₁ ν₂ γ (ℓ + 1) = H.twoGridMatrix ν₁ ν₂ ℓ +
       H.smoother (ℓ + 1) ^ ν₂ * H.prol ℓ * H.multigridMatrix ν₁ ν₂ γ ℓ ^ γ * (H.A ℓ)⁻¹ *
@@ -128,17 +143,18 @@ theorem multigridMatrix_succ_eq_twoGridMatrix_add (ν₁ ν₂ γ ℓ : ℕ) :
   simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.mul_assoc]
   abel
 
-/-- With at least one coarse cycle, the multigrid matrix at level `1` is the two-grid matrix: the
+/-- With at least one coarse cycle, the multigrid matrix at level $`1` is the two-grid matrix: the
 cycles at the coarsest level solve exactly. -/
 theorem multigridMatrix_one (ν₁ ν₂ : ℕ) {γ : ℕ} (hγ : γ ≠ 0) :
     H.multigridMatrix ν₁ ν₂ γ 1 = H.twoGridMatrix ν₁ ν₂ 0 := by
   rw [multigridMatrix_succ_eq_twoGridMatrix_add, multigridMatrix_zero, zero_pow hγ]
   simp
 
-/-- One multigrid cycle at level `ℓ` for `A_ℓ x = b`, started from `x` (Hackbusch, Theorem 11.19;
-Brenner–Scott, §6.3). At level `0` it solves exactly. At level `ℓ + 1` it applies `ν₁` smoothing
-steps, restricts the residual, runs `γ` cycles at level `ℓ` from `0` on the restricted residual
-equation, adds the prolongated correction and applies `ν₂` smoothing steps. -/
+/-- One multigrid cycle at level {lean}`ℓ` for $`A_{\mathcal{l}} x = b`, started from $`x`
+(Hackbusch, Theorem 11.19; Brenner–Scott, §6.3). At level $`0` it solves exactly. At level
+$`\mathcal{l} + 1` it applies {lean}`ν₁` smoothing steps, restricts the residual, runs {lean}`γ`
+cycles at level {lean}`ℓ` from $`0` on the restricted residual equation, adds the prolongated
+correction and applies {lean}`ν₂` smoothing steps. -/
 noncomputable def multigridIterate (ν₁ ν₂ γ : ℕ) :
     (ℓ : ℕ) → (Fin (H.size ℓ) → R) → (Fin (H.size ℓ) → R) → Fin (H.size ℓ) → R
   | 0, b, _ => (H.A 0)⁻¹ *ᵥ b
@@ -160,10 +176,10 @@ theorem multigridIterate_succ (ν₁ ν₂ γ ℓ : ℕ) (b x : Fin (H.size (ℓ
           (H.restr ℓ *ᵥ (b - H.A (ℓ + 1) *ᵥ H.smooth (ℓ + 1) ν₁ b x)))^[γ] 0) := by
   simp [multigridIterate]
 
-/-- **The error recursion** (Hackbusch, Theorem 11.19). If every fine level matrix is
-invertible, one multigrid cycle at level `ℓ` maps the error `x - A_ℓ⁻¹ b` to
-`M_ℓ (x - A_ℓ⁻¹ b)`. At the coarsest level both sides vanish, whether or not `A_0` is
-invertible. -/
+/-- *The error recursion* (Hackbusch, Theorem 11.19). If every fine level matrix is invertible, one
+multigrid cycle at level {lean}`ℓ` maps the error $`x - A_{\mathcal{l}}^{-1} b` to
+$`M_{\mathcal{l}} (x - A_{\mathcal{l}}^{-1} b)`. At the coarsest level both sides vanish, whether or
+not $`A_0` is invertible. -/
 theorem multigridIterate_sub_eq (ν₁ ν₂ γ : ℕ) (hunit : ∀ ℓ, IsUnit (H.A (ℓ + 1))) (ℓ : ℕ)
     (b x : Fin (H.size ℓ) → R) :
     H.multigridIterate ν₁ ν₂ γ ℓ b x - (H.A ℓ)⁻¹ *ᵥ b =
@@ -202,8 +218,8 @@ theorem multigridIterate_sub_eq (ν₁ ν₂ γ : ℕ) (hunit : ∀ ℓ, IsUnit 
     rw [multigridIterate_succ, H.smooth_sub_eq (ℓ + 1) ν₂ hz, hcorr, multigridMatrix_succ]
     simp only [Matrix.mulVec_mulVec, Matrix.mul_assoc]
 
-/-- `k` multigrid cycles at level `ℓ` map the error `x - A_ℓ⁻¹ b` to `M_ℓ^k (x - A_ℓ⁻¹ b)`, if
-every fine level matrix is invertible. -/
+/-- {lean}`k` multigrid cycles at level {lean}`ℓ` map the error $`x - A_{\mathcal{l}}^{-1} b` to
+$`M_{\mathcal{l}}^k (x - A_{\mathcal{l}}^{-1} b)`, if every fine level matrix is invertible. -/
 theorem iterate_multigridIterate_sub_eq (ν₁ ν₂ γ : ℕ) (hunit : ∀ ℓ, IsUnit (H.A (ℓ + 1)))
     (ℓ k : ℕ) (b x : Fin (H.size ℓ) → R) :
     (H.multigridIterate ν₁ ν₂ γ ℓ b)^[k] x - (H.A ℓ)⁻¹ *ᵥ b =

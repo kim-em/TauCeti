@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import TauCeti.Analysis.Matrix.RowMajor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius and operator norms of reshaped vectors
 
-`EuclideanSpace.frobenius_norm_toMatrix` identifies the Frobenius norm of a matrix with
+{forward}`EuclideanSpace.frobenius_norm_toMatrix` identifies the Frobenius norm of a matrix with
 the ℓ² norm of its entries. For real or complex matrices,
-`EuclideanSpace.lipschitzWith_toMatrix_l2_opNorm` lets a Lipschitz estimate in the operator
+{forward}`EuclideanSpace.lipschitzWith_toMatrix_l2_opNorm` lets a Lipschitz estimate in the operator
 norm pass to Euclidean coordinates with the same constant. This applies in particular to
 the largest singular value.
 -/

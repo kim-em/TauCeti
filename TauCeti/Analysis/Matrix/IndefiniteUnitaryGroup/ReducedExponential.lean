@@ -13,22 +13,27 @@ import TauCeti.Analysis.Normed.Algebra.MatrixExponential
 import TauCeti.LinearAlgebra.Matrix.Diagonal.Sign
 import TauCeti.LinearAlgebra.Matrix.Trace.CoordinateProjection
 
+set_option doc.verso true
+
 /-!
 # The reduced exponential for a signed unitary group
 
-In the exponential product used to study principal minors near the identity, remove the
-strictly triangular parts of a Lie algebra element within each sign block. Write
-`G(t) = exp(tA) exp(tZ) exp(tB)`, where `A` and `B` are the negatives of these parts.
-For a coordinate projection `P` onto an initial segment, this file proves that the trace
-expression for the quadratic coefficient of `log det(1 + P(G(t) - 1))` is a quarter of the
-squared Frobenius norm of `[P, Z]`. The linear coefficient `tr(P(A + Z + B)) = tr(PZ)` follows
-from `Matrix.trace_diagonal_mul_sub_blockStrictUpperPart_sub` in `BlockStrictPart`.
+In the exponential product used to study principal minors near the identity, remove the strictly
+triangular parts of a Lie algebra element within each sign block. Write
+$`G(t) = \exp(tA) \exp(tZ) \exp(tB)`, where $`A` and $`B` are the negatives of these parts. For a
+coordinate projection $`P` onto an initial segment, this file proves that the trace expression for
+the quadratic coefficient of $`\log \det(1 + P(G(t) - 1))` is a quarter of the squared Frobenius
+norm of $`[P, Z]`. The linear coefficient $`\operatorname{tr}(P(A + Z + B)) = \operatorname{tr}(PZ)`
+follows from {name}`Matrix.trace_diagonal_mul_sub_blockStrictUpperPart_sub` in the BlockStrictPart
+file.
 
-The reduced exponential and the trace identity correspond to `New.DiscreteSeries.reducedExp`
-and `New.DiscreteSeries.crossTraceSum_coordProj_eq` in
-[lsernau/grh-lean][short-proof], `New/Appendix/DiscreteSeries/OneMinor.lean`.
+The reduced exponential and the trace identity correspond to New.DiscreteSeries.reducedExp (here
+{name}`Matrix.reducedExp`) and New.DiscreteSeries.crossTraceSum_coordProj_eq in
+[lsernau/grh-lean][short-proof], [New/Appendix/DiscreteSeries/OneMinor.lean][OneMinor].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
+
+[OneMinor]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/OneMinor.lean
 -/
 
 public section
@@ -70,7 +75,7 @@ section Asymm
 
 variable [Std.Asymm ((· < ·) : α → α → Prop)]
 
-/-- A pair `(i, j)` across an initial-segment cut contributes `Complex.normSq (Z j i) / 2`
+/-- A pair $`(i, j)` across an initial-segment cut contributes {lean}`Complex.normSq (Z j i) / 2`
 to the weighted crossing trace. -/
 private theorem reducedExp_cross_term_apply {ε : ι → ℤˣ} {o : ι → α} {Z : Matrix ι ι ℂ}
     (hZ : Zᴴ * diagonal (fun i ↦ (ε i : ℂ)) + diagonal (fun i ↦ (ε i : ℂ)) * Z = 0)
@@ -88,13 +93,13 @@ private theorem reducedExp_cross_term_apply {ε : ι → ℤˣ} {o : ι → α} 
     simp [he, hij, asymm hij, h]; ring
   · simp [he, Ne.symm he, h, hn]
 
-/-- The weighted sum of crossing traces at the projection `P` onto an initial segment is
-`‖[P, Z]‖²/4` in the Frobenius norm for a signed unitary Lie algebra element `Z`.
-Here `A` and `B` are the negative strict upper and lower parts within the sign blocks, and
-`q X Y = tr(P X (1 - P) Y)`. The squared terms `q A A`, `q Z Z`, and `q B B` have weight `1/2`.
-This sum is `tr(P Q₂) - tr((P Q₁)²)/2`, the coefficient of `t²` in
-`log det(1 + P(exp(tA) exp(tZ) exp(tB) - 1))`, where `Q₁ = A + Z + B` and
-`Q₂ = (A² + Z² + B²)/2 + AZ + AB + ZB`. -/
+/-- The weighted sum of crossing traces at the projection $`P` onto an initial segment is
+$`\|[P, Z]\|^2/4` in the Frobenius norm for a signed unitary Lie algebra element {lean}`Z`. Here
+$`A` and $`B` are the negative strict upper and lower parts within the sign blocks, and
+$`q(X, Y) = \operatorname{tr}(P X (1 - P) Y)`. The squared terms $`q(A, A)`, $`q(Z, Z)`, and
+$`q(B, B)` have weight $`1/2`. This sum is $`tr(P Q_2) - tr((P Q_1)^2)/2`, the coefficient of $`t^2`
+in $`\log \det(1 + P(\exp(tA) \exp(tZ) \exp(tB) - 1))`, where $`Q_1 = A + Z + B` and
+$`Q_2 = (A^2 + Z^2 + B^2)/2 + AZ + AB + ZB`. -/
 theorem trace_blockStrictUpperPart_cross_sum_eq_frobenius_norm_lie_sq_div_four
     {ε : ι → ℤˣ} {o : ι → α} (Z : Matrix ι ι ℂ)
     (hZ : Zᴴ * diagonal (fun i ↦ (ε i : ℂ)) + diagonal (fun i ↦ (ε i : ℂ)) * Z = 0)

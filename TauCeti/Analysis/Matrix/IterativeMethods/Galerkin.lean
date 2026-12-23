@@ -8,32 +8,39 @@ module
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.Analysis.Matrix.IterativeMethods.TwoGrid
 import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galerkin coarse-grid correction
 
-In a Galerkin hierarchy, restriction is the adjoint of prolongation and the coarse matrix is
-the compression of the fine matrix. For a positive definite fine matrix `A` and an invertible
-coarse matrix `A_c = pᴴ A p`, the inverse defect `A⁻¹ - p A_c⁻¹ pᴴ` is positive semidefinite.
-This is the positivity needed in the energy-norm analysis of symmetric multigrid.
+In a Galerkin hierarchy, restriction is the adjoint of prolongation and the coarse matrix is the
+compression of the fine matrix. For a positive definite fine matrix $`A` and an invertible coarse
+matrix $`A_c = p^{\mathsf{H}} A p`, the inverse defect $`A^{-1} - p A_c^{-1} p^{\mathsf{H}}` is
+positive semidefinite. This is the positivity needed in the energy-norm analysis of symmetric
+multigrid.
 
 ## Main results
 
-* `TauCeti.LevelHierarchy.IsGalerkinProduct`: the invertible Galerkin coarse matrix.
-* `TauCeti.LevelHierarchy.IsGalerkinProduct.prol_mulVec_injective`: prolongation is injective.
-* `TauCeti.LevelHierarchy.IsGalerkinProduct.coarseCorrection_mul_prol` and
-  `TauCeti.LevelHierarchy.IsGalerkinProduct.coarseCorrection_mul_self`: the coarse correction
-  annihilates the range of prolongation and is idempotent.
-* `TauCeti.LevelHierarchy.IsGalerkinLevel`: the symmetric Galerkin setting at a single fine level.
-* `TauCeti.LevelHierarchy.IsGalerkinLevel.posDef_coarse`: the coarse matrix is positive definite.
-* `TauCeti.LevelHierarchy.posSemidef_inv_sub_coarse`: the Galerkin inverse defect is positive
-  semidefinite.
-* `TauCeti.LevelHierarchy.IsGalerkinLevel.posSemidef_mul_coarseCorrection`: the correction
+* {forward}`TauCeti.LevelHierarchy.IsGalerkinProduct`: the invertible Galerkin coarse matrix.
+* {forward}`TauCeti.LevelHierarchy.IsGalerkinProduct.prol_mulVec_injective`: prolongation is
+  injective.
+* {forward}`TauCeti.LevelHierarchy.IsGalerkinProduct.coarseCorrection_mul_prol` and
+  {forward}`TauCeti.LevelHierarchy.IsGalerkinProduct.coarseCorrection_mul_self`: the coarse
+  correction annihilates the range of prolongation and is idempotent.
+* {forward}`TauCeti.LevelHierarchy.IsGalerkinLevel`: the symmetric Galerkin setting at a single fine
+  level.
+* {forward}`TauCeti.LevelHierarchy.IsGalerkinLevel.posDef_coarse`: the coarse matrix is positive
+  definite.
+* {forward}`TauCeti.LevelHierarchy.posSemidef_inv_sub_coarse`: the Galerkin inverse defect is
+  positive semidefinite.
+* {forward}`TauCeti.LevelHierarchy.IsGalerkinLevel.posSemidef_mul_coarseCorrection`: the correction
   multiplied on the left by the fine matrix is positive semidefinite.
 
 ## References
 
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Applied Mathematical Sciences 95, Springer, 2016, (11.75a,b), p. 304, and Lemma 11.53 with
   (11.84a), p. 308.
 -/
@@ -48,7 +55,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {H : LevelHierarchy R}
 
-/-- At a Galerkin fine level `ℓ + 1`, the coarse matrix is the invertible product of the
+/-- At a Galerkin fine level $`\mathcal{l} + 1`, the coarse matrix is the invertible product of the
 restriction, fine matrix and prolongation, without requiring symmetry. -/
 structure IsGalerkinProduct (H : LevelHierarchy R) (ℓ : ℕ) : Prop where
   /-- The coarse matrix is the Galerkin product. -/
@@ -89,9 +96,9 @@ end CommRing
 
 variable {K : Type*} [Field K] [PartialOrder K] [StarRing K] {H : LevelHierarchy K}
 
-/-- At a Galerkin fine level `ℓ + 1`, the fine matrix is positive definite, the restriction is the
-conjugate transpose of the prolongation, and the coarse matrix is the invertible compression
-of the fine matrix by the prolongation. -/
+/-- At a Galerkin fine level $`\mathcal{l} + 1`, the fine matrix is positive definite, the
+restriction is the conjugate transpose of the prolongation, and the coarse matrix is the invertible
+compression of the fine matrix by the prolongation. -/
 structure IsGalerkinLevel (H : LevelHierarchy K) (ℓ : ℕ) : Prop extends IsGalerkinProduct H ℓ where
   /-- The fine matrix is positive definite. -/
   posDef_fine : (H.A (ℓ + 1)).PosDef

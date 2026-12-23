@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Analysis.Complex.SiegelDomain.Heisenberg
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Biholomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heisenberg subgroup of the projective unitary group
 
-Choose a unitary splitting `e` of the ball coordinates into a horizontal vector and a last
-coordinate. For the standard splitting of the ball indexed by `Fin (n + 1)`, compose the inverse
-of `EuclideanSpace.snocLinearIsometryEquiv n` with `LinearIsometryEquiv.withLpProdComm`.
-Under the Cayley transform, Heisenberg translations become biholomorphisms of the ball.
-Cartan's classification (`TauCeti.Matrix.indefiniteUnitaryGroup.exists_eqOn_ballMap_of_invOn`)
-and faithfulness on the ball give an injective homomorphism
-`TauCeti.SiegelHeisenberg.toProjective` into the projective unitary group.
+Choose a unitary splitting $`e` of the ball coordinates into a horizontal vector and a last
+coordinate. For the standard splitting of the ball indexed by {forward_lean}`Fin (n + 1)`, compose
+the inverse of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Euclidean.LastCoordinate")}`EuclideanSpace.snocLinearIsometryEquiv`
+at $`n` with {name}`LinearIsometryEquiv.withLpProdComm`. Under the Cayley transform, Heisenberg
+translations become biholomorphisms of the ball. Cartan's classification
+({name}`TauCeti.Matrix.indefiniteUnitaryGroup.exists_eqOn_ballMap_of_invOn`) and faithfulness on the
+ball give an injective homomorphism {forward}`TauCeti.SiegelHeisenberg.toProjective` into the
+projective unitary group.
 
 The intertwining identity extends by continuity to the closed ball with the pole sent to
 infinity. In particular every nonidentity translation fixes exactly the pole on the closed
@@ -98,8 +103,8 @@ private theorem exists_lift (n : SiegelHeisenberg E) :
   exact ⟨g, fun w hw ↦ by rw [← hg hw, siegelCayley_conjugate e n hw]⟩
 
 /-- The projective unitary representation of Heisenberg translations associated to the
-unitary splitting `e`. It is injective, and each nonidentity translation fixes exactly
-the pole `e.symm (toLp 2 (0, 1))` on the closed ball. -/
+unitary splitting {lean}`e`. It is injective, and each nonidentity translation fixes exactly
+the pole {lean}`e.symm (toLp 2 (0, 1))` on the closed ball. -/
 noncomputable def toProjective :
     SiegelHeisenberg E →* ProjectiveIndefiniteUnitaryGroup (Fin 1) q ℂ :=
   MonoidHom.mk' (fun n ↦ ↑(exists_lift e n).choose) fun n m ↦ by

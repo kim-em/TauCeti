@@ -11,45 +11,50 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary diagonalization of commuting normal matrices
 
-A complex square matrix `A` is **normal** when it commutes with its conjugate transpose,
-`IsStarNormal A`. The spectral theorem for normal matrices says that such a matrix is unitarily
-diagonalizable: `star U * A * U` is diagonal for some unitary `U`. Mathlib proves this for Hermitian
-matrices (`Matrix.IsHermitian.spectral_theorem`); this file extends it to normal ones as the
-singleton case of `TauCeti.exists_mem_unitaryGroup_forall_star_mul_mul_eq_diagonal`.
-The columns of `U` are an orthonormal basis of eigenvectors of `A`.
-The family theorem gives a single unitary diagonalizer for any commuting family of complex
-normal matrices; the family need not be finite.
+A complex square matrix $`A` is *normal* when it commutes with its conjugate transpose,
+{name}`IsStarNormal` $`A`. The spectral theorem for normal matrices says that such a matrix is
+unitarily diagonalizable: $`\operatorname{star}(U) \cdot A \cdot U` is diagonal for some unitary
+$`U`. Mathlib proves this for Hermitian matrices
+({name (scope := "Mathlib.Analysis.Matrix.Spectrum")}`Matrix.IsHermitian.spectral_theorem`); this
+file extends it to normal ones as the singleton case of
+{forward}`TauCeti.exists_mem_unitaryGroup_forall_star_mul_mul_eq_diagonal`. The columns of $`U` are
+an orthonormal basis of eigenvectors of $`A`. The family theorem gives a single unitary diagonalizer
+for any commuting family of complex normal matrices; the family need not be finite.
 
 Unitary matrices are normal, so in particular every unitary matrix is conjugate within the unitary
-group to a diagonal one. This is the statement that every element of `U(n)` lies in a conjugate of
+group to a diagonal one. This is the statement that every element of $`U(n)` lies in a conjugate of
 the diagonal torus.
 
-Through the continuous functional calculus for the `ℓ²` operator norm, a polynomial `p` that
-satisfies `|p| ≤ M` on the spectrum of a normal matrix `A` gives `‖p(A) v‖ ≤ M ‖v‖` for every
-vector `v`.
+Through the continuous functional calculus for the $`\mathcal{l}^2` operator norm, a polynomial $`p`
+that satisfies $`|p| \le M` on the spectrum of a normal matrix $`A` gives $`\|p(A) v\| \le M \|v\|`
+for every vector $`v`.
 
 ## Main results
 
-* `TauCeti.exists_mem_unitaryGroup_forall_star_mul_mul_eq_diagonal`: a common unitary
+* {forward}`TauCeti.exists_mem_unitaryGroup_forall_star_mul_mul_eq_diagonal`: a common unitary
   diagonalizer for any commuting family of complex normal matrices.
 
-* `Matrix.exists_mem_unitaryGroup_star_mul_mul_eq_diagonal`: **the spectral theorem for normal
-  matrices**, a normal complex matrix is diagonalized by a unitary matrix.
+* {forward}`Matrix.exists_mem_unitaryGroup_star_mul_mul_eq_diagonal`: *the spectral theorem for
+  normal matrices*, a normal complex matrix is diagonalized by a unitary matrix.
 
-* `Matrix.rootMultiplicity_charpoly_of_isStarNormal`: the algebraic multiplicity of an
+* {forward}`Matrix.rootMultiplicity_charpoly_of_isStarNormal`: the algebraic multiplicity of an
   eigenvalue of a normal complex matrix is its geometric multiplicity.
 
-* `Matrix.norm_aeval_mulVec_le_of_isStarNormal`: if a complex polynomial satisfies `|p| ≤ M` on
-  the spectrum of a normal matrix `A`, then `‖p(A) v‖ ≤ M ‖v‖` in the Euclidean norm. This is how
-  a polynomial that is small on the eigenvalues bounds the residuals of a Krylov method.
+* {forward}`Matrix.norm_aeval_mulVec_le_of_isStarNormal`: if a complex polynomial satisfies
+  $`|p| \le M` on the spectrum of a normal matrix $`A`, then $`\|p(A) v\| \le M \|v\|` in the
+  Euclidean norm. This is how a polynomial that is small on the eigenvalues bounds the residuals of
+  a Krylov method.
 
 ## References
 
-* S. Axler, *Linear Algebra Done Right*, 3rd ed., Springer (2015), Theorem 7.24 (the complex
+* S. Axler, _Linear Algebra Done Right_, 3rd ed., Springer (2015), Theorem 7.24 (the complex
   spectral theorem).
 -/
 
@@ -98,8 +103,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The spectral theorem for normal matrices.** A normal complex matrix is unitarily
-diagonalizable: there is a unitary matrix `U` with `star U * A * U` diagonal. -/
+/-- *The spectral theorem for normal matrices.* A normal complex matrix is unitarily diagonalizable:
+there is a unitary matrix $`U` with $`\operatorname{star}(U) \cdot A \cdot U` diagonal. -/
 theorem exists_mem_unitaryGroup_star_mul_mul_eq_diagonal (A : Matrix n n ℂ) [IsStarNormal A] :
     ∃ U ∈ unitaryGroup n ℂ, ∃ d : n → ℂ, star U * A * U = diagonal d := by
   obtain ⟨U, hU, d, hd⟩ := TauCeti.exists_mem_unitaryGroup_forall_star_mul_mul_eq_diagonal
@@ -117,9 +122,9 @@ theorem rootMultiplicity_charpoly_of_isStarNormal (A : Matrix n n ℂ) [IsStarNo
 
 open Polynomial in
 open scoped Matrix.Norms.L2Operator in
-/-- **Spectral bound for a normal matrix.** If a complex polynomial satisfies `|p(z)| ≤ M` at
-every eigenvalue `z` of a normal complex matrix `A`, then `‖p(A) v‖ ≤ M ‖v‖` for every vector `v`,
-in the Euclidean norm. -/
+/-- *Spectral bound for a normal matrix.* If a complex polynomial satisfies $`|p(z)| \le M` at every
+eigenvalue $`z` of a normal complex matrix {lean}`A`, then $`\|p(A) v\| \le M \|v\|` for every
+vector {lean}`v`, in the Euclidean norm. -/
 theorem norm_aeval_mulVec_le_of_isStarNormal (A : Matrix n n ℂ) [IsStarNormal A] (v : n → ℂ)
     {p : ℂ[X]} {M : ℝ} (hM : ∀ z ∈ spectrum ℂ A, ‖p.eval z‖ ≤ M) :
     ‖WithLp.toLp 2 (aeval A p *ᵥ v)‖ ≤ M * ‖WithLp.toLp 2 v‖ := by

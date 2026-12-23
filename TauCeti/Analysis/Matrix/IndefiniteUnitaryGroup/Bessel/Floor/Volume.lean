@@ -15,52 +15,72 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar
 import TauCeti.MeasureTheory.Measure.Haar.DistribChar.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volume of the floors and of their hyperbolic bases
 
-On `A^{SplitIndex ϱ μ}`, the span `V_l` of the basis vectors of floor at least `l` carries the
-measure `TauCeti.floorVolume A ϱ μ l`, the image of the volume of its coordinates under
-extension by zero. When `volume` is a Haar measure of `A`, it is a Haar measure of `V_l`. Here
-the whole middle block has floor `ϱ` (`TauCeti.splitFloor`), so `V_l` is zero for `ϱ < l`.
+On $`A^{\operatorname{SplitIndex}(\varrho, \mu)}`, the span $`V_l` of the basis vectors of floor at
+least $`l` carries the measure $`\operatorname{floorVolume}(A, \varrho, \mu, l)`, the image of the
+volume of its coordinates under extension by zero. When
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is a Haar measure of $`A`, it is a Haar
+measure of $`V_l`. Here the whole middle block has floor $`\varrho` ({name}`TauCeti.splitFloor`), so
+$`V_l` is zero for $`\varrho < l`.
 
-Over a place (`TauCeti.HermitianPlace`), when `det T` is a unit of modulus
-`1`, the matrix of a hyperbolic basis `F` for `T` (`TauCeti.HyperbolicBasis`) preserves volume,
-and so `F.floorBasis ϱ b` carries the volume of its coordinates to `floorVolume A ϱ μ b`.
+Over a place ({name}`TauCeti.HermitianPlace`), when $`\det T` is a unit of modulus $`1`, the matrix
+of a hyperbolic basis $`F` for $`T` ({name}`TauCeti.HyperbolicBasis`) preserves volume, and so
+{name}`TauCeti.HyperbolicBasis.floorBasis` of $`F` at ϱ and $`b` carries the volume of its
+coordinates to $`\operatorname{floorVolume}(A, \varrho, \mu, b)`.
 
 ## Main definitions
 
-* `TauCeti.floorVolume`: the volume of the span `V_l` of the basis vectors of floor at
-  least `l`, as a measure on `A^{SplitIndex ϱ μ}`.
+* {forward}`TauCeti.floorVolume`: the volume of the span $`V_l` of the basis vectors of floor at
+  least $`l`, as a measure on $`A^{\operatorname{SplitIndex}(\varrho, \mu)}`.
 
 ## Main results
 
-* `TauCeti.map_extend_zero_eq_floorVolume`: extension by zero along an enumeration of
-  the basis indices of `V_l` carries the volume to `floorVolume`.
-* `TauCeti.floorVolume_zero`, `TauCeti.floorVolume_of_lt`, `TauCeti.ae_floorVolume`: the cases
-  `l = 0` and `ϱ < l`, and that `floorVolume` is carried by `V_l`.
-* `TauCeti.HyperbolicBasis.measurePreserving_mulVec`: `F` preserves the volume.
-* `TauCeti.HermitianPlace.map_mulVec_floorVolume`: a matrix that maps `V_l` to itself preserves its
-  volume, if its block on `V_l` has determinant of modulus `1`.
-* `TauCeti.HyperbolicBasis.map_floorBasis_volume`: `F.floorBasis ϱ b` carries the volume to the
-  volume of `V_b`.
+* {forward}`TauCeti.map_extend_zero_eq_floorVolume`: extension by zero along an enumeration of the
+  basis indices of $`V_l` carries the volume to
+  {forward (full := TauCeti.floorVolume)}`floorVolume`.
+* {forward}`TauCeti.floorVolume_zero`, {forward}`TauCeti.floorVolume_of_lt`,
+  {forward}`TauCeti.ae_floorVolume`: the cases $`l = 0` and $`\varrho < l`, and that
+  {forward (full := TauCeti.floorVolume)}`floorVolume` is carried by $`V_l`.
+* {forward}`TauCeti.HyperbolicBasis.measurePreserving_mulVec`: $`F` preserves the volume.
+* {forward}`TauCeti.HermitianPlace.map_mulVec_floorVolume`: a matrix that maps $`V_l` to itself
+  preserves its volume, if its block on $`V_l` has determinant of modulus $`1`.
+* {forward}`TauCeti.HyperbolicBasis.map_floorBasis_volume`:
+  {name}`TauCeti.HyperbolicBasis.floorBasis` of $`F` at ϱ and $`b` carries the volume to the volume
+  of $`V_b`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean`, declarations
-`New.Floors.FloorGroups.floorVolume`, `New.Floors.measurePreserving_inclMatrix`,
-`New.Floors.map_inclMatrix_eq_floorVolume`,
-`New.Floors.HyperbolicBasis.measurePreserving_mulVec` and
-`New.Floors.HyperbolicBasis.map_floorBasis_volume`. grh-lean's `inclMatrix A f` is
-`(1 : Matrix _ _ A).submatrix id f`, here `Function.extend f · 0`, and the
-field `modulus_det` of grh-lean's hyperbolic bases is replaced by hypotheses on
-`det T` phrased with `MeasureTheory.distribHaarChar`.
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures], declarations
+[New.Floors.FloorGroups.floorVolume][FloorMeasures-511],
+[New.Floors.measurePreserving\_inclMatrix][FloorMeasures-541],
+[New.Floors.map\_inclMatrix\_eq\_floorVolume][FloorMeasures-558],
+[New.Floors.HyperbolicBasis.measurePreserving\_mulVec][FloorMeasures-638] and
+[New.Floors.HyperbolicBasis.map\_floorBasis\_volume][FloorMeasures-660]. grh-lean's
+$`\operatorname{inclMatrix}(A, f)` is $`\operatorname{submatrix}(1, \operatorname{id}, f)`, here
+{name}`Function.extend` along $`f` with default $`0`, and the field
+[modulus\_det][FloorMeasures-530] of grh-lean's hyperbolic bases is replaced by hypotheses on
+$`\det T` phrased with {name}`MeasureTheory.distribHaarChar`.
 
-`TauCeti.HermitianPlace.map_mulVec_floorVolume` follows the steps about the Haar measure of `V_l`
-in `grh/src/New/Spanning/Frames/Levels.lean`, declaration
-`New.Floors.PlaceData.measurePreserving_mulVec_orbitPoint`, stated here for matrices.
+{forward}`TauCeti.HermitianPlace.map_mulVec_floorVolume` follows the steps about the Haar measure of
+$`V_l` in [grh/src/New/Spanning/Frames/Levels.lean][Levels], declaration
+New.Floors.PlaceData.measurePreserving_mulVec_orbitPoint, stated here for matrices.
+
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
+[FloorMeasures-511]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L511
+[FloorMeasures-530]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L530
+[FloorMeasures-541]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L541
+[FloorMeasures-558]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L558
+[FloorMeasures-638]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L638
+[FloorMeasures-660]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L660
+[Levels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Levels.lean
 -/
 
 public section
@@ -69,27 +89,27 @@ open MeasureTheory Matrix Function
 
 namespace TauCeti
 
-/-! ### The volume of `V_l` -/
+/-! ### The volume of $`V_l` -/
 
 section FloorVolume
 
 variable {A : Type*} [Zero A] [MeasureSpace A] {ϱ : ℕ} {μ : Type*} [Fintype μ]
 
 variable (A ϱ μ) in
-/-- The volume of the span `V_l` of the basis vectors of floor at least `l`, as a measure on all
-vectors: the image of the product volume on these coordinates under extension by zero. When
-`volume` is a Haar measure of `A`, this is a Haar measure of `V_l`. The floors are those of
-`TauCeti.splitFloor`, so `V_l` is zero for `ϱ < l`. -/
+/-- The volume of the span $`V_l` of the basis vectors of floor at least {lean}`l`, as a measure on
+all vectors: the image of the product volume on these coordinates under extension by zero. When
+{name}`volume` is a Haar measure of {lean}`A`, this is a Haar measure of $`V_l`. The floors are
+those of {name}`TauCeti.splitFloor`, so $`V_l` is zero for $`\varrho < l`. -/
 noncomputable def floorVolume (l : ℕ) : Measure (SplitIndex ϱ μ → A) :=
   volume.map fun v : {i : SplitIndex ϱ μ // l ≤ splitFloor i} → A ↦ extend Subtype.val v 0
 
-/-- The measure `floorVolume A ϱ μ l` as an image measure. -/
+/-- The measure {lean}`floorVolume A ϱ μ l` as an image measure. -/
 theorem floorVolume_def (l : ℕ) : floorVolume A ϱ μ l =
     volume.map fun v : {i : SplitIndex ϱ μ // l ≤ splitFloor i} → A ↦ extend Subtype.val v 0 :=
   (rfl)
 
-/-- If `f` enumerates the basis indices of `V_l` without repetition, then extension by zero along
-`f` carries the volume to the volume of `V_l`. -/
+/-- If {lean}`f` enumerates the basis indices of $`V_l` without repetition, then extension by zero
+along {lean}`f` carries the volume to the volume of $`V_l`. -/
 theorem map_extend_zero_eq_floorVolume {n : Type*} [Fintype n] {l : ℕ}
     (f : n → SplitIndex ϱ μ) (hf : Injective f)
     (hf_range : ∀ i, i ∈ Set.range f ↔ l ≤ splitFloor i) :
@@ -112,15 +132,15 @@ theorem map_extend_zero_eq_floorVolume {n : Type*} [Fintype n] {l : ℕ}
   rw [h_eq, floorVolume, ← Measure.map_map (TauCeti.MeasureTheory.measurable_extend _ _)
     h_comp.measurable, h_comp.map_eq]
 
-/-- The volume of `V_0` is the volume of the whole space, since every basis vector has floor at
-least `0`. -/
+/-- The volume of $`V_0` is the volume of the whole space, since every basis vector has floor at
+least $`0`. -/
 @[simp]
 theorem floorVolume_zero : floorVolume A ϱ μ 0 = volume := by
   rw [← map_extend_zero_eq_floorVolume id injective_id (by simp)]
   simp [← Function.id_def]
 
-/-- For `ϱ < l` the volume of `V_l` is the unit mass at `0`, since no basis vector has floor
-above `ϱ`. -/
+/-- For $`\varrho < l` the volume of $`V_l` is the unit mass at $`0`, since no basis vector has
+floor above {lean}`ϱ`. -/
 theorem floorVolume_of_lt {l : ℕ} (h : ϱ < l) : floorVolume A ϱ μ l = .dirac 0 := by
   have hl (i : SplitIndex ϱ μ) : ¬ l ≤ splitFloor i := by
     rcases i with a | i | a <;> simp <;> omega
@@ -131,7 +151,8 @@ theorem floorVolume_of_lt {l : ℕ} (h : ϱ < l) : floorVolume A ϱ μ l = .dira
   ext i
   exact extend_apply' _ _ _ (by simp)
 
-/-- `floorVolume A ϱ μ l` is carried by `V_l`: the coordinates of floor below `l` vanish. -/
+/-- {lean}`floorVolume A ϱ μ l` is carried by $`V_l`: the coordinates of floor below {lean}`l`
+vanish. -/
 theorem ae_floorVolume [MeasurableSingletonClass A] (l : ℕ) :
     ∀ᵐ y ∂floorVolume A ϱ μ l, ∀ i, splitFloor i < l → y i = 0 := by
   rw [floorVolume, ae_map_iff (TauCeti.MeasureTheory.measurable_extend _ _).aemeasurable]
@@ -151,8 +172,9 @@ variable [TopologicalSpace A] [IsTopologicalRing A] [LocallyCompactSpace A] [Mea
   [SecondCountableTopology A] [BorelSpace A] [ContinuousStar A]
   {u : Aˣ}
 
-/-- Multiplication by the matrix of a hyperbolic basis `F` for `T` preserves the volume of
-coordinate vectors, when `det T` is a unit `u` of modulus `distribHaarChar A u = 1`. -/
+/-- Multiplication by the matrix of a hyperbolic basis {lean}`F` for {lean}`T` preserves the volume
+of coordinate vectors, when {lean}`det T` is a unit {lean}`u` of modulus
+{lean}`distribHaarChar A u = 1`. -/
 theorem measurePreserving_mulVec (P : HermitianPlace A) (hu : T.det = u)
     (h_mod : distribHaarChar A u = 1) :
     MeasurePreserving (F.basisMatrix *ᵥ ·) := by
@@ -186,8 +208,8 @@ theorem measurePreserving_mulVec (P : HermitianPlace A) (hu : T.det = u)
   exact MeasurePreserving.comp ⟨by fun_prop, h_vol⟩
     (measurePreserving_pi_comp_equiv (fun _ ↦ volume) e)
 
-/-- If `b ≤ ϱ` and `det T` is a unit of modulus `1`, the matrix `F.floorBasis ϱ b`
-carries the volume of its coordinates to the volume of `V_b`. -/
+/-- If $`b \le \varrho` and {lean}`det T` is a unit of modulus $`1`, the matrix
+{lean}`F.floorBasis ϱ b` carries the volume of its coordinates to the volume of $`V_b`. -/
 theorem map_floorBasis_volume (P : HermitianPlace A) (hb : b ≤ ϱ) (hu : T.det = u)
     (h_mod : distribHaarChar A u = 1) :
     volume.map (F.floorBasis ϱ b *ᵥ ·) = floorVolume A ϱ μ b := by
@@ -220,9 +242,9 @@ variable {A : Type*} [CommRing A] [StarRing A] [TopologicalSpace A] [IsTopologic
   [BorelSpace A] (P : HermitianPlace A) {μ : Type*} [Fintype μ] [DecidableEq μ] {ϱ : ℕ}
 
 include P in
-/-- Let the matrix `M` map the span `V_l` of the basis vectors of floor at least `l` to itself. If
-the block of `M` on `V_l` has determinant a unit of modulus `1`, then `M` preserves the Haar measure
-of `V_l`. -/
+/-- Let the matrix {lean}`M` map the span $`V_l` of the basis vectors of floor at least {lean}`l` to
+itself. If the block of {lean}`M` on $`V_l` has determinant a unit of modulus $`1`, then {lean}`M`
+preserves the Haar measure of $`V_l`. -/
 theorem map_mulVec_floorVolume {M : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) A}
     {l : ℕ} (hM : ∀ i j, ¬ l ≤ splitFloor i → l ≤ splitFloor j → M i j = 0) {u : Aˣ}
     (hu : (M.toBlock (l ≤ splitFloor ·) (l ≤ splitFloor ·)).det = u)

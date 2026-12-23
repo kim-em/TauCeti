@@ -13,34 +13,46 @@ public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Frame.Transport
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measurable Gram section on the open cell
 
-Let `J = TauCeti.splitGram r (TauCeti.middleGram 1)`, `E = (e₀, …, e_{r-1}, z)` the standard
-frame and `Φ = TauCeti.besselGramFrame k`. On the open cell, `X = (Φ(Zᴴ) | E)` and `Y = (E | Φ(Z))`
-have the same nonsingular Gram matrix and `Y = X M`, so `Matrix.frameTransport J X Y` is an
-isometry of `J` carrying `X` to `Y`. It sends `E` to `Φ(Z)`, so its frame Gram matrix is `Z`.
-Extended by the identity off the open cell, it is a measurable section of the frame Gram map.
+Let $`J =` {forward_lean}`TauCeti.splitGram r (TauCeti.middleGram 1)`,
+$`E = (e_0, \ldots, e_{r-1}, z)` the standard frame and $`\Phi =`
+{forward_lean}`TauCeti.besselGramFrame k`. On the open cell, $`X = (\Phi(Z^H) | E)` and
+$`Y = (E | \Phi(Z))` have the same nonsingular Gram matrix and $`Y = X M`, so
+{name}`Matrix.frameTransport` applied to $`J`, $`X` and $`Y` is an isometry of $`J` carrying $`X` to
+$`Y`. It sends $`E` to $`\Phi(Z)`, so its frame Gram matrix is $`Z`. Extended by the identity off
+the open cell, it is a measurable section of the frame Gram map.
 
 ## Main definitions and results
 
-* `TauCeti.besselGramSectionMatrix k Z`, the explicit matrix, and `TauCeti.besselGramSection k Z`,
-  the section in the unitary group of `J`.
-* `TauCeti.conjTranspose_besselGramSectionMatrix_mul_mul`: on the open cell it is an isometry.
-* `TauCeti.besselGramSectionMatrix_mul_besselGramFrame_conjTranspose`: it sends
-  `TauCeti.besselGramFrame k Zᴴ` to `E`.
-* `TauCeti.besselGramSectionMatrix_mul_frame`: it sends `E` to `TauCeti.besselGramFrame k Z`.
-* `TauCeti.frameGram_besselGramSectionMatrix`, `TauCeti.frameGram_besselGramSection`: the frame
-  Gram matrix of the section at `Z` is `Z`.
-* `TauCeti.measurable_besselGramSection`: the section is measurable.
+* {forward}`TauCeti.besselGramSectionMatrix` at $`k` and $`Z`, the explicit matrix, and
+  $`\operatorname{besselGramSection}(k, Z)`, the section in the unitary group of $`J`.
+* {forward}`TauCeti.conjTranspose_besselGramSectionMatrix_mul_mul`: on the open cell it is an
+  isometry.
+* {forward}`TauCeti.besselGramSectionMatrix_mul_besselGramFrame_conjTranspose`: it sends
+  $`\operatorname{besselGramFrame}(k, Z^H)` to $`E`.
+* {forward}`TauCeti.besselGramSectionMatrix_mul_frame`: it sends $`E` to
+  $`\operatorname{besselGramFrame}(k, Z)`.
+* {forward}`TauCeti.frameGram_besselGramSectionMatrix`,
+  {forward}`TauCeti.frameGram_besselGramSection`: the frame Gram matrix of the section at $`Z` is
+  $`Z`.
+* {forward}`TauCeti.measurable_besselGramSection`: the section is measurable.
 
 ## References
 
-Adapted from `grh/src/New/Spanning/Bessel/GramSection.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): `New.RealPlace.sectionMatrix`, `sectionMatrix_isometry`,
-`gramSection`, `measurable_gramSection`, `coe_gramSection` and `realFrameGram_gramSection`.
+Adapted from [grh/src/New/Spanning/Bessel/GramSection.lean][GramSection] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC): the source's section matrix, its isometry lemma, the source's Gram section,
+its measurability lemma, its coercion lemma and its frame Gram lemma.
+
+[GramSection]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/GramSection.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,13 +103,14 @@ private theorem besselGramFrame_eq (k : κ) (hZ : IsUnit Z) :
 
 variable [Fintype κ]
 
-/-- The matrix of the Gram section at `Z`: `Matrix.frameTransport J X Y` with `X = (Φ(Zᴴ) | E)` and
-`Y = (E | Φ(Z))`, where `E` is the standard frame and `Φ = TauCeti.besselGramFrame k`. -/
+/-- The matrix of the Gram section at {lean}`Z`: {name}`Matrix.frameTransport` applied to $`J`, $`X`
+and $`Y` with $`X = (\Phi(Z^H) | E)` and $`Y = (E | \Phi(Z))`, where $`E` is the standard frame and
+$`\Phi =` {forward_lean}`TauCeti.besselGramFrame k`. -/
 noncomputable def besselGramSectionMatrix (k : κ) (Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ) :
     Matrix (BesselIndex r κ) (BesselIndex r κ) ℂ :=
   frameTransport J (fromCols (besselGramFrame k Zᴴ) E) (fromCols E (besselGramFrame k Z))
 
-/-- The defining equation of `TauCeti.besselGramSectionMatrix`. -/
+/-- The defining equation of {name}`TauCeti.besselGramSectionMatrix`. -/
 theorem besselGramSectionMatrix_def (k : κ) (Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ) :
     besselGramSectionMatrix k Z =
       frameTransport J (fromCols (besselGramFrame k Zᴴ) E) (fromCols E (besselGramFrame k Z)) :=
@@ -126,22 +139,23 @@ theorem conjTranspose_besselGramSectionMatrix_mul_mul (k : κ) (hZ : Z ∈ besse
       besselGramFrame_selfGram k hHu hHc.le, besselGramFrame_crossGram_right,
       conjTranspose_conjTranspose]
 
-/-- On the open cell, the Gram section matrix sends `TauCeti.besselGramFrame k Zᴴ` to `E`. -/
+/-- On the open cell, the Gram section matrix sends {lean}`TauCeti.besselGramFrame k Zᴴ` to $`E`. -/
 theorem besselGramSectionMatrix_mul_besselGramFrame_conjTranspose (k : κ)
     (hZ : Z ∈ besselOpenCell ℂ r) :
     besselGramSectionMatrix k Z * besselGramFrame k Zᴴ = E :=
   ((fromCols_ext_iff _ _ _ _).1 ((Matrix.mul_fromCols _ _ _).symm.trans
     (frameTransport_mul (isUnit_det_gram k hZ)))).1
 
-/-- On the open cell, the Gram section matrix sends `E` to `TauCeti.besselGramFrame k Z`. -/
+/-- On the open cell, the Gram section matrix sends $`E` to {lean}`TauCeti.besselGramFrame k Z`. -/
 theorem besselGramSectionMatrix_mul_frame (k : κ) (hZ : Z ∈ besselOpenCell ℂ r) :
     besselGramSectionMatrix k Z * E = besselGramFrame k Z :=
   ((fromCols_ext_iff _ _ _ _).1 ((Matrix.mul_fromCols _ _ _).symm.trans
     (frameTransport_mul (isUnit_det_gram k hZ)))).2
 
 open scoped Classical in
-/-- The Gram section `Z ↦ γ_Z`: on the open cell, the element of the unitary group of the split form
-with matrix `TauCeti.besselGramSectionMatrix k Z`; off the open cell, the identity. -/
+/-- The Gram section $`Z \mapsto \gamma_Z`: on the open cell, the element of the unitary group of
+the split form with matrix {lean}`TauCeti.besselGramSectionMatrix k Z`; off the open cell, the
+identity. -/
 noncomputable def besselGramSection (k : κ) (Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ) :
     unitaryGroupOf J :=
   if hZ : Z ∈ besselOpenCell ℂ r then
@@ -149,7 +163,8 @@ noncomputable def besselGramSection (k : κ) (Z : Matrix (Fin (r + 1)) (Fin (r +
       (conjTranspose_besselGramSectionMatrix_mul_mul k hZ)
   else 1
 
-/-- On the open cell, the matrix of the Gram section is `TauCeti.besselGramSectionMatrix k Z`. -/
+/-- On the open cell, the matrix of the Gram section is {lean}`TauCeti.besselGramSectionMatrix k Z`.
+-/
 @[simp] theorem coe_besselGramSection (k : κ) (hZ : Z ∈ besselOpenCell ℂ r) :
     ((besselGramSection k Z).val : Matrix _ _ ℂ) = besselGramSectionMatrix k Z := by
   simp [besselGramSection, hZ]
@@ -158,13 +173,13 @@ noncomputable def besselGramSection (k : κ) (Z : Matrix (Fin (r + 1)) (Fin (r +
 @[simp] theorem besselGramSection_of_notMem (k : κ) (hZ : Z ∉ besselOpenCell ℂ r) :
     besselGramSection k Z = 1 := by simp [besselGramSection, hZ]
 
-/-- On the open cell, the frame Gram matrix of the Gram section matrix at `Z` is `Z`. -/
+/-- On the open cell, the frame Gram matrix of the Gram section matrix at {lean}`Z` is {lean}`Z`. -/
 @[simp] theorem frameGram_besselGramSectionMatrix (k : κ) (hZ : Z ∈ besselOpenCell ℂ r) :
     frameGram T (besselGramSectionMatrix k Z) = Z := by
   rw [← frameColumns_gram, besselGramSectionMatrix_mul_frame k hZ, besselGramFrame_crossGram_left]
 
-/-- **The Gram section is a section of the frame Gram map on the open cell**: the frame Gram
-matrix of `γ_Z` is `Z`. -/
+/-- *The Gram section is a section of the frame Gram map on the open cell*: the frame Gram
+matrix of $`\gamma_Z` is {lean}`Z`. -/
 theorem frameGram_besselGramSection (k : κ) (hZ : Z ∈ besselOpenCell ℂ r) :
     frameGram T ((besselGramSection k Z).val : Matrix _ _ ℂ) = Z := by
   simp [hZ]
@@ -188,7 +203,7 @@ private theorem continuousOn_besselGramSectionMatrix (k : κ) :
   simp only [frameTransport_def]
   fun_prop (disch := exact (isUnit_det_gram k hZ).ne_zero)
 
-/-- **The Gram section is measurable**, for any Borel σ-algebra on the unitary group of the split
+/-- *The Gram section is measurable*, for any Borel σ-algebra on the unitary group of the split
 form. -/
 theorem measurable_besselGramSection [MeasurableSpace (unitaryGroupOf J)]
     [BorelSpace (unitaryGroupOf J)] (k : κ) : Measurable (besselGramSection (r := r) k) := by

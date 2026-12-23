@@ -13,38 +13,53 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Group.Prod
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.Topology.Algebra.Module.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dual-vector fiber measure bound at `ℂ`
+# Dual-vector fiber measure bound at $`\mathbb{C}`
 
-Let `T` be a Hermitian matrix on a finite index set `μ` over `ℂ`, and let
-`G_T = Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)` be the unitary group of the split Hermitian
-form `h(v, w) = star v ⬝ᵥ splitGram ϱ T *ᵥ w` on `TauCeti.SplitIndex ϱ μ`. For a floor `a : Fin ϱ`,
-this file proves the dual-vector fiber bound at `ℂ` (`TauCeti.isLeFiberMeasure_dualVector`): half
-the pushforward of `TauCeti.floorHeisenbergMeasure hT a` under `u ↦ u e*_a` is at most the fiber
-measure of `y ↦ ((h(e_i, y))_{floor(i) < a ∨ i = e_a}, Re h(y, y))` over its value at `e*_a`.
+Let $`T` be a Hermitian matrix on a finite index set $`\mu` over $`\mathbb{C}`, and let $`G_T` =
+{forward_lean}`Matrix.unitaryGroupOf (TauCeti.splitGram ϱ T)` be the unitary group of the split
+Hermitian form $`h(v, w)` = {forward_lean}`star v ⬝ᵥ TauCeti.splitGram ϱ T *ᵥ w` on
+{forward_lean}`TauCeti.SplitIndex ϱ μ`. For a floor {forward_lean}`(a : Fin ϱ)`, this file proves
+the dual-vector fiber bound at $`\mathbb{C}` ({forward}`TauCeti.isLeFiberMeasure_dualVector`): half
+the pushforward of {name}`TauCeti.floorHeisenbergMeasure` applied to hT and $`a` under
+$`u \mapsto u e^*_a` is at most the fiber measure of
+$`y \mapsto ((h(e_i, y))_{\operatorname{floor}(i) < a \lor i = e_a}, \operatorname{Re} h(y, y))`
+over its value at $`e^*_a`.
 
-The proof factors into two steps via `TauCeti.dualPoint a (c, v) = e*_a + v + c e_a`:
-`TauCeti.isLeFiberMeasure_dualPoint` (linear pairings) composed with
-`TauCeti.isLeFiberMeasure_floorHeisenbergMeasure` (real part of `h(y, y)` on
-`volume.map (dualPoint a)`).
+The proof factors into two steps via {name}`TauCeti.dualPoint`,
+$`\operatorname{dualPoint}(a)(c, v) = e^*_a + v + c e_a`:
+{forward}`TauCeti.isLeFiberMeasure_dualPoint` (linear pairings) composed with
+{forward}`TauCeti.isLeFiberMeasure_floorHeisenbergMeasure` (real part of $`h(y, y)` on the
+pushforward of {name}`MeasureTheory.volume` under {name}`TauCeti.dualPoint` $`a` (via map)).
 
 ## Main results
 
-* `TauCeti.continuous_dualPoint`: continuity of `TauCeti.dualPoint a` over any topological
-  semiring `R`.
-* `TauCeti.re_star_dualPoint_dotProduct_splitGram_mulVec`: real part `2 Re c + Re h(v, v)` of the
-  split-form pairing of `e*_a + v + c e_a` with itself over `ℂ`.
-* `TauCeti.isLeFiberMeasure_dualPoint`, `TauCeti.isLeFiberMeasure_floorHeisenbergMeasure`,
-  `TauCeti.isLeFiberMeasure_dualVector`: the linear, quadratic, and combined fiber bounds at `ℂ`.
+* {forward}`TauCeti.continuous_dualPoint`: continuity of {name}`TauCeti.dualPoint` $`a` over any
+  topological semiring $`R`.
+* {forward}`TauCeti.re_star_dualPoint_dotProduct_splitGram_mulVec`: real part
+  $`2 \operatorname{Re} c + \operatorname{Re} h(v, v)` of the split-form pairing of
+  $`e^*_a + v + c e_a` with itself over $`\mathbb{C}`.
+* {forward}`TauCeti.isLeFiberMeasure_dualPoint`,
+  {forward}`TauCeti.isLeFiberMeasure_floorHeisenbergMeasure`,
+  {forward}`TauCeti.isLeFiberMeasure_dualVector`: the linear, quadratic, and combined fiber bounds
+  at $`\mathbb{C}`.
 
 ## Provenance
 
-Adapted from `lsernau/grh-lean` at commit `72fead102f663d5c7a407964a13dc0cf9d977207`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean` (`New.Floors.leFibreMeasure_dualVector`),
-generalized from `T = diag(1_κ, -1)` to an arbitrary Hermitian middle block `T` on
-`SplitIndex ϱ μ`.
+Adapted from [lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean][FloorFibre]
+(the source's dual-vector fibre-measure lemma in namespace New.Floors), generalized from
+$`T = \operatorname{diag}(1_{\kappa}, -1)` to an arbitrary Hermitian middle block $`T` on
+{forward_lean (ns := TauCeti)}`SplitIndex ϱ μ`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FloorFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorFibre.lean
 -/
 
 public section
@@ -66,7 +81,7 @@ private lemma not_floor_lt_and_ne_iff_succ_le {ϱ : ℕ} {μ : Type*} (a : Fin �
       ne_eq, reduceCtorEq, not_false_eq_true, and_true]
     omega
 
-/-- `TauCeti.dualPoint a` is continuous over any topological semiring. -/
+/-- {name}`TauCeti.dualPoint` $`a` is continuous over any topological semiring. -/
 @[fun_prop]
 theorem continuous_dualPoint {R : Type*} [Semiring R] [TopologicalSpace R] {ϱ : ℕ} {μ : Type*}
     [DecidableEq μ] (a : Fin ϱ) : Continuous (dualPoint (R := R) (ϱ := ϱ) (μ := μ) a) := by
@@ -86,8 +101,8 @@ theorem continuous_dualPoint {R : Type*} [Semiring R] [TopologicalSpace R] {ϱ :
 
 variable {ϱ : ℕ} {μ : Type*} [Fintype μ] [DecidableEq μ] {T : Matrix μ μ ℂ}
 
-/-- The real part of the split-form pairing of `e*_a + v + c e_a` with itself is
-`2 Re c + Re h(v, v)`. -/
+/-- The real part of the split-form pairing of $`e^*_a + v + c e_a` with itself is
+$`2 \operatorname{Re} c + \operatorname{Re} h(v, v)`. -/
 theorem re_star_dualPoint_dotProduct_splitGram_mulVec (a : Fin ϱ)
     (c : ℂ) (v : {i : SplitIndex ϱ μ // a + 1 ≤ splitFloor i} → ℂ) :
     (star (dualPoint a (c, v)) ⬝ᵥ splitGram ϱ T *ᵥ dualPoint a (c, v)).re =
@@ -211,9 +226,10 @@ private lemma dualCoordEquiv_symm_base (a : Fin ϱ) :
     · have hhi : a + 1 ≤ splitFloor i := (not_floor_lt_and_ne_iff_succ_le a i).1 ⟨hp, hq⟩
       rw [dualCoordEquiv_symm_apply_of_upper a _ _ hhi, dualPoint_of_le a _ hhi]
 
-/-- For the linear map recording the pairings `(h(e_i, y))` on floors `< a` and at `e_a`,
-the image of `dc dv` under `dualPoint a (c, v) = e*_a + v + c e_a` is at most the fiber measure
-over the value at `e*_a`. -/
+/-- For the linear map recording the pairings $`(h(e_i, y))` on floors $`< a` and at $`e_a`, the
+image of $`dc\, dv` under {name}`dualPoint`,
+$`\operatorname{dualPoint}(a)(c, v) = e^*_a + v + c e_a` is at most the fiber measure over the value
+at $`e^*_a`. -/
 theorem isLeFiberMeasure_dualPoint (a : Fin ϱ) :
     IsLeFiberMeasure (volume : Measure (SplitIndex ϱ μ → ℂ)) volume
       (fun (y : SplitIndex ϱ μ → ℂ)
@@ -281,8 +297,9 @@ private lemma measurePreserving_dualPoint_shift (a : Fin ϱ)
     exact Measure.measurePreserving_swap.comp (h_shift.comp h_param)
   exact ((continuous_dualPoint a).measurable.measurePreserving volume).comp h_mp
 
-/-- On the image of `dc dv` under `dualPoint a`, half the pushforward of `floorHeisenbergMeasure`
-under `u ↦ u e*_a` is at most the fiber measure of `y ↦ Re h(y, y)` over `0`. -/
+/-- On the image of $`dc\, dv` under $`\operatorname{dualPoint}(a)`, half the pushforward of
+{name}`floorHeisenbergMeasure` under $`u \mapsto u e^*_a` is at most the fiber measure of
+$`y \mapsto \operatorname{Re} h(y, y)` over $`0`. -/
 theorem isLeFiberMeasure_floorHeisenbergMeasure (hT : T.IsHermitian) (a : Fin ϱ) :
     IsLeFiberMeasure (volume.map (dualPoint (ϱ := ϱ) (μ := μ) a)) volume
       (fun y : SplitIndex ϱ μ → ℂ ↦ (star y ⬝ᵥ splitGram ϱ T *ᵥ y).re) 0
@@ -323,10 +340,10 @@ theorem isLeFiberMeasure_floorHeisenbergMeasure (hT : T.IsHermitian) (a : Fin ϱ
     (Measure.finiteAt_nhds volume _) (fun t ↦ .of_forall fun p ↦ h_norm t p)
     (.of_forall fun p ↦ (hψ.comp (continuous_id.prodMk continuous_const)).continuousAt)
 
-/-- **Dual-vector fiber bound at `ℂ`.** For a floor `a : Fin ϱ`, half the pushforward of
-`TauCeti.floorHeisenbergMeasure` under `u ↦ u e*_a` is at most the fiber measure of the map
-recording the pairings `h(e_i, y)` with basis vectors of floor `< a` and with `e_a`, together with
-`Re h(y, y)`, over its value at `e*_a`. -/
+/-- *Dual-vector fiber bound at $`\mathbb{C}`.* For a floor {lean}`a : Fin ϱ`, half the pushforward
+of {name}`TauCeti.floorHeisenbergMeasure` under $`u \mapsto u e^*_a` is at most the fiber measure of
+the map recording the pairings $`h(e_i, y)` with basis vectors of floor $`< a` and with $`e_a`,
+together with $`\operatorname{Re} h(y, y)`, over its value at $`e^*_a`. -/
 theorem isLeFiberMeasure_dualVector (hT : T.IsHermitian) (a : Fin ϱ) :
     IsLeFiberMeasure (volume : Measure (SplitIndex ϱ μ → ℂ)) volume
       (fun y : SplitIndex ϱ μ → ℂ ↦

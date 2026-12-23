@@ -7,6 +7,8 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Quantitative budgets for deep-level period detection
 
@@ -17,10 +19,10 @@ The real estimate has to absorb both the mass of the reproducing-kernel majorant
 from the lower bounds for the local coefficient pairings. These comparisons are uniform in the
 number of infinite places.
 
-The estimates are adapted from `New.Exchange.HasDeepLevelSizes.pow_places_le_div`,
-`New.Exchange.integral_typeKernelMajorant_le`, and
-`New.Exchange.HasDeepLevelSizes.sq_le_pow_mul_firstMinimum` in
-[`New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean`][deep-level].
+The estimates are adapted from the source's lemma bounding a power of the number of places by a
+quotient (for deep level sizes), the source's lemma bounding the integral of the type kernel
+majorant, and the source's lemma bounding a square by a power times the first minimum (for deep
+level sizes) in the source's [file on deep-level vanishing for auxiliary forms][deep-level].
 
 [deep-level]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelVanishing.lean
 -/
@@ -31,9 +33,10 @@ open MeasureTheory
 
 namespace TauCeti
 
-/-- The scale `ρ` in deep-level period detection pays for the product of the local kernel masses,
-including the pairing loss `β ^ γ` and the translation cost `(2 * β) ^ (3 * A)` at each place.
-Here `n` is the rank, `f` the number of places and `A` the decay exponent. -/
+/-- The scale {lean}`ρ` in deep-level period detection pays for the product of the local kernel
+masses, including the pairing loss $`\beta^{\gamma}` and the translation cost
+$`(2 \cdot \beta)^{3 \cdot A}` at each place. Here {lean}`n` is the rank, {lean}`f` the number of
+places and {lean}`A` the decay exponent. -/
 theorem pow_mul_mul_pow_le_of_pow_le {n f A γ : ℕ} {β ρ : ℝ} (hβ : 2 ≤ β)
     (hn : 2 * n ^ 2 + 1 ≤ A) (hγ : γ ≤ A) (hρ : β ^ (20 * A * (f + 1)) ≤ ρ) :
     (8 * β ^ (2 * n ^ 2) * 2 ^ (2 * A)) ^ f * (16 * β) *
@@ -86,9 +89,9 @@ theorem integral_fintype_prod_le_of_integral_mem_Icc {ι : Type*} [Fintype ι] {
       rw [mul_right_comm]
       exact pow_mul_mul_pow_le_of_pow_le hβ hn hγ hρ
 
-/-- Outside the short-vector region, the level depth needed to separate nonidentity columns
-follows from `ρ ^ (3 * n + 2) ≤ depth`. The threshold uses a translation radius `ρ⁻²` and a
-positive cusp constant `C`; it is enough that `C ≤ ρ`. -/
+/-- Outside the short-vector region, the level depth needed to separate nonidentity columns follows
+from {lean}`ρ ^ (3 * n + 2) ≤ depth`. The threshold uses a translation radius $`\rho^{-2}` and a
+positive cusp constant {lean}`C`; it is enough that $`C \le \rho`. -/
 theorem sq_le_mul_of_pow_le_of_inv_pow_le {n : ℕ} {C ρ depth firstMin : ℝ}
     (hC : 0 < C) (hCρ : C ≤ ρ) (hdepth : ρ ^ (3 * n + 2) ≤ depth)
     (hmin : ((ρ ^ 2 * C)⁻¹) ^ n ≤ firstMin) : ρ ^ 2 ≤ depth * firstMin := by

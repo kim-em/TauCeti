@@ -13,11 +13,13 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
+set_option doc.verso true
+
 /-!
 # Weighted bounds in the Loewner order
 
-For a positive definite weight `W` and a Hermitian matrix `B`, the product of their
-Euclidean operator norms bounds `B` from above in the order scaled by `W⁻¹`.
+For a positive definite weight $`W` and a Hermitian matrix $`B`, the product of their
+Euclidean operator norms bounds $`B` from above in the order scaled by $`W^{-1}`.
 This transfers a spectral norm estimate to a bound on a weighted quadratic form.
 -/
 
@@ -29,8 +31,8 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- For positive definite `W` and Hermitian `B`, if `‖W‖ ‖B‖ ≤ c` in the Euclidean
-operator norm, then `B ≤ c W⁻¹` in the Loewner order. -/
+/-- For positive definite {lean}`W` and Hermitian {lean}`B`, if $`\|W\| \|B\| \le c` in the
+Euclidean operator norm, then $`B \le c W^{-1}` in the Loewner order. -/
 theorem PosDef.posSemidef_smul_inv_sub_of_norm_mul_le {W B : Matrix n n 𝕜}
     (hW : W.PosDef) (hB : B.IsHermitian) {c : ℝ} (hc : ‖W‖ * ‖B‖ ≤ c) :
     (c • W⁻¹ - B).PosSemidef := by

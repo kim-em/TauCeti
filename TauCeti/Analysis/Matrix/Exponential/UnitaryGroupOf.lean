@@ -50,8 +50,9 @@ $`\|\operatorname{logU}(g)\| \le -\log(1 - \|g - 1\|) \le 2 \|g - 1\|`.
   continuous.
 * {forward}`TauCeti.exists_expU_diagonal_eq_of_mem_blockTriangularGroup`: for
   $`J = \operatorname{diagonal}(w)` (with $`w i \ne 0`), an element of {name}`Matrix.unitaryGroupOf`
-  of $`J` that is upper triangular for an injective ranking equals {forward (full := TauCeti.expU)}`expU` of
-  $`Y` for a purely imaginary diagonal $`Y \in \mathfrak{u}(J)`.
+  of $`J` that is upper triangular for an injective ranking equals
+  {forward (full := TauCeti.expU)}`expU` of $`Y` for a purely imaginary diagonal
+  $`Y \in \mathfrak{u}(J)`.
 * {forward}`TauCeti.expU_add_smul`: $`t \mapsto \operatorname{expU}(t \cdot Y)` is a one-parameter
   subgroup.
 * {forward}`TauCeti.hasDerivAt_const_mul_expU_smul_const`: the derivative of the curve
@@ -68,13 +69,15 @@ $`\|\operatorname{logU}(g)\| \le -\log(1 - \|g - 1\|) \le 2 \|g - 1\|`.
 
 ## Provenance
 
-Adapted from [`New.expU`][Defs-79] ([`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`][Defs]) and
-[`New.DiscreteSeries.exp_logOneAdd`][MNI-232], [`New.DiscreteSeries.logOneAdd_mem_unitaryLie`][MNI-298],
-and [`New.DiscreteSeries.norm_logOneAdd_le`][MNI-340]
-([`src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean`][MNI]) of grh-lean
-({url}`https://github.com/lsernau/grh-lean`, commit [`72fead1`][grh-commit], Apache 2.0, Copyright
-2026 Anthropic, PBC), generalized from the sign-matrix group $`U(\operatorname{signMatrix}(\varepsilon))`
-to {name}`Matrix.unitaryGroupOf` of $`J` for an arbitrary Gram matrix $`J` and expressed via
+Adapted from [`New.expU`][Defs-79] ([src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean][Defs]) and
+[`New.DiscreteSeries.exp_logOneAdd`][MNI-232],
+[`New.DiscreteSeries.logOneAdd_mem_unitaryLie`][MNI-298], and
+[`New.DiscreteSeries.norm_logOneAdd_le`][MNI-340]
+([src/Lib/General/LinearAlgebra/MatricesNearIdentity.lean][MNI]) of grh-lean
+({url}`https://github.com/lsernau/grh-lean`, commit [72fead1][grh-commit], Apache 2.0, Copyright
+2026 Anthropic, PBC), generalized from the sign-matrix group
+$`U(\operatorname{signMatrix}(\varepsilon))` to {name}`Matrix.unitaryGroupOf` of $`J` for an
+arbitrary Gram matrix $`J` and expressed via
 Mathlib's {name}`NormedSpace.log`.
 
 [Defs-79]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean#L79
@@ -98,7 +101,8 @@ namespace TauCeti
 variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
 
 /-- The exponential of an element of $`\mathfrak{u}(J)`, as an element of the unitary group
-$`U(J)` = {lean}`Matrix.unitaryGroupOf J`: the unit {lean}`TauCeti.expUnit (X : Matrix n n ℂ)` of the matrix algebra. -/
+$`U(J)` = {lean}`Matrix.unitaryGroupOf J`: the unit {lean}`TauCeti.expUnit (X : Matrix n n ℂ)`
+of the matrix algebra. -/
 noncomputable def expU (X : unitaryLieAlgebraOf J) : Matrix.unitaryGroupOf J :=
   ⟨expUnit (X : Matrix n n ℂ), by
     have h : SemiconjBy J (X : Matrix n n ℂ) (-(X : Matrix n n ℂ)ᴴ) := by

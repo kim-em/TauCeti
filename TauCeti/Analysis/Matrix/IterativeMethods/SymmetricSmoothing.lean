@@ -11,19 +11,21 @@ import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.Algebra.Ring.Semiconj
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
+set_option doc.verso true
+
 /-!
 # Smoothing for symmetric iterations
 
-For a positive definite weight matrix `W` and a positive semidefinite system matrix `A`
-with `A ≤ Γ • W`, the smoother `I - W⁻¹ A` satisfies
-`‖A (I - W⁻¹ A) ^ ν‖ ≤ ‖W‖ max (η₀(ν), Γ |1 - Γ| ^ ν)` in the spectral norm.
-This allows the use of a nonscalar weight instead of the scalar damping of Richardson's
-iteration. The bound is valid even when `Γ ≥ 2`.
+For a positive definite weight matrix $`W` and a positive semidefinite system matrix $`A` with
+$`A \le \Gamma \cdot W`, the smoother $`I - W^{-1} A` satisfies
+$`\|A (I - W^{-1} A)^{\nu}\| \le \|W\| \max (\eta_0(\nu), \Gamma |1 - \Gamma|^{\nu})` in the
+spectral norm. This allows the use of a nonscalar weight instead of the scalar damping of
+Richardson's iteration. The bound is valid even when $`\Gamma \ge 2`.
 
 ## References
 
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed., Springer,
-  2016, Lemma 11.48, p. 307 (the source assumes `Γ < 2`).
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed., Springer,
+  2016, Lemma 11.48, p. 307 (the source assumes $`\Gamma < 2`).
 -/
 
 public section
@@ -31,9 +33,10 @@ public section
 open Matrix
 open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 
-/-- For positive definite `W`, the polynomial `A (I - W⁻¹ A)^ν` mapping the initial error
-to the residual after `ν` smoothing steps is the sandwich by `L = W^(1/2)` of `X (I - X)^ν`,
-where `X = L⁻¹ A L⁻¹`. The identity does not require `A` to be Hermitian. -/
+/-- For positive definite {lean}`W`, the polynomial $`A (I - W^{-1} A)^{\nu}` mapping the initial
+error to the residual after {lean}`ν` smoothing steps is the sandwich by $`L = W^{1/2}` of
+$`X (I - X)^{\nu}`, where $`X = L^{-1} A L^{-1}`. The identity does not require {lean}`A` to be
+Hermitian. -/
 theorem Matrix.PosDef.mul_smoother_pow_eq {n 𝕜 : Type*} [Fintype n] [DecidableEq n]
     [RCLike 𝕜] {W : Matrix n n 𝕜} (hW : W.PosDef) (A : Matrix n n 𝕜) (ν : ℕ) :
     A * (1 - W⁻¹ * A) ^ ν =
@@ -59,10 +62,11 @@ theorem Matrix.PosDef.mul_smoother_pow_eq {n 𝕜 : Type*} [Fintype n] [Decidabl
       rw [Matrix.mul_assoc (L * X), SemiconjBy.eq hpow]
       simp only [Matrix.mul_assoc]
 
-/-- **Smoothing for symmetric iterations** (Hackbusch, Lemma 11.48): if `W` is positive
-definite, `A` is positive semidefinite and `Γ • W - A` is positive semidefinite, then the
-spectral norm of the polynomial `A (I - W⁻¹ A)^ν` mapping the initial error to the residual
-after `ν` smoothing steps is bounded by `‖W‖ max (η₀(ν), Γ |1 - Γ| ^ ν)`. -/
+/-- *Smoothing for symmetric iterations* (Hackbusch, Lemma 11.48): if {lean}`W` is positive
+definite, {lean}`A` is positive semidefinite and $`\Gamma \cdot W - A` is positive semidefinite,
+then the spectral norm of the polynomial $`A (I - W^{-1} A)^{\nu}` mapping the initial error to the
+residual after {lean}`ν` smoothing steps is bounded by
+$`\|W\| \max (\eta_0(\nu), \Gamma |1 - \Gamma|^{\nu})`. -/
 theorem Matrix.PosDef.norm_mul_smoother_pow_le_of_loewner {n 𝕜 : Type*} [Fintype n]
     [DecidableEq n] [RCLike 𝕜] {A W : Matrix n n 𝕜} (hW : W.PosDef) (hA : A.PosSemidef)
     {Γ : ℝ} (hhi : (Γ • W - A).PosSemidef) (ν : ℕ) :

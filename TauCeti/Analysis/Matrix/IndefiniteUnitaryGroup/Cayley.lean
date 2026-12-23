@@ -15,88 +15,103 @@ import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.RingTheory.Complex
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cayley coordinates on a complex unitary group and their logarithmic Jacobian
 
-Let `A` be an invertible Hermitian complex matrix, for instance `J = diag(1, …, 1, -1, …, -1)`, and
-`U(A) = Matrix.unitaryGroupOf A` the group of matrices `g` with `gᴴ A g = A`. Its Lie algebra is
-`{X | Xᴴ A + A X = 0} = A⁻¹ 𝔲(n)`, where `𝔲(n)` is the real vector space of skew-Hermitian matrices,
-so that the skew-Hermitian matrices are real coordinates on the Lie algebra of every `U(A)`. The
-**Cayley chart** of `U(A)` is
+Let $`A` be an invertible Hermitian complex matrix, for instance
+$`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`, and $`U(A) =`
+{name}`Matrix.unitaryGroupOf` $`A` the group of matrices $`g` with $`g^{\mathrm{H}} A g = A`. Its
+Lie algebra is $`\{X \mid X^{\mathrm{H}} A + A X = 0\} = A^{-1} \mathfrak{u}(n)`, where
+$`\mathfrak{u}(n)` is the real vector space of skew-Hermitian matrices, so that the skew-Hermitian
+matrices are real coordinates on the Lie algebra of every $`U(A)`. The *Cayley chart* of $`U(A)` is
 
-`φ(S) = c(-A⁻¹ S / 2) = (1 + A⁻¹ S / 2) (1 - A⁻¹ S / 2)⁻¹`
+$`\varphi(S) = c(-A^{-1} S / 2) = (1 + A^{-1} S / 2) (1 - A^{-1} S / 2)^{-1}`
 
-on the skew-Hermitian `S` with `D(S) = 1 - A⁻¹ S / 2` invertible
-(`Matrix.unitaryGroupOf.cayleyChart`), where `c` is the Cayley transform
-`TauCeti.cayleyCoord 1`. It is a bijection onto the `g ∈ U(A)` with `1 + g` invertible
-(`Matrix.unitaryGroupOf.cayleyChartEquiv`), with inverse `g ↦ -2 A c(g)`. At `S = 0` it is `1`, with
-differential `T ↦ A⁻¹ T`: the identification of `𝔲(n)` with the Lie algebra of `U(A)`.
+on the skew-Hermitian $`S` with $`D(S) = 1 - A^{-1} S / 2` invertible
+({forward}`Matrix.unitaryGroupOf.cayleyChart`), where $`c` is the Cayley transform
+{name}`TauCeti.cayleyCoord` at $`1`. It is a bijection onto the $`g \in U(A)` with $`1 + g`
+invertible ({forward}`Matrix.unitaryGroupOf.cayleyChartEquiv`), with inverse $`g \mapsto -2 A c(g)`.
+At $`S = 0` it is $`1`, with differential $`T \mapsto A^{-1} T`: the identification of
+$`\mathfrak{u}(n)` with the Lie algebra of $`U(A)`.
 
-The differential of the chart at `S` is `T ↦ D⁻¹ A⁻¹ T D⁻¹`
-(`Matrix.unitaryGroupOf.hasFDerivAt_cayleyChart`). Its **logarithmic derivative**
-`T ↦ A φ(S)⁻¹ dφ_S(T) = φ(S)ᴴ A dφ_S(T)`, the left-invariant Maurer–Cartan form of `U(A)` pulled
-back by the chart and read in the coordinates `𝔲(n)`, is the congruence `T ↦ D⁻ᴴ T D⁻¹` of the
-skew-Hermitian matrices (`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`). Its
-real determinant is `|det D(S)|^(-2 n)`
-(`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`), equal to `1` at
-`S = 0`. This determinant is the Jacobian through which a left Haar measure of `U(A)` is
-written in Cayley coordinates against Lebesgue measure on `𝔲(n)`; no measure is constructed here.
+The differential of the chart at $`S` is $`T \mapsto D^{-1} A^{-1} T D^{-1}`
+({forward}`Matrix.unitaryGroupOf.hasFDerivAt_cayleyChart`). Its *logarithmic derivative*
+$`T \mapsto A \varphi(S)^{-1} d\varphi_S(T) = \varphi(S)^{\mathrm{H}} A \, d\varphi_S(T)`, the
+left-invariant Maurer–Cartan form of $`U(A)` pulled back by the chart and read in the coordinates
+$`\mathfrak{u}(n)`, is the congruence $`T \mapsto D^{-\mathrm{H}} T D^{-1}` of the skew-Hermitian
+matrices ({forward}`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`). Its real
+determinant is $`|\det D(S)|^{-2 n}`
+({forward}`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`), equal to $`1` at
+$`S = 0`. This determinant is the Jacobian through which a left Haar measure of $`U(A)` is written
+in Cayley coordinates against Lebesgue measure on $`\mathfrak{u}(n)`; no measure is constructed
+here.
 
 Derivatives are taken for the Frobenius norm on matrices; matrix norms are only scoped instances.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.cayleyChart A S`: the Cayley chart `(1 + A⁻¹ S / 2) (1 - A⁻¹ S / 2)⁻¹`.
-* `Matrix.unitaryGroupOf.cayleyChartInv`: the inverse chart `g ↦ -2 A c(g)`, which inverts the
-  chart on the unitary `g` with `1 + g` invertible; it is extended to all matrices by taking the
-  skew-adjoint part, and this extension is differentiable wherever `1 + g` is invertible.
-* `Matrix.unitaryGroupOf.cayleyChartUnitary`: the chart with values in the unitary group.
-* `Matrix.unitaryGroupOf.cayleyChartEquiv`: the chart as a bijection from the skew-Hermitian `S`
-  with `1 - A⁻¹ S / 2` invertible onto the `g ∈ U(A)` with `1 + g` invertible.
-* `Matrix.unitaryGroupOf.cayleyChartHomeomorph`: the same map as a homeomorphism.
-* `Matrix.unitaryGroupOf.congrSkew`: the congruence `S ↦ t bᴴ S b` of skew-Hermitian matrices.
+* {forward}`Matrix.unitaryGroupOf.cayleyChart` applied to $`A` and $`S`: the Cayley chart
+  $`(1 + A^{-1} S / 2) (1 - A^{-1} S / 2)^{-1}`.
+* {forward}`Matrix.unitaryGroupOf.cayleyChartInv`: the inverse chart $`g \mapsto -2 A c(g)`, which
+  inverts the chart on the unitary $`g` with $`1 + g` invertible; it is extended to all matrices by
+  taking the skew-adjoint part, and this extension is differentiable wherever $`1 + g` is
+  invertible.
+* {forward}`Matrix.unitaryGroupOf.cayleyChartUnitary`: the chart with values in the unitary group.
+* {forward}`Matrix.unitaryGroupOf.cayleyChartEquiv`: the chart as a bijection from the
+  skew-Hermitian $`S` with $`1 - A^{-1} S / 2` invertible onto the $`g \in U(A)` with $`1 + g`
+  invertible.
+* {forward}`Matrix.unitaryGroupOf.cayleyChartHomeomorph`: the same map as a homeomorphism.
+* {forward}`Matrix.unitaryGroupOf.congrSkew`: the congruence $`S \mapsto t b^{\mathrm{H}} S b` of
+  skew-Hermitian matrices.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_cayleyChart`: the chart takes values in `U(A)`.
-* `Matrix.unitaryGroupOf.hasFDerivAt_cayleyChart`: the differential of the chart.
-* `Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`: the logarithmic derivative
-  of the chart is the congruence by `D⁻ᴴ`.
-* `Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`: its determinant is
-  `|det D|^(-2 n)`.
-* `Matrix.unitaryGroupOf.cayleyChartSource`: the open set of the `S` with `1 - A⁻¹ S / 2`
-  invertible, on which the chart is continuous, and injective for invertible `A`
-  (`Matrix.unitaryGroupOf.continuousOn_cayleyChart`, `Matrix.unitaryGroupOf.injOn_cayleyChart`).
-* `Matrix.unitaryGroupOf.cayleyChart_congrSkew`,
-  `Matrix.unitaryGroupOf.cayleyChartUnitary_congrSkew`: for invertible `A` and `bᴴ (t A) b = A'`
-  with `t` real and nonzero, the chart of `A'` at `t bᴴ S b` is `b⁻¹ φ(S) b`, the image of `φ(S)`
-  under `Matrix.unitaryGroupOf.conjEquiv`.
-* `Matrix.unitaryGroupOf.abs_det_congrSkew`: the absolute value of the determinant of the
-  congruence is `(|det A'| / |det A|) ^ n`.
+* {forward}`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_cayleyChart`: the chart takes values in
+  $`U(A)`.
+* {forward}`Matrix.unitaryGroupOf.hasFDerivAt_cayleyChart`: the differential of the chart.
+* {forward}`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`: the logarithmic
+  derivative of the chart is the congruence by $`D^{-\mathrm{H}}`.
+* {forward}`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`: its determinant
+  is $`|\det D|^{-2 n}`.
+* {forward}`Matrix.unitaryGroupOf.cayleyChartSource`: the open set of the $`S` with
+  $`1 - A^{-1} S / 2` invertible, on which the chart is continuous, and injective for invertible
+  $`A` ({forward}`Matrix.unitaryGroupOf.continuousOn_cayleyChart`,
+  {forward}`Matrix.unitaryGroupOf.injOn_cayleyChart`).
+* {forward}`Matrix.unitaryGroupOf.cayleyChart_congrSkew`,
+  {forward}`Matrix.unitaryGroupOf.cayleyChartUnitary_congrSkew`: for invertible $`A` and
+  $`b^{\mathrm{H}} (t A) b = A'` with $`t` real and nonzero, the chart of $`A'` at
+  $`t b^{\mathrm{H}} S b` is $`b^{-1} \varphi(S) b`, the image of $`\varphi(S)` under
+  {name}`Matrix.unitaryGroupOf.conjEquiv`.
+* {forward}`Matrix.unitaryGroupOf.abs_det_congrSkew`: the absolute value of the determinant of the
+  congruence is $`(|\det A'| / |\det A|)^n`.
 
 ## Provenance
 
-`Matrix.unitaryGroupOf.cayleyChart`, `Matrix.unitaryGroupOf.cayleyChartEquiv`,
-`Matrix.unitaryGroupOf.hasFDerivAt_cayleyChart`,
-`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`,
-`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart` and the inverse-chart API
-are adapted from
-`New.cayleyDenom`, `New.cayleyChart`, `New.cayleyChartInv`, `New.cayleyChart_injOn`,
-`New.cayleyChart_cayleyChartInv`, `New.logDerivU_cayleyChart` and
-`New.abs_det_logDerivU_cayleyChart` (file `src/Lib/DiscreteSeries/Haar/CayleyChart.lean`) in
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where `A` is a
-Hermitian involution, the chart is totalized by `2 D⁻¹ - 1`, and the Jacobian is the absolute
-determinant in real coordinates of the skew-Hermitian matrices. The coordinate-free statement on
-the real vector space of skew-Hermitian matrices, the exact determinant, the generalization to every
-invertible Hermitian `A`, and the factorization through the Cayley transform
-`TauCeti.cayleyCoord 1` are new here.
+{forward}`Matrix.unitaryGroupOf.cayleyChart`, {forward}`Matrix.unitaryGroupOf.cayleyChartEquiv`,
+{forward}`Matrix.unitaryGroupOf.hasFDerivAt_cayleyChart`,
+{forward}`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_fderiv_cayleyChart`,
+{forward}`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart` and the
+inverse-chart API are adapted from the source's Cayley denominator, its Cayley chart, its inverse
+chart, its injectivity lemma for the chart, its lemma that the chart inverts the inverse chart, its
+logarithmic derivative of the chart and its absolute determinant of that logarithmic derivative
+(file
+[src/Lib/DiscreteSeries/Haar/CayleyChart.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Haar/CayleyChart.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where
+$`A` is a Hermitian involution, the chart is totalized by $`2 D^{-1} - 1`, and the Jacobian is the
+absolute determinant in real coordinates of the skew-Hermitian matrices. The coordinate-free
+statement on the real vector space of skew-Hermitian matrices, the exact determinant, the
+generalization to every invertible Hermitian $`A`, and the factorization through the Cayley
+transform {name}`TauCeti.cayleyCoord` at $`1` are new here.
 
 ## References
 
-* H. Weyl, *The Classical Groups*, Princeton University Press, 1939, Chapter II, §10 (Cayley's
+* H. Weyl, _The Classical Groups_, Princeton University Press, 1939, Chapter II, §10 (Cayley's
   rational parametrization).
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, §VIII.2 (left Haar
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, §VIII.2 (left Haar
   measure in coordinates as the determinant of the Maurer–Cartan form).
 -/
 
@@ -112,7 +127,8 @@ namespace unitaryGroupOf
 
 variable {A : Matrix n n ℂ} {S : skewAdjoint.submodule ℝ (Matrix n n ℂ)}
 
-/-- The **source of the Cayley chart**: the skew-Hermitian `S` with `1 - A⁻¹ S / 2` invertible. -/
+/-- The *source of the Cayley chart*: the skew-Hermitian $`S` with $`1 - A^{-1} S / 2` invertible.
+-/
 def cayleyChartSource (A : Matrix n n ℂ) : Set (skewAdjoint.submodule ℝ (Matrix n n ℂ)) :=
   {S | IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))}
 
@@ -121,7 +137,7 @@ theorem mem_cayleyChartSource :
     S ∈ cayleyChartSource A ↔ IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))) :=
   Iff.rfl
 
-/-- The source of the Cayley chart contains `0`, where the chart is `1`. -/
+/-- The source of the Cayley chart contains $`0`, where the chart is $`1`. -/
 @[simp]
 theorem zero_mem_cayleyChartSource : 0 ∈ cayleyChartSource A := by
   simp [mem_cayleyChartSource]
@@ -133,8 +149,8 @@ theorem mem_cayleyChartSource_iff_det_ne_zero :
       (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))).det ≠ 0 := by
   rw [mem_cayleyChartSource, isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
 
-/-- For Hermitian `A`, the determinant `det (1 + A⁻¹ S / 2)` of the denominator of the Cayley
-chart at `-S` is the complex conjugate of `det (1 - A⁻¹ S / 2)`. -/
+/-- For Hermitian {lean}`A`, the determinant $`\det(1 + A^{-1}(S) / 2)` of the denominator of the
+Cayley chart at $`-S` is the complex conjugate of $`\det(1 - A^{-1}(S) / 2)`. -/
 theorem det_one_sub_smul_inv_mul_neg (hA : A.IsHermitian)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     (1 - (2 : ℂ)⁻¹ • (A⁻¹ * ((-S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : Matrix n n ℂ))).det =
@@ -147,7 +163,7 @@ theorem det_one_sub_smul_inv_mul_neg (hA : A.IsHermitian)
     NegMemClass.coe_neg, Matrix.mul_neg, Matrix.neg_mul, smul_neg, sub_neg_eq_add]
   rw [← Matrix.smul_mul, det_one_add_mul_comm, Matrix.mul_smul]
 
-/-- For Hermitian `A`, the source of the Cayley chart is invariant under `S ↦ -S`. -/
+/-- For Hermitian {lean}`A`, the source of the Cayley chart is invariant under $`S \mapsto -S`. -/
 @[simp]
 theorem neg_mem_cayleyChartSource (hA : A.IsHermitian) :
     -S ∈ cayleyChartSource A ↔ S ∈ cayleyChartSource A := by
@@ -159,10 +175,11 @@ theorem normSq_det_pow_pos_of_mem_cayleyChartSource (hS : S ∈ cayleyChartSourc
     0 < Complex.normSq (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))).det ^ Fintype.card n :=
   pow_pos (Complex.normSq_pos.2 (mem_cayleyChartSource_iff_det_ne_zero.1 hS)) _
 
-/-- The **Cayley chart** of the unitary group of `A`: the matrix
-`c(-A⁻¹ S / 2) = (1 + A⁻¹ S / 2) (1 - A⁻¹ S / 2)⁻¹` attached to a skew-Hermitian matrix `S`. For
-Hermitian `A` it preserves the form of `A` where `1 - A⁻¹ S / 2` is invertible
-(`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_cayleyChart`); elsewhere its value is `0`. -/
+/-- The *Cayley chart* of the unitary group of {lean}`A`: the matrix
+$`c(-A^{-1} S / 2) = (1 + A^{-1} S / 2) (1 - A^{-1} S / 2)^{-1}` attached to a skew-Hermitian matrix
+{lean}`S`. For Hermitian {lean}`A` it preserves the form of {lean}`A` where $`1 - A^{-1} S / 2` is
+invertible ({forward}`Matrix.unitaryGroupOf.star_cayleyChart_mul_mul_cayleyChart`); elsewhere its
+value is $`0`. -/
 noncomputable def cayleyChart (A : Matrix n n ℂ) (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     Matrix n n ℂ :=
   cayleyCoord 1 (-((2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))))
@@ -172,31 +189,31 @@ theorem cayleyChart_def (A : Matrix n n ℂ) (S : skewAdjoint.submodule ℝ (Mat
     cayleyChart A S = cayleyCoord 1 (-((2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))) :=
   (rfl)
 
-/-- The Cayley chart is `(1 + A⁻¹ S / 2) (1 - A⁻¹ S / 2)⁻¹`. -/
+/-- The Cayley chart is $`(1 + A^{-1} S / 2) (1 - A^{-1} S / 2)^{-1}`. -/
 theorem cayleyChart_eq (A : Matrix n n ℂ) (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     cayleyChart A S = (1 + (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))) *
       (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))⁻¹ := by
   rw [cayleyChart_def, cayleyCoord_neg, ← nonsing_inv_eq_ringInverse]
 
-/-- The Cayley chart is `0` where `1 - A⁻¹ S / 2` is not invertible. -/
+/-- The Cayley chart is $`0` where $`1 - A^{-1} S / 2` is not invertible. -/
 theorem cayleyChart_of_not_isUnit
     (hS : ¬IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))) : cayleyChart A S = 0 :=
   cayleyCoord_of_not_isUnit (by rwa [← sub_eq_add_neg])
 
-/-- The Cayley chart sends `0` to the identity. -/
+/-- The Cayley chart sends $`0` to the identity. -/
 @[simp]
 theorem cayleyChart_zero (A : Matrix n n ℂ) : cayleyChart A 0 = 1 := by
   simp [cayleyChart]
 
-/-- For singular `A`, the Cayley chart is constantly the identity. -/
+/-- For singular {lean}`A`, the Cayley chart is constantly the identity. -/
 @[simp]
 theorem cayleyChart_eq_one_of_not_isUnit (hA : ¬IsUnit A)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : cayleyChart A S = 1 := by
   rw [cayleyChart_def, nonsing_inv_apply_not_isUnit A (mt (isUnit_iff_isUnit_det A).2 hA)]
   simp
 
-/-- **The Cayley chart takes values in the unitary group.** For Hermitian `A` and skew-Hermitian
-`S` with `1 - A⁻¹ S / 2` invertible, `φ(S)ᴴ A φ(S) = A`. -/
+/-- *The Cayley chart takes values in the unitary group.* For Hermitian {lean}`A` and skew-Hermitian
+{lean}`S` with $`1 - A^{-1} S / 2` invertible, $`\varphi(S)^{\mathrm{H}} A \varphi(S) = A`. -/
 theorem star_cayleyChart_mul_mul_cayleyChart (hA : A.IsHermitian)
     (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))) :
     star (cayleyChart A S) * A * cayleyChart A S = A :=
@@ -206,10 +223,10 @@ theorem star_cayleyChart_mul_mul_cayleyChart (hA : A.IsHermitian)
         (by simp [star_smul, skewAdjoint.mem_iff.1 S.property]))
     (by rwa [← sub_eq_add_neg])
 
-/-- **The Cayley chart as a bijection.** For an invertible Hermitian `A`, the Cayley chart is a
-bijection from the skew-Hermitian `S` with `1 - A⁻¹ S / 2` invertible onto the elements `g` of the
-unitary group of `A` with `1 + g` invertible. Its inverse is `g ↦ -2 A c(g)`, where `c` is the
-Cayley transform. -/
+/-- *The Cayley chart as a bijection.* For an invertible Hermitian {lean}`A`, the Cayley chart is a
+bijection from the skew-Hermitian $`S` with $`1 - A^{-1} S / 2` invertible onto the elements $`g` of
+the unitary group of {lean}`A` with $`1 + g` invertible. Its inverse is $`g \mapsto -2 A c(g)`,
+where $`c` is the Cayley transform. -/
 noncomputable def cayleyChartEquiv (hA : A.IsHermitian) (hA' : IsUnit A) :
     ↥(cayleyChartSource A) ≃
       {g : unitaryGroupOf A // IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))} :=
@@ -238,15 +255,16 @@ noncomputable def cayleyChartEquiv (hA : A.IsHermitian) (hA' : IsUnit A) :
       right_inv X := Subtype.ext <| by simp only [key, neg_neg] }
     (cayleyEquiv hA' (by norm_num))
 
-/-- The image of `S` under `Matrix.unitaryGroupOf.cayleyChartEquiv` is the Cayley chart at `S`. -/
+/-- The image of {lean}`S` under {name}`Matrix.unitaryGroupOf.cayleyChartEquiv` is the Cayley chart
+at {lean}`S`. -/
 @[simp]
 theorem coe_cayleyChartEquiv_apply (hA : A.IsHermitian) (hA' : IsUnit A)
     (S : cayleyChartSource A) :
     (((cayleyChartEquiv hA hA' S).val : GL n ℂ) : Matrix n n ℂ) = cayleyChart A S.val :=
   coe_cayleyEquiv_apply _ _ _
 
-/-- The inverse of `Matrix.unitaryGroupOf.cayleyChartEquiv` is `g ↦ -2 A c(g)`, where `c` is the
-Cayley transform. -/
+/-- The inverse of {name}`Matrix.unitaryGroupOf.cayleyChartEquiv` is $`g \mapsto -2 A c(g)`, where
+$`c` is the Cayley transform. -/
 @[simp]
 theorem coe_cayleyChartEquiv_symm_apply (hA : A.IsHermitian) (hA' : IsUnit A)
     (g : {g : unitaryGroupOf A // IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))}) :
@@ -258,8 +276,8 @@ section Calculus
 
 open scoped Matrix.Norms.Frobenius
 
-/-- **The derivative of the Cayley chart.** At a skew-Hermitian `S` with `D = 1 - A⁻¹ S / 2`
-invertible, the Cayley chart has derivative `T ↦ D⁻¹ A⁻¹ T D⁻¹`. -/
+/-- *The derivative of the Cayley chart.* At a skew-Hermitian {lean}`S` with $`D = 1 - A^{-1} S / 2`
+invertible, the Cayley chart has derivative $`T \mapsto D^{-1} A^{-1} T D^{-1}`. -/
 theorem hasFDerivAt_cayleyChart (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))) :
     HasFDerivAt (cayleyChart A)
       ((ContinuousLinearMap.mulLeftRight ℝ (Matrix n n ℂ)
@@ -293,15 +311,15 @@ theorem hasFDerivAt_cayleyChart (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (
   rw [← Complex.coe_smul, smul_smul]
   norm_num [Matrix.mul_assoc]
 
-/-- The Cayley chart is differentiable at every skew-Hermitian `S` with `1 - A⁻¹ S / 2`
+/-- The Cayley chart is differentiable at every skew-Hermitian {lean}`S` with $`1 - A^{-1} S / 2`
 invertible. -/
 theorem differentiableAt_cayleyChart
     (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))) :
     DifferentiableAt ℝ (cayleyChart A) S :=
   (hasFDerivAt_cayleyChart hS).differentiableAt
 
-/-- The value of the derivative of the Cayley chart: with `D = 1 - A⁻¹ S / 2` invertible,
-`dφ_S(T) = D⁻¹ A⁻¹ T D⁻¹`. -/
+/-- The value of the derivative of the Cayley chart: with $`D = 1 - A^{-1} S / 2` invertible,
+$`d\varphi_S(T) = D^{-1} A^{-1} T D^{-1}`. -/
 theorem fderiv_cayleyChart_apply (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))))
     (T : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     fderiv ℝ (cayleyChart A) S T =
@@ -311,18 +329,19 @@ theorem fderiv_cayleyChart_apply (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * 
   -- those of the statement only up to unfolding, so it is applied by `exact`, not rewritten.
   exact (DFunLike.congr_fun (hasFDerivAt_cayleyChart hS).fderiv T).trans (rfl)
 
-/-- At `0` the derivative of the Cayley chart is `T ↦ A⁻¹ T` for any `A`. When `A` is invertible
-and Hermitian, this identifies the skew-Hermitian matrices with the Lie algebra `A⁻¹ 𝔲(n)` of the
-unitary group of `A`. -/
+/-- At $`0` the derivative of the Cayley chart is $`T \mapsto A^{-1} T` for any {lean}`A`. When
+{lean}`A` is invertible and Hermitian, this identifies the skew-Hermitian matrices with the Lie
+algebra $`A^{-1} \mathfrak{u}(n)` of the unitary group of {lean}`A`. -/
 theorem fderiv_cayleyChart_zero_apply (T : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     fderiv ℝ (cayleyChart A) 0 T = A⁻¹ * T := by
   rw [fderiv_cayleyChart_apply (by simp)]
   simp
 
-/-- **The logarithmic derivative of the Cayley chart.** For an invertible Hermitian `A` and a
-skew-Hermitian `S` with `D = 1 - A⁻¹ S / 2` invertible, the pull-back
-`T ↦ φ(S)ᴴ A dφ_S(T) = A φ(S)⁻¹ dφ_S(T)` of the Maurer–Cartan form of the unitary group of `A` by
-the Cayley chart `φ` is the congruence `T ↦ D⁻ᴴ T D⁻¹`. -/
+/-- *The logarithmic derivative of the Cayley chart.* For an invertible Hermitian {lean}`A` and a
+skew-Hermitian {lean}`S` with $`D = 1 - A^{-1} S / 2` invertible, the pull-back
+$`T \mapsto \varphi(S)^{\mathrm{H}} A \, d\varphi_S(T) = A \varphi(S)^{-1} d\varphi_S(T)` of the
+Maurer–Cartan form of the unitary group of {lean}`A` by the Cayley chart $`\varphi` is the
+congruence $`T \mapsto D^{-\mathrm{H}} T D^{-1}`. -/
 theorem star_cayleyChart_mul_mul_fderiv_cayleyChart (hA : A.IsHermitian) (hA' : IsUnit A)
     (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ))))
     (T : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
@@ -356,11 +375,12 @@ theorem star_cayleyChart_mul_mul_fderiv_cayleyChart_mem (hA : A.IsHermitian) (hA
   rw [star_cayleyChart_mul_mul_fderiv_cayleyChart hA hA' hS]
   exact skewAdjoint.conjugate' T.property _
 
-/-- **The logarithmic Jacobian of the Cayley chart.** For an invertible Hermitian `A` and a
-skew-Hermitian `S` with `D = 1 - A⁻¹ S / 2` invertible, the logarithmic derivative
-`T ↦ φ(S)ᴴ A dφ_S(T)` of the Cayley chart `φ` is a real linear endomorphism of the skew-Hermitian
-matrices, with determinant `|det D|^(-2 n)`, equal to `1` at `S = 0`. It is the Jacobian through
-which a left Haar measure of the unitary group of `A` is written in Cayley coordinates. -/
+/-- *The logarithmic Jacobian of the Cayley chart.* For an invertible Hermitian {lean}`A` and a
+skew-Hermitian {lean}`S` with $`D = 1 - A^{-1} S / 2` invertible, the logarithmic derivative
+$`T \mapsto \varphi(S)^{\mathrm{H}} A \, d\varphi_S(T)` of the Cayley chart $`\varphi` is a real
+linear endomorphism of the skew-Hermitian matrices, with determinant $`|\det D|^{-2 n}`, equal to
+$`1` at $`S = 0`. It is the Jacobian through which a left Haar measure of the unitary group of
+{lean}`A` is written in Cayley coordinates. -/
 theorem det_codRestrict_mulLeft_comp_fderiv_cayleyChart (hA : A.IsHermitian) (hA' : IsUnit A)
     (hS : IsUnit (1 - (2 : ℂ)⁻¹ • (A⁻¹ * (S : Matrix n n ℂ)))) :
     LinearMap.det (LinearMap.codRestrict (skewAdjoint.submodule ℝ (Matrix n n ℂ))
@@ -397,8 +417,8 @@ theorem continuousOn_cayleyChart : ContinuousOn (cayleyChart A) (cayleyChartSour
   open scoped Matrix.Norms.Frobenius in
   exact fun _ hS ↦ (differentiableAt_cayleyChart hS).continuousAt.continuousWithinAt
 
-/-- The matrix `1 + φ(S)` is invertible: on the source of the chart this is the denominator of
-the inverse chart, and elsewhere the chart is `0`. -/
+/-- The matrix $`1 + \varphi(S)` is invertible: on the source of the chart this is the denominator
+of the inverse chart, and elsewhere the chart is $`0`. -/
 theorem isUnit_one_add_cayleyChart (A : Matrix n n ℂ)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : IsUnit (1 + cayleyChart A S) :=
   isUnit_one_add_cayleyCoord_one (by
@@ -417,9 +437,10 @@ theorem isUnit_cayleyChart (hA : A.IsHermitian) (hS : S ∈ cayleyChartSource A)
 end Source
 
 open Classical in
-/-- The **Cayley chart with values in the unitary group**: the element `φ(S)` of the unitary group
-of `A` given by the Cayley chart, where the chart takes invertible values preserving the form of
-`A` (for invertible Hermitian `A`, exactly on the source of the chart), and `1` elsewhere. -/
+/-- The *Cayley chart with values in the unitary group*: the element $`\varphi(S)` of the unitary
+group of {lean}`A` given by the Cayley chart, where the chart takes invertible values preserving the
+form of {lean}`A` (for invertible Hermitian {lean}`A`, exactly on the source of the chart), and $`1`
+elsewhere. -/
 noncomputable def cayleyChartUnitary (A : Matrix n n ℂ)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : unitaryGroupOf A :=
   if h : IsUnit (cayleyChart A S) ∧ star (cayleyChart A S) * A * cayleyChart A S = A then
@@ -428,7 +449,7 @@ noncomputable def cayleyChartUnitary (A : Matrix n n ℂ)
 
 open Classical in
 /-- The underlying matrix of the group-valued Cayley chart is the matrix chart when it is
-invertible and preserves the form of `A`, and is the identity otherwise. -/
+invertible and preserves the form of {lean}`A`, and is the identity otherwise. -/
 theorem cayleyChartUnitary_def (A : Matrix n n ℂ)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     (((cayleyChartUnitary A S : unitaryGroupOf A) : GL n ℂ) : Matrix n n ℂ) =
@@ -436,7 +457,7 @@ theorem cayleyChartUnitary_def (A : Matrix n n ℂ)
         cayleyChart A S else 1 := by
   split_ifs <;> simp_all [cayleyChartUnitary]
 
-/-- For singular `A`, the group-valued Cayley chart is constantly the identity. -/
+/-- For singular {lean}`A`, the group-valued Cayley chart is constantly the identity. -/
 @[simp]
 theorem cayleyChartUnitary_eq_one_of_not_isUnit (hA : ¬IsUnit A)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : cayleyChartUnitary A S = 1 := by
@@ -449,7 +470,8 @@ theorem cayleyChartUnitary_zero (A : Matrix n n ℂ) : cayleyChartUnitary A 0 = 
   apply unitaryGroupOf.ext
   simp [cayleyChartUnitary]
 
-/-- On the source of the chart, `Matrix.unitaryGroupOf.cayleyChartUnitary` is the Cayley chart. -/
+/-- On the source of the chart, {name}`Matrix.unitaryGroupOf.cayleyChartUnitary` is the Cayley
+chart. -/
 @[simp]
 theorem coe_cayleyChartUnitary (hA : A.IsHermitian)
     (hS : S ∈ cayleyChartSource A) :
@@ -459,14 +481,14 @@ theorem coe_cayleyChartUnitary (hA : A.IsHermitian)
       star_cayleyChart_mul_mul_cayleyChart hA (mem_cayleyChartSource.1 hS)⟩
   simp [cayleyChartUnitary_def, h]
 
-/-- On the source of the chart, `Matrix.unitaryGroupOf.cayleyChartUnitary` is the chart
-bijection `Matrix.unitaryGroupOf.cayleyChartEquiv`. -/
+/-- On the source of the chart, {name}`Matrix.unitaryGroupOf.cayleyChartUnitary` is the chart
+bijection {name}`Matrix.unitaryGroupOf.cayleyChartEquiv`. -/
 theorem cayleyChartUnitary_eq_cayleyChartEquiv (hA : A.IsHermitian) (hA' : IsUnit A)
     (hS : S ∈ cayleyChartSource A) :
     cayleyChartUnitary A S = (cayleyChartEquiv hA hA' ⟨S, hS⟩).val :=
   unitaryGroupOf.ext <| by rw [coe_cayleyChartUnitary hA hS, coe_cayleyChartEquiv_apply]
 
-/-- Off the source of the chart, `Matrix.unitaryGroupOf.cayleyChartUnitary` is `1`. -/
+/-- Off the source of the chart, {name}`Matrix.unitaryGroupOf.cayleyChartUnitary` is $`1`. -/
 @[simp]
 theorem cayleyChartUnitary_of_notMem (hS : S ∉ cayleyChartSource A) :
     cayleyChartUnitary A S = 1 := by
@@ -481,7 +503,8 @@ theorem injOn_cayleyChartUnitary (hA : A.IsHermitian) (hA' : IsUnit A) :
     cayleyChartUnitary_eq_cayleyChartEquiv hA hA' hS'] at h
   exact congrArg Subtype.val ((cayleyChartEquiv hA hA').injective (Subtype.ext h))
 
-/-- For Hermitian `A`, the Cayley chart sends `-S` to the inverse of its value at `S`. -/
+/-- For Hermitian {lean}`A`, the Cayley chart sends $`-S` to the inverse of its value at {lean}`S`.
+-/
 @[simp]
 theorem cayleyChartUnitary_neg (hA : A.IsHermitian)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
@@ -522,8 +545,8 @@ theorem continuousOn_cayleyChartUnitary (hA : A.IsHermitian) :
       coe_cayleyChartUnitary hA S.property, Pi.mul_apply, Pi.mul_apply, Pi.star_apply,
       domRestrict_apply]
 
-/-- The inverse `g ↦ -2 A c(g)` of the Cayley chart, extended to all matrices `g` by taking the
-skew-adjoint part. -/
+/-- The inverse $`g \mapsto -2 A c(g)` of the Cayley chart, extended to all matrices {lean}`g` by
+taking the skew-adjoint part. -/
 noncomputable def cayleyChartInv (A g : Matrix n n ℂ) :
     skewAdjoint.submodule ℝ (Matrix n n ℂ) :=
   -- Mathlib's skew-adjoint subtype is the carrier of the skew-adjoint submodule.
@@ -534,7 +557,7 @@ theorem cayleyChartInv_def (A g : Matrix n n ℂ) :
     cayleyChartInv A g = skewAdjointPart ℝ (-(2 : ℂ) • (A * cayleyCoord 1 g)) :=
   (rfl)
 
-/-- On the image of the chart, `cayleyChartInv` is the inverse of the chart bijection. -/
+/-- On the image of the chart, {name}`cayleyChartInv` is the inverse of the chart bijection. -/
 theorem cayleyChartInv_eq_cayleyChartEquiv_symm (hA : A.IsHermitian) (hA' : IsUnit A)
     (g : unitaryGroupOf A)
     (hg : IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))) :
@@ -548,7 +571,7 @@ theorem cayleyChartInv_eq_cayleyChartEquiv_symm (hA : A.IsHermitian) (hA' : IsUn
     (A := Matrix n n ℂ)) T
 
 open scoped Matrix.Norms.Frobenius in
-/-- The inverse Cayley chart is differentiable where `1 + g` is invertible. -/
+/-- The inverse Cayley chart is differentiable where $`1 + g` is invertible. -/
 theorem differentiableAt_cayleyChartInv {g : Matrix n n ℂ} (hg : IsUnit (1 + g)) :
     DifferentiableAt ℝ (cayleyChartInv A) g := by
   -- Retype Mathlib's skew-adjoint projection with the submodule topology used by the chart.
@@ -574,8 +597,8 @@ theorem cayleyChartInv_cayleyChart (hA' : IsUnit A) {S}
   exact LinearMap.congr_fun (skewAdjointPart_comp_subtype_skewAdjoint ℝ
     (A := Matrix n n ℂ)) S
 
-/-- For Hermitian `A`, the inverse chart maps a unitary matrix with `1 + g` invertible into the
-source of the chart. -/
+/-- For Hermitian {lean}`A`, the inverse chart maps a unitary matrix with $`1 + g` invertible into
+the source of the chart. -/
 theorem cayleyChartInv_mem_cayleyChartSource (hA : A.IsHermitian)
     (g : unitaryGroupOf A) (hg : IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))) :
     cayleyChartInv A ((g : GL n ℂ) : Matrix n n ℂ) ∈ cayleyChartSource A := by
@@ -586,8 +609,8 @@ theorem cayleyChartInv_mem_cayleyChartSource (hA : A.IsHermitian)
     rw [mem_cayleyChartSource, nonsing_inv_apply_not_isUnit A (mt (isUnit_iff_isUnit_det A).2 hA')]
     simp
 
-/-- The Cayley chart with values in the unitary group recovers a unitary matrix `g` with `1 + g`
-invertible from its inverse chart. -/
+/-- The Cayley chart with values in the unitary group recovers a unitary matrix {lean}`g` with
+$`1 + g` invertible from its inverse chart. -/
 @[simp]
 theorem cayleyChartUnitary_cayleyChartInv (hA : A.IsHermitian) (hA' : IsUnit A)
     (g : unitaryGroupOf A) (hg : IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))) :
@@ -597,7 +620,7 @@ theorem cayleyChartUnitary_cayleyChartInv (hA : A.IsHermitian) (hA' : IsUnit A)
   simp_rw [cayleyChartInv_eq_cayleyChartEquiv_symm hA hA' g hg]
   simp
 
-/-- Applying the Cayley chart to its inverse recovers a unitary matrix when `1 + g` is
+/-- Applying the Cayley chart to its inverse recovers a unitary matrix when $`1 + g` is
 invertible. -/
 @[simp]
 theorem cayleyChart_cayleyChartInv (hA : A.IsHermitian) (hA' : IsUnit A)
@@ -612,14 +635,14 @@ theorem injOn_cayleyChart (hA' : IsUnit A) :
     Set.InjOn (cayleyChart A) (cayleyChartSource A) := fun S hS S' hS' h ↦ by
   rw [← cayleyChartInv_cayleyChart hA' hS, h, cayleyChartInv_cayleyChart hA' hS']
 
-/-- The inverse Cayley chart is continuous where `1 + g` is invertible. -/
+/-- The inverse Cayley chart is continuous where $`1 + g` is invertible. -/
 theorem continuousOn_cayleyChartInv :
     ContinuousOn (cayleyChartInv A) {g : Matrix n n ℂ | IsUnit (1 + g)} := by
   open scoped Matrix.Norms.Frobenius in
   exact fun _ hg ↦ (differentiableAt_cayleyChartInv hg).continuousAt.continuousWithinAt
 
-/-- The Cayley chart as a homeomorphism from its source onto the `g ∈ U(A)` with `1 + g`
-invertible: the bijection `Matrix.unitaryGroupOf.cayleyChartEquiv` is continuous both ways. -/
+/-- The Cayley chart as a homeomorphism from its source onto the $`g \in U(A)` with $`1 + g`
+invertible: the bijection {name}`Matrix.unitaryGroupOf.cayleyChartEquiv` is continuous both ways. -/
 noncomputable def cayleyChartHomeomorph (hA : A.IsHermitian) (hA' : IsUnit A) :
     cayleyChartSource A ≃ₜ {g : unitaryGroupOf A // IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))} :=
   { cayleyChartEquiv hA hA' with
@@ -648,9 +671,9 @@ theorem coe_cayleyChartHomeomorph_symm_apply (hA : A.IsHermitian) (hA' : IsUnit 
       cayleyChartInv A ((g.val : GL n ℂ) : Matrix n n ℂ) :=
   (cayleyChartInv_eq_cayleyChartEquiv_symm hA hA' g.val g.property).symm
 
-/-- The Cayley chart with values in the unitary group is an open map on the source of the chart:
-on the open set of the `g` with `1 + g` invertible, the image of an open `V` is the preimage of `V`
-under the inverse chart. -/
+/-- The Cayley chart with values in the unitary group is an open map on the source of the chart: on
+the open set of the $`g` with $`1 + g` invertible, the image of an open {lean}`V` is the preimage of
+{lean}`V` under the inverse chart. -/
 theorem isOpen_image_cayleyChartUnitary (hA : A.IsHermitian) (hA' : IsUnit A)
     {V : Set (skewAdjoint.submodule ℝ (Matrix n n ℂ))}
     (hV : IsOpen V) (hVs : V ⊆ cayleyChartSource A) : IsOpen (cayleyChartUnitary A '' V) := by
@@ -676,8 +699,9 @@ section Congruence
 variable {A' : Matrix n n ℂ} {b : GL n ℂ} {t : ℝ}
 
 variable (b t) in
-/-- The **congruence** `S ↦ t bᴴ S b` of skew-Hermitian matrices, which represents the
-conjugation `g ↦ b⁻¹ g b` in Cayley coordinates (`Matrix.unitaryGroupOf.cayleyChart_congrSkew`). -/
+/-- The *congruence* $`S \mapsto t b^{\mathrm{H}} S b` of skew-Hermitian matrices, which represents
+the conjugation $`g \mapsto b^{-1} g b` in Cayley coordinates
+({forward}`Matrix.unitaryGroupOf.cayleyChart_congrSkew`). -/
 noncomputable def congrSkew :
     skewAdjoint.submodule ℝ (Matrix n n ℂ) →ₗ[ℝ] skewAdjoint.submodule ℝ (Matrix n n ℂ) :=
   t • skewAdjointConjugate ℝ (star (b : Matrix n n ℂ))
@@ -687,7 +711,7 @@ theorem coe_congrSkew_apply (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     (congrSkew b t S : Matrix n n ℂ) = t • (star (b : Matrix n n ℂ) * S * b) := by
   simp [congrSkew, star_eq_conjTranspose]
 
-/-- In Cayley coordinates, `A'⁻¹ (t bᴴ S b) = b⁻¹ (A⁻¹ S) b`. -/
+/-- In Cayley coordinates, $`A'^{-1} (t b^{\mathrm{H}} S b) = b^{-1} (A^{-1} S) b`. -/
 theorem inv_mul_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
     (hb : star (b : Matrix n n ℂ) * (t • A) * b = A') (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     A'⁻¹ * (congrSkew b t S : Matrix n n ℂ) =
@@ -703,7 +727,7 @@ theorem inv_mul_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
   rw [← key, nonsing_inv_mul_cancel_left _ _
     ((isUnit_iff_isUnit_det _).1 (isUnit_of_star_mul_smul_mul_eq hA ht hb))]
 
-/-- The congruence conjugates `1 + c A⁻¹ S` by `b`. -/
+/-- The congruence conjugates $`1 + c A^{-1} S` by {lean}`b`. -/
 theorem one_add_smul_inv_mul_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
     (hb : star (b : Matrix n n ℂ) * (t • A) * b = A') (c : ℂ)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
@@ -712,7 +736,7 @@ theorem one_add_smul_inv_mul_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
   rw [inv_mul_congrSkew hA ht hb, Matrix.mul_add, Matrix.add_mul, Matrix.mul_one,
     nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 b.isUnit), Matrix.mul_smul, Matrix.smul_mul]
 
-/-- The congruence conjugates `1 - A⁻¹ S / 2` by `b`. -/
+/-- The congruence conjugates $`1 - A^{-1} S / 2` by {lean}`b`. -/
 theorem one_sub_smul_inv_mul_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
     (hb : star (b : Matrix n n ℂ) * (t • A) * b = A') (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     1 - (2 : ℂ)⁻¹ • (A'⁻¹ * (congrSkew b t S : Matrix n n ℂ)) =
@@ -727,8 +751,8 @@ theorem congrSkew_mem_cayleyChartSource_iff (hA : IsUnit A) (ht : t ≠ 0)
   rw [mem_cayleyChartSource_iff_det_ne_zero, mem_cayleyChartSource_iff_det_ne_zero,
     one_sub_smul_inv_mul_congrSkew hA ht hb, det_conj' b.isUnit]
 
-/-- **The Cayley chart intertwines the congruence with conjugation**:
-`φ_{A'}(t bᴴ S b) = b⁻¹ φ_A(S) b`. -/
+/-- *The Cayley chart intertwines the congruence with conjugation*:
+$`\varphi_{A'}(t b^{\mathrm{H}} S b) = b^{-1} \varphi_A(S) b`. -/
 theorem cayleyChart_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
     (hb : star (b : Matrix n n ℂ) * (t • A) * b = A') (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     cayleyChart A' (congrSkew b t S) =
@@ -739,7 +763,7 @@ theorem cayleyChart_congrSkew (hA : IsUnit A) (ht : t ≠ 0)
     nonsing_inv_nonsing_inv _ hBd]
   simp only [Matrix.mul_assoc, mul_nonsing_inv_cancel_left _ _ hBd]
 
-/-- **The group-valued Cayley chart intertwines the congruence with conjugation.** -/
+/-- *The group-valued Cayley chart intertwines the congruence with conjugation.* -/
 theorem cayleyChartUnitary_congrSkew (hA : A.IsHermitian) (hA' : IsUnit A) (ht : t ≠ 0)
     (hb : star (b : Matrix n n ℂ) * (t • A) * b = A') (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     cayleyChartUnitary A' (congrSkew b t S) = conjEquiv ht hb (cayleyChartUnitary A S) := by
@@ -753,7 +777,7 @@ theorem cayleyChartUnitary_congrSkew (hA : A.IsHermitian) (hA' : IsUnit A) (ht :
   · rw [cayleyChartUnitary_of_notMem hS, map_one, cayleyChartUnitary_of_notMem
       (mt (congrSkew_mem_cayleyChartSource_iff hA' ht hb).1 hS)]
 
-/-- The determinant of the congruence is `t ^ (n ^ 2) |det b| ^ (2 n)`. -/
+/-- The determinant of the congruence is $`t^{n^2} |\det b|^{2 n}`. -/
 theorem det_congrSkew :
     LinearMap.det (congrSkew b t) =
       t ^ (Fintype.card n ^ 2) * normSq (b : Matrix n n ℂ).det ^ Fintype.card n := by
@@ -761,7 +785,7 @@ theorem det_congrSkew :
     Complex.val_mk0_I_mem_skewAdjoint]
   simp [star_eq_conjTranspose, det_conjTranspose, Algebra.norm_complex_apply]
 
-/-- The absolute value of the determinant of the congruence is `(|det A'| / |det A|) ^ n`. -/
+/-- The absolute value of the determinant of the congruence is $`(|\det A'| / |\det A|)^n`. -/
 theorem abs_det_congrSkew (hA : IsUnit A) (hb : star (b : Matrix n n ℂ) * (t • A) * b = A') :
     |LinearMap.det (congrSkew b t)| = (‖A'.det‖ / ‖A.det‖) ^ Fintype.card n := by
   have hAd : ‖A.det‖ ≠ 0 := norm_ne_zero_iff.2 ((isUnit_iff_isUnit_det _).1 hA).ne_zero

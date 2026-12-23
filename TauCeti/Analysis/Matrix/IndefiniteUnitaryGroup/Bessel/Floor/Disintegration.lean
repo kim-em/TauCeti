@@ -8,36 +8,43 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Quadric
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Volume
 import TauCeti.Topology.MetricSpace.Polish.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disintegration of the volume of a floor over its quadrics
 
-Let `A` be a place (`TauCeti.HermitianPlace`), `h = splitGram ϱ T` the split form on
-`A^{SplitIndex ϱ μ}`, and `V_b` the span of the basis vectors of floor at least `b`, with the Haar
-measure `TauCeti.floorVolume A ϱ μ b`. Suppose that `det T` is a unit `u` of modulus
-`distribHaarChar A u = 1`. Then for a hyperbolic basis `F` of the middle block the quadric
-measures `TauCeti.HyperbolicBasis.floorQuadricMeasure` of floor `b ≤ ϱ` disintegrate this Haar
-measure along `h`. As disintegrations are unique, a matrix that preserves `h` and the Haar measure
-of `V_b` preserves each of the quadric measures of floor `b`; such matrices are given by
-`TauCeti.HermitianPlace.map_mulVec_floorVolume`.
+Let $`A` be a place ({name}`TauCeti.HermitianPlace`), $`h = \operatorname{splitGram}(\varrho, T)`
+the split form on $`A^{\operatorname{SplitIndex}(\varrho, \mu)}`, and $`V_b` the span of the basis
+vectors of floor at least $`b`, with the Haar measure
+$`\operatorname{floorVolume}(A, \varrho, \mu, b)`. Suppose that $`\det T` is a unit $`u` of modulus
+$`\operatorname{distribHaarChar}(A, u) = 1`. Then for a hyperbolic basis $`F` of the middle block
+the quadric measures {name}`TauCeti.HyperbolicBasis.floorQuadricMeasure` of floor $`b \le \varrho`
+disintegrate this Haar measure along $`h`. As disintegrations are unique, a matrix that preserves
+$`h` and the Haar measure of $`V_b` preserves each of the quadric measures of floor $`b`; such
+matrices are given by {name}`TauCeti.HermitianPlace.map_mulVec_floorVolume`.
 
 ## Main results
 
-* `TauCeti.HyperbolicBasis.isDisintegration_floorQuadricMeasure`: when `det T` is a unit of
-  modulus `1`, the quadric measures of floor `b` disintegrate the Haar measure of `V_b`.
-* `TauCeti.HyperbolicBasis.map_mulVec_floorQuadricMeasure`: when `det T` is a unit of modulus `1`,
-  a left-invertible matrix that preserves the form and the Haar measure of `V_b` preserves the
-  quadric measures of floor `b`.
+* {forward}`TauCeti.HyperbolicBasis.isDisintegration_floorQuadricMeasure`: when $`\det T` is a unit
+  of modulus $`1`, the quadric measures of floor $`b` disintegrate the Haar measure of $`V_b`.
+* {forward}`TauCeti.HyperbolicBasis.map_mulVec_floorQuadricMeasure`: when $`\det T` is a unit of
+  modulus $`1`, a left-invertible matrix that preserves the form and the Haar measure of $`V_b`
+  preserves the quadric measures of floor $`b`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean`, declaration
-`New.Floors.HyperbolicBasis.isDisintegration_floorVolume`, and
-`grh/src/New/Spanning/Frames/Levels.lean`, declaration
-`New.Floors.PlaceData.measurePreserving_mulVec_orbitPoint`, whose step about the quadric measures
-of `V_b` is stated here for matrices.
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures], declaration on the
+disintegration of the floor volume by the quadric measures of a hyperbolic basis, and
+[grh/src/New/Spanning/Frames/Levels.lean][Levels], declaration on the preservation of measure by
+matrix-vector multiplication at orbit points, whose step about the quadric measures of $`V_b` is
+stated here for matrices.
+
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
+[Levels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Levels.lean
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace HyperbolicBasis
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {T : Matrix μ μ A} {m : ℕ}
   (F : HyperbolicBasis T ι m) {b : ℕ} {u : Aˣ}
 
-/-- For `b ≤ ϱ`, the quadric measures of floor `b` disintegrate the Haar measure of `V_b` along the
-split form, when `det T` is a unit of modulus `1`. -/
+/-- For $`b \le \varrho`, the quadric measures of floor {lean}`b` disintegrate the Haar measure of
+$`V_b` along the split form, when {lean}`det T` is a unit of modulus $`1`. -/
 theorem isDisintegration_floorQuadricMeasure (hb : b ≤ ϱ) (hu : T.det = u)
     (h_mod : distribHaarChar A u = 1) :
     P.IsDisintegration (splitGram ϱ T) (floorVolume A ϱ μ b) (F.floorQuadricMeasure P ϱ b) := by
@@ -80,8 +87,9 @@ theorem isDisintegration_floorQuadricMeasure (hb : b ≤ ϱ) (hu : T.det = u)
   rw [funext (F.floorQuadricMeasure_def P ϱ b)]
   exact h
 
-/-- A matrix `M` with a left inverse that preserves the split form and the Haar measure of `V_b`,
-`b ≤ ϱ`, preserves every quadric measure of floor `b`, when `det T` is a unit of modulus `1`. -/
+/-- A matrix {lean}`M` with a left inverse that preserves the split form and the Haar measure of
+$`V_b`, $`b \le \varrho`, preserves every quadric measure of floor {lean}`b`, when {lean}`det T` is
+a unit of modulus $`1`. -/
 theorem map_mulVec_floorQuadricMeasure (hb : b ≤ ϱ) (hu : T.det = u)
     (h_mod : distribHaarChar A u = 1) {M L : Matrix (SplitIndex ϱ μ) (SplitIndex ϱ μ) A}
     (hL : L * M = 1) (h_form : Mᴴ * splitGram ϱ T * M = splitGram ϱ T)

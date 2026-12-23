@@ -9,36 +9,41 @@ public import Mathlib.Analysis.Matrix.PosDef
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Support
 public import TauCeti.Analysis.OrthogonalPolynomials.Basic
 import TauCeti.Algebra.Polynomial.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial moments of the scalar spectral measure of a Hermitian matrix
 
-Let `A` be a Hermitian matrix, `b` a vector and `μ = hA.vectorSpectralMeasure b` the scalar
-spectral measure of `A` at `b`. The map `p ↦ p(A) b` from real polynomials to vectors carries
-the pairing `⟨p, q⟩_μ = ∫ p q dμ` of `TauCeti.OrthogonalPolynomials.pairing` to the inner
-product of vectors: `(p(A) b)* (q(A) b) = ⟨p, q⟩_μ`. This turns statements about the vectors
-`b, A b, A² b, …` (Krylov spaces, Lanczos vectors, conjugate gradient residuals) into statements
-about the orthogonal polynomials of `μ`.
+Let $`A` be a Hermitian matrix, $`b` a vector and $`\mu = \operatorname{vectorSpectralMeasure}_A(b)`
+the scalar spectral measure of $`A` at $`b`. The map $`p \mapsto p(A) b` from real polynomials to
+vectors carries the pairing $`\langle p, q\rangle_{\mu} = \int p q \, d\mu` of
+{name}`TauCeti.OrthogonalPolynomials.pairing` to the inner product of vectors:
+$`(p(A) b)^* (q(A) b) = \langle p, q\rangle_{\mu}`. This turns statements about the vectors
+$`b, A b, A^2 b, \ldots` (Krylov spaces, Lanczos vectors, conjugate gradient residuals) into
+statements about the orthogonal polynomials of $`\mu`.
 
-Since `μ` is carried by its finite support, a polynomial with `|p| ≤ M` on that support has
-`‖p(A) b‖ ≤ M ‖b‖`, and, when `A` is positive semidefinite, the same bound holds for the energy
-seminorm `v ↦ √(Re (v* A v))`. Through these bounds a polynomial that is small on the relevant
-eigenvalues controls the error of a polynomial iterative method.
+Since $`\mu` is carried by its finite support, a polynomial with $`|p| \le M` on that support has
+$`\|p(A) b\| \le M \|b\|`, and, when $`A` is positive semidefinite, the same bound holds for the
+energy seminorm $`v \mapsto \sqrt{\operatorname{Re}(v^* A v)}`. Through these bounds a polynomial
+that is small on the relevant eigenvalues controls the error of a polynomial iterative method.
 
 ## Main results
 
-* `Matrix.IsHermitian.pairing_vectorSpectralMeasure`: `(p(A) b)* (q(A) b) = ∫ p q dμ`.
-* `Matrix.IsHermitian.norm_sq_aeval_mulVec`: `‖p(A) b‖² = ∫ p² dμ`.
-* `Matrix.IsHermitian.norm_aeval_mulVec_le`: if `|p| ≤ M` on the support of `μ`, then
-  `‖p(A) b‖ ≤ M ‖b‖`.
-* `Matrix.PosSemidef.sqrt_re_star_dotProduct_mulVec_aeval_mulVec_le`: for positive semidefinite
-  `A`, the same bound for the energy seminorm.
+* {forward}`Matrix.IsHermitian.pairing_vectorSpectralMeasure`:
+  $`(p(A) b)^* (q(A) b) = \int p q \, d\mu`.
+* {forward}`Matrix.IsHermitian.norm_sq_aeval_mulVec`: $`\|p(A) b\|^2 = \int p^2 \, d\mu`.
+* {forward}`Matrix.IsHermitian.norm_aeval_mulVec_le`: if $`|p| \le M` on the support of $`\mu`, then
+  $`\|p(A) b\| \le M \|b\|`.
+* {forward}`Matrix.PosSemidef.sqrt_re_star_dotProduct_mulVec_aeval_mulVec_le`: for positive
+  semidefinite $`A`, the same bound for the energy seminorm.
 
 ## References
 
-* J. Liesen, Z. Strakoš, *Krylov Subspace Methods: Principles and Analysis*, Oxford University
+* J. Liesen, Z. Strakoš, _Krylov Subspace Methods: Principles and Analysis_, Oxford University
   Press, 2013, Chapters 3 and 5.
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM, 2003, §6.6.2.
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM, 2003, §6.6.2.
 -/
 
 public section
@@ -52,8 +57,9 @@ variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A : Matr
 
 namespace IsHermitian
 
-/-- The inner product of `p(A) b` and `q(A) b`, for real polynomials `p` and `q`, is their
-pairing `∫ p q dμ` against the scalar spectral measure `μ` of `A` at `b`. -/
+/-- The inner product of $`p(A) b` and $`q(A) b`, for real polynomials {lean}`p` and {lean}`q`, is
+their pairing $`\int p q \, d\mu` against the scalar spectral measure $`\mu` of {lean}`A` at
+{lean}`b`. -/
 theorem pairing_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜) (p q : ℝ[X]) :
     ((pairing (hA.vectorSpectralMeasure b) p q : ℝ) : 𝕜) =
       star (aeval A p *ᵥ b) ⬝ᵥ (aeval A q *ᵥ b) := by
@@ -62,15 +68,16 @@ theorem pairing_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜) (p 
     ← hA.integral_eval_vectorSpectralMeasure, pairing_def]
   simp only [eval_mul]
 
-/-- The squared Euclidean norm of `p(A) b` is `∫ p² dμ`, for the scalar spectral measure `μ` of
-`A` at `b`. -/
+/-- The squared Euclidean norm of $`p(A) b` is $`\int p^2 \, d\mu`, for the scalar spectral measure
+$`\mu` of {lean}`A` at {lean}`b`. -/
 theorem norm_sq_aeval_mulVec (hA : A.IsHermitian) (b : ι → 𝕜) (p : ℝ[X]) :
     ‖WithLp.toLp 2 (aeval A p *ᵥ b)‖ ^ 2 = pairing (hA.vectorSpectralMeasure b) p p := by
   rw [← RCLike.ofReal_re (K := 𝕜) (pairing _ p p), hA.pairing_vectorSpectralMeasure,
     norm_sq_eq_re_inner (𝕜 := 𝕜), EuclideanSpace.inner_toLp_toLp, dotProduct_comm]
 
-/-- The estimate behind both spectral bounds: for a weight `w ≥ 0` on the support of the scalar
-spectral measure `μ` and a polynomial with `|p| ≤ M` there, `√(∫ w p² dμ) ≤ M √(∫ w dμ)`. -/
+/-- The estimate behind both spectral bounds: for a weight $`w \ge 0` on the support of the scalar
+spectral measure $`\mu` and a polynomial with $`|p| \le M` there,
+$`\sqrt{\int w p^2 \, d\mu} \le M \sqrt{\int w \, d\mu}`. -/
 private theorem sqrt_integral_mul_sq_le (hA : A.IsHermitian) (b : ι → 𝕜) {p : ℝ[X]} {M : ℝ}
     (hM : ∀ t ∈ (hA.vectorSpectralMeasure b).support, |p.eval t| ≤ M) {w : ℝ → ℝ}
     (hw : ∀ t ∈ (hA.vectorSpectralMeasure b).support, 0 ≤ w t) :
@@ -90,9 +97,10 @@ private theorem sqrt_integral_mul_sq_le (hA : A.IsHermitian) (b : ι → 𝕜) {
     _ = M * √(∫ t, w t ∂μ) := by
       rw [Real.sqrt_mul (sq_nonneg M), Real.sqrt_sq ((abs_nonneg _).trans (hM t₀ ht₀))]
 
-/-- **Spectral bound.** If a real polynomial satisfies `|p| ≤ M` on the support of the scalar
-spectral measure of `A` at `b`, that is, on the eigenvalues of `A` whose eigenspaces are not
-orthogonal to `b`, then `‖p(A) b‖ ≤ M ‖b‖` in the Euclidean norm. -/
+/-- *Spectral bound.* If a real polynomial satisfies $`|p| \le M` on the support of the scalar
+spectral measure of {lean}`A` at {lean}`b`, that is, on the eigenvalues of {lean}`A` whose
+eigenspaces are not orthogonal to {lean}`b`, then $`\|p(A) b\| \le M \|b\|` in the Euclidean norm.
+-/
 theorem norm_aeval_mulVec_le (hA : A.IsHermitian) (b : ι → 𝕜) {p : ℝ[X]} {M : ℝ}
     (hM : ∀ t ∈ (hA.vectorSpectralMeasure b).support, |p.eval t| ≤ M) :
     ‖WithLp.toLp 2 (aeval A p *ᵥ b)‖ ≤ M * ‖WithLp.toLp 2 b‖ := by
@@ -108,9 +116,10 @@ end IsHermitian
 
 namespace PosSemidef
 
-/-- **Spectral bound in the energy seminorm.** For positive semidefinite `A`, if a real
-polynomial satisfies `|p| ≤ M` on the support of the scalar spectral measure of `A` at `b`, then
-the energy seminorm `v ↦ √(Re (v* A v))` of `p(A) b` is at most `M` times that of `b`. -/
+/-- *Spectral bound in the energy seminorm.* For positive semidefinite {lean}`A`, if a real
+polynomial satisfies $`|p| \le M` on the support of the scalar spectral measure of {lean}`A` at
+{lean}`b`, then the energy seminorm $`v \mapsto \sqrt{\operatorname{Re}(v^* A v)}` of $`p(A) b` is
+at most {lean}`M` times that of {lean}`b`. -/
 theorem sqrt_re_star_dotProduct_mulVec_aeval_mulVec_le (hA : A.PosSemidef) (b : ι → 𝕜)
     {p : ℝ[X]} {M : ℝ}
     (hM : ∀ t ∈ (hA.isHermitian.vectorSpectralMeasure b).support, |p.eval t| ≤ M) :

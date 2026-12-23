@@ -16,6 +16,8 @@ import TauCeti.Algebra.Lie.Orthogonal.Basic
 import TauCeti.Analysis.Matrix.Resolvent.HermitianDilation
 import TauCeti.Data.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # Traces of off-diagonal block resolvents
 
@@ -151,7 +153,7 @@ section Scalar
 variable {K : Type*} [RCLike K]
 
 /-- The square of the Hermitian dilation of a scalar matrix is the scalar matrix with scalar
-`‖z‖ ^ 2`. -/
+$`\|z\|^2`. -/
 theorem fromBlocks_zero_conjTranspose_smul_one_mul_self (n : Type*) [Fintype n] [DecidableEq n]
     (z : K) :
     let D : Matrix n n K := z • 1
@@ -178,9 +180,9 @@ theorem normalizedResolventTrace_fromBlocks_zero_eq_normalizedTraceCLM_toBlocks�
   · simp [hn]
   · field_simp
 
-/-- In positive dimension, the matrix equation `(H - c • 1) * M = 1 + E` for the dilation
-`H` of a scalar matrix yields a scalar equation for the normalized trace of `M` with
-error `normalizedTraceCLM ((H + c • 1) * E)`. -/
+/-- In positive dimension, the matrix equation $`(H - c \cdot 1) \cdot M = 1 + E` for the dilation
+$`H` of a scalar matrix yields a scalar equation for the normalized trace of {lean}`M` with
+error $`\operatorname{normalizedTraceCLM}((H + c \cdot 1) \cdot E)`. -/
 theorem mul_normalizedTraceCLM_sub_eq_of_fromBlocks_zero_conjTranspose_smul_one [Nonempty n]
     (z c : K)
     (M E : Matrix (n ⊕ n) (n ⊕ n) K)

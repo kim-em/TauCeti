@@ -10,32 +10,38 @@ public import TauCeti.Analysis.Matrix.JacobiSOR
 import TauCeti.Analysis.Matrix.IterativeMethods.HouseholderJohn
 import TauCeti.Analysis.Matrix.SpectralPower
 import TauCeti.Topology.Algebra.TopologicallyNilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi iteration for a positive definite matrix
 
-Let `A` be a positive definite matrix over `ℝ` or `ℂ`, with diagonal part `D = diagonal A.diag`.
-The powers of the Jacobi matrix `jacobiMatrix A = 1 - D⁻¹ * A` tend to zero (for complex `A`:
-its spectral radius over `ℂ` is less than one) if and only if `2 • D - A` is positive definite.
+Let $`A` be a positive definite matrix over $`\mathbb{R}` or $`\mathbb{C}`, with diagonal part
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))`. The powers of the Jacobi matrix
+$`\operatorname{jacobiMatrix}(A) = 1 - D^{-1} \cdot A` tend to zero (for complex $`A`: its spectral
+radius over $`\mathbb{C}` is less than one) if and only if $`2 \cdot D - A` is positive definite.
 
 Both directions follow from the Householder–John theorem
-(`Matrix.isTopologicallyNilpotent_inv_mul_iff_posDef`). The Jacobi splitting `A = D - (D - A)` has
-`Dᴴ + (D - A) = 2 • D - A`. The splitting `2 • D - A = D - (A - D)` has `Dᴴ + (A - D) = A` and
-iteration matrix `-jacobiMatrix A`, whose powers tend to zero together with those of
-`jacobiMatrix A`.
+({name}`Matrix.isTopologicallyNilpotent_inv_mul_iff_posDef`). The Jacobi splitting
+$`A = D - (D - A)` has $`D^{H} + (D - A) = 2 \cdot D - A`. The splitting
+$`2 \cdot D - A = D - (A - D)` has $`D^{H} + (A - D) = A` and iteration matrix
+$`-\operatorname{jacobiMatrix}(A)`, whose powers tend to zero together with those of
+$`\operatorname{jacobiMatrix}(A)`.
 
 ## Main results
 
-* `Matrix.PosDef.isTopologicallyNilpotent_jacobiMatrix_iff_posDef`: for positive definite `A`,
-  the powers of the Jacobi matrix tend to zero if and only if `2 • D - A` is positive definite.
-* `Matrix.PosDef.spectralRadius_jacobiMatrix_lt_one_iff_posDef`: the same for complex matrices,
-  through the spectral radius.
+* {forward}`Matrix.PosDef.isTopologicallyNilpotent_jacobiMatrix_iff_posDef`: for positive definite
+  $`A`, the powers of the Jacobi matrix tend to zero if and only if $`2 \cdot D - A` is positive
+  definite.
+* {forward}`Matrix.PosDef.spectralRadius_jacobiMatrix_lt_one_iff_posDef`: the same for complex
+  matrices, through the spectral radius.
 
 ## References
 
-* H. Fawzi, *Numerical Analysis*, Mathematical Tripos Part II, Lecture 16, Michaelmas 2021:
+* H. Fawzi, _Numerical Analysis_, Mathematical Tripos Part II, Lecture 16, Michaelmas 2021:
   Corollary 4.13, p. 33, one direction.
-* W. Auzinger and J. M. Melenk, *Iterative Solution of Large Linear Systems*, lecture notes,
+* W. Auzinger and J. M. Melenk, _Iterative Solution of Large Linear Systems_, lecture notes,
   TU Wien, 2023: Theorem 5.2, p. 32, for real symmetric matrices.
 -/
 
@@ -47,9 +53,9 @@ namespace Matrix.PosDef
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The Jacobi criterion** for a positive definite matrix `A` with diagonal part
-`D = diagonal A.diag`: the powers of the Jacobi matrix tend to zero if and only if `2 • D - A` is
-positive definite. -/
+/-- *The Jacobi criterion* for a positive definite matrix {lean}`A` with diagonal part
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))`: the powers of the Jacobi matrix tend to zero
+if and only if $`2 \cdot D - A` is positive definite. -/
 theorem isTopologicallyNilpotent_jacobiMatrix_iff_posDef {𝕜 : Type*} [RCLike 𝕜]
     {A : Matrix ι ι 𝕜} (hA : A.PosDef) :
     IsTopologicallyNilpotent (jacobiMatrix A) ↔ ((2 : 𝕜) • diagonal A.diag - A).PosDef := by
@@ -72,9 +78,9 @@ theorem isTopologicallyNilpotent_jacobiMatrix_iff_posDef {𝕜 : Type*} [RCLike 
     refine (isTopologicallyNilpotent_inv_mul_iff_posDef (sub_sub_cancel D A).symm hD ?_).2 hA
     rwa [hDh, ← add_sub_assoc, ← two_smul 𝕜]
 
-/-- For a positive definite complex matrix `A` with diagonal part `D = diagonal A.diag`, the
-Jacobi matrix has spectral radius less than one if and only if `2 • D - A` is positive
-definite. -/
+/-- For a positive definite complex matrix {lean}`A` with diagonal part
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))`, the Jacobi matrix has spectral radius less
+than one if and only if $`2 \cdot D - A` is positive definite. -/
 theorem spectralRadius_jacobiMatrix_lt_one_iff_posDef {A : Matrix ι ι ℂ} (hA : A.PosDef) :
     spectralRadius ℂ (jacobiMatrix A) < 1 ↔ ((2 : ℂ) • diagonal A.diag - A).PosDef := by
   rw [← isTopologicallyNilpotent_iff_spectralRadius_lt_one]

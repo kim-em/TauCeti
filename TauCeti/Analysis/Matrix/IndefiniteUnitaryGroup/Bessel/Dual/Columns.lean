@@ -16,60 +16,72 @@ import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Gram.Fiber
 import TauCeti.Analysis.Matrix.SelfAdjoint
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tuples dual to the isotropic frame vectors, in the coordinates of `U⁰`
+# The tuples dual to the isotropic frame vectors, in the coordinates of $`U^0`
 
-Let `U⁰ = TauCeti.besselU0 ϱ (middleGram N)`, for `N ≠ 0`, be the group of complex isometries of the
-split form of `diag(1_κ, -N)` (basis `e_a`, `x_i`, `z`, `e*_a`) that are block unitriangular for the
-levels and fix the frame `(e₀, …, e_{ϱ-1}, z)`, with the measure `μ⁰ = TauCeti.besselU0Volume ϱ κ N`
-carried to Lebesgue measure by the free entries. Consider the `ϱ`-tuples `e* + e a + x c`
-(`Matrix.besselDualCols a c`, for `a ∈ M_ϱ(ℂ)` and `c ∈ M_{κ×ϱ}(ℂ)`). Each of them is
-`u (e* + e T / 2)` with `u ∈ U⁰` and `T` Hermitian, and in these coordinates
+Let $`U^0 =` {forward_lean (ns := TauCeti)}`TauCeti.besselU0 ϱ (middleGram N)`, for $`N \ne 0`, be
+the group of complex isometries of the split form of $`\operatorname{diag}(1_{\kappa}, -N)` (basis
+$`e_a`, $`x_i`, $`z`, $`e^*_a`) that are block unitriangular for the levels and fix the frame
+$`(e_0, \ldots, e_{\varrho-1}, z)`, with the measure $`\mu^0 =`
+{forward_lean (ns := TauCeti)}`TauCeti.besselU0Volume ϱ κ N` carried to Lebesgue measure by the free
+entries. Consider the $`\varrho`-tuples $`e^* + e a + x c` ({name}`Matrix.besselDualCols` applied to
+$`a` and $`c`, for $`a \in M_{\varrho}(\mathbb{C})` and
+$`c \in M_{\kappa\times\varrho}(\mathbb{C})`). Each of them is $`u (e^* + e T / 2)` with
+$`u \in U^0` and $`T` Hermitian, and in these coordinates
 
-`∫ K(e* + e a + x c) da dc = 2^(-ϱ) ∫ ∫_{U⁰} K(u (e* + e T / 2)) dμ⁰(u) dT`
+$`\int K(e^* + e a + x c)\, da\, dc = 2^{-\varrho} \int \int_{U^0} K(u (e^* + e T / 2))\, d\mu^0(u)\, dT`
 
-for measurable `K ≥ 0`, with `dT` the Lebesgue measure `TauCeti.hermitianLebesgue ϱ` of the
-entries of `T` on and above the diagonal.
+for measurable $`K \ge 0`, with $`dT` the Lebesgue measure
+{forward_lean}`TauCeti.hermitianLebesgue ϱ` of the entries of $`T` on and above the diagonal.
 
-The Eichler matrix of `(ω, μ)` sends `e* + e T / 2` to `e* + e (T / 2 - μ) - x ω`. Write
-`μ = -S + μ(ω)`, where `S` is skew-Hermitian with free coordinates the entries of `-μ` above the
-diagonal and the imaginary parts of its diagonal, and `μ(ω)` depends only on `ω`. Then
-`T / 2 - μ = S + T / 2 - μ(ω)`, and for fixed `ω` the decomposition `Z = S + T / 2` of complex
-matrices into skew-Hermitian and Hermitian parts has Jacobian `2^(-ϱ)`
-(`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add`).
+The Eichler matrix of $`(\omega, \mu)` sends $`e^* + e T / 2` to
+$`e^* + e (T / 2 - \mu) - x \omega`. Write $`\mu = -S + \mu(\omega)`, where $`S` is skew-Hermitian
+with free coordinates the entries of $`-\mu` above the diagonal and the imaginary parts of its
+diagonal, and $`\mu(\omega)` depends only on $`\omega`. Then
+$`T / 2 - \mu = S + T / 2 - \mu(\omega)`, and for fixed $`\omega` the decomposition $`Z = S + T / 2`
+of complex matrices into skew-Hermitian and Hermitian parts has Jacobian $`2^{-\varrho}`
+({name}`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add`).
 
 ## Main results
 
-* `TauCeti.exists_besselU0_mul_besselDualCols`: every tuple `e* + e a + x c` is
-  `u (e* + e T / 2)` with `u ∈ U⁰` and `T` Hermitian.
-* `TauCeti.measurePreserving_neg_besselOmegaOfFreeCoords`: the free entries `u (e_a, x_i)` carry
-  Lebesgue measure to Lebesgue measure on `-ω`.
-* `TauCeti.lintegral_besselU0Volume_mul_besselDualCols`: the integral over `U⁰` of
-  `K(u (e* + e T))` in the free coordinates of `U⁰`.
-* `TauCeti.lintegral_besselDualCols`: Lebesgue measure on the tuples `e* + e a + x c`, in the
-  coordinates `(T, u)`.
-* `TauCeti.isLeFiberMeasure_besselDualCols`: the orbit measure at fixed Gram matrix `T`,
-  scaled by `2^{-ϱ}`, is bounded by the Gram fiber measure on the dual tuples.
+* {forward}`TauCeti.exists_besselU0_mul_besselDualCols`: every tuple $`e^* + e a + x c` is
+  $`u (e^* + e T / 2)` with $`u \in U^0` and $`T` Hermitian.
+* {forward}`TauCeti.measurePreserving_neg_besselOmegaOfFreeCoords`: the free entries $`u (e_a, x_i)`
+  carry Lebesgue measure to Lebesgue measure on $`-\omega`.
+* {forward}`TauCeti.lintegral_besselU0Volume_mul_besselDualCols`: the integral over $`U^0` of
+  $`K(u (e^* + e T))` in the free coordinates of $`U^0`.
+* {forward}`TauCeti.lintegral_besselDualCols`: Lebesgue measure on the tuples $`e^* + e a + x c`, in
+  the coordinates $`(T, u)`.
+* {forward}`TauCeti.isLeFiberMeasure_besselDualCols`: the orbit measure at fixed Gram matrix $`T`,
+  scaled by $`2^{-\varrho}`, is bounded by the Gram fiber measure on the dual tuples.
 
 ## Provenance
 
-The Gram step adapts `New.RealPlace.leFibreMeasure_dualCols` from [ShortProof] to any Hermitian
-value of the Gram matrix. The source is `grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean`
-in grh-lean (https://github.com/lsernau/grh-lean, commit
-72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The Gram step adapts the source's fibre-measure lemma for dual columns from \[ShortProof\] to any
+Hermitian value of the Gram matrix. The source is
+[grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean][FrameFibre] in grh-lean
+(https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* The statement `TauCeti.lintegral_besselDualCols` is ported from the Lean project
+* The statement {forward}`TauCeti.lintegral_besselDualCols` is ported from the Lean project
   leanprover-community/riemann-hypothesis
-  (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit
-  bc0e48a9c6), file `src/Lib/DiscreteSeries/Bessel/FrameFibre.lean`, declaration
-  `New.RealPlace.lintegral_eq_unipotent_coords`; that project descends from grh-lean
-  (https://github.com/lsernau/grh-lean). There `U⁰` is parametrised by a complex `ϱ × κ` matrix
-  and a real `ϱ × ϱ` matrix and `T` by a real `ϱ × ϱ` matrix; here `U⁰` carries the measure `μ⁰`
-  of its free entries and `T` the Hermitian Lebesgue measure.
-* C. L. Siegel, *Über die analytische Theorie der quadratischen Formen*, Ann. of Math. 36 (1935).
+  (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, at commit bc0e48a9c6),
+  file [src/Lib/DiscreteSeries/Bessel/FrameFibre.lean][FrameFibre-2], declaration
+  stating the integral in unipotent coordinates; that project descends from grh-lean
+  (https://github.com/lsernau/grh-lean). There $`U^0` is parametrised by a complex
+  $`\varrho \times \kappa` matrix and a real $`\varrho \times \varrho` matrix and $`T` by a real
+  $`\varrho \times \varrho` matrix; here $`U^0` carries the measure $`\mu^0` of its free entries and
+  $`T` the Hermitian Lebesgue measure.
+* C. L. Siegel, _Über die analytische Theorie der quadratischen Formen_, Ann. of Math. 36 (1935).
+
+[FrameFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean
+[FrameFibre-2]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean
 -/
 
 public section
@@ -81,8 +93,8 @@ namespace TauCeti
 
 variable {ϱ : ℕ} {κ : Type*} [Fintype κ]
 
-/-- The map `x ↦ -ω`, sending the free entries `x_{ai} = u (e_a, x_i)` to the matrix
-`-ω_{ia} = -conj x_{ai}`, carries Lebesgue measure to Lebesgue measure. -/
+/-- The map $`x \mapsto -\omega`, sending the free entries $`x_{ai} = u (e_a, x_i)` to the matrix
+$`-\omega_{ia} = -\operatorname{conj}(x_{ai})`, carries Lebesgue measure to Lebesgue measure. -/
 theorem measurePreserving_neg_besselOmegaOfFreeCoords :
     MeasurePreserving (fun x : Fin ϱ → κ → ℂ ↦ -besselOmegaOfFreeCoords (x, 0)) volume volume := by
   -- `z ↦ -conj z` is the real-linear isometry `Complex.negConjLIE`
@@ -106,15 +118,15 @@ theorem measurePreserving_neg_besselOmegaOfFreeCoords :
 
 variable [DecidableEq κ]
 
-/-- The Eichler matrix of `(ω, μ)` sends `e* + e a` to `e* + e (a - μ) - x ω`: the case `c = 0` of
-`Matrix.besselEichler_mul_besselDualCols`. -/
+/-- The Eichler matrix of $`(\omega, \mu)` sends $`e^* + e a` to $`e^* + e (a - \mu) - x \omega`:
+the case $`c = 0` of {name}`Matrix.besselEichler_mul_besselDualCols`. -/
 private theorem besselEichler_mul_besselDualCols_zero (ω : Matrix κ (Fin ϱ) ℂ)
     (μ a : Matrix (Fin ϱ) (Fin ϱ) ℂ) :
     besselEichler ω μ * besselDualCols a 0 = besselDualCols (a - μ) (-ω) := by
   simp [besselEichler_mul_besselDualCols]
 
-/-- **Every tuple `e* + e a + x c` is `u (e* + e T / 2)`** with `u ∈ U⁰` and `T` Hermitian, for the
-split form of `diag(1_κ, -N)` and any `N`. -/
+/-- *Every tuple $`e^* + e a + x c` is $`u (e^* + e T / 2)`* with $`u \in U^0` and $`T` Hermitian,
+for the split form of $`\operatorname{diag}(1_{\kappa}, -N)` and any {lean}`N`. -/
 theorem exists_besselU0_mul_besselDualCols (N : ℂ) (a : Matrix (Fin ϱ) (Fin ϱ) ℂ)
     (c : Matrix κ (Fin ϱ) ℂ) :
     ∃ u : besselU0 ϱ (middleGram (κ := κ) N),
@@ -133,11 +145,11 @@ theorem exists_besselU0_mul_besselDualCols (N : ℂ) (a : Matrix (Fin ϱ) (Fin �
   refine ⟨besselEichlerU0 N h, ⟨_, hT⟩, ?_⟩
   simp [besselEichler_mul_besselDualCols_zero]
 
-/-- **The integral over `U⁰` of `K(u (e* + e T))` in the free coordinates.** For the split form of
-`diag(1_κ, -N)` with `N ≠ 0`, `μ⁰` is Lebesgue measure in the free entries `x = u (e_a, x_i)` and in
-the skew-Hermitian matrix `S` given by the other free entries, and
-`u (e* + e T) = e* + e (S + T - μ(x)) - x ω(x)`, where `ω(x)` and `μ(x)` are the coordinates of the
-free entries `(x, 0)`. -/
+/-- *The integral over $`U^0` of $`K(u (e^* + e T))` in the free coordinates.* For the split form of
+$`\operatorname{diag}(1_{\kappa}, -N)` with $`N \ne 0`, $`\mu^0` is Lebesgue measure in the free
+entries $`x = u (e_a, x_i)` and in the skew-Hermitian matrix $`S` given by the other free entries,
+and $`u (e^* + e T) = e^* + e (S + T - \mu(x)) - x \omega(x)`, where $`\omega(x)` and $`\mu(x)` are
+the coordinates of the free entries $`(x, 0)`. -/
 theorem lintegral_besselU0Volume_mul_besselDualCols {N : ℂ} (hN : N ≠ 0)
     [MeasurableSpace (besselU0 ϱ (middleGram (κ := κ) N))]
     [BorelSpace (besselU0 ϱ (middleGram (κ := κ) N))]
@@ -167,11 +179,13 @@ theorem lintegral_besselU0Volume_mul_besselDualCols {N : ℂ} (hN : N ≠ 0)
     hω, ← neg_besselMuOfFreeCoords_zero_mk (κ := κ)]
   exact congrArg (fun a ↦ K (besselDualCols a _)) (by abel)
 
-/-- **Lebesgue measure on the tuples `e* + e a + x c` in the coordinates of `U⁰`.** For the split
-form of `diag(1_κ, -N)` with `N ≠ 0` and measurable `K ≥ 0` on `ϱ`-tuples,
-`∫ K(e* + e a + x c) da dc = 2^(-ϱ) ∫ ∫_{U⁰} K(u (e* + e T / 2)) dμ⁰(u) dT`, where `da dc` is
-Lebesgue measure on `M_ϱ(ℂ) × M_{κ×ϱ}(ℂ)`, `dT` is `TauCeti.hermitianLebesgue ϱ` and `μ⁰` is
-`TauCeti.besselU0Volume ϱ κ N`. -/
+/-- *Lebesgue measure on the tuples $`e^* + e a + x c` in the coordinates of $`U^0`.* For the split
+form of $`\operatorname{diag}(1_{\kappa}, -N)` with $`N \ne 0` and measurable $`K \ge 0` on
+{lean}`ϱ`-tuples,
+$`\int K(e^* + e a + x c)\, da\, dc = 2^{-\varrho} \int \int_{U^0} K(u (e^* + e T / 2))\, d\mu^0(u)\, dT`,
+where $`da\, dc` is Lebesgue measure on
+$`M_{\varrho}(\mathbb{C}) \times M_{\kappa\times\varrho}(\mathbb{C})`, $`dT` is
+{lean}`TauCeti.hermitianLebesgue ϱ` and $`\mu^0` is {lean}`TauCeti.besselU0Volume ϱ κ N`. -/
 theorem lintegral_besselDualCols {N : ℂ} (hN : N ≠ 0)
     [MeasurableSpace (besselU0 ϱ (middleGram (κ := κ) N))]
     [BorelSpace (besselU0 ϱ (middleGram (κ := κ) N))]
@@ -214,9 +228,9 @@ theorem lintegral_besselDualCols {N : ℂ} (hN : N ≠ 0)
         lintegral_lintegral_swap hF.lintegral_prod_right'.aemeasurable]
       simp_rw [lintegral_besselU0Volume_mul_besselDualCols hN hK]
 
-/-- On the affine space of dual tuples with Lebesgue measure in the coordinates `(a, c)`,
-the Gram fiber at `T` dominates the image of `2^{-ϱ} μ⁰` under `u ↦ u (e* + e T/2)`.
-At `T = 0` this gives the orbit of the standard dual columns. -/
+/-- On the affine space of dual tuples with Lebesgue measure in the coordinates $`(a, c)`, the Gram
+fiber at {lean}`T` dominates the image of $`2^{-\varrho} \mu^0` under $`u \mapsto u (e^* + e T/2)`.
+At $`T = 0` this gives the orbit of the standard dual columns. -/
 theorem isLeFiberMeasure_besselDualCols {N : ℂ} (hN : N ≠ 0) (hNs : star N = N)
     [MeasurableSpace (besselU0 ϱ (middleGram (κ := κ) N))]
     [BorelSpace (besselU0 ϱ (middleGram (κ := κ) N))]

@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.BlockBounds
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 
+set_option doc.verso true
+
 /-!
 # Counting entry-separated subgroups of products of indefinite unitary groups
 
@@ -40,7 +42,7 @@ private abbrev matrix (g : U p q) : BlockMat p q := (g.val : Matrix (p ⊕ q) (p
 variable {F : Type*}
 
 /-- Every nonidentity element of the subgroup has an entry differing from that of the
-identity by at least `c` in some factor. -/
+identity by at least {lean}`c` in some factor. -/
 def EntrySeparated (c : ℝ)
     (Γ : Subgroup (F → indefiniteUnitaryGroup p q ℂ)) : Prop :=
   ∀ γ : Γ, γ ≠ 1 → ∃ k i j,
@@ -96,8 +98,8 @@ private theorem exists_entry_sub_ge {c R : ℝ} (hc : 0 < c) (hR : 0 < R)
   exact (hδ.trans (hsum.trans_eq (congrArg (n * ·) hfactor))).not_gt hlt
 
 
-/-- A finite subset of an entry-separated subgroup has cardinality bounded polynomially in `R`
-if the entries of its right translates have norm at most `R`. -/
+/-- A finite subset of an entry-separated subgroup has cardinality bounded polynomially in {lean}`R`
+if the entries of its right translates have norm at most {lean}`R`. -/
 theorem card_le_of_forall_norm_mul_apply_le [Fintype F] {c R : ℝ} (hc : 0 < c) (hR : 1 ≤ R)
     {Γ : Subgroup (F → indefiniteUnitaryGroup p q ℂ)} (hΓ : EntrySeparated c Γ)
     (G : F → indefiniteUnitaryGroup p q ℂ) (t : Finset Γ)

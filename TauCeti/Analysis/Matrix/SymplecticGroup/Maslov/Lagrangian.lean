@@ -8,76 +8,87 @@ module
 public import TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.FrameChange
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
 import TauCeti.LinearAlgebra.Matrix.OfReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops of symplectic matrices preserving a coordinate Lagrangian have Maslov index zero
 
-Split `ℝ²ⁿ = ℝⁿ ⊕ ℝⁿ` into positions and momenta, as in the symplectic frames `(∂_q, ∂_p)` of a
-cotangent bundle, with the standard form `Matrix.J`. A symplectic matrix
+Split $`\mathbb{R}^{2n} = \mathbb{R}^n \oplus \mathbb{R}^n` into positions and momenta, as in the
+symplectic frames $`(\partial_q, \partial_p)` of a cotangent bundle, with the standard form
+{name}`Matrix.J`. A symplectic matrix
 
-`M = [[A, B], [C, D]]`
+$`M = [[A, B], [C, D]]`
 
-preserves the *vertical* Lagrangian `0 ⊕ ℝⁿ`, spanned by the momentum directions, exactly when
-`B = 0`, and the *horizontal* Lagrangian `ℝⁿ ⊕ 0` exactly when `C = 0`. This file proves that a loop
-of symplectic matrices preserving either one has Maslov index zero
-(`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero`,
-`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero`). So the Conley–Zehnder index of
-a path of symplectic matrices does not change when its frame is changed along a loop preserving the
-vertical Lagrangian (`TauCeti.GLSymplectic.conleyZehnderIndex_frameChange_of_toBlocks₁₂_eq_zero`):
-by the frame-change law `CZ(g⁻¹ Ψ g(0)) = CZ(Ψ) + 2 μ(g)`, the correction vanishes.
+preserves the _vertical_ Lagrangian $`0 \oplus \mathbb{R}^n`, spanned by the momentum directions,
+exactly when $`B = 0`, and the _horizontal_ Lagrangian $`\mathbb{R}^n \oplus 0` exactly when
+$`C = 0`. This file proves that a loop of symplectic matrices preserving either one has Maslov index
+zero ({forward}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero`,
+{forward}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero`). So the Conley–Zehnder
+index of a path of symplectic matrices does not change when its frame is changed along a loop
+preserving the vertical Lagrangian
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_frameChange_of_toBlocks₁₂_eq_zero`): by the
+frame-change law $`\operatorname{CZ}(g^{-1} \Psi g(0)) = \operatorname{CZ}(\Psi) + 2 \mu(g)`, the
+correction vanishes.
 
-This is the independence statement behind the canonical grading of the Floer homology of a
-cotangent bundle `T*Q` (Barraud–Damian–Humilière–Oancea, §4.2): along a `1`-periodic orbit, the
-symplectic frames of `T(T*Q)` taken to send the vertical distribution to the momentum directions
-differ by a loop preserving the vertical Lagrangian, so they all give the same Conley–Zehnder
-index.
+This is the independence statement behind the canonical grading of the Floer homology of a cotangent
+bundle $`T\cdot Q` (Barraud–Damian–Humilière–Oancea, §4.2): along a $`1`-periodic orbit, the
+symplectic frames of $`T(T\cdot Q)` taken to send the vertical distribution to the momentum
+directions differ by a loop preserving the vertical Lagrangian, so they all give the same
+Conley–Zehnder index.
 
 The proof has two steps.
 
-* **The Levi subgroup.** On a block diagonal symplectic matrix `diag(A, A⁻ᵀ)`, the image of `A`
-  under the Levi embedding `TauCeti.GLSymplectic.leviHom`, the map `ρ` defining the Maslov index is
-  the sign of `det A` (`TauCeti.GLSymplectic.maslovPhase_leviHom`). Indeed if `A = P U` is the polar
-  decomposition of `A`, then `diag(A, A⁻ᵀ) = diag(P, P⁻¹) diag(U, U)` is the polar decomposition of
-  `diag(A, A⁻ᵀ)` (`TauCeti.GLSymplectic.coe_polarUnitary_leviHom`), and `diag(U, U)` is the
-  realification of the real orthogonal matrix `U`, whose complex determinant is
-  `det U = sign (det A)`. A loop along which `ρ` takes only the values `1` and `-1` has constant
-  `ρ`, hence Maslov index zero
-  (`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_forall_maslovPhase_sq_eq_one`).
-* **Contracting the off-diagonal block.** If `B = 0`, the symplectic condition reads `Aᵀ D = 1` and
-  `Aᵀ C = Cᵀ A` (`SymplecticGroup.fromBlocks_zero₁₂_mem_iff`), which persist when `C` is replaced
-  by `s C`. So `s ↦ [[A, 0], [s C, D]]`, `s ∈ [0, 1]`, deforms a loop preserving the vertical
-  Lagrangian through such loops into a loop in the Levi subgroup
-  (`TauCeti.GLSymplectic.exists_leviHom_eq_of_toBlocks₁₂_eq_zero_of_toBlocks₂₁_eq_zero`), without
-  changing its Maslov index. The horizontal case is the vertical one conjugated by `J`, which
-  exchanges the two Lagrangians, and the Maslov index is invariant under conjugation
-  (`TauCeti.GLSymplectic.maslovIndex_map_conj`).
+* *The Levi subgroup.* On a block diagonal symplectic matrix $`\operatorname{diag}(A, A^{-T})`, the
+  image of $`A` under the Levi embedding {name}`TauCeti.GLSymplectic.leviHom`, the map $`\rho`
+  defining the Maslov index is the sign of $`\det A`
+  ({forward}`TauCeti.GLSymplectic.maslovPhase_leviHom`). Indeed if $`A = P U` is the polar
+  decomposition of $`A`, then
+  $`\operatorname{diag}(A, A^{-T}) = \operatorname{diag}(P, P^{-1}) \operatorname{diag}(U, U)` is
+  the polar decomposition of $`\operatorname{diag}(A, A^{-T})`
+  ({name}`TauCeti.GLSymplectic.coe_polarUnitary_leviHom`), and $`\operatorname{diag}(U, U)` is the
+  realification of the real orthogonal matrix $`U`, whose complex determinant is
+  $`\det U = \operatorname{sign}(\det A)`. A loop along which $`\rho` takes only the values $`1` and
+  $`-1` has constant $`\rho`, hence Maslov index zero
+  ({name}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_forall_maslovPhase_sq_eq_one`).
+* *Contracting the off-diagonal block.* If $`B = 0`, the symplectic condition reads $`A^T D = 1` and
+  $`A^T C = C^T A` ({name}`SymplecticGroup.fromBlocks_zero₁₂_mem_iff`), which persist when $`C` is
+  replaced by $`s C`. So $`s \mapsto [[A, 0], [s C, D]]`, $`s \in [0, 1]`, deforms a loop preserving
+  the vertical Lagrangian through such loops into a loop in the Levi subgroup
+  ({name}`TauCeti.GLSymplectic.exists_leviHom_eq_of_toBlocks₁₂_eq_zero_of_toBlocks₂₁_eq_zero`),
+  without changing its Maslov index. The horizontal case is the vertical one conjugated by $`J`,
+  which exchanges the two Lagrangians, and the Maslov index is invariant under conjugation
+  ({name}`TauCeti.GLSymplectic.maslovIndex_map_conj`).
 
-The first step does not extend to the whole stabilizer: on the shear `[[1, 0], [c, 1]]` of
-`Sp(2, ℝ)`, `c ≠ 0`, the orthogonal polar factor is a rotation by a nonzero angle, so `ρ` is not
-`±1`. Only the loops, not the individual matrices, see a trivial Maslov phase. Nor does the
-vanishing hold without the Lagrangian condition: the loop `t ↦ e^{2π i t}` of `U(1) ⊆ Sp(2, ℝ)`,
-whose rotations by angles other than `0` and `π` preserve no line, has Maslov index `1`
-(`TauCeti.GLSymplectic.maslovIndex_scalarRotationLoop`).
+The first step does not extend to the whole stabilizer: on the shear $`[[1, 0], [c, 1]]` of
+$`\operatorname{Sp}(2, \mathbb{R})`, $`c \ne 0`, the orthogonal polar factor is a rotation by a
+nonzero angle, so $`\rho` is not $`\pm1`. Only the loops, not the individual matrices, see a trivial
+Maslov phase. Nor does the vanishing hold without the Lagrangian condition: the loop
+$`t \mapsto e^{2\pi i t}` of $`U(1) \subseteq \operatorname{Sp}(2, \mathbb{R})`, whose rotations by
+angles other than $`0` and $`\pi` preserve no line, has Maslov index $`1`
+({name}`TauCeti.GLSymplectic.maslovIndex_scalarRotationLoop`).
 
 ## Main results
 
-* `TauCeti.GLSymplectic.maslovPhase_leviHom`: `ρ(diag(A, A⁻ᵀ)) = sign (det A)`.
-* `TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero`: a loop of symplectic matrices
-  preserving the vertical Lagrangian has Maslov index zero.
-* `TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero`: the same for the horizontal
-  Lagrangian.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_frameChange_of_toBlocks₁₂_eq_zero`,
-  `TauCeti.GLSymplectic.conleyZehnderIndex_frameChange_of_toBlocks₂₁_eq_zero`: changing the frame
-  along such a loop keeps the Conley–Zehnder index.
+* {forward}`TauCeti.GLSymplectic.maslovPhase_leviHom`:
+  $`\rho(\operatorname{diag}(A, A^{-T})) = \operatorname{sign}(\det A)`.
+* {forward}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero`: a loop of symplectic
+  matrices preserving the vertical Lagrangian has Maslov index zero.
+* {forward}`TauCeti.GLSymplectic.maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero`: the same for the
+  horizontal Lagrangian.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_frameChange_of_toBlocks₁₂_eq_zero`,
+  {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_frameChange_of_toBlocks₂₁_eq_zero`: changing the
+  frame along such a loop keeps the Conley–Zehnder index.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.2 (the canonical grading of the Floer
-  homology of `T*Q`).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford Graduate
-  Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the map `ρ` and the Maslov
-  index of loops of symplectic matrices).
+  homology of $`T\cdot Q`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford Graduate
+  Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the map $`\rho` and the
+  Maslov index of loops of symplectic matrices).
 -/
 
 public section
@@ -89,11 +100,12 @@ namespace TauCeti.GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-! ### The map `ρ` on the Levi subgroup -/
+/-! ### The map $`\rho` on the Levi subgroup -/
 
-/-- **`ρ` on the Levi subgroup.** The map `ρ` sends the block diagonal symplectic matrix
-`diag(A, A⁻ᵀ)` to the sign of `det A`: the orthogonal polar factor `diag(U, U)` is the
-realification of the real orthogonal matrix `U`, whose determinant is `det A / |det A|`. -/
+/-- *$`\rho` on the Levi subgroup.* The map $`\rho` sends the block diagonal symplectic matrix
+$`\operatorname{diag}(A, A^{-T})` to the sign of {lean}`det A`: the orthogonal polar factor
+$`\operatorname{diag}(U, U)` is the realification of the real orthogonal matrix $`U`, whose
+determinant is $`\det A / |\det A|`. -/
 theorem maslovPhase_leviHom (A : GL n ℝ) :
     (maslovPhase (leviHom A) : ℂ) = ((SignType.sign (A : Matrix n n ℝ).det : ℝ) : ℂ) := by
   set U := Units.polarUnitary A
@@ -111,7 +123,7 @@ theorem maslovPhase_leviHom (A : GL n ℝ) :
   rw [Subtype.coe_mk, ← RingHom.mapMatrix_apply, ← RingHom.map_det, hdet]
   simp
 
-/-- On the Levi subgroup, `ρ` squares to `1`. -/
+/-- On the Levi subgroup, $`\rho` squares to $`1`. -/
 theorem maslovPhase_leviHom_sq (A : GL n ℝ) : maslovPhase (leviHom A) ^ 2 = 1 := by
   ext
   rw [Circle.coe_pow, maslovPhase_leviHom, Circle.coe_one]
@@ -119,9 +131,9 @@ theorem maslovPhase_leviHom_sq (A : GL n ℝ) : maslovPhase (leviHom A) ^ 2 = 1 
 
 /-! ### Loops preserving a coordinate Lagrangian -/
 
-/-- **A loop preserving the vertical Lagrangian has Maslov index zero.** If every matrix of a loop
+/-- *A loop preserving the vertical Lagrangian has Maslov index zero.* If every matrix of a loop
 of symplectic matrices has vanishing upper right block, so that it maps the momentum directions
-`0 ⊕ ℝⁿ` to themselves, the loop has Maslov index zero. -/
+$`0 \oplus \mathbb{R}^n` to themselves, the loop has Maslov index zero. -/
 theorem maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero {A : GLSymplectic n ℝ} (γ : Path A A)
     (hγ : ∀ t, ((γ t : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ).toBlocks₁₂ = 0) :
     maslovIndex γ = 0 := by
@@ -170,10 +182,10 @@ theorem maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero {A : GLSymplectic n ℝ} (
   rw [hB]
   exact maslovPhase_leviHom_sq B
 
-/-- **A loop preserving the horizontal Lagrangian has Maslov index zero.** If every matrix of a
-loop of symplectic matrices has vanishing lower left block, so that it maps the positions
-`ℝⁿ ⊕ 0` to themselves, the loop has Maslov index zero. Conjugation by `J` exchanges the two
-coordinate Lagrangians. -/
+/-- *A loop preserving the horizontal Lagrangian has Maslov index zero.* If every matrix of a loop
+of symplectic matrices has vanishing lower left block, so that it maps the positions
+$`\mathbb{R}^n \oplus 0` to themselves, the loop has Maslov index zero. Conjugation by {name}`J`
+exchanges the two coordinate Lagrangians. -/
 theorem maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero {A : GLSymplectic n ℝ} (γ : Path A A)
     (hγ : ∀ t, ((γ t : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ).toBlocks₂₁ = 0) :
     maslovIndex γ = 0 := by
@@ -187,8 +199,8 @@ theorem maslovIndex_eq_zero_of_toBlocks₂₁_eq_zero {A : GLSymplectic n ℝ} (
 
 /-! ### The Conley–Zehnder index in vertical frames -/
 
-/-- **Vertical frames give the same Conley–Zehnder index.** Changing the frame of a path of
-symplectic matrices along a loop preserving the vertical Lagrangian, `t ↦ g(t)⁻¹ Ψ(t) g(0)`, keeps
+/-- *Vertical frames give the same Conley–Zehnder index.* Changing the frame of a path of symplectic
+matrices along a loop preserving the vertical Lagrangian, $`t \mapsto g(t)^{-1} \Psi(t) g(0)`, keeps
 its Conley–Zehnder index. -/
 theorem conleyZehnderIndex_frameChange_of_toBlocks₁₂_eq_zero {A B C : GLSymplectic n ℝ}
     (g : Path A A)
@@ -197,7 +209,7 @@ theorem conleyZehnderIndex_frameChange_of_toBlocks₁₂_eq_zero {A B C : GLSymp
     conleyZehnderIndex (frameChange g Ψ) = conleyZehnderIndex Ψ := by
   simp [conleyZehnderIndex_frameChange, maslovIndex_eq_zero_of_toBlocks₁₂_eq_zero g hg]
 
-/-- **Horizontal frames give the same Conley–Zehnder index.** Changing the frame of a path of
+/-- *Horizontal frames give the same Conley–Zehnder index.* Changing the frame of a path of
 symplectic matrices along a loop preserving the horizontal Lagrangian keeps its Conley–Zehnder
 index. -/
 theorem conleyZehnderIndex_frameChange_of_toBlocks₂₁_eq_zero {A B C : GLSymplectic n ℝ}

@@ -12,20 +12,25 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # Cross Gram bounds for nearby Bessel frames
 
-The normalized frame columns are those indexed by `besselFrame` in `y` and `y * D * g * D⁻¹`,
-where `D` is the frame dilation. A frame box bounds both families' Euclidean column norms by `L`.
-Right multiplication by `D` restores the original columns, multiplying each column norm by
-its scale norm `‖d i‖`. The bound `‖d i‖ ^ 2 ≤ S` controls this transfer and yields bounds for
-the entries and leading principal minors of the unnormalized cross Gram matrix.
+The normalized frame columns are those indexed by {name}`TauCeti.besselFrame` in $`y` and
+$`y \cdot D \cdot g \cdot D^{-1}`, where $`D` is the frame dilation. A frame box bounds both
+families' Euclidean column norms by $`L`. Right multiplication by $`D` restores the original
+columns, multiplying each column norm by its scale norm $`\|d i\|`. The bound $`\|d i\|^2 \le S`
+controls this transfer and yields bounds for the entries and leading principal minors of the
+unnormalized cross Gram matrix.
 
-The application and its constants are those of `New.Filling.IsNear.norm_frameProducts_le`
-and `New.Filling.IsNear.norm_map_leadingMinor_sq_le` in `New/Spanning/Unfolding/Terms.lean`
+The application and its constants are those of the source's norm bound for frame products
+and the source's squared norm bound for leading minors in [New/Spanning/Unfolding/Terms.lean][Terms]
 of [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[Terms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Terms.lean
 -/
 
 public section
@@ -38,7 +43,7 @@ namespace Matrix
 variable {𝕜 X : Type*} [RCLike 𝕜] [Fintype X] [DecidableEq X] {r : ℕ}
 
 /-- The negative member of a normalized Bessel frame has Euclidean norm at least one because
-its self-pairing for the split form is `−1`. -/
+its self-pairing for the split form is $`-1`. -/
 theorem one_le_norm_col_besselFrame_last
     (y : unitaryGroupOf (splitGram r (middleGram (κ := X) (1 : 𝕜)))) :
     1 ≤ ‖toLp 2 ((y.val : Matrix (BesselIndex r X) (BesselIndex r X) 𝕜).col
@@ -74,9 +79,9 @@ theorem one_le_norm_col_besselFrame_last
     simp [col_apply, Pi.smul_apply, mul_comm]
   rw [hcol, toLp_smul, norm_smul]
 
-/-- For self-adjoint isotropic scales, normalized frame column norms bounded by `L`, and
-squared scale norms bounded by `S`, the unnormalized frame Gram matrix factors as `Uᴴ * V`.
-Each squared column norm of `U` and `V` is at most `S * L ^ 2`. -/
+/-- For self-adjoint isotropic scales, normalized frame column norms bounded by {lean}`L`, and
+squared scale norms bounded by {lean}`S`, the unnormalized frame Gram matrix factors as
+$`U^{\mathsf{H}} \cdot V`. Each squared column norm of $`U` and $`V` is at most $`S \cdot L^2`. -/
 private theorem exists_frameGram_eq_conjTranspose_mul
     (g : Matrix (BesselIndex r X) (BesselIndex r X) 𝕜)
     (d : Fin (r + 1) → 𝕜ˣ) (hd : ∀ i : Fin r, star (d i.castSucc : 𝕜) = d i.castSucc)
@@ -136,10 +141,11 @@ private theorem exists_frameGram_eq_conjTranspose_mul
     rw [col_submatrix_eq_comp, Function.comp_id, norm_toLp_col_mul_of_conjTranspose_mul_self hJJ]
     exact hV
 
-/-- If the normalized columns of `y` and `y * D * g * D⁻¹` have Euclidean norm at most `L`,
-where `D` is the frame dilation, the isotropic scales `d i.castSucc` are self-adjoint, and the
-squared norms of all scales are at most `S`, then the unnormalized cross Gram entries have norm
-at most `S * L ^ 2`. The negative-line scale need not be self-adjoint. -/
+/-- If the normalized columns of {lean}`y` and $`y \cdot D \cdot g \cdot D^{-1}` have Euclidean norm
+at most {lean}`L`, where $`D` is the frame dilation, the isotropic scales
+{lean}`fun i : Fin r => d i.castSucc` are self-adjoint, and the squared norms of all scales are at
+most {lean}`S`, then the unnormalized cross Gram entries have norm at most $`S \cdot L^2`. The
+negative-line scale need not be self-adjoint. -/
 theorem norm_frameGram_apply_le
     (g : Matrix (BesselIndex r X) (BesselIndex r X) 𝕜) (d : Fin (r + 1) → 𝕜ˣ)
     (hd : ∀ i : Fin r, star (d i.castSucc : 𝕜) = d i.castSucc)
@@ -157,10 +163,10 @@ theorem norm_frameGram_apply_le
   refine (norm_inner_le_norm (𝕜 := 𝕜) (toLp 2 (U.col i)) (toLp 2 (V.col j))).trans ?_
   nlinarith only [hU i, hV j, sq_nonneg (‖toLp 2 (U.col i)‖ - ‖toLp 2 (V.col j)‖)]
 
-/-- With both normalized frame column families bounded by `L`, squared scale norms bounded by
-`S`, and the isotropic scales `d i.castSucc` self-adjoint, the squared norm of the leading
-`l`-minor of the unnormalized cross Gram matrix is at most `(S * L ^ 2) ^ (2 * l)`.
-The negative-line scale need not be self-adjoint. -/
+/-- With both normalized frame column families bounded by {lean}`L`, squared scale norms bounded by
+{lean}`S`, and the isotropic scales {lean}`fun i : Fin r => d i.castSucc` self-adjoint, the squared
+norm of the leading {lean}`l`-minor of the unnormalized cross Gram matrix is at most
+$`(S \cdot L^2)^{2 \cdot l}`. The negative-line scale need not be self-adjoint. -/
 theorem norm_det_submatrix_castLE_frameGram_sq_le
     (g : Matrix (BesselIndex r X) (BesselIndex r X) 𝕜) (d : Fin (r + 1) → 𝕜ˣ)
     (hd : ∀ i : Fin r, star (d i.castSucc : 𝕜) = d i.castSucc)
@@ -191,7 +197,7 @@ theorem norm_det_submatrix_castLE_frameGram_sq_le
         exact (sq_nonneg _).trans (hU (e i))
     _ = _ := by simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, two_mul, pow_add]
 
-/-- The box bound implies `1 ≤ b` and controls the product of the scale bound and the squared
+/-- The box bound implies $`1 \le b` and controls the product of the scale bound and the squared
 box radius at the exponents used in the near-term estimates. -/
 private theorem frameBox_pow_bounds {b : ℝ} {r : ℕ} (h : 1 ≤ b ^ (6 * (r + 1) + 29)) :
     1 ≤ b ∧ b ^ (60 * (r + 1)) * (b ^ (6 * (r + 1) + 29)) ^ 2 ≤ b ^ (134 * (r + 1)) := by
@@ -201,9 +207,10 @@ private theorem frameBox_pow_bounds {b : ℝ} {r : ℕ} (h : 1 ≤ b ^ (6 * (r +
   rw [← pow_mul, ← pow_add]
   exact pow_le_pow_right₀ hb (by omega)
 
-/-- For `n = r + 1`, box radius `b^(6n+29)` and squared frame dilation scale norms `‖d i‖²`
-bounded by `b^(60n)` give a norm bound of `b^(134n)` for each unnormalized cross Gram entry.
-The isotropic scales `d i.castSucc` must be self-adjoint; the negative-line scale need not be. -/
+/-- For $`n = r + 1`, box radius $`b^{6n+29}` and squared frame dilation scale norms $`\|d(i)\|^2`
+bounded by $`b^{60n}` give a norm bound of $`b^{134n}` for each unnormalized cross Gram entry. The
+isotropic scales {lean}`fun i : Fin r => d i.castSucc` must be self-adjoint; the negative-line scale
+need not be. -/
 theorem norm_frameGram_apply_le_pow_of_box
     (g : Matrix (BesselIndex r X) (BesselIndex r X) 𝕜) (d : Fin (r + 1) → 𝕜ˣ)
     (hd : ∀ i : Fin r, star (d i.castSucc : 𝕜) = d i.castSucc)
@@ -220,10 +227,10 @@ theorem norm_frameGram_apply_le_pow_of_box
   (norm_frameGram_apply_le g d hd hscale y hbox hbox' i j).trans
     (frameBox_pow_bounds ((one_le_norm_col_besselFrame_last y).trans (hbox (Fin.last r)))).2
 
-/-- For `n = r + 1`, box radius `b^(6n+29)` and squared frame dilation scale norms `‖d i‖²`
-bounded by `b^(60n)` give a squared norm bound of `b^(270n²)` for each unnormalized leading
+/-- For $`n = r + 1`, box radius $`b^{6n+29}` and squared frame dilation scale norms $`\|d(i)\|^2`
+bounded by $`b^{60n}` give a squared norm bound of $`b^{270n^2}` for each unnormalized leading
 principal minor, including the empty minor and the full determinant. The isotropic scales
-`d i.castSucc` must be self-adjoint; the negative-line scale need not be. -/
+{lean}`fun i : Fin r => d i.castSucc` must be self-adjoint; the negative-line scale need not be. -/
 theorem norm_det_submatrix_castLE_frameGram_sq_le_pow_of_box
     (g : Matrix (BesselIndex r X) (BesselIndex r X) 𝕜) (d : Fin (r + 1) → 𝕜ˣ)
     (hd : ∀ i : Fin r, star (d i.castSucc : 𝕜) = d i.castSucc)

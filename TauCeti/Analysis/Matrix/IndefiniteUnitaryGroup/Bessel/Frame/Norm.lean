@@ -14,35 +14,47 @@ import TauCeti.Analysis.Matrix.Hermitian.IsotropicFrame
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Frame.Bounds
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Graded
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram–Schmidt residual norm bounds for Bessel frames
 
-This file gives the two-sided comparison between `TauCeti.besselLength` of an element `y` of the
-normalized graded unitary group `unitaryGroupOf (gradedGram X s 1)` and the Euclidean lengths of
-the unnormalized Gram–Schmidt residuals of its Bessel frame `TauCeti.gradedBesselFrameVector y`:
+This file gives the two-sided comparison between {name}`TauCeti.besselLength` of an element $`y` of
+the normalized graded unitary group
+$`\operatorname{unitaryGroupOf}(\operatorname{gradedGram}(X, s, 1))` and the Euclidean lengths of
+the unnormalized Gram–Schmidt residuals of its Bessel frame {name}`TauCeti.gradedBesselFrameVector`
+of $`y`:
 
-* `TauCeti.norm_gramSchmidt_gradedBesselFrameVector_mem_Icc` and
-  `TauCeti.norm_gramSchmidt_gradedBesselFrameVector_mem_Icc_of_besselLength_le`: every
-  unnormalized Gram–Schmidt residual of `TauCeti.gradedBesselFrameVector y` has Euclidean length
-  in `[(besselLength y)⁻¹, besselLength y]`, and therefore in `[M⁻¹, M]` whenever
-  `besselLength y ≤ M`.
-* `TauCeti.besselLength_le_of_norm_gramSchmidt`: conversely, for an odd string of length
-  `2 * ϱ + 1`, if every Gram–Schmidt residual has Euclidean length in `[M⁻¹, M]`, then
-  `besselLength y ≤ (4 * ϱ + 4) * M`.
-* `TauCeti.besselLength_le_of_antidiagonal_pairing`: if the Bessel frame of `y` extends to a
-  family `V 0, …, V (2 * ϱ)` of vectors of norm at most `M` with triangular antidiagonal
-  `gradedGram`-pairings of modulus at least `1`, then `besselLength y ≤ (4 * ϱ + 4) * M`.
+* {forward}`TauCeti.norm_gramSchmidt_gradedBesselFrameVector_mem_Icc` and
+  {forward}`TauCeti.norm_gramSchmidt_gradedBesselFrameVector_mem_Icc_of_besselLength_le`: every
+  unnormalized Gram–Schmidt residual of
+  {forward_lean (ns := TauCeti)}`gradedBesselFrameVector y` has Euclidean length in
+  $`[\operatorname{besselLength}(y)^{-1}, \operatorname{besselLength}(y)]`, and therefore in
+  $`[M^{-1}, M]` whenever $`\operatorname{besselLength}(y) \le M`.
+* {forward}`TauCeti.besselLength_le_of_norm_gramSchmidt`: conversely, for an odd string of length
+  $`2 \cdot \varrho + 1`, if every Gram–Schmidt residual has Euclidean length in $`[M^{-1}, M]`,
+  then $`\operatorname{besselLength}(y) \le (4 \cdot \varrho + 4) \cdot M`.
+* {forward}`TauCeti.besselLength_le_of_antidiagonal_pairing`: if the Bessel frame of $`y` extends to
+  a family $`V(0), \ldots, V(2 \cdot \varrho)` of vectors of norm at most $`M` with triangular
+  antidiagonal {forward_lean (ns := TauCeti)}`gradedGram`-pairings of modulus at least $`1`, then
+  $`\operatorname{besselLength}(y) \le (4 \cdot \varrho + 4) \cdot M`.
 
 ## Provenance
 
-The statements correspond to `New.norm_orthoFrame_mem_Icc`,
-`New.besselLength_le_of_norm_orthoFrame`, and `New.besselLength_le_of_dual` in
-`grh/src/New/Spanning/Bessel/Basic.lean` of [grh-lean][sp] (revision `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from `ℂ` to any `RCLike` field (and to arbitrary
-string length `s` for the forward direction), with the sharper linear constant `(4 * ϱ + 4) * M`.
+The statements correspond to the source's lemma placing the norms of the orthogonal frame in an
+interval, the source's bound on the Bessel length from the norms of the orthogonal frame, and the
+source's bound on the Bessel length from a dual family in
+[grh/src/New/Spanning/Bessel/Basic.lean][Basic] of [grh-lean][sp] (revision
+[72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
+$`\mathbb{C}` to any {name}`RCLike` field (and to arbitrary string length $`s` for the forward
+direction), with the sharper linear constant $`(4 \cdot \varrho + 4) \cdot M`.
 
 [sp]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/Basic.lean
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,8 +66,8 @@ namespace TauCeti
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [Fintype X] [DecidableEq X]
 
-/-- Every Gram–Schmidt residual of the Bessel frame of `y` has Euclidean length in
-`[(besselLength y)⁻¹, besselLength y]`. -/
+/-- Every Gram–Schmidt residual of the Bessel frame of {lean}`y` has Euclidean length in
+{lean}`[(besselLength y)⁻¹, besselLength y]`. -/
 theorem norm_gramSchmidt_gradedBesselFrameVector_mem_Icc {s : ℕ}
     (y : unitaryGroupOf (gradedGram X s (1 : 𝕜))) (i : Fin ((s + 1) / 2)) :
     ‖gramSchmidt 𝕜 (gradedBesselFrameVector y) i‖ ∈
@@ -103,8 +115,8 @@ theorem norm_gramSchmidt_gradedBesselFrameVector_mem_Icc {s : ℕ}
       (one_le_norm_val_of_mem_unitaryGroupOf gradedGram_one_mem_unitary z.property)
   exact ⟨(inv_anti₀ hz_pos hz_le).trans hmem.1, hmem.2.trans hz_le⟩
 
-/-- If `besselLength y ≤ M`, then every Gram–Schmidt residual of the Bessel frame of `y` has
-Euclidean length in `[M⁻¹, M]`. -/
+/-- If {lean}`besselLength y ≤ M`, then every Gram–Schmidt residual of the Bessel frame of {lean}`y`
+has Euclidean length in $`[M^{-1}, M]`. -/
 theorem norm_gramSchmidt_gradedBesselFrameVector_mem_Icc_of_besselLength_le {s : ℕ}
     (y : unitaryGroupOf (gradedGram X s (1 : 𝕜))) {M : ℝ} (hM : besselLength y ≤ M)
     (i : Fin ((s + 1) / 2)) :
@@ -158,8 +170,9 @@ private theorem exists_isotropic_dual_of_ortho_frame {ϱ : ℕ}
       hViso hZV
   exact ⟨W, hVJW, hWJW, hZJW, fun a ↦ by rw [hWnorm a, hVcol a, hAcol _ a.isLt.le]⟩
 
-/-- For an odd string of length `2 * ϱ + 1`, if every Gram–Schmidt residual of the Bessel frame
-of `y` has Euclidean length in `[M⁻¹, M]`, then `besselLength y ≤ (4 * ϱ + 4) * M`. -/
+/-- For an odd string of length $`2 \cdot \varrho + 1`, if every Gram–Schmidt residual of the Bessel
+frame of {lean}`y` has Euclidean length in $`[M^{-1}, M]`, then
+{lean}`besselLength y ≤ (4 * ϱ + 4) * M`. -/
 theorem besselLength_le_of_norm_gramSchmidt {ϱ : ℕ}
     (y : unitaryGroupOf (gradedGram X (2 * ϱ + 1) (1 : 𝕜))) {M : ℝ}
     (hlen : ∀ i : Fin ((2 * ϱ + 1 + 1) / 2),
@@ -193,10 +206,11 @@ theorem besselLength_le_of_norm_gramSchmidt {ϱ : ℕ}
       by simpa [z, mul_assoc] using norm_add_one_le_of_norm_col_inv_le (q.val⁻¹ * z) hM1 hcol⟩
   push_cast at hlen_le; linarith
 
-/-- If the Bessel frame of `y` extends to a family `V 0, …, V (2 * ϱ)` of vectors of norm at most
-`M` whose Hermitian pairings vanish for `ϱ < a`, `a + b < 2 * ϱ` and have modulus at least `1`
-for `ϱ < a`, `a + b = 2 * ϱ` (the `a = ϱ` pairings follow automatically from `y` preserving
-`gradedGram`), then `besselLength y ≤ (4 * ϱ + 4) * M`. -/
+/-- If the Bessel frame of {lean}`y` extends to a family $`V(0), \ldots, V(2 \cdot \varrho)` of
+vectors of norm at most {lean}`M` whose Hermitian pairings vanish for $`\varrho < a`,
+$`a + b < 2 \cdot \varrho` and have modulus at least $`1` for $`\varrho < a`,
+$`a + b = 2 \cdot \varrho` (the $`a = \varrho` pairings follow automatically from {lean}`y`
+preserving {name}`gradedGram`), then {lean}`besselLength y ≤ (4 * ϱ + 4) * M`. -/
 theorem besselLength_le_of_antidiagonal_pairing {ϱ : ℕ}
     (y : unitaryGroupOf (gradedGram X (2 * ϱ + 1) (1 : 𝕜))) {M : ℝ}
     {V : ℕ → EuclideanSpace 𝕜 (X ⊕ Fin (2 * ϱ + 1))}

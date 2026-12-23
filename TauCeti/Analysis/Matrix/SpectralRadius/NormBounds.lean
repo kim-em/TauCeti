@@ -8,17 +8,21 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Normed.Algebra.Spectrum
 import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norm bounds on the spectral radius of a real matrix
 
-The complex spectral radius of a real square matrix is bounded by both its real `ℓ²`
-and `ℓ∞` operator norms, as stated in `Matrix.spectralRadius_map_le_l2_opNorm` and
-`Matrix.spectralRadius_map_le_linfty_opNorm`, respectively. In particular, either norm
+The complex spectral radius of a real square matrix is bounded by both its real $`\mathcal{l}^2`
+and $`\ell^\infty` operator norms, as stated in
+{forward}`Matrix.spectralRadius_map_le_l2_opNorm` and
+{forward}`Matrix.spectralRadius_map_le_linfty_opNorm`, respectively. In particular, either norm
 being less than one implies that the spectral radius is less than one, a standard
 criterion for convergence of matrix powers to zero.
 
-See Horn and Johnson, *Matrix Analysis*, Theorem 5.6.9.
+See Horn and Johnson, _Matrix Analysis_, Theorem 5.6.9.
 -/
 
 public section
@@ -29,8 +33,8 @@ variable {n : Type*} [Fintype n]
 
 open scoped Matrix.Norms.L2Operator in
 variable [DecidableEq n] in
-/-- The complex spectral radius of a real square matrix `A` is bounded by its real
-`ℓ²` operator norm. -/
+/-- The complex spectral radius of a real square matrix {lean}`A` is bounded by its real
+$`\mathcal{l}^2` operator norm. -/
 theorem spectralRadius_map_le_l2_opNorm (A : Matrix n n ℝ) :
     spectralRadius ℂ (A.map (algebraMap ℝ ℂ)) ≤ ‖A‖ₑ := by
   have hnorm : ‖A.map (algebraMap ℝ ℂ)‖ₑ = ‖A‖ₑ := by
@@ -39,8 +43,8 @@ theorem spectralRadius_map_le_l2_opNorm (A : Matrix n n ℝ) :
   exact (spectralRadius_le_eNorm ℂ (A.map (algebraMap ℝ ℂ))).trans_eq hnorm
 
 open scoped Matrix.Norms.Operator in
-/-- The complex spectral radius of a real square matrix `A` is bounded by its real maximum
-absolute row sum (the `ℓ∞` operator norm). -/
+/-- The complex spectral radius of a real square matrix {lean}`A` is bounded by its real maximum
+absolute row sum (the $`\ell^\infty` operator norm). -/
 theorem spectralRadius_map_le_linfty_opNorm (A : Matrix n n ℝ) :
     spectralRadius ℂ (A.map (algebraMap ℝ ℂ)) ≤ ‖A‖ₑ := by
   have hnorm : ‖A.map (algebraMap ℝ ℂ)‖ₑ = ‖A‖ₑ := by

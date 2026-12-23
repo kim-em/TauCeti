@@ -10,45 +10,53 @@ public import Mathlib.Topology.Order.Compact
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact order intervals for the Loewner order
 
-For the Loewner order on square matrices over `ℝ` or `ℂ` (`open scoped MatrixOrder`), every closed
-interval `Set.Icc a b` is compact. If the interval is nonempty, then `b - a` is positive
-semidefinite and every `x` in it has `0 ≤ x - a ≤ b - a`, so the spectrum of `x - a` lies in
-`[0, r]` for any upper bound `r` of the spectrum of `b - a`; the `ℓ²` operator norm of `x - a`,
-which is its spectral radius, is then at most `r`. The interval is closed because the Loewner
-order is.
+For the Loewner order on square matrices over $`\mathbb{R}` or $`\mathbb{C}`
+({syntax command}`open scoped MatrixOrder`), every closed interval {name}`Set.Icc` $`a` $`b` is
+compact. If the interval is nonempty, then $`b - a` is positive semidefinite and every $`x` in it
+has $`0 \le x - a \le b - a`, so the spectrum of $`x - a` lies in $`[0, r]` for any upper bound
+$`r` of the spectrum of $`b - a`; the $`\mathcal{l}^2` operator norm of $`x - a`, which is its
+spectral radius, is then at most $`r`. The interval is closed because the Loewner order is.
 
 This is the compactness behind fixed-point arguments on sets of matrices such as
-`{S | α • 1 ≤ S ≤ β • 1}`, which are also convex.
+$`\{S \mid \alpha \cdot 1 \le S \le \beta \cdot 1\}`, which are also convex.
 
 Reindexing rows and columns along one equivalence preserves and reflects the Loewner order.
-Congruence by a rectangular matrix preserves the Loewner order. A rectangular matrix `T` satisfies
-`Tᴴ * T ≤ 1` exactly when `T * Tᴴ ≤ 1`, since the two products have the same nonzero eigenvalues.
-If the spectra of two Hermitian matrices lie in an interval `[a, b]`, then both lie between `a • 1`
-and `b • 1`, hence so does each convex combination of them, whose spectrum therefore lies in
-`[a, b]` as well. A scalar lower bound `c ≤ A` of a Hermitian matrix places its spectrum in every
-upper set containing `c`, and the least eigenvalue is such a bound.
+Congruence by a rectangular matrix preserves the Loewner order. A rectangular matrix $`T` satisfies
+$`T^H T \le 1` exactly when $`T T^H \le 1`, since the two products have the same nonzero
+eigenvalues. If the spectra of two Hermitian matrices lie in an interval $`[a, b]`, then both lie
+between $`a \cdot 1` and $`b \cdot 1`, hence so does each convex combination of them, whose spectrum
+therefore lies in $`[a, b]` as well. A scalar lower bound $`c \le A` of a Hermitian matrix places
+its spectrum in every upper set containing $`c`, and the least eigenvalue is such a bound.
 
 ## Main statements
 
-* `Matrix.instCompactIccSpace`: the Loewner order on `Matrix n n 𝕜` has compact closed intervals.
-* `Matrix.submatrix_le_submatrix_iff`: `A.submatrix e e ≤ B.submatrix e e ↔ A ≤ B` for an
-  equivalence `e`.
-* `Matrix.conjTranspose_mul_mul_le_conjTranspose_mul_mul`: rectangular congruence is monotone.
-* `Matrix.conjTranspose_mul_self_le_one_iff`: `Tᴴ * T ≤ 1 ↔ T * Tᴴ ≤ 1`.
-* `Matrix.exists_le_mul_eq_mul_smul`: a positive semidefinite matrix has a majorant preserving
-  the range of a given isometry, with prescribed scaling of its compression.
-* `Matrix.IsHermitian.le_of_re_star_dotProduct_mulVec_le`: a Hermitian matrix `A` is at most `B`
-  in the Loewner order when `RCLike.re (star x ⬝ᵥ A *ᵥ x) ≤ RCLike.re (star x ⬝ᵥ B *ᵥ x)` for all
-  vectors `x`.
-* `Matrix.IsHermitian.spectrum_one_sub_smul_add_smul_subset`: the real spectrum of a convex
+* {forward}`Matrix.instCompactIccSpace`: the Loewner order on {forward_lean}`Matrix n n 𝕜` has
+  compact closed intervals.
+* {forward}`Matrix.submatrix_le_submatrix_iff`:
+  $`\operatorname{submatrix}(A, e, e) \le \operatorname{submatrix}(B, e, e) \iff A \le B` for an
+  equivalence $`e`.
+* {forward}`Matrix.conjTranspose_mul_mul_le_conjTranspose_mul_mul`: rectangular congruence is
+  monotone.
+* {forward}`Matrix.conjTranspose_mul_self_le_one_iff`: $`T^H T \le 1 \iff T T^H \le 1`.
+* {forward}`Matrix.exists_le_mul_eq_mul_smul`: a positive semidefinite matrix has a majorant
+  preserving the range of a given isometry, with prescribed scaling of its compression.
+* {forward}`Matrix.IsHermitian.le_of_re_star_dotProduct_mulVec_le`: a Hermitian matrix $`A` is at
+  most $`B` in the Loewner order when
+  $`\operatorname{re}(\operatorname{star}(x) \cdot A x) \le \operatorname{re}(\operatorname{star}(x) \cdot B x)`
+  for all vectors $`x`.
+* {forward}`Matrix.IsHermitian.spectrum_one_sub_smul_add_smul_subset`: the real spectrum of a convex
   combination of Hermitian matrices whose spectra lie in an interval lies in that interval.
-* `Matrix.IsHermitian.exists_mem_algebraMap_le`: the least eigenvalue is a scalar lower bound.
-* `Matrix.IsHermitian.spectrum_subset_of_algebraMap_le`: a scalar lower bound `c ≤ B` places the
-  spectrum of `B` in every upper set containing `c`.
+* {forward}`Matrix.IsHermitian.exists_mem_algebraMap_le`: the least eigenvalue is a scalar lower
+  bound.
+* {forward}`Matrix.IsHermitian.spectrum_subset_of_algebraMap_le`: a scalar lower bound $`c \le B`
+  places the spectrum of $`B` in every upper set containing $`c`.
 -/
 
 public section
@@ -65,7 +73,7 @@ theorem conjTranspose_mul_mul_le_conjTranspose_mul_mul {m n 𝕜 : Type*} [RCLik
     (le_iff.mp h).conjTranspose_mul_mul_same V
 
 /-- A rectangular matrix is a contraction exactly when its conjugate transpose is one:
-`Tᴴ * T ≤ 1` if and only if `T * Tᴴ ≤ 1`. -/
+{lean}`Tᴴ * T ≤ 1` if and only if {lean}`T * Tᴴ ≤ 1`. -/
 theorem conjTranspose_mul_self_le_one_iff {m n 𝕜 : Type*} [RCLike 𝕜] [Fintype m]
     [DecidableEq m] [Fintype n] [DecidableEq n] {T : Matrix m n 𝕜} :
     Tᴴ * T ≤ 1 ↔ T * Tᴴ ≤ 1 := by
@@ -85,9 +93,9 @@ theorem conjTranspose_mul_self_le_one_iff {m n 𝕜 : Type*} [RCLike 𝕜] [Fint
   · simp
   · rw [hspec hx]
 
-/-- The dilation step: for an isometry `V`, a positive semidefinite `A` and `s ≠ 0`, there is a
-matrix `B ≥ A` with `B V = V ((1 + s²) Vᴴ A V)`, namely `B = A + Rᴴ A R` with
-`R = s V Vᴴ - s⁻¹ (1 - V Vᴴ)`. -/
+/-- The dilation step: for an isometry {lean}`V`, a positive semidefinite {lean}`A` and $`s \ne 0`,
+there is a matrix $`B \ge A` with $`B V = V((1 + s^2) V^H A V)`, namely $`B = A + R^H A R` with
+$`R = s V V^H - s^{-1} (1 - V V^H)`. -/
 theorem exists_le_mul_eq_mul_smul {m n 𝕜 : Type*} [RCLike 𝕜] [Fintype m] [Fintype n]
     [DecidableEq n] (V : Matrix m n 𝕜) {A : Matrix m m 𝕜} (hA0 : 0 ≤ A) (hV : Vᴴ * V = 1)
     {s : ℝ} (hs : s ≠ 0) :
@@ -111,8 +119,8 @@ theorem exists_le_mul_eq_mul_smul {m n 𝕜 : Type*} [RCLike 𝕜] [Fintype m] [
     _ = V * ((1 + s ^ 2) • (Vᴴ * A * V)) := by
         simp only [hP, Matrix.mul_assoc, Matrix.mul_smul]
 
-/-- Two Hermitian matrices over `𝕜` satisfy `A ≤ B` in the Loewner order if the real part of the
-quadratic form of `A` is bounded by that of `B` on every vector. -/
+/-- Two Hermitian matrices over {lean}`𝕜` satisfy $`A \le B` in the Loewner order if the real part
+of the quadratic form of {lean}`A` is bounded by that of {lean}`B` on every vector. -/
 theorem IsHermitian.le_of_re_star_dotProduct_mulVec_le {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n]
     {A B : Matrix n n 𝕜} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (h : ∀ x : n → 𝕜, RCLike.re (star x ⬝ᵥ A *ᵥ x) ≤ RCLike.re (star x ⬝ᵥ B *ᵥ x)) :
@@ -164,7 +172,7 @@ theorem submatrix_le_submatrix_iff {m : Type*} (e : m ≃ n) {A B : Matrix n n �
 
 omit [Finite n] in
 /-- The real spectrum of a convex combination of Hermitian matrices whose real spectra lie in an
-interval `I` (an order-connected set) lies in `I`. -/
+interval {lean}`I` (an order-connected set) lies in {lean}`I`. -/
 theorem IsHermitian.spectrum_one_sub_smul_add_smul_subset [Fintype n] [DecidableEq n]
     {A B : Matrix n n 𝕜} (hA : A.IsHermitian) (hB : B.IsHermitian) {I : Set ℝ} (hI : I.OrdConnected)
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
@@ -217,7 +225,8 @@ theorem IsHermitian.exists_mem_algebraMap_le [Nonempty n] {A : Matrix n n 𝕜} 
     (ContinuousFunctionalCalculus.spectrum_nonempty A hA.isSelfAdjoint)
   exact ⟨c, hAI hc, algebraMap_le_of_le_spectrum hmin hA.isSelfAdjoint⟩
 
-/-- A Hermitian matrix dominating a scalar from an upper set `I` of `ℝ` has its spectrum in `I`. -/
+/-- A Hermitian matrix dominating a scalar from an upper set {lean}`I` of $`\mathbb{R}` has its
+spectrum in {lean}`I`. -/
 theorem IsHermitian.spectrum_subset_of_algebraMap_le {B : Matrix n n 𝕜} (hB : B.IsHermitian)
     {I : Set ℝ} (hI : IsUpperSet I) {c : ℝ} (hc : c ∈ I)
     (h : algebraMap ℝ (Matrix n n 𝕜) c ≤ B) : spectrum ℝ B ⊆ I := fun x hx ↦

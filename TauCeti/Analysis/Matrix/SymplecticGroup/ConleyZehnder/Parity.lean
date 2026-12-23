@@ -12,50 +12,60 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
 import TauCeti.Data.SignType.Parity
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RankOne
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity of the Conley–Zehnder index
 
-For a path `Ψ` of symplectic matrices of size `2n` from the identity to a matrix `B` without the
-eigenvalue `1`, the Conley–Zehnder index is an integer whose parity is the sign of `det (1 - B)`:
+For a path $`\Psi` of symplectic matrices of size $`2n` from the identity to a matrix $`B` without
+the eigenvalue $`1`, the Conley–Zehnder index is an integer whose parity is the sign of
+$`\det (1 - B)`:
 
-`(-1) ^ (n - CZ(Ψ)) = sign det (1 - B)`
+$`(-1)^{n - \operatorname{CZ}(\Psi)} = \operatorname{sign} \det (1 - B)`
 
-(`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq_of_one`). For a path between two such
-matrices `A` and `B`, the index is an integer with `(-1) ^ CZ(Ψ) = sign (det (1 - A) det (1 - B))`
-(`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq`). These are the forms
-`e^{πi CZ(Ψ)} = (-1)ⁿ sign det (1 - B)` (`TauCeti.GLSymplectic.exp_conleyZehnderIndex_of_one`) and
-`e^{πi CZ(Ψ)} = sign (det (1 - A) det (1 - B))` (`TauCeti.GLSymplectic.exp_conleyZehnderIndex`).
+({forward}`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq_of_one`). For a path between two
+such matrices $`A` and $`B`, the index is an integer with
+$`(-1)^{\operatorname{CZ}(\Psi)} = \operatorname{sign} (\det (1 - A) \det (1 - B))`
+({forward}`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq`). These are the forms
+$`e^{\pi i \operatorname{CZ}(\Psi)} = (-1)^n \operatorname{sign} \det (1 - B)`
+({forward}`TauCeti.GLSymplectic.exp_conleyZehnderIndex_of_one`) and
+$`e^{\pi i \operatorname{CZ}(\Psi)} = \operatorname{sign} (\det (1 - A) \det (1 - B))`
+({forward}`TauCeti.GLSymplectic.exp_conleyZehnderIndex`).
 
-For `n = 1`, `det (1 - B) = 2 - trace B` (`TauCeti.GLSymplectic.det_one_sub_eq_two_sub_trace`), so
-the matrices with `det (1 - B) < 0` are the positive hyperbolic ones: their orbits have
-even index, and the elliptic and negative hyperbolic ones have odd index
-(`TauCeti.GLSymplectic.two_lt_trace_iff_even_conleyZehnderIndex_fin_one`). The sign of `det (1 - B)`
-is also the sign by which a fixed point of a map with linearization `B` counts in the Lefschetz
-number, so the parity of the index records the local fixed point index.
+For $`n = 1`, $`\det(1 - B) = 2 - \operatorname{trace}(B)`
+({name}`TauCeti.GLSymplectic.det_one_sub_eq_two_sub_trace`), so the matrices with
+$`\det (1 - B) < 0` are the positive hyperbolic ones: their orbits have even index, and the elliptic
+and negative hyperbolic ones have odd index
+({forward}`TauCeti.GLSymplectic.two_lt_trace_iff_even_conleyZehnderIndex_fin_one`). The sign of
+$`\det (1 - B)` is also the sign by which a fixed point of a map with linearization $`B` counts in
+the Lefschetz number, so the parity of the index records the local fixed point index.
 
 ## Proof
 
-The index is `-μ` for the Maslov index `μ` of the path `t ↦ U (Ψ t)` of unitary graph frames, and
-`e^{πi μ}` is the quotient of the endpoint values of `U ↦ det U e^{-πi s(U Uᵀ)}`, where `s` is the
-spectral angle sum (`Matrix.UnitaryGroup.exp_maslovIndex_mul_det_mul_exp_spectralAngleSum`).
-At the identity the graph frame is a positive multiple of a real positive definite matrix and
-`U Uᵀ = 1`, so this value is a positive real number. At a matrix `B`, the number
-`e^{-πi s(W)} det (1 - W)` is a nonnegative real number for the unitary `W = U Uᵀ`
-(`Matrix.exp_neg_spectralAngleSum_mul_det_one_sub_nonneg`), and
-`det (1 - U Uᵀ) = det U det (conj U - U)` (`Matrix.UnitaryGroup.det_one_sub_souriau`). For the
-straightened graph frame `T Γ(B)` the difference `conj (T Γ(B)) - T Γ(B)` is `i √2 J (B - 1)`
-(`TauCeti.map_star_diagonalStraightening_mul_graphFrame_sub`), and the real orthonormalization
-multiplies it by a positive definite real matrix. So `det U e^{-πi s(U Uᵀ)}` is a positive multiple
-of `((-2) ^ n det (1 - B))⁻¹`, and `e^{πi CZ(Ψ)}`, a complex number of modulus one, is a real number
-with the sign of `(-1) ^ n det (1 - B)`.
+The index is $`-\mu` for the Maslov index $`\mu` of the path $`t \mapsto U(\Psi(t))` of unitary
+graph frames, and $`e^{\pi i \mu}` is the quotient of the endpoint values of
+$`U \mapsto \det U \, e^{-\pi i s(U U^T)}`, where $`s` is the spectral angle sum
+({name}`Matrix.UnitaryGroup.exp_maslovIndex_mul_det_mul_exp_spectralAngleSum`). At the identity the
+graph frame is a positive multiple of a real positive definite matrix and $`U U^T = 1`, so this
+value is a positive real number. At a matrix $`B`, the number $`e^{-\pi i s(W)} \det (1 - W)` is a
+nonnegative real number for the unitary $`W = U U^T`
+({name}`Matrix.exp_neg_spectralAngleSum_mul_det_one_sub_nonneg`), and
+$`\det (1 - U U^T) = \det U \det (\operatorname{conj}(U) - U)`
+({name}`Matrix.UnitaryGroup.det_one_sub_souriau`). For the straightened graph frame $`T \Gamma(B)`
+the difference $`\operatorname{conj}(T \Gamma(B)) - T \Gamma(B)` is $`i \sqrt{2} J (B - 1)`
+({name}`TauCeti.map_star_diagonalStraightening_mul_graphFrame_sub`), and the real orthonormalization
+multiplies it by a positive definite real matrix. So $`\det U \, e^{-\pi i s(U U^T)}` is a positive
+multiple of $`((-2)^n \det (1 - B))^{-1}`, and $`e^{\pi i \operatorname{CZ}(\Psi)}`, a complex
+number of modulus one, is a real number with the sign of $`(-1)^n \det (1 - B)`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Section 2.4 (the parity of the Conley–Zehnder index).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Section 2.4 (the parity of the Conley–Zehnder index).
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360.
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360.
 -/
 
 public section
@@ -69,14 +79,15 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 namespace GLSymplectic
 
-/-- The endpoint value `det U e^{-πi s(U Uᵀ)}` of the unitary graph frame `U` of `A`. -/
+/-- The endpoint value $`\det U \, e^{-\pi i s(U U^T)}` of the unitary graph frame $`U` of
+{lean}`A`. -/
 private noncomputable def frameValue (A : GLSymplectic n ℝ) : ℂ :=
   (graphUnitaryFrame A : Matrix (n ⊕ n) (n ⊕ n) ℂ).det *
     exp (-(↑(Real.pi * spectralAngleSum
       (souriau (graphUnitaryFrame A) : Matrix (n ⊕ n) (n ⊕ n) ℂ)) * Complex.I))
 
-/-- At the identity, `det U e^{-πi s(U Uᵀ)}` is a positive real number for the unitary graph
-frame `U`. -/
+/-- At the identity, $`\det U \, e^{-\pi i s(U U^T)}` is a positive real number for the unitary
+graph frame $`U`. -/
 private theorem exists_pos_frameValue_one :
     ∃ r : ℝ, 0 < r ∧ frameValue (1 : GLSymplectic n ℝ) = r := by
   obtain ⟨P, hP, hU⟩ := exists_posDef_coe_graphUnitaryFrame (1 : GLSymplectic n ℝ)
@@ -90,7 +101,8 @@ private theorem exists_pos_frameValue_one :
     diagonalStraightening_mul_graphFrame_one, det_mul, det_map_ofReal, det_map_ofReal]
   simp
 
-/-- The determinant of `(i √2) J M` for a real matrix `M` on `ℝ^{n ⊕ n}` is `(-2) ^ n det M`. -/
+/-- The determinant of $`(i \sqrt{2}) J M` for a real matrix {lean}`M` on $`\mathbb{R}^{n \oplus n}`
+is $`(-2)^n \det M`. -/
 private theorem det_I_mul_sqrt_two_smul_map_J_mul (M : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     ((Complex.I * ((√2 : ℝ) : ℂ)) • (J n ℝ * M).map ((↑) : ℝ → ℂ)).det =
       ↑((-2) ^ Fintype.card n * M.det) := by
@@ -102,8 +114,9 @@ private theorem det_I_mul_sqrt_two_smul_map_J_mul (M : Matrix (n ⊕ n) (n ⊕ n
   push_cast
   ring
 
-/-- At a symplectic matrix `A`, the number `det U e^{-πi s(U Uᵀ)}` for the unitary graph frame `U`,
-times `(-2) ^ n det (1 - A)` and a positive real number `d`, is a nonnegative real number. -/
+/-- At a symplectic matrix {lean}`A`, the number $`\det U \, e^{-\pi i s(U U^T)}` for the unitary
+graph frame $`U`, times $`(-2)^n \det (1 - A)` and a positive real number $`d`, is a nonnegative
+real number. -/
 private theorem exists_pos_frameValue_mul_nonneg (A : GLSymplectic n ℝ) :
     ∃ d : ℝ, 0 < d ∧
       0 ≤ frameValue A *
@@ -134,7 +147,7 @@ private theorem exists_pos_frameValue_mul_nonneg (A : GLSymplectic n ℝ) :
   rw [frameValue]
   ring
 
-/-- A nonzero complex number `p d` with `0 ≤ p d` is a positive real number. -/
+/-- A nonzero complex number {lean}`p * d` with $`0 \le p d` is a positive real number. -/
 private theorem exists_pos_eq_of_zero_le_mul {p : ℂ} {d : ℝ} (hp : p ≠ 0) (hd : d ≠ 0)
     (h : 0 ≤ p * d) : ∃ c : ℝ, 0 < c ∧ p * d = c := by
   have h' : ((0 : ℝ) : ℂ) ≤ p * d := by rwa [ofReal_zero]
@@ -144,8 +157,9 @@ private theorem exists_pos_eq_of_zero_le_mul {p : ℂ} {d : ℝ} (hp : p ≠ 0) 
   rw [← h0, ofReal_zero, mul_eq_zero] at this
   exact this.elim hp (by exact_mod_cast hd)
 
-/-- If `z` has modulus one, `z pB = pA ≠ 0`, and `pA dA`, `pB dB` are nonnegative real numbers for
-nonzero reals `dA`, `dB`, then `z` is the sign of `dA dB`. -/
+/-- If {lean}`z` has modulus one, {lean}`z * pB = pA`, {lean}`pA ≠ 0`, and {lean}`pA * dA`,
+{lean}`pB * dB` are nonnegative real numbers for nonzero reals {lean}`dA`, {lean}`dB`, then
+{lean}`z` is the sign of {lean}`dA * dB`. -/
 private theorem eq_sign_mul_of_mul_eq {z pA pB : ℂ} {dA dB : ℝ} (hz : ‖z‖ = 1) (hpA : pA ≠ 0)
     (hdA : dA ≠ 0) (hdB : dB ≠ 0) (hA : 0 ≤ pA * dA) (hB : 0 ≤ pB * dB) (h : z * pB = pA) :
     z = (SignType.sign (dA * dB) : ℂ) := by
@@ -175,8 +189,9 @@ private theorem eq_sign_mul_of_mul_eq {z pA pB : ℂ} {dA dB : ℝ} (hz : ‖z�
   rw [hzx, ← hsx]
   rcases (abs_eq zero_le_one).1 hx with h1 | h1 <;> simp [h1]
 
-/-- Along a path `γ` of symplectic matrices from `A` to `B`, `e^{πi CZ(γ)}` carries the endpoint
-value `det U e^{-πi s(U Uᵀ)}` of the unitary graph frame at `B` to the one at `A`. -/
+/-- Along a path {lean}`γ` of symplectic matrices from {lean}`A` to {lean}`B`,
+$`e^{\pi i \operatorname{CZ}(\gamma)}` carries the endpoint value $`\det U \, e^{-\pi i s(U U^T)}`
+of the unitary graph frame at {lean}`B` to the one at {lean}`A`. -/
 private theorem exp_conleyZehnderIndex_mul_frameValue {A B : GLSymplectic n ℝ} (γ : Path A B) :
     exp (↑(Real.pi * conleyZehnderIndex γ) * Complex.I) * frameValue B = frameValue A := by
   rw [frameValue, frameValue,
@@ -184,14 +199,15 @@ private theorem exp_conleyZehnderIndex_mul_frameValue {A B : GLSymplectic n ℝ}
     ← mul_assoc, ← exp_add, conleyZehnderIndex_def]
   simp
 
-/-- The endpoint value `det U e^{-πi s(U Uᵀ)}` of a unitary graph frame does not vanish. -/
+/-- The endpoint value $`\det U \, e^{-\pi i s(U U^T)}` of a unitary graph frame does not vanish. -/
 private theorem frameValue_ne_zero (A : GLSymplectic n ℝ) : frameValue A ≠ 0 :=
   mul_ne_zero (UnitaryGroup.det_isUnit _).ne_zero (exp_ne_zero _)
 
-/-- **The parity of the Conley–Zehnder index.** For a path `γ` of symplectic matrices from `A` to
-`B`, both without the eigenvalue `1`, `e^{πi CZ(γ)} = sign (det (1 - A) det (1 - B))`. So the index
-is an integer, even exactly when `det (1 - A)` and `det (1 - B)` have the same sign
-(`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq`). -/
+/-- *The parity of the Conley–Zehnder index.* For a path {lean}`γ` of symplectic matrices from
+{lean}`A` to {lean}`B`, both without the eigenvalue $`1`,
+$`e^{\pi i \operatorname{CZ}(\gamma)} = \operatorname{sign} (\det (1 - A) \det (1 - B))`. So the
+index is an integer, even exactly when $`\det (1 - A)` and $`\det (1 - B)` have the same sign
+({forward}`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq`). -/
 theorem exp_conleyZehnderIndex {A B : GLSymplectic n ℝ} (γ : Path A B)
     (hA : (1 - ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0)
     (hB : (1 - ((B : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0) :
@@ -211,11 +227,11 @@ theorem exp_conleyZehnderIndex {A B : GLSymplectic n ℝ} (γ : Path A B)
       ((-2) ^ Fintype.card n) ^ 2 * (dA * dB) * (a * b) by ring,
     sign_mul, sign_pos (by positivity), one_mul]
 
-/-- **The parity of the Conley–Zehnder index, from the identity.** For a path `γ` of symplectic
-matrices of size `2n` from the identity to a matrix `B` without the eigenvalue `1`,
-`e^{πi CZ(γ)} = (-1) ^ n sign det (1 - B)`. So the index is an integer `k` with
-`(-1) ^ (n - k) = sign det (1 - B)`
-(`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq_of_one`). -/
+/-- *The parity of the Conley–Zehnder index, from the identity.* For a path {lean}`γ` of symplectic
+matrices of size $`2n` from the identity to a matrix {lean}`B` without the eigenvalue $`1`,
+$`e^{\pi i \operatorname{CZ}(\gamma)} = (-1)^n \operatorname{sign} \det (1 - B)`. So the index is an
+integer $`k` with $`(-1)^{n - k} = \operatorname{sign} \det (1 - B)`
+({forward}`TauCeti.GLSymplectic.exists_int_conleyZehnderIndex_eq_of_one`). -/
 theorem exp_conleyZehnderIndex_of_one {B : GLSymplectic n ℝ} (γ : Path 1 B)
     (hB : (1 - ((B : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0) :
     exp (↑(Real.pi * conleyZehnderIndex γ) * Complex.I) =
@@ -231,9 +247,9 @@ theorem exp_conleyZehnderIndex_of_one {B : GLSymplectic n ℝ} (γ : Path 1 B)
     (mul_ne_zero (mul_ne_zero h2 hB) hdB.ne') h1 hB' (exp_conleyZehnderIndex_mul_frameValue γ)]
   simp [sign_mul, sign_pow, sign_pos hdB]
 
-/-- **The parity of the Conley–Zehnder index**, integer form. For a path `γ` of symplectic
-matrices from `A` to `B`, both without the eigenvalue `1`, the index is an integer `k` with
-`(-1) ^ k = sign (det (1 - A) det (1 - B))`. -/
+/-- *The parity of the Conley–Zehnder index*, integer form. For a path {lean}`γ` of symplectic
+matrices from {lean}`A` to {lean}`B`, both without the eigenvalue $`1`, the index is an integer $`k`
+with $`(-1)^k = \operatorname{sign} (\det (1 - A) \det (1 - B))`. -/
 theorem exists_int_conleyZehnderIndex_eq {A B : GLSymplectic n ℝ} (γ : Path A B)
     (hA : (1 - ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0)
     (hB : (1 - ((B : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0) :
@@ -248,9 +264,9 @@ theorem exists_int_conleyZehnderIndex_eq {A B : GLSymplectic n ℝ} (γ : Path A
         (1 - ((B : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det) with _ | _ | _ <;> simp
   exact ⟨k, hk, Int.cast_injective hsign⟩
 
-/-- **The parity of the Conley–Zehnder index, from the identity**, integer form. For a path `γ` of
-symplectic matrices of size `2n` from the identity to a matrix `B` without the eigenvalue `1`, the
-index is an integer `k` with `(-1) ^ (n - k) = sign det (1 - B)`. -/
+/-- *The parity of the Conley–Zehnder index, from the identity*, integer form. For a path {lean}`γ`
+of symplectic matrices of size $`2n` from the identity to a matrix {lean}`B` without the eigenvalue
+$`1`, the index is an integer $`k` with $`(-1)^{n - k} = \operatorname{sign} \det (1 - B)`. -/
 theorem exists_int_conleyZehnderIndex_eq_of_one {B : GLSymplectic n ℝ} (γ : Path 1 B)
     (hB : (1 - ((B : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0) :
     ∃ k : ℤ, conleyZehnderIndex γ = k ∧
@@ -266,9 +282,10 @@ theorem exists_int_conleyZehnderIndex_eq_of_one {B : GLSymplectic n ℝ} (γ : P
   rw [Int.negOnePow_sub, Units.val_mul, Int.cast_injective hsign, ← mul_assoc, ← Units.val_mul]
   simp
 
-/-- **The parity of the Conley–Zehnder index, from the identity**, for a known integer value. If a
-path `γ` of symplectic matrices of size `2n` from the identity to a matrix `B` without the
-eigenvalue `1` has index the integer `k`, then `sign det (1 - B) = (-1) ^ (n - k)`. -/
+/-- *The parity of the Conley–Zehnder index, from the identity*, for a known integer value. If a
+path {lean}`γ` of symplectic matrices of size $`2n` from the identity to a matrix {lean}`B` without
+the eigenvalue $`1` has index the integer {lean}`k`, then
+$`\operatorname{sign} \det (1 - B) = (-1)^{n - k}`. -/
 theorem sign_det_one_sub_eq_negOnePow {B : GLSymplectic n ℝ} (γ : Path 1 B)
     (hB : (1 - ((B : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ)).det ≠ 0) {k : ℤ}
     (hk : conleyZehnderIndex γ = k) :
@@ -277,11 +294,12 @@ theorem sign_det_one_sub_eq_negOnePow {B : GLSymplectic n ℝ} (γ : Path 1 B)
   obtain ⟨k', hk', hsign⟩ := exists_int_conleyZehnderIndex_eq_of_one γ hB
   rw [← hsign, Int.cast_injective (hk'.symm.trans hk)]
 
-/-- **The sign of `det (1 + B)` from the indices of `B` and `B ^ 2`.** Let `γ₁` and `γ₂` be paths
-of symplectic matrices from the identity to `B` and to `B ^ 2`, where `B ^ 2` has no eigenvalue
-`1`, with integer Conley–Zehnder indices `k₁` and `k₂`. Then `sign det (1 + B) = (-1) ^ (k₁ + k₂)`:
-since `det (1 - B ^ 2) = det (1 - B) det (1 + B)`, the parities of the two indices determine the
-sign of `det (1 + B)`, that is, whether `B` has an odd number of real eigenvalues less than `-1`,
+/-- *The sign of $`\det (1 + B)` from the indices of {lean}`B` and $`B^2`.* Let {lean}`γ₁` and
+{lean}`γ₂` be paths of symplectic matrices from the identity to {lean}`B` and to $`B^2`, where
+$`B^2` has no eigenvalue $`1`, with integer Conley–Zehnder indices {lean}`k₁` and {lean}`k₂`. Then
+$`\operatorname{sign} \det (1 + B) = (-1)^{k_1 + k_2}`: since
+$`\det (1 - B^2) = \det (1 - B) \det (1 + B)`, the parities of the two indices determine the sign of
+$`\det (1 + B)`, that is, whether {lean}`B` has an odd number of real eigenvalues less than $`-1`,
 counted with algebraic multiplicity. -/
 theorem sign_det_one_add_eq_negOnePow {B : GLSymplectic n ℝ} (γ₁ : Path 1 B)
     (γ₂ : Path 1 (B ^ 2))
@@ -312,9 +330,10 @@ theorem sign_det_one_add_eq_negOnePow {B : GLSymplectic n ℝ} (γ₁ : Path 1 B
             k₁ + k₂ + 2 * ((Fintype.card n : ℤ) - k₁ - k₂) by ring,
           Int.negOnePow_add, Int.negOnePow_two_mul, mul_one]
 
-/-- **Positive hyperbolic matrices have even index.** A real symplectic `2 × 2` matrix `B`, read in
-the coordinates `Fin 1 ⊕ Fin 1`, without the eigenvalue `1` is positive hyperbolic, `2 < trace B`,
-exactly when the Conley–Zehnder index `k` of a path from the identity to `B` is even. -/
+/-- *Positive hyperbolic matrices have even index.* A real symplectic $`2 \times 2` matrix
+{lean}`B`, read in the coordinates {lean}`Fin 1 ⊕ Fin 1`, without the eigenvalue $`1` is positive
+hyperbolic, $`2 < \operatorname{trace}(B)`, exactly when the Conley–Zehnder index {lean}`k` of a
+path from the identity to {lean}`B` is even. -/
 theorem two_lt_trace_iff_even_conleyZehnderIndex_fin_one {B : GLSymplectic (Fin 1) ℝ}
     (γ : Path 1 B)
     (hB : (1 - ((B : GL (Fin 1 ⊕ Fin 1) ℝ) : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)).det ≠ 0)

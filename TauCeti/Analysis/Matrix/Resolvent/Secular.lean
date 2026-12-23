@@ -9,51 +9,56 @@ public import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 public import TauCeti.Analysis.Matrix.DotProduct
 public import TauCeti.Analysis.Matrix.Resolvent.Basic
 public import TauCeti.LinearAlgebra.Matrix.SecularEquation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Outliers of rank-one perturbations of Hermitian matrices
 
-Let `A` be a Hermitian matrix with eigenvalues `λ j` and eigenvector unitary `U`, let `c` be real
-and `u` a vector, and write `b = Uᴴ *ᵥ u` for the coordinates of `u` in the eigenbasis of `A`.
-This file puts the secular equation of `Matrix.mem_spectrum_add_vecMulVec_iff` for the Hermitian
-rank-one perturbation `A + c • u uᴴ` into its classical spectral form: a real `μ` that is not an
-eigenvalue of `A` is an eigenvalue of `A + c • u uᴴ` exactly when
+Let $`A` be a Hermitian matrix with eigenvalues $`\lambda(j)` and eigenvector unitary $`U`, let $`c`
+be real and $`u` a vector, and write $`b = U^{\mathsf{H}} u` for the coordinates of $`u` in the
+eigenbasis of $`A`. This file puts the secular equation of
+{name}`Matrix.mem_spectrum_add_vecMulVec_iff` for the Hermitian rank-one perturbation
+$`A + c \cdot u u^{\mathsf{H}}` into its classical spectral form: a real $`\mu` that is not an
+eigenvalue of $`A` is an eigenvalue of $`A + c \cdot u u^{\mathsf{H}}` exactly when
 
-`1 + c * ∑ j, ‖b j‖ ^ 2 / (λ j - μ) = 0`.
+$`1 + c \sum_j \frac{\|b(j)\|^2}{\lambda(j) - \mu} = 0`.
 
-For a unit eigenvector `x` of `A + c • u uᴴ` at such a `μ`, the squared overlap with `u` is
+For a unit eigenvector $`x` of $`A + c \cdot u u^{\mathsf{H}}` at such a $`\mu`, the squared overlap
+with $`u` is
 
-`‖uᴴ x‖ ^ 2 = (c ^ 2 * ∑ j, ‖b j‖ ^ 2 / (λ j - μ) ^ 2)⁻¹`.
+$`\|u^{\mathsf{H}} x\|^2 = \left(c^2 \sum_j \frac{\|b(j)\|^2}{(\lambda(j) - \mu)^2}\right)^{-1}`.
 
-Above the spectrum of `A` the secular sum is strictly increasing
-(`Finset.sum_div_sub_lt_sum_div_sub`), so `A + c • u uᴴ` has at most one eigenvalue exceeding every
-eigenvalue of `A`, and none when `c ≤ 0`.
+Above the spectrum of $`A` the secular sum is strictly increasing
+({name}`Finset.sum_div_sub_lt_sum_div_sub`), so $`A + c \cdot u u^{\mathsf{H}}` has at most one
+eigenvalue exceeding every eigenvalue of $`A`, and none when $`c \le 0`.
 
 These are the finite-dimensional identities behind the location of the outlier eigenvalues of
 spiked random matrices and the limit of the overlap of their eigenvectors with the spike: the
-sums are the Stieltjes transform of the spectral measure of `A` in the state `u` and the
+sums are the Stieltjes transform of the spectral measure of $`A` in the state $`u` and the
 derivative of that transform.
 
 ## Main results
 
-* `Matrix.IsHermitian.star_dotProduct_inv_sub_smul_one_mulVec` — the spectral expansion
-  `uᴴ (A - z • 1)⁻¹ u = ∑ j, ‖b j‖ ^ 2 / (λ j - z)`;
-* `Matrix.IsHermitian.star_inv_sub_smul_one_mulVec_dotProduct` — the spectral expansion
-  `‖(A - z • 1)⁻¹ u‖ ^ 2 = ∑ j, ‖b j‖ ^ 2 / ‖λ j - z‖ ^ 2`;
-* `Matrix.IsHermitian.mem_spectrum_add_smul_vecMulVec_iff` — the secular equation in spectral
-  form;
-* `Matrix.IsHermitian.norm_star_dotProduct_sq_eq_inv` — the squared overlap of a unit eigenvector
-  with the perturbation direction;
-* `Matrix.IsHermitian.notMem_spectrum_add_smul_vecMulVec_of_nonpos` — for `c ≤ 0` no eigenvalue
-  of `A + c • u uᴴ` lies above the spectrum of `A`;
-* `Matrix.IsHermitian.eq_of_mem_spectrum_add_smul_vecMulVec` — at most one eigenvalue of
-  `A + c • u uᴴ` lies above the spectrum of `A`.
+* {forward}`Matrix.IsHermitian.star_dotProduct_inv_sub_smul_one_mulVec` — the spectral expansion
+  $`u^{\mathsf{H}} (A - z \cdot 1)^{-1} u = \sum_j \frac{\|b(j)\|^2}{\lambda(j) - z}`;
+* {forward}`Matrix.IsHermitian.star_inv_sub_smul_one_mulVec_dotProduct` — the spectral expansion
+  $`\|(A - z \cdot 1)^{-1} u\|^2 = \sum_j \frac{\|b(j)\|^2}{\|\lambda(j) - z\|^2}`;
+* {forward}`Matrix.IsHermitian.mem_spectrum_add_smul_vecMulVec_iff` — the secular equation in
+  spectral form;
+* {forward}`Matrix.IsHermitian.norm_star_dotProduct_sq_eq_inv` — the squared overlap of a unit
+  eigenvector with the perturbation direction;
+* {forward}`Matrix.IsHermitian.notMem_spectrum_add_smul_vecMulVec_of_nonpos` — for $`c \le 0` no
+  eigenvalue of $`A + c \cdot u u^{\mathsf{H}}` lies above the spectrum of $`A`;
+* {forward}`Matrix.IsHermitian.eq_of_mem_spectrum_add_smul_vecMulVec` — at most one eigenvalue of
+  $`A + c \cdot u u^{\mathsf{H}}` lies above the spectrum of $`A`.
 
 ## References
 
 * F. Benaych-Georges, R. R. Nadakuditi, *The eigenvalues and eigenvectors of finite, low rank
   perturbations of large random matrices*, Adv. Math. 227 (2011), 494–521, Lemmas 4.1 and 5.1.
-* G. H. Golub, *Some modified matrix eigenvalue problems*, SIAM Review 15 (1973), 318–334, §5.
+* G. H. Golub, _Some modified matrix eigenvalue problems_, SIAM Review 15 (1973), 318–334, §5.
 -/
 
 public section
@@ -70,7 +75,8 @@ variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {A : Matrix 
 include hA
 
 /-- The quadratic form of the resolvent of a Hermitian matrix, expanded over the eigenbasis:
-`uᴴ (A - z • 1)⁻¹ u = ∑ j, ‖(Uᴴ u) j‖ ^ 2 / (λ j - z)`. -/
+$`u^{\mathsf{H}} (A - z \cdot 1)^{-1} u = \sum_j \frac{\|(U^{\mathsf{H}} u)(j)\|^2}{\lambda(j) - z}`.
+-/
 theorem star_dotProduct_inv_sub_smul_one_mulVec {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) (u : n → 𝕜) :
     star u ⬝ᵥ (A - z • 1)⁻¹ *ᵥ u =
       ∑ j, ((‖((hA.eigenvectorUnitary : Matrix n n 𝕜)ᴴ *ᵥ u) j‖ ^ 2 : ℝ) : 𝕜) /
@@ -79,8 +85,10 @@ theorem star_dotProduct_inv_sub_smul_one_mulVec {z : 𝕜} (hz : z ∉ spectrum 
     star_eq_conjTranspose, star_dotProduct_mul_diagonal_mul_conjTranspose_mulVec]
   simp_rw [inv_mul_eq_div]
 
-/-- The squared norm of the resolvent of a Hermitian matrix applied to `u`, expanded over the
-eigenbasis: `‖(A - z • 1)⁻¹ u‖ ^ 2 = ∑ j, ‖(Uᴴ u) j‖ ^ 2 / ‖λ j - z‖ ^ 2`. -/
+/-- The squared norm of the resolvent of a Hermitian matrix applied to {lean}`u`, expanded over the
+eigenbasis:
+$`\|(A - z \cdot 1)^{-1} u\|^2 = \sum_j \frac{\|(U^{\mathsf{H}} u)(j)\|^2}{\|\lambda(j) - z\|^2}`.
+-/
 theorem star_inv_sub_smul_one_mulVec_dotProduct {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) (u : n → 𝕜) :
     star ((A - z • 1)⁻¹ *ᵥ u) ⬝ᵥ (A - z • 1)⁻¹ *ᵥ u =
       ∑ j, ((‖((hA.eigenvectorUnitary : Matrix n n 𝕜)ᴴ *ᵥ u) j‖ ^ 2 /
@@ -99,9 +107,10 @@ theorem star_inv_sub_smul_one_mulVec_dotProduct {z : 𝕜} (hz : z ∉ spectrum 
   push_cast
   simp_rw [inv_mul_eq_div]
 
-/-- **The secular equation in spectral form.** For a Hermitian `A`, real `c`, and a real `μ`
-that is not an eigenvalue of `A`, `μ` is an eigenvalue of `A + c • u uᴴ` exactly when
-`1 + c * ∑ j, ‖(Uᴴ u) j‖ ^ 2 / (λ j - μ) = 0`. -/
+/-- *The secular equation in spectral form.* For a Hermitian {lean}`A`, real {lean}`c`, and a real
+{lean}`μ` that is not an eigenvalue of {lean}`A`, {lean}`μ` is an eigenvalue of
+$`A + c \cdot u u^{\mathsf{H}}` exactly when
+$`1 + c \sum_j \frac{\|(U^{\mathsf{H}} u)(j)\|^2}{\lambda(j) - \mu} = 0`. -/
 theorem mem_spectrum_add_smul_vecMulVec_iff (c : ℝ) (u : n → 𝕜) {μ : ℝ}
     (hμ : μ ∉ spectrum ℝ A) :
     μ ∈ spectrum ℝ (A + (c : 𝕜) • vecMulVec u (star u)) ↔
@@ -112,9 +121,11 @@ theorem mem_spectrum_add_smul_vecMulVec_iff (c : ℝ) (u : n → 𝕜) {μ : ℝ
     hA.star_dotProduct_inv_sub_smul_one_mulVec hμ, ← RCLike.ofReal_eq_zero (K := 𝕜)]
   simp [RCLike.algebraMap_eq_ofReal]
 
-/-- **Overlap of an outlier eigenvector.** Let `A` be Hermitian, `c` real, and `μ` a real number
-that is not an eigenvalue of `A`. A unit eigenvector `x` of `A + c • u uᴴ` for `μ` has squared
-overlap `‖uᴴ x‖ ^ 2 = (c ^ 2 * ∑ j, ‖(Uᴴ u) j‖ ^ 2 / (λ j - μ) ^ 2)⁻¹` with `u`. -/
+/-- *Overlap of an outlier eigenvector.* Let {lean}`A` be Hermitian, {lean}`c` real, and {lean}`μ` a
+real number that is not an eigenvalue of {lean}`A`. A unit eigenvector {lean}`x` of
+$`A + c \cdot u u^{\mathsf{H}}` for {lean}`μ` has squared overlap
+$`\|u^{\mathsf{H}} x\|^2 = \left(c^2 \sum_j \frac{\|(U^{\mathsf{H}} u)(j)\|^2}{(\lambda(j) - \mu)^2}\right)^{-1}`
+with {lean}`u`. -/
 theorem norm_star_dotProduct_sq_eq_inv (c : ℝ) {u x : n → 𝕜} {μ : ℝ} (hμ : μ ∉ spectrum ℝ A)
     (hx : (A + (c : 𝕜) • vecMulVec u (star u)) *ᵥ x = (μ : 𝕜) • x) (hx₁ : star x ⬝ᵥ x = 1) :
     ‖star u ⬝ᵥ x‖ ^ 2 =
@@ -139,8 +150,8 @@ theorem norm_star_dotProduct_sq_eq_inv (c : ℝ) {u x : n → 𝕜} {μ : ℝ} (
   rw [hx₁, eq_comm, ← RCLike.ofReal_one, RCLike.ofReal_inj] at hnorm
   exact eq_inv_of_mul_eq_one_left hnorm
 
-/-- **No outlier above the spectrum for a nonpositive perturbation.** For `c ≤ 0`, no eigenvalue
-of `A + c • u uᴴ` exceeds every eigenvalue of the Hermitian matrix `A`. -/
+/-- *No outlier above the spectrum for a nonpositive perturbation.* For $`c \le 0`, no eigenvalue
+of $`A + c \cdot u u^{\mathsf{H}}` exceeds every eigenvalue of the Hermitian matrix {lean}`A`. -/
 theorem notMem_spectrum_add_smul_vecMulVec_of_nonpos {c : ℝ} (hc : c ≤ 0) (u : n → 𝕜) {μ : ℝ}
     (hμA : ∀ j, hA.eigenvalues j < μ) :
     μ ∉ spectrum ℝ (A + (c : 𝕜) • vecMulVec u (star u)) := by
@@ -154,9 +165,10 @@ theorem notMem_spectrum_add_smul_vecMulVec_of_nonpos {c : ℝ} (hc : c ≤ 0) (u
   intro h
   nlinarith
 
-/-- **At most one outlier above the spectrum.** A real rank-one perturbation `A + c • u uᴴ` of a
-Hermitian matrix `A` has at most one eigenvalue that exceeds every eigenvalue of `A`; for `c ≤ 0`
-it has none, by `Matrix.IsHermitian.notMem_spectrum_add_smul_vecMulVec_of_nonpos`. -/
+/-- *At most one outlier above the spectrum.* A real rank-one perturbation
+$`A + c \cdot u u^{\mathsf{H}}` of a Hermitian matrix {lean}`A` has at most one eigenvalue that
+exceeds every eigenvalue of {lean}`A`; for $`c \le 0` it has none, by
+{name}`Matrix.IsHermitian.notMem_spectrum_add_smul_vecMulVec_of_nonpos`. -/
 theorem eq_of_mem_spectrum_add_smul_vecMulVec (c : ℝ) (u : n → 𝕜) {μ ν : ℝ}
     (hμ : μ ∈ spectrum ℝ (A + (c : 𝕜) • vecMulVec u (star u)))
     (hν : ν ∈ spectrum ℝ (A + (c : 𝕜) • vecMulVec u (star u)))

@@ -10,17 +10,19 @@ public import TauCeti.Analysis.Matrix.Resolvent.RankBound
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Resolvent trace estimates from principal minors
 
 Deleting a row and column changes the unnormalized resolvent trace by at most
-`3 / |Im z|`. The scalar Schur complement then expresses the error in the quadratic
+$`3 / |\operatorname{Im} z|`. The scalar Schur complement then expresses the error in the quadratic
 equation for the normalized trace in terms of the errors in its leave-one-out quadratic forms.
 This is the deterministic part of the resolvent proof of the Wigner semicircle law.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, and O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.1.
 -/
 
@@ -35,9 +37,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The quadratic form of column `i` with its diagonal entry omitted, evaluated against
-the minor resolvent, minus `v / Fintype.card n` times the minor trace. The supplied coefficient
-`v / Fintype.card n` is the common off-diagonal entry variance in the Wigner application. -/
+/-- The quadratic form of column {lean}`i` with its diagonal entry omitted, evaluated against the
+minor resolvent, minus {lean}`v / Fintype.card n` times the minor trace. The supplied coefficient
+{lean}`v / Fintype.card n` is the common off-diagonal entry variance in the Wigner application. -/
 def minorQuadraticError (A : Matrix n n ℂ) (i : n) (z : ℂ) (v : ℝ≥0) : ℂ :=
   let a : {j // j ≠ i} → ℂ := fun j ↦ A j i
   star a ⬝ᵥ A.minorResolvent i z *ᵥ a -
@@ -68,7 +70,7 @@ namespace Matrix.IsHermitian
 variable {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℂ}
 
 /-- Removing one row and column changes the unnormalized resolvent trace by at most
-`3 / |Im z|`. The trace of the empty minor of a one-by-one matrix is zero. -/
+$`3 / |\operatorname{Im} z|`. The trace of the empty minor of a one-by-one matrix is zero. -/
 theorem norm_trace_inv_sub_smul_one_sub_trace_minorResolvent_le (hA : A.IsHermitian)
     (i : n) {z : ℂ} (hz : z.im ≠ 0) :
     ‖(A - z • 1)⁻¹.trace -
@@ -116,7 +118,8 @@ theorem norm_trace_inv_sub_smul_one_sub_trace_minorResolvent_le (hA : A.IsHermit
     _ = _ := by ring
 
 /-- Normalizing the principal-minor resolvent trace by the original dimension bounds its difference
-from the original spectral transform by `3 / (card n * |Im z|)`. -/
+from the original spectral transform by $`3 / (\operatorname{card} n \cdot |\operatorname{Im} z|)`.
+-/
 theorem norm_inv_card_mul_trace_minorResolvent_sub_resolventTransform_le [Nonempty n]
     (hA : A.IsHermitian) {z : ℂ} (hz : z.im ≠ 0) (i : n) :
     ‖(Fintype.card n : ℂ)⁻¹ * (A.minorResolvent i z).trace -
@@ -129,7 +132,7 @@ theorem norm_inv_card_mul_trace_minorResolvent_sub_resolventTransform_le [Nonemp
     (by positivity)).trans_eq (by ring)
 
 /-- The quadratic residual of a normalized Hermitian resolvent trace is bounded by its
-mean absolute leave-one-out error divided by `Im z`. -/
+mean absolute leave-one-out error divided by $`\operatorname{Im} z`. -/
 theorem norm_resolventTransform_spectralMeasure_quadratic_le [Nonempty n]
     (hA : A.IsHermitian) {z : ℂ} (hz : 0 < z.im) (v : ℂ) :
     let m := resolventTransform (A.spectralMeasure hA : Measure ℝ) z

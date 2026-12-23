@@ -10,27 +10,44 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.StableDepth
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The depth of a frame vector at a complex place
 
-In the setting of `TauCeti.stableDepth`, take the Euclidean length `‖g⁻¹ y‖` at `g : GL ι 𝕜` and
-the close pairs `(u, v)` with `‖u‖² + ‖v‖² < 1`. Here `Y^(l)` denotes the quotient of `ι → 𝕜` by
-the span of `e_b`, `b < l`. Over a normed field with involution, if `e_b` is orthogonal to `e_c`
-for all `b ≤ a`, `c < a`, and `e_a` has a dual `ζ` (orthogonal to `e_b`, `b < a`, with
-`⟨e_a, ζ⟩ = 1`), then `𝔡_a(x, y)` is the disc `{c | ‖c‖² * realDepth J e a x (x * y) < 1}`
-(`TauCeti.stableProducts_euclideanClosePairs`), and over `ℂ` its inverse Lebesgue area is
-`realDepth / π` (`TauCeti.stableDepth_euclideanClosePairs`).
+In the setting of {name}`TauCeti.stableDepth`, take the Euclidean length $`\|g^{-1} y\|` at
+$`g : \operatorname{GL} \iota \mathbb{k}` and the close pairs $`(u, v)` with
+$`\|u\|^2 + \|v\|^2 < 1`. Here $`Y^l` denotes the quotient of $`\iota \to \mathbb{k}` by the span of
+$`e_b`, $`b < l`. Over a normed field with involution, if $`e_b` is orthogonal to $`e_c` for all
+$`b \le a`, $`c < a`, and $`e_a` has a dual $`\zeta` (orthogonal to $`e_b`, $`b < a`, with
+$`\langle e_a, \zeta\rangle = 1`), then $`\mathfrak{d}_a(x, y)` is the disc
+$`\{c \mid \|c\|^2 \cdot \operatorname{realDepth}(J, e, a, x, x y) < 1\}`
+({forward}`TauCeti.stableProducts_euclideanClosePairs`), and over $`\mathbb{C}` its inverse Lebesgue
+area is $`\operatorname{realDepth} / \pi` ({forward}`TauCeti.stableDepth_euclideanClosePairs`).
 
 ## Provenance
 
 Follows grh-lean (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/New/Spanning/Frames/RealPlaceGauge.lean` (`New.Floors.lengthAt`, `New.Floors.inducedLength`,
-`New.Floors.realDepth`, `New.Floors.inducedLength_sq_lt_iff`, `New.Floors.realDepth_lt_iff`,
-`New.Floors.RealPlaceSizes.mem_stableProducts_iff`, `New.Floors.RealPlaceSizes.stableProducts_eq`,
-`New.Floors.RealPlaceSizes.depth_eq`). Here `J` and `e` are arbitrary, the metric statements hold
-over a seminormed commutative ring or normed field, and existence of a dual is a hypothesis.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/New/Spanning/Frames/RealPlaceGauge.lean][RealPlaceGauge] (the source's
+New.Floors.lengthAt (here {forward}`TauCeti.lengthAt`), the source's New.Floors.inducedLength (here
+{forward}`TauCeti.inducedLength`), the source's New.Floors.realDepth (here
+{forward}`TauCeti.realDepth`), the source's New.Floors.inducedLength\_sq\_lt\_iff (here
+{forward}`TauCeti.inducedLength_sq_lt_iff`), the source's analogue of
+{forward}`TauCeti.realDepth_lt_iff`,
+[New.Floors.RealPlaceSizes.mem\_stableProducts\_iff][RealPlaceGauge-1261],
+[New.Floors.RealPlaceSizes.stableProducts\_eq][RealPlaceGauge-1274],
+[New.Floors.RealPlaceSizes.depth\_eq][RealPlaceGauge-1295]). Here $`J` and
+$`e` are arbitrary, the metric statements hold over a seminormed commutative ring or normed field,
+and existence of a dual is a hypothesis.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RealPlaceGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean
+[RealPlaceGauge-1261]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean#L1261
+[RealPlaceGauge-1274]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean#L1274
+[RealPlaceGauge-1295]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/RealPlaceGauge.lean#L1295
 -/
 
 public section
@@ -40,7 +57,7 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The close pairs `(u, v)` with `‖u‖² + ‖v‖² < 1` in the Euclidean norm. -/
+/-- The close pairs $`(u, v)` with $`\|u\|^2 + \|v\|^2 < 1` in the Euclidean norm. -/
 def euclideanClosePairs (ι 𝕜 : Type*) [Fintype ι] [SeminormedAddCommGroup 𝕜] :
     Set ((ι → 𝕜) × (ι → 𝕜)) :=
   {p | ‖toLp 2 p.1‖ ^ 2 + ‖toLp 2 p.2‖ ^ 2 < 1}
@@ -53,18 +70,19 @@ section
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [SeminormedCommRing 𝕜]
 
-/-- The Euclidean length `‖g⁻¹ y‖` of the vector `y` at the point `g`. -/
+/-- The Euclidean length $`\|g^{-1} y\|` of the vector {lean}`y` at the point {lean}`g`. -/
 noncomputable def lengthAt (g : GL ι 𝕜) (y : ι → 𝕜) : ℝ :=
   ‖toLp 2 (((g⁻¹ : GL ι 𝕜) : Matrix ι ι 𝕜) *ᵥ y)‖
 
-/-- The induced length at `g` of the class of `y` in `Y^(l)`: the infimum of the lengths at `g` of
-its lifts, the vectors congruent to `y` modulo the span of the `e_b`, `b < l`. -/
+/-- The induced length at {lean}`g` of the class of {lean}`y` in $`Y^l`: the infimum of the lengths
+at {lean}`g` of its lifts, the vectors congruent to {lean}`y` modulo the span of the $`e_b`,
+$`b < l`. -/
 noncomputable def inducedLength (e : ℕ → ι → 𝕜) (l : ℕ) (g : GL ι 𝕜) (y : ι → 𝕜) : ℝ :=
   ⨅ y' : {y' : ι → 𝕜 // y - y' ∈ Submodule.span 𝕜 (e '' Iio l)}, lengthAt g y'
 
-/-- The **real depth** of `e_a` at `g` and `g'`: the infimum, over the duals `ζ` of `e_a`, of
-`|ζ|_g² + |ζ|_{g'}²` for the induced lengths on `Y^(a)`. If `e_a` has no dual, the infimum is over
-an empty type and `realDepth` is `0` by convention. -/
+/-- The *real depth* of $`e_a` at {lean}`g` and {lean}`g'`: the infimum, over the duals $`\zeta` of
+$`e_a`, of $`|\zeta|_g^2 + |\zeta|_{g'}^2` for the induced lengths on $`Y^a`. If $`e_a` has no dual,
+the infimum is over an empty type and {name}`realDepth` is $`0` by convention. -/
 noncomputable def realDepth [Star 𝕜] (J : Matrix ι ι 𝕜) (e : ℕ → ι → 𝕜) (a : ℕ)
     (g g' : GL ι 𝕜) : ℝ :=
   ⨅ ζ : {ζ : ι → 𝕜 // (∀ b < a, star (e b) ⬝ᵥ J *ᵥ ζ = 0) ∧ star (e a) ⬝ᵥ J *ᵥ ζ = 1},
@@ -109,8 +127,8 @@ theorem realDepth_le [Star 𝕜] {ζ : ι → 𝕜} (h_orth : ∀ b < a, star (e
       star (e a) ⬝ᵥ J *ᵥ ζ = 1} ↦ inducedLength e a g ζ ^ 2 + inducedLength e a g' ζ ^ 2)
     ⟨0, forall_mem_range.2 fun _ ↦ by positivity⟩ ⟨ζ, h_orth, h_one⟩
 
-/-- The squared induced length of `y` at `g` is below `t` iff some lift `y'` of its class has
-squared length below `t` at `g`. -/
+/-- The squared induced length of {lean}`y` at {lean}`g` is below {lean}`t` iff some lift $`y'` of
+its class has squared length below {lean}`t` at {lean}`g`. -/
 theorem inducedLength_sq_lt_iff :
     inducedLength e l g y ^ 2 < t ↔
       ∃ y', y - y' ∈ Submodule.span 𝕜 (e '' Iio l) ∧ lengthAt g y' ^ 2 < t := by
@@ -119,9 +137,9 @@ theorem inducedLength_sq_lt_iff :
     ciInf_lt_iff ⟨0, forall_mem_range.2 fun _ ↦ lengthAt_nonneg⟩]
   simp [Real.lt_sqrt lengthAt_nonneg]
 
-/-- If `e_b` is orthogonal to `e_c` for all `b ≤ a`, `c < a`, and `e_a` has a dual, then the real
-depth of `e_a` at `g` and `g'` is below `t` iff there are a dual `ζ` of `e_a` and a lift `ζ'` of
-its class in `Y^(a)` with `|ζ|_g² + |ζ'|_{g'}² < t`. -/
+/-- If $`e_b` is orthogonal to $`e_c` for all $`b \le a`, $`c < a`, and $`e_a` has a dual, then the
+real depth of $`e_a` at {lean}`g` and {lean}`g'` is below {lean}`t` iff there are a dual $`\zeta` of
+$`e_a` and a lift $`\zeta'` of its class in $`Y^a` with $`|\zeta|_g^2 + |\zeta'|_{g'}^2 < t`. -/
 theorem realDepth_lt_iff [Star 𝕜]
     (hiso : ∀ b ≤ a, ∀ c < a, star (e b) ⬝ᵥ J *ᵥ e c = 0)
     (hdual : ∃ ζ, (∀ b < a, star (e b) ⬝ᵥ J *ᵥ ζ = 0) ∧ star (e a) ⬝ᵥ J *ᵥ ζ = 1) :
@@ -150,8 +168,9 @@ theorem realDepth_lt_iff [Star 𝕜]
       inducedLength_sq_lt_iff.2 ⟨ζ, by simp, lt_sub_comm.1 h_lt₂⟩
     exact ⟨⟨ζ, h_orth, h_one⟩, lt_sub_iff_add_lt.1 h_lt₁⟩
 
-/-- A number `c` lies in `stableProducts J e (euclideanClosePairs ι 𝕜) a x y` iff `c = ⟨e_a, ω⟩`
-for a vector `ω` orthogonal below `a` with a lift `ω'` such that `|ω|_x² + |ω'|_{x y}² < 1`. -/
+/-- A number {lean}`c` lies in {lean}`stableProducts J e (euclideanClosePairs ι 𝕜) a x y` iff
+$`c = \langle e_a, \omega\rangle` for a vector $`\omega` orthogonal below {lean}`a` with a lift
+$`\omega'` such that $`|\omega|_x^2 + |\omega'|_{x y}^2 < 1`. -/
 theorem mem_stableProducts_euclideanClosePairs_iff [StarRing 𝕜] {x y : GL ι 𝕜} {c : 𝕜} :
     c ∈ stableProducts J e (euclideanClosePairs ι 𝕜) a x y ↔
       ∃ ω ω' : ι → 𝕜, (∀ b < a, star (e b) ⬝ᵥ J *ᵥ ω = 0) ∧ star (e a) ⬝ᵥ J *ᵥ ω = c ∧
@@ -162,8 +181,9 @@ theorem mem_stableProducts_euclideanClosePairs_iff [StarRing 𝕜] {x y : GL ι 
 
 end
 
-/-- Over a normed field with involution, if `e_b` is orthogonal to `e_c` for all `b ≤ a`, `c < a`,
-and `e_a` has a dual, then `𝔡_a(x, y)` is `{c | ‖c‖² * realDepth J e a x (x * y) < 1}`. -/
+/-- Over a normed field with involution, if $`e_b` is orthogonal to $`e_c` for all $`b \le a`,
+$`c < a`, and $`e_a` has a dual, then $`\mathfrak{d}_a(x, y)` is
+$`\{c \mid \|c\|^2 \cdot \operatorname{realDepth}(J, e, a, x, x y) < 1\}`. -/
 theorem stableProducts_euclideanClosePairs {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι]
     [NormedField 𝕜] [StarRing 𝕜] {J : Matrix ι ι 𝕜} {e : ℕ → ι → 𝕜} {a : ℕ}
     (hiso : ∀ b ≤ a, ∀ c < a, star (e b) ⬝ᵥ J *ᵥ e c = 0)
@@ -191,9 +211,9 @@ theorem stableProducts_euclideanClosePairs {ι 𝕜 : Type*} [Fintype ι] [Decid
       by simpa only [smul_sub] using Submodule.smul_mem _ c h_congr, ?_⟩
     rwa [lengthAt_smul, lengthAt_smul, mul_pow, mul_pow, ← mul_add, ← lt_div_iff₀' hc_pos]
 
-/-- If `e_b` is orthogonal to `e_c` for all `b ≤ a`, `c < a`, and `e_a` has a dual, then at `ℂ`,
-`stableDepth` for the Euclidean close pairs and Lebesgue measure is the real depth of `e_a` at `x`
-and `x * y`, divided by `π`. -/
+/-- If $`e_b` is orthogonal to $`e_c` for all $`b \le a`, $`c < a`, and $`e_a` has a dual, then at
+$`\mathbb{C}`, {name}`stableDepth` for the Euclidean close pairs and Lebesgue measure is the real
+depth of $`e_a` at {lean}`x` and $`x \cdot y`, divided by $`\pi`. -/
 theorem stableDepth_euclideanClosePairs {ι : Type*} [Fintype ι] [DecidableEq ι]
     {J : Matrix ι ι ℂ} {e : ℕ → ι → ℂ} {a : ℕ}
     (hiso : ∀ b ≤ a, ∀ c < a, star (e b) ⬝ᵥ J *ᵥ e c = 0)

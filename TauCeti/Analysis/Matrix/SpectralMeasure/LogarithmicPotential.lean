@@ -10,13 +10,15 @@ public import TauCeti.MeasureTheory.Measure.LogarithmicPotential.InProbability
 
 import TauCeti.Analysis.Matrix.SpectralMeasure.Continuous
 
+set_option doc.verso true
+
 /-!
 # Logarithmic potentials of empirical eigenvalue measures
 
 For a complex square matrix the empirical eigenvalue measure is a finite weighted sum of
 Dirac masses. Its logarithmic potential is locally integrable and its distributional
 Laplacian recovers the measure, counting eigenvalues with algebraic multiplicity.
-This is the distributional step in Tao's *Topics in Random Matrix Theory*, §2.8.3.
+This is the distributional step in Tao's _Topics in Random Matrix Theory_, §2.8.3.
 For sequences of random matrices, the potential continuity theorem converts pointwise
 potential limits into weak spectral limits almost surely or in probability.
 
@@ -29,8 +31,8 @@ Frobenius norms is not needed for these conclusions.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, §2.8.
-* T. Tao, V. Vu, *Random matrices: universality of ESDs and the circular law*, with an appendix
+* T. Tao, _Topics in Random Matrix Theory_, §2.8.
+* T. Tao, V. Vu, _Random matrices: universality of ESDs and the circular law_, with an appendix
   by M. Krishnapur, Ann. Probab. 38 (2010); arXiv:0807.4898, Theorem 2.1.
 -/
 
@@ -100,8 +102,8 @@ theorem tendstoInMeasure_integral_eigenvalueMeasure_of_ae_tendstoInMeasure_logar
     (fun n ↦ measurable_eigenvalueMeasure.comp_aemeasurable (hA n))
     (ae_of_all _ fun ω n ↦ (A n ω).integrable_eigenvalueMeasure _) hμ h f
 
-/-- **Replacement principle for random matrices, almost-sure form.** If, at almost every point,
-the logarithmic potentials of the empirical eigenvalue measures of `A n` and `B n` almost surely
+/-- *Replacement principle for random matrices, almost-sure form.* If, at almost every point,
+the logarithmic potentials of the empirical eigenvalue measures of $`A(n)` and $`B(n)` almost surely
 become asymptotically equal, then almost surely the integrals of every continuous compactly
 supported function against these eigenvalue measures become asymptotically equal. -/
 theorem ae_tendsto_integral_eigenvalueMeasure_sub_of_ae_ae_tendsto_logarithmicPotential_sub
@@ -118,10 +120,11 @@ theorem ae_tendsto_integral_eigenvalueMeasure_sub_of_ae_ae_tendsto_logarithmicPo
     (ae_of_all _ fun ω n ↦ (A n ω).integrable_eigenvalueMeasure _)
     (ae_of_all _ fun ω n ↦ (B n ω).integrable_eigenvalueMeasure _) h
 
-/-- **Replacement principle for random matrices with a limit.** If almost surely the empirical
-eigenvalue measures of `B n` converge weakly to `μ`, and at almost every point the logarithmic
-potentials of the eigenvalue measures of `A n` and `B n` almost surely become asymptotically
-equal, then almost surely the empirical eigenvalue measures of `A n` converge weakly to `μ`. -/
+/-- *Replacement principle for random matrices with a limit.* If almost surely the empirical
+eigenvalue measures of $`B(n)` converge weakly to {lean}`μ`, and at almost every point the
+logarithmic potentials of the eigenvalue measures of $`A(n)` and $`B(n)` almost surely become
+asymptotically equal, then almost surely the empirical eigenvalue measures of $`A(n)` converge
+weakly to {lean}`μ`. -/
 theorem ae_tendsto_eigenvalueMeasure_of_ae_tendsto_of_ae_ae_tendsto_logarithmicPotential_sub
     [SFinite P] (hA : ∀ n, AEMeasurable (A n) P) (hB : ∀ n, AEMeasurable (B n) P)
     (hlim : ∀ᵐ ω ∂P, Tendsto (fun n ↦ (B n ω).eigenvalueMeasure) atTop (𝓝 μ))
@@ -137,10 +140,10 @@ theorem ae_tendsto_eigenvalueMeasure_of_ae_tendsto_of_ae_ae_tendsto_logarithmicP
 
 -- The measure-level theorem's name does not fit on one line with its namespace prefix.
 open ProbabilityMeasure in
-/-- **Replacement principle for random matrices, in-probability form.** If, at almost every
-point, the difference of the logarithmic potentials of the empirical eigenvalue measures of `A n`
-and `B n` converges to zero in probability, then for every continuous compactly supported `f` the
-difference of the integrals of `f` against these eigenvalue measures converges to zero in
+/-- *Replacement principle for random matrices, in-probability form.* If, at almost every point, the
+difference of the logarithmic potentials of the empirical eigenvalue measures of $`A(n)` and $`B(n)`
+converges to zero in probability, then for every continuous compactly supported {lean}`f` the
+difference of the integrals of {lean}`f` against these eigenvalue measures converges to zero in
 probability. -/
 theorem
     tendstoInMeasure_integral_eigenvalueMeasure_sub_of_ae_tendstoInMeasure_logarithmicPotential_sub

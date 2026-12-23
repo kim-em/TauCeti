@@ -9,19 +9,21 @@ public import TauCeti.Analysis.Matrix.IterativeMethods.Galerkin
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Analysis.Matrix.PosSemidef.WeightedBound
 
+set_option doc.verso true
+
 /-!
 # Weighted approximation for symmetric multigrid
 
-A symmetric smoother at a Galerkin fine level has an approximate inverse `N = W⁻¹`
-where the Hermitian weight `W` dominates the system matrix `A`. In particular,
-`W` is positive definite. If the usual approximation property holds with constant
-`C_A` and the weight satisfies `‖W‖ ≤ C_W ‖A‖`, then the inverse defect
-`A⁻¹ - p A_c⁻¹ r` is bounded above by `C_A C_W W⁻¹` in the Loewner order.
+A symmetric smoother at a Galerkin fine level has an approximate inverse $`N = W^{-1}`
+where the Hermitian weight $`W` dominates the system matrix $`A`. In particular,
+$`W` is positive definite. If the usual approximation property holds with constant
+$`C_A` and the weight satisfies $`\|W\| \le C_W \|A\|`, then the inverse defect
+$`A^{-1} - p A_c^{-1} r` is bounded above by $`C_A C_W W^{-1}` in the Loewner order.
 This is the weighted approximation property used in symmetric multigrid convergence.
 
 ## References
 
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Applied Mathematical Sciences 95, Springer, 2016, (11.81), (11.83), p. 308, and
   Remark 11.57, p. 309.
 -/
@@ -36,7 +38,7 @@ section Field
 
 variable {K : Type*} [Field K] [PartialOrder K] [StarRing K] {H : LevelHierarchy K}
 
-/-- At a symmetric smoother level `ℓ + 1`, the weight matrix is Hermitian, dominates the
+/-- At a symmetric smoother level $`\mathcal{l} + 1`, the weight matrix is Hermitian, dominates the
 fine matrix in the positive-semidefinite order, and its inverse is the approximate inverse. -/
 structure IsSymmetricSmoother (H : LevelHierarchy K)
     (W : (ℓ : ℕ) → Matrix (Fin (H.size ℓ)) (Fin (H.size ℓ)) K) (ℓ : ℕ) : Prop where
@@ -60,9 +62,9 @@ open scoped ComplexOrder Matrix.Norms.L2Operator
 
 variable {𝕜 : Type*} [RCLike 𝕜] {H : LevelHierarchy 𝕜}
 
-/-- **Weighted approximation property** (Hackbusch, Remark 11.57): at a Galerkin level with
-a symmetric smoother, approximation bound `‖A‖ ‖A⁻¹ - p A_c⁻¹ r‖ ≤ C_A`, and
-weight bound `‖W‖ ≤ C_W ‖A‖`, the inverse defect is bounded above by `C_A C_W W⁻¹`
+/-- *Weighted approximation property* (Hackbusch, Remark 11.57): at a Galerkin level with
+a symmetric smoother, approximation bound $`\|A\| \|A^{-1} - p A_c^{-1} r\| \le C_A`, and
+weight bound $`\|W\| \le C_W \|A\|`, the inverse defect is bounded above by $`C_A C_W W^{-1}`
 in the Loewner order. Both norm bounds use the Euclidean operator norm. Empty fine levels
 are included. -/
 theorem approximationProperty_weighted

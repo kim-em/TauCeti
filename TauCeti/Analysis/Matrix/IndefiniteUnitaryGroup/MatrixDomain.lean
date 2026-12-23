@@ -14,8 +14,10 @@ import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.LinearAlgebra.Matrix.Gram.RCLike
 import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 
+set_option doc.verso true
+
 /-!
-# The rectangular matrix domain and fractional-linear action of `U(p, q)`
+# The rectangular matrix domain and fractional-linear action of $`U(p, q)`
 
 Every point is a translate of the origin. The defect determinant formula describes
 how the action changes the determinant used in the domain potential.
@@ -30,8 +32,8 @@ open scoped ComplexOrder MatrixOrder
 
 namespace TauCeti
 
-/-- The rectangular matrix domain of `U(p, q)`, defined by positivity of the defect
-`1 - Z * Zᴴ`. -/
+/-- The rectangular matrix domain of $`U(p, q)`, defined by positivity of the defect
+$`1 - Z Z^{\mathsf{H}}`. -/
 def IndefiniteUnitaryDomain (p q : Type*) [Fintype q] [DecidableEq p] : Type _ :=
   {Z : Matrix p q ℂ // (1 - Z * Zᴴ).PosDef}
 
@@ -164,7 +166,7 @@ private theorem eq_fractionalLinear_of_graph_mul {g : U p q} {Z W : IndefiniteUn
     mul_nonsing_inv_cancel_right (denominator g Z.val) _
       ((isUnit_iff_isUnit_det _).1 (isUnit_toBlocks₂₁_mul_add_toBlocks₂₂ g Z))]
 
-/-- The fractional linear action of `U(p, q)` on its matrix domain. -/
+/-- The fractional linear action of $`U(p, q)` on its matrix domain. -/
 @[no_expose] instance instMulActionDomain :
     MulAction (indefiniteUnitaryGroup p q ℂ) (IndefiniteUnitaryDomain p q) := by
   refine { smul := fractionalLinear, one_smul := ?one, mul_smul := ?mul }
@@ -264,8 +266,8 @@ theorem det_defect_smul (g : indefiniteUnitaryGroup p q ℂ) (Z : IndefiniteUnit
   rw [det_one_sub_mul_comm W Wᴴ, det_one_sub_mul_comm Z.val Z.valᴴ, hquot]
   simp
 
-/-- At the translate `g • 0`, the defect determinant is the inverse squared modulus of the
-lower-right block determinant of `g`. -/
+/-- At the translate $`g \cdot 0`, the defect determinant is the inverse squared modulus of the
+lower-right block determinant of {lean}`g`. -/
 theorem det_defect_smul_zero (g : indefiniteUnitaryGroup p q ℂ) :
     let M : Matrix (p ⊕ q) (p ⊕ q) ℂ := g.val
     let Z : IndefiniteUnitaryDomain p q := g • 0

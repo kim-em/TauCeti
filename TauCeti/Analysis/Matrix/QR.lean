@@ -14,52 +14,57 @@ import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Cholesky.Equiv
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The QR factorization
 
-Every `m × n` matrix `A` over `𝕜 = ℝ` or `ℂ` is `Q R` with `Q` unitary and `R` upper trapezoidal
-(`R i j = 0` for `j < i`). For `n ≤ m`, keeping the first `n` columns of `Q` and the first `n`
-rows of `R` gives a *reduced* QR factorization `A = Q R` with `Qᴴ Q = 1` and `R` upper
-triangular of order `n`.
+Every $`m \times n` matrix $`A` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is $`Q R` with $`Q`
+unitary and $`R` upper trapezoidal ($`R_{i j} = 0` for $`j < i`). For $`n \le m`, keeping the first
+$`n` columns of $`Q` and the first $`n` rows of $`R` gives a _reduced_ QR factorization $`A = Q R`
+with $`Q^H Q = 1` and $`R` upper triangular of order $`n`.
 
-In every reduced QR factorization `Rᴴ R = Aᴴ A`. At full column rank `R` is nonsingular and
-the columns of `Q` span the range of `A`. With positive real diagonal, `R` is a Cholesky factor
-of the positive definite matrix `Aᴴ A`, and the reduced QR factorization is unique. For real
-`A` of full column rank, `R` with positive diagonal is the transpose of the Cholesky factor
-`TauCeti.cholesky` of `Aᵀ A`.
+In every reduced QR factorization $`R^H R = A^H A`. At full column rank $`R` is nonsingular and
+the columns of $`Q` span the range of $`A`. With positive real diagonal, $`R` is a Cholesky factor
+of the positive definite matrix $`A^H A`, and the reduced QR factorization is unique. For real
+$`A` of full column rank, $`R` with positive diagonal is the transpose of the Cholesky factor
+{name}`TauCeti.cholesky` of $`A^T A`.
 
 ## Main definitions
 
-* `Matrix.IsReducedQR A Q R`: `Qᴴ Q = 1`, `R` is upper triangular and `A = Q R`.
+* {forward}`Matrix.IsReducedQR` $`A`, $`Q`, $`R`: $`Q^H Q = 1`, $`R` is upper triangular and
+  $`A = Q R`.
 
 ## Main results
 
-* `Matrix.exists_unitary_mul_upperTrapezoidal`: the full QR factorization, for any shape and
-  rank, by Gram–Schmidt orthonormalization of the columns.
-* `Matrix.exists_isReducedQR`: the reduced QR factorization, for `n ≤ m`.
-* `Matrix.IsReducedQR.gram_and_range`: `Rᴴ R = Aᴴ A`; at rank `n`, `det R ≠ 0` and `Q` and `A`
-  have the same range.
-* `Matrix.existsUnique_isReducedQR`: at rank `n` the reduced QR factorization with positive real
-  diagonal of `R` exists and is unique.
-* `TauCeti.exists_phase_of_mul_eq_mul`: two QR factorizations `Q₁ R₁ = Q₂ R₂` of a nonsingular
-  square matrix, with `Q₁`, `Q₂` unitary, differ by a phase matrix: `Q₂ = Q₁ S` and `R₂ = Sᴴ R₁`
-  with `S = diagonal s`, `‖s i‖ = 1`.
-* `TauCeti.eq_and_eq_of_mul_eq_mul_of_pos`: such factorizations with positive real diagonals of
-  `R₁`, `R₂` coincide.
-* `Matrix.IsReducedQR.transpose_eq_cholesky`: for real `A` of rank `n`, the factor `R` with
-  positive diagonal is the transpose of the Cholesky factor of `Aᵀ A`.
+* {forward}`Matrix.exists_unitary_mul_upperTrapezoidal`: the full QR factorization, for any shape
+  and rank, by Gram–Schmidt orthonormalization of the columns.
+* {forward}`Matrix.exists_isReducedQR`: the reduced QR factorization, for $`n \le m`.
+* {forward}`Matrix.IsReducedQR.gram_and_range`: $`R^H R = A^H A`; at rank $`n`, $`\det R \ne 0` and
+  $`Q` and $`A` have the same range.
+* {forward}`Matrix.existsUnique_isReducedQR`: at rank $`n` the reduced QR factorization with
+  positive real diagonal of $`R` exists and is unique.
+* {forward}`TauCeti.exists_phase_of_mul_eq_mul`: two QR factorizations $`Q_1 R_1 = Q_2 R_2` of a
+  nonsingular square matrix, with $`Q_1`, $`Q_2` unitary, differ by a phase matrix: $`Q_2 = Q_1 S`
+  and $`R_2 = S^H R_1` with $`S = \operatorname{diagonal}(s)`, $`\|s i\| = 1`.
+* {forward}`TauCeti.eq_and_eq_of_mul_eq_mul_of_pos`: such factorizations with positive real
+  diagonals of $`R_1`, $`R_2` coincide.
+* {forward}`Matrix.IsReducedQR.transpose_eq_cholesky`: for real $`A` of rank $`n`, the factor $`R`
+  with positive diagonal is the transpose of the Cholesky factor of $`A^T A`.
 
 ## References
 
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Theorems 7.1 and 7.2.
-* G. H. Golub and C. F. Van Loan, *Matrix Computations*, 3rd ed., Johns Hopkins University Press,
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Theorems 7.1 and 7.2.
+* G. H. Golub and C. F. Van Loan, _Matrix Computations_, 3rd ed., Johns Hopkins University Press,
   1996, Theorems 5.2.1 and 5.2.2.
-* Å. Björck, *Numerical Methods for Least Squares Problems*, 2nd ed., SIAM, 2024,
+* Å. Björck, _Numerical Methods for Least Squares Problems_, 2nd ed., SIAM, 2024,
   Theorem 2.2.2.
 * The full QR factorization and the uniqueness argument are adapted from
-  `exists_unitary_mul_upperTrapezoidal` and `existsUnique_thinQR` in `NASC/DirectMethods/QR.lean`
-  of https://github.com/bjbraams/lean-NASC.
+  {forward (full := Matrix.exists_unitary_mul_upperTrapezoidal)}`exists_unitary_mul_upperTrapezoidal`
+  and the source's thin QR uniqueness theorem in the file NASC/DirectMethods/QR.lean of
+  https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -70,7 +75,7 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Full QR factorization.** Every `m × n` matrix, of any shape and rank, is a unitary matrix
+/-- *Full QR factorization.* Every $`m \times n` matrix, of any shape and rank, is a unitary matrix
 times an upper trapezoidal one. -/
 theorem exists_unitary_mul_upperTrapezoidal {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜) :
     ∃ Q ∈ unitary (Matrix (Fin m) (Fin m) 𝕜), ∃ R : Matrix (Fin m) (Fin n) 𝕜,
@@ -96,8 +101,8 @@ theorem exists_unitary_mul_upperTrapezoidal {m n : ℕ} (A : Matrix (Fin m) (Fin
     rw [basis_toMatrix_mul_linearMap_toMatrix,
       toEuclideanLin_eq_toLin_orthonormal, LinearMap.toMatrix_toLin]
 
-/-- A *reduced QR factorization* `A = Q R` of an `m × n` matrix: `Q` (of size `m × n`) has
-orthonormal columns and `R` (of order `n`) is upper triangular. -/
+/-- A _reduced QR factorization_ $`A = Q R` of an $`m \times n` matrix: {lean}`Q` (of size
+$`m \times n`) has orthonormal columns and {lean}`R` (of order {lean}`n`) is upper triangular. -/
 def IsReducedQR {m : Type*} [Fintype m] {n : ℕ} (A Q : Matrix m (Fin n) 𝕜)
     (R : Matrix (Fin n) (Fin n) 𝕜) : Prop :=
   Qᴴ * Q = 1 ∧ R.IsUpperTriangular ∧ A = Q * R
@@ -131,8 +136,8 @@ theorem IsReducedQR.eq_mul (h : IsReducedQR A Q R) : A = Q * R :=
 
 end ReducedAPI
 
-/-- **Reduced QR factorization.** For `n ≤ m` every `m × n` matrix has a reduced QR
-factorization: the first `n` columns of `Q` and rows of `R` in a full QR factorization. -/
+/-- *Reduced QR factorization.* For $`n \le m` every $`m \times n` matrix has a reduced QR
+factorization: the first {lean}`n` columns of $`Q` and rows of $`R` in a full QR factorization. -/
 theorem exists_isReducedQR {m n : ℕ} (A : Matrix (Fin m) (Fin n) 𝕜) (hnm : n ≤ m) :
     ∃ Q R, IsReducedQR A Q R := by
   obtain ⟨Q, hQ, R, hR, rfl⟩ := exists_unitary_mul_upperTrapezoidal A
@@ -153,7 +158,7 @@ section Reduced
 
 variable {m : Type*} [Fintype m] {n : ℕ}
 
-/-- The triangular factor in a reduced QR factorization has the same Gram matrix as `A`. -/
+/-- The triangular factor in a reduced QR factorization has the same Gram matrix as {lean}`A`. -/
 theorem IsReducedQR.conjTranspose_mul_self {A Q : Matrix m (Fin n) 𝕜}
     {R : Matrix (Fin n) (Fin n) 𝕜} (h : IsReducedQR A Q R) : Rᴴ * R = Aᴴ * A := by
   rw [h.eq_mul, conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Qᴴ,
@@ -180,8 +185,8 @@ theorem IsReducedQR.range_toEuclideanLin_eq {A Q : Matrix m (Fin n) 𝕜}
   · rw [h.eq_mul, toLpLin_mul_same]
     exact LinearMap.range_comp_le_range _ _
 
-/-- **Gram matrix and range.** In every reduced QR factorization `Rᴴ R = Aᴴ A`. At full column
-rank, `R` is nonsingular and the columns of `Q` span the range of `A`. -/
+/-- *Gram matrix and range.* In every reduced QR factorization $`R^H R = A^H A`. At full column
+rank, {lean}`R` is nonsingular and the columns of {lean}`Q` span the range of {lean}`A`. -/
 theorem IsReducedQR.gram_and_range {A Q : Matrix m (Fin n) 𝕜} {R : Matrix (Fin n) (Fin n) 𝕜}
     (h : IsReducedQR A Q R) :
     Rᴴ * R = Aᴴ * A ∧
@@ -204,8 +209,8 @@ theorem IsReducedQR.eq_of_pos {A Q Q' : Matrix m (Fin n) 𝕜} {R R' : Matrix (F
   let _ : Invertible R := invertibleOfIsUnitDet R hd
   exact (mul_left_inj_of_invertible R).1 hQ
 
-/-- **Uniqueness of the reduced QR factorization.** At full column rank the reduced QR
-factorization with positive real diagonal of `R` exists and is unique. -/
+/-- *Uniqueness of the reduced QR factorization.* At full column rank the reduced QR
+factorization with positive real diagonal of $`R` exists and is unique. -/
 theorem existsUnique_isReducedQR (A : Matrix m (Fin n) 𝕜) (hA : A.rank = n) :
     ∃! QR : Matrix m (Fin n) 𝕜 × Matrix (Fin n) (Fin n) 𝕜,
       IsReducedQR A QR.1 QR.2 ∧ ∀ i, 0 < RCLike.re (QR.2 i i) ∧ RCLike.im (QR.2 i i) = 0 := by
@@ -233,9 +238,9 @@ theorem existsUnique_isReducedQR (A : Matrix m (Fin n) 𝕜) (hA : A.rank = n) :
 
 end Reduced
 
-/-- **The real case and the Cholesky factor.** For a real `m × n` matrix `A` of rank `n`
-(equivalently, with `Aᵀ A` positive definite), the factor `R` with positive diagonal of a reduced
-QR factorization is the transpose of the Cholesky factor of `Aᵀ A`. -/
+/-- *The real case and the Cholesky factor.* For a real $`m \times n` matrix {lean}`A` of rank
+{lean}`n` (equivalently, with $`A^T A` positive definite), the factor {lean}`R` with positive
+diagonal of a reduced QR factorization is the transpose of the Cholesky factor of $`A^T A`. -/
 theorem IsReducedQR.transpose_eq_cholesky {m : Type*} [Fintype m] {n : ℕ}
     {A Q : Matrix m (Fin n) ℝ} {R : Matrix (Fin n) (Fin n) ℝ} (h : IsReducedQR A Q R)
     (hp : ∀ i, 0 < R i i) (hA : (Aᵀ * A).PosDef) :
@@ -259,10 +264,11 @@ section Phase
 variable {𝕜 : Type*} [NormedField 𝕜] [StarRing 𝕜] [CStarRing 𝕜] {n : Type*} [Fintype n]
   [LinearOrder n]
 
-/-- **QR factorizations are unique up to phases.** Two QR factorizations `M = Q₁ R₁ = Q₂ R₂` of a
-nonsingular square matrix over a normed field with a `C⋆` star structure (such as `ℝ` or `ℂ`),
-with `Q₁`, `Q₂` unitary and `R₁`, `R₂` upper triangular, differ by a phase matrix
-`S = diagonal s` with `‖s i‖ = 1` for every `i`: `Q₂ = Q₁ S` and `R₂ = Sᴴ R₁`. -/
+/-- *QR factorizations are unique up to phases.* Two QR factorizations $`M = Q_1 R_1 = Q_2 R_2` of a
+nonsingular square matrix over a normed field with a $`C^\star` star structure (such as
+$`\mathbb{R}` or $`\mathbb{C}`), with {lean}`Q₁`, {lean}`Q₂` unitary and {lean}`R₁`, {lean}`R₂`
+upper triangular, differ by a phase matrix $`S = \operatorname{diagonal}(s)` with $`\|s i\| = 1` for
+every $`i`: $`Q_2 = Q_1 S` and $`R_2 = S^H R_1`. -/
 theorem exists_phase_of_mul_eq_mul {M Q₁ Q₂ R₁ R₂ : Matrix n n 𝕜} (hM : M.det ≠ 0)
     (hQ₁ : Q₁ ∈ unitary (Matrix n n 𝕜)) (hQ₂ : Q₂ ∈ unitary (Matrix n n 𝕜))
     (hR₁ : R₁.IsUpperTriangular) (hR₂ : R₂.IsUpperTriangular) (h₁ : M = Q₁ * R₁)
@@ -297,9 +303,9 @@ end Phase
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [LinearOrder n]
 
-/-- **Uniqueness of square QR factorizations with positive diagonal.** Two QR factorizations
-`Q₁ R₁ = Q₂ R₂` of the same square matrix, with unitary `Q₁`, `Q₂` and upper triangular `R₁`,
-`R₂` with positive real diagonals, coincide. -/
+/-- *Uniqueness of square QR factorizations with positive diagonal.* Two QR factorizations
+$`Q_1 R_1 = Q_2 R_2` of the same square matrix, with unitary {lean}`Q₁`, {lean}`Q₂` and upper
+triangular {lean}`R₁`, {lean}`R₂` with positive real diagonals, coincide. -/
 theorem eq_and_eq_of_mul_eq_mul_of_pos {Q₁ Q₂ R₁ R₂ : Matrix n n 𝕜}
     (hQ₁ : Q₁ ∈ unitary (Matrix n n 𝕜)) (hQ₂ : Q₂ ∈ unitary (Matrix n n 𝕜))
     (hR₁ : R₁.IsUpperTriangular) (hR₂ : R₂.IsUpperTriangular)

@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.BallDist
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `U(1, n)` preserves the distance on the unit ball
+# $`U(1, n)` preserves the distance on the unit ball
 
-An element `g` of `U(1, q)` acts on `EuclideanSpace 𝕜 q` by the fractional linear map
-`ballMap g`. By the transformation rules `Matrix.GeneralLinearGroup.one_sub_inner_ballMap` and
-`Matrix.GeneralLinearGroup.one_sub_norm_ballMap_sq`, the factors `‖ballMapDenom g w‖` and
-`‖ballMapDenom g w'‖` cancel in the argument of `arcosh` in `TauCeti.ballDist`, so `ballMap g`
-preserves `TauCeti.ballDist`.
+An element $`g` of $`U(1, q)` acts on {forward_lean}`EuclideanSpace 𝕜 q` by the fractional linear
+map $`\operatorname{ballMap}(g)`. By the transformation rules
+{name}`Matrix.GeneralLinearGroup.one_sub_inner_ballMap` and
+{name}`Matrix.GeneralLinearGroup.one_sub_norm_ballMap_sq`, the factors
+$`\|\operatorname{ballMapDenom}(g, w)\|` and $`\|\operatorname{ballMapDenom}(g, w')\|` cancel in the
+argument of {name}`Real.arcosh` in {name}`TauCeti.ballDist`, so $`\operatorname{ballMap}(g)`
+preserves {name}`TauCeti.ballDist`.
 
 ## Main statements
 
-* `Matrix.GeneralLinearGroup.ballDist_ballMap`: for `g ∈ U(1, q)`,
-  `ballDist (g · w) (g · w') = ballDist w w'` wherever both denominators do not vanish, in
-  particular on the closed unit ball.
+* {forward}`Matrix.GeneralLinearGroup.ballDist_ballMap`: for $`g \in U(1, q)`,
+  $`\operatorname{ballDist}(g \cdot w, g \cdot w') = \operatorname{ballDist}(w, w')` wherever both
+  denominators do not vanish, in particular on the closed unit ball.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford Mathematical Monographs, Oxford University
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford Mathematical Monographs, Oxford University
   Press (1999), Chapter 3.
 -/
 
@@ -38,9 +43,10 @@ namespace Matrix.GeneralLinearGroup
 variable {𝕜 : Type*} [RCLike 𝕜] {q : Type*} [Fintype q] [DecidableEq q]
   {g : GL (Fin 1 ⊕ q) 𝕜} {w w' : EuclideanSpace 𝕜 q}
 
-/-- **`U(1, q)` preserves the distance on the unit ball**: for `g ∈ U(1, q)`,
-`ballDist (g · w) (g · w') = ballDist w w'` wherever both denominators do not vanish, in
-particular on the closed unit ball (`Matrix.GeneralLinearGroup.ballMapDenom_ne_zero`). -/
+/-- *$`U(1, q)` preserves the distance on the unit ball*: for $`g \in U(1, q)`,
+$`\operatorname{ballDist}(g \cdot w, g \cdot w') = \operatorname{ballDist}(w, w')` wherever both
+denominators do not vanish, in particular on the closed unit ball
+({name}`Matrix.GeneralLinearGroup.ballMapDenom_ne_zero`). -/
 theorem ballDist_ballMap (hg : g ∈ indefiniteUnitaryGroup (Fin 1) q 𝕜)
     (hw : ballMapDenom g w ≠ 0) (hw' : ballMapDenom g w' ≠ 0) :
     TauCeti.ballDist (ballMap g w) (ballMap g w') = TauCeti.ballDist w w' := by

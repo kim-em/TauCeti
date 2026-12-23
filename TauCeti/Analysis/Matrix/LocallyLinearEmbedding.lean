@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.Eigenvalues.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally linear embedding
 
-For a real matrix `R` whose rows sum to one, locally linear embedding minimizes the total
+For a real matrix $`R` whose rows sum to one, locally linear embedding minimizes the total
 reconstruction error of coordinate columns that are orthonormal and have mean zero. The least
-error is the sum of the smallest eigenvalues of `(1 - R)ᵀ * (1 - R)` after removing one zero
-eigenvalue, the one corresponding to the constant vector. No symmetry or nonnegativity of `R`
+error is the sum of the smallest eigenvalues of $`(1 - R)^T \cdot (1 - R)` after removing one zero
+eigenvalue, the one corresponding to the constant vector. No symmetry or nonnegativity of $`R`
 is required.
 
-`Matrix.isLeast_locallyLinearEmbedding` gives both the lower bound and an attaining family,
-including when the reconstruction matrix has a kernel of dimension greater than one.
-It specializes `Matrix.PosSemidef.isLeast_sum_dotProduct_mulVec_of_mulVec_eq_zero` to
-`(1 - R)ᴴ * (1 - R)` and the all-ones kernel vector, using
-`Matrix.dotProduct_conjTranspose_one_sub_mul_mulVec` to identify
-the reconstruction error. The matrix lemma rests on Ky Fan's minimum principle orthogonal
-to a bottom eigenvector, `LinearMap.IsSymmetric.isLeast_sum_re_inner_apply_self_of_apply_eq`.
+{forward}`Matrix.isLeast_locallyLinearEmbedding` gives both the lower bound and an attaining family,
+including when the reconstruction matrix has a kernel of dimension greater than one. It specializes
+{name}`Matrix.PosSemidef.isLeast_sum_dotProduct_mulVec_of_mulVec_eq_zero` to
+$`(1 - R)^{\mathsf{H}} (1 - R)` and the all-ones kernel vector, using
+{forward}`Matrix.dotProduct_conjTranspose_one_sub_mul_mulVec` to identify the reconstruction error.
+The matrix lemma rests on Ky Fan's minimum principle orthogonal to a bottom eigenvector,
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Spectral.KyFan.Kernel")}`LinearMap.IsSymmetric.isLeast_sum_re_inner_apply_self_of_apply_eq`.
 
 ## References
 
-* S. T. Roweis and L. K. Saul, *Nonlinear dimensionality reduction by locally linear embedding*,
+* S. T. Roweis and L. K. Saul, _Nonlinear dimensionality reduction by locally linear embedding_,
   Science 290 (2000), 2323–2326.
-* J. Wang, *Geometric Structure of High-Dimensional Data and Dimensionality Reduction*,
+* J. Wang, _Geometric Structure of High-Dimensional Data and Dimensionality Reduction_,
   Springer, 2012, equations (10.4)–(10.6), pp. 206–207.
 -/
 
@@ -43,7 +46,7 @@ namespace Matrix
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-/-- The Gram quadratic form of `1 - R` is the total squared reconstruction error. -/
+/-- The Gram quadratic form of $`1 - R` is the total squared reconstruction error. -/
 theorem dotProduct_conjTranspose_one_sub_mul_mulVec (R : Matrix V V ℝ) (x : V → ℝ) :
     x ⬝ᵥ (((1 - R)ᴴ * (1 - R)) *ᵥ x) =
       ∑ i, (x i - ∑ j, R i j * x j) ^ 2 := by
@@ -52,9 +55,9 @@ theorem dotProduct_conjTranspose_one_sub_mul_mulVec (R : Matrix V V ℝ) (x : V 
   simp only [dotProduct, Pi.sub_apply, mulVec]
   exact sum_congr rfl fun i _ ↦ (pow_two _).symm
 
-/-- **The locally linear embedding minimum.** If the rows of `R` sum to one and `p + 1 ≤ n`,
-the least reconstruction error of `p` orthonormal, mean-zero coordinate columns is the sum
-of the eigenvalues at indices `n - 2, …, n - 1 - p` of `(1 - R)ᵀ * (1 - R)`, listed in
+/-- *The locally linear embedding minimum.* If the rows of {lean}`R` sum to one and $`p + 1 \le n`,
+the least reconstruction error of {lean}`p` orthonormal, mean-zero coordinate columns is the sum
+of the eigenvalues at indices $`n - 2, \ldots, n - 1 - p` of $`(1 - R)^T \cdot (1 - R)`, listed in
 decreasing order. In particular, the minimum is attained, even for nonsymmetric weights. -/
 theorem isLeast_locallyLinearEmbedding (R : Matrix V V ℝ) (hR : ∀ i, ∑ j, R i j = 1)
     {p : ℕ} (hp : p + 1 ≤ Fintype.card V) :

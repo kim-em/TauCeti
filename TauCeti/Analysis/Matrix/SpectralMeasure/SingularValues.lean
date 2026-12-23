@@ -14,32 +14,38 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 import TauCeti.Analysis.Matrix.Eigenvalues.Gram
 import TauCeti.Analysis.Matrix.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Empirical singular-value measures
 
-`Matrix.singularValueMeasure A` is the empirical probability measure of the first `card n`
-singular values of a rectangular matrix `A : Matrix m n 𝕜`. The normalization uses the domain
-size, not the rank or the minimum of the two dimensions. Thus zeros are retained, including
-those forced by having more columns than rows. Only the column index type must be nonempty.
+{forward_lean}`Matrix.singularValueMeasure A` is the empirical probability measure of the first
+$`\operatorname{card} n` singular values of a rectangular matrix $`A`, a matrix with rows indexed
+by $`m`, columns indexed by $`n` and entries in $`\Bbbk`. The normalization uses the domain size,
+not the rank or the minimum of the two dimensions. Thus zeros are retained, including those forced
+by having more columns than rows. Only the column index type must be nonempty.
 
-Squaring sends this measure to the spectral measure of `Aᴴ * A`; conversely, taking square roots
-of that Gram spectral measure gives the singular-value measure. Consequently the measure depends
-continuously and measurably on the entries of `A`. These identities connect singular-value limits
-with Gram-matrix spectral limits, as used in covariance laws and hermitization.
+Squaring sends this measure to the spectral measure of {forward_lean (ns := Matrix)}`Aᴴ * A`;
+conversely, taking square roots of that Gram spectral measure gives the singular-value measure.
+Consequently the measure depends continuously and measurably on the entries of $`A`. These
+identities connect singular-value limits with Gram-matrix spectral limits, as used in covariance
+laws and hermitization.
 
 The squared-singular-value measure needs no separate definition: it is the existing
-`Matrix.spectralMeasure` of `Aᴴ * A`. Lipschitz statistics satisfy a squared perturbation bound
-by the squared Lipschitz constant times the average squared Frobenius error. This controls
-bounded approximations of covariance spectra using only second moments. All singular values come
-from Mathlib's `LinearMap.singularValues` via `Matrix.toEuclideanLin`.
+{name}`Matrix.spectralMeasure` of {forward_lean (ns := Matrix)}`Aᴴ * A`. Lipschitz statistics
+satisfy a squared perturbation bound by the squared Lipschitz constant times the average squared
+Frobenius error. This controls bounded approximations of covariance spectra using only second
+moments. All singular values come from Mathlib's {name}`LinearMap.singularValues` via
+{name}`Matrix.toEuclideanLin`.
 
-For an invertible square matrix `B`, the mean logarithm of the singular values is
-`(card n)⁻¹ * log ‖det B‖`, and for any matrix the mean logarithm of the Gram eigenvalues is twice
-the mean logarithm of the singular values; these are the inputs to Girko's hermitization.
+For an invertible square matrix $`B`, the mean logarithm of the singular values is
+$`(\operatorname{card} n)^{-1} \cdot \log \|\det B\|`, and for any matrix the mean logarithm of the
+Gram eigenvalues is twice the mean logarithm of the singular values; these are the inputs to Girko's
+hermitization.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §2.7.
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §2.7.
 -/
 
 public section
@@ -54,8 +60,8 @@ namespace Matrix
 variable {m n 𝕜 : Type*} [Fintype m] [Fintype n] [DecidableEq n]
   [RCLike 𝕜] [Nonempty n]
 
-/-- The empirical measure of the first `card n` singular values of an `m × n` matrix,
-including zero singular values, with normalization `1 / card n`. -/
+/-- The empirical measure of the first $`\operatorname{card} n` singular values of an $`m \times n`
+matrix, including zero singular values, with normalization $`1 / \operatorname{card} n`. -/
 def singularValueMeasure (A : Matrix m n 𝕜) : ProbabilityMeasure ℝ :=
   empiricalMeasureOfFintype fun i : Fin (Fintype.card n) => (toEuclideanLin A).singularValues i
 
@@ -172,8 +178,9 @@ theorem integral_log_singularValueMeasure_eq_log_norm_det {B : Matrix n n 𝕜} 
   rw [integral_singularValueMeasure, norm_det_eq_prod_singularValues B,
     Real.log_prod (fun i _ ↦ B.det_ne_zero_iff_forall_singularValues_ne_zero.mp hB i), smul_eq_mul]
 
-/-- The mean logarithm of the eigenvalues of the Gram matrix `Aᴴ * A` is twice the mean logarithm
-of the singular values of `A`. Zero singular values contribute `Real.log 0 = 0` on both sides. -/
+/-- The mean logarithm of the eigenvalues of the Gram matrix {lean}`Aᴴ * A` is twice the mean
+logarithm of the singular values of {lean}`A`. Zero singular values contribute
+{lean}`Real.log 0 = 0` on both sides. -/
 theorem integral_log_spectralMeasure_conjTranspose_mul_self (A : Matrix m n 𝕜) :
     ∫ x, Real.log x ∂((Aᴴ * A).spectralMeasure (isHermitian_conjTranspose_mul_self A) :
         Measure ℝ) =
@@ -202,8 +209,9 @@ theorem singularValueMeasure_conjTranspose (A : Matrix n n 𝕜) :
   simp only [singularValueMeasure_def, toEuclideanLin_conjTranspose_eq_adjoint,
     LinearMap.singularValues_adjoint]
 
-/-- For a `K`-Lipschitz test, the squared change in its singular-value statistic is at most
-`K ^ 2 * ‖A - B‖ ^ 2 / card n`, with the Frobenius norm and domain-size normalization. -/
+/-- For a {lean}`K`-Lipschitz test, the squared change in its singular-value statistic is at most
+$`K^2 \cdot \|A - B\|^2 / \operatorname{card} n`, with the Frobenius norm and domain-size
+normalization. -/
 theorem sq_norm_integral_singularValueMeasure_sub_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A B : Matrix m n 𝕜) {K : ℝ≥0} {f : ℝ → E} (hf : LipschitzWith K f) :
@@ -240,8 +248,9 @@ theorem sq_norm_integral_singularValueMeasure_sub_le
       mul_le_mul_of_nonneg_left (hsq.trans hcs') (sq_nonneg _)
     _ = _ := by field_simp
 
-/-- For a `K`-Lipschitz test, the change in its singular-value statistic is at most
-`K * ‖A - B‖ / √(card n)`, with the Frobenius norm and domain-size normalization. -/
+/-- For a {lean}`K`-Lipschitz test, the change in its singular-value statistic is at most
+$`K \cdot \|A - B\| / \sqrt{\operatorname{card} n}`, with the Frobenius norm and domain-size
+normalization. -/
 theorem norm_integral_singularValueMeasure_sub_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A B : Matrix m n 𝕜) {K : ℝ≥0} {f : ℝ → E} (hf : LipschitzWith K f) :

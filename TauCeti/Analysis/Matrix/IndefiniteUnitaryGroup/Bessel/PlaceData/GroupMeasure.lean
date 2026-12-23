@@ -11,46 +11,59 @@ import TauCeti.MeasureTheory.Constructions.Polish.Units
 import TauCeti.MeasureTheory.Group.Convolution.MeasureSupport
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Bessel
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of the group and the convolutions over the floors
 
-Let `F` be a place datum (`TauCeti.PlaceData`) for the unitary group `G` of the split form of `T`,
-with floor measures `θ_l = F.floorMeasure l` and Heisenberg measures `η_l`
-(`TauCeti.HermitianPlace.floorHeisenbergMeasureAt`), and let
-`G_l = TauCeti.floorFixingSubgroup ϱ T l` be the fixer of the basis vectors of floor below `l`. The
-measure of the group is the convolution `(η_{ϱ+1} ∗ θ_{ϱ+1}) ∗ ⋯ ∗ (η_0 ∗ θ_0)`. The convolutions of
-the factors `η_a ∗ θ_a` of some consecutive floors, and of the `θ_a` from a floor `l` on, are also
-defined, and those over floors from `l` on are carried by `G_l`.
+Let $`F` be a place datum ({name}`TauCeti.PlaceData`) for the unitary group $`G` of the split form
+of $`T`, with floor measures $`\theta_l` = {name}`TauCeti.PlaceData.floorMeasure` of $`F` at $`l`
+and Heisenberg measures $`\eta_l` ({name}`TauCeti.HermitianPlace.floorHeisenbergMeasureAt`), and let
+$`G_l` = {forward_lean}`TauCeti.floorFixingSubgroup ϱ T l` be the fixer of the basis vectors of
+floor below $`l`. The measure of the group is the convolution
+$`(\eta_{\varrho+1} * \theta_{\varrho+1}) * \cdots * (\eta_0 * \theta_0)`. The convolutions of the
+factors $`\eta_a * \theta_a` of some consecutive floors, and of the $`\theta_a` from a floor $`l`
+on, are also defined, and those over floors from $`l` on are carried by $`G_l`.
 
 ## Main definitions
 
-* `TauCeti.PlaceData.partialGroupMeasure`: the convolution of the `η_a ∗ θ_a` over the `i` floors
-  from `l` on.
-* `TauCeti.PlaceData.groupMeasure`: the measure of the group, the convolution over all floors.
-* `TauCeti.PlaceData.quotientMeasureFrom`: the convolution `θ_{ϱ+1} ∗ ⋯ ∗ θ_l`.
+* {forward}`TauCeti.PlaceData.partialGroupMeasure`: the convolution of the $`\eta_a * \theta_a` over
+  the $`i` floors from $`l` on.
+* {forward}`TauCeti.PlaceData.groupMeasure`: the measure of the group, the convolution over all
+  floors.
+* {forward}`TauCeti.PlaceData.quotientMeasureFrom`: the convolution
+  $`\theta_{\varrho+1} * \cdots * \theta_l`.
 
 ## Main results
 
-* `TauCeti.PlaceData.groupMeasure_eq_mconv`: `M` splits after the floors below `j`.
-* `TauCeti.PlaceData.partialGroupMeasure_add`: the convolution over `i + j` floors splits after `i`.
-* `TauCeti.PlaceData.partialGroupMeasure_of_gt`: above the top floors the convolution is the unit
-  mass at `1`.
-* `TauCeti.PlaceData.quotientMeasureFrom_eq_mconv`, `TauCeti.PlaceData.quotientMeasureFrom_of_gt`:
-  `θ_{≥l} = θ_{≥l+1} ∗ θ_l` for `l ≤ ϱ + 1`, and the unit mass at `1` above.
-* `TauCeti.ae_descConv_mem_floorFixingSubgroup`: a descending convolution whose factor of
-  floor `a` is carried by `G_a` is carried by `G_l` from floor `l` on.
-* `TauCeti.PlaceData.ae_partialGroupMeasure_mem_floorFixingSubgroup`,
-  `TauCeti.PlaceData.ae_quotientMeasureFrom_mem_floorFixingSubgroup`: the convolutions over
-  floors from `l` on are carried by `G_l`.
+* {forward}`TauCeti.PlaceData.groupMeasure_eq_mconv`: $`M` splits after the floors below $`j`.
+* {forward}`TauCeti.PlaceData.partialGroupMeasure_add`: the convolution over $`i + j` floors splits
+  after $`i`.
+* {forward}`TauCeti.PlaceData.partialGroupMeasure_of_gt`: above the top floors the convolution is
+  the unit mass at $`1`.
+* {forward}`TauCeti.PlaceData.quotientMeasureFrom_eq_mconv`,
+  {forward}`TauCeti.PlaceData.quotientMeasureFrom_of_gt`:
+  $`\theta_{\ge l} = \theta_{\ge l+1} * \theta_l` for $`l \le \varrho + 1`, and the unit mass at
+  $`1` above.
+* {forward}`TauCeti.ae_descConv_mem_floorFixingSubgroup`: a descending convolution whose factor of
+  floor $`a` is carried by $`G_a` is carried by $`G_l` from floor $`l` on.
+* {forward}`TauCeti.PlaceData.ae_partialGroupMeasure_mem_floorFixingSubgroup`,
+  {forward}`TauCeti.PlaceData.ae_quotientMeasureFrom_mem_floorFixingSubgroup`: the convolutions over
+  floors from $`l` on are carried by $`G_l`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/New/Spanning/Frames/Levels.lean`, declarations
-`New.Floors.PlaceData.partialGroupMeasure`, `New.Floors.PlaceData.groupMeasure`,
-`New.Floors.PlaceData.quotientMeasureFrom` and `New.Floors.PlaceData.ae_partialGroupMeasure_mem`.
+[grh/src/New/Spanning/Frames/Levels.lean][Levels], declarations
+New.Floors.PlaceData.partialGroupMeasure (here {forward}`TauCeti.PlaceData.partialGroupMeasure`),
+New.Floors.PlaceData.groupMeasure (here {forward}`TauCeti.PlaceData.groupMeasure`),
+New.Floors.PlaceData.quotientMeasureFrom (here {forward}`TauCeti.PlaceData.quotientMeasureFrom`) and
+New.Floors.PlaceData.ae_partialGroupMeasure_mem.
+
+[Levels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Levels.lean
 -/
 
 public section
@@ -67,53 +80,54 @@ variable {A : Type*} [CommRing A] [StarRing A] [TopologicalSpace A] [IsTopologic
   {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) A} {P : HermitianPlace A} {hT : T.IsHermitian} {ι : Type*}
   [Fintype ι] [DecidableEq ι] {m : ℕ} (F : PlaceData P ϱ hT ι m)
 
-/-- The convolution `(η_{l+i-1} ∗ θ_{l+i-1}) ∗ ⋯ ∗ (η_l ∗ θ_l)` of the Heisenberg and floor
-measures of the `i` floors from `l` on. For `l = 0` it is the convolution of the factors of the
-floors below `i`. -/
+/-- The convolution $`(\eta_{l+i-1} * \theta_{l+i-1}) * \cdots * (\eta_l * \theta_l)` of the
+Heisenberg and floor measures of the {lean}`i` floors from {lean}`l` on. For $`l = 0` it is the
+convolution of the factors of the floors below {lean}`i`. -/
 noncomputable def partialGroupMeasure (l i : ℕ) : Measure (unitaryGroupOf (splitGram ϱ T)) :=
   descConv (fun a ↦ P.floorHeisenbergMeasureAt ϱ hT a ∗ₘ F.floorMeasure a) l i
 
-/-- `partialGroupMeasure` as a descending convolution. -/
+/-- {name}`partialGroupMeasure` as a descending convolution. -/
 theorem partialGroupMeasure_def (l i : ℕ) : F.partialGroupMeasure l i =
     descConv (fun a ↦ P.floorHeisenbergMeasureAt ϱ hT a ∗ₘ F.floorMeasure a) l i := (rfl)
 
-/-- The convolution over no floors is the unit mass at `1`. -/
+/-- The convolution over no floors is the unit mass at $`1`. -/
 @[simp]
 theorem partialGroupMeasure_zero (l : ℕ) : F.partialGroupMeasure l 0 = .dirac 1 := by
   rw [partialGroupMeasure_def, descConv_zero]
 
-/-- The convolution over the `i + 1` floors from `l` on ends with the factor `η_l ∗ θ_l` of
-floor `l`. -/
+/-- The convolution over the $`i + 1` floors from {lean}`l` on ends with the factor
+$`\eta_l * \theta_l` of floor {lean}`l`. -/
 theorem partialGroupMeasure_succ (l i : ℕ) :
     F.partialGroupMeasure l (i + 1) =
       F.partialGroupMeasure (l + 1) i ∗ₘ
         (P.floorHeisenbergMeasureAt ϱ hT l ∗ₘ F.floorMeasure l) := by
   rw [partialGroupMeasure_def, partialGroupMeasure_def, descConv_succ]
 
-/-- The measure `(η_{ϱ+1} ∗ θ_{ϱ+1}) ∗ ⋯ ∗ (η_0 ∗ θ_0)` of the group, the convolution over all
-floors. -/
+/-- The measure $`(\eta_{\varrho+1} * \theta_{\varrho+1}) * \cdots * (\eta_0 * \theta_0)` of the
+group, the convolution over all floors. -/
 noncomputable def groupMeasure : Measure (unitaryGroupOf (splitGram ϱ T)) :=
   F.partialGroupMeasure 0 (ϱ + 2)
 
-/-- The convolution `θ_{ϱ+1} ∗ ⋯ ∗ θ_l` of the floor measures from `l` on. -/
+/-- The convolution $`\theta_{\varrho+1} * \cdots * \theta_l` of the floor measures from {lean}`l`
+on. -/
 noncomputable def quotientMeasureFrom (l : ℕ) : Measure (unitaryGroupOf (splitGram ϱ T)) :=
   descConv F.floorMeasure l (ϱ + 2 - l)
 
-/-- `quotientMeasureFrom` as a descending convolution. -/
+/-- {name}`quotientMeasureFrom` as a descending convolution. -/
 theorem quotientMeasureFrom_def (l : ℕ) :
     F.quotientMeasureFrom l = descConv F.floorMeasure l (ϱ + 2 - l) := (rfl)
 
-/-- `M` is the convolution of the factors of all floors below `ϱ + 2`. -/
+/-- $`M` is the convolution of the factors of all floors below $`\varrho + 2`. -/
 theorem groupMeasure_eq_partialGroupMeasure : F.groupMeasure = F.partialGroupMeasure 0 (ϱ + 2) :=
   (rfl)
 
-/-- For `l ≤ ϱ + 1`, `θ_{≥l} = θ_{≥l+1} ∗ θ_l`. -/
+/-- For $`l \le \varrho + 1`, $`\theta_{\ge l} = \theta_{\ge l+1} * \theta_l`. -/
 theorem quotientMeasureFrom_eq_mconv {l : ℕ} (h : l ≤ ϱ + 1) :
     F.quotientMeasureFrom l = F.quotientMeasureFrom (l + 1) ∗ₘ F.floorMeasure l := by
   rw [quotientMeasureFrom_def, quotientMeasureFrom_def, show ϱ + 2 - l = ϱ + 2 - (l + 1) + 1 by
     omega, descConv_succ]
 
-/-- `θ_{≥l}` is the unit mass at `1` above the top floors. -/
+/-- $`\theta_{\ge l}` is the unit mass at $`1` above the top floors. -/
 @[simp]
 theorem quotientMeasureFrom_of_gt {l : ℕ} (h : ϱ + 1 < l) : F.quotientMeasureFrom l = .dirac 1 := by
   rw [quotientMeasureFrom_def, show ϱ + 2 - l = 0 by omega, descConv_zero]
@@ -134,7 +148,8 @@ instance (l : ℕ) : SFinite (F.quotientMeasureFrom l) := by
 variable [ContinuousStar A] [PolishSpace A] [BorelSpace A]
 
 omit [ContinuousStar A] in
-/-- The convolution over `i + j` floors from `l` on splits after the first `i` of them. -/
+/-- The convolution over $`i + j` floors from {lean}`l` on splits after the first {lean}`i` of them.
+-/
 theorem partialGroupMeasure_add (l i j : ℕ) :
     F.partialGroupMeasure l (i + j) =
       F.partialGroupMeasure (l + i) j ∗ₘ F.partialGroupMeasure l i := by
@@ -142,7 +157,7 @@ theorem partialGroupMeasure_add (l i j : ℕ) :
   exact descConv_add _ l i j
 
 omit [ContinuousStar A] in
-/-- Above the top floors the convolution of the factors is the unit mass at `1`. -/
+/-- Above the top floors the convolution of the factors is the unit mass at $`1`. -/
 @[simp]
 theorem partialGroupMeasure_of_gt {l : ℕ} (h : ϱ + 1 < l) (i : ℕ) :
     F.partialGroupMeasure l i = .dirac 1 := by
@@ -153,8 +168,8 @@ theorem partialGroupMeasure_of_gt {l : ℕ} (h : ϱ + 1 < l) (i : ℕ) :
       F.floorMeasure_of_gt h, Measure.dirac_one_mconv, Measure.dirac_one_mconv]
 
 omit [ContinuousStar A] in
-/-- `M` splits after the floors below `j`: it is the convolution of the factors of the floors from
-`j` on with `m_j = F.partialGroupMeasure 0 j`. -/
+/-- $`M` splits after the floors below {lean}`j`: it is the convolution of the factors of the floors
+from {lean}`j` on with $`m_j` = {lean}`F.partialGroupMeasure 0 j`. -/
 theorem groupMeasure_eq_mconv (j : ℕ) :
     F.groupMeasure = F.partialGroupMeasure j (ϱ + 2 - j) ∗ₘ F.partialGroupMeasure 0 j := by
   rcases le_or_gt j (ϱ + 2) with hj | hj
@@ -167,8 +182,8 @@ theorem groupMeasure_eq_mconv (j : ℕ) :
       Nat.sub_eq_zero_of_le hj.le, partialGroupMeasure_zero, Measure.dirac_one_mconv]
 
 omit [LocallyCompactSpace A] [ContinuousStar A] in
-/-- A descending convolution whose factor of floor `a` is carried by `G_a`, for every `a`, is
-carried by `G_l` when it starts at floor `l`. -/
+/-- A descending convolution whose factor of floor $`a` is carried by $`G_a`, for every $`a`, is
+carried by $`G_l` when it starts at floor {lean}`l`. -/
 theorem _root_.TauCeti.ae_descConv_mem_floorFixingSubgroup
     {σ : ℕ → Measure (unitaryGroupOf (splitGram ϱ T))}
     (hσ : ∀ a, ∀ᵐ x ∂σ a, x ∈ floorFixingSubgroup ϱ T a) (l i : ℕ) :
@@ -178,7 +193,7 @@ theorem _root_.TauCeti.ae_descConv_mem_floorFixingSubgroup
     (measurableSet_floorFixingSubgroup T l) (floorFixingSubgroup ϱ T l).one_mem
     (coe_mul_coe _).subset (fun _ _ _ _ h ↦ floorFixingSubgroup_antitone h) fun a _ _ ↦ hσ a
 
-/-- The convolution `η_l ∗ θ_l` of a floor is carried by `G_l`. -/
+/-- The convolution $`\eta_l * \theta_l` of a floor is carried by $`G_l`. -/
 private theorem ae_heisenbergMeasure_mconv_floorMeasure_mem (l : ℕ) :
     ∀ᵐ σ ∂P.floorHeisenbergMeasureAt ϱ hT l ∗ₘ F.floorMeasure l, σ ∈ floorFixingSubgroup ϱ T l :=
   Measure.ae_mem_mconv_of_ae_mem (measurableSet_floorFixingSubgroup T l)
@@ -187,12 +202,13 @@ private theorem ae_heisenbergMeasure_mconv_floorMeasure_mem (l : ℕ) :
       fun _ h ↦ (mem_floorUnipotent.1 h).1)
     (F.ae_floorMeasure_mem_floorFixingSubgroup l)
 
-/-- The convolution of the `η_a ∗ θ_a` over the `i` floors from `l` on is carried by `G_l`. -/
+/-- The convolution of the $`\eta_a * \theta_a` over the {lean}`i` floors from {lean}`l` on is
+carried by $`G_l`. -/
 theorem ae_partialGroupMeasure_mem_floorFixingSubgroup (l i : ℕ) :
     ∀ᵐ σ ∂F.partialGroupMeasure l i, σ ∈ floorFixingSubgroup ϱ T l :=
   ae_descConv_mem_floorFixingSubgroup F.ae_heisenbergMeasure_mconv_floorMeasure_mem l i
 
-/-- The convolution `θ_{ϱ+1} ∗ ⋯ ∗ θ_l` is carried by `G_l`. -/
+/-- The convolution $`\theta_{\varrho+1} * \cdots * \theta_l` is carried by $`G_l`. -/
 theorem ae_quotientMeasureFrom_mem_floorFixingSubgroup (l : ℕ) :
     ∀ᵐ σ ∂F.quotientMeasureFrom l, σ ∈ floorFixingSubgroup ϱ T l :=
   ae_descConv_mem_floorFixingSubgroup F.ae_floorMeasure_mem_floorFixingSubgroup l _

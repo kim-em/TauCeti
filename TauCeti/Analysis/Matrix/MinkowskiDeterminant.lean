@@ -12,44 +12,51 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.Analysis.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minkowski's determinant inequality
 
-For positive semidefinite real `n × n` matrices `A` and `B`, with `n ≥ 1`,
+For positive semidefinite real $`n \times n` matrices $`A` and $`B`, with $`n \ge 1`,
 
-`det A ^ (1 / n) + det B ^ (1 / n) ≤ det (A + B) ^ (1 / n)`.
+$`\det A^{1 / n} + \det B^{1 / n} \le \det (A + B)^{1 / n}`.
 
-Since `det (c • A) ^ (1 / n) = c * det A ^ (1 / n)` for `c ≥ 0`, this says that
-`A ↦ det A ^ (1 / n)` is concave on the convex cone of positive semidefinite matrices. The same
-statements hold for positive operators on a finite-dimensional real inner product space of
-dimension `n`, by passing to the matrix in an orthonormal basis.
+Since $`\det (c \cdot A)^{1 / n} = c \cdot \det A^{1 / n}` for $`c \ge 0`, this says that
+$`A \mapsto \det A^{1 / n}` is concave on the convex cone of positive semidefinite matrices. The
+same statements hold for positive operators on a finite-dimensional real inner product space of
+dimension $`n`, by passing to the matrix in an orthonormal basis.
 
 This concavity is the matrix inequality behind the displacement convexity of internal energies in
-optimal transport. Along the interpolation `x ↦ (1 - t) • x + t • ∇u x` of the gradient of a convex
-function `u`, the Jacobian matrix `(1 - t) • 1 + t • ∇²u x` moves along a segment of positive
-semidefinite matrices, so `t ↦ det ((1 - t) • 1 + t • ∇²u x) ^ (1 / n)` is concave on `[0, 1]`;
-McCann's condition on an internal energy is exactly what turns this into convexity of the energy.
+optimal transport. Along the interpolation $`x \mapsto (1 - t) \cdot x + t \cdot \nabla u x` of the
+gradient of a convex function $`u`, the Jacobian matrix $`(1 - t) \cdot 1 + t \cdot \nabla^2 u(x)`
+moves along a segment of positive semidefinite matrices, so
+$`t \mapsto \det\left((1 - t) \cdot 1 + t \cdot \nabla^2 u(x)\right)^{1 / n}` is concave on
+$`[0, 1]`; McCann's condition on an internal energy is exactly what turns this into convexity of the
+energy.
 
-The proof first treats `A = 1`: with `μ i ≥ 0` the eigenvalues of `B`, the inequality reads
-`1 + (∏ i, μ i) ^ (1 / n) ≤ (∏ i, (1 + μ i)) ^ (1 / n)`, the superadditivity of the geometric mean
-(`Real.prod_rpow_inv_card_add_le`). A positive definite `A` factors as `C * Cᵀ` with
-`C` invertible, and congruence by `C⁻¹` reduces the general inequality to that case. If neither
-matrix is positive definite then both determinants vanish and there is nothing to prove.
+The proof first treats $`A = 1`: with $`\mu i \ge 0` the eigenvalues of $`B`, the inequality reads
+$`1 + \left(\prod_i \mu(i)\right)^{1 / n} \le \left(\prod_i (1 + \mu(i))\right)^{1 / n}`, the
+superadditivity of the geometric mean ({name}`Real.prod_rpow_inv_card_add_le`). A positive definite
+$`A` factors as $`C \cdot C^T` with $`C` invertible, and congruence by $`C^{-1}` reduces the general
+inequality to that case. If neither matrix is positive definite then both determinants vanish and
+there is nothing to prove.
 
 ## Main statements
 
-* `Matrix.PosSemidef.det_rpow_add_det_rpow_le`: **Minkowski's determinant inequality**.
-* `Matrix.concaveOn_det_rpow`: `A ↦ det A ^ (1 / n)` is concave on the positive semidefinite
-  matrices.
-* `LinearMap.IsPositive.det_rpow_add_det_rpow_le` and `LinearMap.concaveOn_det_rpow`: the same for
-  positive operators on a finite-dimensional real inner product space.
+* {forward}`Matrix.PosSemidef.det_rpow_add_det_rpow_le`: *Minkowski's determinant inequality*.
+* {forward}`Matrix.concaveOn_det_rpow`: $`A \mapsto \det A^{1 / n}` is concave on the positive
+  semidefinite matrices.
+* {forward}`LinearMap.IsPositive.det_rpow_add_det_rpow_le` and
+  {forward}`LinearMap.concaveOn_det_rpow`: the same for positive operators on a finite-dimensional
+  real inner product space.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, 2nd ed., Cambridge University Press 2013,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, 2nd ed., Cambridge University Press 2013,
   Section 7.8 (the Minkowski determinant theorem).
-* R. J. McCann, *A convexity principle for interacting gases*, Adv. Math. 128 (1997), 153--179.
+* R. J. McCann, _A convexity principle for interacting gases_, Adv. Math. 128 (1997), 153--179.
 -/
 
 public section
@@ -61,7 +68,7 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Minkowski's determinant inequality against the identity matrix:
-`1 + det M ^ (1 / n) ≤ det (1 + M) ^ (1 / n)` for positive semidefinite `M`. -/
+$`1 + \det M^{1 / n} \le \det (1 + M)^{1 / n}` for positive semidefinite {lean}`M`. -/
 private theorem PosSemidef.one_add_det_rpow_le [Nonempty n] {M : Matrix n n ℝ}
     (hM : M.PosSemidef) :
     1 + M.det ^ (Fintype.card n : ℝ)⁻¹ ≤ (1 + M).det ^ (Fintype.card n : ℝ)⁻¹ := by
@@ -73,8 +80,9 @@ private theorem PosSemidef.one_add_det_rpow_le [Nonempty n] {M : Matrix n n ℝ}
   simpa using Real.prod_rpow_inv_card_add_le (a := fun _ => 1) (fun _ => zero_le_one)
     hM.eigenvalues_nonneg
 
-/-- **Minkowski's determinant inequality.** For positive semidefinite real `n × n` matrices `A`
-and `B` with `n ≥ 1`, `det A ^ (1 / n) + det B ^ (1 / n) ≤ det (A + B) ^ (1 / n)`. -/
+/-- *Minkowski's determinant inequality.* For positive semidefinite real $`n \times n` matrices
+{lean}`A` and {lean}`B` with $`n \ge 1`,
+$`\det A^{1 / n} + \det B^{1 / n} \le \det (A + B)^{1 / n}`. -/
 theorem PosSemidef.det_rpow_add_det_rpow_le [Nonempty n] {A B : Matrix n n ℝ}
     (hA : A.PosSemidef) (hB : B.PosSemidef) :
     A.det ^ (Fintype.card n : ℝ)⁻¹ + B.det ^ (Fintype.card n : ℝ)⁻¹ ≤
@@ -115,7 +123,8 @@ theorem PosSemidef.det_rpow_add_det_rpow_le [Nonempty n] {A B : Matrix n n ℝ}
     Real.mul_rpow hdetA.le (PosSemidef.one.add hM).det_nonneg, ← mul_one_add]
   exact mul_le_mul_of_nonneg_left hM.one_add_det_rpow_le (Real.rpow_nonneg hdetA.le _)
 
-/-- `A ↦ det A ^ (1 / n)` is concave on the positive semidefinite real `n × n` matrices. -/
+/-- $`A \mapsto \det A^{1 / n}` is concave on the positive semidefinite real $`n \times n` matrices.
+-/
 theorem concaveOn_det_rpow :
     ConcaveOn ℝ {A : Matrix n n ℝ | A.PosSemidef} fun A => A.det ^ (Fintype.card n : ℝ)⁻¹ := by
   refine ⟨fun A hA B hB a b ha hb _ => (hA.smul ha).add (hB.smul hb), ?_⟩
@@ -137,8 +146,8 @@ namespace LinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Minkowski's determinant inequality** for positive operators: on a nonzero real inner product
-space of finite dimension `n`, `det A ^ (1 / n) + det B ^ (1 / n) ≤ det (A + B) ^ (1 / n)`. -/
+/-- *Minkowski's determinant inequality* for positive operators: on a nonzero real inner product
+space of finite dimension $`n`, $`\det A^{1 / n} + \det B^{1 / n} \le \det (A + B)^{1 / n}`. -/
 theorem IsPositive.det_rpow_add_det_rpow_le [Nontrivial E] {A B : E →ₗ[ℝ] E}
     (hA : A.IsPositive) (hB : B.IsPositive) :
     A.det ^ (Module.finrank ℝ E : ℝ)⁻¹ + B.det ^ (Module.finrank ℝ E : ℝ)⁻¹ ≤
@@ -149,8 +158,8 @@ theorem IsPositive.det_rpow_add_det_rpow_le [Nontrivial E] {A B : E →ₗ[ℝ] 
     ((posSemidef_toMatrix_iff b).2 hB)
   rwa [← map_add, det_toMatrix, det_toMatrix, det_toMatrix, Fintype.card_fin] at h
 
-/-- On a finite-dimensional real inner product space of dimension `n`, `A ↦ det A ^ (1 / n)` is
-concave on the positive operators. -/
+/-- On a finite-dimensional real inner product space of dimension $`n`, $`A \mapsto \det A^{1 / n}`
+is concave on the positive operators. -/
 theorem concaveOn_det_rpow :
     ConcaveOn ℝ {A : E →ₗ[ℝ] E | A.IsPositive} fun A => A.det ^ (Module.finrank ℝ E : ℝ)⁻¹ := by
   let b := stdOrthonormalBasis ℝ E

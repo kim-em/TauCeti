@@ -10,44 +10,50 @@ public import Mathlib.Analysis.Normed.Algebra.Spectrum
 public import TauCeti.Analysis.Matrix.JacobiSOR.ConsistentlyOrdered
 import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Analysis.Complex.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Young's formula for the spectral radius of SOR
 
-Let `A` be a consistently ordered complex matrix of order at least one with nonzero diagonal
-entries whose Jacobi matrix has real spectrum and spectral radius `β < 1`, and put
-`ω_opt = 2 / (1 + √(1 - β ^ 2))`. For a relaxation parameter `0 ≤ ω < 2`, D. M. Young's formula
-gives the spectral radius of the SOR matrix `L_ω` exactly:
-`ρ(L_ω) = 1 - ω + ω ^ 2 * β ^ 2 / 2 + ω * β * √(1 - ω + ω ^ 2 * β ^ 2 / 4)` if `ω ≤ ω_opt`, and
-`ρ(L_ω) = ω - 1` otherwise. For `0 < ω < 2` this is less than one.
+Let $`A` be a consistently ordered complex matrix of order at least one with nonzero diagonal
+entries whose Jacobi matrix has real spectrum and spectral radius $`\beta < 1`, and put
+$`\omega_{\mathrm{opt}} = 2 / (1 + \sqrt{1 - \beta^2})`. For a relaxation parameter
+$`0 \le \omega < 2`, D. M. Young's formula gives the spectral radius of the SOR matrix $`L_{\omega}`
+exactly:
+$`\rho(L_{\omega}) = 1 - \omega + \omega^2 \cdot \beta^2 / 2 + \omega \cdot \beta \cdot \sqrt{1 - \omega + \omega^2 \cdot \beta^2 / 4}`
+if $`\omega \le \omega_{\mathrm{opt}}`, and $`\rho(L_{\omega}) = \omega - 1` otherwise. For
+$`0 < \omega < 2` this is less than one.
 
 The proof solves the quadratic of Young's relation
-(`Matrix.IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff`),
-`(λ + ω - 1) ^ 2 = λ * ω ^ 2 * μ ^ 2`, for each real eigenvalue `μ` of the Jacobi matrix. With
-`m = 1 - ω + ω ^ 2 * μ ^ 2 / 2` and `q = 1 - ω + ω ^ 2 * μ ^ 2 / 4` it reads
-`(λ - m) ^ 2 = (ω * μ) ^ 2 * q`. If `q ≥ 0` its roots are real and the larger one,
-`m + ω * |μ| * √q`, increases with `|μ|`; if `q < 0` both roots have modulus `ω - 1`. For
-`0 ≤ ω < 2` and `β < 1`, the sign of `q` at `μ = β` changes exactly at `ω_opt`, and, as the
-order is at least one, `β` itself is an eigenvalue of the Jacobi matrix, because its spectrum is
-real and symmetric about `0`.
+({name}`Matrix.IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff`),
+$`(\lambda + \omega - 1)^2 = \lambda \cdot \omega^2 \cdot \mu^2`, for each real eigenvalue $`\mu` of
+the Jacobi matrix. With $`m = 1 - \omega + \omega^2 \cdot \mu^2 / 2` and
+$`q = 1 - \omega + \omega^2 \cdot \mu^2 / 4` it reads
+$`(\lambda - m)^2 = (\omega \cdot \mu)^2 \cdot q`. If $`q \ge 0` its roots are real and the larger
+one, $`m + \omega \cdot |\mu| \cdot \sqrt{q}`, increases with $`|\mu|`; if $`q < 0` both roots have
+modulus $`\omega - 1`. For $`0 \le \omega < 2` and $`\beta < 1`, the sign of $`q` at $`\mu = \beta`
+changes exactly at $`\omega_{\mathrm{opt}}`, and, as the order is at least one, $`\beta` itself is
+an eigenvalue of the Jacobi matrix, because its spectrum is real and symmetric about $`0`.
 
 ## Main declarations
 
-* `Matrix.IsConsistentlyOrdered.ofReal_toReal_spectralRadius_jacobiMatrix_mem_spectrum`: if the
-  matrix has order at least one and the spectrum of the Jacobi matrix is real, its spectral radius
-  is an eigenvalue.
-* `Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_eq`: **Young's formula** for the
+* {forward}`Matrix.IsConsistentlyOrdered.ofReal_toReal_spectralRadius_jacobiMatrix_mem_spectrum`: if
+  the matrix has order at least one and the spectrum of the Jacobi matrix is real, its spectral
+  radius is an eigenvalue.
+* {forward}`Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_eq`: *Young's formula* for the
   spectral radius of the SOR matrix.
-* `Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_lt_one`: under the same hypotheses the
-  SOR matrix has spectral radius less than one for every `0 < ω < 2`.
+* {forward}`Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_lt_one`: under the same hypotheses
+  the SOR matrix has spectral radius less than one for every $`0 < \omega < 2`.
 
 ## References
 
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Springer, 2016: Theorem 4.27 and (4.28a)–(4.28b), p. 81.
-* Richard S. Varga, *Matrix Iterative Analysis*, second edition, Springer, 2000: (4.30), p. 123,
+* Richard S. Varga, _Matrix Iterative Analysis_, second edition, Springer, 2000: (4.30), p. 123,
   and Theorem 4.7, p. 125.
-* David M. Young, *Iterative methods for solving partial difference equations of elliptic type*,
+* David M. Young, _Iterative methods for solving partial difference equations of elliptic type_,
   Trans. Amer. Math. Soc. 76 (1954), 92–111.
 -/
 
@@ -59,8 +65,8 @@ namespace Matrix
 
 section Scalar
 
-/-- Young's relation `(λ + ω - 1) ^ 2 = λ * ω ^ 2 * μ ^ 2`, completed to a square about
-`m = 1 - ω + ω ^ 2 * μ ^ 2 / 2`. -/
+/-- Young's relation $`(\lambda + \omega - 1)^2 = \lambda \cdot \omega^2 \cdot \mu^2`, completed to
+a square about $`m = 1 - \omega + \omega^2 \cdot \mu^2 / 2`. -/
 private theorem young_rel_iff {ω μ : ℝ} {lam : ℂ} :
     (lam + ω - 1) ^ 2 = lam * ω ^ 2 * μ ^ 2 ↔
       (lam - ((1 - ω + ω ^ 2 * μ ^ 2 / 2 : ℝ) : ℂ)) ^ 2 =
@@ -68,10 +74,13 @@ private theorem young_rel_iff {ω μ : ℝ} {lam : ℂ} :
   push_cast
   constructor <;> intro h <;> linear_combination h
 
-/-- The equivalence `ω ≤ ω_opt ↔ 0 ≤ 1 - ω + ω ^ 2 * β ^ 2 / 4` for `0 ≤ ω < 2` and `|β| ≤ 1`,
-where `ω_opt = 2 / (1 + √(1 - β ^ 2))`: the right-hand expression `1 - ω + ω ^ 2 * β ^ 2 / 4`
-factors as `(1 - ω * (1 + s) / 2) * (1 - ω * (1 - s) / 2)` with `s = √(1 - β ^ 2)`, and the second
-factor is positive. -/
+/-- The equivalence
+$`\omega \le \omega_{\mathrm{opt}} \iff 0 \le 1 - \omega + \omega^2 \cdot \beta^2 / 4` for
+$`0 \le \omega < 2` and $`|\beta| \le 1`, where
+$`\omega_{\mathrm{opt}} = 2 / (1 + \sqrt{1 - \beta^2})`: the right-hand expression
+$`1 - \omega + \omega^2 \cdot \beta^2 / 4` factors as
+$`(1 - \omega \cdot (1 + s) / 2) \cdot (1 - \omega \cdot (1 - s) / 2)` with
+$`s = \sqrt{1 - \beta^2}`, and the second factor is positive. -/
 private theorem le_two_div_iff {ω β : ℝ} (h0 : 0 ≤ ω) (h2 : ω < 2) (hβ : β ^ 2 ≤ 1) :
     ω ≤ 2 / (1 + √(1 - β ^ 2)) ↔ 0 ≤ 1 - ω + ω ^ 2 * β ^ 2 / 4 := by
   set s := √(1 - β ^ 2)
@@ -84,13 +93,14 @@ private theorem le_two_div_iff {ω β : ℝ} (h0 : 0 ≤ ω) (h2 : ω < 2) (hβ 
   rw [le_div_iff₀ (by positivity), hfac, mul_nonneg_iff_of_pos_right hpos]
   constructor <;> intro h <;> linarith
 
-/-- Young's function: the value of `ρ(L_ω)` predicted for the Jacobi spectral radius `β`. -/
+/-- Young's function: the value of $`\rho(L_{\omega})` predicted for the Jacobi spectral radius
+{lean}`β`. -/
 private noncomputable def youngRadius (ω β : ℝ) : ℝ :=
   if ω ≤ 2 / (1 + √(1 - β ^ 2)) then
     1 - ω + ω ^ 2 * β ^ 2 / 2 + ω * β * √(1 - ω + ω ^ 2 * β ^ 2 / 4) else ω - 1
 
-/-- Every root of Young's quadratic for a real `μ` with `|μ| ≤ β < 1` has modulus at most
-`youngRadius ω β`. -/
+/-- Every root of Young's quadratic for a real {lean}`μ` with $`|\mu| \le \beta < 1` has modulus at
+most {lean}`youngRadius ω β`. -/
 private theorem norm_le_youngRadius {ω β μ : ℝ} (h0 : 0 ≤ ω) (h2 : ω < 2) (hμ : |μ| ≤ β)
     (hβ : β < 1) {lam : ℂ} (h : (lam + ω - 1) ^ 2 = lam * ω ^ 2 * μ ^ 2) :
     ‖lam‖ ≤ youngRadius ω β := by
@@ -130,7 +140,7 @@ private theorem norm_le_youngRadius {ω β μ : ℝ} (h0 : 0 ≤ ω) (h2 : ω < 
       nlinarith [Real.sqrt_nonneg qβ, mul_nonneg (mul_nonneg h0 hβ0) (Real.sqrt_nonneg qβ)]
     · exact le_rfl
 
-/-- Some root of Young's quadratic for `μ = β` has modulus `youngRadius ω β`. -/
+/-- Some root of Young's quadratic for $`\mu = \beta` has modulus {lean}`youngRadius ω β`. -/
 private theorem exists_norm_eq_youngRadius {ω β : ℝ} (h0 : 0 ≤ ω) (h2 : ω < 2) (hβ0 : 0 ≤ β)
     (hβ : β < 1) :
     ∃ lam : ℂ, (lam + ω - 1) ^ 2 = lam * ω ^ 2 * β ^ 2 ∧ ‖lam‖ = youngRadius ω β := by
@@ -161,7 +171,7 @@ private theorem exists_norm_eq_youngRadius {ω β : ℝ} (h0 : 0 ≤ ω) (h2 : �
       (mul_nonpos_of_nonneg_of_nonpos (sq_nonneg _) hq.le) hlam, hm]
     ring
 
-/-- `youngRadius ω β < 1` for `0 < ω < 2` and `0 ≤ β < 1`. -/
+/-- {lean}`youngRadius ω β < 1` for $`0 < \omega < 2` and $`0 \le \beta < 1`. -/
 private theorem youngRadius_lt_one {ω β : ℝ} (h0 : 0 < ω) (h2 : ω < 2) (hβ0 : 0 ≤ β)
     (hβ : β < 1) : youngRadius ω β < 1 := by
   have hβ1 : β ^ 2 ≤ 1 := by nlinarith
@@ -193,9 +203,9 @@ private theorem ofReal_re_eq_of_mem_spectrum_jacobiMatrix
     (hμ : μ ∈ spectrum ℂ (jacobiMatrix A)) : (μ.re : ℂ) = μ :=
   Complex.conj_eq_iff_re.mp (Complex.conj_eq_iff_im.mpr (hreal μ hμ))
 
-/-- If `A` is a consistently ordered matrix of order at least one with nonzero diagonal entries
-and its Jacobi matrix has real spectrum, then the spectral radius `β` of the Jacobi matrix is one
-of its eigenvalues. -/
+/-- If {lean}`A` is a consistently ordered matrix of order at least one with nonzero diagonal
+entries and its Jacobi matrix has real spectrum, then the spectral radius $`\beta` of the Jacobi
+matrix is one of its eigenvalues. -/
 theorem IsConsistentlyOrdered.ofReal_toReal_spectralRadius_jacobiMatrix_mem_spectrum
     [Nonempty ι] (hA : A.IsConsistentlyOrdered) (hD : ∀ i, A i i ≠ 0)
     (hreal : ∀ μ ∈ spectrum ℂ (jacobiMatrix A), μ.im = 0) :
@@ -213,11 +223,12 @@ theorem IsConsistentlyOrdered.ofReal_toReal_spectralRadius_jacobiMatrix_mem_spec
   · rw [h, Complex.ofReal_neg, hμre]
     exact hA.neg_mem_spectrum_jacobiMatrix hD hμ
 
-/-- **Young's formula.** Let `A` be a consistently ordered complex matrix of order at least one
-with nonzero diagonal entries, whose Jacobi matrix has real spectrum and spectral radius `β < 1`,
-and let `ω_opt = 2 / (1 + √(1 - β ^ 2))`. For `0 ≤ ω < 2` the SOR matrix has spectral radius
-`1 - ω + ω ^ 2 * β ^ 2 / 2 + ω * β * √(1 - ω + ω ^ 2 * β ^ 2 / 4)` if `ω ≤ ω_opt`, and `ω - 1`
-otherwise. -/
+/-- *Young's formula.* Let {lean}`A` be a consistently ordered complex matrix of order at least one
+with nonzero diagonal entries, whose Jacobi matrix has real spectrum and spectral radius
+$`\beta < 1`, and let $`\omega_{\mathrm{opt}} = 2 / (1 + \sqrt{1 - \beta^2})`. For
+$`0 \le \omega < 2` the SOR matrix has spectral radius
+$`1 - \omega + \omega^2 \cdot \beta^2 / 2 + \omega \cdot \beta \cdot \sqrt{1 - \omega + \omega^2 \cdot \beta^2 / 4}`
+if $`\omega \le \omega_{\mathrm{opt}}`, and $`\omega - 1` otherwise. -/
 theorem IsConsistentlyOrdered.spectralRadius_sorMatrix_eq [Nonempty ι]
     (hA : A.IsConsistentlyOrdered) (hD : ∀ i, A i i ≠ 0)
     (hreal : ∀ μ ∈ spectrum ℂ (jacobiMatrix A), μ.im = 0)
@@ -254,10 +265,10 @@ theorem IsConsistentlyOrdered.spectralRadius_sorMatrix_eq [Nonempty ι]
     rw [← hnorm, ofReal_norm]
     exact le_iSup₂ (f := fun k _ ↦ ‖k‖ₑ) lam hlam
 
-/-- **Convergence of SOR for consistently ordered matrices.** If `A` is a consistently ordered
+/-- *Convergence of SOR for consistently ordered matrices.* If {lean}`A` is a consistently ordered
 complex matrix with nonzero diagonal entries whose Jacobi matrix has real spectrum and spectral
 radius less than one, then the SOR matrix has spectral radius less than one for every
-`0 < ω < 2`. -/
+$`0 < \omega < 2`. -/
 theorem IsConsistentlyOrdered.spectralRadius_sorMatrix_lt_one (hA : A.IsConsistentlyOrdered)
     (hD : ∀ i, A i i ≠ 0) (hreal : ∀ μ ∈ spectrum ℂ (jacobiMatrix A), μ.im = 0)
     (hβ : spectralRadius ℂ (jacobiMatrix A) < 1) {ω : ℝ} (h0 : 0 < ω) (h2 : ω < 2) :

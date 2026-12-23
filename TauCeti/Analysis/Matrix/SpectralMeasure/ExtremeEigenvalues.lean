@@ -10,46 +10,51 @@ public import Mathlib.MeasureTheory.Measure.Support
 
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 import TauCeti.MeasureTheory.Measure.Portmanteau
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extreme eigenvalues and weak spectral limits
 
-The empirical spectral measure of a Hermitian matrix charges a set exactly when some eigenvalue
-lies in it (`Matrix.IsHermitian.spectralMeasure_pos_iff`). Consequently, if the empirical spectral
-measures of a family of Hermitian matrices converge weakly to a probability measure `μ`, then
-every point of the support of `μ` is eventually approximated by eigenvalues. In particular the
+The empirical spectral measure of a Hermitian matrix charges a set exactly when some eigenvalue lies
+in it ({name}`Matrix.IsHermitian.spectralMeasure_pos_iff`). Consequently, if the empirical spectral
+measures of a family of Hermitian matrices converge weakly to a probability measure $`\mu`, then
+every point of the support of $`\mu` is eventually approximated by eigenvalues. In particular the
 largest eigenvalue is eventually larger than any number below a point of the support, and the
 smallest eigenvalue is eventually smaller than any number above one.
 
 These are the lower halves of edge limit theorems: weak convergence alone gives
-`liminf λ_max ≥ sup (supp μ)` and `limsup λ_min ≤ inf (supp μ)`. The matching upper bounds are
-not consequences of weak convergence, since a vanishing proportion of outlying eigenvalues does
-not affect the weak limit. The statements are written with eventual strict inequalities rather
-than with `liminf` and `limsup`, which on `ℝ` need boundedness side conditions.
+$`\liminf \lambda_{\max} \ge \sup(\operatorname{supp} \mu)` and
+$`\limsup \lambda_{\min} \le \inf(\operatorname{supp} \mu)`. The matching upper bounds are not
+consequences of weak convergence, since a vanishing proportion of outlying eigenvalues does not
+affect the weak limit. The statements are written with eventual strict inequalities rather than with
+$`\liminf` and $`\limsup`, which on $`\mathbb{R}` need boundedness side conditions.
 
 The Euclidean operator norm bounds the absolute value of every eigenvalue, so it supplies the
-missing upper bounds for both extremes at once: if `x` and `-x` lie in the support and the
-operator norms are eventually below every `c > x`, the largest and smallest eigenvalues converge
-to `x` and `-x`.
+missing upper bounds for both extremes at once: if $`x` and $`-x` lie in the support and the
+operator norms are eventually below every $`c > x`, the largest and smallest eigenvalues converge
+to $`x` and $`-x`.
 
 ## Main statements
 
-* `Matrix.eventually_exists_eigenvalues₀_mem_of_tendsto_spectralMeasure`: every neighbourhood of
-  a point of the support of a weak spectral limit eventually contains an eigenvalue.
-* `Matrix.eventually_lt_eigenvalues₀_zero_of_tendsto_spectralMeasure`,
-  `Matrix.eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_spectralMeasure`: the largest
-  eigenvalue eventually exceeds every `c` below a point of the support, and the smallest is
-  eventually below every `c` above one.
-* `Matrix.tendsto_eigenvalues₀_zero_iff_of_tendsto_spectralMeasure`,
-  `Matrix.tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_spectralMeasure`: convergence of the
-  largest or smallest eigenvalue to a point of the support reduces to a one-sided bound.
-* `Matrix.tendsto_eigenvalues₀_zero_and_card_sub_one_of_eventually_l2_opNorm_lt`: if `x` and `-x`
-  lie in the support, eventual operator-norm bounds above `x` give convergence of the largest
-  and smallest eigenvalues to `x` and `-x`.
+* {forward}`Matrix.eventually_exists_eigenvalues₀_mem_of_tendsto_spectralMeasure`: every
+  neighbourhood of a point of the support of a weak spectral limit eventually contains an
+  eigenvalue.
+* {forward}`Matrix.eventually_lt_eigenvalues₀_zero_of_tendsto_spectralMeasure`,
+  {forward}`Matrix.eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_spectralMeasure`: the largest
+  eigenvalue eventually exceeds every $`c` below a point of the support, and the smallest is
+  eventually below every $`c` above one.
+* {forward}`Matrix.tendsto_eigenvalues₀_zero_iff_of_tendsto_spectralMeasure`,
+  {forward}`Matrix.tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_spectralMeasure`: convergence of
+  the largest or smallest eigenvalue to a point of the support reduces to a one-sided bound.
+* {forward}`Matrix.tendsto_eigenvalues₀_zero_and_card_sub_one_of_eventually_l2_opNorm_lt`: if $`x`
+  and $`-x` lie in the support, eventual operator-norm bounds above $`x` give convergence of the
+  largest and smallest eigenvalues to $`x` and $`-x`.
 
 ## References
 
-* Z. Bai and J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, Chapter 5, where the lower bounds for the extreme eigenvalues are
   derived from the global laws.
 -/
@@ -65,8 +70,9 @@ variable {ι 𝕜 : Type*} {n : ι → Type*} [∀ i, Fintype (n i)] [∀ i, Dec
   [∀ i, Nonempty (n i)] [RCLike 𝕜] {l : Filter ι} {A : (i : ι) → Matrix (n i) (n i) 𝕜}
   {hA : ∀ i, (A i).IsHermitian} {μ : ProbabilityMeasure ℝ} {x : ℝ}
 
-/-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to `μ`,
-then every neighbourhood of a point of the support of `μ` eventually contains an eigenvalue. -/
+/-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to
+{lean}`μ`, then every neighbourhood of a point of the support of {lean}`μ` eventually contains an
+eigenvalue. -/
 theorem eventually_exists_eigenvalues₀_mem_of_tendsto_spectralMeasure
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l (𝓝 μ))
     (hx : x ∈ (μ : Measure ℝ).support) {U : Set ℝ} (hU : U ∈ 𝓝 x) :
@@ -75,9 +81,9 @@ theorem eventually_exists_eigenvalues₀_mem_of_tendsto_spectralMeasure
     with i hi
   exact (hA i).spectralMeasure_pos_iff.1 hi
 
-/-- **Lower bound for the largest eigenvalue from a weak spectral limit.** If the empirical
-spectral measures converge weakly to `μ` and `x` lies in the support of `μ`, then for every
-`c < x` the largest eigenvalue eventually exceeds `c`. -/
+/-- *Lower bound for the largest eigenvalue from a weak spectral limit.* If the empirical spectral
+measures converge weakly to {lean}`μ` and {lean}`x` lies in the support of {lean}`μ`, then for every
+$`c < x` the largest eigenvalue eventually exceeds {lean}`c`. -/
 theorem eventually_lt_eigenvalues₀_zero_of_tendsto_spectralMeasure
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l (𝓝 μ))
     (hx : x ∈ (μ : Measure ℝ).support) {c : ℝ} (hc : c < x) :
@@ -86,9 +92,9 @@ theorem eventually_lt_eigenvalues₀_zero_of_tendsto_spectralMeasure
     (Ioi_mem_nhds hc)] with i ⟨k, hk⟩
   exact hk.out.trans_le ((hA i).eigenvalues₀_antitone (Fin.mk_le_mk.2 k.val.zero_le))
 
-/-- **Upper bound for the smallest eigenvalue from a weak spectral limit.** If the empirical
-spectral measures converge weakly to `μ` and `x` lies in the support of `μ`, then for every
-`c > x` the smallest eigenvalue is eventually below `c`. -/
+/-- *Upper bound for the smallest eigenvalue from a weak spectral limit.* If the empirical spectral
+measures converge weakly to {lean}`μ` and {lean}`x` lies in the support of {lean}`μ`, then for every
+$`c > x` the smallest eigenvalue is eventually below {lean}`c`. -/
 theorem eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_spectralMeasure
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l (𝓝 μ))
     (hx : x ∈ (μ : Measure ℝ).support) {c : ℝ} (hc : x < c) :
@@ -98,9 +104,9 @@ theorem eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_spectralMeasure
     (Iio_mem_nhds hc)] with i ⟨k, hk⟩
   exact ((hA i).eigenvalues₀_antitone (Fin.mk_le_mk.2 (Nat.le_sub_one_of_lt k.isLt))).trans_lt hk
 
-/-- **Edge limits reduce to one-sided bounds.** If the empirical spectral measures converge
-weakly to `μ` and `x` lies in the support of `μ`, then the largest eigenvalue tends to `x` if and
-only if it is eventually below every `c > x`. -/
+/-- *Edge limits reduce to one-sided bounds.* If the empirical spectral measures converge weakly to
+{lean}`μ` and {lean}`x` lies in the support of {lean}`μ`, then the largest eigenvalue tends to
+{lean}`x` if and only if it is eventually below every $`c > x`. -/
 theorem tendsto_eigenvalues₀_zero_iff_of_tendsto_spectralMeasure
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l (𝓝 μ))
     (hx : x ∈ (μ : Measure ℝ).support) :
@@ -109,9 +115,9 @@ theorem tendsto_eigenvalues₀_zero_iff_of_tendsto_spectralMeasure
   tendsto_order.trans (and_iff_right fun _ hc ↦
     eventually_lt_eigenvalues₀_zero_of_tendsto_spectralMeasure h hx hc)
 
-/-- If the empirical spectral measures converge weakly to `μ` and `x` lies in the support of
-`μ`, then the smallest eigenvalue tends to `x` if and only if it eventually exceeds every
-`c < x`. -/
+/-- If the empirical spectral measures converge weakly to {lean}`μ` and {lean}`x` lies in the
+support of {lean}`μ`, then the smallest eigenvalue tends to {lean}`x` if and only if it eventually
+exceeds every $`c < x`. -/
 theorem tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_spectralMeasure
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l (𝓝 μ))
     (hx : x ∈ (μ : Measure ℝ).support) :
@@ -122,10 +128,10 @@ theorem tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_spectralMeasure
   tendsto_order.trans (and_iff_left fun _ hc ↦
     eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_spectralMeasure h hx hc)
 
-/-- **Edge limits from operator-norm bounds.** If the empirical spectral measures converge weakly
-to `μ`, both `x` and `-x` lie in the support of `μ`, and the Euclidean operator norms are
-eventually below every `c > x`, then the largest eigenvalue tends to `x` and the smallest
-eigenvalue tends to `-x`. -/
+/-- *Edge limits from operator-norm bounds.* If the empirical spectral measures converge weakly to
+{lean}`μ`, both {lean}`x` and $`-x` lie in the support of {lean}`μ`, and the Euclidean operator
+norms are eventually below every $`c > x`, then the largest eigenvalue tends to {lean}`x` and the
+smallest eigenvalue tends to $`-x`. -/
 theorem tendsto_eigenvalues₀_zero_and_card_sub_one_of_eventually_l2_opNorm_lt
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l (𝓝 μ))
     (hx : x ∈ (μ : Measure ℝ).support) (hx' : -x ∈ (μ : Measure ℝ).support)

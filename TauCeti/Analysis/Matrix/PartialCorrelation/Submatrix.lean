@@ -10,10 +10,12 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Order.Fin.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Leading blocks of partial-correlation matrices
 
-Restricting partial correlations to their first `q` rows and columns commutes with both the
+Restricting partial correlations to their first $`q` rows and columns commutes with both the
 triangular construction and its Gram matrix. Conversely, reading partial correlations from a
 leading triangular block selects the same coordinates. These deterministic identities allow
 principal-block laws of random correlation matrices to be calculated by projecting their

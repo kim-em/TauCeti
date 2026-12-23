@@ -16,39 +16,43 @@ import TauCeti.LinearAlgebra.Matrix.Block.Resolvent
 import TauCeti.LinearAlgebra.Matrix.JordanBlock.JordanForm
 import TauCeti.LinearAlgebra.Matrix.PrimaryFunction.Block
 import TauCeti.MeasureTheory.Integral.Circle.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy integral formula for matrix functions
 
-For a function `f` holomorphic on a disc and continuous on its closure, and a complex matrix `A`
-with its spectrum in the disc, the matrix function `f(A)` (`TauCeti.matrixFunction`) is the
-entrywise contour integral `(2πi)⁻¹ ∮ f(z) (z I - A)⁻¹ dz` over the boundary circle
-(`TauCeti.matrixFunction_eq_circleIntegral`).
+For a function $`f` holomorphic on a disc and continuous on its closure, and a complex matrix $`A`
+with its spectrum in the disc, the matrix function $`f(A)` ({name}`TauCeti.matrixFunction`) is the
+entrywise contour integral $`(2\pi i)^{-1} \oint f(z) (z I - A)^{-1} \, dz` over the boundary circle
+({forward}`TauCeti.matrixFunction_eq_circleIntegral`).
 
-The proof goes through the Jordan form `A = Z J Z⁻¹`. The resolvent of a Jordan block `J_k(μ)` is
-the upper triangular Toeplitz matrix of the powers `(z - μ)⁻¹ ^ (j + 1)`
-(`TauCeti.inv_smul_one_sub_jordanBlock_apply`), so the Cauchy formula for derivatives gives the
-Toeplitz matrix of the jet of `f` at `μ`, which is `f(J_k(μ))`
-(`TauCeti.circleIntegral_mul_inv_smul_one_sub_jordanBlock`). The resolvent of `A` is
-`Z (z I - J)⁻¹ Z⁻¹`, block by block, and entrywise circle integrals commute with these operations.
+The proof goes through the Jordan form $`A = Z J Z^{-1}`. The resolvent of a Jordan block
+$`J_k(\mu)` is the upper triangular Toeplitz matrix of the powers $`(z - \mu{)^{-1}}^{j + 1}`
+({name}`TauCeti.inv_smul_one_sub_jordanBlock_apply`), so the Cauchy formula for derivatives gives
+the Toeplitz matrix of the jet of $`f` at $`\mu`, which is $`f(J_k(\mu))`
+({forward}`TauCeti.circleIntegral_mul_inv_smul_one_sub_jordanBlock`). The resolvent of $`A` is
+$`Z (z I - J)^{-1} Z^{-1}`, block by block, and entrywise circle integrals commute with these
+operations.
 
 ## Main results
 
-* `TauCeti.circleIntegral_mul_inv_smul_one_sub_jordanBlock`: the Cauchy integral at a Jordan
-  block.
-* `TauCeti.matrixFunction_eq_circleIntegral`: the Cauchy integral formula for `f(A)`.
-* `TauCeti.circleIntegrable_apply`: the entries of a matrix function continuous on a circle are
-  integrable on it.
-* `TauCeti.of_circleIntegral_inv_smul_one_sub`,
-  `TauCeti.of_circleIntegral_inv_smul_one_sub_eq_zero`: the circle integral of the resolvent
-  `(z I - A)⁻¹` is `2πi I` when the spectrum of `A` lies in the disc, and `0` when it lies outside
-  the closed disc.
+* {forward}`TauCeti.circleIntegral_mul_inv_smul_one_sub_jordanBlock`: the Cauchy integral at a
+  Jordan block.
+* {forward}`TauCeti.matrixFunction_eq_circleIntegral`: the Cauchy integral formula for $`f(A)`.
+* {forward}`TauCeti.circleIntegrable_apply`: the entries of a matrix function continuous on a circle
+  are integrable on it.
+* {forward}`TauCeti.of_circleIntegral_inv_smul_one_sub`,
+  {forward}`TauCeti.of_circleIntegral_inv_smul_one_sub_eq_zero`: the circle integral of the
+  resolvent $`(z I - A)^{-1}` is $`2\pi i I` when the spectrum of $`A` lies in the disc, and $`0`
+  when it lies outside the closed disc.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, Def. 1.11 and
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, Def. 1.11 and
   Thm. 1.12, p. 8.
-* W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer, 2015, Lemma 14.8,
+* W. Hackbusch, _Hierarchical Matrices: Algorithms and Analysis_, Springer, 2015, Lemma 14.8,
   p. 358.
 -/
 
@@ -107,8 +111,8 @@ theorem of_circleIntegral_reindex_blockDiagonal' {ι : Type*} [DecidableEq ι]
   · simp [h]
   · simp [h, circleIntegral.integral_zero]
 
-/-- On a circle through no eigenvalue, the entries of `f(z) (z I - J_k(μ))⁻¹` are integrable
-for `f` continuous on the circle. -/
+/-- On a circle through no eigenvalue, the entries of $`f(z) (z I - J_k(\mu))^{-1}` are integrable
+for {lean}`f` continuous on the circle. -/
 theorem circleIntegrable_mul_inv_smul_one_sub_jordanBlock_apply {f : ℂ → ℂ} {c μ : ℂ} {R : ℝ}
     {k : ℕ} (hf : ContinuousOn f (sphere c |R|)) (hμ : μ ∉ sphere c |R|) (i j : Fin k) :
     CircleIntegrable
@@ -120,9 +124,10 @@ theorem circleIntegrable_mul_inv_smul_one_sub_jordanBlock_apply {f : ℂ → ℂ
       fun z hz h ↦ hμ (sub_eq_zero.1 h ▸ hz)).pow _
   · exact continuousOn_const
 
-/-- **The Cauchy integral at a Jordan block.** For `f` holomorphic on a disc and continuous on its
-closure, and `μ` in the disc, `(2πi)⁻¹ ∮ f(z) (z I - J_k(μ))⁻¹ dz` (entrywise) is the Toeplitz
-matrix of the jet of `f` at `μ`, that is `f(J_k(μ))`: the Cauchy formula for derivatives. -/
+/-- *The Cauchy integral at a Jordan block.* For {lean}`f` holomorphic on a disc and continuous on
+its closure, and {lean}`μ` in the disc, $`(2\pi i)^{-1} \oint f(z) (z I - J_k(\mu))^{-1} \, dz`
+(entrywise) is the Toeplitz matrix of the jet of {lean}`f` at {lean}`μ`, that is $`f(J_k(\mu))`: the
+Cauchy formula for derivatives. -/
 theorem circleIntegral_mul_inv_smul_one_sub_jordanBlock {f : ℂ → ℂ} {c μ : ℂ} {R : ℝ}
     (hf : DiffContOnCl ℂ f (ball c R)) (hμ : μ ∈ ball c R) (k : ℕ) :
     (2 * π * I)⁻¹ • (of fun i j ↦ ∮ z in C(c, R),
@@ -143,9 +148,11 @@ theorem circleIntegral_mul_inv_smul_one_sub_jordanBlock {f : ℂ → ℂ} {c μ 
   · simp only [inv_smul_one_sub_jordanBlock_apply]
     split_ifs <;> simp [mul_comm]
 
-/-- **The Cauchy integral formula for matrix functions.** Let `f` be holomorphic on a disc and
-continuous on its closure, and let the spectrum of `A` lie in the disc. Then `f(A)` is `(2πi)⁻¹`
-times the entrywise contour integral of `f(z) (z I - A)⁻¹` over the boundary circle. -/
+/-- *The Cauchy integral formula for matrix functions.* Let {lean}`f` be holomorphic on a disc and
+continuous on its closure, and let the spectrum of {lean}`A` lie in the disc. Then $`f(A)` is
+$`(2\pi i)^{-1}` times the entrywise contour integral of $`f(z) (z I - A)^{-1}` over the boundary
+circle.
+-/
 theorem matrixFunction_eq_circleIntegral {n : Type*} [Fintype n] [DecidableEq n]
     (A : Matrix n n ℂ) {f : ℂ → ℂ} {c : ℂ} {R : ℝ}
     (hf : DiffContOnCl ℂ f (ball c R)) (hA : spectrum ℂ A ⊆ ball c R) :
@@ -203,8 +210,8 @@ section Resolvent
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The entries of the resolvent `(z I - A)⁻¹` are analytic at every point outside the spectrum
-of `A`. -/
+/-- The entries of the resolvent $`(z I - A)^{-1}` are analytic at every point outside the spectrum
+of {lean}`A`. -/
 theorem analyticAt_inv_smul_one_sub_apply {A : Matrix n n ℂ} {z : ℂ} (hz : z ∉ spectrum ℂ A)
     (i j : n) : AnalyticAt ℂ (fun w : ℂ ↦ (w • (1 : Matrix n n ℂ) - A)⁻¹ i j) z := by
   refine AnalyticAt.matrix_inv_apply (fun i j ↦ ?_) ?_ i j
@@ -213,15 +220,16 @@ theorem analyticAt_inv_smul_one_sub_apply {A : Matrix n n ℂ} {z : ℂ} (hz : z
   · rw [spectrum.notMem_iff, Algebra.algebraMap_eq_smul_one, isUnit_iff_isUnit_det] at hz
     exact hz.ne_zero
 
-/-- The resolvent `z ↦ (z I - A)⁻¹` is continuous on every set outside the spectrum of `A`. -/
+/-- The resolvent $`z \mapsto (z I - A)^{-1}` is continuous on every set outside the spectrum of
+{lean}`A`. -/
 theorem continuousOn_inv_smul_one_sub {A : Matrix n n ℂ} {s : Set ℂ}
     (hs : ∀ z ∈ s, z ∉ spectrum ℂ A) :
     ContinuousOn (fun z : ℂ ↦ (z • (1 : Matrix n n ℂ) - A)⁻¹) s :=
   continuousOn_pi.2 fun i ↦ continuousOn_pi.2 fun j z hz ↦
     (analyticAt_inv_smul_one_sub_apply (hs z hz) i j).continuousAt.continuousWithinAt
 
-/-- The entrywise integral of the resolvent `(z I - A)⁻¹` over a circle around the spectrum of `A`
-is `2πi I`. -/
+/-- The entrywise integral of the resolvent $`(z I - A)^{-1}` over a circle around the spectrum of
+{lean}`A` is $`2\pi i I`. -/
 theorem of_circleIntegral_inv_smul_one_sub (A : Matrix n n ℂ) {c : ℂ} {R : ℝ}
     (hA : spectrum ℂ A ⊆ ball c R) :
     (of fun i j ↦ ∮ z in C(c, R), (z • (1 : Matrix n n ℂ) - A)⁻¹ i j) = (2 * π * I : ℂ) • 1 := by
@@ -229,8 +237,8 @@ theorem of_circleIntegral_inv_smul_one_sub (A : Matrix n n ℂ) {c : ℂ} {R : �
   rw [matrixFunction_const, map_one, eq_inv_smul_iff₀ two_pi_I_ne_zero] at h
   simpa only [one_mul] using h.symm
 
-/-- If the spectrum of `B` lies outside a closed disc, the entrywise integral of the resolvent
-`(z I - B)⁻¹` over the boundary circle is `0`. -/
+/-- If the spectrum of {lean}`B` lies outside a closed disc, the entrywise integral of the resolvent
+$`(z I - B)^{-1}` over the boundary circle is $`0`. -/
 theorem of_circleIntegral_inv_smul_one_sub_eq_zero (B : Matrix n n ℂ) {c : ℂ} {R : ℝ} (hR : 0 ≤ R)
     (hB : Disjoint (spectrum ℂ B) (closedBall c R)) :
     (of fun i j ↦ ∮ z in C(c, R), (z • (1 : Matrix n n ℂ) - B)⁻¹ i j) = 0 := by

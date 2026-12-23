@@ -19,66 +19,96 @@ import TauCeti.MeasureTheory.Group.LIntegral
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The hyperboloid measure and top-floor chart law over `ℂ`
+# The hyperboloid measure and top-floor chart law over $`\mathbb{C}`
 
-For the split unitary group `G₁` of `ϱ` hyperbolic planes plus `V_ϱ = X₀ ⊕ ℂ z` (`X₀ = ℂ^κ`,
-`h(z, z) = -1`), this file defines pushforward measures along `TauCeti.hyperboloidPoint` in `V_ϱ`
-(carried by `h(v, v) = Γ` under `OpensMeasurableSpace (unitaryGroup κ ℂ)`) and relates the
-top-floor chart law of `TauCeti.floorChart` to `TauCeti.hyperboloidMeasure` at `Γ = -1`.
+For the split unitary group $`G_1` of $`\varrho` hyperbolic planes plus
+$`V_{\varrho} = X_0 \oplus \mathbb{C} z` ($`X_0 = \mathbb{C}^{\kappa}`, $`h(z, z) = -1`), this file
+defines pushforward measures along {forward}`TauCeti.hyperboloidPoint` in $`V_{\varrho}` (carried by
+$`h(v, v) = \Gamma` under the instance {name}`OpensMeasurableSpace` on $`U(\kappa)`
+({name}`Matrix.unitaryGroup` of $`\kappa` over $`\mathbb{C}`)) and relates the top-floor chart law
+of {name}`TauCeti.floorChart` to {forward}`TauCeti.hyperboloidMeasure` at $`\Gamma = -1`.
 
-Given `k₀ ∈ κ`, a measure `μ` on `U(κ)`, and `Γ : ℝ`, `TauCeti.hyperboloidPoint ϱ k₀ Γ` sends
-`(c, u)` to `√(Γ + |c|²) (u x_{k₀}) + c z` (zero off `V_ϱ`), and pushing forward
-`1_{0 < Γ + |c|²} (2 π^k (Γ + |c|²)^{k-1} / (k - 1)!) dc × dμ(u)` defines
-`TauCeti.hyperboloidMeasure ϱ k₀ μ Γ`. Under `OpensMeasurableSpace (unitaryGroup κ ℂ)`, this
-measure is carried by the hyperboloid `h(v, v) = Γ` (`TauCeti.ae_hyperboloidMeasure`), and under
-`SFinite μ` it satisfies the iterated-integral formula `TauCeti.lintegral_hyperboloidMeasure`.
-For a right-invariant probability measure `μ` on `U(κ)` with
-`OpensMeasurableSpace (unitaryGroup κ ℂ)`, polar coordinates on each slice `X₀ × {c}` of `V_ϱ`
-rewrite the `X₀`-integral in terms of `hyperboloidDensity` and `hyperboloidPoint`
-(`TauCeti.lintegral_slice_eq_hyperboloid`), and the family
-`β ↦ hyperboloidMeasure ϱ k₀ μ (2 * (β : ℂ).im)` disintegrates Lebesgue measure on `V_ϱ` (extended
-by zero to `ℂ^{BesselIndex ϱ κ}`) along `splitGram ϱ (middleGram 1)`
-(`TauCeti.isDisintegration_hyperboloidMeasure`). Independently of `OpensMeasurableSpace`, for any
-finite measure `μ` on `U(κ)` and compactly supported nonnegative continuous `f`, the lower integral
-against `hyperboloidMeasure ϱ k₀ μ Γ` is continuous in `Γ`
-(`TauCeti.continuous_lintegral_hyperboloidMeasure`).
-For each floor `l`, `TauCeti.floorChartLaw ϱ k₀ l` is the image of
-`TauCeti.floorChartDensity ϱ κ l c dc` under `c ↦ (floorChart ϱ k₀ l c)⁻¹`. On the top floor
-`l = ϱ`, for any s-finite inversion-invariant measure `μ` on `U(κ)`, the orbit map `σ ↦ σ⁻¹ z`
-carries `floorChartLaw ϱ k₀ ϱ ∗ₘ (splitInclusion ϱ 1)_* μ` to `hyperboloidMeasure ϱ k₀ μ (-1)`
-(`TauCeti.map_inv_mulVec_single_z_floorChartLaw_top_mconv`).
+Given $`k_0 \in \kappa`, a measure $`\mu` on $`U(\kappa)`, and $`\Gamma : \mathbb{R}`,
+$`\operatorname{hyperboloidPoint}(\varrho, k_0, \Gamma)` sends $`(c, u)` to
+$`\sqrt{\Gamma + |c|^2}\,(u x_{k_0}) + c z` (zero off $`V_{\varrho}`), and pushing forward
+$`1_{0 < \Gamma + |c|^2} \left(2 \pi^k (\Gamma + |c|^2)^{k-1} / (k - 1)!\right) \, dc \times d\mu(u)`
+defines $`\operatorname{hyperboloidMeasure}(\varrho, k_0, \mu, \Gamma)`. Under the instance
+{name}`OpensMeasurableSpace` on $`U(\kappa)` ({name}`Matrix.unitaryGroup` of $`\kappa` over
+$`\mathbb{C}`), this measure is carried by the hyperboloid $`h(v, v) = \Gamma`
+({forward}`TauCeti.ae_hyperboloidMeasure`), and under {forward_lean}`MeasureTheory.SFinite μ` it
+satisfies the iterated-integral formula {forward}`TauCeti.lintegral_hyperboloidMeasure`. For a
+right-invariant probability measure $`\mu` on $`U(\kappa)` with the instance
+{name}`OpensMeasurableSpace` on $`U(\kappa)` ({name}`Matrix.unitaryGroup` of $`\kappa` over
+$`\mathbb{C}`), polar coordinates on each slice $`X_0 \times \{c\}` of $`V_{\varrho}` rewrite the
+$`X_0`-integral in terms of {forward (full := TauCeti.hyperboloidDensity)}`hyperboloidDensity` and
+{forward (full := TauCeti.hyperboloidPoint)}`hyperboloidPoint`
+({forward}`TauCeti.lintegral_slice_eq_hyperboloid`), and the family
+$`\beta \mapsto \operatorname{hyperboloidMeasure}(\varrho, k_0, \mu, 2 \operatorname{Im}(\beta))`
+disintegrates Lebesgue measure on $`V_{\varrho}` (extended by zero to
+$`\mathbb{C}^{\operatorname{BesselIndex}(\varrho, \kappa)}`) along
+$`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))`
+({forward}`TauCeti.isDisintegration_hyperboloidMeasure`). Independently of
+{name}`OpensMeasurableSpace`, for any finite measure $`\mu` on $`U(\kappa)` and compactly supported
+nonnegative continuous $`f`, the lower integral against
+$`\operatorname{hyperboloidMeasure}(\varrho, k_0, \mu, \Gamma)` is continuous in $`\Gamma`
+({forward}`TauCeti.continuous_lintegral_hyperboloidMeasure`). For each floor $`l`,
+$`\operatorname{floorChartLaw}(\varrho, k_0, l)` is the image of
+$`\operatorname{floorChartDensity}(\varrho, \kappa, l, c)\, dc` under
+$`c \mapsto \operatorname{floorChart}(\varrho, k_0, l, c)^{-1}`. On the top floor $`l = \varrho`,
+for any s-finite inversion-invariant measure $`\mu` on $`U(\kappa)`, the orbit map
+$`\sigma \mapsto \sigma^{-1} z` carries
+$`\operatorname{floorChartLaw}(\varrho, k_0, \varrho) \ast_m (\operatorname{splitInclusion}(\varrho, 1))_* \mu`
+to $`\operatorname{hyperboloidMeasure}(\varrho, k_0, \mu, -1)`
+({forward}`TauCeti.map_inv_mulVec_single_z_floorChartLaw_top_mconv`).
 
 ## Main definitions and results
 
-* `TauCeti.hyperboloidPoint`, `TauCeti.hyperboloidDensity`, `TauCeti.hyperboloidMeasure`,
-  `TauCeti.star_hyperboloidPoint_dotProduct_splitGram_mulVec_hyperboloidPoint`,
-  `TauCeti.ae_hyperboloidMeasure`, `TauCeti.lintegral_hyperboloidMeasure_of_aemeasurable`,
-  `TauCeti.lintegral_hyperboloidMeasure`, `TauCeti.lintegral_slice_eq_hyperboloid`,
-  `TauCeti.continuous_lintegral_hyperboloidMeasure`, `TauCeti.isDisintegration_hyperboloidMeasure`:
-  hyperboloid parametrization, radial density, pushforward measure (carried by `h(v, v) = Γ` under
-  `OpensMeasurableSpace (unitaryGroup κ ℂ)`), iterated-integral formulas, polar coordinates on
-  slices of `V_ϱ` (under `OpensMeasurableSpace`), unrestricted finite-measure continuity in `Γ`,
-  and disintegration of Lebesgue measure on `V_ϱ` (under `OpensMeasurableSpace`).
-* `TauCeti.floorChartDensity`, `TauCeti.floorChartLaw`, `TauCeti.measurable_floorChart`,
-  `TauCeti.lintegral_floorChartLaw`: floor chart densities, measurability, and laws `L_l` on `G₁`.
-* `TauCeti.map_inv_mulVec_single_z_floorChartLaw_top_mconv`: orbit law of
-  `L_ϱ ∗ₘ (splitInclusion ϱ 1)_* μ`.
+* {forward}`TauCeti.hyperboloidPoint`, {forward}`TauCeti.hyperboloidDensity`,
+  {forward}`TauCeti.hyperboloidMeasure`,
+  {forward}`TauCeti.star_hyperboloidPoint_dotProduct_splitGram_mulVec_hyperboloidPoint`,
+  {forward}`TauCeti.ae_hyperboloidMeasure`,
+  {forward}`TauCeti.lintegral_hyperboloidMeasure_of_aemeasurable`,
+  {forward}`TauCeti.lintegral_hyperboloidMeasure`,
+  {forward}`TauCeti.lintegral_slice_eq_hyperboloid`,
+  {forward}`TauCeti.continuous_lintegral_hyperboloidMeasure`,
+  {forward}`TauCeti.isDisintegration_hyperboloidMeasure`: hyperboloid parametrization, radial
+  density, pushforward measure (carried by $`h(v, v) = \Gamma` under the instance
+  {name}`OpensMeasurableSpace` on $`U(\kappa)` ({name}`Matrix.unitaryGroup` of $`\kappa` over
+  $`\mathbb{C}`)), iterated-integral formulas, polar coordinates on slices of $`V_{\varrho}` (under
+  {name}`OpensMeasurableSpace`), unrestricted finite-measure continuity in $`\Gamma`, and
+  disintegration of Lebesgue measure on $`V_{\varrho}` (under {name}`OpensMeasurableSpace`).
+* {forward}`TauCeti.floorChartDensity`, {forward}`TauCeti.floorChartLaw`,
+  {forward}`TauCeti.measurable_floorChart`, {forward}`TauCeti.lintegral_floorChartLaw`: floor chart
+  densities, measurability, and laws $`L_l` on $`G_1`.
+* {forward}`TauCeti.map_inv_mulVec_single_z_floorChartLaw_top_mconv`: orbit law of
+  $`L_{\varrho} \ast_m (\operatorname{splitInclusion}(\varrho, 1))_* \mu`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean` (`New.Floors.cellDensity`, `New.Floors.cellLaw`,
-`New.Floors.hyperboloidPoint`, `New.Floors.hyperboloidMeasure`,
-`New.Floors.star_dotProduct_hyperboloidPoint`, `New.Floors.lintegral_hyperboloidMeasure`,
-`New.Floors.lintegral_slice_eq_hyperboloid`, `New.Floors.isDisintegration_hyperboloidMeasure`,
-`New.Floors.map_orbitPoint_cellLaw_top`), generalized
-from Haar measure and `1 < #κ` to any right-invariant probability measure `μ` on `U(κ)` with
-`OpensMeasurableSpace (unitaryGroup κ ℂ)` (respectively any s-finite inversion-invariant measure
-for the orbit law, and any finite measure without `OpensMeasurableSpace` for continuity in `Γ`)
-and all finite nonempty `κ`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean)
+(the source's cell density (here {forward}`TauCeti.floorChartDensity`), the source's cell law (here
+{forward}`TauCeti.floorChartLaw`), the source's counterpart of {forward}`TauCeti.hyperboloidPoint`,
+the source's counterpart of {forward}`TauCeti.hyperboloidMeasure`, the source's counterpart of
+{forward}`TauCeti.star_hyperboloidPoint_dotProduct_splitGram_mulVec_hyperboloidPoint`, the source's
+counterpart of {forward}`TauCeti.lintegral_hyperboloidMeasure`, the source's counterpart of
+{forward}`TauCeti.lintegral_slice_eq_hyperboloid`, the source's counterpart of
+{forward}`TauCeti.isDisintegration_hyperboloidMeasure`, the source's top-floor orbit law (here
+{forward}`TauCeti.map_inv_mulVec_single_z_floorChartLaw_top_mconv`)), generalized from Haar measure
+and $`1 < \#\kappa` to any right-invariant probability measure $`\mu` on $`U(\kappa)` with the
+instance {name}`OpensMeasurableSpace` on $`U(\kappa)` ({name}`Matrix.unitaryGroup` of $`\kappa` over
+$`\mathbb{C}`) (respectively any s-finite inversion-invariant measure for the orbit law, and any
+finite measure without {name}`OpensMeasurableSpace` for continuity in $`\Gamma`) and all finite
+nonempty $`\kappa`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -111,8 +141,9 @@ private theorem continuous_hyperboloidPointOfCol_uncurry (ϱ : ℕ) :
   · exact continuous_fst.comp continuous_snd
   · exact continuous_const
 
-/-- The point `√(Γ + ‖c‖²) (u x_{k₀}) + c z` of `X₀ ⊕ ℂ z`, extended by zero to
-`BesselIndex ϱ κ → ℂ`. When `0 ≤ Γ + ‖c‖²` it lies on the hyperboloid `h(v, v) = Γ`. -/
+/-- The point $`\sqrt{\Gamma + \|c\|^2}\,(u x_{k_0}) + c z` of $`X_0 \oplus \mathbb{C} z`, extended
+by zero to {lean}`BesselIndex ϱ κ → ℂ`. When $`0 \le \Gamma + \|c\|^2` it lies on the hyperboloid
+$`h(v, v) = \Gamma`. -/
 noncomputable def hyperboloidPoint (ϱ : ℕ) (k₀ : κ) (Γ : ℝ) (p : ℂ × unitaryGroup κ ℂ) :
     BesselIndex ϱ κ → ℂ :=
   hyperboloidPointOfCol ϱ Γ (p.1, hyperboloidCol k₀ p.2)
@@ -122,30 +153,31 @@ private theorem hyperboloidPoint_eq_comp_ofCol (ϱ : ℕ) (k₀ : κ) (Γ : ℝ)
       hyperboloidPointOfCol ϱ Γ ∘ Prod.map id (hyperboloidCol k₀) :=
   rfl
 
-/-- `hyperboloidPoint` vanishes on the `e_a` coordinates. -/
+/-- {name}`hyperboloidPoint` vanishes on the $`e_a` coordinates. -/
 @[simp]
 theorem hyperboloidPoint_inl (ϱ : ℕ) (k₀ : κ) (Γ : ℝ) (p : ℂ × unitaryGroup κ ℂ) (a : Fin ϱ) :
     hyperboloidPoint ϱ k₀ Γ p (.inl a) = 0 := (rfl)
 
-/-- On the `X₀` coordinates, `hyperboloidPoint` is `√(Γ + ‖c‖²) (u x_{k₀})`. -/
+/-- On the $`X_0` coordinates, {name}`hyperboloidPoint` is $`\sqrt{\Gamma + \|c\|^2}\,(u x_{k_0})`.
+-/
 @[simp]
 theorem hyperboloidPoint_inr_inl_inl (ϱ : ℕ) (k₀ : κ) (Γ : ℝ) (p : ℂ × unitaryGroup κ ℂ)
     (i : κ) :
     hyperboloidPoint ϱ k₀ Γ p (.inr (.inl (.inl i))) =
       ((√(Γ + ‖p.1‖ ^ 2) : ℝ) : ℂ) * (p.2 : Matrix κ κ ℂ) i k₀ := (rfl)
 
-/-- At `z`, `hyperboloidPoint` has coordinate `c`. -/
+/-- At $`z`, {name}`hyperboloidPoint` has coordinate $`c`. -/
 @[simp]
 theorem hyperboloidPoint_z (ϱ : ℕ) (k₀ : κ) (Γ : ℝ) (p : ℂ × unitaryGroup κ ℂ) :
     hyperboloidPoint ϱ k₀ Γ p (BesselIndex.z ϱ κ) = p.1 := (rfl)
 
-/-- `hyperboloidPoint` vanishes on the `e*_a` coordinates. -/
+/-- {name}`hyperboloidPoint` vanishes on the $`e^*_a` coordinates. -/
 @[simp]
 theorem hyperboloidPoint_inr_inr (ϱ : ℕ) (k₀ : κ) (Γ : ℝ) (p : ℂ × unitaryGroup κ ℂ)
     (a : Fin ϱ) :
     hyperboloidPoint ϱ k₀ Γ p (.inr (.inr a)) = 0 := (rfl)
 
-/-- `hyperboloidPoint` depends continuously on `(Γ, c, u)`. -/
+/-- {name}`hyperboloidPoint` depends continuously on $`(\Gamma, c, u)`. -/
 @[fun_prop]
 theorem continuous_hyperboloidPoint_uncurry (ϱ : ℕ) (k₀ : κ) :
     Continuous fun q : ℝ × ℂ × unitaryGroup κ ℂ ↦ hyperboloidPoint ϱ k₀ q.1 q.2 :=
@@ -153,14 +185,15 @@ theorem continuous_hyperboloidPoint_uncurry (ϱ : ℕ) (k₀ : κ) :
     (continuous_fst.prodMk ((continuous_fst.comp continuous_snd).prodMk
       ((continuous_hyperboloidCol k₀).comp (continuous_snd.comp continuous_snd))))
 
-/-- `hyperboloidPoint ϱ k₀ Γ` is continuous in `(c, u)`. -/
+/-- {lean}`hyperboloidPoint ϱ k₀ Γ` is continuous in $`(c, u)`. -/
 @[fun_prop]
 theorem continuous_hyperboloidPoint (ϱ : ℕ) (k₀ : κ) (Γ : ℝ) :
     Continuous (hyperboloidPoint ϱ k₀ Γ) :=
   (continuous_hyperboloidPoint_uncurry ϱ k₀).comp (continuous_const.prodMk continuous_id)
 
-/-- For `0 ≤ Γ + ‖c‖²`, the point `hyperboloidPoint ϱ k₀ Γ (c, u)` lies on the hyperboloid
-`h(v, v) = Γ` for `splitGram ϱ (middleGram 1)`. -/
+/-- For $`0 \le \Gamma + \|c\|^2`, the point {lean}`hyperboloidPoint ϱ k₀ Γ (c, u)` lies on the
+hyperboloid $`h(v, v) = \Gamma` for
+$`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))`. -/
 theorem star_hyperboloidPoint_dotProduct_splitGram_mulVec_hyperboloidPoint {ϱ : ℕ} (k₀ : κ) {Γ : ℝ}
     {c : ℂ} (hΓ : 0 ≤ Γ + ‖c‖ ^ 2) (u : unitaryGroup κ ℂ) :
     star (hyperboloidPoint ϱ k₀ Γ (c, u)) ⬝ᵥ
@@ -182,15 +215,16 @@ theorem star_hyperboloidPoint_dotProduct_splitGram_mulVec_hyperboloidPoint {ϱ :
   rw [hblock, hunit, Complex.star_def, Complex.conj_mul', Complex.ofReal_add, Complex.ofReal_pow,
     add_sub_cancel_right]
 
-/-- The radial density `1_{0 < Γ + ‖c‖²} (2 π^k (Γ + ‖c‖²)^{k-1} / (k - 1)!)` on `ℂ`, where
-`k = Fintype.card κ`. -/
+/-- The radial density
+$`1_{0 < \Gamma + \|c\|^2} \left(2 \pi^k (\Gamma + \|c\|^2)^{k-1} / (k - 1)!\right)` on
+$`\mathbb{C}`, where $`k` = {lean}`Fintype.card κ`. -/
 noncomputable def hyperboloidDensity (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ) : ℝ≥0∞ :=
   if 0 < Γ + ‖c‖ ^ 2 then
     ENNReal.ofReal (2 * π ^ Fintype.card κ * (Γ + ‖c‖ ^ 2) ^ (Fintype.card κ - 1) /
       (Fintype.card κ - 1)!)
   else 0
 
-/-- Unfolding lemma for `TauCeti.hyperboloidDensity`. -/
+/-- Unfolding lemma for {name}`TauCeti.hyperboloidDensity`. -/
 theorem hyperboloidDensity_def (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ) :
     hyperboloidDensity κ Γ c =
       if 0 < Γ + ‖c‖ ^ 2 then
@@ -198,8 +232,10 @@ theorem hyperboloidDensity_def (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ) :
           (Fintype.card κ - 1)!)
       else 0 := (rfl)
 
-/-- On the positive branch `0 < Γ + ‖c‖²`, `hyperboloidDensity` equals the explicit radial
-factor `ENNReal.ofReal (2 * π ^ #κ * (Γ + ‖c‖²) ^ (#κ - 1) / (#κ - 1)!)`. -/
+/-- On the positive branch $`0 < \Gamma + \|c\|^2`, {name}`hyperboloidDensity` equals the explicit
+radial factor
+$`\operatorname{ofReal}\left(2 \pi^{\#\kappa} (\Gamma + \|c\|^2)^{\#\kappa - 1} / (\#\kappa - 1)!\right)`.
+-/
 theorem hyperboloidDensity_of_pos (κ : Type*) [Fintype κ] {Γ : ℝ} {c : ℂ}
     (h : 0 < Γ + ‖c‖ ^ 2) :
     hyperboloidDensity κ Γ c =
@@ -207,31 +243,31 @@ theorem hyperboloidDensity_of_pos (κ : Type*) [Fintype κ] {Γ : ℝ} {c : ℂ}
         (Fintype.card κ - 1)!) := by
   simp [hyperboloidDensity, h]
 
-/-- `hyperboloidDensity κ` is jointly measurable in `(Γ, c)`. -/
+/-- {lean}`hyperboloidDensity κ` is jointly measurable in $`(\Gamma, c)`. -/
 @[fun_prop]
 theorem measurable_hyperboloidDensity_uncurry (κ : Type*) [Fintype κ] :
     Measurable fun p : ℝ × ℂ ↦ hyperboloidDensity κ p.1 p.2 :=
   Measurable.ite (measurableSet_lt measurable_const (by fun_prop))
     (ENNReal.measurable_ofReal.comp (by fun_prop)) measurable_const
 
-/-- `hyperboloidDensity κ Γ` is measurable on `ℂ`. -/
+/-- {lean}`hyperboloidDensity κ Γ` is measurable on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem measurable_hyperboloidDensity (κ : Type*) [Fintype κ] (Γ : ℝ) :
     Measurable (hyperboloidDensity κ Γ) :=
   (measurable_hyperboloidDensity_uncurry κ).comp (measurable_const.prodMk measurable_id)
 
-/-- `hyperboloidDensity` is even in `c`. -/
+/-- {name}`hyperboloidDensity` is even in {lean}`c`. -/
 @[simp]
 theorem hyperboloidDensity_neg (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ) :
     hyperboloidDensity κ Γ (-c) = hyperboloidDensity κ Γ c := by
   simp [hyperboloidDensity]
 
-/-- `hyperboloidDensity` vanishes when `Γ + ‖c‖² ≤ 0`. -/
+/-- {name}`hyperboloidDensity` vanishes when $`\Gamma + \|c\|^2 \le 0`. -/
 theorem hyperboloidDensity_eq_zero_of_nonpos (κ : Type*) [Fintype κ] {Γ : ℝ} {c : ℂ}
     (h : Γ + ‖c‖ ^ 2 ≤ 0) : hyperboloidDensity κ Γ c = 0 := by
   simp [hyperboloidDensity, not_lt.2 h]
 
-/-- `hyperboloidDensity κ Γ c` is nonzero if and only if `0 < Γ + ‖c‖²`. -/
+/-- {lean}`hyperboloidDensity κ Γ c` is nonzero if and only if $`0 < \Gamma + \|c\|^2`. -/
 theorem hyperboloidDensity_ne_zero_iff (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ) :
     hyperboloidDensity κ Γ c ≠ 0 ↔ 0 < Γ + ‖c‖ ^ 2 := by
   unfold hyperboloidDensity
@@ -240,7 +276,7 @@ theorem hyperboloidDensity_ne_zero_iff (κ : Type*) [Fintype κ] (Γ : ℝ) (c :
     positivity
   · simp [h]
 
-/-- `hyperboloidDensity` is always finite. -/
+/-- {name}`hyperboloidDensity` is always finite. -/
 theorem hyperboloidDensity_lt_top (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ) :
     hyperboloidDensity κ Γ c < ∞ := by
   unfold hyperboloidDensity
@@ -248,22 +284,24 @@ theorem hyperboloidDensity_lt_top (κ : Type*) [Fintype κ] (Γ : ℝ) (c : ℂ)
   · exact ENNReal.ofReal_lt_top
   · exact ENNReal.zero_lt_top
 
-/-- If `hyperboloidDensity κ (-1) c ≠ 0`, then `1 ≤ ‖c‖`. -/
+/-- If {lean}`hyperboloidDensity κ (-1) c ≠ 0`, then $`1 \le \|c\|`. -/
 theorem one_le_norm_of_hyperboloidDensity_neg_one_ne_zero {κ : Type*} [Fintype κ] {c : ℂ}
     (h : hyperboloidDensity κ (-1) c ≠ 0) : 1 ≤ ‖c‖ := by
   have hpos := (hyperboloidDensity_ne_zero_iff κ (-1) c).1 h
   nlinarith [norm_nonneg c]
 
-/-- The pushforward of `hyperboloidDensity κ Γ c dc × dμ(u)` under `hyperboloidPoint ϱ k₀ Γ` on
-`ℂ^{BesselIndex ϱ κ}`. Under `OpensMeasurableSpace (unitaryGroup κ ℂ)`, it is carried by the
-hyperboloid `h(v, v) = Γ` (`TauCeti.ae_hyperboloidMeasure`); under `SFinite μ` as well, it
-satisfies the iterated-integral formula `TauCeti.lintegral_hyperboloidMeasure`. -/
+/-- The pushforward of $`\operatorname{hyperboloidDensity}(\kappa, \Gamma, c)\, dc \times d\mu(u)`
+under {lean}`hyperboloidPoint ϱ k₀ Γ` on
+$`\mathbb{C}^{\operatorname{BesselIndex}(\varrho, \kappa)}`. Under
+{lean}`OpensMeasurableSpace (unitaryGroup κ ℂ)`, it is carried by the hyperboloid
+$`h(v, v) = \Gamma` ({forward}`TauCeti.ae_hyperboloidMeasure`); under {lean}`SFinite μ` as well, it
+satisfies the iterated-integral formula {forward}`TauCeti.lintegral_hyperboloidMeasure`. -/
 noncomputable def hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     (μ : Measure (unitaryGroup κ ℂ)) (Γ : ℝ) : Measure (BesselIndex ϱ κ → ℂ) :=
   ((volume.prod μ).withDensity fun p : ℂ × unitaryGroup κ ℂ ↦
     hyperboloidDensity κ Γ p.1).map (hyperboloidPoint ϱ k₀ Γ)
 
-/-- Definition of `hyperboloidMeasure` as a pushforward of a weighted product measure. -/
+/-- Definition of {name}`hyperboloidMeasure` as a pushforward of a weighted product measure. -/
 theorem hyperboloidMeasure_def (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     (μ : Measure (unitaryGroup κ ℂ)) (Γ : ℝ) :
     hyperboloidMeasure ϱ k₀ μ Γ =
@@ -277,7 +315,7 @@ instance sFinite_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (uni
   unfold hyperboloidMeasure
   infer_instance
 
-/-- `hyperboloidMeasure ϱ k₀ μ Γ` is supported on the hyperboloid `h(v, v) = Γ`. -/
+/-- {lean}`hyperboloidMeasure ϱ k₀ μ Γ` is supported on the hyperboloid $`h(v, v) = \Gamma`. -/
 theorem ae_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     [OpensMeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ)) (Γ : ℝ) :
     ∀ᵐ v ∂hyperboloidMeasure ϱ k₀ μ Γ,
@@ -292,8 +330,9 @@ theorem ae_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGr
     star_hyperboloidPoint_dotProduct_splitGram_mulVec_hyperboloidPoint k₀
       (le_of_lt ((hyperboloidDensity_ne_zero_iff κ Γ c).1 hp)) u
 
-/-- Iterated-integral formula for `hyperboloidMeasure` assuming only that `hyperboloidPoint` is
-`AEMeasurable` (without requiring `OpensMeasurableSpace (unitaryGroup κ ℂ)`). -/
+/-- Iterated-integral formula for {name}`hyperboloidMeasure` assuming only that
+{name}`hyperboloidPoint` is {name}`AEMeasurable` (without requiring
+{lean}`OpensMeasurableSpace (unitaryGroup κ ℂ)`). -/
 theorem lintegral_hyperboloidMeasure_of_aemeasurable (ϱ : ℕ) (k₀ : κ)
     [MeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ)) [SFinite μ]
     (Γ : ℝ)
@@ -313,7 +352,7 @@ theorem lintegral_hyperboloidMeasure_of_aemeasurable (ϱ : ℕ) (k₀ : κ)
     lintegral_withDensity_eq_lintegral_mul₀' hd.aemeasurable hgp.lintegral_prod_right']
   simp only [Pi.mul_apply]
 
-/-- Iterated-integral formula for `hyperboloidMeasure`. -/
+/-- Iterated-integral formula for {name}`hyperboloidMeasure`. -/
 theorem lintegral_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     [OpensMeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ)) [SFinite μ]
     (Γ : ℝ) {g : (BesselIndex ϱ κ → ℂ) → ℝ≥0∞}
@@ -324,11 +363,12 @@ theorem lintegral_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (un
   lintegral_hyperboloidMeasure_of_aemeasurable ϱ k₀ μ Γ
     (continuous_hyperboloidPoint ϱ k₀ Γ).measurable.aemeasurable hg
 
-/-- **Polar coordinates on a slice `X₀ × {c}` of `V_ϱ = X₀ ⊕ ℂ z`.** For any finite nonempty `κ`
-(with `k₀ : κ`) and right-invariant probability measure `μ` on `U(κ)`, substituting
-`r = 2 t + ‖c‖²` writes the integral over `x ∈ X₀` of `f (h(v, v), v)` (where `v = x + c z`) as an
-iterated integral against `hyperboloidDensity κ (2 * t) c` and
-`hyperboloidPoint ϱ k₀ (2 * t) (c, u)`. -/
+/-- *Polar coordinates on a slice $`X_0 \times \{c\}` of $`V_{\varrho} = X_0 \oplus \mathbb{C} z`.*
+For any finite nonempty {lean}`κ` (with $`k_0 : \kappa`) and right-invariant probability measure
+{lean}`μ` on $`U(\kappa)`, substituting $`r = 2 t + \|c\|^2` writes the integral over $`x \in X_0`
+of $`f(h(v, v), v)` (where $`v = x + c z`) as an iterated integral against
+$`\operatorname{hyperboloidDensity}(\kappa, 2 t, c)` and
+$`\operatorname{hyperboloidPoint}(\varrho, k_0, 2 t, (c, u))`. -/
 theorem lintegral_slice_eq_hyperboloid (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     [OpensMeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ))
     [IsProbabilityMeasure μ] [μ.IsMulRightInvariant]
@@ -390,7 +430,9 @@ private theorem continuousAt_hyperboloidDensity (κ : Type*) [Fintype κ] {Γ₀
   refine (ENNReal.continuous_ofReal.comp (by fun_prop)).continuousOn.continuousAt_indicator ?_
   exact fun hmem ↦ h (frontier_lt_subset_eq continuous_const (by fun_prop) hmem).symm
 
-/-- Joint measurability of `x ↦ hyperboloidDensity κ (Γ x) (c x) * ∫⁻ u, f (a x, pt) ∂μ`. -/
+/-- Joint measurability of
+$`x \mapsto \operatorname{hyperboloidDensity}(\kappa, \Gamma(x), c(x)) \cdot \int^{-} f(a(x), \mathrm{pt}) \, d\mu(u)`.
+-/
 private theorem measurable_hyperboloid_lintegral {α : Type*} [MeasurableSpace α]
     (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     [OpensMeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ)) [SFinite μ]
@@ -507,8 +549,9 @@ private theorem hyperboloidMeasure_eq_dirac_of_not_aemeasurable_col (ϱ : ℕ) (
   exact Measure.map_of_not_aemeasurable_of_ne_zero hnot
     fun h0 ↦ hnot (by rw [h0]; exact aemeasurable_zero_measure)
 
-/-- For a finite measure `μ` on `U(κ)`, the lower integral of a compactly supported nonnegative
-continuous function against `hyperboloidMeasure ϱ k₀ μ Γ` is continuous in `Γ`. -/
+/-- For a finite measure {lean}`μ` on $`U(\kappa)`, the lower integral of a compactly supported
+nonnegative continuous function against
+$`\operatorname{hyperboloidMeasure}(\varrho, k_0, \mu, \Gamma)` is continuous in $`\Gamma`. -/
 theorem continuous_lintegral_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ)
     [MeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ)) [IsFiniteMeasure μ]
     (f : C_c(BesselIndex ϱ κ → ℂ, ℝ≥0)) :
@@ -547,11 +590,13 @@ private theorem lintegral_hyperboloidMeasure_lt_top (ϱ : ℕ) (k₀ : κ)
   rw [lintegral_hyperboloidMeasure_eq_prod ϱ k₀ μ hcol f]
   exact (lintegral_mono (hbound Γ (Metric.mem_closedBall_self zero_le_one))).trans_lt hbound_lt
 
-/-- **Hyperboloid disintegration of Lebesgue measure on `V_ϱ = X₀ ⊕ ℂ z`.** For any finite nonempty
-`κ` (with `k₀ : κ`) and right-invariant probability measure `μ` on `U(κ)` with
-`OpensMeasurableSpace (unitaryGroup κ ℂ)`, the family
-`β ↦ hyperboloidMeasure ϱ k₀ μ (2 * (β : ℂ).im)` disintegrates Lebesgue measure on `V_ϱ`
-(extended by zero to `ℂ^{BesselIndex ϱ κ}`) along `splitGram ϱ (middleGram 1)`. -/
+/-- *Hyperboloid disintegration of Lebesgue measure on $`V_{\varrho} = X_0 \oplus \mathbb{C} z`.*
+For any finite nonempty {lean}`κ` (with $`k_0 : \kappa`) and right-invariant probability measure
+{lean}`μ` on $`U(\kappa)` with {lean}`OpensMeasurableSpace (unitaryGroup κ ℂ)`, the family
+$`\beta \mapsto \operatorname{hyperboloidMeasure}(\varrho, k_0, \mu, 2 \operatorname{Im}(\beta))`
+disintegrates Lebesgue measure on $`V_{\varrho}` (extended by zero to
+$`\mathbb{C}^{\operatorname{BesselIndex}(\varrho, \kappa)}`) along
+$`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))`. -/
 theorem isDisintegration_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSpace (unitaryGroup κ ℂ)]
     [OpensMeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ))
     [IsProbabilityMeasure μ] [μ.IsMulRightInvariant] :
@@ -607,25 +652,28 @@ theorem isDisintegration_hyperboloidMeasure (ϱ : ℕ) (k₀ : κ) [MeasurableSp
     (hf.comp (measurable_const.prodMk measurable_id)).aemeasurable]
   simp [HermitianPlace.coe_imaginaryAxisEquiv]
 
-/-- The **chart density `d_l(c)`** of floor `l`: `|c|^{2(k-1)+4(ϱ-l)}` for `l < ϱ`, and
-`hyperboloidDensity κ (-1) c` for `l ≥ ϱ`, where `k = Fintype.card κ`. -/
+/-- The *chart density $`d_l(c)`* of floor {lean}`l`: $`|c|^{2(k-1)+4(\varrho-l)}` for
+$`l < \varrho`, and {lean}`hyperboloidDensity κ (-1) c` for $`l \ge \varrho`, where
+$`k` = {lean}`Fintype.card κ`. -/
 noncomputable def floorChartDensity (ϱ : ℕ) (κ : Type*) [Fintype κ] (l : ℕ) (c : ℂ) : ℝ≥0∞ :=
   if l < ϱ then
     ‖c‖ₑ ^ (2 * (Fintype.card κ - 1) + 4 * (ϱ - l))
   else
     hyperboloidDensity κ (-1) c
 
-/-- Below the top floor (`l < ϱ`), `floorChartDensity` is `|c|^{2(k-1)+4(ϱ-l)}`. -/
+/-- Below the top floor ($`l < \varrho`), {name}`floorChartDensity` is $`|c|^{2(k-1)+4(\varrho-l)}`.
+-/
 theorem floorChartDensity_of_lt (ϱ : ℕ) (κ : Type*) [Fintype κ] {l : ℕ} (hl : l < ϱ) (c : ℂ) :
     floorChartDensity ϱ κ l c = ‖c‖ₑ ^ (2 * (Fintype.card κ - 1) + 4 * (ϱ - l)) := by
   simp [floorChartDensity, hl]
 
-/-- On and above the top floor (`ϱ ≤ l`), `floorChartDensity` is `hyperboloidDensity κ (-1)`. -/
+/-- On and above the top floor ($`\varrho \le l`), {name}`floorChartDensity` is
+{lean}`hyperboloidDensity κ (-1)`. -/
 theorem floorChartDensity_of_ge (ϱ : ℕ) (κ : Type*) [Fintype κ] {l : ℕ} (hl : ϱ ≤ l) (c : ℂ) :
     floorChartDensity ϱ κ l c = hyperboloidDensity κ (-1) c := by
   simp [floorChartDensity, not_lt.2 hl]
 
-/-- `floorChartDensity` is always finite. -/
+/-- {name}`floorChartDensity` is always finite. -/
 theorem floorChartDensity_lt_top (ϱ : ℕ) (κ : Type*) [Fintype κ] (l : ℕ) (c : ℂ) :
     floorChartDensity ϱ κ l c < ∞ := by
   unfold floorChartDensity
@@ -633,14 +681,14 @@ theorem floorChartDensity_lt_top (ϱ : ℕ) (κ : Type*) [Fintype κ] (l : ℕ) 
   · exact ENNReal.pow_lt_top eNorm_lt_top
   · exact hyperboloidDensity_lt_top κ (-1) c
 
-/-- `floorChartDensity ϱ κ l` is measurable on `ℂ`. -/
+/-- {lean}`floorChartDensity ϱ κ l` is measurable on $`\mathbb{C}`. -/
 @[fun_prop]
 theorem measurable_floorChartDensity (ϱ : ℕ) (κ : Type*) [Fintype κ] (l : ℕ) :
     Measurable (floorChartDensity ϱ κ l) := by
   unfold floorChartDensity
   split_ifs <;> fun_prop
 
-/-- The floor chart `c ↦ floorChart ϱ k₀ l c` is measurable. -/
+/-- The floor chart {lean}`fun c ↦ floorChart ϱ k₀ l c` is measurable. -/
 @[fun_prop]
 theorem measurable_floorChart (ϱ : ℕ) (k₀ : κ) (l : ℕ)
     [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ))))]
@@ -648,14 +696,16 @@ theorem measurable_floorChart (ϱ : ℕ) (k₀ : κ) (l : ℕ)
     Measurable (floorChart ϱ k₀ l) :=
   measurable_of_continuousOn_compl_singleton 0 (continuousOn_floorChart ϱ k₀ l)
 
-/-- The **chart law `L_l`** on `G₁`: the image of `floorChartDensity ϱ κ l c dc` under
-`c ↦ (floorChart ϱ k₀ l c)⁻¹`. -/
+/-- The *chart law $`L_l`* on $`G_1`: the image of
+$`\operatorname{floorChartDensity}(\varrho, \kappa, l, c)\, dc` under
+$`c \mapsto \operatorname{floorChart}(\varrho, k_0, l, c)^{-1}`. -/
 noncomputable def floorChartLaw (ϱ : ℕ) (k₀ : κ) (l : ℕ)
     [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ))))] :
     Measure (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ)))) :=
   (volume.withDensity (floorChartDensity ϱ κ l)).map fun c ↦ (floorChart ϱ k₀ l c)⁻¹
 
-/-- Definition of `floorChartLaw` as a pushforward of the weighted Lebesgue measure on `ℂ`. -/
+/-- Definition of {name}`floorChartLaw` as a pushforward of the weighted Lebesgue measure on
+$`\mathbb{C}`. -/
 theorem floorChartLaw_def (ϱ : ℕ) (k₀ : κ) (l : ℕ)
     [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ))))] :
     floorChartLaw ϱ k₀ l =
@@ -668,8 +718,8 @@ instance sFinite_floorChartLaw (ϱ : ℕ) (k₀ : κ) (l : ℕ)
   unfold floorChartLaw
   infer_instance
 
-/-- Integral formula for `floorChartLaw` (for any nonnegative function `g`, without measurability
-assumptions). -/
+/-- Integral formula for {name}`floorChartLaw` (for any nonnegative function {lean}`g`, without
+measurability assumptions). -/
 theorem lintegral_floorChartLaw (ϱ : ℕ) (k₀ : κ) (l : ℕ)
     [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ))))]
     [BorelSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ))))]
@@ -706,7 +756,8 @@ theorem lintegral_floorChartLaw (ϱ : ℕ) (k₀ : κ) (l : ℕ)
         hfin]
     simp only [Pi.mul_apply]
 
-/-- On `1 ≤ ‖-c‖`, `(w_ϱ(-c)⁻¹ ι(h⁻¹))⁻¹ z` equals `hyperboloidPoint ϱ k₀ (-1) (c, h)`. -/
+/-- On $`1 \le \|-c\|`, $`(w_{\varrho}(-c)^{-1} \iota(h^{-1}))^{-1} z` equals
+{lean}`hyperboloidPoint ϱ k₀ (-1) (c, h)`. -/
 private theorem floorChart_top_inv_mul_splitInclusion_inv_mulVec_z (ϱ : ℕ) (k₀ : κ) {c : ℂ}
     (hc : 1 ≤ ‖-c‖) (h : unitaryGroup κ ℂ) :
     (((((floorChart ϱ k₀ ϱ (-c))⁻¹ * splitInclusion ϱ 1 h⁻¹)⁻¹ :
@@ -723,10 +774,10 @@ private theorem floorChart_top_inv_mul_splitInclusion_inv_mulVec_z (ϱ : ℕ) (k
     simp [coe_splitInclusion, hyperboloidPoint, hyperboloidPointOfCol, hyperboloidCol,
       neg_add_eq_sub]
 
-/-- **Top-floor chart law on the hyperboloid `h(v, v) = -1`.** For any s-finite
-inversion-invariant measure `μ` on `U(κ)`, pushing
-`floorChartLaw ϱ k₀ ϱ ∗ₘ (splitInclusion ϱ 1)_* μ` forward by `σ ↦ σ⁻¹ z` gives
-`hyperboloidMeasure ϱ k₀ μ (-1)`. -/
+/-- *Top-floor chart law on the hyperboloid $`h(v, v) = -1`.* For any s-finite inversion-invariant
+measure {lean}`μ` on $`U(\kappa)`, pushing
+$`\operatorname{floorChartLaw}(\varrho, k_0, \varrho) \ast_m (\operatorname{splitInclusion}(\varrho, 1))_* \mu`
+forward by $`\sigma \mapsto \sigma^{-1} z` gives {lean}`hyperboloidMeasure ϱ k₀ μ (-1)`. -/
 theorem map_inv_mulVec_single_z_floorChartLaw_top_mconv (ϱ : ℕ) (k₀ : κ)
     [MeasurableSpace (unitaryGroup κ ℂ)] [OpensMeasurableSpace (unitaryGroup κ ℂ)]
     [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : ℂ))))]

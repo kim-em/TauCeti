@@ -20,16 +20,17 @@ set_option doc.verso true
 # Bessel functions of a type on the split unitary group
 
 Let $`G = G_N` be the unitary group of the split form of $`\operatorname{diag}(1_{\kappa}, -N)` over
-$`\mathbb{C}` (`TauCeti.splitGram ϱ (TauCeti.middleGram N)`, on the basis $`e_a`, $`x_i`, $`z`,
-`e*_a`), with its unipotent Bessel group `U = TauCeti.besselU`, the embedding
-`ι = TauCeti.splitInclusion ϱ N` of the unitary group $`U(\kappa)` of $`X_0 = \mathbb{C}^{\kappa}`,
-and the Bessel subgroup `S = TauCeti.besselS`. For $`N = 1` this is the real group $`G_1`, of
-signature `(ϱ + #κ, ϱ + 1)`.
+$`\mathbb{C}` ($`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(N))`, on the basis
+$`e_a`, $`x_i`, $`z`, $`e^*_a`), with its unipotent Bessel group $`U` ({name}`TauCeti.besselU`), the
+embedding $`\iota` ({forward_lean}`TauCeti.splitInclusion ϱ N`) of the unitary group $`U(\kappa)` of
+$`X_0 = \mathbb{C}^{\kappa}`, and the Bessel subgroup $`S` ({name}`TauCeti.besselS`). For $`N = 1`
+this is the real group $`G_1`, of signature $`(\varrho + \#\kappa, \varrho + 1)`.
 
 Let $`\psi(c) = \exp(c - \operatorname{star}(c))` ({forward}`TauCeti.besselAddChar`), an additive
 character of $`\mathbb{C}` with values of norm one, and let $`\sigma(n)` be the sum of the entries
 of $`n` just above the diagonal of its block on the frame $`(e_0, \ldots, e_{\varrho-1}, z)`
-({name}`TauCeti.besselSimpleRootSum`). For a unitary representation `π : U(κ) →* (E ≃ₗᵢ[ℂ] E)` on a
+({name}`TauCeti.besselSimpleRootSum`). For a unitary representation $`\pi`, a monoid homomorphism
+from $`U(\kappa)` to the group of linear isometric equivalences of $`E` over $`\mathbb{C}`, on a
 complex normed space $`E` (for instance $`E = \mathbb{C}^I` with the standard hermitian norm), a
 *Bessel function of type $`\pi`* ({forward}`TauCeti.IsBesselFunction`) is a bounded strongly
 measurable $`W : G \to E` with
@@ -38,7 +39,7 @@ measurable $`W : G \to E` with
 * $`W(\iota(h) y) = \pi(h) (W(y))` for $`h \in U(\kappa)`.
 
 The phase $`\psi(\sigma(n))` has norm one; as a point of the unit circle it is
-`TauCeti.besselPhase n`, and the first condition reads
+{forward}`TauCeti.besselPhase` $`n`, and the first condition reads
 $`W(n \cdot y) = \operatorname{besselPhase}(n) \cdot W(y)` for the action of $`U` on $`G` by left
 multiplication ({forward}`TauCeti.IsBesselFunction.apply_smul`).
 
@@ -51,22 +52,25 @@ Bessel function by a scalar of norm one and a linear isometry that do not depend
 ({forward}`TauCeti.IsBesselFunction.exists_apply_mul_eq`). Hence norms of Bessel functions and of
 their weighted integrals are invariant under $`S`: $`\|W(s y)\| = \|W(y)\|`
 ({forward}`TauCeti.IsBesselFunction.norm_apply_mul`) and
-`‖∫ β(y) W(s g y) dμ(y)‖ = ‖∫ β(y) W(g y) dμ(y)‖`
+$`\left\|\int \beta(y) W(s g y)\, d\mu(y)\right\| = \left\|\int \beta(y) W(g y)\, d\mu(y)\right\|`
 ({forward}`TauCeti.IsBesselFunction.norm_integral_mul`). These invariances are what Schur's bound
-for Bessel functions needs to pass from $`G` to `S\G`.
+for Bessel functions needs to pass from $`G` to $`S \backslash G`.
 
 ## Main definitions
 
-* {forward}`TauCeti.besselAddChar`: the additive character `c ↦ exp(c - star c)` of $`\mathbb{C}`.
-* `TauCeti.besselPhase n`: the phase $`\psi(\sigma(n))` of $`n \in U`, as a point of the unit
-  circle.
-* `TauCeti.IsBesselFunction π W`: $`W` is a Bessel function of type $`\pi`.
+* {forward}`TauCeti.besselAddChar`: the additive character
+  $`c \mapsto \exp(c - \operatorname{star}(c))` of $`\mathbb{C}`.
+* {forward}`TauCeti.besselPhase` $`n`: the phase $`\psi(\sigma(n))` of $`n \in U`, as a point of the
+  unit circle.
+* {forward}`TauCeti.IsBesselFunction` applied to π and W: $`W` is a Bessel function of type $`\pi`.
 
 ## Main results
 
 * {forward}`TauCeti.norm_besselAddChar`: $`\|\psi(c)\| = 1`.
 * {forward}`TauCeti.besselAddChar_besselSimpleRootSum`: $`\psi(\sigma(s)) = \exp(tr(C s))` on $`S`,
-  for the fixed matrix `C = TauCeti.besselTraceMatrix ϱ T` with `tr(C u) = σ(u) + star σ(u⁻¹)`.
+  for the fixed matrix $`C = \operatorname{besselTraceMatrix}(\varrho, T)`
+  ({name}`TauCeti.besselTraceMatrix`) with
+  $`\operatorname{tr}(C u) = \sigma(u) + \operatorname{star}(\sigma(u^{-1}))`.
 * {forward}`TauCeti.IsBesselFunction.smul_of_apply_mul_left`,
   {forward}`TauCeti.IsBesselFunction.const_smul`: products with bounded real functions invariant
   under $`S`, and complex multiples, are again Bessel functions of type $`\pi`.
@@ -84,16 +88,15 @@ for Bessel functions needs to pass from $`G` to `S\G`.
   Astérisque 346 (2012), §12, for Bessel subgroups, their characters and Bessel models.
 * The definition and the invariance under $`S` follow the Lean project grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  [src/Lib/DiscreteSeries/Bessel/Basic.lean][Basic] (declaration `New.IsBesselFunction`) and
-  [src/Lib/DiscreteSeries/Bessel/SchurBound.lean][SchurBound] (declarations
-  `New.IsBesselFunction.enorm_integral_besselS_mul` and `New.IsBesselFunction.enorm_besselS_mul`),
-  [src/New/Spanning/Bessel/SchurBound.lean][SchurBound-2] (declaration
-  `New.IsBesselFunction.convolve_of_integrable`, revision [72fead1][grhlean-72fead1]) and
-  [src/New/Spanning/Bessel/CutTailBound.lean][CutTailBound] (declaration
-  `New.IsBesselFunction.smul_of_invariant`, revision [72fead1][grhlean-72fead1]). There $`N = 1`,
-  the values lie in $`\mathbb{C}^I` and $`\pi` is a homomorphism to unitary matrices; here $`N` is
-  any nonzero real number and $`\pi` takes values in the linear isometries of any complex normed
-  space.
+  [src/Lib/DiscreteSeries/Bessel/Basic.lean][Basic] (declaration its definition of Bessel functions)
+  and [src/Lib/DiscreteSeries/Bessel/SchurBound.lean][SchurBound] (declarations its norm invariance
+  of weighted integrals under the Bessel subgroup and its norm invariance of Bessel functions under
+  the Bessel subgroup), [src/New/Spanning/Bessel/SchurBound.lean][SchurBound-2] (declaration its
+  lemma on convolution with an integrable kernel, revision [72fead1][grhlean-72fead1]) and
+  [src/New/Spanning/Bessel/CutTailBound.lean][CutTailBound] (declaration its lemma on products with
+  invariant functions, revision [72fead1][grhlean-72fead1]). There $`N = 1`, the values lie in
+  $`\mathbb{C}^I` and $`\pi` is a homomorphism to unitary matrices; here $`N` is any nonzero real
+  number and $`\pi` takes values in the linear isometries of any complex normed space.
 
 [Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/Basic.lean
 [SchurBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/SchurBound.lean
@@ -133,8 +136,9 @@ theorem continuous_besselAddChar : Continuous besselAddChar := by
   fun_prop
 
 /-- On the Bessel subgroup the character $`\psi \circ \sigma` is $`s \mapsto \exp(tr(C s))`, for the
-fixed matrix `C = TauCeti.besselTraceMatrix ϱ T`: it is the restriction to $`S` of a function given
-by a formula on the whole unitary group of the split form. -/
+fixed matrix $`C = \operatorname{besselTraceMatrix}(\varrho, T)`
+({name}`TauCeti.besselTraceMatrix`): it is the restriction to $`S` of a function given by a formula
+on the whole unitary group of the split form. -/
 theorem besselAddChar_besselSimpleRootSum {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
     {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) ℂ} {s : unitaryGroupOf (splitGram ϱ T)}
     (hs : s ∈ besselS ϱ T) :
@@ -250,7 +254,8 @@ theorem norm_apply_mul (hW : IsBesselFunction ϱ N π W) (hN : N ≠ 0) (hNs : s
 
 /-- *Weighted integrals of Bessel functions have norms invariant under the Bessel subgroup*: for
 $`s \in S`, a measure {lean}`μ` and a weight {lean}`β` on $`G`, and $`g \in G`,
-`‖∫ β(y) W(s g y) dμ(y)‖ = ‖∫ β(y) W(g y) dμ(y)‖`, when {lean}`N` is a nonzero real number. -/
+$`\left\|\int \beta(y) W(s g y)\, d\mu(y)\right\| = \left\|\int \beta(y) W(g y)\, d\mu(y)\right\|`,
+when {lean}`N` is a nonzero real number. -/
 theorem norm_integral_mul (hW : IsBesselFunction ϱ N π W) (hN : N ≠ 0) (hNs : star N = N)
     {s : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))}
     (hs : s ∈ besselS ϱ (middleGram N))
@@ -271,8 +276,8 @@ theorem norm_integral_mul (hW : IsBesselFunction ϱ N π W) (hN : N ≠ 0) (hNs 
 /-- *Right convolution with an integrable kernel preserves Bessel functions.* For a Bessel function
 {lean}`W` of type {lean}`π` into a complex normed space {lean}`E`, a measure {lean}`μ` on
 $`G = U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(N)))`, and a
-{lean}`μ`-integrable kernel $`k : G \to \mathbb{C}`, the function `y ↦ ∫ a, k a • W (y * a) ∂μ` is
-again a Bessel function of type {lean}`π`. -/
+{lean}`μ`-integrable kernel $`k : G \to \mathbb{C}`, the function
+{lean}`fun y ↦ ∫ a, k a • W (y * a) ∂μ` is again a Bessel function of type {lean}`π`. -/
 theorem integral_smul_apply_mul
     [MeasurableMul₂ (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))]
     {μ : Measure (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))}

@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram deviation of a positive-signature principal submatrix
 
-A matrix `A` in an indefinite unitary group `U(p, q)` whose off-diagonal block `C` coupling the
+A matrix $`A` in an indefinite unitary group $`U(p, q)` whose off-diagonal block $`C` coupling the
 negative- and positive-signature subspaces is small in Frobenius norm has a nearly unitary
-positive-signature principal block `B`: its Gram deviation `‖Bᴴ * B - 1‖` is bounded quadratically
-by `‖C‖ ^ 2`. This quadratic control is used to localise elements of `U(p, q)` near the maximal
-compact subgroup `U(p) × U(q)`.
+positive-signature principal block $`B`: its Gram deviation $`\|B^{\mathsf{H}} B - 1\|` is bounded
+quadratically by $`\|C\|^2`. This quadratic control is used to localise elements of $`U(p, q)` near
+the maximal compact subgroup $`U(p) \times U(q)`.
 
-The bound holds over any seminormed ring `𝕜` with `[StarAddMonoid 𝕜]` and `[NormedStarGroup 𝕜]`
-and any finite splitting `e : X ⊕ Y ≃ n` on which the sign form is `+1` along `X`.
+The bound holds over any seminormed ring $`\mathbb{k}` with {name}`StarAddMonoid` 𝕜 and
+{name}`NormedStarGroup` 𝕜 and any finite splitting $`e : X \oplus Y \simeq n` on which the sign form
+is $`+1` along $`X`.
 
 ## Main results
 
-* `TauCeti.frobenius_norm_conjTranspose_submatrix_mul_self_sub_one_le`:
-  `‖Bᴴ * B - 1‖ ≤ ‖A.submatrix (e ∘ Sum.inr) (e ∘ Sum.inl)‖ ^ 2` for
-  `B = A.submatrix (e ∘ Sum.inl) (e ∘ Sum.inl)`.
+* {forward}`TauCeti.frobenius_norm_conjTranspose_submatrix_mul_self_sub_one_le`:
+  $`\|B^{\mathsf{H}} B - 1\| \le \|\operatorname{submatrix}(A, e \circ \operatorname{inr}, e \circ \operatorname{inl})\|^2`
+  for $`B = \operatorname{submatrix}(A, e \circ \operatorname{inl}, e \circ \operatorname{inl})`.
 
 ## References
 
-* <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from
-  `New.DiscreteSeries.norm_onBlock_gram_sub_one_le` (`DiscreteSeries/Localization.lean`),
-  sharpened to the `Y × X` off-diagonal block and generalized to
-  `[SeminormedRing 𝕜] [StarAddMonoid 𝕜] [NormedStarGroup 𝕜]` and any finite splitting
-  `e : X ⊕ Y ≃ n`.
+* {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from the source's block Gram-deviation lemma
+  ([DiscreteSeries/Localization.lean][Localization]), sharpened to the $`Y \times X` off-diagonal
+  block and generalized to {name}`SeminormedRing` 𝕜, {name}`StarAddMonoid` 𝕜,
+  {name}`NormedStarGroup` 𝕜 and any finite splitting $`e : X \oplus Y \simeq n`.
+
+[Localization]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Localization.lean
 -/
 
 public section
@@ -42,10 +47,12 @@ open scoped Matrix.Norms.Frobenius
 
 namespace TauCeti
 
-/-- For `A` preserving `J = diagonal (fun i ↦ (ε i : 𝕜))` (`Aᴴ * J * A = J`) and `e : X ⊕ Y ≃ n`
-with `ε = +1` on `X`, the Gram deviation `‖Bᴴ * B - 1‖` of `B = A.submatrix (e ∘ Sum.inl)
-(e ∘ Sum.inl)` is at most the squared Frobenius norm of the `Y × X` off-diagonal block
-`A.submatrix (e ∘ Sum.inr) (e ∘ Sum.inl)`. -/
+/-- For {lean}`A` preserving $`J` = {lean}`Matrix.diagonal (fun i ↦ (ε i : 𝕜))`
+($`A^{\mathsf{H}} J A = J`) and $`e : X \oplus Y \simeq n` with $`\varepsilon = +1` on {lean}`X`,
+the Gram deviation $`\|B^{\mathsf{H}} B - 1\|` of
+$`B = \operatorname{submatrix}(A, e \circ \operatorname{inl}, e \circ \operatorname{inl})` is at
+most the squared Frobenius norm of the $`Y \times X` off-diagonal block
+{lean}`A.submatrix (e ∘ Sum.inr) (e ∘ Sum.inl)`. -/
 theorem frobenius_norm_conjTranspose_submatrix_mul_self_sub_one_le
     {n X Y 𝕜 : Type*} [Fintype n] [DecidableEq n] [Fintype X] [DecidableEq X] [Fintype Y]
     [SeminormedRing 𝕜] [StarAddMonoid 𝕜] [NormedStarGroup 𝕜] {e : X ⊕ Y ≃ n} {ε : n → ℤˣ}

@@ -15,38 +15,44 @@ import TauCeti.Analysis.Matrix.Trace.Rank
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.FDeriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative of a matrix resolvent
 
-For a matrix family `A` differentiable at `x`, the Fréchet derivative of the resolvent is
-`v ↦ -R * A' v * R`, where `R = (A x - z • 1)⁻¹` and the shifted matrix is invertible at
-`x`. For Hermitian `A` and `B`, the resolvent of `A + t • B` at a nonreal shift has
-derivative `-R * B * R` along the real parameter `t`.
+For a matrix family $`A` differentiable at $`x`, the Fréchet derivative of the resolvent is
+$`v \mapsto -R \cdot A'(v) \cdot R`, where $`R = (A x - z \cdot 1)^{-1}` and the shifted matrix is
+invertible at $`x`. For Hermitian $`A` and $`B`, the resolvent of $`A + t \cdot B` at a nonreal
+shift has derivative $`-R \cdot B \cdot R` along the real parameter $`t`.
 
 ## Main results
 
-* `HasFDerivAt.matrix_inv_sub_smul_one` gives the Fréchet derivative at an invertible shift.
-* `HasFDerivAt.matrix_inv_sub_smul_one_apply` gives the corresponding entrywise derivative.
-* `Matrix.IsHermitian.hasDerivAt_inv_add_smul_sub_smul_one` gives the matrix derivative.
-* `Matrix.IsHermitian.hasDerivAt_inv_add_smul_sub_smul_one_apply` gives the entrywise derivative.
-* `Matrix.IsHermitian.hasDerivAt_inv_add_smul_single_sub_smul_one_apply` specializes to a
-  diagonal matrix unit: the derivative of entry `(i,j)` is `-R i k * R k j`.
-* `ContDiff.matrix_inv_sub_smul_one` gives smoothness for families at invertible shifts.
-* `Matrix.contDiff_trace_inv_add_sub_smul_one`: along an affine family `y ↦ A + Λ y` with
-  `A + Λ y - z • 1` invertible for every `y`, the resolvent trace is smooth.
-* `Matrix.IsHermitian.iteratedDeriv_inv_add_smul_sub_smul_one` gives the derivative of every
-  order: `R⁽ᵏ⁾ = (-1)ᵏ k! R (B R)ᵏ`.
-* `Matrix.IsHermitian.norm_iteratedDeriv_inv_add_smul_sub_smul_one_le` bounds it uniformly by
-  `k! ‖B‖ᵏ / |Im z|ᵏ⁺¹` in the Euclidean operator norm.
-* `Matrix.IsHermitian.norm_iteratedDeriv_succ_normalized_trace_inv_add_smul_sub_smul_one_le`
+* {forward}`HasFDerivAt.matrix_inv_sub_smul_one` gives the Fréchet derivative at an invertible
+  shift.
+* {forward}`HasFDerivAt.matrix_inv_sub_smul_one_apply` gives the corresponding entrywise derivative.
+* {forward}`Matrix.IsHermitian.hasDerivAt_inv_add_smul_sub_smul_one` gives the matrix derivative.
+* {forward}`Matrix.IsHermitian.hasDerivAt_inv_add_smul_sub_smul_one_apply` gives the entrywise
+  derivative.
+* {forward}`Matrix.IsHermitian.hasDerivAt_inv_add_smul_single_sub_smul_one_apply` specializes to a
+  diagonal matrix unit: the derivative of entry $`(i,j)` is $`-R(i, k) \cdot R(k, j)`.
+* {forward}`ContDiff.matrix_inv_sub_smul_one` gives smoothness for families at invertible shifts.
+* {forward}`Matrix.contDiff_trace_inv_add_sub_smul_one`: along an affine family
+  $`y \mapsto A + \Lambda y` with $`A + \Lambda y - z \cdot 1` invertible for every $`y`, the
+  resolvent trace is smooth.
+* {forward}`Matrix.IsHermitian.iteratedDeriv_inv_add_smul_sub_smul_one` gives the derivative of
+  every order: $`R^{(k)} = (-1)^k k! R (B R)^k`.
+* {forward}`Matrix.IsHermitian.norm_iteratedDeriv_inv_add_smul_sub_smul_one_le` bounds it uniformly
+  by $`k! \, \|B\|^k / |\operatorname{Im} z|^{k+1}` in the Euclidean operator norm.
+* {forward}`Matrix.IsHermitian.norm_iteratedDeriv_succ_normalized_trace_inv_add_smul_sub_smul_one_le`
   gives the rank-sensitive bound for complex normalized resolvent traces.
 
 These uniform bounds supply the derivative hypotheses in Lindeberg replacement of matrix entries.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §§2.2, 2.4.
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §§2.2, 2.4.
 -/
 
 public section
@@ -57,8 +63,9 @@ open scoped Matrix.Norms.L2Operator ContDiff Nat
 
 attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
-/-- The Fréchet derivative of the resolvent of a matrix family is `v ↦ -R * A' v * R`,
-where `R = (A x - z • 1)⁻¹`. The shifted matrix need only be invertible at `x`. -/
+/-- The Fréchet derivative of the resolvent of a matrix family is
+$`v \mapsto -R \cdot A'(v) \cdot R`, where $`R = (A x - z \cdot 1)^{-1}`. The shifted matrix need
+only be invertible at {lean}`x`. -/
 theorem HasFDerivAt.matrix_inv_sub_smul_one {𝕜 K n E : Type*} [RCLike K]
     [Fintype n] [DecidableEq n] [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [NormedAlgebra 𝕜 (Matrix n n K)] {A : E → Matrix n n K}
@@ -111,11 +118,11 @@ theorem ContDiff.matrix_inv_sub_smul_one {𝕜 K n E : Type*} [RCLike K]
 
 namespace Matrix
 
-/-- **Smoothness of resolvent traces along affine families.** If `A + Λ y - z • 1` is invertible
-for every `y`, for instance when every `A + Λ y` is Hermitian and `z` is nonreal, then
-`y ↦ tr((A + Λ y - z • 1)⁻¹)` is smooth. With
-`IsHermitian.norm_iteratedFDeriv_two_trace_inv_add_sub_smul_one_le` this gives the `C²`
-hypotheses of Gaussian interpolation. -/
+/-- *Smoothness of resolvent traces along affine families.* If $`A + \Lambda y - z \cdot 1` is
+invertible for every $`y`, for instance when every $`A + \Lambda y` is Hermitian and {lean}`z` is
+nonreal, then $`y \mapsto tr((A + \Lambda y - z \cdot 1)^{-1})` is smooth. With
+{name (scope := "TauCeti.Analysis.Matrix.Resolvent.SecondDerivative")}`Matrix.IsHermitian.norm_iteratedFDeriv_two_trace_inv_add_sub_smul_one_le`
+this gives the $`C^2` hypotheses of Gaussian interpolation. -/
 theorem contDiff_trace_inv_add_sub_smul_one {𝕜 n E : Type*} [RCLike 𝕜] [Fintype n]
     [DecidableEq n] [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Matrix n n 𝕜}
     {Λ : E →L[ℝ] Matrix n n 𝕜} {z : 𝕜} (h : ∀ x, IsUnit (A + Λ x - z • 1)) {k : WithTop ℕ∞} :
@@ -182,7 +189,7 @@ theorem contDiff_inv_add_smul_sub_smul_one {z : ℂ} (hz : z.im ≠ 0) (k : ℕ�
   exact h.isUnit_sub_smul_one_of_im_ne_zero hz
 
 /-- All real derivatives of a Hermitian resolvent along a Hermitian perturbation, in their
-noncommutative order. No commutation of `A` and `B` is assumed. -/
+noncommutative order. No commutation of {lean}`A` and {lean}`B` is assumed. -/
 theorem iteratedDeriv_inv_add_smul_sub_smul_one (k : ℕ) (t : ℝ) {z : ℂ}
     (hz : z.im ≠ 0) :
     iteratedDeriv k (fun s : ℝ ↦ (A + s • B - z • 1)⁻¹) t =

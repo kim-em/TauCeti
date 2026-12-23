@@ -8,28 +8,34 @@ module
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.TransvectionFactorization.Basic
 import TauCeti.Analysis.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-half-plane specialization of transvection factorization
 
 Specializes
-`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`
-along the upper-half-plane transvection parameter `t = a * ((z : ℂ) - Complex.I)` for a purely
-imaginary `a : ℂ` with `η = a.im * ∑ i, ‖v i‖ ^ 2 ∈ [0, 2⁻¹]`, yielding the diagonal character
-upper bound `‖∏ k, b k k ^ u k‖ ≤ Real.exp (2 * B * η) / √(1 + z.im * η)`.
+{name}`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`
+along the upper-half-plane transvection parameter {forward_lean}`t = a * ((z : ℂ) - Complex.I)` for
+a purely imaginary $`a : \mathbb{C}` with
+$`\eta = \operatorname{Im}(a) \sum_i \|v(i)\|^2 \in [0, 2^{-1}]`, yielding the diagonal character
+upper bound
+$`\left\|\prod_k b(k, k)^{u(k)}\right\| \le \exp(2 B \eta) / \sqrt{1 + \operatorname{Im}(z) \eta}`.
 
 ## Main results
 
-* Upper-half-plane specialization (in `TauCeti`) along `t = a * ((z : ℂ) - Complex.I)`:
-`exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le_upperHalfPlane`.
+* Upper-half-plane specialization (in the TauCeti namespace) along
+  {forward_lean}`t = a * ((z : ℂ) - Complex.I)`:
+  {forward (full := TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le_upperHalfPlane)}`exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le_upperHalfPlane`.
 
 ## Provenance
 
-Adapted from `New.Rows.exists_unitary_mul_triangular_upperHalfPlane` in
-`grh/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean`
+Adapted from the source's upper-half-plane unitary-times-triangular factorization lemma in the file
+grh/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean
 (https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), allowing `η = 0` and deriving `2⁻¹ ≤ B`
-when `η > 0`.
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+PBC), allowing $`\eta = 0` and deriving $`2^{-1} \le B` when $`\eta > 0`.
 -/
 
 public section
@@ -38,13 +44,17 @@ namespace TauCeti
 
 open Finset Matrix Real UpperHalfPlane
 
-/-- **Upper-half-plane specialization of
-`exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`.** Under the
-same ordering, gap-`1` weight, and isotropy hypotheses as the preceding theorem, for purely
-imaginary `a : ℂ` with `η = a.im * ∑ i, ‖v i‖ ^ 2 ∈ [0, 2⁻¹]` and `z : ℍ`, the transvection
-`J.unitaryTransvection (starRingEnd ℂ) v (-(a * ((z : ℂ) - Complex.I)))` factors as `h * b` with
-`h ∈ Matrix.unitaryGroupOf J`, `b` invertible and block upper triangular for `o`, and
-`‖∏ k, b k k ^ u k‖ ≤ Real.exp (2 * B * η) / √(1 + z.im * η)`. -/
+/-- *Upper-half-plane specialization of
+{name}`exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`.* Under
+the same ordering, gap-$`1` weight, and isotropy hypotheses as the preceding theorem, for purely
+imaginary $`a : \mathbb{C}` with $`\eta = \operatorname{Im}(a) \sum_i \|v(i)\|^2 \in [0, 2^{-1}]`
+and $`z : \mathbb{H}`, writing $`J` for {lean}`diagonal (fun i ↦ (s i : ℂ))`, the transvection
+{name}`Matrix.unitaryTransvection` of $`J` with {lean}`starRingEnd ℂ` and {lean}`v` at
+{lean}`-(a * ((z : ℂ) - Complex.I))` factors as $`h \cdot b`
+with $`h \in \operatorname{unitaryGroupOf}(J)`, $`b` invertible and block upper triangular for
+{lean}`o`, and
+$`\left\|\prod_k b(k, k)^{u(k)}\right\| \le \exp(2 B \eta) / \sqrt{1 + \operatorname{Im}(z) \eta}`.
+-/
 theorem
   exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le_upperHalfPlane
     {n α : Type*} [Fintype n] [DecidableEq n] [LinearOrder α]

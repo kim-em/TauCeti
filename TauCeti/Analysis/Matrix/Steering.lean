@@ -16,14 +16,17 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.ODE.Inhomogeneous
 import TauCeti.Analysis.ODE.VariationOfConstants
 import TauCeti.Analysis.SpecialFunctions.Exponential.Vanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steering a continuous-time linear system
 
-The linear map `Matrix.steeringMap A B T` sends a continuous input to the state at time `T`
-of the solution of `x' = A x + B u` starting at zero. For every `T ≠ 0` its range is the span
-of the columns of `A ^ k * B` over all `k`. This includes negative times since the input and
-solution are defined on the whole real line.
+The linear map {forward}`Matrix.steeringMap` applied to $`A`, $`B` and $`T` sends a continuous input
+to the state at time $`T` of the solution of $`x' = A x + B u` starting at zero. For every
+$`T \ne 0` its range is the span of the columns of $`A^k \cdot B` over all $`k`. This includes
+negative times since the input and solution are defined on the whole real line.
 
 We compare annihilators. If a functional vanishes on all endpoints, test it on an input
 in a fixed direction scaled by the functional's own response to that direction. This gives
@@ -33,15 +36,15 @@ power. Conversely, vanishing on all powers kills the integrand for every continu
 
 ## Main results
 
-* `Matrix.range_steeringMap`: the range equals the algebraic reachable subspace.
-* `Matrix.exists_steer_iff`: an individual target is reachable if and only if its difference
-  from the free response belongs to this subspace.
-* `Matrix.isControllable_iff_forall_exists_steer`: controllability is equivalent to the
+* {forward}`Matrix.range_steeringMap`: the range equals the algebraic reachable subspace.
+* {forward}`Matrix.exists_steer_iff`: an individual target is reachable if and only if its
+  difference from the free response belongs to this subspace.
+* {forward}`Matrix.isControllable_iff_forall_exists_steer`: controllability is equivalent to the
   existence of continuous controls joining every pair of states.
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, second edition, Theorems 3 (p. 89) and 5
+* E. D. Sontag, _Mathematical Control Theory_, second edition, Theorems 3 (p. 89) and 5
   (p. 109) for positive time. Here the controls are continuous on the whole real line.
 -/
 
@@ -59,7 +62,7 @@ private theorem continuous_steeringIntegrand (u : C(ℝ, m → ℝ)) :
   ((differentiable_exp_smul_const ℝ A.mulVecCLM).continuous.comp
     (continuous_const.sub continuous_id)).clm_apply (continuous_const.matrix_mulVec u.continuous)
 
-/-- The state at time `T` reached from zero by a continuous input. -/
+/-- The state at time {lean}`T` reached from zero by a continuous input. -/
 noncomputable def steeringMap : C(ℝ, m → ℝ) →ₗ[ℝ] (n → ℝ) where
   toFun u := ∫ s in (0 : ℝ)..T, exp ((T - s) • A.mulVecCLM) (B *ᵥ u s)
   map_add' u v := by
@@ -96,7 +99,7 @@ theorem eq_exp_add_steeringMap {x : ℝ → n → ℝ} (u : C(ℝ, m → ℝ))
   simpa only [steeringMap_apply, TauCeti.propagator_const, RCLike.ofReal_real_eq_id,
     id_eq, sub_zero] using hsol
 
-/-- Test the steering map against a control in a single direction `v`, scaled by its own
+/-- Test the steering map against a control in a single direction {lean}`v`, scaled by its own
 scalar response. The resulting integral is a square. -/
 private theorem forall_exp_mulVec_eq_zero_of_mem_dualAnnihilator
     {φ : Module.Dual ℝ (n → ℝ)} (hφ : φ ∈ (LinearMap.range (steeringMap A B T)).dualAnnihilator)
@@ -168,7 +171,7 @@ theorem range_steeringMap (hT : T ≠ 0) :
       exact hφ _ (pow_mul_mulVec_mem_reachableSubspace _ _)
     simp only [hz, intervalIntegral.integral_zero]
 
-/-- A continuous input steers `x₀` to `x₁` in nonzero time precisely when the desired
+/-- A continuous input steers {lean}`x₀` to {lean}`x₁` in nonzero time precisely when the desired
 change from the free response belongs to the reachable subspace. -/
 theorem exists_steer_iff (hT : T ≠ 0) (x₀ x₁ : n → ℝ) :
     (∃ u : ℝ → m → ℝ, Continuous u ∧ ∃ x : ℝ → n → ℝ,
@@ -186,7 +189,7 @@ theorem exists_steer_iff (hT : T ≠ 0) (x₀ x₁ : n → ℝ) :
     refine ⟨u, u.continuous, x, hx0, hx, ?_⟩
     rw [eq_exp_add_steeringMap A B T u hx, hx0, hu, add_sub_cancel]
 
-/-- **Continuous-time controllability.** At any nonzero time, every pair of states can be
+/-- *Continuous-time controllability.* At any nonzero time, every pair of states can be
 joined by a solution with a continuous input if and only if the pair is controllable. -/
 theorem isControllable_iff_forall_exists_steer (hT : T ≠ 0) :
     IsControllable A B ↔

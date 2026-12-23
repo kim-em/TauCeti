@@ -24,75 +24,95 @@ import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Matrix.Fiber
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.SecondCountable
 
+set_option doc.verso true
+
 /-!
 # Measures below the Gram fiber
 
-Let `A` be an invertible Hermitian matrix, for instance a Hermitian involution `J`, and
-`U(A) = Matrix.unitaryGroupOf A`. `Matrix.IsHermitian.gram` takes a matrix `E` of `p` columns to
-its Hermitian Gram matrix `Eᴴ A E`. A measure `m` on `U(A)` is *below the Gram fiber at `E`* when
-the image of `m` under `g ↦ g E` is below the fiber measure of the Gram map over the Gram matrix of
-`E`, for Lebesgue measure on matrices and `TauCeti.hermitianLebesgue p` on Hermitian matrices
-(`TauCeti.IsLeFiberMeasure`). The results of this file compare such measures with the Cayley
-measure of `U(A)` and assemble them column by column.
+Let $`A` be an invertible Hermitian matrix, for instance a Hermitian involution $`J`, and
+let $`U(A)` be its group {name}`Matrix.unitaryGroupOf`. {name}`Matrix.IsHermitian.gram` takes a
+matrix $`E` of $`p` columns to its Hermitian Gram matrix $`E^{\mathsf H} A E`. A measure $`m`
+on $`U(A)` is _below the Gram fiber at $`E`_ when the image of $`m` under $`g \mapsto g E` is
+below the fiber measure of the Gram map over the Gram matrix of $`E`, for Lebesgue measure on
+matrices and {forward_lean}`TauCeti.hermitianLebesgue p` on Hermitian matrices
+({name}`TauCeti.IsLeFiberMeasure`). The results of this file compare such measures with the Cayley
+measure of $`U(A)` and assemble them column by column.
 
-* **Bases.** For square `E = 1`, a measure below the Gram fiber at `1` is at most
-  `(2 ^ r |det A| ^ (2 r))⁻¹` times the Cayley measure `μ^c` of `U(A)` built from
-  `TauCeti.skewHermitianLebesgue r`, and this multiple of `μ^c` is itself below the Gram fiber at
-  `1`. For a Hermitian involution the constant is `2 ^ (-r)`: relative to the compact-dual
-  normalisation `μ^c / vol U(r)` it is `vol U(r) / 2 ^ r`, the same for every signature. Both
-  halves come from the polar formula `Matrix.IsGramSection.lintegral_eq`. The comparison is first
-  made on compact subsets of open sets, where a neighbourhood of the identity in `GL` moves the
-  compact set only inside the open set; it extends to all sets because every measure on `U(A)` is
-  inner regular for compact subsets of open sets, and the Haar measure `μ^c` is outer regular.
-  For a rectangular tuple `R` with `Rᴴ J R = A`, the same lower bound holds on its column span
-  for the Gram map of `J`, using the image of Lebesgue measure under `X ↦ R * X`.
-* **Appending columns.** If `m` is below the Gram fiber at `E₁` and `m'` fixes the columns of
-  `E₁`, while the law of `g E₂` under `m'` is below the fiber measure of `Y ↦ (E₁ᴴ A Y, Yᴴ A Y)`,
-  then `m ∗ m'` is below the Gram fiber at every `E` whose columns are those of `E₁` and `E₂` in
-  some order. The Gram matrix of `E` is assembled from those of `E₁` and `E₂` and from `E₁ᴴ A E₂`
-  by `TauCeti.hermitianBlockEquiv` (`Matrix.IsHermitian.gram_submatrix_fromCols`), which
+* _Bases._ For square $`E = 1`, a measure below the Gram fiber at $`1` is at most
+  $`(2^r |\det A|^{2r})^{-1}` times the Cayley measure $`\mu^c` of $`U(A)` built from
+  {forward_lean}`TauCeti.skewHermitianLebesgue r`, and this multiple of $`\mu^c` is itself below the
+  Gram fiber at $`1`. For a Hermitian involution the constant is $`2^{-r}`: relative to the
+  compact-dual normalisation $`\mu^c / \operatorname{vol} U(r)` it is
+  $`\operatorname{vol} U(r) / 2^r`, the same for every signature. Both halves come from the polar
+  formula {name}`Matrix.IsGramSection.lintegral_eq`. The comparison is first made on compact subsets
+  of open sets, where a neighbourhood of the identity in $`\mathrm{GL}` moves the compact set only
+  inside the open set; it extends to all sets because every measure on $`U(A)` is inner regular for
+  compact subsets of open sets, and the Haar measure $`\mu^c` is outer regular. For a rectangular
+  tuple $`R` with $`R^{\mathsf H} J R = A`, the same lower bound holds on its column span for the
+  Gram map of $`J`, using the image of Lebesgue measure under $`X \mapsto R X`.
+* _Appending columns._ If $`m` is below the Gram fiber at $`E_1` and $`m'` fixes the columns of
+  $`E_1`, while the law of $`g E_2` under $`m'` is below the fiber measure of
+  $`Y \mapsto (E_1^{\mathsf H} A Y, Y^{\mathsf H} A Y)`, then $`m \ast m'` is below the Gram fiber
+  at every $`E` whose columns are those of $`E_1` and $`E_2` in some order. The Gram matrix of $`E`
+  is assembled from those of $`E_1` and $`E_2` and from $`E_1^{\mathsf H} A E_2` by
+  {name}`TauCeti.hermitianBlockEquiv` ({name}`Matrix.IsHermitian.gram_submatrix_fromCols`), which
   preserves Lebesgue measure. The case of one vector, and of tuples of standard basis vectors
   indexed by a set and that set with one more index, follow.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.le_smul_cayleyMeasure_of_isLeFiberMeasure`,
-  `Matrix.unitaryGroupOf.isLeFiberMeasure_map_smul_cayleyMeasure`: measures below the Gram fiber
-  at `1` and the Cayley measure; `..._inv_two_pow_...` for a Hermitian involution.
-* `Matrix.unitaryGroupOf.isLeFiberMeasure_gram_mul_cayleyMeasure`: the Cayley measure bound
-  on the column span of a tuple with invertible Gram matrix.
-* `Matrix.unitaryGroupOf.isLeFiberMeasure_gramBlocks_mconv`: appending columns, in Gram block
-  coordinates.
-* `Matrix.unitaryGroupOf.isLeFiberMeasure_gram_mconv`: appending columns, for the Gram matrix of
-  all columns.
-* `Matrix.unitaryGroupOf.isLeFiberMeasure_gram_mconv_of_mulVec`: appending one vector.
-* `Matrix.unitaryGroupOf.isLeFiberMeasure_gram_one_submatrix_mconv`: appending one standard basis
-  vector to a tuple of standard basis vectors.
+* {forward}`Matrix.unitaryGroupOf.le_smul_cayleyMeasure_of_isLeFiberMeasure`,
+  {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_map_smul_cayleyMeasure`: measures below the Gram
+  fiber at $`1` and the Cayley measure;
+  {forward}`Matrix.unitaryGroupOf.le_inv_two_pow_smul_cayleyMeasure_of_isLeFiberMeasure` and
+  {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_map_inv_two_pow_smul_cayleyMeasure` for a
+  Hermitian involution.
+* {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_gram_mul_cayleyMeasure`: the Cayley measure
+  bound on the column span of a tuple with invertible Gram matrix.
+* {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_gramBlocks_mconv`: appending columns, in Gram
+  block coordinates.
+* {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_gram_mconv`: appending columns, for the Gram
+  matrix of all columns.
+* {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_gram_mconv_of_mulVec`: appending one vector.
+* {forward}`Matrix.unitaryGroupOf.isLeFiberMeasure_gram_one_submatrix_mconv`: appending one standard
+  basis vector to a tuple of standard basis vectors.
 
-* `Matrix.unitaryGroupOf.mconv_le_inv_two_pow_smul_cayleyMeasure`: completing a tuple by a
+* {forward}`Matrix.unitaryGroupOf.mconv_le_inv_two_pow_smul_cayleyMeasure`: completing a tuple by a
   definite complement gives a convolution bound by Cayley measure.
 
 ## Provenance
 
 The joint fiber estimate and the convolution bound adapt
-`New.LeGramFibre.mconv_embedH_le` from [ShortProof].
+[`New.LeGramFibre.mconv_embedH_le`][FrameFibre-109] from \[ShortProof\].
 
-The Gram bound on the span of a tuple adapts `New.RealPlace.leFibreMeasure_definiteCols`
-from [ShortProof], extending the case of `J`-orthonormal columns to invertible Gram matrices.
+The Gram bound on the span of a tuple adapts
+[`New.RealPlace.leFibreMeasure_definiteCols`][FrameFibre-80] from \[ShortProof\], extending the
+case of $`J`-orthonormal columns to invertible Gram matrices.
 
 ## References
 
-* [ShortProof]: grh-lean, `grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean`, commit
-  `72fead1` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* \[ShortProof\]: grh-lean, file
+  [grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean][FrameFibre] at commit 72fead1 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 
-* A. Weil, *Sur la formule de Siegel dans la théorie des groupes classiques*, Acta Math. 113
+* A. Weil, _Sur la formule de Siegel dans la théorie des groupes classiques_, Acta Math. 113
   (1965), 1–87 (fiber measures).
-* C. L. Siegel, *Über die analytische Theorie der quadratischen Formen*, Ann. of Math. 36 (1935)
+* C. L. Siegel, _Über die analytische Theorie der quadratischen Formen_, Ann. of Math. 36 (1935)
   (the measure on the tuples of vectors with a prescribed Gram matrix).
-* `New.LeGramFibre.le_haar`, `New.leGramFibre_haar`, `New.LeGramFibre.append`,
-  `New.LeGramFibre.append_vector` and `New.LeGramFibre.insert` in
-  `src/Lib/DiscreteSeries/Haar/GramFibre.lean` of grh-lean, commit `72fead1`
+* [`New.LeGramFibre.le_haar`][GramFibre-72], [`New.leGramFibre_haar`][GramFibre-110],
+  [`New.LeGramFibre.append`][GramFibre-239], [`New.LeGramFibre.append_vector`][GramFibre-295] and
+  [`New.LeGramFibre.insert`][GramFibre-352] in
+  [src/Lib/DiscreteSeries/Haar/GramFibre.lean][GramFibre] of grh-lean, commit 72fead1
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[FrameFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean
+[GramFibre]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean
+[FrameFibre-80]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean#L80
+[FrameFibre-109]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/FrameFibre.lean#L109
+[GramFibre-72]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean#L72
+[GramFibre-110]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean#L110
+[GramFibre-239]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean#L239
+[GramFibre-295]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean#L295
+[GramFibre-352]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/GramFibre.lean#L352
 -/
 
 public section
@@ -117,9 +137,9 @@ variable [DecidableEq n]
 
 section Bases
 
-/-- Let `C` be a compact subset of an open set `U` of `U(A)`. There is an open set `W` of matrices
-containing `C` such that, for every matrix `x` close enough to `1`, every `g ∈ U(A)` with `g x ∈ W`
-lies in `U`. -/
+/-- Let {lean}`C` be a compact subset of an open set {lean}`U` of $`U(A)`. There is an open set $`W`
+of matrices containing {lean}`C` such that, for every matrix $`x` close enough to $`1`, every
+$`g \in U(A)` with $`g x \in W` lies in {lean}`U`. -/
 private theorem exists_isOpen_forall_mul_mem_imp_mem {A : Matrix n n ℂ}
     {U C : Set (unitaryGroupOf A)} (hU : IsOpen U) (hC : IsCompact C) (hCU : C ⊆ U) :
     ∃ W : Set (Matrix n n ℂ), IsOpen W ∧ (∀ g ∈ C, ((g : GL n ℂ) : Matrix n n ℂ) ∈ W) ∧
@@ -148,21 +168,22 @@ variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℂ}
   [MeasurableSpace (unitaryGroupOf A)] [BorelSpace (unitaryGroupOf A)]
 
 omit [MeasurableSpace (unitaryGroupOf A)] [BorelSpace (unitaryGroupOf A)] in
-/-- The constant `(2 ^ r |det A| ^ (2 r))⁻¹` of the polar formula is finite. -/
+/-- The constant $`(2^r |\det A|^{2 r})^{-1}` of the polar formula is finite. -/
 private theorem inv_two_pow_mul_enorm_det_pow_ne_top (hA' : IsUnit A) :
     (2 ^ r * ‖A.det‖ₑ ^ (2 * r))⁻¹ ≠ ∞ :=
   ENNReal.inv_ne_top.2 (mul_ne_zero (by simp)
     (pow_ne_zero _ (eNorm_ne_zero.2 ((isUnit_iff_isUnit_det A).1 hA').ne_zero)))
 
 omit [MeasurableSpace (unitaryGroupOf A)] [BorelSpace (unitaryGroupOf A)] in
-/-- For an involution `A`, `|det A| = 1`, so the constant of the polar formula is `2 ^ (-r)`. -/
+/-- For an involution {lean}`A`, $`|\det A| = 1`, so the constant of the polar formula is $`2^{-r}`.
+-/
 private theorem inv_two_pow_mul_enorm_det_pow_of_mul_self_eq_one (hAA : A * A = 1) :
     (2 ^ r * ‖A.det‖ₑ ^ (2 * r))⁻¹ = (2 ^ r)⁻¹ := by
   rw [← ofReal_norm, norm_det_eq_one_of_mul_self_eq_one hAA]
   simp
 
-/-- A measure below the Gram fiber at `1` gives at most `(2 ^ r |det A| ^ (2 r))⁻¹ μ^c(U)` to every
-compact subset of an open set `U`. -/
+/-- A measure below the Gram fiber at $`1` gives at most $`(2^r |\det A|^{2 r})^{-1} \mu^c(U)` to
+every compact subset of an open set {lean}`U`. -/
 private theorem measure_le_of_isLeFiberMeasure_of_isCompact (hA : A.IsHermitian) (hA' : IsUnit A)
     {m : Measure (unitaryGroupOf A)}
     (hm : IsLeFiberMeasure volume (hermitianLebesgue r) hA.gram (hA.gram 1)
@@ -202,11 +223,12 @@ private theorem measure_le_of_isLeFiberMeasure_of_isCompact (hA : A.IsHermitian)
         · simp [hg]
     _ = _ := setLIntegral_const _ _
 
-/-- **Measures below the Gram fiber on bases.** Let `A` be an invertible Hermitian matrix of size
-`r`. A measure `m` on `U(A)` whose image under `g ↦ g` is below the fiber measure of the Gram map
-`Y ↦ Yᴴ A Y` over `A`, for Lebesgue measure on matrices and `TauCeti.hermitianLebesgue r`, is at
-most `(2 ^ r |det A| ^ (2 r))⁻¹` times the Cayley measure of `U(A)` built from
-`TauCeti.skewHermitianLebesgue r`. -/
+/-- *Measures below the Gram fiber on bases.* Let {lean}`A` be an invertible Hermitian matrix of
+size {lean}`r`. A measure {lean}`m` on $`U(A)` whose image under $`g \mapsto g` is below the fiber
+measure of the Gram map {lean}`fun Y : Matrix (Fin r) (Fin r) ℂ ↦ Yᴴ * A * Y` over {lean}`A`, for
+Lebesgue measure on matrices and {lean}`TauCeti.hermitianLebesgue r`, is at most
+$`(2^r |\det A|^{2 r})^{-1}` times the Cayley measure of $`U(A)` built from
+{lean}`TauCeti.skewHermitianLebesgue r`. -/
 theorem le_smul_cayleyMeasure_of_isLeFiberMeasure (hA : A.IsHermitian) (hA' : IsUnit A)
     {m : Measure (unitaryGroupOf A)}
     (hm : IsLeFiberMeasure volume (hermitianLebesgue r) hA.gram (hA.gram 1)
@@ -236,10 +258,11 @@ theorem le_smul_cayleyMeasure_of_isLeFiberMeasure (hA : A.IsHermitian) (hA' : Is
     ((2 ^ r * ‖A.det‖ₑ ^ (2 * r))⁻¹ • cayleyMeasure A (skewHermitianLebesgue r))]
   exact le_iInf₂ fun U hsU ↦ le_iInf fun hU ↦ (measure_mono hsU).trans (h_open U hU)
 
-/-- **The Cayley measure on bases is below the Gram fiber.** Let `A` be an invertible Hermitian
-matrix of size `r`. The image of `(2 ^ r |det A| ^ (2 r))⁻¹` times the Cayley measure of `U(A)`,
-built from `TauCeti.skewHermitianLebesgue r`, under `g ↦ g` is below the fiber measure of the Gram
-map `Y ↦ Yᴴ A Y` over `A`, for Lebesgue measure on matrices and `TauCeti.hermitianLebesgue r`. -/
+/-- *The Cayley measure on bases is below the Gram fiber.* Let {lean}`A` be an invertible Hermitian
+matrix of size {lean}`r`. The image of $`(2^r |\det A|^{2 r})^{-1}` times the Cayley measure of
+$`U(A)`, built from {lean}`TauCeti.skewHermitianLebesgue r`, under $`g \mapsto g` is below the fiber
+measure of the Gram map {lean}`fun Y : Matrix (Fin r) (Fin r) ℂ ↦ Yᴴ * A * Y` over {lean}`A`, for
+Lebesgue measure on matrices and {lean}`TauCeti.hermitianLebesgue r`. -/
 theorem isLeFiberMeasure_map_smul_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A) :
     IsLeFiberMeasure volume (hermitianLebesgue r) hA.gram (hA.gram 1)
       (((2 ^ r * ‖A.det‖ₑ ^ (2 * r))⁻¹ • cayleyMeasure A (skewHermitianLebesgue r)).map
@@ -267,11 +290,12 @@ theorem isLeFiberMeasure_map_smul_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUn
   rw [Pi.one_apply, withDensity_one, hb, hσA] at h
   simpa only [Matrix.mul_one, ← hb] using h
 
-/-- **Measures below the Gram fiber on bases, for a Hermitian involution.** Let `A` be a Hermitian
-involution (`A * A = 1`) of size `r`. A measure `m` on `U(A)` whose image under `g ↦ g` is below
-the fiber measure of the Gram map over `A` is at most `2 ^ (-r)` times the Cayley measure of `U(A)`
-built from `TauCeti.skewHermitianLebesgue r`, that is, `vol U(r) / 2 ^ r` times the compact-dual
-measure `μ^c / vol U(r)`. -/
+/-- *Measures below the Gram fiber on bases, for a Hermitian involution.* Let {lean}`A` be a
+Hermitian involution ($`A \cdot A = 1`) of size {lean}`r`. A measure {lean}`m` on $`U(A)` whose
+image under $`g \mapsto g` is below the fiber measure of the Gram map over {lean}`A` is at most
+$`2^{-r}` times the Cayley measure of $`U(A)` built from {lean}`TauCeti.skewHermitianLebesgue r`,
+that is, $`\operatorname{vol} U(r) / 2^r` times the compact-dual measure
+$`\mu^c / \operatorname{vol} U(r)`. -/
 theorem le_inv_two_pow_smul_cayleyMeasure_of_isLeFiberMeasure (hA : A.IsHermitian)
     (hAA : A * A = 1) {m : Measure (unitaryGroupOf A)}
     (hm : IsLeFiberMeasure volume (hermitianLebesgue r) hA.gram (hA.gram 1)
@@ -280,11 +304,11 @@ theorem le_inv_two_pow_smul_cayleyMeasure_of_isLeFiberMeasure (hA : A.IsHermitia
   simpa only [inv_two_pow_mul_enorm_det_pow_of_mul_self_eq_one hAA] using
     le_smul_cayleyMeasure_of_isLeFiberMeasure hA ⟨⟨A, A, hAA, hAA⟩, rfl⟩ hm
 
-/-- **The Cayley measure on bases is below the Gram fiber, for a Hermitian involution.** Let `A` be
-a Hermitian involution (`A * A = 1`) of size `r`. The image under `g ↦ g` of `2 ^ (-r)` times
-the Cayley measure of `U(A)` built from `TauCeti.skewHermitianLebesgue r`, that is, of
-`vol U(r) / 2 ^ r` times the compact-dual measure `μ^c / vol U(r)`, is below the fiber measure of
-the Gram map over `A`. -/
+/-- *The Cayley measure on bases is below the Gram fiber, for a Hermitian involution.* Let {lean}`A`
+be a Hermitian involution ($`A \cdot A = 1`) of size {lean}`r`. The image under $`g \mapsto g` of
+$`2^{-r}` times the Cayley measure of $`U(A)` built from {lean}`TauCeti.skewHermitianLebesgue r`,
+that is, of $`\operatorname{vol} U(r) / 2^r` times the compact-dual measure
+$`\mu^c / \operatorname{vol} U(r)`, is below the fiber measure of the Gram map over {lean}`A`. -/
 theorem isLeFiberMeasure_map_inv_two_pow_smul_cayleyMeasure (hA : A.IsHermitian)
     (hAA : A * A = 1) :
     IsLeFiberMeasure volume (hermitianLebesgue r) hA.gram (hA.gram 1)
@@ -294,10 +318,10 @@ theorem isLeFiberMeasure_map_inv_two_pow_smul_cayleyMeasure (hA : A.IsHermitian)
     isLeFiberMeasure_map_smul_cayleyMeasure hA ⟨⟨A, A, hAA, hAA⟩, rfl⟩
 
 omit [DecidableEq n] in
-/-- The Gram fiber bound on the span of a tuple `R` with invertible Gram matrix `A = Rᴴ J R`.
-Give tuples in that span the image of Lebesgue measure under `X ↦ R * X`. The orbit of `R`
-under right multiplication by `U(A)`, with the Cayley measure scaled by
-`(2 ^ r |det A| ^ (2 r))⁻¹`, lies below the Gram fiber at `R`. -/
+/-- The Gram fiber bound on the span of a tuple {lean}`R` with invertible Gram matrix
+{lean}`A = Rᴴ * J * R`. Give tuples in that span the image of Lebesgue measure under
+$`X \mapsto R \cdot X`. The orbit of {lean}`R` under right multiplication by $`U(A)`, with the
+Cayley measure scaled by $`(2^r |\det A|^{2 r})^{-1}`, lies below the Gram fiber at {lean}`R`. -/
 theorem isLeFiberMeasure_gram_mul_cayleyMeasure {J : Matrix n n ℂ} (hJ : J.IsHermitian)
     {R : Matrix n (Fin r) ℂ} (hR : Rᴴ * J * R = A) (hA' : IsUnit A) :
     IsLeFiberMeasure (volume.map fun X : Matrix (Fin r) (Fin r) ℂ ↦ R * X)
@@ -322,10 +346,10 @@ end Bases
 
 /-! ### Appending columns -/
 
-/-- Appending columns in Gram block coordinates. If the law of `g E₁` under `μ` lies below
-the first Gram fiber, and the law of `g E₂` under `η` lies below the mixed and final Gram
-fiber with `E₁` fixed, then the law of the combined columns under `μ ∗ₘ η` lies below the
-combined Gram fiber. The second measure must fix `E₁` almost everywhere. -/
+/-- Appending columns in Gram block coordinates. If the law of $`g E_1` under {lean}`μ` lies below
+the first Gram fiber, and the law of $`g E_2` under {lean}`η` lies below the mixed and final Gram
+fiber with {lean}`E₁` fixed, then the law of the combined columns under {lean}`μ ∗ₘ η` lies below
+the combined Gram fiber. The second measure must fix {lean}`E₁` almost everywhere. -/
 theorem isLeFiberMeasure_gramBlocks_mconv [Fintype m] [Fintype k]
     {J : Matrix n n ℂ} (hJ : J.IsHermitian)
     (hJu : IsUnit J) (E₁ : Matrix n m ℂ) (E₂ : Matrix n k ℂ)
@@ -378,11 +402,13 @@ theorem isLeFiberMeasure_gramBlocks_mconv [Fintype m] [Fintype k]
   rw [← hconv] at hsecond
   exact (h₁.prod_right hJ.continuous_gram.measurable).trans hsecond hblock
 
-/-- **Appending columns in Gram fibers.** Let the columns of `E` be those of `E₁` and `E₂`, in the
-order given by `e : Fin a ⊕ Fin b ≃ Fin c`. Suppose that `μ` is below the Gram fiber at `E₁`, that
-`η` fixes the columns of `E₁` almost everywhere, and that the law of `g E₂` under `η` is below the
-fiber measure of `Y ↦ (E₁ᴴ J Y, Yᴴ J Y)` over `(E₁ᴴ J E₂, E₂ᴴ J E₂)`, for Lebesgue measure on
-matrices and on Hermitian matrices. Then `μ ∗ₘ η` is below the Gram fiber at `E`. -/
+/-- *Appending columns in Gram fibers.* Let the columns of {lean}`E` be those of {lean}`E₁` and
+{lean}`E₂`, in the order given by {lean}`e : Fin a ⊕ Fin b ≃ Fin c`. Suppose that {lean}`μ` is below
+the Gram fiber at {lean}`E₁`, that {lean}`η` fixes the columns of {lean}`E₁` almost everywhere, and
+that the law of $`g E_2` under {lean}`η` is below the fiber measure of
+{lean}`fun Y : Matrix n (Fin b) ℂ ↦ (E₁ᴴ * J * Y, Yᴴ * J * Y)` over
+{lean}`(E₁ᴴ * J * E₂, E₂ᴴ * J * E₂)`, for Lebesgue measure on matrices and on Hermitian matrices.
+Then {lean}`μ ∗ₘ η` is below the Gram fiber at {lean}`E`. -/
 theorem isLeFiberMeasure_gram_mconv {a b c : ℕ} {J : Matrix n n ℂ} (hJ : J.IsHermitian)
     (hJu : IsUnit J) {E₁ : Matrix n (Fin a) ℂ} {E₂ : Matrix n (Fin b) ℂ} {E : Matrix n (Fin c) ℂ}
     (e : Fin a ⊕ Fin b ≃ Fin c) (hE : E.submatrix id e = fromCols E₁ E₂)
@@ -427,11 +453,13 @@ theorem isLeFiberMeasure_gram_mconv {a b c : ℕ} {J : Matrix n n ℂ} (hJ : J.I
     simp only [Function.comp_apply, ψ, hE', ← mul_fromCols]
     rw [submatrix_mul _ _ _ _ _ Function.bijective_id, submatrix_id_id]
 
-/-- **Appending one vector in Gram fibers.** Let the columns of `E` be those of `E₁` and the vector
-`v`, in the order given by `e : Fin a ⊕ Fin 1 ≃ Fin c`. Suppose that `μ` is below the Gram fiber
-at `E₁`, that `η` fixes the columns of `E₁` almost everywhere, and that the law of `g v` under `η`
-is below the fiber measure of `y ↦ (E₁ᴴ J y, yᴴ J y)` over `(E₁ᴴ J v, vᴴ J v)`, for Lebesgue
-measure on `n → ℂ` and on `(Fin a → ℂ) × ℝ`. Then `μ ∗ₘ η` is below the Gram fiber at `E`. -/
+/-- *Appending one vector in Gram fibers.* Let the columns of {lean}`E` be those of {lean}`E₁` and
+the vector {lean}`v`, in the order given by {lean}`e : Fin a ⊕ Fin 1 ≃ Fin c`. Suppose that
+{lean}`μ` is below the Gram fiber at {lean}`E₁`, that {lean}`η` fixes the columns of {lean}`E₁`
+almost everywhere, and that the law of $`g v` under {lean}`η` is below the fiber measure of
+$`y \mapsto (E_1^{\mathsf{H}} J y, y^{\mathsf{H}} J y)` over
+$`(E_1^{\mathsf{H}} J v, v^{\mathsf{H}} J v)`, for Lebesgue measure on $`n \to \mathbb{C}` and on
+{lean}`(Fin a → ℂ) × ℝ`. Then {lean}`μ ∗ₘ η` is below the Gram fiber at {lean}`E`. -/
 theorem isLeFiberMeasure_gram_mconv_of_mulVec {a c : ℕ} {J : Matrix n n ℂ} (hJ : J.IsHermitian)
     (hJu : IsUnit J) {E₁ : Matrix n (Fin a) ℂ} {v : n → ℂ} {E : Matrix n (Fin c) ℂ}
     (e : Fin a ⊕ Fin 1 ≃ Fin c) (hE : E.submatrix id e = fromCols E₁ (replicateCol (Fin 1) v))
@@ -477,12 +505,13 @@ theorem isLeFiberMeasure_gram_mconv_of_mulVec {a c : ℕ} {J : Matrix n n ℂ} (
   funext g
   simp [replicateCol_mulVec]
 
-/-- **Appending one standard basis vector in Gram fibers.** Let `κ` enumerate a set `p` of indices
-and `κ'` enumerate `p ∪ {j}` for an index `j ∉ p`, both injectively and in any order. Suppose that
-`μ` is below the Gram fiber at the tuple `(e_i)_{i ∈ p}` of standard basis vectors, that `η` fixes
-these `e_i` almost everywhere, and that the law of `g e_j` under `η` is below the fiber measure of
-`y ↦ (((J y)_i)_{i ∈ p}, yᴴ J y)` over its value at `e_j`. Then `μ ∗ₘ η` is below the Gram fiber at
-the tuple `(e_i)_{i ∈ p ∪ {j}}`. -/
+/-- *Appending one standard basis vector in Gram fibers.* Let {lean}`κ` enumerate a set $`p` of
+indices and {lean}`κ'` enumerate $`p \cup \{j\}` for an index $`j \notin p`, both injectively and in
+any order. Suppose that {lean}`μ` is below the Gram fiber at the tuple $`(e_i)_{i \in p}` of
+standard basis vectors, that {lean}`η` fixes these $`e_i` almost everywhere, and that the law of
+$`g e_j` under {lean}`η` is below the fiber measure of
+$`y \mapsto (((J y)_i)_{i \in p}, y^{\mathsf{H}} J y)` over its value at $`e_j`. Then {lean}`μ ∗ₘ η`
+is below the Gram fiber at the tuple $`(e_i)_{i \in p \cup \{j\}}`. -/
 theorem isLeFiberMeasure_gram_one_submatrix_mconv {a c : ℕ} {J : Matrix n n ℂ}
     (hJ : J.IsHermitian) (hJu : IsUnit J) {κ : Fin a → n} {κ' : Fin c → n}
     (hκ : Function.Injective κ) (hκ' : Function.Injective κ') {j : n} (hj : j ∉ Set.range κ)
@@ -554,10 +583,10 @@ theorem isLeFiberMeasure_prod_gram_mul_cayleyMeasure [Fintype m] [DecidableEq m]
   simpa only [det_one, eNorm_one, one_pow, mul_one] using
     hlin.trans hgram hJ.continuous_gram
 
-/-- Split the coordinate basis into tuples `E` and `R` with `J R = R`. Suppose the law of
-`g E` under `μ` lies below the Gram fiber at `E`, and `η`-almost every `g` fixes `E`.
-If the law of `g R` under `η` is the image of Cayley measure on `U(b)` under `u ↦ R u`,
-then `μ ∗ₘ η` is bounded by `2⁻ᵃ` times Cayley measure on `U(J)`. -/
+/-- Split the coordinate basis into tuples $`E` and $`R` with $`J R = R`. Suppose the law of $`g E`
+under {lean}`μ` lies below the Gram fiber at $`E`, and {lean}`η`-almost every $`g` fixes $`E`. If
+the law of $`g R` under {lean}`η` is the image of Cayley measure on $`U(b)` under $`u \mapsto R u`,
+then {lean}`μ ∗ₘ η` is bounded by $`2^{-a}` times Cayley measure on $`U(J)`. -/
 theorem mconv_le_inv_two_pow_smul_cayleyMeasure {a b r : ℕ} {J : Matrix (Fin r) (Fin r) ℂ}
     (hJ : J.IsHermitian) (hJJ : J * J = 1) (e : Fin a ⊕ Fin b ≃ Fin r)
     [MeasurableSpace (unitaryGroupOf J)] [BorelSpace (unitaryGroupOf J)]

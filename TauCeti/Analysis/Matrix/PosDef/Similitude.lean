@@ -12,31 +12,41 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import TauCeti.Analysis.Matrix.LDL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Similitudes of positive definite forms
 
-Let `𝕜` be `ℝ` or `ℂ` and `A` a positive definite matrix over `𝕜`. A *similitude* of `A` with
-multiplier `c` is a matrix `Y` with `Yᴴ A Y = c A`.
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` and $`A` a positive definite matrix over
+$`\mathbb{k}`. A _similitude_ of $`A` with multiplier $`c` is a matrix $`Y` with $`Y^{H} A Y = c A`.
 
-* An isometry (`c = 1`) is conjugate to a unitary matrix: if `Pᴴ A P = 1`, then `P⁻¹ Y P` is
-  unitary.
-* Every eigenvalue `r` of a similitude has `r * star r = c`: evaluate the form on an eigenvector.
+* An isometry ($`c = 1`) is conjugate to a unitary matrix: if $`P^{H} A P = 1`, then $`P^{-1} Y P`
+  is unitary.
+* Every eigenvalue $`r` of a similitude has $`r \cdot \operatorname{star}(r) = c`: evaluate the form
+  on an eigenvector.
 
 ## Main results
 
-* `Matrix.PosDef.exists_conj_mem_unitaryGroup`: an isometry of a positive definite form is
+* {forward}`Matrix.PosDef.exists_conj_mem_unitaryGroup`: an isometry of a positive definite form is
   conjugate to a unitary matrix.
-* `Matrix.PosDef.mul_star_eq_of_mem_roots`: the eigenvalues `r` of a similitude of a positive
-  definite form with multiplier `c` have `r * star r = c`.
+* {forward}`Matrix.PosDef.mul_star_eq_of_mem_roots`: the eigenvalues $`r` of a similitude of a
+  positive definite form with multiplier $`c` have $`r \cdot \operatorname{star}(r) = c`.
 
 ## References
 
-* https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, file
-  `src/Lib/Shimura/HeckeTower/HeckeData.lean` (the proofs of
-  `New.Variety.IsSignedFrameFor.similitude_and_root_norm` and
-  `New.Variety.IsSignedFrameFor.eq_one_of_congr_large_norm`); Apache 2.0, descended from
-  https://github.com/lsernau/grh-lean.
+* https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], file
+  [src/Lib/Shimura/HeckeTower/HeckeData.lean][HeckeData] (the proofs of
+  [New.Variety.IsSignedFrameFor.similitude\_and\_root\_norm][HeckeData-717] and
+  [New.Variety.IsSignedFrameFor.eq\_one\_of\_congr\_large\_norm][HeckeData-837]); Apache 2.0,
+  descended from https://github.com/lsernau/grh-lean.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[HeckeData]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean
+[HeckeData-717]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L717
+[HeckeData-837]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/HeckeTower/HeckeData.lean#L837
 -/
 
 public section
@@ -49,8 +59,9 @@ namespace PosDef
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜] {A Y : Matrix n n 𝕜}
 
-/-- **An isometry of a positive definite form is conjugate to a unitary matrix**: if `A` is
-positive definite and `Yᴴ A Y = A`, then `u⁻¹ Y u` is unitary for some `u ∈ GL_n(𝕜)`. -/
+/-- *An isometry of a positive definite form is conjugate to a unitary matrix*: if {lean}`A` is
+positive definite and {lean}`Yᴴ * A * Y = A`, then $`u^{-1} Y u` is unitary for some
+$`u \in \operatorname{GL}_n(\mathbb{k})`. -/
 theorem exists_conj_mem_unitaryGroup (hA : A.PosDef) (hY : Yᴴ * A * Y = A) :
     ∃ u : GL n 𝕜, (↑u⁻¹ : Matrix n n 𝕜) * Y * (u : Matrix n n 𝕜) ∈ unitaryGroup n 𝕜 := by
   obtain ⟨P, hP⟩ := hA.exists_conjTranspose_mul_mul_eq_one
@@ -67,9 +78,9 @@ theorem exists_conj_mem_unitaryGroup (hA : A.PosDef) (hY : Yᴴ * A * Y = A) :
     _ = Pᴴ * (Yᴴ * A * Y) * P := by rw [hP', Matrix.mul_one]; simp only [Matrix.mul_assoc]
     _ = 1 := by rw [hY, hP]
 
-/-- **Eigenvalues of a similitude of a positive definite form**: if `A` is positive definite and
-`Yᴴ A Y = c A` for a scalar `c`, then every root `r` of the characteristic polynomial of `Y` has
-`r * star r = c`. -/
+/-- *Eigenvalues of a similitude of a positive definite form*: if {lean}`A` is positive definite and
+$`Y^{H} A Y = c A` for a scalar {lean}`c`, then every root {lean}`r` of the characteristic
+polynomial of {lean}`Y` has {lean}`r * star r = c`. -/
 theorem mul_star_eq_of_mem_roots (hA : A.PosDef) {c : 𝕜} (hY : Yᴴ * A * Y = c • A) {r : 𝕜}
     (hr : r ∈ Y.charpoly.roots) : r * star r = c := by
   -- evaluate the form on an eigenvector `u` for `r`

@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.Matrix.SpectralMeasure.SingularValues
 public import TauCeti.Analysis.Matrix.SampleSecondMoment
 
+set_option doc.verso true
+
 /-!
 # Perturbing sample covariance spectral measures
 
-The square-root image of the spectral measure of `X Xᴴ / n` is the singular-value measure of
-`Xᴴ / √n`, normalized by the number of rows of `X`. The singular-value Hoffman–Wielandt
-inequality therefore bounds the squared change in a `K`-Lipschitz square-root spectral
-statistic by `K ^ 2` times the mean squared entrywise change in `X`.
+The square-root image of the spectral measure of $`X X^{\mathsf{H}} / n` is the singular-value
+measure of $`X^{\mathsf{H}} / \sqrt{n}`, normalized by the number of rows of $`X`. The
+singular-value Hoffman–Wielandt inequality therefore bounds the squared change in a $`K`-Lipschitz
+square-root spectral statistic by $`K^2` times the mean squared entrywise change in $`X`.
 
 This estimate permits bounded approximation of data with only a finite second moment: no
 fourth moments of the data entries are needed. The row normalization retains zero
@@ -23,7 +25,7 @@ the row index must be nonempty to define the spectral probability measure.
 
 ## References
 
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   second edition, Springer, 2010, Appendix A, the singular-value perturbation inequality.
 -/
 
@@ -40,8 +42,9 @@ variable {m n 𝕜 E : Type*} [Fintype m] [Fintype n] [DecidableEq n] [RCLike �
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [DecidableEq n] in
-/-- Square roots of the covariance eigenvalues have the singular-value law of `Xᴴ / √n`.
-The empirical probability normalization is the number of rows, including zero eigenvalues. -/
+/-- Square roots of the covariance eigenvalues have the singular-value law of
+$`X^{\mathsf{H}} / \sqrt{n}`. The empirical probability normalization is the number of rows,
+including zero eigenvalues. -/
 theorem map_spectralMeasure_sampleCovariance_sqrt [DecidableEq m] [Nonempty m]
     (X : Matrix m n 𝕜) :
     ((sampleCovariance X).spectralMeasure (isHermitian_sampleCovariance X)).map Real.sqrt =
@@ -83,8 +86,9 @@ theorem sq_norm_integral_comp_sqrt_spectralMeasure_sampleCovariance_sub_le
   convert h using 1; ring
 
 omit [DecidableEq n] in
-/-- A `K`-Lipschitz square-root covariance statistic changes by at most
-`K * ‖X - Y‖ / √(card m * card n)`, with the Frobenius norm. Empty samples are included. -/
+/-- A {lean}`K`-Lipschitz square-root covariance statistic changes by at most
+$`K \cdot \|X - Y\| / \sqrt{\operatorname{card} m \cdot \operatorname{card} n}`, with the Frobenius
+norm. Empty samples are included. -/
 theorem norm_integral_comp_sqrt_spectralMeasure_sampleCovariance_sub_le
     [DecidableEq m] [Nonempty m]
     (X Y : Matrix m n 𝕜) {K : ℝ≥0} {f : ℝ → E} (hf : LipschitzWith K f) :

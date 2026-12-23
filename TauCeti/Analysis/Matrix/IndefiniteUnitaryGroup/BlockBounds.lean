@@ -11,6 +11,8 @@ import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.LinearAlgebra.Matrix.Gram.RCLike
 import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Blocks
 
+set_option doc.verso true
+
 /-!
 # Determinant and entry bounds for the indefinite unitary group
 
@@ -70,8 +72,8 @@ theorem one_le_normSq_det_toBlocks₂₂ (g : indefiniteUnitaryGroup p q ℂ) :
   (le_add_of_nonneg_right (sq_nonneg _)).trans
     (one_add_norm_toBlocks₁₂_sq_le_normSq_det_toBlocks₂₂ g)
 
-/-- Every squared entry norm is at most `(card p + card q + 1)` times the squared modulus of the
-lower-right block determinant. -/
+/-- Every squared entry norm is at most $`(\operatorname{card} p + \operatorname{card} q + 1)` times
+the squared modulus of the lower-right block determinant. -/
 theorem norm_apply_sq_le_mul_normSq_det_toBlocks₂₂ (g : indefiniteUnitaryGroup p q ℂ)
     (i j : p ⊕ q) :
     ‖(g.val : Matrix (p ⊕ q) (p ⊕ q) ℂ) i j‖ ^ 2 ≤ (Fintype.card p + Fintype.card q + 1 : ℝ) *

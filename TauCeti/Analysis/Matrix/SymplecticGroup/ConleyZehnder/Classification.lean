@@ -15,77 +15,88 @@ import TauCeti.LinearAlgebra.Eigenspace.Det
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RankOne
 import TauCeti.Topology.Circle.MonotoneArc
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index classifies nondegenerate symplectic paths in dimension two
 
-The Conley–Zehnder index of a path of symplectic matrices from the identity to a matrix without
-the eigenvalue `1` is invariant under homotopies through such paths
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_not_hasEigenvalue_one`). This file
-proves the converse for `2 × 2` matrices: two such paths with the same index are homotopic through
-such paths (`TauCeti.GLSymplectic.exists_homotopy_of_conleyZehnderIndex_eq`), so the index is a
-complete invariant of their homotopy classes
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_iff_exists_homotopy`). Here `Sp(2, ℝ)` is
-`TauCeti.GLSymplectic ι ℝ` for a one-element index type `ι`, such as `Fin 1`.
+The Conley–Zehnder index of a path of symplectic matrices from the identity to a matrix without the
+eigenvalue $`1` is invariant under homotopies through such paths
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_not_hasEigenvalue_one`). This file
+proves the converse for $`2 \times 2` matrices: two such paths with the same index are homotopic
+through such paths ({forward}`TauCeti.GLSymplectic.exists_homotopy_of_conleyZehnderIndex_eq`), so
+the index is a complete invariant of their homotopy classes
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_iff_exists_homotopy`). Here
+$`\operatorname{Sp}(2, \mathbb{R})` is the group {name}`TauCeti.GLSymplectic` over $`\mathbb{R}`
+for a one-element index type $`\iota`, such as {lean}`Fin 1`.
 
-In Taubes's count of pseudoholomorphic tori in `S¹ × Y_φ`, the four-twist label of an orbit torus
-is read from the determinant signs of its twisted normal operators, and these are compared with the
-signs `sgn det (1 ∓ P)` of the return map `P` by deforming the normal loop of the torus to a model
-loop through loops along which those signs do not vanish. The fundamental solution of a loop is a
-path in `Sp(2, ℝ)` from the identity to its return map. By this classification, the fundamental
-solutions of two loops whose return maps have no eigenvalue `1` can be deformed into each other
-through paths from the identity to matrices without the eigenvalue `1` exactly when their
-Conley–Zehnder indices agree.
+In Taubes's count of pseudoholomorphic tori in $`S^1 \times Y_{\varphi}`, the four-twist label of an
+orbit torus is read from the determinant signs of its twisted normal operators, and these are
+compared with the signs $`\operatorname{sgn} \det (1 \mp P)` of the return map $`P` by deforming the
+normal loop of the torus to a model loop through loops along which those signs do not vanish. The
+fundamental solution of a loop is a path in $`\operatorname{Sp}(2, \mathbb{R})` from the identity to
+its return map. By this classification, the fundamental solutions of two loops whose return maps
+have no eigenvalue $`1` can be deformed into each other through paths from the identity to matrices
+without the eigenvalue $`1` exactly when their Conley–Zehnder indices agree.
 
 The proof has three steps.
 
-* **Loops.** In the polar coordinates `Sp(2, ℝ) ≃ₜ D × S¹`
-  (`TauCeti.GLSymplectic.polarDiscHomeomorph`) the disc is contractible and the circle coordinate is
-  the map `ρ` whose degree along a loop is its Maslov index. So loops with the same Maslov index are
-  homotopic (`TauCeti.GLSymplectic.homotopic_of_maslovIndex_eq`). Since a loop has
-  Conley–Zehnder index `-2 μ`, paths with the same endpoints and the same index are homotopic
-  relative to their endpoints (`TauCeti.GLSymplectic.homotopic_of_conleyZehnderIndex_eq`).
-* **The endpoints.** Writing `A = √(A Aᵀ) realify (z)`, the positive factor is symmetric of
-  determinant one, so its trace `T` is at least `2`, with equality only at the identity, and
-  `trace A = T Re z` (`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`). Since
-  `det (1 - A) = 2 - trace A` (`TauCeti.GLSymplectic.det_one_sub_eq_two_sub_trace`), the matrices
-  with `det (1 - A) > 0` are
-  joined to `-1` by turning `z` to `-1` and contracting the positive factor
-  (`TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_pos`), and those with
-  `det (1 - A) < 0` are joined to each other by turning `z` to `1` and moving the positive factor
-  in a punctured disc (`TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_neg`).
-* **Paths.** Paths `γ₀`, `γ₁` with the same index end in the same one of these two sets, because
-  the sign of `det (1 - B)` is `(-1)^(1 - k)`, determined by the parity of the index `k`
-  (`TauCeti.GLSymplectic.sign_det_one_sub_eq_negOnePow`). Sliding the endpoint of `γ₀` to that of
-  `γ₁` inside this set (`Path.exists_homotopy_trans`) does not change the index, by the homotopy
-  axiom, and then the two paths are homotopic relative to their endpoints.
+* *Loops.* In the polar coordinates, a homeomorphism
+  $`\operatorname{Sp}(2, \mathbb{R}) \to D \times S^1`
+  ({name}`TauCeti.GLSymplectic.polarDiscHomeomorph`), the disc is contractible and the circle
+  coordinate is the map $`\rho` whose degree along a loop is its Maslov index. So loops with the
+  same Maslov index are homotopic ({forward}`TauCeti.GLSymplectic.homotopic_of_maslovIndex_eq`).
+  Since a loop has Conley–Zehnder index $`-2 \mu`, paths with the same endpoints and the same index
+  are homotopic relative to their endpoints
+  ({forward}`TauCeti.GLSymplectic.homotopic_of_conleyZehnderIndex_eq`).
+* *The endpoints.* Writing $`A = \sqrt{A A^{T}} \operatorname{realify}(z)`, the positive factor is
+  symmetric of determinant one, so its trace $`T` is at least $`2`, with equality only at the
+  identity, and {tactic}`trace A = T Re z`
+  ({name}`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`). Since
+  $`\det(1 - A) = 2 - \operatorname{trace}(A)`
+  ({name}`TauCeti.GLSymplectic.det_one_sub_eq_two_sub_trace`), the matrices with $`\det (1 - A) > 0`
+  are joined to $`-1` by turning $`z` to $`-1` and contracting the positive factor
+  ({forward}`TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_pos`), and those with
+  $`\det (1 - A) < 0` are joined to each other by turning $`z` to $`1` and moving the positive
+  factor in a punctured disc
+  ({forward}`TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_neg`).
+* *Paths.* Paths $`\gamma_0`, $`\gamma_1` with the same index end in the same one of these two sets,
+  because the sign of $`\det (1 - B)` is $`(-1)^{1 - k}`, determined by the parity of the index $`k`
+  ({name}`TauCeti.GLSymplectic.sign_det_one_sub_eq_negOnePow`). Sliding the endpoint of $`\gamma_0`
+  to that of $`\gamma_1` inside this set ({name}`Path.exists_homotopy_trans`) does not change the
+  index, by the homotopy axiom, and then the two paths are homotopic relative to their endpoints.
 
-The same classification holds in `Sp(2n, ℝ)`, through the two components of the nondegenerate
-matrices and `π₁(Sp(2n, ℝ)) = ℤ`; only the rank-two case, the normal bundle of a curve in a
-four-manifold, is treated here, where the polar coordinates make both inputs explicit.
+The same classification holds in $`\operatorname{Sp}(2n, \mathbb{R})`, through the two components of
+the nondegenerate matrices and $`\pi_1(\operatorname{Sp}(2n, \mathbb{R})) = \mathbb{Z}`; only the
+rank-two case, the normal bundle of a curve in a four-manifold, is treated here, where the polar
+coordinates make both inputs explicit.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.maslovIndex_eq_iff_homotopic`: loops in `Sp(2, ℝ)` are homotopic exactly
-  when they have the same Maslov index.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_iff_homotopic`: paths in `Sp(2, ℝ)` with the same
-  endpoints are homotopic relative to them exactly when they have the same Conley–Zehnder index.
-* `TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_pos`,
-  `TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_neg`: the two sets of matrices of
-  `Sp(2, ℝ)` with `det (1 - A) > 0` and with `det (1 - A) < 0` are path connected.
-* `TauCeti.GLSymplectic.exists_homotopy_of_conleyZehnderIndex_eq`,
-  `TauCeti.GLSymplectic.conleyZehnderIndex_eq_iff_exists_homotopy`: the Conley–Zehnder index
-  classifies paths from the identity to matrices without the eigenvalue `1` up to homotopy through
-  such paths.
+* {forward}`TauCeti.GLSymplectic.maslovIndex_eq_iff_homotopic`: loops in
+  $`\operatorname{Sp}(2, \mathbb{R})` are homotopic exactly when they have the same Maslov index.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_iff_homotopic`: paths in
+  $`\operatorname{Sp}(2, \mathbb{R})` with the same endpoints are homotopic relative to them exactly
+  when they have the same Conley–Zehnder index.
+* {forward}`TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_pos`,
+  {forward}`TauCeti.GLSymplectic.isPathConnected_setOf_det_one_sub_neg`: the two sets of matrices of
+  $`\operatorname{Sp}(2, \mathbb{R})` with $`\det (1 - A) > 0` and with $`\det (1 - A) < 0` are path
+  connected.
+* {forward}`TauCeti.GLSymplectic.exists_homotopy_of_conleyZehnderIndex_eq`,
+  {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_iff_exists_homotopy`: the Conley–Zehnder
+  index classifies paths from the identity to matrices without the eigenvalue $`1` up to homotopy
+  through such paths.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999 (the Conley–Zehnder index of nondegenerate symplectic paths).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford University
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999 (the Conley–Zehnder index of nondegenerate symplectic paths).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford University
   Press, 2017, Section 2.2.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. **314** (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. *314* (1999),
   127–158, Lemma 3.2.
 -/
 
@@ -100,8 +111,8 @@ variable {ι : Type*} [DecidableEq ι] [Fintype ι] [Unique ι]
 
 /-! ### Loops -/
 
-/-- **Loops in `Sp(2, ℝ)` with the same Maslov index are homotopic** relative to their base
-point. -/
+/-- *Loops in $`\operatorname{Sp}(2, \mathbb{R})` with the same Maslov index are homotopic* relative
+to their base point. -/
 theorem homotopic_of_maslovIndex_eq {A : GLSymplectic ι ℝ} {γ₀ γ₁ : Path A A}
     (h : maslovIndex γ₀ = maslovIndex γ₁) : γ₀.Homotopic γ₁ := by
   -- In the polar coordinates `Sp(2, ℝ) ≃ₜ D × S¹` the disc factor is contractible, and the circle
@@ -137,14 +148,14 @@ theorem homotopic_of_maslovIndex_eq {A : GLSymplectic ι ℝ} {γ₀ γ₁ : Pat
   obtain ⟨F⟩ := hp
   exact ⟨(F.compContinuousMap Φ.symm.toContinuousMap).cast (by ext t; simp) (by ext t; simp)⟩
 
-/-- **The Maslov index classifies loops in `Sp(2, ℝ)`**: two loops at the same base point are
-homotopic relative to it exactly when they have the same Maslov index. -/
+/-- *The Maslov index classifies loops in $`\operatorname{Sp}(2, \mathbb{R})`*: two loops at the
+same base point are homotopic relative to it exactly when they have the same Maslov index. -/
 theorem maslovIndex_eq_iff_homotopic {A : GLSymplectic ι ℝ} {γ₀ γ₁ : Path A A} :
     maslovIndex γ₀ = maslovIndex γ₁ ↔ γ₀.Homotopic γ₁ :=
   ⟨homotopic_of_maslovIndex_eq, maslovIndex_eq_of_homotopic⟩
 
-/-- **Paths in `Sp(2, ℝ)` with the same endpoints and the same Conley–Zehnder index are homotopic**
-relative to their endpoints. -/
+/-- *Paths in $`\operatorname{Sp}(2, \mathbb{R})` with the same endpoints and the same
+Conley–Zehnder index are homotopic* relative to their endpoints. -/
 theorem homotopic_of_conleyZehnderIndex_eq {A B : GLSymplectic ι ℝ} {γ₀ γ₁ : Path A B}
     (h : conleyZehnderIndex γ₀ = conleyZehnderIndex γ₁) : γ₀.Homotopic γ₁ := by
   -- The loop `γ₀ γ₁⁻¹` has index `0 = -2 μ`, hence Maslov index `0`.
@@ -161,17 +172,18 @@ theorem homotopic_of_conleyZehnderIndex_eq {A B : GLSymplectic ι ℝ} {γ₀ γ
     ← Path.Homotopic.Quotient.symm_trans (Path.Homotopic.Quotient.mk γ₁),
     ← Path.Homotopic.Quotient.trans_assoc, hl, Path.Homotopic.Quotient.refl_trans]
 
-/-- **The Conley–Zehnder index classifies paths in `Sp(2, ℝ)` with fixed endpoints**: two paths with
-the same endpoints are homotopic relative to them exactly when they have the same index. -/
+/-- *The Conley–Zehnder index classifies paths in $`\operatorname{Sp}(2, \mathbb{R})` with fixed
+endpoints*: two paths with the same endpoints are homotopic relative to them exactly when they have
+the same index. -/
 theorem conleyZehnderIndex_eq_iff_homotopic {A B : GLSymplectic ι ℝ} {γ₀ γ₁ : Path A B} :
     conleyZehnderIndex γ₀ = conleyZehnderIndex γ₁ ↔ γ₀.Homotopic γ₁ :=
   ⟨homotopic_of_conleyZehnderIndex_eq, conleyZehnderIndex_eq_of_homotopic⟩
 
 /-! ### The two components of the nondegenerate matrices -/
 
-/-- **The matrices `A ∈ Sp(2, ℝ)` with `det (1 - A) > 0` form a path-connected set**: the matrices
-with `trace A < 2`, that is, the elliptic, the negative parabolic (including `-1`) and the negative
-hyperbolic matrices. -/
+/-- *The matrices $`A \in \operatorname{Sp}(2, \mathbb{R})` with $`\det (1 - A) > 0` form a
+path-connected set*: the matrices with {tactic}`trace A < 2`, that is, the elliptic, the negative
+parabolic (including $`-1`) and the negative hyperbolic matrices. -/
 theorem isPathConnected_setOf_det_one_sub_pos :
     IsPathConnected {A : GLSymplectic ι ℝ |
       0 < (1 - ((A : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)).det} := by
@@ -212,8 +224,9 @@ theorem isPathConnected_setOf_det_one_sub_pos :
     exact mul_le_mul_of_nonneg_right (by rwa [Set.mem_ofPred_eq] at hw)
       (by linarith [two_le_polarTrace (ι := ι) v])
 
-/-- **The matrices `A ∈ Sp(2, ℝ)` with `det (1 - A) < 0` form a path-connected set**: the matrices
-with `trace A > 2`, that is, the positive hyperbolic matrices. -/
+/-- *The matrices $`A \in \operatorname{Sp}(2, \mathbb{R})` with $`\det (1 - A) < 0` form a
+path-connected set*: the matrices with {tactic}`trace A > 2`, that is, the positive hyperbolic
+matrices. -/
 theorem isPathConnected_setOf_det_one_sub_neg :
     IsPathConnected {A : GLSymplectic ι ℝ |
       (1 - ((A : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)).det < 0} := by
@@ -267,9 +280,9 @@ theorem isPathConnected_setOf_det_one_sub_neg :
 
 /-! ### The classification of nondegenerate paths -/
 
-/-- Two paths from the identity to matrices `B₀`, `B₁` without the eigenvalue `1` and with the same
-Conley–Zehnder index end in the same component of `det (1 - B) ≠ 0`, so they are joined by a path
-in it. -/
+/-- Two paths from the identity to matrices {lean}`B₀`, {lean}`B₁` without the eigenvalue $`1` and
+with the same Conley–Zehnder index end in the same component of $`\det (1 - B) \ne 0`, so they are
+joined by a path in it. -/
 private theorem exists_path_forall_det_one_sub_ne_zero {B₀ B₁ : GLSymplectic ι ℝ}
     (γ₀ : Path 1 B₀) (γ₁ : Path 1 B₁)
     (hB₀ : (1 - ((B₀ : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)).det ≠ 0)
@@ -294,10 +307,10 @@ private theorem exists_path_forall_det_one_sub_ne_zero {B₀ B₁ : GLSymplectic
     obtain ⟨δ, hδ⟩ := isPathConnected_setOf_det_one_sub_pos.joinedIn B₀ h₀ B₁ h₁
     exact ⟨δ, fun t ↦ (hδ t).ne'⟩
 
-/-- **Nondegenerate paths with the same index are homotopic.** Let `γ₀` and `γ₁` be paths of
-symplectic `2 × 2` matrices from the identity to matrices `B₀` and `B₁` without the eigenvalue `1`,
-with the same Conley–Zehnder index. Then there is a homotopy `F` from `γ₀` to `γ₁` through paths
-from the identity to matrices without the eigenvalue `1`. -/
+/-- *Nondegenerate paths with the same index are homotopic.* Let {lean}`γ₀` and {lean}`γ₁` be paths
+of symplectic $`2 \times 2` matrices from the identity to matrices {lean}`B₀` and {lean}`B₁` without
+the eigenvalue $`1`, with the same Conley–Zehnder index. Then there is a homotopy $`F` from
+{lean}`γ₀` to {lean}`γ₁` through paths from the identity to matrices without the eigenvalue $`1`. -/
 theorem exists_homotopy_of_conleyZehnderIndex_eq {B₀ B₁ : GLSymplectic ι ℝ}
     (γ₀ : Path 1 B₀) (γ₁ : Path 1 B₁)
     (hB₀ : (1 - ((B₀ : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)).det ≠ 0)
@@ -330,11 +343,12 @@ theorem exists_homotopy_of_conleyZehnderIndex_eq {B₀ B₁ : GLSymplectic ι �
     · exact (hGs₁ _).symm ▸ hδ _
     · exact (H.target _).symm ▸ hB₁
 
-/-- **The Conley–Zehnder index classifies nondegenerate paths in `Sp(2, ℝ)`.** Two paths of
-symplectic `2 × 2` matrices from the identity to matrices `B₀` and `B₁` without the eigenvalue `1`
-have the same Conley–Zehnder index exactly when they are homotopic through paths from the identity
-to matrices without the eigenvalue `1`. The reverse implication is the homotopy axiom
-`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_not_hasEigenvalue_one`. -/
+/-- *The Conley–Zehnder index classifies nondegenerate paths in
+$`\operatorname{Sp}(2, \mathbb{R})`.* Two paths of symplectic $`2 \times 2` matrices from the
+identity to matrices {lean}`B₀` and {lean}`B₁` without the eigenvalue $`1` have the same
+Conley–Zehnder index exactly when they are homotopic through paths from the identity to matrices
+without the eigenvalue $`1`. The reverse implication is the homotopy axiom
+{name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_not_hasEigenvalue_one`. -/
 theorem conleyZehnderIndex_eq_iff_exists_homotopy {B₀ B₁ : GLSymplectic ι ℝ}
     (γ₀ : Path 1 B₀) (γ₁ : Path 1 B₁)
     (hB₀ : (1 - ((B₀ : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)).det ≠ 0)

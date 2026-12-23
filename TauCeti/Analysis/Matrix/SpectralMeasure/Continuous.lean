@@ -10,6 +10,8 @@ public import TauCeti.Topology.Instances.Matrix
 public import TauCeti.Analysis.Polynomial.SymmetricPower
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Borel
 
+set_option doc.verso true
+
 /-!
 # Continuity of the complex eigenvalue measure
 
@@ -18,10 +20,10 @@ the matrix, for the weak topology on probability measures. In particular it is m
 the entrywise measurable structure on matrices. This allows a random non-Hermitian matrix to
 be treated as a random probability measure, even when its eigenvalues collide.
 
-The construction follows `Sym.coeffHomeomorph`: the lower coefficients of a monic
-polynomial determine its root multiset continuously as a point of the symmetric power.
-The empirical-measure map descends continuously from ordered tuples to that symmetric power,
-using `TauCeti.Probability.continuous_empiricalMeasureOfFintype`. Thus no continuous ordering of
+The construction follows {name}`Sym.coeffHomeomorph`: the lower coefficients of a monic polynomial
+determine its root multiset continuously as a point of the symmetric power. The empirical-measure
+map descends continuously from ordered tuples to that symmetric power, using
+{name}`TauCeti.Probability.continuous_empiricalMeasureOfFintype`. Thus no continuous ordering of
 complex roots is required, and algebraic multiplicities are preserved throughout.
 -/
 

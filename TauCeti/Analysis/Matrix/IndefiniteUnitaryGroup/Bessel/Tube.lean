@@ -8,42 +8,55 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.HomogeneousBallVolume
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Unipotent.Haar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tubes along the group `U⁰` of the real group `G₁`
+# Tubes along the group $`U^0` of the real group $`G_1`
 
-Let `G₁` be the unitary group of the split form of `diag(1_κ, -1)` over `ℂ`, with basis of size
-`r = Fintype.card (BesselIndex ϱ κ)`, let `U⁰ = TauCeti.besselU0 ϱ (middleGram 1)` be its subgroup
-of elements that are block unitriangular for the levels and fix the frame, with the Haar measure
-`μ⁰ = TauCeti.besselU0Volume ϱ κ 1`, and let `B(ρ) = TauCeti.homogeneousBall ϱ κ 1 ρ` be the
-homogeneous balls of `U⁰`. Norms are `ℓ²` operator norms of matrices.
+Let $`G_1` be the unitary group of the split form of $`\operatorname{diag}(1_{\kappa}, -1)` over
+$`\mathbb{C}`, with basis of size $`r` =
+{forward_lean (ns := TauCeti)}`Fintype.card (BesselIndex ϱ κ)`, let $`U^0` =
+{forward_lean (ns := TauCeti)}`besselU0 ϱ (middleGram (κ := κ) 1)` be its subgroup of elements that
+are block unitriangular for the levels and fix the frame, with the Haar measure $`\mu^0` =
+{forward_lean (ns := TauCeti)}`besselU0Volume ϱ κ 1`, and let $`B(\rho)` =
+{forward_lean (ns := TauCeti)}`homogeneousBall ϱ κ 1 ρ` be the homogeneous balls of $`U^0`. Norms
+are $`\mathcal{l}^2` operator norms of matrices.
 
-For `T ≥ 2r` this file builds a **tube** of size `T` (`TauCeti.IsBesselTube`): a compact
-`B ⊆ G₁` and a measurable `Ω ⊆ U⁰` with `0 < μ⁰(Ω) < ∞`, `‖y‖ ≤ T ^ 10` on `B`, `uy ∈ B` for
-`u ∈ Ω` and `‖y‖ ≤ T`, and `μ⁰{u : uy ∈ B} ≤ 3 μ⁰(Ω)` for every `y ∈ G₁`.
+For $`T \ge 2r` this file builds a *tube* of size $`T` ({forward}`TauCeti.IsBesselTube`): a compact
+$`B \subseteq G_1` and a measurable $`\Omega \subseteq U^0` with $`0 < \mu^0(\Omega) < \infty`,
+$`\|y\| \le T^{10}` on $`B`, $`uy \in B` for $`u \in \Omega` and $`\|y\| \le T`, and
+$`\mu^0\{u : uy \in B\} \le 3\,\mu^0(\Omega)` for every $`y \in G_1`.
 
-The base is `Ω = B(ρ)` for `ρ = r² T²`, and `B = B(ρ) · {‖y‖ ≤ T}`. If `uy = sz` and `vy = s'z'`
-with `s, s' ∈ B(ρ)` and `‖z‖, ‖z'‖ ≤ T`, then `v (s⁻¹u)⁻¹ = s' (z' z⁻¹)`, where `z' z⁻¹ ∈ U⁰` has
-norm at most `T²` and so lies in `B(T²)`. Hence a right translate of the slice `{u : uy ∈ B}` lies
-in `B(ρ + T²)`, and right invariance and `TauCeti.besselU0Volume_homogeneousBall_add_le` give
-`μ⁰{u : uy ∈ B} ≤ μ⁰(B(ρ + T²)) ≤ 3 μ⁰(Ω)`.
+The base is $`\Omega = B(\rho)` for $`\rho = r^2 T^2`, and $`B = B(\rho) \cdot \{\|y\| \le T\}`. If
+$`uy = sz` and $`vy = s'z'` with $`s, s' \in B(\rho)` and $`\|z\|, \|z'\| \le T`, then
+$`v (s^{-1}u)^{-1} = s' (z' z^{-1})`, where $`z' z^{-1} \in U^0` has norm at most $`T^2` and so lies
+in $`B(T^2)`. Hence a right translate of the slice $`\{u : uy \in B\}` lies in $`B(\rho + T^2)`, and
+right invariance and {name}`TauCeti.besselU0Volume_homogeneousBall_add_le` give
+$`\mu^0\{u : uy \in B\} \le \mu^0(B(\rho + T^2)) \le 3\,\mu^0(\Omega)`.
 
 ## Main results
 
-* `TauCeti.besselU0Volume_setOf_mul_mem_le`: `μ⁰{u : uy ∈ B(ρ) · {‖g‖ ≤ T}} ≤ μ⁰(B(ρ + T²))`.
-* `TauCeti.exists_isBesselTube`: tubes of size `T` exist for `T ≥ 2r`.
+* {forward}`TauCeti.besselU0Volume_setOf_mul_mem_le`:
+  $`\mu^0\{u : uy \in B(\rho) \cdot \{\|g\| \le T\}\} \le \mu^0(B(\rho + T^2))`.
+* {forward}`TauCeti.exists_isBesselTube`: tubes of size $`T` exist for $`T \ge 2r`.
 
 ## References
 
 * The statements and proofs are adapted from the Lean project grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean`, declarations
-  `New.RealPlace.mem_homogeneousBall_of_mul_mem_smul`, `New.RealPlace.IsTube` and
-  `New.RealPlace.exists_tube`. There the norm bound on `B(ρ)` is `(1 + ρ)²` and tubes are built
-  for `T ≥ 8r`; here `TauCeti.norm_le_of_mem_homogeneousBall` gives `r (1 + ρ)²`, which is enough
-  for `T ^ 10` when `T ≥ 2r`.
-* H. Xue, *Bessel models for real unitary groups: the tempered case*, Duke Math. J. 172 (2023).
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [grh/src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean][UnipotentHaarMeasure],
+  declarations the source's lemma on membership in homogeneous balls of products, the source's tube
+  structure and the source's tube existence theorem. There the norm bound on $`B(\rho)` is
+  $`(1 + \rho)^2` and tubes are built for $`T \ge 8r`; here
+  {name}`TauCeti.norm_le_of_mem_homogeneousBall` gives $`r (1 + \rho)^2`, which is enough for
+  $`T^{10}` when $`T \ge 2r`.
+* H. Xue, _Bessel models for real unitary groups: the tempered case_, Duke Math. J. 172 (2023).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[UnipotentHaarMeasure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean
 -/
 
 public section
@@ -63,10 +76,11 @@ local notation "⌜" g "⌝" =>
 variable [MeasurableSpace (besselU0 ϱ (middleGram (κ := κ) (1 : ℂ)))]
 
 variable (ϱ κ) in
-/-- `B ⊆ G₁` is a **tube of size `T`** along `U⁰` with base `Ω ⊆ U⁰`: `B` is compact, `Ω` is
-measurable of positive finite measure `μ⁰(Ω)`, the elements of `B` have operator norm at most
-`T ^ 10`, `B` contains `uy` for `u ∈ Ω` and `‖y‖ ≤ T`, and `μ⁰{u : uy ∈ B} ≤ 3 μ⁰(Ω)` for every
-`y ∈ G₁`. -/
+/-- $`B \subseteq G_1` is a *tube of size {lean}`T`* along $`U^0` with base $`\Omega \subseteq U^0`:
+{lean}`B` is compact, {lean}`Ω` is measurable of positive finite measure $`\mu^0(\Omega)`, the
+elements of {lean}`B` have operator norm at most $`T^{10}`, {lean}`B` contains $`uy` for
+$`u \in \Omega` and $`\|y\| \le T`, and $`\mu^0\{u : uy \in B\} \le 3\,\mu^0(\Omega)` for every
+$`y \in G_1`. -/
 structure IsBesselTube (T : ℝ) (B : Set G₁) (Ω : Set U⁰) : Prop where
   /-- The tube is compact. -/
   isCompact : IsCompact B
@@ -76,16 +90,16 @@ structure IsBesselTube (T : ℝ) (B : Set G₁) (Ω : Set U⁰) : Prop where
   measure_pos : 0 < besselU0Volume ϱ κ 1 Ω
   /-- The base has finite measure. -/
   measure_lt_top : besselU0Volume ϱ κ 1 Ω < ⊤
-  /-- The elements of the tube have norm at most `T ^ 10`. -/
+  /-- The elements of the tube have norm at most $`T^{10}`. -/
   norm_le : ∀ y ∈ B, ‖⌜y⌝‖ ≤ T ^ 10
-  /-- The tube contains `u * y` for `u` in the base and `‖y‖ ≤ T`. -/
+  /-- The tube contains $`u \cdot y` for {lean}`u` in the base and $`\|y\| \le T`. -/
   mul_mem : ∀ u ∈ Ω, ∀ y : G₁, ‖⌜y⌝‖ ≤ T → (u : G₁) * y ∈ B
-  /-- The `u ∈ U⁰` with `u * y ∈ B` have measure at most three times that of the base. -/
+  /-- The $`u \in U^0` with $`u \cdot y \in B` have measure at most three times that of the base. -/
   measure_slice_le : ∀ y : G₁,
     besselU0Volume ϱ κ 1 {u : U⁰ | (u : G₁) * y ∈ B} ≤ 3 * besselU0Volume ϱ κ 1 Ω
 
-/-- **Slices of `B(ρ) · {‖g‖ ≤ T}`.** For every `y ∈ G₁`, the `u ∈ U⁰` with `uy ∈ B(ρ) · {‖g‖ ≤ T}`
-have measure at most `μ⁰(B(ρ + T²))`. -/
+/-- *Slices of $`B(\rho) \cdot \{\|g\| \le T\}`.* For every $`y \in G_1`, the $`u \in U^0` with
+$`uy \in B(\rho) \cdot \{\|g\| \le T\}` have measure at most $`\mu^0(B(\rho + T^2))`. -/
 theorem besselU0Volume_setOf_mul_mem_le [BorelSpace U⁰] (ρ T : ℝ) (y : G₁) :
     besselU0Volume ϱ κ 1
         {u : U⁰ | (u : G₁) * y ∈ homogeneousBall ϱ κ 1 ρ * {g : G₁ | ‖⌜g⌝‖ ≤ T}} ≤
@@ -123,9 +137,10 @@ theorem besselU0Volume_setOf_mul_mem_le [BorelSpace U⁰] (ρ T : ℝ) (y : G₁
         (Subtype.val ⁻¹' homogeneousBall ϱ κ 1 (ρ + T ^ 2))) := measure_mono hsub
     _ = _ := measure_preimage_mul_right _ _ _
 
-/-- **Tubes exist.** For `T ≥ 2r`, where `r` is the size of the basis, there are a compact
-`B ⊆ G₁` and a measurable `Ω ⊆ U⁰` forming a tube of size `T` (`TauCeti.IsBesselTube`). One can take
-`Ω = B(r² T²)` and `B = Ω · {‖y‖ ≤ T}`. -/
+/-- *Tubes exist.* For $`T \ge 2r`, where $`r` is the size of the basis, there are a compact
+$`B \subseteq G_1` and a measurable $`\Omega \subseteq U^0` forming a tube of size {lean}`T`
+({name}`TauCeti.IsBesselTube`). One can take $`\Omega = B(r^2 T^2)` and
+$`B = \Omega \cdot \{\|y\| \le T\}`. -/
 theorem exists_isBesselTube [BorelSpace U⁰] {T : ℝ}
     (hT : 2 * (Fintype.card (BesselIndex ϱ κ) : ℝ) ≤ T) :
     ∃ (B : Set G₁) (Ω : Set U⁰), IsBesselTube ϱ κ T B Ω := by

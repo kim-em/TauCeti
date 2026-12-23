@@ -8,29 +8,33 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.CosetNorm
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.NormBall
 
+set_option doc.verso true
+
 /-!
 # Decay of orbital averages on matrix isometry groups
 
-A power-decaying kernel retains power decay after averaging over a subgroup `H`. The decay is
-measured by the infimum of operator norms over the right coset `H y`, relative to the norm of the
-base point `x`, and the normalization is the measure of a unit ball in the subgroup conjugated by
-`x`.
+A power-decaying kernel retains power decay after averaging over a subgroup $`H`. The decay is
+measured by the infimum of operator norms over the right coset $`H y`, relative to the norm of the
+base point $`x`, and the normalization is the measure of a unit ball in the subgroup conjugated by
+$`x`.
 
 ## Main results
 
-* `Subgroup.lintegral_le_mul_rightCosetOpNorm_rpow_neg`: the orbital integral of a kernel
-  decaying with exponent `a + A` is bounded by the clipped coset-norm ratio to the power `-a`
+* {forward}`Subgroup.lintegral_le_mul_rightCosetOpNorm_rpow_neg`: the orbital integral of a kernel
+  decaying with exponent $`a + A` is bounded by the clipped coset-norm ratio to the power $`-a`
   times the conjugated unit-ball volume.
 
 ## References
 
-* [ShortProof]: the orbital decay step in `New.exists_isDecayMajorant_besselAverage`, in
-  `grh/src/New/Spanning/Bessel/CutTailBound.lean` of [lsernau/grh-lean][short-proof]
+* ShortProof: the orbital decay step in
+  [New.exists_isDecayMajorant_besselAverage][CutTailBound-348], in the file
+  [CutTailBound.lean][short-proof] of lsernau/grh-lean
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
 * https://github.com/TauCetiProject/TauCeti/pull/50762 (sqrt-of-2): the statement and proof are
   adapted from it.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+[CutTailBound-348]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean#L348
 -/
 
 public section
@@ -43,10 +47,10 @@ namespace Subgroup
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
   {J : Matrix n n 𝕜} (H : Subgroup (Matrix.unitaryGroupOf J))
 
-/-- The absolute orbital average of a kernel decaying with exponent `a + A` decays with
-exponent `a` in the right coset norm plus one, relative to the norm of the base point `x`
-plus one. The ratio is clipped below at `1`. The remaining exponent `A` is spent on the
-orbital integral. No measurability of `f` is needed for this lower-integral bound. -/
+/-- The absolute orbital average of a kernel decaying with exponent $`a + A` decays with exponent
+{lean}`a` in the right coset norm plus one, relative to the norm of the base point {lean}`x` plus
+one. The ratio is clipped below at $`1`. The remaining exponent {lean}`A` is spent on the orbital
+integral. No measurability of {lean}`f` is needed for this lower-integral bound. -/
 theorem lintegral_le_mul_rightCosetOpNorm_rpow_neg (hJ : J ∈ unitary (Matrix n n 𝕜))
     [MeasurableSpace H] [MeasurableMul H] (ν : Measure H) [ν.IsMulRightInvariant]
     (x y : Matrix.unitaryGroupOf J) {f : Matrix.unitaryGroupOf J → ℝ≥0∞}

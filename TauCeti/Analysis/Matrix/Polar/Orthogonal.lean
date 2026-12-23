@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Analysis.Matrix.Polar
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of an orthogonal matrix
 
-Over `𝕜 = ℝ` or `ℂ`, an invertible matrix factors uniquely as `A = P U` with `P = √(A Aᴴ)` positive
-definite and `U` unitary (`Matrix.GeneralLinearGroup.existsUnique_posDef_mul_unitary`). This file
-shows that both factors of a transpose-orthogonal matrix, `Aᵀ A = 1`, are again orthogonal.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, an invertible matrix factors uniquely as
+$`A = P U` with $`P = \sqrt{A A^H}` positive definite and $`U` unitary
+({name}`Matrix.GeneralLinearGroup.existsUnique_posDef_mul_unitary`). This file shows that both
+factors of a transpose-orthogonal matrix, $`A^T A = 1`, are again orthogonal.
 
-The proof uses only the uniqueness of the polar decomposition. Inverse transpose is an
-automorphism of `GL n 𝕜` fixing `A`, so `A = (P⁻¹)ᵀ (U⁻¹)ᵀ`. The matrix `(P⁻¹)ᵀ` is positive
-definite, being the transpose of the inverse of a positive definite matrix, and `(U⁻¹)ᵀ = (Uᴴ)ᵀ`
-is unitary. By uniqueness `U = (U⁻¹)ᵀ` and `P = (P⁻¹)ᵀ`, which say that `U` and `P` are orthogonal.
+The proof uses only the uniqueness of the polar decomposition. Inverse transpose is an automorphism
+of $`\operatorname{GL} n \mathbb{k}` fixing $`A`, so $`A = (P^{-1})^T (U^{-1})^T`. The matrix
+$`(P^{-1})^T` is positive definite, being the transpose of the inverse of a positive definite
+matrix, and $`(U^{-1})^T = (U^H)^T` is unitary. By uniqueness $`U = (U^{-1})^T` and
+$`P = (P^{-1})^T`, which say that $`U` and $`P` are orthogonal.
 
-Over `ℂ` this is the statement that the polar decomposition of `O(n, ℂ)` takes place inside
-`O(n, ℂ)`: its unitary factor lies in `O(n, ℂ) ∩ U(n)`, which is the real orthogonal group `O(n)`,
-and its positive factor in `O(n, ℂ)`. It is the input for the maximal compactness of `O(n)` in
-`O(n, ℂ)`. Over `ℝ` the unitary factor is orthogonal by definition, and the content is that the
-positive factor is orthogonal too.
+Over $`\mathbb{C}` this is the statement that the polar decomposition of $`O(n, \mathbb{C})` takes
+place inside $`O(n, \mathbb{C})`: its unitary factor lies in $`O(n, \mathbb{C}) \cap U(n)`, which is
+the real orthogonal group $`O(n)`, and its positive factor in $`O(n, \mathbb{C})`. It is the input
+for the maximal compactness of $`O(n)` in $`O(n, \mathbb{C})`. Over $`\mathbb{R}` the unitary factor
+is orthogonal by definition, and the content is that the positive factor is orthogonal too.
 
 ## Main results
 
-* `TauCeti.GLOrthogonal.toUnits_polarUnitary_mem`: the unitary factor of an orthogonal matrix is
-  orthogonal.
-* `TauCeti.GLOrthogonal.transpose_sqrt_mul_star_mul_self`: the positive factor `P` of an
-  orthogonal matrix satisfies `Pᵀ P = 1`.
-* `TauCeti.GLSpecialOrthogonal.toUnits_polarUnitary_mem`: the unitary factor of a special
+* {forward}`TauCeti.GLOrthogonal.toUnits_polarUnitary_mem`: the unitary factor of an orthogonal
+  matrix is orthogonal.
+* {forward}`TauCeti.GLOrthogonal.transpose_sqrt_mul_star_mul_self`: the positive factor $`P` of an
+  orthogonal matrix satisfies $`P^T P = 1`.
+* {forward}`TauCeti.GLSpecialOrthogonal.toUnits_polarUnitary_mem`: the unitary factor of a special
   orthogonal matrix is special orthogonal.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5.
 -/
 
@@ -54,8 +59,8 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
 namespace GLOrthogonal
 
-/-- **The unitary polar factor of an orthogonal matrix is orthogonal.** If `A = P U` is the polar
-decomposition of a matrix with `Aᵀ A = 1`, then `Uᵀ U = 1` as well. -/
+/-- *The unitary polar factor of an orthogonal matrix is orthogonal.* If $`A = P U` is the polar
+decomposition of a matrix with $`A^T A = 1`, then $`U^T U = 1` as well. -/
 theorem toUnits_polarUnitary_mem {A : GL n 𝕜} (hA : A ∈ GLOrthogonal n 𝕜) :
     Unitary.toUnits (Units.polarUnitary A) ∈ GLOrthogonal n 𝕜 := by
   set U := Units.polarUnitary A
@@ -78,8 +83,8 @@ theorem toUnits_polarUnitary_mem {A : GL n 𝕜} (hA : A ∈ GLOrthogonal n 𝕜
   rw [mem_iff_inverseTranspose_eq, Units.ext_iff, Unitary.val_toUnits_apply]
   exact congrArg Subtype.val hU.symm
 
-/-- **The positive polar factor of an orthogonal matrix is orthogonal.** If `A = P U` is the polar
-decomposition of a matrix with `Aᵀ A = 1`, then `Pᵀ P = 1`. -/
+/-- *The positive polar factor of an orthogonal matrix is orthogonal.* If $`A = P U` is the polar
+decomposition of a matrix with $`A^T A = 1`, then $`P^T P = 1`. -/
 theorem transpose_sqrt_mul_star_mul_self {A : GL n 𝕜} (hA : A ∈ GLOrthogonal n 𝕜) :
     (CFC.sqrt ((A : Matrix n n 𝕜) * star (A : Matrix n n 𝕜)))ᵀ *
       CFC.sqrt ((A : Matrix n n 𝕜) * star (A : Matrix n n 𝕜)) = 1 := by
@@ -90,7 +95,7 @@ end GLOrthogonal
 
 namespace GLSpecialOrthogonal
 
-/-- **The unitary polar factor of a special orthogonal matrix is special orthogonal.** -/
+/-- *The unitary polar factor of a special orthogonal matrix is special orthogonal.* -/
 theorem toUnits_polarUnitary_mem {A : GL n 𝕜} (hA : A ∈ GLSpecialOrthogonal n 𝕜) :
     Unitary.toUnits (Units.polarUnitary A) ∈ GLSpecialOrthogonal n 𝕜 := by
   rw [mem_iff] at hA ⊢

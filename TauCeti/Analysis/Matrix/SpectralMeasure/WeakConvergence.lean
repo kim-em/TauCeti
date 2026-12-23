@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.SpectralMeasure.RankPerturbation
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 
+set_option doc.verso true
+
 /-!
 # Weak spectral limits under low-rank perturbations
 
@@ -24,7 +26,7 @@ without any independence assumption across dimensions.
 
 ## References
 
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices* (2010),
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_ (2010),
   Theorem A.43 (the rank inequality).
 -/
 

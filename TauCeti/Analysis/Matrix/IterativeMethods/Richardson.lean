@@ -11,39 +11,46 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smoothing function of Richardson's iteration
 
-Hackbusch's smoothing function is `η₀(ν) = ν ^ ν / (ν + 1) ^ (ν + 1)`, with `η₀(0) = 1`. It is
-the maximum of `x (1 - x) ^ ν` over `0 ≤ x ≤ 1`, attained at `x = 1 / (ν + 1)`, and it bounds
-the norm of `X (I - X) ^ ν` for every `X` with `0 ≤ X ≤ I`. With `X = ‖A‖⁻¹ A` for a positive
-definite matrix `A`, `I - X` is the iteration matrix of Richardson's iteration with damping
-`‖A‖⁻¹`, so this bound is the smoothing estimate `‖A (I - ‖A‖⁻¹ A) ^ ν‖ ≤ η₀(ν) ‖A‖` of
-multigrid theory.
+Hackbusch's smoothing function is $`\eta_0(\nu) = \nu^{\nu} / (\nu + 1)^{\nu + 1}`, with
+$`\eta_0(0) = 1`. It is the maximum of $`x (1 - x)^{\nu}` over $`0 \le x \le 1`, attained at
+$`x = 1 / (\nu + 1)`, and it bounds the norm of $`X (I - X)^{\nu}` for every $`X` with
+$`0 \le X \le I`. With $`X = \|A\|^{-1} A` for a positive definite matrix $`A`, $`I - X` is the
+iteration matrix of Richardson's iteration with damping $`\|A\|^{-1}`, so this bound is the
+smoothing estimate $`\|A (I - \|A\|^{-1} A)^{\nu}\| \le \eta_0(\nu) \|A\|` of multigrid theory.
 
-The operator bound is proved for an element `a` of a normed algebra with an isometric continuous
-functional calculus for self-adjoint elements, such as a C⋆-algebra, through `‖f(a)‖ ≤ sup |f|`
-on the spectrum of `a`; matrices with the `ℓ²` operator norm are a special case.
+The operator bound is proved for an element $`a` of a normed algebra with an isometric continuous
+functional calculus for self-adjoint elements, such as a C⋆-algebra, through
+$`\|f(a)\| \le \sup |f|` on the spectrum of $`a`; matrices with the $`\mathcal{l}^2` operator norm
+are a special case.
 
 ## Main declarations
 
-* `TauCeti.richardsonEta ν`: the smoothing function `η₀(ν) = ν ^ ν / (ν + 1) ^ (ν + 1)`.
-* `TauCeti.isGreatest_richardsonEta`: `η₀(ν)` is the greatest value of `x (1 - x) ^ ν` on
-  `[0, 1]`.
-* `TauCeti.tendsto_richardsonEta`: `η₀(ν) → 0` as `ν → ∞`.
-* `TauCeti.exists_abs_richardsonEta_sub_le`: `η₀(ν) = 1 / (e ν) + O(ν⁻²)`.
-* `TauCeti.norm_mul_one_sub_pow_le_of_le`: if `0 ≤ a ≤ Γ • 1`, then
-  `‖a (1 - a) ^ ν‖ ≤ max (η₀(ν), Γ |1 - Γ| ^ ν)`.
-* `TauCeti.norm_mul_one_sub_pow_le`: if `0 ≤ a ≤ 1`, then `‖a (1 - a) ^ ν‖ ≤ η₀(ν)`.
-* `Matrix.PosSemidef.norm_mul_one_sub_pow_le`: if `X` and `I - X` are positive semidefinite, then
-  the `ℓ²` operator norm of `X (I - X) ^ ν` is at most `η₀(ν)`.
-* `Matrix.PosSemidef.norm_mul_one_sub_inv_norm_smul_pow_le`: the smoothing estimate
-  `‖A (I - ‖A‖⁻¹ A) ^ ν‖ ≤ η₀(ν) ‖A‖` for a positive semidefinite matrix `A`.
+* {forward_lean}`TauCeti.richardsonEta ν`: the smoothing function
+  $`\eta_0(\nu) = \nu^{\nu} / (\nu + 1)^{\nu + 1}`.
+* {forward}`TauCeti.isGreatest_richardsonEta`: $`\eta_0(\nu)` is the greatest value of
+  $`x (1 - x)^{\nu}` on $`[0, 1]`.
+* {forward}`TauCeti.tendsto_richardsonEta`: $`\eta_0(\nu) \to 0` as $`\nu \to \infty`.
+* {forward}`TauCeti.exists_abs_richardsonEta_sub_le`: $`\eta_0(\nu) = 1 / (e \nu) + O(\nu^{-2})`.
+* {forward}`TauCeti.norm_mul_one_sub_pow_le_of_le`: if $`0 \le a \le \Gamma \cdot 1`, then
+  $`\|a (1 - a)^{\nu}\| \le \max (\eta_0(\nu), \Gamma |1 - \Gamma|^{\nu})`.
+* {forward}`TauCeti.norm_mul_one_sub_pow_le`: if $`0 \le a \le 1`, then
+  $`\|a (1 - a)^{\nu}\| \le \eta_0(\nu)`.
+* {forward}`Matrix.PosSemidef.norm_mul_one_sub_pow_le`: if $`X` and $`I - X` are positive
+  semidefinite, then the $`\mathcal{l}^2` operator norm of $`X (I - X)^{\nu}` is at most
+  $`\eta_0(\nu)`.
+* {forward}`Matrix.PosSemidef.norm_mul_one_sub_inv_norm_smul_pow_le`: the smoothing estimate
+  $`\|A (I - \|A\|^{-1} A)^{\nu}\| \le \eta_0(\nu) \|A\|` for a positive semidefinite matrix $`A`.
 
 ## References
 
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Applied Mathematical Sciences 95, Springer, 2016: (11.56) and Lemma 11.23(a,b), p. 294, and
   Theorem 11.27, p. 294, for the smoothing estimate; Lemma 11.48, p. 307, for the polynomial
   bound with a general upper spectral bound.
@@ -55,11 +62,12 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- Hackbusch's smoothing function `η₀(ν) = ν ^ ν / (ν + 1) ^ (ν + 1)`, with `η₀(0) = 1`. -/
+/-- Hackbusch's smoothing function $`\eta_0(\nu) = \nu^{\nu} / (\nu + 1)^{\nu + 1}`, with
+$`\eta_0(0) = 1`. -/
 noncomputable def richardsonEta (ν : ℕ) : ℝ :=
   (ν : ℝ) ^ ν / ((ν : ℝ) + 1) ^ (ν + 1)
 
-/-- The defining closed formula `η₀(ν) = ν ^ ν / (ν + 1) ^ (ν + 1)`. -/
+/-- The defining closed formula $`\eta_0(\nu) = \nu^{\nu} / (\nu + 1)^{\nu + 1}`. -/
 theorem richardsonEta_def (ν : ℕ) :
     richardsonEta ν = (ν : ℝ) ^ ν / ((ν : ℝ) + 1) ^ (ν + 1) := by
   rw [richardsonEta]
@@ -68,13 +76,13 @@ theorem richardsonEta_def (ν : ℕ) :
 theorem richardsonEta_zero : richardsonEta 0 = 1 := by
   simp [richardsonEta]
 
-/-- `η₀(ν)` is positive for every `ν`. -/
+/-- $`\eta_0(\nu)` is positive for every {lean}`ν`. -/
 theorem richardsonEta_pos (ν : ℕ) : 0 < richardsonEta ν := by
   rcases ν.eq_zero_or_pos with rfl | hν
   · simp
   · exact div_pos (pow_pos (Nat.cast_pos.2 hν) ν) (by positivity)
 
-/-- `η₀(ν)` is the value of `x (1 - x) ^ ν` at `x = 1 / (ν + 1)`. -/
+/-- $`\eta_0(\nu)` is the value of $`x (1 - x)^{\nu}` at $`x = 1 / (\nu + 1)`. -/
 theorem richardsonEta_eq_inv_mul_one_sub_inv_pow (ν : ℕ) :
     richardsonEta ν = ((ν : ℝ) + 1)⁻¹ * (1 - ((ν : ℝ) + 1)⁻¹) ^ ν := by
   have hν : (ν : ℝ) + 1 ≠ 0 := by positivity
@@ -82,8 +90,8 @@ theorem richardsonEta_eq_inv_mul_one_sub_inv_pow (ν : ℕ) :
   rw [richardsonEta, h, div_pow, pow_succ]
   field_simp
 
-/-- For every real `x ≤ 1`, `x (1 - x) ^ ν ≤ η₀(ν)` (Hackbusch, Lemma 11.23(a), scalar case,
-where `0 ≤ x` is assumed; for `x < 0` the left side is negative). -/
+/-- For every real $`x \le 1`, $`x (1 - x)^{\nu} \le \eta_0(\nu)` (Hackbusch, Lemma 11.23(a), scalar
+case, where $`0 \le x` is assumed; for $`x < 0` the left side is negative). -/
 theorem mul_one_sub_pow_le_richardsonEta {x : ℝ} (h1 : x ≤ 1) (ν : ℕ) :
     x * (1 - x) ^ ν ≤ richardsonEta ν := by
   rcases ν.eq_zero_or_pos with rfl | hν
@@ -113,8 +121,8 @@ theorem mul_one_sub_pow_le_richardsonEta {x : ℝ} (h1 : x ≤ 1) (ν : ℕ) :
         have hsum : ((ν : ℝ) + 1) * x - 1 + ((ν + 1) * (1 - x) - ν) = 0 := by ring
         rw [mul_left_comm, ← Real.exp_add, hsum, Real.exp_zero, mul_one]
 
-/-- `η₀(ν)` is the greatest value of `x (1 - x) ^ ν` on `[0, 1]` (Hackbusch, Lemma 11.23(a),
-scalar case, with its maximiser `x = 1 / (ν + 1)`). -/
+/-- $`\eta_0(\nu)` is the greatest value of $`x (1 - x)^{\nu}` on $`[0, 1]` (Hackbusch, Lemma
+11.23(a), scalar case, with its maximiser $`x = 1 / (\nu + 1)`). -/
 theorem isGreatest_richardsonEta (ν : ℕ) :
     IsGreatest ((fun x : ℝ ↦ x * (1 - x) ^ ν) '' Set.Icc 0 1) (richardsonEta ν) := by
   refine ⟨⟨((ν : ℝ) + 1)⁻¹, ⟨by positivity, inv_le_one_of_one_le₀ (by simp)⟩,
@@ -122,19 +130,19 @@ theorem isGreatest_richardsonEta (ν : ℕ) :
   rintro _ ⟨x, ⟨-, h1⟩, rfl⟩
   exact mul_one_sub_pow_le_richardsonEta h1 ν
 
-/-- `η₀(ν) ≤ 1 / (ν + 1)`. -/
+/-- $`\eta_0(\nu) \le 1 / (\nu + 1)`. -/
 theorem richardsonEta_le_inv (ν : ℕ) : richardsonEta ν ≤ ((ν : ℝ) + 1)⁻¹ := by
   have h : ((ν : ℝ) + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by simp)
   rw [richardsonEta_eq_inv_mul_one_sub_inv_pow]
   exact mul_le_of_le_one_right (by positivity)
     (pow_le_one₀ (sub_nonneg.2 h) (sub_le_self _ (by positivity)))
 
-/-- `η₀(ν)` tends to `0` as `ν → ∞`. -/
+/-- $`\eta_0(\nu)` tends to $`0` as $`\nu \to \infty`. -/
 theorem tendsto_richardsonEta : Tendsto richardsonEta atTop (𝓝 0) :=
   squeeze_zero (fun ν ↦ (richardsonEta_pos ν).le) richardsonEta_le_inv
     (by simpa only [one_div] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
-/-- For every natural number `ν`, the smoothing function is at least `1 / (e (ν + 1))`. -/
+/-- For every natural number {lean}`ν`, the smoothing function is at least $`1 / (e (\nu + 1))`. -/
 theorem inv_exp_one_div_add_one_le_richardsonEta (ν : ℕ) :
     (Real.exp 1)⁻¹ / ((ν : ℝ) + 1) ≤ richardsonEta ν := by
   rcases ν.eq_zero_or_pos with rfl | hν
@@ -151,7 +159,8 @@ theorem inv_exp_one_div_add_one_le_richardsonEta (ν : ℕ) :
       simp only [div_pow, inv_div, pow_succ]
       field_simp
 
-/-- For every positive natural number `ν`, the smoothing function is at most `1 / (e ν)`. -/
+/-- For every positive natural number {lean}`ν`, the smoothing function is at most $`1 / (e \nu)`.
+-/
 theorem richardsonEta_le_one_div_exp_mul {ν : ℕ} (hν : 1 ≤ ν) :
     richardsonEta ν ≤ 1 / (Real.exp 1 * ν) := by
   have hn : (0 : ℝ) < ν := Nat.cast_pos.2 (by omega)
@@ -164,8 +173,8 @@ theorem richardsonEta_le_one_div_exp_mul {ν : ℕ} (hν : 1 ≤ ν) :
       exact h
     _ = 1 / (Real.exp 1 * ν) := by ring
 
-/-- For positive `ν`, the error in approximating `η₀(ν)` by `1 / (e ν)` is at most
-`1 / (e ν²)`. -/
+/-- For positive {lean}`ν`, the error in approximating $`\eta_0(\nu)` by $`1 / (e \nu)` is at most
+$`1 / (e \nu^2)`. -/
 theorem abs_richardsonEta_sub_le {ν : ℕ} (hν : 1 ≤ ν) :
     |richardsonEta ν - 1 / (Real.exp 1 * ν)| ≤ (Real.exp 1)⁻¹ / (ν : ℝ) ^ 2 := by
   have hn : (0 : ℝ) < ν := Nat.cast_pos.2 (by omega)
@@ -179,14 +188,15 @@ theorem abs_richardsonEta_sub_le {ν : ℕ} (hν : 1 ≤ ν) :
       gcongr
       nlinarith
 
-/-- **Richardson asymptotics** (Hackbusch, Lemma 11.23(b)):
-`η₀(ν) = 1 / (e ν) + O(ν⁻²)`, with a uniform bound for every positive natural number `ν`. -/
+/-- *Richardson asymptotics* (Hackbusch, Lemma 11.23(b)):
+$`\eta_0(\nu) = 1 / (e \nu) + O(\nu^{-2})`, with a uniform bound for every positive natural number
+$`\nu`. -/
 theorem exists_abs_richardsonEta_sub_le :
     ∃ C : ℝ, ∀ ν : ℕ, 1 ≤ ν → |richardsonEta ν - 1 / (Real.exp 1 * ν)| ≤ C / (ν : ℝ) ^ 2 :=
   ⟨(Real.exp 1)⁻¹, fun _ hν ↦ abs_richardsonEta_sub_le hν⟩
 
-/-- On the interval `[0, Γ]`, the absolute value of the Richardson polynomial is bounded by
-the larger of its maximum on `[0, 1]` and its absolute value at `Γ`. -/
+/-- On the interval $`[0, \Gamma]`, the absolute value of the Richardson polynomial is bounded by
+the larger of its maximum on $`[0, 1]` and its absolute value at {lean}`Γ`. -/
 theorem abs_mul_one_sub_pow_le {x Γ : ℝ} (hx : 0 ≤ x) (hΓ : x ≤ Γ) (ν : ℕ) :
     |x * (1 - x) ^ ν| ≤ max (richardsonEta ν) (Γ * |1 - Γ| ^ ν) := by
   by_cases h : x ≤ 1
@@ -198,9 +208,9 @@ theorem abs_mul_one_sub_pow_le {x Γ : ℝ} (hx : 0 ≤ x) (hΓ : x ≤ Γ) (ν 
     exact (mul_le_mul hΓ (pow_le_pow_left₀ (by linarith) (by linarith) ν)
       (pow_nonneg (by linarith) ν) (hx.trans hΓ)).trans (le_max_right _ _)
 
-/-- For a nonnegative element bounded above by `Γ • 1` in a real normed star algebra with
+/-- For a nonnegative element bounded above by $`\Gamma \cdot 1` in a real normed star algebra with
 isometric continuous functional calculus, the Richardson polynomial is bounded in norm by
-the larger of `η₀(ν)` and `Γ |1 - Γ| ^ ν`. -/
+the larger of $`\eta_0(\nu)` and $`\Gamma |1 - \Gamma|^{\nu}`. -/
 theorem norm_mul_one_sub_pow_le_of_le {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
     [PartialOrder A] [StarOrderedRing A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     [NonnegSpectrumClass ℝ A] {a : A} {Γ : ℝ} (h0 : 0 ≤ a) (hΓ : a ≤ algebraMap ℝ A Γ)
@@ -216,9 +226,9 @@ theorem norm_mul_one_sub_pow_le_of_le {A : Type*} [NormedRing A] [StarRing A] [N
   rw [Real.norm_eq_abs]
   exact abs_mul_one_sub_pow_le (spectrum_nonneg_of_nonneg h0 hx) (hΓ' x hx) ν
 
-/-- **The matrix polynomial bound** (Hackbusch, Lemma 11.23(a)), for an element `a` of a normed
+/-- *The matrix polynomial bound* (Hackbusch, Lemma 11.23(a)), for an element {lean}`a` of a normed
 algebra with an isometric continuous functional calculus for self-adjoint elements, such as a
-C⋆-algebra: if `0 ≤ a ≤ 1`, then `‖a (1 - a) ^ ν‖ ≤ η₀(ν)`. -/
+C⋆-algebra: if $`0 \le a \le 1`, then $`\|a (1 - a)^{\nu}\| \le \eta_0(\nu)`. -/
 theorem norm_mul_one_sub_pow_le {A : Type*} [NormedRing A] [StarRing A] [NormedAlgebra ℝ A]
     [PartialOrder A] [StarOrderedRing A] [IsometricContinuousFunctionalCalculus ℝ A IsSelfAdjoint]
     [NonnegSpectrumClass ℝ A] {a : A} (h0 : 0 ≤ a) (h1 : a ≤ 1) (ν : ℕ) :
@@ -232,17 +242,18 @@ end TauCeti
 
 open scoped Matrix.Norms.L2Operator ComplexOrder MatrixOrder
 
-/-- **The matrix polynomial bound** (Hackbusch, Lemma 11.23(a)): if `X` and `I - X` are positive
-semidefinite, then the `ℓ²` operator norm of `X (I - X) ^ ν` is at most `η₀(ν)`. -/
+/-- *The matrix polynomial bound* (Hackbusch, Lemma 11.23(a)): if {lean}`X` and $`I - X` are
+positive semidefinite, then the $`\mathcal{l}^2` operator norm of $`X (I - X)^{\nu}` is at most
+$`\eta_0(\nu)`. -/
 theorem Matrix.PosSemidef.norm_mul_one_sub_pow_le {𝕜 n : Type*} [RCLike 𝕜] [Fintype n]
     [DecidableEq n] {X : Matrix n n 𝕜} (h0 : X.PosSemidef) (h1 : (1 - X).PosSemidef) (ν : ℕ) :
     ‖X * (1 - X) ^ ν‖ ≤ TauCeti.richardsonEta ν := by
   let : NormedAlgebra ℝ (Matrix n n 𝕜) := Matrix.l2OpNormedAlgebraReal
   exact TauCeti.norm_mul_one_sub_pow_le (Matrix.nonneg_iff_posSemidef.2 h0) (Matrix.le_iff.2 h1) ν
 
-/-- **Richardson smoothing for one matrix** (Hackbusch, Theorem 11.27): for a positive
-semidefinite matrix `A`, the `ℓ²` operator norm of `A (I - ‖A‖⁻¹ A) ^ ν` is at most
-`η₀(ν) ‖A‖`. -/
+/-- *Richardson smoothing for one matrix* (Hackbusch, Theorem 11.27): for a positive semidefinite
+matrix {lean}`A`, the $`\mathcal{l}^2` operator norm of $`A (I - \|A\|^{-1} A)^{\nu}` is at most
+$`\eta_0(\nu) \|A\|`. -/
 theorem Matrix.PosSemidef.norm_mul_one_sub_inv_norm_smul_pow_le {𝕜 n : Type*} [RCLike 𝕜]
     [Fintype n] [DecidableEq n] {A : Matrix n n 𝕜} (hA : A.PosSemidef) (ν : ℕ) :
     ‖A * (1 - (‖A‖⁻¹ : ℝ) • A) ^ ν‖ ≤ TauCeti.richardsonEta ν * ‖A‖ := by

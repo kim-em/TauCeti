@@ -10,41 +10,52 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Cut.Pair
 import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.OrbitalMajorant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut pairs from Bessel functions with a decaying kernel
 
-Let `G` be the unitary group of the split form of `diag(1_κ, -N)` with `ϱ` hyperbolic planes, `S`
-its Bessel subgroup with a right-invariant measure `ν`, `ℓ` the right coset length of `S`,
-`n = ϱ + 1` and `r = #(BesselIndex ϱ κ)`. The cut of a continuous function `F` at scale `b` is
-`S.rightCosetCut (b ^ (6 n + 2)) F` (`Subgroup.rightCosetCut`), written `F♭` in the source.
+Let $`G` be the unitary group of the split form of $`\operatorname{diag}(1_{\kappa}, -N)` with
+$`\varrho` hyperbolic planes, $`S` its Bessel subgroup with a right-invariant measure $`\nu`,
+$`\mathcal{l}` the right coset length of $`S`, $`n = \varrho + 1` and
+$`r = \#\operatorname{BesselIndex}(\varrho, \kappa)`. The cut of a continuous function $`F` at scale
+$`b` is $`\operatorname{rightCosetCut}_S(b^{6 n + 2}, F)` ({name}`Subgroup.rightCosetCut`), written
+$`F^{\flat}` in the source.
 
-A continuous Bessel function `W` that is dominated by the orbital integral
-`∫ ‖k(x⁻¹ s y)‖ dν(s)` of a decaying kernel `k` has a real multiple `c W` that forms a cut pair
-with its cut, provided that the unit ball `{s ∈ S : ‖x⁻¹ s x - 1‖ ≤ 1}` is not too large compared
-with `‖W‖₂²`. In the source `W` is the Bessel average of a discrete series coefficient with a large
-gap and `k` is that coefficient; here only the decay of `k` is used.
+A continuous Bessel function $`W` that is dominated by the orbital integral
+$`\int \|k(x^{-1} s y)\| \, d\nu(s)` of a decaying kernel $`k` has a real multiple $`c W` that forms
+a cut pair with its cut, provided that the unit ball $`\{s \in S : \|x^{-1} s x - 1\| \le 1\}` is
+not too large compared with $`\|W\|_2^2`. In the source $`W` is the Bessel average of a discrete
+series coefficient with a large gap and $`k` is that coefficient; here only the decay of $`k` is
+used.
 
 ## Main results
 
-* `TauCeti.IsBesselFunction.rightCosetCut`: the cut of a continuous Bessel function is a Bessel
-  function of the same type.
-* `TauCeti.IsCutPair.of_isDecayMajorant`: a normalised continuous Bessel function with a decay
-  majorant forms a cut pair with its cut.
-* `TauCeti.IsBesselFunction.exists_isCutPair_smul`: a Bessel function dominated by the orbital
-  integral of a decaying kernel has a real multiple that forms a cut pair with its cut.
+* {forward}`TauCeti.IsBesselFunction.rightCosetCut`: the cut of a continuous Bessel function is a
+  Bessel function of the same type.
+* {forward}`TauCeti.IsCutPair.of_isDecayMajorant`: a normalised continuous Bessel function with a
+  decay majorant forms a cut pair with its cut.
+* {forward}`TauCeti.IsBesselFunction.exists_isCutPair_smul`: a Bessel function dominated by the
+  orbital integral of a decaying kernel has a real multiple that forms a cut pair with its cut.
 
 ## References
 
-* Adapted from `New.IsBesselFunction.smul_of_invariant`, `New.IsBesselFunction.besselCut`,
-  `New.scaledBesselLength_pow_mul_enorm_besselAverage_le`,
-  `New.exists_isDecayMajorant_besselAverage` and `New.exists_isCutPair_besselAverage` in
-  `grh/src/New/Spanning/Bessel/CutTailBound.lean` of [lsernau/grh-lean][short-proof] (revision
-  `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC). There the kernel is the discrete series
-  coefficient `c_λ`, the measure is fixed and `N = 1`. The multiple is also fixed by convolution
-  with `deg · c_λ` there; that holds for every multiple of `W` once it holds for `W`.
+* Adapted from the source's lemma on invariant multiples of Bessel functions, the source's Bessel
+  cut construction, the source's bound on the scaled Bessel length times the norm of the Bessel
+  average, the source's existence lemma for decay majorants of Bessel averages and the source's
+  existence lemma for cut pairs of Bessel averages in
+  [grh/src/New/Spanning/Bessel/CutTailBound.lean][CutTailBound] of [lsernau/grh-lean][short-proof]
+  (revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC). There the kernel
+  is the discrete series coefficient $`c_\lambda`, the measure is fixed and $`N = 1`. The multiple
+  is also fixed by convolution with $`\deg \cdot c_\lambda` there; that holds for every multiple of
+  $`W` once it holds for $`W`.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+
+[CutTailBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -77,10 +88,11 @@ theorem rightCosetCut [BorelSpace G] {F : C(G, E)} (hF : IsBesselFunction ϱ N �
 
 end IsBesselFunction
 
-/-- **A normalised Bessel function with a decay majorant forms a cut pair with its cut.** Let `F`
-be a continuous Bessel function of type `π` with `‖F‖₂² = dim E` and a decay majorant for
-the weight `max(1, ℓ(y) / b ^ (6 n)) ^ (3 r³ f)` and the bound `b ^ (400 r²) · dim E`. If `2 ≤ b`
-and `100 ≤ r`, then `F` and its cut at `b ^ (6 n + 2)` are a cut pair with parameters `(b, f)`. -/
+/-- *A normalised Bessel function with a decay majorant forms a cut pair with its cut.* Let
+{lean}`F` be a continuous Bessel function of type {lean}`π` with $`\|F\|_2^2 = \dim E` and a decay
+majorant for the weight $`\max(1, \mathcal{l}(y) / b^{6 n})^{3 r^3 f}` and the bound
+$`b^{400 r^2} \cdot \dim E`. If $`2 \le b` and $`100 \le r`, then {lean}`F` and its cut at
+$`b^{6 n + 2}` are a cut pair with parameters $`(b, f)`. -/
 theorem IsCutPair.of_isDecayMajorant [BorelSpace G] {μq : Measure G} {F : C(G, E)} {b : ℝ} {f : ℕ}
     {A : G → ℝ≥0∞} {a : ℝ≥0∞}
     (hF : IsBesselFunction ϱ N π F)
@@ -115,18 +127,21 @@ theorem IsCutPair.of_isDecayMajorant [BorelSpace G] {μq : Measure G} {F : C(G, 
     fin_cases t
     exacts [le_rfl, (S).eNorm_rightCosetCut_le _ F y]⟩⟩
 
-/-- **Cut pairs from a decaying kernel.** Write `n = ϱ + 1`, `r = #(BesselIndex ϱ κ)`, `d` for the
-real dimension of the `r × r` matrices, `‖g‖` for the operator norm and `ℓ` for the right coset
-length of the Bessel subgroup `S`. Let the form be unitary, `μ` a left-invariant measure on `G`, `ν`
-an s-finite right-invariant measure on `S`, and let `(y, s) ↦ s y` carry `μq × ν` to `μ`. Let `W` be
-a continuous Bessel function of type `π` with `‖W y‖ ≤ ∫ ‖k(x⁻¹ s y)‖ dν(s)`, where
-* `max(1, ‖g‖ / τ) ^ (3 r³ f) · ‖k g‖ ≤ C ‖g‖ ^ (-p)` for all `g`, with `p > 2 d` and `τ > 0`;
-* `τ ℓ(x) ≤ b ^ (6 n)`;
-* the ball `{s ∈ S : ‖x⁻¹ s x - 1‖ ≤ 1}` has nonzero measure, at most `B ‖W‖₂²`;
-* `C · (3 ^ d · p / (p - 2 d)) · B · ∫ C ‖g‖ ^ (-p) dμ ≤ b ^ (400 r²)`.
+/-- *Cut pairs from a decaying kernel.* Write $`n = \varrho + 1`,
+$`r = \#\operatorname{BesselIndex}(\varrho, \kappa)`, $`d` for the real dimension of the
+$`r \times r` matrices, $`\|g\|` for the operator norm and $`\mathcal{l}` for the right coset length
+of the Bessel subgroup $`S`. Let the form be unitary, {lean}`μ` a left-invariant measure on $`G`,
+{lean}`ν` an s-finite right-invariant measure on $`S`, and let $`(y, s) \mapsto s y` carry
+$`\mu_q \times \nu` to {lean}`μ`. Let {lean}`W` be a continuous Bessel function of type {lean}`π`
+with $`\|W(y)\| \le \int \|k(x^{-1} s y)\| \, d\nu(s)`, where
+* $`\max(1, \|g\| / \tau)^{3 r^3 f} \cdot \|k g\| \le C \|g\|^{-p}` for all $`g`, with $`p > 2 d`
+  and $`\tau > 0`;
+* $`\tau \mathcal{l}(x) \le b^{6 n}`;
+* the ball $`\{s \in S : \|x^{-1} s x - 1\| \le 1\}` has nonzero measure, at most $`B \|W\|_2^2`;
+* $`C \cdot (3^d \cdot p / (p - 2 d)) \cdot B \cdot \int C \|g\|^{-p} \, d\mu \le b^{400 r^2}`.
 
-If `2 ≤ b` and `100 ≤ r`, then some real multiple of `W` and its cut at `b ^ (6 n + 2)` are a cut
-pair with parameters `(b, f)`. -/
+If $`2 \le b` and $`100 \le r`, then some real multiple of {lean}`W` and its cut at $`b^{6 n + 2}`
+are a cut pair with parameters $`(b, f)`. -/
 theorem IsBesselFunction.exists_isCutPair_smul [BorelSpace G] {μq μ : Measure G}
     [μ.IsMulLeftInvariant] {ν : Measure S} [SFinite ν] [ν.IsMulRightInvariant]
     (hunfold : MeasurePreserving (fun a : G × S ↦ a.2.val * a.1) (μq.prod ν) μ)

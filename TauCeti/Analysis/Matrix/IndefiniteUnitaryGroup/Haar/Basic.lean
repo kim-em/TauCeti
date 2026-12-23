@@ -14,85 +14,103 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Matrix
 import TauCeti.MeasureTheory.Measure.Haar.ZeroLocus
 import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
 import Mathlib.MeasureTheory.Group.LIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cayley measure is a Haar measure on the unitary group of a Hermitian form
 
-Let `A` be an invertible Hermitian complex matrix of size `n`, for instance a Hermitian involution
-`J = diag(±1)`, and `U(A) = Matrix.unitaryGroupOf A` the group of matrices `g` with `gᴴ A g = A`,
-such as `U(p, q)`. The Cayley chart `φ(S) = (1 + A⁻¹ S / 2) (1 - A⁻¹ S / 2)⁻¹`
-(`Matrix.unitaryGroupOf.cayleyChart`) parametrizes the elements `g` of `U(A)` with `1 + g`
-invertible by the skew-Hermitian matrices `S` with `D(S) = 1 - A⁻¹ S / 2` invertible. Given a
-measure `μ` on the skew-Hermitian matrices, the **Cayley measure** `μ^c` on `U(A)`
-(`Matrix.unitaryGroupOf.cayleyMeasure`) is the image under `φ` of the measure of density
-`|det D(S)|^(-2 n)` (`Matrix.unitaryGroupOf.cayleyDensity`) with respect to `μ`. When `μ` is an
-additive Haar measure, `μ^c` is a left and right Haar measure on `U(A)`. For
-`A = J = diag(±1)`, taking for `μ` the Lebesgue measure in the coordinates `Im S_aa`, `Re S_ab`,
-`Im S_ab` (`a < b`) divided by the volume `∏_{1 ≤ i ≤ n} 2 π^i / (i - 1)!` of `U(n)` gives the
-compact-dual normalization of Haar measure on `U(p, q)`, whose density at the identity in Cayley
+Let $`A` be an invertible Hermitian complex matrix of size $`n`, for instance a Hermitian involution
+$`J = \operatorname{diag}(\pm1)`, and $`U(A)` = {name}`Matrix.unitaryGroupOf` $`A` the group of
+matrices $`g` with $`g^{H} A g = A`, such as $`U(p, q)`. The Cayley chart
+$`\varphi(S) = (1 + A^{-1} S / 2) (1 - A^{-1} S / 2)^{-1}`
+({name}`Matrix.unitaryGroupOf.cayleyChart`) parametrizes the elements $`g` of $`U(A)` with $`1 + g`
+invertible by the skew-Hermitian matrices $`S` with $`D(S) = 1 - A^{-1} S / 2` invertible. Given a
+measure $`\mu` on the skew-Hermitian matrices, the *Cayley measure* $`\mu^c` on $`U(A)`
+({forward}`Matrix.unitaryGroupOf.cayleyMeasure`) is the image under $`\varphi` of the measure of
+density $`|\det D(S)|^{-2 n}` ({forward}`Matrix.unitaryGroupOf.cayleyDensity`) with respect to
+$`\mu`. When $`\mu` is an additive Haar measure, $`\mu^c` is a left and right Haar measure on
+$`U(A)`. For $`A = J = \operatorname{diag}(\pm1)`, taking for $`\mu` the Lebesgue measure in the
+coordinates $`\operatorname{Im} S_{aa}`, $`\operatorname{Re} S_{ab}`, $`\operatorname{Im} S_{ab}`
+($`a < b`) divided by the volume $`\prod_{1 \le i \le n} 2 \pi^i / (i - 1)!` of $`U(n)` gives the
+compact-dual normalization of Haar measure on $`U(p, q)`, whose density at the identity in Cayley
 coordinates does not depend on the signature.
 
-The density is the determinant of the logarithmic derivative `S ↦ φ(S)ᴴ A dφ_S` of the chart
-(`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`). This pull-back of the
-Maurer–Cartan form is invariant under left multiplication by `a ∈ U(A)`, so the transition map
-`τ = φ⁻¹ ∘ (a ·) ∘ φ` has Jacobian `|det dτ_S| = |det D(S)|^(-2 n) / |det D(τ(S))|^(-2 n)`, and
-the change of variables formula gives left invariance. The total map `τ` represents the chart
-transition on `transitionSource a`, where `S ∈ cayleyChartSource A` and `1 + a φ(S)` is invertible.
-Within `cayleyChartSource A`, the excluded points are precisely the zeros of the polynomial
-`S ↦ det ((1 + a) + (a - 1) A⁻¹ S / 2)`, which does not vanish identically, so they form a null
-set (`MeasureTheory.Measure.addHaar_setOf_det_add_eq_zero`). In Cayley coordinates inversion is
-`S ↦ -S`, which preserves the density, so `μ^c` is invariant under inversion and hence right
-invariant. A compact neighbourhood of the identity inside the image of the chart has positive
-finite measure, so `μ^c` is a Haar measure.
+The density is the determinant of the logarithmic derivative
+$`S \mapsto \varphi(S)^{H} A \, d\varphi_S` of the chart
+({name}`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`). This pull-back of
+the Maurer–Cartan form is invariant under left multiplication by $`a \in U(A)`, so the transition
+map $`\tau = \varphi^{-1} \circ (a \cdot) \circ \varphi` has Jacobian
+$`|\det d\tau_S| = |\det D(S)|^{-2 n} / |\det D(\tau(S))|^{-2 n}`, and the change of variables
+formula gives left invariance. The total map $`\tau` represents the chart transition on
+{name (full := Matrix.unitaryGroupOf.transitionSource)}`transitionSource` of $`a`, where
+$`S \in \operatorname{cayleyChartSource}(A)` and $`1 + a \varphi(S)` is invertible. Within
+$`\operatorname{cayleyChartSource}(A)`, the excluded points are precisely the zeros of the
+polynomial $`S \mapsto \det ((1 + a) + (a - 1) A^{-1} S / 2)`, which does not vanish identically, so
+they form a null set ({name}`MeasureTheory.Measure.addHaar_setOf_det_add_eq_zero`). In Cayley
+coordinates inversion is $`S \mapsto -S`, which preserves the density, so $`\mu^c` is invariant
+under inversion and hence right invariant. A compact neighbourhood of the identity inside the image
+of the chart has positive finite measure, so $`\mu^c` is a Haar measure.
 
 Derivatives are taken for the Frobenius norm on matrices, whose topology is the topology of
 entries; measures and statements use the topology of entries.
 
 ## Main definitions
 
-* `Matrix.unitaryGroupOf.cayleyDensity A S`: the density `|det (1 - A⁻¹ S / 2)|^(-2 n)`.
-* `Matrix.unitaryGroupOf.cayleyMeasure A μ`: the Cayley measure on `U(A)`.
+* {forward}`Matrix.unitaryGroupOf.cayleyDensity` applied to $`A` and $`S`: the density
+  $`|\det (1 - A^{-1} S / 2)|^{-2 n}`.
+* {forward}`Matrix.unitaryGroupOf.cayleyMeasure` applied to $`A` and $`\mu`: the Cayley measure on
+  $`U(A)`.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.measurableEmbedding_cayleyChartUnitary`: the chart embeds measurably.
-* `Matrix.unitaryGroupOf.ofReal_abs_det_eq_abs_det_fderiv_mul_cayleyDensity`: chart Jacobians.
-* `Matrix.unitaryGroupOf.lintegral_cayleyMeasure`: integrals for the Cayley measure in Cayley
-  coordinates, for functions that need not be measurable.
-* `Matrix.unitaryGroupOf.setLIntegral_cayleyMeasure`: set integrals over open sets of matrices in
-  Cayley coordinates.
-* `Matrix.unitaryGroupOf.ae_isUnit_one_add_cayleyMeasure`: the Cayley measure lives on the image
-  of the chart, the `g` with `1 + g` invertible.
-* `Matrix.unitaryGroupOf.isMulLeftInvariant_cayleyMeasure`,
-  `Matrix.unitaryGroupOf.isInvInvariant_cayleyMeasure`,
-  `Matrix.unitaryGroupOf.isMulRightInvariant_cayleyMeasure`: for an additive Haar measure `μ`, the
-  Cayley measure is invariant under left multiplication, inversion and right multiplication;
-  invariance under inversion only needs `μ` to be invariant under negation.
-* `Matrix.unitaryGroupOf.isHaarMeasure_cayleyMeasure`: it is a Haar measure.
-* `Matrix.unitaryGroupOf.integrable_cayleyMeasure_of_continuous`: on a compact unitary group,
-  continuous functions are integrable for it.
+* {forward}`Matrix.unitaryGroupOf.measurableEmbedding_cayleyChartUnitary`: the chart embeds
+  measurably.
+* {forward}`Matrix.unitaryGroupOf.ofReal_abs_det_eq_abs_det_fderiv_mul_cayleyDensity`: chart
+  Jacobians.
+* {forward}`Matrix.unitaryGroupOf.lintegral_cayleyMeasure`: integrals for the Cayley measure in
+  Cayley coordinates, for functions that need not be measurable.
+* {forward}`Matrix.unitaryGroupOf.setLIntegral_cayleyMeasure`: set integrals over open sets of
+  matrices in Cayley coordinates.
+* {forward}`Matrix.unitaryGroupOf.ae_isUnit_one_add_cayleyMeasure`: the Cayley measure lives on the
+  image of the chart, the $`g` with $`1 + g` invertible.
+* {forward}`Matrix.unitaryGroupOf.isMulLeftInvariant_cayleyMeasure`,
+  {forward}`Matrix.unitaryGroupOf.isInvInvariant_cayleyMeasure`,
+  {forward}`Matrix.unitaryGroupOf.isMulRightInvariant_cayleyMeasure`: for an additive Haar measure
+  $`\mu`, the Cayley measure is invariant under left multiplication, inversion and right
+  multiplication; invariance under inversion only needs $`\mu` to be invariant under negation.
+* {forward}`Matrix.unitaryGroupOf.isHaarMeasure_cayleyMeasure`: it is a Haar measure.
+* {forward}`Matrix.unitaryGroupOf.integrable_cayleyMeasure_of_continuous`: on a compact unitary
+  group, continuous functions are integrable for it.
 
 ## Provenance
 
-The measure and its invariance correspond to `New.haarU`, `New.lintegral_eq_cayleyChart` and
-`New.measurePreserving_haarU` (file `src/Lib/DiscreteSeries/Haar/CayleyChart.lean`) in grh-lean
+The measure and its invariance correspond to the source's Haar measure, the source's
+change-of-variables lemma for the Cayley chart and the source's measure-preservation lemma for its
+Haar measure (file [src/Lib/DiscreteSeries/Haar/CayleyChart.lean][CayleyChart]) in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), for a Hermitian
 involution and the normalized Lebesgue measure; there the Jacobian of a translation is computed
-through a congruence of skew-Hermitian matrices, and the points outside a chart are moved into it
-by rotating with a generic scalar. Here the measure is built from any additive Haar measure on the
-skew-Hermitian matrices and for every invertible Hermitian `A`, the Jacobian comes from the
-invariance of the logarithmic derivative, the points of `cayleyChartSource A` excluded from the
-translated chart are a polynomial zero set within that source, and right invariance is deduced
-from invariance under inversion.
+through a congruence of skew-Hermitian matrices, and the points outside a chart are moved into it by
+rotating with a generic scalar. Here the measure is built from any additive Haar measure on the
+skew-Hermitian matrices and for every invertible Hermitian $`A`, the Jacobian comes from the
+invariance of the logarithmic derivative, the points of $`\operatorname{cayleyChartSource}(A)`
+excluded from the translated chart are a polynomial zero set within that source, and right
+invariance is deduced from invariance under inversion.
 
-The Jacobian lemma adapts `New.differentiableAt_cayleyChartInv_mul` and part of
-`New.cayleyChart_jacobian` (same file, at `72fead1`), stated there for maps rotated by a scalar;
-`lintegral_cayleyMeasure` extends `New.lintegral_eq_cayleyChart` to all `F`.
+The Jacobian lemma adapts the source's differentiability lemma for the inverse Cayley chart and part
+of the source's Cayley chart Jacobian lemma (same file, at [72fead1][grhlean-72fead1]), stated there
+for maps rotated by a scalar;
+{forward (full := Matrix.unitaryGroupOf.lintegral_cayleyMeasure)}`lintegral_cayleyMeasure` extends
+the source's change-of-variables lemma for the Cayley chart to all $`F`.
 
 ## References
 
-* H. Weyl, *The Classical Groups*, Princeton University Press, 1939, Chapter II, §10.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, §VIII.2.
+* H. Weyl, _The Classical Groups_, Princeton University Press, 1939, Chapter II, §10.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, §VIII.2.
+
+[CayleyChart]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Haar/CayleyChart.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -132,10 +150,10 @@ theorem measurableEmbedding_cayleyChartUnitary [MeasurableSpace (unitaryGroupOf 
     (cayleyChartHomeomorph hA hA').measurableEmbedding with S
   exact (coe_cayleyChartHomeomorph_apply hA hA' S).symm
 
-/-- The **Cayley density** `|det (1 - A⁻¹ S / 2)|^(-2 n)` of the skew-Hermitian `S`, where
-`n` is the size of the matrices. For an invertible Hermitian `A` and `S` in the source of the
-chart, it is the determinant of the logarithmic derivative of the Cayley chart
-(`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`). It vanishes off the
+/-- The *Cayley density* $`|\det (1 - A^{-1} S / 2)|^{-2 n}` of the skew-Hermitian {lean}`S`, where
+{lean}`n` is the size of the matrices. For an invertible Hermitian {lean}`A` and {lean}`S` in the
+source of the chart, it is the determinant of the logarithmic derivative of the Cayley chart
+({name}`Matrix.unitaryGroupOf.det_codRestrict_mulLeft_comp_fderiv_cayleyChart`). It vanishes off the
 source of the chart. -/
 noncomputable def cayleyDensity (A : Matrix n n ℂ)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : ℝ≥0∞ :=
@@ -158,7 +176,7 @@ theorem cayleyDensity_of_notMem (hS : S ∉ cayleyChartSource A) : cayleyDensity
     simpa only [mem_cayleyChartSource_iff_det_ne_zero, not_not] using hS
   simp [cayleyDensity_def, hdet, Fintype.card_ne_zero]
 
-/-- The Cayley density is `1` at the origin of the chart. -/
+/-- The Cayley density is $`1` at the origin of the chart. -/
 @[simp]
 theorem cayleyDensity_zero (A : Matrix n n ℂ) : cayleyDensity A 0 = 1 := by
   simp [cayleyDensity_def]
@@ -179,7 +197,7 @@ theorem continuousOn_cayleyDensity :
 theorem measurable_cayleyDensity : Measurable (cayleyDensity A) :=
   ((Continuous.measurable (Continuous.pow (by fun_prop) _)).inv).ennreal_ofReal
 
-/-- The Cayley density is invariant under `S ↦ -S`. -/
+/-- The Cayley density is invariant under $`S \mapsto -S`. -/
 @[simp]
 theorem cayleyDensity_neg (hA : A.IsHermitian) (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     cayleyDensity A (-S) = cayleyDensity A S := by
@@ -187,9 +205,10 @@ theorem cayleyDensity_neg (hA : A.IsHermitian) (S : skewAdjoint.submodule ℝ (M
     normSq_conj]
 
 open scoped Matrix.Norms.Frobenius in
-/-- **The Jacobian in rotated chart coordinates.** For `Φ` with derivative `dΦ` at `S` (Frobenius
-norm), `a ∈ U(A)` with `1 + a Φ(S)` invertible, `Ψ(q) = φ⁻¹(a Φ(q))` and `L : v ↦ Φ(S)ᴴ A dΦ(v)`,
-`|det L| = |det dΨ_S| · |det (1 - A⁻¹ Ψ(S) / 2)|^(-2 n)`. -/
+/-- *The Jacobian in rotated chart coordinates.* For {lean}`Φ` with derivative {lean}`dΦ` at
+{lean}`S` (Frobenius norm), $`a \in U(A)` with $`1 + a \Phi(S)` invertible,
+$`\Psi(q) = \varphi^{-1}(a \Phi(q))` and $`L : v \mapsto \Phi(S)^{H} A \, d\Phi(v)`,
+$`|\det L| = |\det d\Psi_S| \cdot |\det (1 - A^{-1} \Psi(S) / 2)|^{-2 n}`. -/
 theorem ofReal_abs_det_eq_abs_det_fderiv_mul_cayleyDensity (hA : A.IsHermitian)
     (hA' : IsUnit A) {Φ : skewAdjoint.submodule ℝ (Matrix n n ℂ) → unitaryGroupOf A}
     {dΦ : skewAdjoint.submodule ℝ (Matrix n n ℂ) →L[ℝ] Matrix n n ℂ}
@@ -247,7 +266,7 @@ variable (hA : A.IsHermitian) (hA' : IsUnit A) (a : unitaryGroupOf A)
 include hA hA'
 
 /-- The points of the source of the Cayley chart whose image stays in the image of the chart after
-left multiplication by `a`. -/
+left multiplication by {lean}`a`. -/
 private def transitionSource (a : unitaryGroupOf A) :
     Set (skewAdjoint.submodule ℝ (Matrix n n ℂ)) :=
   {S | S ∈ cayleyChartSource A ∧ IsUnit (1 + ((a : GL n ℂ) : Matrix n n ℂ) * cayleyChart A S)}
@@ -259,14 +278,14 @@ private theorem isOpen_transitionSource : IsOpen (transitionSource a) := by
     isOpen_cayleyChartSource IsOpenUnits.isOpenEmbedding_unitsVal.isOpen_range
 
 omit hA' in
-/-- On `transitionSource a`, the product `a φ(S)` lies in the image of the chart. -/
+/-- On {lean}`transitionSource a`, the product $`a \varphi(S)` lies in the image of the chart. -/
 private theorem isUnit_one_add_mul_cayleyChartUnitary {S} (hS : S ∈ transitionSource a) :
     IsUnit (1 + (((a * cayleyChartUnitary A S : unitaryGroupOf A) : GL n ℂ) : Matrix n n ℂ)) := by
   simpa [coe_cayleyChartUnitary hA hS.1] using hS.2
 
 omit hA hA' in
-/-- The **transition map** `S ↦ φ⁻¹(a φ(S))` of the Cayley chart `φ` under left multiplication
-by `a`. -/
+/-- The *transition map* $`S \mapsto \varphi^{-1}(a \varphi(S))` of the Cayley chart $`\varphi`
+under left multiplication by {lean}`a`. -/
 private noncomputable def cayleyTransition (a : unitaryGroupOf A)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) : skewAdjoint.submodule ℝ (Matrix n n ℂ) :=
   cayleyChartInv A (((a * cayleyChartUnitary A S : unitaryGroupOf A) : GL n ℂ) : Matrix n n ℂ)
@@ -280,7 +299,7 @@ private theorem cayleyChartUnitary_cayleyTransition {S} (hS : S ∈ transitionSo
     cayleyChartUnitary A (cayleyTransition a S) = a * cayleyChartUnitary A S :=
   cayleyChartUnitary_cayleyChartInv hA hA' _ (isUnit_one_add_mul_cayleyChartUnitary hA a hS)
 
-/-- The transition map is injective on `transitionSource a`. -/
+/-- The transition map is injective on {lean}`transitionSource a`. -/
 private theorem injOn_cayleyTransition : InjOn (cayleyTransition a) (transitionSource a) :=
   fun S hS S' hS' h ↦ by
     have := congrArg (cayleyChartUnitary A) h
@@ -288,8 +307,8 @@ private theorem injOn_cayleyTransition : InjOn (cayleyTransition a) (transitionS
       cayleyChartUnitary_cayleyTransition hA hA' a hS', mul_right_inj] at this
     exact injOn_cayleyChartUnitary hA hA' hS.1 hS'.1 this
 
-/-- The image of `transitionSource a` under the transition map contains `transitionSource a⁻¹`:
-`τ_a (τ_{a⁻¹} S) = S` there. -/
+/-- The image of $`\operatorname{transitionSource}(a)` under the transition map contains
+$`\operatorname{transitionSource}(a^{-1})`: $`\tau_a (\tau_{a^{-1}} S) = S` there. -/
 private theorem transitionSource_inv_subset_image :
     transitionSource a⁻¹ ⊆ cayleyTransition a '' transitionSource a := by
   intro S' hS'
@@ -306,7 +325,7 @@ private theorem transitionSource_inv_subset_image :
 
 omit hA' in
 open scoped Matrix.Norms.Frobenius in
-/-- On the source of the chart, the chart with values in `U(A)` has the derivative of the chart. -/
+/-- On the source of the chart, the chart with values in $`U(A)` has the derivative of the chart. -/
 private theorem hasFDerivAt_cayleyChartUnitary {S} (hS : S ∈ cayleyChartSource A) :
     HasFDerivAt (fun S ↦ ((cayleyChartUnitary A S : GL n ℂ) : Matrix n n ℂ))
       (fderiv ℝ (cayleyChart A) S) S :=
@@ -335,11 +354,11 @@ private theorem ofReal_abs_det_mul_cayleyDensity {S} (hS : S ∈ transitionSourc
 
 end Transition
 
-/-- The **Cayley measure** on the unitary group of `A` attached to a measure `μ` on the
+/-- The *Cayley measure* on the unitary group of {lean}`A` attached to a measure {lean}`μ` on the
 skew-Hermitian matrices: the image under the Cayley chart of the measure of density
-`|det (1 - A⁻¹ S / 2)|^(-2 n)` with respect to `μ`. For an invertible Hermitian `A` and an additive
-Haar measure `μ` it is a left and right Haar measure on the unitary group of `A`
-(`Matrix.unitaryGroupOf.isHaarMeasure_cayleyMeasure`). -/
+$`|\det (1 - A^{-1} S / 2)|^{-2 n}` with respect to {lean}`μ`. For an invertible Hermitian {lean}`A`
+and an additive Haar measure {lean}`μ` it is a left and right Haar measure on the unitary group of
+{lean}`A` ({forward}`Matrix.unitaryGroupOf.isHaarMeasure_cayleyMeasure`). -/
 noncomputable def cayleyMeasure (A : Matrix n n ℂ) [MeasurableSpace (unitaryGroupOf A)]
     (μ : Measure (skewAdjoint.submodule ℝ (Matrix n n ℂ))) : Measure (unitaryGroupOf A) :=
   (μ.withDensity (cayleyDensity A)).map (cayleyChartUnitary A)
@@ -353,8 +372,10 @@ theorem cayleyMeasure_def :
     cayleyMeasure A μ = (μ.withDensity (cayleyDensity A)).map (cayleyChartUnitary A) :=
   (rfl)
 
-/-- **Integrals for the Cayley measure** in Cayley coordinates:
-`∫ F dμ^c = ∫ |det (1 - A⁻¹ S / 2)|^(-2 n) F (φ(S)) dμ(S)`, for every `F`, measurable or not. -/
+/-- *Integrals for the Cayley measure* in Cayley coordinates:
+$`\int F \, d\mu^c = \int |\det (1 - A^{-1} S / 2)|^{-2 n} F(\varphi(S)) \, d\mu(S)`, for every
+{lean}`F`, measurable or not.
+-/
 theorem lintegral_cayleyMeasure (hA : A.IsHermitian) (F : unitaryGroupOf A → ℝ≥0∞) :
     ∫⁻ g, F g ∂cayleyMeasure A μ = ∫⁻ S, cayleyDensity A S * F (cayleyChartUnitary A S) ∂μ := by
   by_cases hA' : IsUnit A
@@ -384,9 +405,12 @@ theorem lintegral_cayleyMeasure (hA : A.IsHermitian) (F : unitaryGroupOf A → �
     _ = _ := lintegral_withDensity_eq_lintegral_mul_non_measurable _ measurable_cayleyDensity
         (ae_of_all _ fun _ ↦ by simp [cayleyDensity_def]) _
 
-/-- **Set integrals for the Cayley measure** in Cayley coordinates: for an open set `V` of
-matrices, `∫_{g ∈ V} f(g) dμ^c = ∫_{S ∈ φ⁻¹(V)} |det (1 - A⁻¹ S / 2)|^(-2 n) f (φ(S)) dμ(S)`, the
-right side over the source of the Cayley chart `φ`, for every `f`, measurable or not. -/
+/-- *Set integrals for the Cayley measure* in Cayley coordinates: for an open set {lean}`V` of
+matrices,
+$`\int_{g \in V} f(g) \, d\mu^c = \int_{S \in \varphi^{-1}(V)} |\det (1 - A^{-1} S / 2)|^{-2 n} f(\varphi(S)) \, d\mu(S)`,
+the right side over the source of the Cayley chart $`\varphi`, for every {lean}`f`, measurable or
+not.
+-/
 theorem setLIntegral_cayleyMeasure (hA : A.IsHermitian) {V : Set (Matrix n n ℂ)} (hV : IsOpen V)
     (f : Matrix n n ℂ → ℝ≥0∞) :
     ∫⁻ g in {g : unitaryGroupOf A | ((g : GL n ℂ) : Matrix n n ℂ) ∈ V},
@@ -412,8 +436,8 @@ theorem setLIntegral_cayleyMeasure (hA : A.IsHermitian) {V : Set (Matrix n n ℂ
   · rw [cayleyDensity_of_notMem hS, zero_mul,
       indicator_of_notMem fun h : S ∈ cayleyChartSource A ∩ cayleyChart A ⁻¹' V ↦ hS h.1]
 
-/-- **The Cayley measure lives on the image of the chart**: almost every `g` for the Cayley measure
-has `1 + g` invertible. -/
+/-- *The Cayley measure lives on the image of the chart*: almost every $`g` for the Cayley measure
+has $`1 + g` invertible. -/
 theorem ae_isUnit_one_add_cayleyMeasure (hA : A.IsHermitian) :
     ∀ᵐ g : unitaryGroupOf A ∂cayleyMeasure A μ, IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ)) := by
   have hopen : IsOpen {g : unitaryGroupOf A | IsUnit (1 + ((g : GL n ℂ) : Matrix n n ℂ))} :=
@@ -432,9 +456,9 @@ section Neg
 
 variable [μ.IsNegInvariant]
 
-/-- Inversion invariance of integrals for the Cayley measure: `∫ F(g⁻¹) dμ^c = ∫ F dμ^c`.
-In Cayley coordinates inversion is `S ↦ -S`, which preserves the density and, since `μ` is
-invariant under negation, also `μ`. -/
+/-- Inversion invariance of integrals for the Cayley measure:
+$`\int F(g^{-1}) \, d\mu^c = \int F \, d\mu^c`. In Cayley coordinates inversion is $`S \mapsto -S`,
+which preserves the density and, since {lean}`μ` is invariant under negation, also {lean}`μ`. -/
 private theorem lintegral_inv_cayleyMeasure (hA : A.IsHermitian)
     (F : unitaryGroupOf A → ℝ≥0∞) :
     ∫⁻ g, F g⁻¹ ∂cayleyMeasure A μ = ∫⁻ g, F g ∂cayleyMeasure A μ := by
@@ -442,8 +466,8 @@ private theorem lintegral_inv_cayleyMeasure (hA : A.IsHermitian)
     ← lintegral_neg_eq_self (μ := μ) (fun S ↦ cayleyDensity A S * F (cayleyChartUnitary A S))]
   simp only [cayleyDensity_neg hA, cayleyChartUnitary_neg hA]
 
-/-- **The Cayley measure is invariant under inversion.** This holds for every measure `μ` invariant
-under negation, in particular for every additive Haar measure. -/
+/-- *The Cayley measure is invariant under inversion.* This holds for every measure {lean}`μ`
+invariant under negation, in particular for every additive Haar measure. -/
 theorem isInvInvariant_cayleyMeasure (hA : A.IsHermitian) :
     (cayleyMeasure A μ).IsInvInvariant :=
   ⟨Measure.ext_of_lintegral _ fun F hF ↦ by
@@ -456,10 +480,10 @@ section Invariance
 variable [μ.IsAddHaarMeasure]
 
 omit [MeasurableSpace (unitaryGroupOf A)] [BorelSpace (unitaryGroupOf A)] in
-/-- For an invertible matrix `a`, the set of points `S` of the source of the chart at which
-`1 + a φ(S)` is singular is null. It is contained in the zero set of
-`S ↦ det ((1 + a) + (a - 1) A⁻¹ S / 2)`, which does not vanish at `S = i s A` for all but finitely
-many real `s`. -/
+/-- For an invertible matrix {lean}`a`, the set of points $`S` of the source of the chart at which
+$`1 + a \varphi(S)` is singular is null. It is contained in the zero set of
+$`S \mapsto \det ((1 + a) + (a - 1) A^{-1} S / 2)`, which does not vanish at $`S = i s A` for all
+but finitely many real $`s`. -/
 private theorem measure_setOf_not_isUnit_one_add_mul_cayleyChart (hA : A.IsHermitian)
     (hA' : IsUnit A) (a : GL n ℂ) :
     μ {S | S ∈ cayleyChartSource A ∧ ¬IsUnit (1 + (a : Matrix n n ℂ) * cayleyChart A S)} = 0 := by
@@ -508,9 +532,9 @@ private theorem measure_setOf_not_isUnit_one_add_mul_cayleyChart (hA : A.IsHermi
     module
 
 open scoped Matrix.Norms.Frobenius in
-/-- Left invariance of integrals for the Cayley measure. For an invertible Hermitian `A`, an
-additive Haar measure `μ` and `a` in the unitary group of `A`,
-`∫ F(a g) dμ^c(g) = ∫ F dμ^c`. -/
+/-- Left invariance of integrals for the Cayley measure. For an invertible Hermitian {lean}`A`, an
+additive Haar measure {lean}`μ` and {lean}`a` in the unitary group of {lean}`A`,
+$`\int F(a g) \, d\mu^c(g) = \int F \, d\mu^c`. -/
 private theorem lintegral_mul_left_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A)
     (a : unitaryGroupOf A) (F : unitaryGroupOf A → ℝ≥0∞) :
     ∫⁻ g, F (a * g) ∂cayleyMeasure A μ = ∫⁻ g, F g ∂cayleyMeasure A μ := by
@@ -541,15 +565,15 @@ private theorem lintegral_mul_left_cayleyMeasure (hA : A.IsHermitian) (hA' : IsU
   rw [← mul_assoc, ofReal_abs_det_mul_cayleyDensity hA hA' a hS,
     cayleyChartUnitary_cayleyTransition hA hA' a hS]
 
-/-- **The Cayley measure is left invariant.** For an invertible Hermitian `A` and an additive
-Haar measure `μ`, the Cayley measure on the unitary group of `A` is invariant under left
+/-- *The Cayley measure is left invariant.* For an invertible Hermitian {lean}`A` and an additive
+Haar measure {lean}`μ`, the Cayley measure on the unitary group of {lean}`A` is invariant under left
 multiplication. -/
 theorem isMulLeftInvariant_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A) :
     (cayleyMeasure A μ).IsMulLeftInvariant :=
   ⟨fun a ↦ Measure.ext_of_lintegral _ fun F hF ↦ by
     rw [lintegral_map hF (measurable_const_mul a), lintegral_mul_left_cayleyMeasure μ hA hA' a F]⟩
 
-/-- **The Cayley measure is right invariant.** -/
+/-- *The Cayley measure is right invariant.* -/
 theorem isMulRightInvariant_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A) :
     (cayleyMeasure A μ).IsMulRightInvariant := by
   have := isMulLeftInvariant_cayleyMeasure μ hA hA'
@@ -557,10 +581,10 @@ theorem isMulRightInvariant_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A) 
   rw [← Measure.inv_eq_self (cayleyMeasure A μ)]
   infer_instance
 
-/-- **The Cayley measure is a Haar measure.** For an invertible Hermitian `A` and an additive Haar
-measure `μ` on the skew-Hermitian matrices, the Cayley measure is a left Haar measure on the
-unitary group of `A`; it is also right invariant
-(`Matrix.unitaryGroupOf.isMulRightInvariant_cayleyMeasure`). -/
+/-- *The Cayley measure is a Haar measure.* For an invertible Hermitian {lean}`A` and an additive
+Haar measure {lean}`μ` on the skew-Hermitian matrices, the Cayley measure is a left Haar measure on
+the unitary group of {lean}`A`; it is also right invariant
+({name}`Matrix.unitaryGroupOf.isMulRightInvariant_cayleyMeasure`). -/
 theorem isHaarMeasure_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A) :
     (cayleyMeasure A μ).IsHaarMeasure := by
   have := isMulLeftInvariant_cayleyMeasure μ hA hA'
@@ -606,9 +630,9 @@ theorem isHaarMeasure_cayleyMeasure (hA : A.IsHermitian) (hA' : IsUnit A) :
         _ = cayleyDensity A S₁ * μ K₀ := setLIntegral_const _ _
         _ < ∞ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hK₀.measure_lt_top
 
-/-- **Continuous functions are integrable** for the Cayley measure of a compact unitary group: for
-an invertible Hermitian `A` with `U(A)` compact and an additive Haar measure `μ`, every continuous
-function on `U(A)` is integrable for the Cayley measure. -/
+/-- *Continuous functions are integrable* for the Cayley measure of a compact unitary group: for an
+invertible Hermitian {lean}`A` with $`U(A)` compact and an additive Haar measure {lean}`μ`, every
+continuous function on $`U(A)` is integrable for the Cayley measure. -/
 theorem integrable_cayleyMeasure_of_continuous [CompactSpace (unitaryGroupOf A)]
     (hA : A.IsHermitian) (hA' : IsUnit A) {E : Type*} [NormedAddCommGroup E]
     {f : unitaryGroupOf A → E} (hf : Continuous f) : Integrable f (cayleyMeasure A μ) :=

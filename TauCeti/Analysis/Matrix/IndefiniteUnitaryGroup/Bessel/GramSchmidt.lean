@@ -13,25 +13,34 @@ import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Unitriangular
 import TauCeti.Analysis.Matrix.Hermitian.IsotropicFrame
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram–Schmidt on Bessel frames
 
-Take the columns of the inverse isometry indexed by the nonnegative part of the graded
-string. Left translation by the Bessel subgroup changes each of these columns by a
-combination of earlier ones. Thus their Euclidean Gram–Schmidt residuals are continuous
-observables independent of the representative used to measure the Bessel length.
-Conversely, for an odd string of length `2 * ϱ + 1` with `N ≠ 0`, some element of the unipotent
-Bessel group carries the Bessel frame of `y` to its Gram–Schmidt residuals
-(`TauCeti.exists_gradedBesselFrameVector_mul_eq_gramSchmidt`).
+Take the columns of the inverse isometry indexed by the nonnegative part of the graded string. Left
+translation by the Bessel subgroup changes each of these columns by a combination of earlier ones.
+Thus their Euclidean Gram–Schmidt residuals are continuous observables independent of the
+representative used to measure the Bessel length. Conversely, for an odd string of length
+$`2 \cdot \varrho + 1` with $`N \ne 0`, some element of the unipotent Bessel group carries the
+Bessel frame of $`y` to its Gram–Schmidt residuals
+({forward}`TauCeti.exists_gradedBesselFrameVector_mul_eq_gramSchmidt`).
 
 ## Provenance
 
-The frame, its invariance, and unipotent orthogonalization correspond to
-`New.orthoFrame_besselS_mul` and `New.exists_frameVector_mul_eq_orthoFrame` in
-`grh/src/New/Spanning/Bessel/Basic.lean` of [lsernau/grh-lean][short-proof].
+The frame, its invariance, and unipotent orthogonalization correspond to the source's lemma on the
+invariance of the orthogonal frame under Bessel multiplication (orthoFrame besselS mul in the
+namespace New) and
+[New.exists_frameVector_mul_eq_orthoFrame][Basic-349] in
+[grh/src/New/Spanning/Bessel/Basic.lean][Basic] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
+
+[Basic-349]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean#L349
 -/
 
 public section
@@ -46,7 +55,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] [Fintype X] [DecidableEq X] {N : 𝕜}
 
 local notation "G" => unitaryGroupOf (gradedGram X s N)
 
-/-- The Bessel frame at `y` is the family of nonnegative-grade string columns of `y⁻¹`,
+/-- The Bessel frame at {lean}`y` is the family of nonnegative-grade string columns of $`y^{-1}`,
 viewed as vectors with the Euclidean inner product. -/
 def gradedBesselFrameVector (y : G) (i : Fin ((s + 1) / 2)) : EuclideanSpace 𝕜 (X ⊕ Fin s) :=
   WithLp.toLp 2 fun a ↦ ((y⁻¹ : GL (X ⊕ Fin s) 𝕜) : Matrix _ _ 𝕜) a (gradedBesselFrameIndex X s i)
@@ -56,7 +65,7 @@ def gradedBesselFrameVector (y : G) (i : Fin ((s + 1) / 2)) : EuclideanSpace �
     gradedBesselFrameVector y i a =
       ((y⁻¹ : GL (X ⊕ Fin s) 𝕜) : Matrix _ _ 𝕜) a (gradedBesselFrameIndex X s i) := (rfl)
 
-/-- A Bessel frame vector is the corresponding column of `y⁻¹` in `EuclideanSpace`. -/
+/-- A Bessel frame vector is the corresponding column of $`y^{-1}` in {name}`EuclideanSpace`. -/
 theorem gradedBesselFrameVector_eq_toLp_col (y : G) (i : Fin ((s + 1) / 2)) :
     gradedBesselFrameVector y i =
       WithLp.toLp 2
@@ -64,8 +73,8 @@ theorem gradedBesselFrameVector_eq_toLp_col (y : G) (i : Fin ((s + 1) / 2)) :
   ext a
   simp only [gradedBesselFrameVector_apply, Matrix.col_apply]
 
-/-- For `a < (s + 1) / 2`, the `a`-th Bessel frame vector is the `(.inr ⟨a, _⟩)`-column of `y⁻¹`
-in `EuclideanSpace`. -/
+/-- For $`a < (s + 1) / 2`, the {lean}`a`-th Bessel frame vector is the
+$`\operatorname{inr}(a)`-column of $`y^{-1}` in {name}`EuclideanSpace`. -/
 theorem gradedBesselFrameVector_mk (y : G) (a : ℕ) (ha : a < (s + 1) / 2) :
     gradedBesselFrameVector y ⟨a, ha⟩ =
       WithLp.toLp 2
@@ -74,8 +83,8 @@ theorem gradedBesselFrameVector_mk (y : G) (a : ℕ) (ha : a < (s + 1) / 2) :
   rw [gradedBesselFrameVector_eq_toLp_col]
   simp only [gradedBesselFrameIndex_apply, Fin.castLE_mk]
 
-/-- The `gradedGram`-pairing of two Bessel frame vectors of `y` equals the corresponding
-entry of `gradedGram`. -/
+/-- The {name}`gradedGram`-pairing of two Bessel frame vectors of {lean}`y` equals the corresponding
+entry of {name}`gradedGram`. -/
 theorem inner_gradedBesselFrameVector_toEuclideanLin_gradedGram (y : G)
     (i j : Fin ((s + 1) / 2)) :
     ⟪gradedBesselFrameVector y i,
@@ -113,9 +122,10 @@ theorem continuous_gramSchmidt_gradedBesselFrameVector (i : Fin ((s + 1) / 2)) :
   Continuous.gramSchmidt i (fun j _ ↦ continuous_gradedBesselFrameVector j)
     (fun y ↦ (linearIndependent_gradedBesselFrameVector y).linearIndepOn _)
 
-/-- Left multiplication by an element `u ∈ gradedBesselGroup X s N` expresses each Bessel frame
-vector of `y` as the corresponding frame vector of `u * y` plus a combination of earlier frame
-vectors of `u * y`, with coefficients given by the frame block of `u`. -/
+/-- Left multiplication by an element $`u \in \operatorname{gradedBesselGroup}(X, s, N)` expresses
+each Bessel frame vector of {lean}`y` as the corresponding frame vector of $`u \cdot y` plus a
+combination of earlier frame vectors of $`u \cdot y`, with coefficients given by the frame block of
+{lean}`u`. -/
 theorem gradedBesselFrameVector_eq_sum_of_mem_gradedBesselGroup (y : G)
     (u : gradedBesselGroup X s N) (j : Fin ((s + 1) / 2)) :
     gradedBesselFrameVector y j =
@@ -197,8 +207,9 @@ private theorem inner_gramSchmidt_last_eq_zero_of_star_ne {ϱ : ℕ} (hNs : star
     (fun j hj ↦ inner_eq_zero_symm.mpr (hv j (lt_trans hj a.isLt)))]
   exact inner_eq_zero_symm.mpr (hv ⟨a, by omega⟩ a.isLt)
 
-/-- For an odd string of length `2 * ϱ + 1` with `N ≠ 0`, some element of the unipotent Bessel
-group carries the Bessel frame of `y` to its unnormalized Gram–Schmidt residuals. -/
+/-- For an odd string of length $`2 \cdot \varrho + 1` with $`N \ne 0`, some element of the
+unipotent Bessel group carries the Bessel frame of {lean}`y` to its unnormalized Gram–Schmidt
+residuals. -/
 theorem exists_gradedBesselFrameVector_mul_eq_gramSchmidt {ϱ : ℕ} (hN : N ≠ 0)
     (y : unitaryGroupOf (gradedGram X (2 * ϱ + 1) N)) :
     ∃ u : gradedUnipotent X (2 * ϱ + 1) N,

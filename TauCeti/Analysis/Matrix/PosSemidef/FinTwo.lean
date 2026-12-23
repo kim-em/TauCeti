@@ -8,29 +8,34 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Positivity and square roots of `2 × 2` matrices
+# Positivity and square roots of $`2 \times 2` matrices
 
-A Hermitian `2 × 2` matrix is positive semidefinite exactly when its trace and
+A Hermitian $`2 \times 2` matrix is positive semidefinite exactly when its trace and
 determinant are nonnegative. For a real symmetric matrix, this is equivalent to
 nonnegativity of both diagonal entries and of the determinant.
 
-The continuous-functional-calculus square root of a positive-semidefinite `2 × 2` matrix `H` has a
-closed form in terms of its trace `t` and determinant `δ`:
+The continuous-functional-calculus square root of a positive-semidefinite $`2 \times 2` matrix $`H`
+has a closed form in terms of its trace $`t` and determinant $`\delta`:
 
-`√H = (t + 2 √δ) ^ (-1 / 2) • (H + √δ • 1)`
+$`\sqrt{H} = (t + 2 \sqrt{\delta})^{-1 / 2} \cdot (H + \sqrt{\delta} \cdot 1)`
 
-(`Matrix.PosSemidef.sqrt_fin_two`). By the Cayley–Hamilton theorem `H * H = t • H - δ • 1`, the
-positive-semidefinite matrix `H + √δ • 1` squares to `(t + 2 √δ) • H`, and `√H` is the unique
-positive-semidefinite square root. For `det H = 1`, as for `H = g * gᴴ` with `g ∈ SL(2, 𝕜)`, this
-is the formula `√H = (t + 2) ^ (-1 / 2) • (H + 1)` for the positive polar factor of `g`, which
-makes the polar decomposition of `SL(2, 𝕜)` explicit.
+({forward}`Matrix.PosSemidef.sqrt_fin_two`). By the Cayley–Hamilton theorem
+$`H \cdot H = t \cdot H - \delta \cdot 1`, the positive-semidefinite matrix
+$`H + \sqrt{\delta} \cdot 1` squares to $`(t + 2 \sqrt{\delta}) \cdot H`, and $`\sqrt{H}` is the
+unique positive-semidefinite square root. For $`\det H = 1`, as for $`H = g \cdot g^{\mathsf{H}}`
+with $`g \in \operatorname{SL}(2, \mathbb{k})`, this is the formula
+$`\sqrt{H} = (t + 2)^{-1 / 2} \cdot (H + 1)` for the positive polar factor of $`g`, which makes the
+polar decomposition of $`\operatorname{SL}(2, \mathbb{k})` explicit.
 
 ## References
 
-* Bernard W. Levinger, *The square root of a `2 × 2` matrix*, Mathematics Magazine **53** (1980),
-  222–224.
+* Bernard W. Levinger, _The square root of a $`2 \times 2` matrix_, Mathematics Magazine *53*
+  (1980), 222–224.
 -/
 
 public section
@@ -41,7 +46,7 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- A Hermitian `2 × 2` matrix is positive semidefinite exactly when its trace and
+/-- A Hermitian $`2 \times 2` matrix is positive semidefinite exactly when its trace and
 determinant are nonnegative. -/
 theorem IsHermitian.posSemidef_iff_trace_nonneg_and_det_nonneg
     {H : Matrix (Fin 2) (Fin 2) 𝕜} (hH : H.IsHermitian) :
@@ -56,7 +61,7 @@ theorem IsHermitian.posSemidef_iff_trace_nonneg_and_det_nonneg
   fin_cases i <;> dsimp <;> nlinarith
 
 /-- The diagonal entries and determinant characterize positivity of a real symmetric
-`2 × 2` matrix, also when it is regarded as a complex matrix. -/
+$`2 \times 2` matrix, also when it is regarded as a complex matrix. -/
 theorem posSemidef_fin_two_ofReal_iff (a b c : ℝ) :
     (!![(a : 𝕜), (b : 𝕜); (b : 𝕜), (c : 𝕜)]).PosSemidef ↔
       0 ≤ a ∧ 0 ≤ c ∧ b ^ 2 ≤ a * c := by
@@ -78,9 +83,10 @@ theorem posSemidef_fin_two_ofReal_iff (a b c : ℝ) :
       ← RCLike.ofReal_mul, ← RCLike.ofReal_sub, RCLike.ofReal_nonneg]
     constructor <;> nlinarith
 
-/-- **The square root of a positive-semidefinite `2 × 2` matrix.** If `H` is positive semidefinite
-with trace `t` and determinant `δ`, then `√H = (t + 2 √δ) ^ (-1 / 2) • (H + √δ • 1)`. For `H = 0`
-both sides vanish, and for `det H = 1` this reads `√H = (t + 2) ^ (-1 / 2) • (H + 1)`. -/
+/-- *The square root of a positive-semidefinite $`2 \times 2` matrix.* If {lean}`H` is positive
+semidefinite with trace $`t` and determinant $`\delta`, then
+$`\sqrt{H} = (t + 2 \sqrt{\delta})^{-1 / 2} \cdot (H + \sqrt{\delta} \cdot 1)`. For $`H = 0` both
+sides vanish, and for {lean}`det H = 1` this reads $`\sqrt{H} = (t + 2)^{-1 / 2} \cdot (H + 1)`. -/
 theorem PosSemidef.sqrt_fin_two {H : Matrix (Fin 2) (Fin 2) 𝕜} (hH : H.PosSemidef) :
     CFC.sqrt H = (√(RCLike.re H.trace + 2 * √(RCLike.re H.det)))⁻¹ •
       (H + √(RCLike.re H.det) • (1 : Matrix (Fin 2) (Fin 2) 𝕜)) := by
@@ -111,8 +117,9 @@ theorem PosSemidef.sqrt_fin_two {H : Matrix (Fin 2) (Fin 2) 𝕜} (hH : H.PosSem
       RCLike.ofReal_zero]
   · rw [← mul_inv, Real.mul_self_sqrt hs.le, inv_mul_cancel₀ hs.ne', one_smul]
 
-/-- **The square root of a positive-semidefinite `2 × 2` matrix of determinant one.** If `H` is
-positive semidefinite with trace `t` and determinant `1`, then `√H = (t + 2) ^ (-1 / 2) • (H + 1)`.
+/-- *The square root of a positive-semidefinite $`2 \times 2` matrix of determinant one.* If
+{lean}`H` is positive semidefinite with trace $`t` and determinant $`1`, then
+$`\sqrt{H} = (t + 2)^{-1 / 2} \cdot (H + 1)`.
 -/
 theorem PosSemidef.sqrt_fin_two_of_det_eq_one {H : Matrix (Fin 2) (Fin 2) 𝕜} (hH : H.PosSemidef)
     (hdet : H.det = 1) :

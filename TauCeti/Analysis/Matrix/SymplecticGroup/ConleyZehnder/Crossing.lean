@@ -12,90 +12,100 @@ import TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Homotopy
 import TauCeti.LinearAlgebra.QuadraticForm.Isometry
 import TauCeti.LinearAlgebra.QuadraticForm.Radical
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The crossing form formula for the Conley–Zehnder index
 
-Let `Ψ : [0, 1] → Sp(2n, ℝ)` be a path of symplectic matrices. Its *crossings* are the parameters
-`t` at which `Ψ t` has the eigenvalue `1`, that is, at which the graph of `Ψ t` meets the diagonal.
-At a crossing `t` where `Ψ` has derivative `Ψ' t`, the *crossing form* of Robbin and Salamon is the
-quadratic form
+Let $`\Psi : [0, 1] \to \operatorname{Sp}(2n, \mathbb{R})` be a path of symplectic matrices. Its
+_crossings_ are the parameters $`t` at which $`\Psi t` has the eigenvalue $`1`, that is, at which
+the graph of $`\Psi t` meets the diagonal. At a crossing $`t` where $`\Psi` has derivative
+$`\Psi' t`, the _crossing form_ of Robbin and Salamon is the quadratic form
 
-`Γ(Ψ, t) (v) = -v ⬝ᵥ J Ψ'(t) v`, `v ∈ ker (Ψ t - 1)`,
+$`\Gamma(\Psi, t)(v) = -v \cdot J \Psi'(t) v`, $`v \in \ker(\Psi(t) - 1)`,
 
-that is, `Matrix.crossingForm (Ψ t - 1) (-(J * Ψ' t))`. Writing `Ψ' = J S Ψ` with `S` symmetric,
-as for the linearized flow of a Hamiltonian, this is the form `v ↦ v ⬝ᵥ S v` of `S` on the fixed
-vectors of `Ψ t` (`Matrix.crossingForm_sub_one_neg_J_mul_J_mul_mul`). A crossing is *regular*
-when its crossing form is nondegenerate.
+that is, $`\operatorname{crossingForm}(\Psi(t) - 1, -(J \Psi'(t)))`. Writing $`\Psi' = J S \Psi`
+with $`S` symmetric, as for the linearized flow of a Hamiltonian, this is the form
+$`v \mapsto v \cdot S v` of $`S` on the fixed vectors of $`\Psi t`
+({forward}`Matrix.crossingForm_sub_one_neg_J_mul_J_mul_mul`). A crossing is _regular_ when its
+crossing form is nondegenerate.
 
 This file proves the crossing form formula for the Conley–Zehnder index
-`TauCeti.GLSymplectic.conleyZehnderIndex` of a path whose crossings are regular
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`):
+{name}`TauCeti.GLSymplectic.conleyZehnderIndex` of a path whose crossings are regular
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`):
 
-`CZ(Ψ) = -((sign Γ(Ψ, 0) + sign Γ(Ψ, 1)) / 2 + ∑ᶠ t ∈ (0, 1), sign Γ(Ψ, t))`.
+$`\operatorname{CZ}(\Psi) = -((\operatorname{sign} \Gamma(\Psi, 0) + \operatorname{sign} \Gamma(\Psi, 1)) / 2 + \sum_{t \in (0, 1)} \operatorname{sign} \Gamma(\Psi, t))`.
 
 The crossings at the endpoints count one half, parameters that are not crossings contribute zero,
-and the sign is the convention `CZ = -μ_RS` of `TauCeti.GLSymplectic.conleyZehnderIndex`. The path
-may have the eigenvalue `-1` anywhere, including at its crossings. For the path `t ↦ exp (t J S)`
-with `S` small, symmetric and nondegenerate, the only crossing is `t = 0`, where the crossing form
-is the form of `S` on the whole space, and the formula returns the normalization
-`-signature(S) / 2` of `TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two`.
+and the sign is the convention $`\operatorname{CZ} = -\mu_{RS}` of
+{name}`TauCeti.GLSymplectic.conleyZehnderIndex`. The path may have the eigenvalue $`-1` anywhere,
+including at its crossings. For the path $`t \mapsto \exp(t J S)` with $`S` small, symmetric and
+nondegenerate, the only crossing is $`t = 0`, where the crossing form is the form of $`S` on the
+whole space, and the formula returns the normalization $`-\operatorname{signature}(S) / 2` of
+{name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_signature_div_two`.
 
-**Paths avoiding `-1`.** For a path avoiding the eigenvalue `-1`, the index is half the drop of the
-signature of the symmetric matrices `K t = (Ψ t)ᵀ J - J Ψ t`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`), and the change
-of the signature of a path of symmetric matrices with regular crossings is given by the signatures
-of its crossing forms (`Matrix.signature_sub_signature_eq_crossingForm_add_two_mul_finsum`). The
-crossings of `K` are those of `Ψ`: a symplectic `Ψ` satisfies `Ψᵀ J - J Ψ = (Ψ + 1)ᵀ (-J (Ψ - 1))`,
-so `K t` and `Ψ t - 1` have the same kernel when `Ψ t + 1` is invertible. On every vector `v`,
-`v ⬝ᵥ (Bᵀ J - J B) v = 2 (-v ⬝ᵥ J B v)`, so the crossing form of `K` is twice the crossing form
-`Γ(Ψ, t)`, with the same signature.
+*Paths avoiding $`-1`.* For a path avoiding the eigenvalue $`-1`, the index is half the drop of the
+signature of the symmetric matrices $`K t = (\Psi t)^T J - J \Psi t`
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`), and the
+change of the signature of a path of symmetric matrices with regular crossings is given by the
+signatures of its crossing forms
+({name}`Matrix.signature_sub_signature_eq_crossingForm_add_two_mul_finsum`). The crossings of $`K`
+are those of $`\Psi`: a symplectic $`\Psi` satisfies
+$`\Psi^T J - J \Psi = (\Psi + 1)^T (-J (\Psi - 1))`, so $`K t` and $`\Psi t - 1` have the same
+kernel when $`\Psi t + 1` is invertible. On every vector $`v`,
+$`v \cdot (B^T J - J B) v = 2 (-v \cdot J B v)`, so the crossing form of $`K` is twice the crossing
+form $`\Gamma(\Psi, t)`, with the same signature.
 
-**Other complements.** In terms of graphs, `Ψ + 1` is invertible when the graph of `Ψ` is
-transverse to the graph of `-1`, a complement of the diagonal. At a crossing where `Ψ` also has the
-eigenvalue `-1` that complement is not transverse, and another one is used. For a scalar `c`,
-`K_c = Ψᵀ J - J Ψ + c (Ψ - 1)ᵀ (Ψ - 1)` factors as `(Ψ + 1 - c J (Ψ - 1))ᵀ (-J (Ψ - 1))`
-(`Matrix.transpose_mul_J_sub_J_mul_add_smul_eq_transpose_mul_neg_J_mul`), so its kernel is still
-the space of fixed vectors of `Ψ` where `Ψ + 1 - c J (Ψ - 1)` is invertible, and on that space the
-correction `c (Ψ'ᵀ (Ψ - 1) + (Ψ - 1)ᵀ Ψ')` of its derivative vanishes: its crossing form is again
-twice `Γ(Ψ, t)`. Every symplectic `Ψ` admits such a `c` in any interval `(-ε, ε)`: the determinant
-of `Ψ + 1 - c J (Ψ - 1)` is a polynomial in `c`, which at `c = i` is, up to a factor, the
-determinant of the straightened graph frame of `Ψ`, and so does not vanish identically
-(`TauCeti.exists_mem_Ioo_isUnit_det_add_one_sub_smul`).
+*Other complements.* In terms of graphs, $`\Psi + 1` is invertible when the graph of $`\Psi` is
+transverse to the graph of $`-1`, a complement of the diagonal. At a crossing where $`\Psi` also has
+the eigenvalue $`-1` that complement is not transverse, and another one is used. For a scalar $`c`,
+$`K_c = \Psi^T J - J \Psi + c (\Psi - 1)^T (\Psi - 1)` factors as
+$`(\Psi + 1 - c J (\Psi - 1))^T (-J (\Psi - 1))`
+({name}`Matrix.transpose_mul_J_sub_J_mul_add_smul_eq_transpose_mul_neg_J_mul`), so its kernel is
+still the space of fixed vectors of $`\Psi` where $`\Psi + 1 - c J (\Psi - 1)` is invertible, and on
+that space the correction $`c (\Psi'^T (\Psi - 1) + (\Psi - 1)^T \Psi')` of its derivative vanishes:
+its crossing form is again twice $`\Gamma(\Psi, t)`. Every symplectic $`\Psi` admits such a $`c` in
+any interval $`(-\varepsilon, \varepsilon)`: the determinant of $`\Psi + 1 - c J (\Psi - 1)` is a
+polynomial in $`c`, which at $`c = i` is, up to a factor, the determinant of the straightened graph
+frame of $`\Psi`, and so does not vanish identically
+({name}`TauCeti.exists_mem_Ioo_isUnit_det_add_one_sub_smul`).
 
-To compute the index from `K_c`, the path is sheared. With `N = 1 - (c / 2) J (Ψ - 1)`, the
-shear `Φ = 1 + (Ψ - 1) N⁻¹` (`Matrix.symplecticShear`) is symplectic and has the same fixed
-vectors as `Ψ`. Also `(Φ + 1) N = Ψ + 1 - c J (Ψ - 1)` and `Nᵀ (Φᵀ J - J Φ) N = K_c`.
-For `|c|` small, the shears by `s c / 2`, `s ∈ [0, 1]`, are a homotopy from `Ψ` to `Φ` along which
-the eigenvalue `1` keeps its multiplicity at the endpoints, so `Ψ` and `Φ` have the same index
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_finrank_eigenspace_eq`). The path `Φ`
-avoids `-1`, and by Sylvester's law of inertia its index is half the drop of the signature of
-`K_c`.
+To compute the index from $`K_c`, the path is sheared. With $`N = 1 - (c / 2) J (\Psi - 1)`, the
+shear $`\Phi = 1 + (\Psi - 1) N^{-1}` ({name}`Matrix.symplecticShear`) is symplectic and has the
+same fixed vectors as $`\Psi`. Also $`(\Phi + 1) N = \Psi + 1 - c J (\Psi - 1)` and
+$`N^T (\Phi^T J - J \Phi) N = K_c`. For $`|c|` small, the shears by $`s c / 2`, $`s \in [0, 1]`, are
+a homotopy from $`\Psi` to $`\Phi` along which the eigenvalue $`1` keeps its multiplicity at the
+endpoints, so $`\Psi` and $`\Phi` have the same index
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_finrank_eigenspace_eq`). The path
+$`\Phi` avoids $`-1`, and by Sylvester's law of inertia its index is half the drop of the signature
+of $`K_c`.
 
-The formula is local. The open sets of parameters at which `Ψ + 1 - c J (Ψ - 1)` is invertible,
-for `|c|` below a bound making all the shears defined, cover `[0, 1]`, and the Lebesgue number
-lemma subdivides `[0, 1]` into intervals each contained in one of them. On each interval the index
-is the crossing sum, the crossings being the singular parameters of `K_c`, which are isolated
-because they are regular; so the crossings are finitely many. The index is additive under
-catenation, and so is the crossing sum, an interior subdivision point counting one half on each
-side.
+The formula is local. The open sets of parameters at which $`\Psi + 1 - c J (\Psi - 1)` is
+invertible, for $`|c|` below a bound making all the shears defined, cover $`[0, 1]`, and the
+Lebesgue number lemma subdivides $`[0, 1]` into intervals each contained in one of them. On each
+interval the index is the crossing sum, the crossings being the singular parameters of $`K_c`, which
+are isolated because they are regular; so the crossings are finitely many. The index is additive
+under catenation, and so is the crossing sum, an interior subdivision point counting one half on
+each side.
 
 ## Main results
 
-* `Matrix.crossingForm_sub_one_neg_J_mul_J_mul_mul`: for `Ψ' = J S Ψ`, the crossing form is the
-  form of `S` on the fixed vectors of `Ψ`.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`:
+* {forward}`Matrix.crossingForm_sub_one_neg_J_mul_J_mul_mul`: for $`\Psi' = J S \Psi`, the crossing
+  form is the form of $`S` on the fixed vectors of $`\Psi`.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_crossingForm_add_finsum`:
   the crossing form formula for the Conley–Zehnder index of a path with regular crossings.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
-  Section 4 (the Conley–Zehnder index of a path of symplectic matrices, its crossing form
-  `Γ(Ψ, t) = ω₀(v, Ψ'(t) v)` on `ker (Ψ(t) - 1)` and the formula for paths with regular
-  crossings).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the crossing form of a path `Ψ' = J S Ψ` as the form of
-  `S` on the fixed vectors).
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844, Section 4
+  (the Conley–Zehnder index of a path of symplectic matrices, its crossing form
+  $`\Gamma(\Psi, t) = \omega_0(v, \Psi'(t) v)` on $`\ker (\Psi(t) - 1)` and the formula for paths
+  with regular crossings).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the crossing form of a path $`\Psi' = J S \Psi` as the form
+  of $`S` on the fixed vectors).
 -/
 
 public section
@@ -107,8 +117,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R]
 
-/-- **The crossing form of a Hamiltonian path.** If `Ψ' = J S Ψ`, the crossing form of `Ψ` with
-derivative `Ψ'` is the quadratic form of `S` on the fixed vectors of `Ψ`. -/
+/-- *The crossing form of a Hamiltonian path.* If $`\Psi' = J S \Psi`, the crossing form of
+{lean}`Ψ` with derivative $`\Psi'` is the quadratic form of {lean}`S` on the fixed vectors of
+{lean}`Ψ`. -/
 theorem crossingForm_sub_one_neg_J_mul_J_mul_mul (Ψ S : Matrix (n ⊕ n) (n ⊕ n) R) :
     crossingForm (Ψ - 1) (-(J n R * (J n R * S * Ψ))) = crossingForm (Ψ - 1) S := by
   ext x
@@ -116,26 +127,28 @@ theorem crossingForm_sub_one_neg_J_mul_J_mul_mul (Ψ S : Matrix (n ⊕ n) (n ⊕
     simpa [sub_mulVec, sub_eq_zero] using LinearMap.mem_ker.1 x.property
   simp [crossingForm_apply, ← Matrix.mul_assoc, J_squared, ← mulVec_mulVec, hfix]
 
-/-- The symmetric matrix `Ψᵀ J - J Ψ + c • ((Ψ - 1)ᵀ (Ψ - 1))`, whose kernel is the space of fixed
-vectors of `Ψ` where `Ψ + 1 - c • (J (Ψ - 1))` is invertible
-(`Matrix.ker_mulVecLin_transpose_mul_J_sub_J_mul_add_smul`). -/
+/-- The symmetric matrix $`\Psi^T J - J \Psi + c \cdot ((\Psi - 1)^T (\Psi - 1))`, whose kernel is
+the space of fixed vectors of {lean}`Ψ` where $`\Psi + 1 - c \cdot (J (\Psi - 1))` is invertible
+({name}`Matrix.ker_mulVecLin_transpose_mul_J_sub_J_mul_add_smul`). -/
 private noncomputable def crossingMatrix (c : R) (Ψ : Matrix (n ⊕ n) (n ⊕ n) R) :
     Matrix (n ⊕ n) (n ⊕ n) R :=
   Ψᵀ * J n R - J n R * Ψ + c • ((Ψ - 1)ᵀ * (Ψ - 1))
 
-/-- The derivative of `crossingMatrix c` at `Ψ` in the direction `Ψ'`. -/
+/-- The derivative of {name}`Matrix.crossingMatrix` $`c` at {lean}`Ψ` in the direction {lean}`Ψ'`.
+-/
 private noncomputable def crossingMatrixDeriv (c : R) (Ψ Ψ' : Matrix (n ⊕ n) (n ⊕ n) R) :
     Matrix (n ⊕ n) (n ⊕ n) R :=
   Ψ'ᵀ * J n R - J n R * Ψ' + c • (Ψ'ᵀ * (Ψ - 1) + (Ψ - 1)ᵀ * Ψ')
 
-/-- The matrix `crossingMatrix c Ψ` is symmetric. -/
+/-- The matrix {lean}`crossingMatrix c Ψ` is symmetric. -/
 private theorem isSymm_crossingMatrix (c : R) (Ψ : Matrix (n ⊕ n) (n ⊕ n) R) :
     (crossingMatrix c Ψ).IsSymm :=
   IsSymm.add (transpose_transpose_mul_J_sub_J_mul Ψ) ((isSymm_transpose_mul_self (Ψ - 1)).smul c)
 
-/-- When `det (Ψ + 1 - c • (J * (Ψ - 1)))` is a non-zero-divisor, the crossing form of
-`crossingMatrix c` at `Ψ` with derivative `crossingMatrixDeriv c Ψ Ψ'` is isometric to twice the
-crossing form of `Ψ` with derivative `Ψ'`. -/
+/-- When $`\det (\Psi + 1 - c \cdot (J \cdot (\Psi - 1)))` is a non-zero-divisor, the crossing form
+of {name}`Matrix.crossingMatrix` $`c` at {lean}`Ψ` with derivative
+{lean}`crossingMatrixDeriv c Ψ Ψ'` is isometric to twice the crossing form of {lean}`Ψ` with
+derivative {lean}`Ψ'`. -/
 private noncomputable def crossingFormIsometryEquivSymplectic {Ψ : Matrix (n ⊕ n) (n ⊕ n) R}
     (hΨ : Ψ ∈ symplecticGroup n R) {c : R}
     (h : (Ψ + 1 - c • (J n R * (Ψ - 1))).det ∈ nonZeroDivisors R)
@@ -164,10 +177,11 @@ namespace GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Shearing a path.** If the shears `symplecticShear (s b) (Ψ t)`, `s ∈ [0, 1]`, of the
-matrices `Ψ t` of a path `γ` are all defined, then the path `t ↦ symplecticShear b (Ψ t)` has the
-same Conley–Zehnder index as `γ`: the shears form a homotopy along which the eigenvalue `1` of the
-endpoints keeps its multiplicity. -/
+/-- *Shearing a path.* If the shears $`\operatorname{symplecticShear}(s(b), \Psi(t))`,
+$`s \in [0, 1]`, of the matrices $`\Psi t` of a path {lean}`γ` are all defined, then the path
+$`t \mapsto \operatorname{symplecticShear}(b, \Psi(t))` has the same Conley–Zehnder index as
+{lean}`γ`: the shears form a homotopy along which the eigenvalue $`1` of the endpoints keeps its
+multiplicity. -/
 private theorem exists_path_shear_and_conleyZehnderIndex_eq {A B : GLSymplectic n ℝ}
     (γ : Path A B) {b : ℝ}
     (hN : ∀ s t : I, IsUnit (1 - ((s : ℝ) * b) • (J n ℝ *
@@ -204,14 +218,16 @@ private theorem exists_path_shear_and_conleyZehnderIndex_eq {A B : GLSymplectic 
     (fun t ↦ rfl) (fun s ↦ by rw [hF, eigenspace_symplecticShear (hN s 0)])
     fun s ↦ by rw [hF, eigenspace_symplecticShear (hN s 1)]
 
-/-- **The Conley–Zehnder index through a complement `c`.** Let `γ` be a path of symplectic
-matrices `Ψ t` such that `Ψ t + 1 - c • (J (Ψ t - 1))` is invertible for every `t`, and such that
-the shears `symplecticShear (s c / 2) (Ψ t)`, `s ∈ [0, 1]`, are defined. Then the Conley–Zehnder
-index of `γ` is half the drop of the signature of `crossingMatrix c` from `Ψ 0` to `Ψ 1`. For
-`c = 0` this is `TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`,
-to which the general case reduces by shearing: the path `t ↦ symplecticShear (c / 2) (Ψ t)` has the
-same index and avoids the eigenvalue `-1`, and its matrices `Ψᵀ J - J Ψ` are congruent to
-`crossingMatrix c (Ψ t)`. -/
+/-- *The Conley–Zehnder index through a complement {lean}`c`.* Let {lean}`γ` be a path of symplectic
+matrices $`\Psi t` such that $`\Psi(t) + 1 - c \cdot (J (\Psi(t) - 1))` is invertible for every
+$`t`, and such that the shears $`\operatorname{symplecticShear}(s(c) / 2, \Psi(t))`,
+$`s \in [0, 1]`, are defined. Then the Conley–Zehnder index of {lean}`γ` is half the drop of the
+signature of {name}`Matrix.crossingMatrix` $`c` from $`\Psi 0` to $`\Psi 1`. For $`c = 0` this is
+{name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`, to which the
+general case reduces by shearing: the path
+$`t \mapsto \operatorname{symplecticShear}(c / 2, \Psi(t))` has the same index and avoids the
+eigenvalue $`-1`, and its matrices $`\Psi^T J - J \Psi` are congruent to
+$`\operatorname{crossingMatrix}(c, \Psi(t))`. -/
 private theorem conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one_sub_smul
     {A B : GLSymplectic n ℝ} (γ : Path A B) {c : ℝ}
     (hN : ∀ s t : I, IsUnit (1 - ((s : ℝ) * (c / 2)) • (J n ℝ *
@@ -253,13 +269,14 @@ private theorem conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one_sub_sm
 
 /-! ### Crossings -/
 
-/-- The signature of the crossing form of `Ψ` at `t`, for the derivative `Ψ' t`. -/
+/-- The signature of the crossing form of {lean}`Ψ` at {lean}`t`, for the derivative {lean}`Ψ' t`.
+-/
 private noncomputable def crossingSig (Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ) (t : ℝ) : ℤ :=
   (sigPos (crossingForm (Ψ t - 1) (-(J n ℝ * Ψ' t))) : ℤ) -
     sigNeg (crossingForm (Ψ t - 1) (-(J n ℝ * Ψ' t)))
 
-/-- Where `Ψ t` does not have the eigenvalue `1` the crossing form lives on the zero space, so its
-signature vanishes. -/
+/-- Where {lean}`Ψ t` does not have the eigenvalue $`1` the crossing form lives on the zero space,
+so its signature vanishes. -/
 private theorem crossingSig_eq_zero {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ} {t : ℝ}
     (h : (Ψ t - 1).det ≠ 0) : crossingSig Ψ Ψ' t = 0 := by
   have hfin : Module.finrank ℝ (LinearMap.ker (Ψ t - 1).mulVecLin) = 0 :=
@@ -267,7 +284,8 @@ private theorem crossingSig_eq_zero {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n)
   simp [crossingSig, QuadraticForm.sigPos_eq_zero_of_finrank_eq_zero _ hfin,
     QuadraticForm.sigNeg_eq_zero_of_finrank_eq_zero _ hfin]
 
-/-- The entries of `Ψᵀ J - J Ψ` have the derivatives of the entries of `Ψ'ᵀ J - J Ψ'`. -/
+/-- The entries of $`\Psi^T J - J \Psi` have the derivatives of the entries of
+$`\Psi'^T J - J \Psi'`. -/
 private theorem hasDerivWithinAt_transpose_mul_J_sub_J_mul
     {Ψ : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ} {Ψ' : Matrix (n ⊕ n) (n ⊕ n) ℝ} {s : Set ℝ} {t : ℝ}
     (h : ∀ i j, HasDerivWithinAt (fun r ↦ Ψ r i j) (Ψ' i j) s t) (i j : n ⊕ n) :
@@ -277,8 +295,8 @@ private theorem hasDerivWithinAt_transpose_mul_J_sub_J_mul
   exact (HasDerivWithinAt.fun_sum fun k _ ↦ (h k i).mul_const _).sub
     (HasDerivWithinAt.fun_sum fun k _ ↦ (h k j).const_mul _)
 
-/-- The entries of `crossingMatrix c (Ψ r)` have the derivatives of the entries of
-`crossingMatrixDeriv c (Ψ t) Ψ'`. -/
+/-- The entries of $`\operatorname{crossingMatrix}(c, \Psi(r))` have the derivatives of the entries
+of {lean}`crossingMatrixDeriv c (Ψ t) Ψ'`. -/
 private theorem hasDerivWithinAt_crossingMatrix
     {Ψ : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ} {Ψ' : Matrix (n ⊕ n) (n ⊕ n) ℝ} {s : Set ℝ} {t : ℝ}
     (c : ℝ) (h : ∀ i j, HasDerivWithinAt (fun r ↦ Ψ r i j) (Ψ' i j) s t) (i j : n ⊕ n) :
@@ -294,7 +312,8 @@ private theorem hasDerivWithinAt_crossingMatrix
   simpa only [crossingMatrix, crossingMatrixDeriv, Matrix.add_apply, Matrix.smul_apply,
     smul_eq_mul] using (hasDerivWithinAt_transpose_mul_J_sub_J_mul h i j).fun_add (hsum.const_mul c)
 
-/-- The signature of the crossing form of `crossingMatrix c` is that of the crossing form of `Ψ`. -/
+/-- The signature of the crossing form of {name}`Matrix.crossingMatrix` $`c` is that of the crossing
+form of {lean}`Ψ`. -/
 private theorem sigPos_sub_sigNeg_crossingForm_crossingMatrix
     {Ψ : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hΨ : Ψ ∈ symplecticGroup n ℝ) {c : ℝ}
     (h : IsUnit (Ψ + 1 - c • (J n ℝ * (Ψ - 1))).det) (Ψ' : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
@@ -307,8 +326,8 @@ private theorem sigPos_sub_sigNeg_crossingForm_crossingMatrix
   rw [e.sigPos_eq, e.sigNeg_eq, QuadraticForm.sigPos_smul_of_pos _ two_pos,
     QuadraticForm.sigNeg_smul_of_pos _ two_pos]
 
-/-- Where `Ψ + 1 - c • (J (Ψ - 1))` is invertible, a regular crossing of `Ψ` is a regular crossing
-of `crossingMatrix c`. -/
+/-- Where $`\Psi + 1 - c \cdot (J (\Psi - 1))` is invertible, a regular crossing of {lean}`Ψ` is a
+regular crossing of {name}`Matrix.crossingMatrix` $`c`. -/
 private theorem nondegenerate_crossingForm_crossingMatrix
     {Ψ Ψ' : Matrix (n ⊕ n) (n ⊕ n) ℝ} (hΨ : Ψ ∈ symplecticGroup n ℝ) {c : ℝ}
     (h : IsUnit (Ψ + 1 - c • (J n ℝ * (Ψ - 1))).det)
@@ -317,7 +336,7 @@ private theorem nondegenerate_crossingForm_crossingMatrix
   (crossingFormIsometryEquivSymplectic hΨ h.mem_nonZeroDivisors Ψ').nondegenerate_iff.2
     ((QuadraticMap.nondegenerate_smul_iff (isUnit_iff_ne_zero.2 two_ne_zero) _).2 hreg)
 
-/-- The matrix `crossingMatrix c (Ψ t)` is continuous where `Ψ` is. -/
+/-- The matrix $`\operatorname{crossingMatrix}(c, \Psi(t))` is continuous where {lean}`Ψ` is. -/
 private theorem continuousOn_crossingMatrix {Ψ : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ} {s : Set ℝ}
     (hΨc : ContinuousOn Ψ s) (c : ℝ) : ContinuousOn (fun t ↦ crossingMatrix c (Ψ t)) s :=
   ((((continuous_id.matrix_transpose.matrix_mul continuous_const).sub
@@ -325,15 +344,16 @@ private theorem continuousOn_crossingMatrix {Ψ : ℝ → Matrix (n ⊕ n) (n �
       (((continuous_id.sub continuous_const).matrix_transpose.matrix_mul
         (continuous_id.sub continuous_const)).const_smul c)).comp_continuousOn hΨc)
 
-/-- The determinant of `M + 1 - c • (J (M - 1))` is continuous in the matrix `M`. -/
+/-- The determinant of $`M + 1 - c \cdot (J (M - 1))` is continuous in the matrix $`M`. -/
 private theorem continuous_det_add_one_sub_smul (c : ℝ) :
     Continuous fun M : Matrix (n ⊕ n) (n ⊕ n) ℝ ↦ (M + 1 - c • (J n ℝ * (M - 1))).det :=
   ((continuous_id.add continuous_const).sub ((continuous_const.matrix_mul
     (continuous_id.sub continuous_const)).const_smul c)).matrix_det
 
-/-- Along a path `Ψ` of symplectic matrices on `[a, b]` such that `Ψ + 1 - c • (J (Ψ - 1))` stays
-invertible, with regular crossings, the signature of `crossingMatrix c Ψ` changes by the signatures
-of the crossing forms of `Ψ`, counted twice at the interior crossings and once at the endpoints. -/
+/-- Along a path {lean}`Ψ` of symplectic matrices on $`[a, b]` such that
+$`\Psi + 1 - c \cdot (J (\Psi - 1))` stays invertible, with regular crossings, the signature of
+$`\operatorname{crossingMatrix}(c, \Psi)` changes by the signatures of the crossing forms of
+{lean}`Ψ`, counted twice at the interior crossings and once at the endpoints. -/
 private theorem signature_crossingMatrix_sub_signature {a b : ℝ} (hab : a < b)
     {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ} (hΨc : ContinuousOn Ψ (Icc a b))
     (hmem : ∀ t ∈ Icc a b, Ψ t ∈ symplecticGroup n ℝ) {c : ℝ}
@@ -375,8 +395,8 @@ private theorem signature_crossingMatrix_sub_signature {a b : ℝ} (hab : a < b)
     hKsymm hKd hKreg, hcross a (left_mem_Icc.2 hab.le), hcross b (right_mem_Icc.2 hab.le),
     finsum_mem_congr rfl fun t ht ↦ hcross t (Ioo_subset_Icc_self ht)]
 
-/-- A regular crossing at `t` is isolated among the parameters of `[0, 1]` where `Ψ` has a nonzero
-fixed vector. -/
+/-- A regular crossing at {lean}`t` is isolated among the parameters of $`[0, 1]` where {lean}`Ψ`
+has a nonzero fixed vector. -/
 private theorem eventually_nhdsWithin_Icc_diff_det_sub_one_ne_zero
     {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hmem : ∀ t ∈ Icc (0 : ℝ) 1, Ψ t ∈ symplecticGroup n ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
@@ -409,8 +429,8 @@ private theorem eventually_nhdsWithin_Icc_diff_det_sub_one_ne_zero
     det_transpose_mul_J_sub_J_mul_add_smul (hmem s hsI.1)] at hs
   exact right_ne_zero_of_mul hs
 
-/-- **Regular crossings are finite in number.** If every crossing `t ∈ [0, 1]` is regular, there
-are finitely many crossings: they form a closed subset of `[0, 1]` whose points are isolated. -/
+/-- *Regular crossings are finite in number.* If every crossing $`t \in [0, 1]` is regular, there
+are finitely many crossings: they form a closed subset of $`[0, 1]` whose points are isolated. -/
 private theorem finite_setOf_det_sub_one_eq_zero {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hΨc : ContinuousOn Ψ (Icc 0 1)) (hmem : ∀ t ∈ Icc (0 : ℝ) 1, Ψ t ∈ symplecticGroup n ℝ)
     (hd : ∀ t ∈ Icc (0 : ℝ) 1, (Ψ t - 1).det = 0 →
@@ -430,9 +450,9 @@ private theorem finite_setOf_det_sub_one_eq_zero {Ψ Ψ' : ℝ → Matrix (n ⊕
   filter_upwards [nhdsWithin_le_nhds h, self_mem_nhdsWithin] with s hs hne hsC
   exact hs ⟨hsC.1, hne⟩ hsC.2
 
-/-- The crossing sum of `Ψ` over `[a, b]`: minus the sum of the signatures of the crossing forms
-at the parameters of `[a, b]`, those at `a` and `b` counting one half. It is written through
-`[a, b)`, so that it is additive in the interval and vanishes for `a = b`. -/
+/-- The crossing sum of {lean}`Ψ` over $`[a, b]`: minus the sum of the signatures of the crossing
+forms at the parameters of $`[a, b]`, those at {lean}`a` and {lean}`b` counting one half. It is
+written through $`[a, b)`, so that it is additive in the interval and vanishes for $`a = b`. -/
 private noncomputable def crossingSum (Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ) (a b : ℝ) : ℝ :=
   -(((∑ᶠ t ∈ Ico a b, crossingSig Ψ Ψ' t : ℤ) : ℝ) - (crossingSig Ψ Ψ' a : ℝ) / 2 +
     (crossingSig Ψ Ψ' b : ℝ) / 2)
@@ -441,14 +461,14 @@ section CrossingSum
 
 variable {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ}
 
-/-- With finitely many crossings in `[0, 1]`, a subset of `[0, 1]` contains finitely many
+/-- With finitely many crossings in $`[0, 1]`, a subset of $`[0, 1]` contains finitely many
 parameters at which the crossing form has nonzero signature. -/
 private theorem finite_inter_support_crossingSig
     (hfin : {t ∈ Icc (0 : ℝ) 1 | (Ψ t - 1).det = 0}.Finite) {s : Set ℝ} (hs : s ⊆ Icc 0 1) :
     (s ∩ Function.support (crossingSig Ψ Ψ')).Finite :=
   hfin.subset fun _ ht ↦ ⟨hs ht.1, not_not.1 fun h ↦ ht.2 (crossingSig_eq_zero h)⟩
 
-/-- The crossing sum is additive over adjacent intervals of `[0, 1]`. -/
+/-- The crossing sum is additive over adjacent intervals of $`[0, 1]`. -/
 private theorem crossingSum_add_crossingSum
     (hfin : {t ∈ Icc (0 : ℝ) 1 | (Ψ t - 1).det = 0}.Finite) {a b c : ℝ} (ha : 0 ≤ a)
     (hab : a ≤ b) (hbc : b ≤ c) (hc : c ≤ 1) :
@@ -463,7 +483,7 @@ private theorem crossingSum_add_crossingSum
   push_cast
   ring
 
-/-- On a nondegenerate interval of `[0, 1]` the crossing sum is minus the sum of the signatures
+/-- On a nondegenerate interval of $`[0, 1]` the crossing sum is minus the sum of the signatures
 of the crossing forms in the open interval and half those at the endpoints. -/
 private theorem crossingSum_eq
     (hfin : {t ∈ Icc (0 : ℝ) 1 | (Ψ t - 1).det = 0}.Finite) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b)
@@ -478,9 +498,10 @@ private theorem crossingSum_eq
 
 end CrossingSum
 
-/-- **Uniformly invertible shears.** For a continuous path `Ψ` on `[0, 1]` there is `ε > 0` such
-that `1 - β • (J (Ψ t - 1))` is invertible for all `|β| < ε` and all `t`: it is the identity at
-`β = 0`, and `[0, 1]` is compact. -/
+/-- *Uniformly invertible shears.* For a continuous path {lean}`Ψ` on $`[0, 1]` there is
+$`\varepsilon > 0` such that $`1 - \beta \cdot (J (\Psi(t) - 1))` is invertible for all
+$`|\beta| < \varepsilon` and all $`t`: it is the identity at $`\beta = 0`, and $`[0, 1]` is compact.
+-/
 private theorem exists_pos_forall_isUnit_det_one_sub_smul {Ψ : I → Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hΨ : Continuous Ψ) :
     ∃ ε > (0 : ℝ), ∀ β ∈ Ioo (-ε) ε, ∀ t, IsUnit (1 - β • (J n ℝ * (Ψ t - 1))).det := by
@@ -495,9 +516,10 @@ private theorem exists_pos_forall_isUnit_det_one_sub_smul {Ψ : I → Matrix (n 
   rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
   exact hβ
 
-/-- `[0, 1]` subdivides into intervals on each of which `Ψ + 1 - c • (J (Ψ - 1))` is invertible
-for some `c ∈ (-ε, ε)`: by `TauCeti.exists_mem_Ioo_isUnit_det_add_one_sub_smul`, the open sets of
-parameters, one for each `c`, cover `[0, 1]`. -/
+/-- $`[0, 1]` subdivides into intervals on each of which $`\Psi + 1 - c \cdot (J (\Psi - 1))` is
+invertible for some $`c \in (-\varepsilon, \varepsilon)`: by
+{name}`TauCeti.exists_mem_Ioo_isUnit_det_add_one_sub_smul`, the open sets of parameters, one for
+each $`c`, cover $`[0, 1]`. -/
 private theorem exists_monotone_isUnit_det_add_one_sub_smul
     {Ψ : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ} (hΨI : Continuous fun t : I ↦ Ψ t)
     (hmem : ∀ t ∈ Icc (0 : ℝ) 1, Ψ t ∈ symplecticGroup n ℝ) {ε : ℝ} (hε : 0 < ε) :
@@ -519,8 +541,8 @@ section Subpath
 
 variable {A B : GLSymplectic n ℝ} (γ : Path A B) {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ}
 
-/-- The matrices along the subpath of `γ` from `a` to `b ≥ a` are the matrices `Ψ t`,
-`t ∈ [a, b]`. -/
+/-- The matrices along the subpath of {lean}`γ` from {lean}`a` to $`b \ge a` are the matrices
+$`\Psi t`, $`t \in [a, b]`. -/
 private theorem exists_mem_Icc_coe_subpath_eq
     (hγ : ∀ t : I, ((γ t : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) = Ψ t) {a b : I}
     (hab : a ≤ b) (s : I) :
@@ -528,9 +550,9 @@ private theorem exists_mem_Icc_coe_subpath_eq
   obtain ⟨t, ht, hts⟩ := (γ.range_subpath_of_le a b hab).le (mem_range_self s)
   exact ⟨t, ⟨Subtype.coe_le_coe.2 ht.1, Subtype.coe_le_coe.2 ht.2⟩, by rw [← hts, hγ]⟩
 
-/-- On an interval `[a, b]` of `[0, 1]` on which `Ψ + 1 - c • (J (Ψ - 1))` is invertible and the
-shears `symplecticShear (s c / 2) Ψ` are defined, the Conley–Zehnder index of the subpath of `γ`
-is the crossing sum. -/
+/-- On an interval $`[a, b]` of $`[0, 1]` on which $`\Psi + 1 - c \cdot (J (\Psi - 1))` is
+invertible and the shears $`\operatorname{symplecticShear}(s(c) / 2, \Psi)` are defined, the
+Conley–Zehnder index of the subpath of {lean}`γ` is the crossing sum. -/
 private theorem conleyZehnderIndex_subpath_eq_crossingSum
     (hγ : ∀ t : I, ((γ t : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) = Ψ t)
     (hΨc : ContinuousOn Ψ (Icc 0 1)) (hmem : ∀ t ∈ Icc (0 : ℝ) 1, Ψ t ∈ symplecticGroup n ℝ)
@@ -565,8 +587,9 @@ private theorem conleyZehnderIndex_subpath_eq_crossingSum
   push_cast at hsig ⊢
   linarith
 
-/-- If on each interval `[t m, t (m + 1)]` of a subdivision of `[0, 1]` the Conley–Zehnder index
-of the subpath of `γ` is the crossing sum, then so it is on each interval `[0, t m]`. -/
+/-- If on each interval {lean}`[t m, t (m + 1)]` of a subdivision of $`[0, 1]` the Conley–Zehnder
+index of the subpath of {lean}`γ` is the crossing sum, then so it is on each interval
+{lean}`[0, t m]`. -/
 private theorem conleyZehnderIndex_subpath_zero_eq_crossingSum
     (hfin : {t ∈ Icc (0 : ℝ) 1 | (Ψ t - 1).det = 0}.Finite) {t : ℕ → I} (ht0 : t 0 = 0)
     (htm : Monotone t)
@@ -585,14 +608,15 @@ private theorem conleyZehnderIndex_subpath_zero_eq_crossingSum
 
 end Subpath
 
-/-- **The crossing form formula for the Conley–Zehnder index.** Let `γ` be a path of symplectic
-matrices, read on `[0, 1]` as a matrix-valued function `Ψ`. Suppose that at every crossing
-`t ∈ [0, 1]`, where `Ψ t` has the eigenvalue `1`, `Ψ` has entrywise derivative `Ψ' t` within
-`[0, 1]`, and the crossing form `Matrix.crossingForm (Ψ t - 1) (-(J * Ψ' t))`, the form
-`v ↦ -v ⬝ᵥ J Ψ' t v` on the fixed vectors of `Ψ t`, is nondegenerate. Then the Conley–Zehnder
-index of `γ` is minus the sum of the signatures of the crossing forms, the crossings at the
-endpoints counting one half. Parameters that are not crossings contribute zero, and `Ψ` may have
-the eigenvalue `-1` anywhere, including at its crossings. -/
+/-- *The crossing form formula for the Conley–Zehnder index.* Let {lean}`γ` be a path of symplectic
+matrices, read on $`[0, 1]` as a matrix-valued function {lean}`Ψ`. Suppose that at every crossing
+$`t \in [0, 1]`, where $`\Psi t` has the eigenvalue $`1`, {lean}`Ψ` has entrywise derivative
+$`\Psi' t` within $`[0, 1]`, and the crossing form
+$`\operatorname{crossingForm}(\Psi(t) - 1, -(J \Psi'(t)))`, the form
+$`v \mapsto -v \cdot J \Psi'(t) v` on the fixed vectors of $`\Psi t`, is nondegenerate. Then the
+Conley–Zehnder index of {lean}`γ` is minus the sum of the signatures of the crossing forms, the
+crossings at the endpoints counting one half. Parameters that are not crossings contribute zero, and
+{lean}`Ψ` may have the eigenvalue $`-1` anywhere, including at its crossings. -/
 theorem conleyZehnderIndex_eq_neg_crossingForm_add_finsum
     {A B : GLSymplectic n ℝ} (γ : Path A B)
     {Ψ Ψ' : ℝ → Matrix (n ⊕ n) (n ⊕ n) ℝ}

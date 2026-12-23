@@ -9,38 +9,43 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import TauCeti.LinearAlgebra.Matrix.NonBacktracking
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norms of non-backtracking walk matrices
 
-Let `H` be a Hermitian matrix whose entries have norm at most `b ≤ 1` and whose rows have squared
-norms at most `d`. The non-backtracking recursion `Matrix.nonbacktrackingPow_add_three` expresses
-the walk matrix of length `k + 3` through those of lengths `k + 2` and `k + 1`, up to the
-correction `Matrix.nonbacktrackingMul G H k` for the walks that traverse their first edge three
-times, where `G i w = H i w * (H w i * H i w)` is `H i w` weighted by `|H i w|²`. This file shows
-that all such corrections are small when the entries are: their Euclidean operator norms are at
-most `b * d` times `1` plus the norms of the walk matrices of length at most `k`. In particular,
-for entries of norm at most `1`, the walk matrices of length `k` have operator norm at most
-`(‖H‖ + 2 * d + 2) ^ k`.
+Let $`H` be a Hermitian matrix whose entries have norm at most $`b \le 1` and whose rows have
+squared norms at most $`d`. The non-backtracking recursion
+{name}`Matrix.nonbacktrackingPow_add_three` expresses the walk matrix of length $`k + 3` through
+those of lengths $`k + 2` and $`k + 1`, up to the correction {name}`Matrix.nonbacktrackingMul` of
+$`G`, $`H` and $`k` for the walks that traverse their first edge three times, where
+$`G(i, w) = H(i, w) \cdot (H(w, i) \cdot H(i, w))` is $`H(i, w)` weighted by $`|H(i, w)|^2`. This
+file shows that all such corrections are small when the entries are: their Euclidean operator norms
+are at most $`b \cdot d` times $`1` plus the norms of the walk matrices of length at most $`k`. In
+particular, for entries of norm at most $`1`, the walk matrices of length $`k` have operator norm at
+most $`(\|H\| + 2 \cdot d + 2)^k`.
 
-For a sample covariance matrix `Y * Yᴴ`, where the entries of the `p × n` matrix `Y` are of
-order `n^(-1/2)`, the Hermitian dilation of `Y` has `b → 0` while `d` stays bounded. These bounds
-are the deterministic input that makes the corrections of the non-backtracking recursion
-negligible in Bai and Yin's analysis of the smallest eigenvalue.
+For a sample covariance matrix $`Y \cdot Y^{H}`, where the entries of the $`p \times n` matrix $`Y`
+are of order $`n^{-1/2}`, the Hermitian dilation of $`Y` has $`b \to 0` while $`d` stays bounded.
+These bounds are the deterministic input that makes the corrections of the non-backtracking
+recursion negligible in Bai and Yin's analysis of the smallest eigenvalue.
 
 ## Main results
 
-* `Matrix.IsHermitian.l2_opNorm_nonbacktrackingMul_le`: the correction terms, for the weights
-  `H i w * (H w i * H i w) ^ r` with `r ≠ 0`, have operator norm at most
-  `b * d * (1 + ∑ j ≤ k, ‖nonbacktrackingPow H j‖)`.
-* `Matrix.IsHermitian.l2_opNorm_nonbacktrackingPow_le`: for entries of norm at most `1`, the walk
-  matrix of length `k` has operator norm at most `(‖H‖ + 2 * d + 2) ^ k`.
-* `Matrix.IsHermitian.l2_opNorm_nonbacktrackingCorrection_le`: the correction
-  `Matrix.nonbacktrackingCorrection H k` of the recursion `Matrix.nonbacktrackingPow_add_two` has
-  operator norm at most `b * d * (1 + ∑ j < k, ‖nonbacktrackingPow H j‖)`.
-* `Matrix.tendsto_l2_opNorm_nonbacktrackingCorrection`: along a filter, for Hermitian matrices with
-  bounded norms whose entries tend to zero uniformly, the corrections of each length tend to
-  zero.
+* {forward}`Matrix.IsHermitian.l2_opNorm_nonbacktrackingMul_le`: the correction terms, for the
+  weights $`H(i, w) \cdot (H(w, i) \cdot H(i, w))^r` with $`r \ne 0`, have operator norm at most
+  $`b \cdot d \cdot (1 + \sum_{j \le k} \|\operatorname{nonbacktrackingPow}(H, j)\|)`.
+* {forward}`Matrix.IsHermitian.l2_opNorm_nonbacktrackingPow_le`: for entries of norm at most $`1`,
+  the walk matrix of length $`k` has operator norm at most $`(\|H\| + 2 \cdot d + 2)^k`.
+* {forward}`Matrix.IsHermitian.l2_opNorm_nonbacktrackingCorrection_le`: the correction
+  $`\operatorname{nonbacktrackingCorrection}(H, k)` of the recursion
+  {name}`Matrix.nonbacktrackingPow_add_two` has operator norm at most
+  $`b \cdot d \cdot (1 + \sum_{j < k} \|\operatorname{nonbacktrackingPow}(H, j)\|)`.
+* {forward}`Matrix.tendsto_l2_opNorm_nonbacktrackingCorrection`: along a filter, for Hermitian
+  matrices with bounded norms whose entries tend to zero uniformly, the corrections of each length
+  tend to zero.
 
 ## References
 
@@ -58,15 +63,15 @@ namespace Matrix
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {H : Matrix ι ι 𝕜} {b d : ℝ}
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- The entries of the weights `H i j * (H j i * H i j) ^ r` of a Hermitian `H` have norm
-`‖H i j‖ ^ (2 * r + 1)`. -/
+/-- The entries of the weights {lean}`H i j * (H j i * H i j) ^ r` of a Hermitian {lean}`H` have
+norm {lean}`‖H i j‖ ^ (2 * r + 1)`. -/
 private theorem IsHermitian.norm_mul_pow_apply (hH : H.IsHermitian) (r : ℕ) (i j : ι) :
     ‖H i j * (H j i * H i j) ^ r‖ = ‖H i j‖ ^ (2 * r + 1) := by
   rw [norm_mul, norm_pow, norm_mul, ← hH.apply i j, norm_star]
   ring
 
-/-- For `r ≠ 0` and `s ≠ 0`, the power `x ^ (2 * r + s)` of `0 ≤ x ≤ b ≤ 1` is at most
-`b * x ^ 2`. -/
+/-- For $`r \ne 0` and $`s \ne 0`, the power $`x^{2 \cdot r + s}` of $`0 \le x \le b \le 1` is at
+most $`b \cdot x^2`. -/
 private theorem pow_le_mul_sq {x : ℝ} (hx : 0 ≤ x) (hxb : x ≤ b) (hb : b ≤ 1) {r : ℕ} (hr : r ≠ 0)
     {s : ℕ} (hs : s ≠ 0) : x ^ (2 * r + s) ≤ b * x ^ 2 := by
   have hx1 : x ≤ 1 := hxb.trans hb
@@ -79,8 +84,8 @@ private theorem pow_le_mul_sq {x : ℝ} (hx : 0 ≤ x) (hxb : x ≤ b) (hb : b �
         exact pow_le_one₀ hx hx1
     _ = b * x ^ 2 := by ring
 
-/-- The weights `H i j * (H j i * H i j) ^ r` with `r ≠ 0` have operator norm at most `b * d`, by
-the Schur test. -/
+/-- The weights $`H(i, j) \cdot (H(j, i) \cdot H(i, j))^r` with $`r \ne 0` have operator norm at
+most $`b \cdot d`, by the Schur test. -/
 private theorem IsHermitian.l2_opNorm_of_mul_pow_le (hH : H.IsHermitian) (hb₀ : 0 ≤ b)
     (hb : b ≤ 1) (hd : 0 ≤ d) (hentry : ∀ i j, ‖H i j‖ ≤ b) (hrow : ∀ i, ∑ j, ‖H i j‖ ^ 2 ≤ d)
     {r : ℕ} (hr : r ≠ 0) : ‖(of fun i j ↦ H i j * (H j i * H i j) ^ r : Matrix ι ι 𝕜)‖ ≤ b * d := by
@@ -95,7 +100,8 @@ private theorem IsHermitian.l2_opNorm_of_mul_pow_le (hH : H.IsHermitian) (hb₀ 
     rw [← hH.apply i j, norm_star]
 
 /-- The diagonal weights of the steps going back and forth, for the weights
-`H i j * (H j i * H i j) ^ r` with `r ≠ 0`, have operator norm at most `b * d`. -/
+$`H(i, j) \cdot (H(j, i) \cdot H(i, j))^r` with $`r \ne 0`, have operator norm at most $`b \cdot d`.
+-/
 private theorem IsHermitian.l2_opNorm_diagonal_diag_mul_pow_le (hH : H.IsHermitian) (hb₀ : 0 ≤ b)
     (hb : b ≤ 1) (hd : 0 ≤ d) (hentry : ∀ i j, ‖H i j‖ ≤ b) (hrow : ∀ i, ∑ j, ‖H i j‖ ^ 2 ≤ d)
     {r : ℕ} (hr : r ≠ 0) :
@@ -111,12 +117,12 @@ private theorem IsHermitian.l2_opNorm_diagonal_diag_mul_pow_le (hH : H.IsHermiti
         sum_le_sum fun w _ ↦ pow_le_mul_sq (norm_nonneg _) (hentry i w) hb hr two_ne_zero
     _ ≤ b * d := by rw [← mul_sum]; exact mul_le_mul_of_nonneg_left (hrow i) hb₀
 
-/-- **The corrections of the non-backtracking recursion are small.** Let `H` be Hermitian with
-entries of norm at most `b`, where `0 ≤ b ≤ 1`, and rows of squared norm at most `d ≥ 0`. For
-`r ≠ 0`, a first step weighted by `H i w * (H w i * H i w) ^ r` followed by a non-backtracking walk
-of length `k` gives a matrix of operator norm at most
-`b * d * (1 + ∑ j ≤ k, ‖nonbacktrackingPow H j‖)`. The case `r = 1` is the correction in
-`Matrix.nonbacktrackingPow_add_three`. -/
+/-- *The corrections of the non-backtracking recursion are small.* Let {lean}`H` be Hermitian with
+entries of norm at most {lean}`b`, where $`0 \le b \le 1`, and rows of squared norm at most
+$`d \ge 0`. For $`r \ne 0`, a first step weighted by $`H(i, w) \cdot (H(w, i) \cdot H(i, w))^r`
+followed by a non-backtracking walk of length {lean}`k` gives a matrix of operator norm at most
+{lean}`b * d * (1 + ∑ j ≤ k, ‖nonbacktrackingPow H j‖)`. The case $`r = 1` is the correction in
+{name}`Matrix.nonbacktrackingPow_add_three`. -/
 theorem IsHermitian.l2_opNorm_nonbacktrackingMul_le (hH : H.IsHermitian) (hb₀ : 0 ≤ b)
     (hb : b ≤ 1) (hd : 0 ≤ d) (hentry : ∀ i j, ‖H i j‖ ≤ b) (hrow : ∀ i, ∑ j, ‖H i j‖ ^ 2 ≤ d)
     {r : ℕ} (hr : r ≠ 0) (k : ℕ) :
@@ -163,7 +169,7 @@ theorem IsHermitian.l2_opNorm_nonbacktrackingMul_le (hH : H.IsHermitian) (hb₀ 
           · exact (l2_opNorm_mul _ _).trans (by gcongr)
       _ = _ := by ring
 
-/-- `1 + ∑ j < k + 1, a ^ j ≤ a ^ (k + 1)` for `a ≥ 2`. -/
+/-- {lean}`1 + ∑ j < k + 1, a ^ j ≤ a ^ (k + 1)` for $`a \ge 2`. -/
 private theorem one_add_sum_range_pow_le {a : ℝ} (ha : 2 ≤ a) (k : ℕ) :
     1 + ∑ j ∈ range (k + 1), a ^ j ≤ a ^ (k + 1) := by
   induction k with
@@ -174,9 +180,9 @@ private theorem one_add_sum_range_pow_le {a : ℝ} (ha : 2 ≤ a) (k : ℕ) :
     rw [sum_range_succ, ← add_assoc, pow_succ a (k + 1)]
     nlinarith [pow_nonneg (by linarith : (0 : ℝ) ≤ a) (k + 1)]
 
-/-- **A crude norm bound for non-backtracking walk matrices.** Let `H` be Hermitian with entries of
-norm at most `1` and rows of squared norm at most `d ≥ 0`. Then the non-backtracking walk matrix
-of length `k` has operator norm at most `(‖H‖ + 2 * d + 2) ^ k`. -/
+/-- *A crude norm bound for non-backtracking walk matrices.* Let {lean}`H` be Hermitian with entries
+of norm at most $`1` and rows of squared norm at most $`d \ge 0`. Then the non-backtracking walk
+matrix of length {lean}`k` has operator norm at most $`(\|H\| + 2 \cdot d + 2)^k`. -/
 theorem IsHermitian.l2_opNorm_nonbacktrackingPow_le (hH : H.IsHermitian) (hd : 0 ≤ d)
     (hentry : ∀ i j, ‖H i j‖ ≤ 1) (hrow : ∀ i, ∑ j, ‖H i j‖ ^ 2 ≤ d) (k : ℕ) :
     ‖nonbacktrackingPow H k‖ ≤ (‖H‖ + 2 * d + 2) ^ k := by
@@ -230,11 +236,11 @@ theorem IsHermitian.l2_opNorm_nonbacktrackingPow_le (hH : H.IsHermitian) (hd : 0
         rw [hpow, hpow']
         nlinarith [key]
 
-/-- **The correction of the non-backtracking recursion is small.** Let `H` be Hermitian with entries
-of norm at most `b`, where `0 ≤ b ≤ 1`, and rows of squared norm at most `d ≥ 0`. Then the
-correction `Matrix.nonbacktrackingCorrection H k` of the recursion
-`Matrix.nonbacktrackingPow_add_two` has operator norm at most
-`b * d * (1 + ∑ j < k, ‖nonbacktrackingPow H j‖)`. -/
+/-- *The correction of the non-backtracking recursion is small.* Let {lean}`H` be Hermitian with
+entries of norm at most {lean}`b`, where $`0 \le b \le 1`, and rows of squared norm at most
+$`d \ge 0`. Then the correction {lean}`Matrix.nonbacktrackingCorrection H k` of the recursion
+{name}`Matrix.nonbacktrackingPow_add_two` has operator norm at most
+{lean}`b * d * (1 + ∑ j < k, ‖nonbacktrackingPow H j‖)`. -/
 theorem IsHermitian.l2_opNorm_nonbacktrackingCorrection_le (hH : H.IsHermitian) (hb₀ : 0 ≤ b)
     (hb : b ≤ 1) (hd : 0 ≤ d) (hentry : ∀ i j, ‖H i j‖ ≤ b) (hrow : ∀ i, ∑ j, ‖H i j‖ ^ 2 ≤ d)
     (k : ℕ) :
@@ -244,10 +250,10 @@ theorem IsHermitian.l2_opNorm_nonbacktrackingCorrection_le (hH : H.IsHermitian) 
   · simpa only [nonbacktrackingCorrection_succ, pow_one] using
       hH.l2_opNorm_nonbacktrackingMul_le hb₀ hb hd hentry hrow one_ne_zero k
 
-/-- **The corrections of the non-backtracking recursion vanish asymptotically.** Along a filter, let
-`H i` be Hermitian matrices with eventually bounded operator norms, whose entries tend to zero
-uniformly. Then for each `k` the corrections `Matrix.nonbacktrackingCorrection (H i) k` tend to
-zero in operator norm. -/
+/-- *The corrections of the non-backtracking recursion vanish asymptotically.* Along a filter, let
+$`H(i)` be Hermitian matrices with eventually bounded operator norms, whose entries tend to zero
+uniformly. Then for each {lean}`k` the corrections {name}`Matrix.nonbacktrackingCorrection` of
+$`H(i)` and {lean}`k` tend to zero in operator norm. -/
 theorem tendsto_l2_opNorm_nonbacktrackingCorrection {κ : Type*} {F : Filter κ} {m : κ → Type*}
     [∀ i, Fintype (m i)] [∀ i, DecidableEq (m i)] {H : (i : κ) → Matrix (m i) (m i) 𝕜}
     (hH : ∀ i, (H i).IsHermitian) {R : ℝ} (hnorm : ∀ᶠ i in F, ‖H i‖ ≤ R)

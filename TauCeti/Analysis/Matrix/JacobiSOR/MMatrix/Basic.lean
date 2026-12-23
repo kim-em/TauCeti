@@ -9,48 +9,58 @@ public import TauCeti.Analysis.Matrix.JacobiSOR
 public import TauCeti.Analysis.Matrix.WeakRegularSplitting
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.MMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi and SOR iterations for nonsingular M-matrices
 
-Let `A` be a real square matrix with nonpositive off-diagonal entries which is invertible with
+Let $`A` be a real square matrix with nonpositive off-diagonal entries which is invertible with
 entrywise nonnegative inverse (a nonsingular M-matrix). This file proves that the spectral radius
-over `ℂ` of the Jacobi matrix of `A`, and of its SOR matrix for every relaxation parameter
-`0 < ω ≤ 1`, is less than one. By `Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one`
+over $`\mathbb{C}` of the Jacobi matrix of $`A`, and of its SOR matrix for every relaxation
+parameter $`0 < \omega \le 1`, is less than one. By
+{name (scope := "TauCeti.Analysis.Matrix.SpectralPower")}`Matrix.isTopologicallyNilpotent_iff_spectralRadius_map_lt_one`
 the powers of these iteration matrices then tend to zero, which is the condition for a stationary
 iteration to converge from every starting vector.
 
 Both iteration matrices come from regular splittings, to which the criterion
-`Matrix.spectralRadius_inv_mul_lt_one_iff` applies. Write `A = D + L + U` with `D` the diagonal,
-`L` the strictly lower and `U` the strictly upper triangular part; the diagonal of `A` is positive
-by `Matrix.diag_pos_of_inv_nonneg`.
+{name}`Matrix.spectralRadius_inv_mul_lt_one_iff` applies. Write $`A = D + L + U` with $`D` the
+diagonal, $`L` the strictly lower and $`U` the strictly upper triangular part; the diagonal of $`A`
+is positive by {name}`Matrix.diag_pos_of_inv_nonneg`.
 
-* The Jacobi splitting `A = D - (D - A)`: `D⁻¹` is diagonal with positive entries, `D - A` has zero
-  diagonal and entries `-A i j ≥ 0` off it, and `D⁻¹ * (D - A)` is the Jacobi matrix.
-* The SOR splitting `ω • A = (D + ω • L) - ((1 - ω) • D - ω • U)`, whose iteration matrix is
-  `sorMatrix A ω`: for `0 < ω ≤ 1` the matrix `D + ω • L` is a lower triangular Z-matrix with
-  positive diagonal, so its inverse is nonnegative by `Matrix.IsLowerTriangular.inv_apply_nonneg`,
-  and `(1 - ω) • D - ω • U` has entries `(1 - ω) * A i i ≥ 0` on the diagonal, `-ω * A i j ≥ 0`
-  above it and `0` below it. The matrix `ω • A` is a nonsingular M-matrix with `A`.
+* The Jacobi splitting $`A = D - (D - A)`: $`D^{-1}` is diagonal with positive entries, $`D - A` has
+  zero diagonal and entries $`-A i j \ge 0` off it, and $`D^{-1} \cdot (D - A)` is the Jacobi
+  matrix.
+* The SOR splitting
+  $`\omega \cdot A = (D + \omega \cdot L) - ((1 - \omega) \cdot D - \omega \cdot U)`, whose
+  iteration matrix is $`\operatorname{sorMatrix}(A, \omega)`: for $`0 < \omega \le 1` the matrix
+  $`D + \omega \cdot L` is a lower triangular Z-matrix with positive diagonal, so its inverse is
+  nonnegative by {name}`Matrix.IsLowerTriangular.inv_apply_nonneg`, and
+  $`(1 - \omega) \cdot D - \omega \cdot U` has entries $`(1 - \omega) \cdot A(i, i) \ge 0` on the
+  diagonal, $`-\omega \cdot A(i, j) \ge 0` above it and $`0` below it. The matrix $`\omega \cdot A`
+  is a nonsingular M-matrix with $`A`.
 
-The sign condition cannot be dropped: `A = (1/2) [[1, -1, 1], [1, 1, -1], [-1, 1, 1]]` is the
-inverse of the nonnegative `[[1, 1, 0], [0, 1, 1], [1, 0, 1]]`, while its Jacobi matrix has
-spectral radius `√3`. Nor can the range of `ω`: for `A = [[1]]`, `sorMatrix A 2 = [[-1]]` and
-`sorMatrix A 0 = [[1]]` have spectral radius `1`.
+The sign condition cannot be dropped: $`A = \frac{1}{2} [[1, -1, 1], [1, 1, -1], [-1, 1, 1]]` is the
+inverse of the nonnegative $`[[1, 1, 0], [0, 1, 1], [1, 0, 1]]`, while its Jacobi matrix has
+spectral radius $`\sqrt{3}`. Nor can the range of $`\omega`: for $`A = [[1]]`,
+$`\operatorname{sorMatrix}(A, 2) = [[-1]]` and $`\operatorname{sorMatrix}(A, 0) = [[1]]` have
+spectral radius $`1`.
 
 ## Main results
 
-* `Matrix.spectralRadius_map_jacobiMatrix_lt_one_iff`: a real matrix with positive diagonal and
-  nonpositive off-diagonal entries is a nonsingular M-matrix if and only if its Jacobi matrix has
-  spectral radius less than one.
-* `Matrix.spectralRadius_map_jacobiMatrix_lt_one_of_inv_nonneg`: the Jacobi matrix of a nonsingular
-  M-matrix has spectral radius less than one.
-* `Matrix.spectralRadius_map_sorMatrix_lt_one_of_inv_nonneg`: the SOR matrix of a nonsingular
-  M-matrix with relaxation parameter `0 < ω ≤ 1` has spectral radius less than one.
+* {forward}`Matrix.spectralRadius_map_jacobiMatrix_lt_one_iff`: a real matrix with positive diagonal
+  and nonpositive off-diagonal entries is a nonsingular M-matrix if and only if its Jacobi matrix
+  has spectral radius less than one.
+* {forward}`Matrix.spectralRadius_map_jacobiMatrix_lt_one_of_inv_nonneg`: the Jacobi matrix of a
+  nonsingular M-matrix has spectral radius less than one.
+* {forward}`Matrix.spectralRadius_map_sorMatrix_lt_one_of_inv_nonneg`: the SOR matrix of a
+  nonsingular M-matrix with relaxation parameter $`0 < \omega \le 1` has spectral radius less than
+  one.
 
 ## References
 
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
   Theorem 1.32, p. 31, for the Jacobi matrix, and Definition 4.3 and Theorem 4.4, p. 118, for
   regular splittings.
 -/
@@ -90,9 +100,9 @@ theorem spectralRadius_map_jacobiMatrix_lt_one_of_inv_nonneg [DecidableEq ι]
   (spectralRadius_map_jacobiMatrix_lt_one_iff
     (diag_pos_of_inv_nonneg hA hAu hAinv) hA).2 ⟨hAu, hAinv⟩
 
-/-- The SOR matrix with relaxation parameter `0 < ω ≤ 1` of a real matrix with nonpositive
+/-- The SOR matrix with relaxation parameter $`0 < \omega \le 1` of a real matrix with nonpositive
 off-diagonal entries which is invertible with entrywise nonnegative inverse (a nonsingular
-M-matrix) has spectral radius less than one. For `ω = 1` this is the Gauss–Seidel matrix. -/
+M-matrix) has spectral radius less than one. For $`\omega = 1` this is the Gauss–Seidel matrix. -/
 theorem spectralRadius_map_sorMatrix_lt_one_of_inv_nonneg [LinearOrder ι]
     (hA : ∀ i j, i ≠ j → A i j ≤ 0) (hAu : IsUnit A) (hAinv : ∀ i j, 0 ≤ A⁻¹ i j) {ω : ℝ}
     (hω₀ : 0 < ω) (hω₁ : ω ≤ 1) :

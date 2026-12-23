@@ -12,74 +12,84 @@ import TauCeti.Analysis.Matrix.WeakRegularSplitting
 import TauCeti.LinearAlgebra.Matrix.MMatrix
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Comparison
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.NeumannSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stein–Rosenberg theorem
 
-Let `A` be a real square matrix with positive diagonal and nonpositive off-diagonal entries, and
-let `ρ_J` and `ρ_G` be the spectral radii over `ℂ` of its Jacobi matrix `jacobiMatrix A` and of its
-Gauss–Seidel matrix `sorMatrix A 1`. The Stein–Rosenberg theorem (`Matrix.stein_rosenberg`) says
-that one of the following mutually exclusive cases holds:
+Let $`A` be a real square matrix with positive diagonal and nonpositive off-diagonal entries, and
+let $`\rho_J` and $`\rho_G` be the spectral radii over $`\mathbb{C}` of its Jacobi matrix
+$`\operatorname{jacobiMatrix}(A)` and of its Gauss–Seidel matrix $`\operatorname{sorMatrix}(A, 1)`.
+The Stein–Rosenberg theorem ({forward}`Matrix.stein_rosenberg`) says that one of the following
+mutually exclusive cases holds:
 
-* `ρ_J = ρ_G = 0`;
-* `0 < ρ_G < ρ_J < 1`;
-* `ρ_J = ρ_G = 1`;
-* `1 < ρ_J < ρ_G`.
+* $`\rho_J = \rho_G = 0`;
+* $`0 < \rho_G < \rho_J < 1`;
+* $`\rho_J = \rho_G = 1`;
+* $`1 < \rho_J < \rho_G`.
 
-So the two iterations converge or diverge together. When `0 < ρ_J < 1` the Gauss–Seidel iteration
-converges strictly faster than the Jacobi iteration, and when `ρ_J = 0` both spectral radii vanish.
-No irreducibility is assumed.
+So the two iterations converge or diverge together. When $`0 < \rho_J < 1` the Gauss–Seidel
+iteration converges strictly faster than the Jacobi iteration, and when $`\rho_J = 0` both spectral
+radii vanish. No irreducibility is assumed.
 
-The Jacobi matrix `B` of such an `A` is entrywise nonnegative with zero diagonal, and the
-Gauss–Seidel matrix is `(1 - L)⁻¹ * U`, where `L` and `U` are the strictly lower and the strictly
-upper triangular parts of `B` (`Matrix.sorMatrix_one_eq_inv_one_sub_strictLowerPart_mul`). The
-theorem is proved in this form, for any entrywise nonnegative `B` with zero diagonal
-(`Matrix.stein_rosenberg_of_nonneg`). Write `r` for the spectral radius of `B`, `h` for that of
-`H = (1 - L)⁻¹ * U`, and `φ σ` for that of `L + σ⁻¹ • U`, for `σ > 0`; thus `φ 1 = r`.
+The Jacobi matrix $`B` of such an $`A` is entrywise nonnegative with zero diagonal, and the
+Gauss–Seidel matrix is $`(1 - L)^{-1} \cdot U`, where $`L` and $`U` are the strictly lower and the
+strictly upper triangular parts of $`B`
+({name}`Matrix.sorMatrix_one_eq_inv_one_sub_strictLowerPart_mul`). The theorem is proved in this
+form, for any entrywise nonnegative $`B` with zero diagonal
+({forward}`Matrix.stein_rosenberg_of_nonneg`). Write $`r` for the spectral radius of $`B`, $`h` for
+that of $`H = (1 - L)^{-1} \cdot U`, and $`\varphi \sigma` for that of $`L + \sigma^{-1} \cdot U`,
+for $`\sigma > 0`; thus $`\varphi 1 = r`.
 
-* *The key equivalence* (`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_lt_iff`): for
-  `σ > 0`, `h < σ` if and only if `φ σ < 1`. Indeed `1 - (L + σ⁻¹ • U) = (1 - L) - σ⁻¹ • U` is a
-  regular splitting, as `1 - L` is a lower triangular Z-matrix with unit diagonal, and its
-  iteration matrix is `σ⁻¹ • H`. The regular splitting theorem and the Neumann series criterion
-  turn `σ⁻¹ h < 1` into `φ σ < 1`.
-* *Diagonal scaling.* Number the indices in increasing order by `0, …, n - 1` and conjugate by the
-  diagonal matrix with entries `t ^ k`. For `t ≥ 1` this multiplies the entries of `L` by at most
-  `t⁻¹` and those of `U` by at most `t ^ n`, and with the entries `t⁻¹ ^ k` it multiplies the
-  entries of `L` by at most `t ^ n` and those of `U` by at most `t⁻¹`. As the spectral radius is
-  invariant under similarity and monotone on nonnegative matrices
-  (`Matrix.spectralRadius_le_spectralRadius_of_norm_mul_le`), the spectral radius of
-  `α • L + β • U` is at most that of `(α / t) • L + (β * t ^ n) • U` and that of
-  `(α * t ^ n) • L + (β / t) • U`.
-* *Conclusion.* Choosing `σ` as a power of `t` makes the right-hand sides multiples of `B`, whose
-  spectral radius is a multiple of `r`. If `r = 0`, then `φ σ = 0` for every `σ`, so `h = 0`. If
-  `r > 0`, then `φ (t ^ (n + 1))⁻¹ ≥ t r ≥ 1` for large `t`, so `h > 0`. If `0 < r < 1`, then
-  `φ r ≤ t⁻¹ < 1` for `t ^ (n + 1) = r⁻¹`, so `h < r`. If `r = 1`, then `φ 1 = 1` gives `h ≥ 1`, and
-  `φ σ ≤ t⁻¹ < 1` for `σ = t ^ (n + 1) > 1` gives `h ≤ 1`. If `r > 1`, then `φ σ ≥ 1` for
-  `σ = t ^ (n + 1)` with `t ^ n = r`, so `h ≥ σ = t r > r`.
+* _The key equivalence_ ({forward}`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_lt_iff`):
+  for $`\sigma > 0`, $`h < \sigma` if and only if $`\varphi \sigma < 1`. Indeed
+  $`1 - (L + \sigma^{-1} \cdot U) = (1 - L) - \sigma^{-1} \cdot U` is a regular splitting, as
+  $`1 - L` is a lower triangular Z-matrix with unit diagonal, and its iteration matrix is
+  $`\sigma^{-1} \cdot H`. The regular splitting theorem and the Neumann series criterion turn
+  $`\sigma^{-1} h < 1` into $`\varphi \sigma < 1`.
+* _Diagonal scaling._ Number the indices in increasing order by $`0, \ldots, n - 1` and conjugate by
+  the diagonal matrix with entries $`t^k`. For $`t \ge 1` this multiplies the entries of $`L` by at
+  most $`t^{-1}` and those of $`U` by at most $`t^n`, and with the entries $`{t^{-1}}^k` it
+  multiplies the entries of $`L` by at most $`t^n` and those of $`U` by at most $`t^{-1}`. As the
+  spectral radius is invariant under similarity and monotone on nonnegative matrices
+  ({name}`Matrix.spectralRadius_le_spectralRadius_of_norm_mul_le`), the spectral radius of
+  $`\alpha \cdot L + \beta \cdot U` is at most that of
+  $`(\alpha / t) \cdot L + (\beta \cdot t^n) \cdot U` and that of
+  $`(\alpha \cdot t^n) \cdot L + (\beta / t) \cdot U`.
+* _Conclusion._ Choosing $`\sigma` as a power of $`t` makes the right-hand sides multiples of $`B`,
+  whose spectral radius is a multiple of $`r`. If $`r = 0`, then $`\varphi \sigma = 0` for every
+  $`\sigma`, so $`h = 0`. If $`r > 0`, then $`\varphi (t^{n + 1})^{-1} \ge t r \ge 1` for large
+  $`t`, so $`h > 0`. If $`0 < r < 1`, then $`\varphi r \le t^{-1} < 1` for $`t^{n + 1} = r^{-1}`, so
+  $`h < r`. If $`r = 1`, then $`\varphi 1 = 1` gives $`h \ge 1`, and
+  $`\varphi \sigma \le t^{-1} < 1` for $`\sigma = t^{n + 1} > 1` gives $`h \le 1`. If $`r > 1`, then
+  $`\varphi \sigma \ge 1` for $`\sigma = t^{n + 1}` with $`t^n = r`, so $`h \ge \sigma = t r > r`.
 
 The argument needs no irreducibility and no reduction to irreducible diagonal blocks: the diagonal
-scaling bounds `φ` above and below by multiples of `r` in every case.
+scaling bounds $`\varphi` above and below by multiples of $`r` in every case.
 
 ## Main results
 
-* `Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_lt_iff`: the key equivalence `h < σ`
-  if and only if `φ σ < 1`.
-* `Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_eq_zero`,
-  `Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_pos`,
-  `Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_lt_spectralRadius`,
-  `Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_eq_one`,
-  `Matrix.spectralRadius_lt_spectralRadius_inv_one_sub_strictLowerPart_mul`: the comparison of `h`
-  with `r` in each case, for an entrywise nonnegative `B` with zero diagonal.
-* `Matrix.stein_rosenberg_of_nonneg`: the Stein–Rosenberg theorem for an entrywise nonnegative
-  matrix `B` with zero diagonal and the matrix `(1 - L)⁻¹ * U`.
-* `Matrix.stein_rosenberg`: **the Stein–Rosenberg theorem** for the Jacobi and the Gauss–Seidel
-  matrices of a real matrix with positive diagonal and nonpositive off-diagonal entries.
+* {forward}`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_lt_iff`: the key equivalence
+  $`h < \sigma` if and only if $`\varphi \sigma < 1`.
+* {forward}`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_eq_zero`,
+  {forward}`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_pos`,
+  {forward}`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_lt_spectralRadius`,
+  {forward}`Matrix.spectralRadius_inv_one_sub_strictLowerPart_mul_eq_one`,
+  {forward}`Matrix.spectralRadius_lt_spectralRadius_inv_one_sub_strictLowerPart_mul`: the comparison
+  of $`h` with $`r` in each case, for an entrywise nonnegative $`B` with zero diagonal.
+* {forward}`Matrix.stein_rosenberg_of_nonneg`: the Stein–Rosenberg theorem for an entrywise
+  nonnegative matrix $`B` with zero diagonal and the matrix $`(1 - L)^{-1} \cdot U`.
+* {forward}`Matrix.stein_rosenberg`: *the Stein–Rosenberg theorem* for the Jacobi and the
+  Gauss–Seidel matrices of a real matrix with positive diagonal and nonpositive off-diagonal
+  entries.
 
 ## References
 
-* P. Stein and R. L. Rosenberg, *On the solution of linear simultaneous equations by iteration*,
+* P. Stein and R. L. Rosenberg, _On the solution of linear simultaneous equations by iteration_,
   J. London Math. Soc. 23 (1948), 111–118.
-* R. S. Varga, *Matrix Iterative Analysis*, second edition, Springer, 2000: Section 3.3, the
+* R. S. Varga, _Matrix Iterative Analysis_, second edition, Springer, 2000: Section 3.3, the
   Stein–Rosenberg theorem.
 -/
 
@@ -91,10 +101,10 @@ variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
 section Scaling
 
-/-- Comparison of `α • L + β • U` with `α' • L + β' • U` after conjugation by the diagonal matrix
-with entries `s ^ k`, where `k` is the position of the index in the increasing enumeration
-`Fintype.orderIsoFinOfCardEq` of `ι`, and `L` and `U` are the strictly lower and upper triangular
-parts of a nonnegative matrix. -/
+/-- Comparison of $`\alpha \cdot L + \beta \cdot U` with $`\alpha' \cdot L + \beta' \cdot U` after
+conjugation by the diagonal matrix with entries $`s^k`, where $`k` is the position of the index in
+the increasing enumeration {name}`Fintype.orderIsoFinOfCardEq` of {lean}`ι`, and $`L` and $`U` are
+the strictly lower and upper triangular parts of a nonnegative matrix. -/
 private theorem spectralRadius_smul_add_smul_le {B : Matrix ι ι ℝ} (hB : ∀ i j, 0 ≤ B i j)
     {s α β α' β' : ℝ} (hs : 0 < s) (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hL : ∀ i j : ι, j < i → α * s ^ ((Fintype.orderIsoFinOfCardEq ι rfl).symm j : ℕ) ≤
@@ -117,8 +127,9 @@ private theorem spectralRadius_smul_add_smul_le {B : Matrix ι ι ℝ} (hB : ∀
       abs_of_nonneg (mul_nonneg hα (hB i j))]
     nlinarith [hL i j h, hB i j]
 
-/-- Diagonal scaling by increasing powers of `t ≥ 1`: the spectral radius of `α • L + β • U` is at
-most that of `(α / t) • L + (β * t ^ n) • U`, where `n` is the size of the matrix. -/
+/-- Diagonal scaling by increasing powers of $`t \ge 1`: the spectral radius of
+$`\alpha \cdot L + \beta \cdot U` is at most that of
+$`(\alpha / t) \cdot L + (\beta \cdot t^n) \cdot U`, where $`n` is the size of the matrix. -/
 private theorem spectralRadius_smul_add_smul_le_div_mul_pow {B : Matrix ι ι ℝ}
     (hB : ∀ i j, 0 ≤ B i j) {t α β : ℝ} (ht : 1 ≤ t) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
     spectralRadius ℂ ((α • strictLowerPart B + β • strictUpperPart B).map ((↑) : ℝ → ℂ)) ≤
@@ -140,8 +151,9 @@ private theorem spectralRadius_smul_add_smul_le_div_mul_pow {B : Matrix ι ι �
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left hp hβ
 
-/-- Diagonal scaling by decreasing powers of `t ≥ 1`: the spectral radius of `α • L + β • U` is at
-most that of `(α * t ^ n) • L + (β / t) • U`, where `n` is the size of the matrix. -/
+/-- Diagonal scaling by decreasing powers of $`t \ge 1`: the spectral radius of
+$`\alpha \cdot L + \beta \cdot U` is at most that of
+$`(\alpha \cdot t^n) \cdot L + (\beta / t) \cdot U`, where $`n` is the size of the matrix. -/
 private theorem spectralRadius_smul_add_smul_le_mul_pow_div {B : Matrix ι ι ℝ}
     (hB : ∀ i j, 0 ≤ B i j) {t α β : ℝ} (ht : 1 ≤ t) (hα : 0 ≤ α) (hβ : 0 ≤ β) :
     spectralRadius ℂ ((α • strictLowerPart B + β • strictUpperPart B).map ((↑) : ℝ → ℂ)) ≤
@@ -171,10 +183,11 @@ private theorem spectralRadius_smul_add_smul_le_mul_pow_div {B : Matrix ι ι �
 
 end Scaling
 
-/-- **The key equivalence of the Stein–Rosenberg theorem.** Let `B` be a real square matrix with
-nonnegative off-diagonal entries and strictly lower and upper triangular parts `L` and `U`, and let
-`σ > 0`. The spectral radius of `(1 - L)⁻¹ * U` is less than `σ` if and only if that of
-`L + σ⁻¹ • U` is less than one, all spectral radii taken over `ℂ`. -/
+/-- *The key equivalence of the Stein–Rosenberg theorem.* Let {lean}`B` be a real square matrix with
+nonnegative off-diagonal entries and strictly lower and upper triangular parts $`L` and $`U`, and
+let $`\sigma > 0`. The spectral radius of $`(1 - L)^{-1} \cdot U` is less than {lean}`σ` if and only
+if that of $`L + \sigma^{-1} \cdot U` is less than one, all spectral radii taken over $`\mathbb{C}`.
+-/
 theorem spectralRadius_inv_one_sub_strictLowerPart_mul_lt_iff {B : Matrix ι ι ℝ}
     (hB : ∀ i j, i ≠ j → 0 ≤ B i j) {σ : ℝ} (hσ : 0 < σ) :
     spectralRadius ℂ (((1 - strictLowerPart B)⁻¹ * strictUpperPart B).map ((↑) : ℝ → ℂ)) <
@@ -226,7 +239,9 @@ private theorem lt_iff_of_nonneg (hB : ∀ i j, 0 ≤ B i j) {σ : ℝ} (hσ : 0
       spectralRadius ℂ ((strictLowerPart B + σ⁻¹ • strictUpperPart B).map ((↑) : ℝ → ℂ)) < 1 :=
   spectralRadius_inv_one_sub_strictLowerPart_mul_lt_iff (fun i j _ ↦ hB i j) hσ
 
-/-- For a matrix with zero diagonal, `c • L + c • U = c • B` has spectral radius `c r`. -/
+/-- For a matrix with zero diagonal, $`c \cdot L + c \cdot U = c \cdot B` has spectral radius
+$`c r`.
+-/
 private theorem spectralRadius_smul_add_smul_eq (hdiag : ∀ i, B i i = 0) {c : ℝ} (hc : 0 ≤ c) :
     spectralRadius ℂ ((c • strictLowerPart B + c • strictUpperPart B).map ((↑) : ℝ → ℂ)) =
       ENNReal.ofReal c * spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)) := by
@@ -240,8 +255,8 @@ private theorem spectralRadius_smul_add_smul_eq (hdiag : ∀ i, B i i = 0) {c : 
     simpa [h0] using diagonal_diag_add_strictLowerPart_add_strictUpperPart B
   rw [← smul_add, hLU, spectralRadius_map_smul, abs_of_nonneg hc]
 
-/-- For an entrywise nonnegative `B`, `c • L + c • U ≤ c • B` entrywise, so the spectral radius of
-`c • L + c • U` is at most `c r`. -/
+/-- For an entrywise nonnegative {lean}`B`, $`c \cdot L + c \cdot U \le c \cdot B` entrywise, so the
+spectral radius of $`c \cdot L + c \cdot U` is at most $`c r`. -/
 private theorem spectralRadius_smul_add_smul_le_ofReal_mul (hB : ∀ i j, 0 ≤ B i j) {c : ℝ}
     (hc : 0 ≤ c) :
     spectralRadius ℂ ((c • strictLowerPart B + c • strictUpperPart B).map ((↑) : ℝ → ℂ)) ≤
@@ -257,8 +272,8 @@ private theorem spectralRadius_smul_add_smul_le_ofReal_mul (hB : ∀ i j, 0 ≤ 
     _ = _ := by
         rw [spectralRadius_map_smul, abs_of_nonneg hc]
 
-/-- If `B ≥ 0` has spectral radius `0`, then `(1 - L)⁻¹ * U` has spectral radius `0`, where `L` and
-`U` are the strictly lower and upper triangular parts of `B`. -/
+/-- If $`B \ge 0` has spectral radius $`0`, then $`(1 - L)^{-1} \cdot U` has spectral radius $`0`,
+where $`L` and $`U` are the strictly lower and upper triangular parts of {lean}`B`. -/
 theorem spectralRadius_inv_one_sub_strictLowerPart_mul_eq_zero (hB : ∀ i j, 0 ≤ B i j)
     (hr : spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)) = 0) :
     spectralRadius ℂ (((1 - strictLowerPart B)⁻¹ * strictUpperPart B).map ((↑) : ℝ → ℂ)) = 0 := by
@@ -276,8 +291,9 @@ theorem spectralRadius_inv_one_sub_strictLowerPart_mul_eq_zero (hB : ∀ i j, 0 
   rw [hr, mul_zero]
   exact zero_lt_one
 
-/-- If `B ≥ 0` has zero diagonal and positive spectral radius, then `(1 - L)⁻¹ * U` has positive
-spectral radius, where `L` and `U` are the strictly lower and upper triangular parts of `B`. -/
+/-- If $`B \ge 0` has zero diagonal and positive spectral radius, then $`(1 - L)^{-1} \cdot U` has
+positive spectral radius, where $`L` and $`U` are the strictly lower and upper triangular parts of
+{lean}`B`. -/
 theorem spectralRadius_inv_one_sub_strictLowerPart_mul_pos (hB : ∀ i j, 0 ≤ B i j)
     (hdiag : ∀ i, B i i = 0) (hr : 0 < spectralRadius ℂ (B.map ((↑) : ℝ → ℂ))) :
     0 < spectralRadius ℂ (((1 - strictLowerPart B)⁻¹ * strictUpperPart B).map ((↑) : ℝ → ℂ)) := by
@@ -300,9 +316,9 @@ theorem spectralRadius_inv_one_sub_strictLowerPart_mul_pos (hB : ∀ i j, 0 ≤ 
     ((lt_iff_of_nonneg hB hσ).1 hlt)
   exact (ENNReal.ofReal_pos.2 hσ).trans_le (not_lt.1 hnot)
 
-/-- If `B ≥ 0` has spectral radius `r` with `0 < r < 1`, then `(1 - L)⁻¹ * U` has spectral radius
-less than `r`, where `L` and `U` are the strictly lower and upper triangular
-parts of `B`. -/
+/-- If $`B \ge 0` has spectral radius $`r` with $`0 < r < 1`, then $`(1 - L)^{-1} \cdot U` has
+spectral radius less than $`r`, where $`L` and $`U` are the strictly lower and upper triangular
+parts of {lean}`B`. -/
 theorem spectralRadius_inv_one_sub_strictLowerPart_mul_lt_spectralRadius (hB : ∀ i j, 0 ≤ B i j)
     (hr : 0 < spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)))
     (hr1 : spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)) < 1) :
@@ -330,8 +346,8 @@ theorem spectralRadius_inv_one_sub_strictLowerPart_mul_lt_spectralRadius (hB : �
   exact (lt_iff_of_nonneg hB hrpos).2
     (hle'.trans_lt (ENNReal.ofReal_lt_one.2 (inv_lt_one_of_one_lt₀ ht)))
 
-/-- If `B ≥ 0` has zero diagonal and spectral radius `1`, then so does `(1 - L)⁻¹ * U`, where `L`
-and `U` are the strictly lower and upper triangular parts of `B`. -/
+/-- If $`B \ge 0` has zero diagonal and spectral radius $`1`, then so does $`(1 - L)^{-1} \cdot U`,
+where $`L` and $`U` are the strictly lower and upper triangular parts of {lean}`B`. -/
 theorem spectralRadius_inv_one_sub_strictLowerPart_mul_eq_one (hB : ∀ i j, 0 ≤ B i j)
     (hdiag : ∀ i, B i i = 0) (hr : spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)) = 1) :
     spectralRadius ℂ (((1 - strictLowerPart B)⁻¹ * strictUpperPart B).map ((↑) : ℝ → ℂ)) = 1 := by
@@ -361,9 +377,9 @@ theorem spectralRadius_inv_one_sub_strictLowerPart_mul_eq_one (hB : ∀ i j, 0 �
       spectralRadius_smul_add_smul_eq hdiag zero_le_one, hr] at h1
     simp at h1
 
-/-- If `B ≥ 0` has zero diagonal and spectral radius greater than `1`, then `(1 - L)⁻¹ * U` has a
-still larger spectral radius, where `L` and `U` are the strictly lower and upper triangular parts
-of `B`. -/
+/-- If $`B \ge 0` has zero diagonal and spectral radius greater than $`1`, then
+$`(1 - L)^{-1} \cdot U` has a still larger spectral radius, where $`L` and $`U` are the strictly
+lower and upper triangular parts of {lean}`B`. -/
 theorem spectralRadius_lt_spectralRadius_inv_one_sub_strictLowerPart_mul (hB : ∀ i j, 0 ≤ B i j)
     (hdiag : ∀ i, B i i = 0) (hr1 : 1 < spectralRadius ℂ (B.map ((↑) : ℝ → ℂ))) :
     spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)) <
@@ -393,10 +409,11 @@ theorem spectralRadius_lt_spectralRadius_inv_one_sub_strictLowerPart_mul (hB : �
   rw [pow_succ, htn]
   exact lt_mul_of_one_lt_right hrpos ht
 
-/-- **The Stein–Rosenberg theorem for a nonnegative matrix.** Let `B` be an entrywise nonnegative
-real square matrix with zero diagonal, `L` and `U` its strictly lower and upper triangular parts,
-`r` the spectral radius of `B` and `h` that of `(1 - L)⁻¹ * U`, both over `ℂ`. Then one of the
-mutually exclusive cases `r = h = 0`, `0 < h < r < 1`, `r = h = 1` and `1 < r < h` holds. -/
+/-- *The Stein–Rosenberg theorem for a nonnegative matrix.* Let {lean}`B` be an entrywise
+nonnegative real square matrix with zero diagonal, $`L` and $`U` its strictly lower and upper
+triangular parts, $`r` the spectral radius of {lean}`B` and $`h` that of $`(1 - L)^{-1} \cdot U`,
+both over $`\mathbb{C}`. Then one of the mutually exclusive cases $`r = h = 0`, $`0 < h < r < 1`,
+$`r = h = 1` and $`1 < r < h` holds. -/
 theorem stein_rosenberg_of_nonneg (hB : ∀ i j, 0 ≤ B i j) (hdiag : ∀ i, B i i = 0) :
     (spectralRadius ℂ (B.map ((↑) : ℝ → ℂ)) = 0 ∧
         spectralRadius ℂ (((1 - strictLowerPart B)⁻¹ * strictUpperPart B).map
@@ -426,10 +443,11 @@ theorem stein_rosenberg_of_nonneg (hB : ∀ i j, 0 ≤ B i j) (hdiag : ∀ i, B 
 
 end SteinRosenberg
 
-/-- **The Stein–Rosenberg theorem.** Let `A` be a real square matrix with positive diagonal and
-nonpositive off-diagonal entries, and let `ρ_J` and `ρ_G` be the spectral radii over `ℂ` of its
-Jacobi matrix and of its Gauss–Seidel matrix `sorMatrix A 1`. Then one of the mutually exclusive
-cases `ρ_J = ρ_G = 0`, `0 < ρ_G < ρ_J < 1`, `ρ_J = ρ_G = 1` and `1 < ρ_J < ρ_G` holds. -/
+/-- *The Stein–Rosenberg theorem.* Let {lean}`A` be a real square matrix with positive diagonal and
+nonpositive off-diagonal entries, and let $`\rho_J` and $`\rho_G` be the spectral radii over
+$`\mathbb{C}` of its Jacobi matrix and of its Gauss–Seidel matrix {lean}`sorMatrix A 1`. Then one of
+the mutually exclusive cases $`\rho_J = \rho_G = 0`, $`0 < \rho_G < \rho_J < 1`,
+$`\rho_J = \rho_G = 1` and $`1 < \rho_J < \rho_G` holds. -/
 theorem stein_rosenberg {A : Matrix ι ι ℝ} (hd : ∀ i, 0 < A i i)
     (hA : ∀ i j, i ≠ j → A i j ≤ 0) :
     (spectralRadius ℂ ((jacobiMatrix A).map ((↑) : ℝ → ℂ)) = 0 ∧

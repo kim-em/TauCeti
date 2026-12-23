@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Matrix.PartialCorrelation.Basic
 
+set_option doc.verso true
+
 /-!
 # Powers of partial-correlation Cholesky entries
 
@@ -33,7 +35,7 @@ namespace TauCeti
 variable {p : ℕ}
 
 /-- The contribution of one partial-correlation coordinate to a lower-triangular entry of the
-triangular factor. The formula is unguarded when `k > i`. -/
+triangular factor. The formula is unguarded when $`k > i`. -/
 def partialCorrelationCholeskyEntryFactor (i k : Fin p) (ij : strictLowerTriangle p)
     (x : ℝ) : ℝ :=
   (if ij.val.1 = i ∧ ij.val.2 = k then x else 1) *
@@ -139,8 +141,8 @@ theorem prod_partialCorrelationCholeskyEntryFactor (z : strictLowerTriangle p �
     simp
 
 /-- The power of a partial-correlation coordinate occurring in a natural power of one
-lower-triangular Cholesky entry. When `k < i`, it is `n` at `(i, k)` and zero elsewhere; when
-`k = i`, it is identically zero. The formula is unguarded when `k > i`. -/
+lower-triangular Cholesky entry. When $`k < i`, it is {lean}`n` at $`(i, k)` and zero elsewhere;
+when $`k = i`, it is identically zero. The formula is unguarded when $`k > i`. -/
 def partialCorrelationCholeskyEntryCoordinatePower (i k : Fin p) (n : ℕ)
     (ij : strictLowerTriangle p) : ℕ :=
   if ij.val = (i, k) then n else 0
@@ -154,7 +156,7 @@ theorem partialCorrelationCholeskyEntryCoordinatePower_def (i k : Fin p) (n : �
 
 /-- The residual power contributed by a natural power of one lower-triangular Cholesky entry.
 Every partial correlation in the same row and a preceding column contributes
-`(1 - z²) ^ (n / 2)`. The formula is unguarded when `k > i`. -/
+$`(1 - z^2)^{n / 2}`. The formula is unguarded when $`k > i`. -/
 def partialCorrelationCholeskyEntryResidualPower (i k : Fin p) (n : ℕ)
     (ij : strictLowerTriangle p) : ℝ :=
   if ij.val.1 = i ∧ ij.val.2 < k then (n : ℝ) / 2 else 0

@@ -13,68 +13,78 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of Hermitian matrices
 
-For a square matrix `A` and a scalar `z` outside its spectrum, the resolvent of `A` at `z` is the
-matrix `R_A(z) = (A - z • 1)⁻¹`. This is the sign convention of
-`MeasureTheory.resolventTransform`, whose kernel at a point `x` is `(x - z)⁻¹`, so that the
-normalized trace of `R_A(z)` is the resolvent transform of the empirical spectral measure of `A`.
-Mathlib's `resolvent A z` is `(z • 1 - A)⁻¹`, the negative of `R_A(z)`.
+For a square matrix $`A` and a scalar $`z` outside its spectrum, the resolvent of $`A` at $`z` is
+the matrix $`R_A(z) = (A - z \cdot 1)^{-1}`. This is the sign convention of
+{name (scope := "Mathlib.MeasureTheory.Measure.ResolventTransform")}`MeasureTheory.resolventTransform`,
+whose kernel at a point $`x` is $`(x - z)^{-1}`, so that the normalized trace of $`R_A(z)` is the
+resolvent transform of the empirical spectral measure of $`A`. Mathlib's
+$`\operatorname{resolvent}(A, z)` is $`(z \cdot 1 - A)^{-1}`, the negative of $`R_A(z)`.
 
-For a Hermitian matrix `A` with eigenvector unitary `U` and eigenvalues `λ`, the resolvent is
-diagonal in the eigenbasis: `R_A(z) = U * diagonal (fun j ↦ (λ j - z)⁻¹) * Uᴴ`. This file reads
-off its entries, its trace and its Euclidean operator norm. For a non-real `z` it proves the
-resolvent bound `‖R_A(z)‖ ≤ |Im z|⁻¹` and the Ward identity
-`∑ j, ‖R_A(z) i j‖ ^ 2 = Im (R_A(z) i i) / Im z`, whose consequence is that the diagonal entries
-of the resolvent lie in the upper half-plane when `z` does. These deterministic facts drive the
-resolvent method for global spectral laws of random matrices: the bound keeps the resolvent and
-its entries under control in the upper half-plane, and the Ward identity converts sums of squared
-entries back into diagonal entries. The resolvent identities specialize Mathlib's
-`Matrix.inv_sub_inv`; for a scalar shift `Y - X = δ • 1` the identity reads
-`X⁻¹ - Y⁻¹ = δ • (Y⁻¹ * X⁻¹)`, and its trace form is
-`tr (X⁻¹ K) - tr (Y⁻¹ K) = δ tr (Y⁻¹ X⁻¹ K)`.
+For a Hermitian matrix $`A` with eigenvector unitary $`U` and eigenvalues $`\lambda`, the resolvent
+is diagonal in the eigenbasis:
+$`R_A(z) = U \cdot \operatorname{diagonal}(j \mapsto (\lambda(j) - z)^{-1}) \cdot U^{\mathsf{H}}`.
+This file reads off its entries, its trace and its Euclidean operator norm. For a non-real $`z` it
+proves the resolvent bound $`\|R_A(z)\| \le |\operatorname{Im} z|^{-1}` and the Ward identity
+$`\sum_j \|R_A(z)(i, j)\|^2 = \operatorname{Im}(R_A(z)(i, i)) / \operatorname{Im} z`, whose
+consequence is that the diagonal entries of the resolvent lie in the upper half-plane when $`z`
+does. These deterministic facts drive the resolvent method for global spectral laws of random
+matrices: the bound keeps the resolvent and its entries under control in the upper half-plane, and
+the Ward identity converts sums of squared entries back into diagonal entries. The resolvent
+identities specialize Mathlib's {name}`Matrix.inv_sub_inv`; for a scalar shift
+$`Y - X = \delta \cdot 1` the identity reads
+$`X^{-1} - Y^{-1} = \delta \cdot (Y^{-1} \cdot X^{-1})`, and its trace form is
+$`\operatorname{tr}(X^{-1} K) - \operatorname{tr}(Y^{-1} K) = \delta \operatorname{tr}(Y^{-1} X^{-1} K)`.
 
 ## Main results
 
-* `Matrix.inv_sub_inv_of_sub_eq_smul_one` and
-  `Matrix.trace_inv_mul_sub_trace_inv_mul_of_sub_eq_smul_one` — the first resolvent identity for a
-  scalar shift, and its trace form;
-* `Matrix.IsHermitian.inv_sub_smul_one_eq_conjStarAlgAut_diagonal` — the resolvent of a Hermitian
-  matrix is conjugate, by the eigenvector unitary, to `diagonal fun j ↦ (λ j - z)⁻¹`;
-* `Matrix.IsHermitian.inv_sub_smul_one_apply` — the entrywise spectral expansion of the
+* {forward}`Matrix.inv_sub_inv_of_sub_eq_smul_one` and
+  {forward}`Matrix.trace_inv_mul_sub_trace_inv_mul_of_sub_eq_smul_one` — the first resolvent
+  identity for a scalar shift, and its trace form;
+* {forward}`Matrix.IsHermitian.inv_sub_smul_one_eq_conjStarAlgAut_diagonal` — the resolvent of a
+  Hermitian matrix is conjugate, by the eigenvector unitary, to
+  $`\operatorname{diagonal}(j \mapsto (\lambda(j) - z)^{-1})`;
+* {forward}`Matrix.IsHermitian.inv_sub_smul_one_apply` — the entrywise spectral expansion of the
   resolvent;
-* `Matrix.IsHermitian.trace_inv_sub_smul_one` — its trace is `∑ j, (λ j - z)⁻¹`;
-* `Matrix.IsHermitian.l2_opNorm_inv_sub_smul_one` — its Euclidean operator norm is the largest of
-  the moduli `|λ j - z|⁻¹`;
-* `Matrix.IsHermitian.conjTranspose_inv_sub_smul_one` — the conjugate transpose of the resolvent
-  at `z` is the resolvent at `conj z`;
-* `Matrix.IsHermitian.notMem_spectrum_of_im_ne_zero` — a non-real scalar lies outside the spectrum
-  of a Hermitian matrix;
-* `Continuous.matrix_inv_sub_smul_one` — at a fixed non-real parameter, the resolvent
+* {forward}`Matrix.IsHermitian.trace_inv_sub_smul_one` — its trace is
+  $`\sum_j (\lambda(j) - z)^{-1}`;
+* {forward}`Matrix.IsHermitian.l2_opNorm_inv_sub_smul_one` — its Euclidean operator norm is the
+  largest of the moduli $`|\lambda(j) - z|^{-1}`;
+* {forward}`Matrix.IsHermitian.conjTranspose_inv_sub_smul_one` — the conjugate transpose of the
+  resolvent at $`z` is the resolvent at $`\operatorname{conj}(z)`;
+* {forward}`Matrix.IsHermitian.notMem_spectrum_of_im_ne_zero` — a non-real scalar lies outside the
+  spectrum of a Hermitian matrix;
+* {forward}`Continuous.matrix_inv_sub_smul_one` — at a fixed non-real parameter, the resolvent
   of a continuous Hermitian matrix family is continuous;
-* `Matrix.IsHermitian.notMem_spectrum_of_forall_eigenvalues_lt` — a real number above every
+* {forward}`Matrix.IsHermitian.notMem_spectrum_of_forall_eigenvalues_lt` — a real number above every
   eigenvalue lies outside the real spectrum of a Hermitian matrix;
-* `Matrix.IsHermitian.l2_opNorm_inv_sub_smul_one_le` — the resolvent bound
-  `‖(A - z • 1)⁻¹‖ ≤ |Im z|⁻¹`;
-* `Matrix.IsHermitian.l2_opNorm_one_add_sub_conj_smul_inv_sub_smul_one_le` — the Cayley
+* {forward}`Matrix.IsHermitian.l2_opNorm_inv_sub_smul_one_le` — the resolvent bound
+  $`\|(A - z \cdot 1)^{-1}\| \le |\operatorname{Im} z|^{-1}`;
+* {forward}`Matrix.IsHermitian.l2_opNorm_one_add_sub_conj_smul_inv_sub_smul_one_le` — the Cayley
   expression has norm at most one;
-* `Matrix.IsHermitian.l2_opNorm_inv_sub_smul_one_sub_le` — the difference of two resolvents
-  at the same parameter has norm at most `|Im z|⁻¹`;
-* `Matrix.IsHermitian.im_inv_sub_smul_one_apply_self` and
-  `Matrix.IsHermitian.sum_norm_inv_sub_smul_one_apply_sq` — the Ward identity;
-* `Matrix.IsHermitian.im_mul_dotProduct_inv_sub_smul_one_mulVec` — the quadratic-form identity
-  `Im (z uᴴ R_A(z) u) = Im z · Re (wᴴ A w)` for `w = R_A(z) u`;
-* `Matrix.IsHermitian.im_inv_sub_smul_one_apply_self_pos` — `0 < Im (R_A(z) i i)` when
-  `0 < Im z`.
+* {forward}`Matrix.IsHermitian.l2_opNorm_inv_sub_smul_one_sub_le` — the difference of two resolvents
+  at the same parameter has norm at most $`|\operatorname{Im} z|^{-1}`;
+* {forward}`Matrix.IsHermitian.im_inv_sub_smul_one_apply_self` and
+  {forward}`Matrix.IsHermitian.sum_norm_inv_sub_smul_one_apply_sq` — the Ward identity;
+* {forward}`Matrix.IsHermitian.im_mul_dotProduct_inv_sub_smul_one_mulVec` — the quadratic-form
+  identity
+  $`\operatorname{Im}(z u^{\mathsf{H}} R_A(z) u) = \operatorname{Im} z \cdot \operatorname{Re}(w^{\mathsf{H}} A w)`
+  for $`w = R_A(z) u`;
+* {forward}`Matrix.IsHermitian.im_inv_sub_smul_one_apply_self_pos` —
+  $`0 < \operatorname{Im} (R_A(z) i i)` when $`0 < \operatorname{Im} z`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.4.
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §2.4.3.
-* L. Erdős, H.-T. Yau, *A Dynamical Approach to Random Matrix Theory*, Courant Lecture Notes 28,
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §2.4.3.
+* L. Erdős, H.-T. Yau, _A Dynamical Approach to Random Matrix Theory_, Courant Lecture Notes 28,
   AMS (2017), Lemma 8.3 (the Ward identity).
 -/
 
@@ -109,8 +119,8 @@ theorem inv_sub_smul_one_sub_inv_sub_smul_one_eq
   simpa [Matrix.mul_smul, Matrix.smul_mul] using
     (inv_sub_smul_one_sub_inv_sub_smul_one (A := A) (B := A) (z := z) (w := w) h)
 
-/-- The first resolvent identity for a scalar shift: if `X` and `Y` are invertible and
-`Y - X = δ • 1`, then `X⁻¹ - Y⁻¹ = δ • (Y⁻¹ * X⁻¹)`. -/
+/-- The first resolvent identity for a scalar shift: if {lean}`X` and {lean}`Y` are invertible and
+$`Y - X = \delta \cdot 1`, then $`X^{-1} - Y^{-1} = \delta \cdot (Y^{-1} \cdot X^{-1})`. -/
 theorem inv_sub_inv_of_sub_eq_smul_one {X Y : Matrix n n α} {δ : α} (hX : IsUnit X)
     (hY : IsUnit Y) (h : Y - X = δ • 1) : X⁻¹ - Y⁻¹ = δ • (Y⁻¹ * X⁻¹) := by
   have h' : Y⁻¹ - X⁻¹ = Y⁻¹ * (X - Y) * X⁻¹ := by
@@ -119,9 +129,10 @@ theorem inv_sub_inv_of_sub_eq_smul_one {X Y : Matrix n n α} {δ : α} (hX : IsU
   rw [← neg_sub, h', ← neg_sub Y X, h]
   simp
 
-/-- The trace form of the first resolvent identity for a scalar shift: if `X` and `Y` are
-invertible and `Y - X = δ • 1`, then `tr (X⁻¹ K) - tr (Y⁻¹ K) = δ tr (Y⁻¹ X⁻¹ K)` for every
-square matrix `K`. -/
+/-- The trace form of the first resolvent identity for a scalar shift: if {lean}`X` and {lean}`Y`
+are invertible and $`Y - X = \delta \cdot 1`, then
+$`\operatorname{tr}(X^{-1} K) - \operatorname{tr}(Y^{-1} K) = \delta \operatorname{tr}(Y^{-1} X^{-1} K)`
+for every square matrix {lean}`K`. -/
 theorem trace_inv_mul_sub_trace_inv_mul_of_sub_eq_smul_one {X Y : Matrix n n α} {δ : α}
     (hX : IsUnit X) (hY : IsUnit Y) (h : Y - X = δ • 1) (K : Matrix n n α) :
     (X⁻¹ * K).trace - (Y⁻¹ * K).trace = δ * (Y⁻¹ * X⁻¹ * K).trace := by
@@ -144,7 +155,7 @@ theorem trace_inv_sub_smul_one_eq_of_charpoly_eq (h : A.charpoly = B.charpoly) (
     rw [nonsing_inv_apply_not_isUnit _ hA, nonsing_inv_apply_not_isUnit _ hB]
 
 /-- Reindexing rows and columns by the same equivalence does not change the trace of the
-shifted inverse `(A - z • 1)⁻¹`, including at singular shifts. -/
+shifted inverse $`(A - z \cdot 1)^{-1}`, including at singular shifts. -/
 theorem trace_inv_submatrix_equiv_self_sub_smul_one {m : Type*} [Fintype m] [DecidableEq m]
     (A : Matrix n n α) (e : m ≃ n) (z : α) :
     (A.submatrix e e - z • 1)⁻¹.trace = (A - z • 1)⁻¹.trace := by
@@ -186,8 +197,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n] {A
   (hA : A.IsHermitian)
 include hA
 
-/-- The shifted matrix `A - z • 1` of a Hermitian matrix is conjugate, by the eigenvector unitary
-of `A`, to the diagonal matrix with entries `hA.eigenvalues j - z`. -/
+/-- The shifted matrix $`A - z \cdot 1` of a Hermitian matrix is conjugate, by the eigenvector
+unitary of {lean}`A`, to the diagonal matrix with entries $`\lambda(j) - z`, where $`\lambda` is
+{lean}`hA.eigenvalues`. -/
 theorem sub_smul_one_eq_conjStarAlgAut_diagonal (z : 𝕜) :
     A - z • 1 =
       conjStarAlgAut 𝕜 _ hA.eigenvectorUnitary (diagonal fun j => (hA.eigenvalues j : 𝕜) - z) := by
@@ -196,8 +208,9 @@ theorem sub_smul_one_eq_conjStarAlgAut_diagonal (z : 𝕜) :
     simp [← diagonal_one, ← diagonal_sub, ← diagonal_smul, Pi.smul_def]
   rw [h, map_sub, map_smul, map_one, ← hA.spectral_theorem]
 
-/-- Off the spectrum, the resolvent `(A - z • 1)⁻¹` of a Hermitian matrix is conjugate, by the
-eigenvector unitary of `A`, to the diagonal matrix with entries `(hA.eigenvalues j - z)⁻¹`. -/
+/-- Off the spectrum, the resolvent $`(A - z \cdot 1)^{-1}` of a Hermitian matrix is conjugate, by
+the eigenvector unitary of {lean}`A`, to the diagonal matrix with entries
+$`(\lambda(j) - z)^{-1}`, where $`\lambda` is {lean}`hA.eigenvalues`. -/
 theorem inv_sub_smul_one_eq_conjStarAlgAut_diagonal {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) :
     (A - z • 1)⁻¹ =
       conjStarAlgAut 𝕜 _ hA.eigenvectorUnitary
@@ -211,7 +224,7 @@ theorem inv_sub_smul_one_eq_conjStarAlgAut_diagonal {z : 𝕜} (hz : z ∉ spect
   simp [mul_inv_cancel₀ (hne _)]
 
 /-- Off the spectrum, the trace of the resolvent of a Hermitian matrix is
-`∑ j, (hA.eigenvalues j - z)⁻¹`. -/
+{lean}`∑ j, (hA.eigenvalues j - z)⁻¹`. -/
 theorem trace_inv_sub_smul_one {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) :
     (A - z • 1)⁻¹.trace = ∑ j, ((hA.eigenvalues j : 𝕜) - z)⁻¹ := by
   rw [hA.inv_sub_smul_one_eq_conjStarAlgAut_diagonal hz, conjStarAlgAut_apply, trace_mul_cycle,
@@ -219,15 +232,17 @@ theorem trace_inv_sub_smul_one {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) :
 
 open scoped Matrix.Norms.L2Operator in
 /-- Off the spectrum, the Euclidean operator norm of the resolvent of a Hermitian matrix is the
-largest of the moduli `‖hA.eigenvalues j - z‖⁻¹`, written as the sup norm of that family. -/
+largest of the moduli $`\|\lambda(j) - z\|^{-1}`, where $`\lambda` is {lean}`hA.eigenvalues`,
+written as the sup norm of that family. -/
 theorem l2_opNorm_inv_sub_smul_one {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) :
     ‖(A - z • 1)⁻¹‖ = ‖fun j => ((hA.eigenvalues j : 𝕜) - z)⁻¹‖ := by
   rw [hA.inv_sub_smul_one_eq_conjStarAlgAut_diagonal hz, conjStarAlgAut_apply, ← coe_star,
     CStarRing.norm_mul_coe_unitary, CStarRing.norm_coe_unitary_mul, l2_opNorm_diagonal]
 
-/-- The entrywise spectral expansion of the resolvent of a Hermitian matrix: with
-`U = hA.eigenvectorUnitary` and `λ = hA.eigenvalues`, off the spectrum
-`(A - z • 1)⁻¹ i j = ∑ k, U i k * (λ k - z)⁻¹ * conj (U j k)`. -/
+/-- The entrywise spectral expansion of the resolvent of a Hermitian matrix: with $`U` equal to
+{lean}`hA.eigenvectorUnitary` and $`\lambda` equal to {lean}`hA.eigenvalues`, off the spectrum
+$`(A - z \cdot 1)^{-1}(i, j) = \sum_k U(i, k) \cdot (\lambda(k) - z)^{-1} \cdot \operatorname{conj}(U(j, k))`.
+-/
 theorem inv_sub_smul_one_apply {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) (i j : n) :
     (A - z • 1)⁻¹ i j =
       ∑ k, (hA.eigenvectorUnitary : Matrix n n 𝕜) i k * ((hA.eigenvalues k : 𝕜) - z)⁻¹ *
@@ -235,15 +250,16 @@ theorem inv_sub_smul_one_apply {z : 𝕜} (hz : z ∉ spectrum 𝕜 A) (i j : n)
   rw [hA.inv_sub_smul_one_eq_conjStarAlgAut_diagonal hz, conjStarAlgAut_apply, Matrix.mul_apply]
   simp [mul_diagonal]
 
-/-- The conjugate transpose of the resolvent of a Hermitian matrix at `z` is the resolvent at
-`conj z`. -/
+/-- The conjugate transpose of the resolvent of a Hermitian matrix at {lean}`z` is the resolvent at
+{lean}`conj z`. -/
 theorem conjTranspose_inv_sub_smul_one (z : 𝕜) : (A - z • 1)⁻¹ᴴ = (A - conj z • 1)⁻¹ := by
   rw [conjTranspose_nonsing_inv, conjTranspose_sub, hA.eq, conjTranspose_smul,
     conjTranspose_one, RCLike.star_def]
 
 /-- A scalar with nonzero imaginary part lies outside the spectrum of a Hermitian matrix, whose
-eigenvalues are real. Unlike `IsSelfAdjoint.im_eq_zero_of_mem_spectrum`, this needs no
-C⋆-algebra structure on `Matrix n n 𝕜`. -/
+eigenvalues are real. Unlike
+{name (scope := "Mathlib.Analysis.CStarAlgebra.Spectrum")}`IsSelfAdjoint.im_eq_zero_of_mem_spectrum`,
+this needs no C⋆-algebra structure on {lean}`Matrix n n 𝕜`. -/
 theorem notMem_spectrum_of_im_ne_zero {z : 𝕜} (hz : RCLike.im z ≠ 0) : z ∉ spectrum 𝕜 A := by
   rw [hA.spectrum_eq_image_range]
   rintro ⟨_, ⟨j, rfl⟩, rfl⟩
@@ -256,7 +272,7 @@ theorem notMem_spectrum_of_forall_eigenvalues_lt {μ : ℝ} (hμA : ∀ j, hA.ei
   rintro ⟨j, rfl⟩
   exact lt_irrefl _ (hμA j)
 
-/-- A shifted Hermitian matrix `A - z • 1` is invertible when `z` is not real. -/
+/-- A shifted Hermitian matrix $`A - z \cdot 1` is invertible when {lean}`z` is not real. -/
 theorem isUnit_sub_smul_one_of_im_ne_zero {z : 𝕜} (hz : RCLike.im z ≠ 0) :
     IsUnit (A - z • 1) := by
   simpa [Algebra.algebraMap_eq_smul_one] using
@@ -282,8 +298,8 @@ theorem inv_sub_smul_one_sub_inv_sub_smul_one_eq {z w : 𝕜}
       (hA.isUnit_sub_smul_one_of_im_ne_zero hw))
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Resolvent bound.** For a Hermitian matrix and a non-real `z`, the Euclidean operator norm of
-the resolvent `(A - z • 1)⁻¹` is at most `|Im z|⁻¹`. -/
+/-- *Resolvent bound.* For a Hermitian matrix and a non-real {lean}`z`, the Euclidean operator norm
+of the resolvent $`(A - z \cdot 1)^{-1}` is at most $`|\operatorname{Im} z|^{-1}`. -/
 theorem l2_opNorm_inv_sub_smul_one_le {z : 𝕜} (hz : RCLike.im z ≠ 0) :
     ‖(A - z • 1)⁻¹‖ ≤ |RCLike.im z|⁻¹ := by
   rw [hA.l2_opNorm_inv_sub_smul_one (hA.notMem_spectrum_of_im_ne_zero hz)]
@@ -300,8 +316,8 @@ variable {A B : Matrix n n ℂ}
 
 open scoped Matrix.Norms.L2Operator
 
-/-- The Cayley expression of a Hermitian resolvent has Euclidean operator norm at most one.
-The inequality, unlike equality with one, includes the empty matrix. For real `z` the correction
+/-- The Cayley expression of a Hermitian resolvent has Euclidean operator norm at most one. The
+inequality, unlike equality with one, includes the empty matrix. For real {lean}`z` the correction
 term vanishes. -/
 theorem l2_opNorm_one_add_sub_conj_smul_inv_sub_smul_one_le (hA : A.IsHermitian)
     (z : ℂ) : ‖1 + (z - conj z) • (A - z • 1)⁻¹‖ ≤ 1 := by
@@ -325,7 +341,7 @@ theorem l2_opNorm_one_add_sub_conj_smul_inv_sub_smul_one_le (hA : A.IsHermitian)
     (Complex.norm_one_add_sub_conj_mul_inv_ofReal_sub z (hA.eigenvalues i)).le
 
 /-- At a fixed nonreal parameter the difference of two Hermitian resolvents has operator norm
-at most `1 / |Im z|`, independently of the size of the perturbation. -/
+at most $`1 / |\operatorname{Im} z|`, independently of the size of the perturbation. -/
 theorem l2_opNorm_inv_sub_smul_one_sub_le (hA : A.IsHermitian) (hB : B.IsHermitian)
     {z : ℂ} (hz : z.im ≠ 0) :
     ‖(A - z • 1)⁻¹ - (B - z • 1)⁻¹‖ ≤ |z.im|⁻¹ := by
@@ -344,9 +360,10 @@ end Complex
 
 include hA
 
-/-- The **Ward identity** for the resolvent `R = (A - z • 1)⁻¹` of a Hermitian matrix, in
-multiplicative form: `Im (R i i) = Im z * ∑ j, ‖R i j‖ ^ 2`. No hypothesis on `z` is needed: when
-`A - z • 1` is singular the nonsingular inverse is `0` and both sides vanish. -/
+/-- The *Ward identity* for the resolvent $`R = (A - z \cdot 1)^{-1}` of a Hermitian matrix, in
+multiplicative form: $`\operatorname{Im}(R(i, i)) = \operatorname{Im} z \cdot \sum_j \|R(i, j)\|^2`.
+No hypothesis on {lean}`z` is needed: when $`A - z \cdot 1` is singular the nonsingular inverse is
+$`0` and both sides vanish. -/
 theorem im_inv_sub_smul_one_apply_self (z : 𝕜) (i : n) :
     RCLike.im ((A - z • 1)⁻¹ i i) = RCLike.im z * ∑ j, ‖(A - z • 1)⁻¹ i j‖ ^ 2 := by
   by_cases hu : IsUnit (A - z • 1)
@@ -366,9 +383,10 @@ theorem im_inv_sub_smul_one_apply_self (z : 𝕜) (i : n) :
     RCLike.conj_im] at key
   linarith
 
-/-- The imaginary part of `z uᴴ R u`, for the resolvent `R = (A - z • 1)⁻¹`, is `Im z` times the
-real quadratic form `wᴴ A w` of the vector `w = R u`. If `A - z • 1` is singular, then `R = 0` by
-the convention for `⁻¹` and both sides vanish. -/
+/-- The imaginary part of $`z u^{\mathsf{H}} R u`, for the resolvent $`R = (A - z \cdot 1)^{-1}`, is
+$`\operatorname{Im} z` times the real quadratic form $`w^{\mathsf{H}} A w` of the vector $`w = R u`.
+If $`A - z \cdot 1` is singular, then $`R = 0` by the convention for {kw (of := «term_⁻¹»)}`⁻¹`
+and both sides vanish. -/
 theorem im_mul_dotProduct_inv_sub_smul_one_mulVec (u : n → 𝕜) (z : 𝕜) :
     RCLike.im (z * (star u ⬝ᵥ ((A - z • 1)⁻¹ *ᵥ u))) =
       RCLike.im z *
@@ -390,14 +408,15 @@ theorem im_mul_dotProduct_inv_sub_smul_one_mulVec (u : n → 𝕜) (z : 𝕜) :
   rw [hq, mul_sub, ← mul_assoc, RCLike.star_def, RCLike.mul_conj]
   simp [RCLike.mul_im, ha, hw]
 
-/-- **Ward identity.** For a Hermitian matrix and a non-real `z`, the squared moduli of the entries
-in a row of the resolvent `R = (A - z • 1)⁻¹` sum to `Im (R i i) / Im z`. -/
+/-- *Ward identity.* For a Hermitian matrix and a non-real {lean}`z`, the squared moduli of the
+entries in a row of the resolvent $`R = (A - z \cdot 1)^{-1}` sum to
+$`\operatorname{Im}(R(i, i)) / \operatorname{Im} z`. -/
 theorem sum_norm_inv_sub_smul_one_apply_sq {z : 𝕜} (hz : RCLike.im z ≠ 0) (i : n) :
     ∑ j, ‖(A - z • 1)⁻¹ i j‖ ^ 2 = RCLike.im ((A - z • 1)⁻¹ i i) / RCLike.im z := by
   rw [hA.im_inv_sub_smul_one_apply_self, mul_div_cancel_left₀ _ hz]
 
 /-- The diagonal entries of the resolvent of a Hermitian matrix lie in the upper half-plane when
-`z` does. -/
+{lean}`z` does. -/
 theorem im_inv_sub_smul_one_apply_self_pos {z : 𝕜} (hz : 0 < RCLike.im z) (i : n) :
     0 < RCLike.im ((A - z • 1)⁻¹ i i) := by
   rw [hA.im_inv_sub_smul_one_apply_self]

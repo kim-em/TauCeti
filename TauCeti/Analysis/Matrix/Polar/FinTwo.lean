@@ -8,81 +8,101 @@ module
 public import TauCeti.Analysis.Matrix.Polar.SpecialLinear
 public import TauCeti.Analysis.Matrix.PosSemidef.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The polar decomposition of `SL(2, 𝕜)` in closed form
+# The polar decomposition of $`\operatorname{SL}(2, \mathbb{k})` in closed form
 
-In size two the square root of a positive semidefinite matrix `H` of determinant one is
-`CFC.sqrt H = (H + 1) / √(tr H + 2)` (`Matrix.PosSemidef.sqrt_fin_two_of_det_eq_one`, a case of
-`Matrix.PosSemidef.sqrt_fin_two`), since the Cayley–Hamilton identity `H ^ 2 = (tr H) H - 1` gives
-`(H + 1) ^ 2 = (tr H + 2) H`. For a matrix `g` whose determinant has norm one, such as
-`g ∈ SL(2, 𝕜)`, `H = g gᴴ` and `H = gᴴ g` have determinant one, so the two positive factors of the
-polar decompositions `g = √(g gᴴ) U = U √(gᴴ g)` are
+In size two the square root of a positive semidefinite matrix $`H` of determinant one is
+{name}`CFC.sqrt` $`H = (H + 1) / \sqrt{\operatorname{tr} H + 2}`
+({name}`Matrix.PosSemidef.sqrt_fin_two_of_det_eq_one`, a case of
+{name}`Matrix.PosSemidef.sqrt_fin_two`), since the Cayley–Hamilton identity $`H^2 = (tr H) H - 1`
+gives $`(H + 1)^2 = (tr H + 2) H`. For a matrix $`g` whose determinant has norm one, such as
+$`g \in \operatorname{SL}(2, \mathbb{k})`, $`H = g g^{\mathsf{H}}` and $`H = g^{\mathsf{H}} g` have
+determinant one, so the two positive factors of the polar decompositions
+$`g = \sqrt{g g^{\mathsf{H}}}\, U = U \sqrt{g^{\mathsf{H}} g}` are
 
-`√(g gᴴ) = (g gᴴ + 1) / √(tr (g gᴴ) + 2)`, `√(gᴴ g) = (gᴴ g + 1) / √(tr (gᴴ g) + 2)`
+$`\sqrt{g g^{\mathsf{H}}} = (g g^{\mathsf{H}} + 1) / \sqrt{\operatorname{tr}(g g^{\mathsf{H}}) + 2}`,
+$`\sqrt{g^{\mathsf{H}} g} = (g^{\mathsf{H}} g + 1) / \sqrt{\operatorname{tr}(g^{\mathsf{H}} g) + 2}`
 
-(`Matrix.sqrt_mul_star_fin_two_of_norm_det_eq_one`,
-`Matrix.sqrt_star_mul_fin_two_of_norm_det_eq_one`).
-These are the square roots of the continuous functional calculus, so the explicit formula computes
-the positive factors of `TauCeti.Analysis.Matrix.Polar`, rather than giving another square root.
-The two traces agree, `tr (g gᴴ) = tr (gᴴ g) = ∑ |gᵢⱼ| ^ 2`.
+({forward}`Matrix.sqrt_mul_star_fin_two_of_norm_det_eq_one`,
+{forward}`Matrix.sqrt_star_mul_fin_two_of_norm_det_eq_one`). These are the square roots of the
+continuous functional calculus, so the explicit formula computes the positive factors of
+{module}`TauCeti.Analysis.Matrix.Polar`, rather than giving another square root. The two traces
+agree,
+$`\operatorname{tr}(g g^{\mathsf{H}}) = \operatorname{tr}(g^{\mathsf{H}} g) = \sum |g_{ij}|^2`.
 
 The unitary factor is then explicit as well. Multiplying the Cayley–Hamilton identity
-`(g gᴴ) ^ 2 = t g gᴴ - 1` on the right by `(g⁻¹)ᴴ` gives `g gᴴ g = t g - (g⁻¹)ᴴ`, so
-`(g gᴴ + 1) (g + (g⁻¹)ᴴ) = (t + 2) g`, and the polar retraction `SL(2, 𝕜) → SU(2)` of
-`TauCeti.Analysis.Matrix.Polar.SpecialLinear` is
+$`(g g^{\mathsf{H}})^2 = t\, g g^{\mathsf{H}} - 1` on the right by $`(g^{-1})^{\mathsf{H}}` gives
+$`g g^{\mathsf{H}} g = t\, g - (g^{-1})^{\mathsf{H}}`, so
+$`(g g^{\mathsf{H}} + 1)(g + (g^{-1})^{\mathsf{H}}) = (t + 2) g`, and the polar retraction
+$`\operatorname{SL}(2, \mathbb{k}) \to \operatorname{SU}(2)` of
+{module}`TauCeti.Analysis.Matrix.Polar.SpecialLinear` is
 
-`U = (g + (g⁻¹)ᴴ) / √(tr (g gᴴ) + 2)`
+$`U = (g + (g^{-1})^{\mathsf{H}}) / \sqrt{\operatorname{tr}(g g^{\mathsf{H}}) + 2}`
 
-(`Matrix.SpecialLinearGroup.coe_polarRetraction_fin_two`). For `g = [[a, b], [c, d]]` this is the
-matrix `[[a + conj d, b - conj c], [c - conj b, d + conj a]]` divided by
-`√(|a|² + |b|² + |c|² + |d|² + 2)`, in the standard form `[[α, β], [-conj β, conj α]]` of a matrix
-of `SU(2)`. The formula is visibly continuous and odd in `g`, in accordance with
-`Matrix.SpecialLinearGroup.coe_polarRetraction_neg`.
+({forward}`Matrix.SpecialLinearGroup.coe_polarRetraction_fin_two`). For $`g = [[a, b], [c, d]]` this
+is the matrix
+$`[[a + \operatorname{conj}(d), b - \operatorname{conj}(c)], [c - \operatorname{conj}(b), d + \operatorname{conj}(a)]]`
+divided by $`\sqrt{|a|^2 + |b|^2 + |c|^2 + |d|^2 + 2}`, in the standard form
+$`[[\alpha, \beta], [-\operatorname{conj}(\beta), \operatorname{conj}(\alpha)]]` of a matrix of
+$`\operatorname{SU}(2)`. The formula is visibly continuous and odd in $`g`, in accordance with
+{name}`Matrix.SpecialLinearGroup.coe_polarRetraction_neg`.
 
-For example, for `g = diag(2, 1/2)` the trace of `g gᴴ = diag(4, 1/4)` is `17/4`, so
-`√(tr (g gᴴ) + 2) = 5/2` and `√(g gᴴ) = (diag(4, 1/4) + 1) / (5/2) = diag(2, 1/2) = g`, a positive
-matrix with unitary factor `1`.
+For example, for $`g = \operatorname{diag}(2, 1/2)` the trace of
+$`g g^{\mathsf{H}} = \operatorname{diag}(4, 1/4)` is $`17/4`, so
+$`\sqrt{\operatorname{tr}(g g^{\mathsf{H}}) + 2} = 5/2` and
+$`\sqrt{g g^{\mathsf{H}}} = (\operatorname{diag}(4, 1/4) + 1) / (5/2) = \operatorname{diag}(2, 1/2) = g`,
+a positive matrix with unitary factor $`1`.
 
-**The normalized segment.** With `g = U P` the right polar decomposition, `P = √(gᴴ g)`, the
-positive factor is contracted to `1` along the segment from `P` to `1`, rescaled to determinant
-one:
+*The normalized segment.* With $`g = U P` the right polar decomposition,
+$`P = \sqrt{g^{\mathsf{H}} g}`, the positive factor is contracted to $`1` along the segment from
+$`P` to $`1`, rescaled to determinant one:
 
-`Q_s = ((1 - s) P + s) / √(det ((1 - s) P + s))`, for `0 ≤ s ≤ 1`.
+$`Q_s = ((1 - s) P + s) / \sqrt{\det((1 - s) P + s)}`, for $`0 \le s \le 1`.
 
-The matrix `(1 - s) P + s` is positive definite, so its determinant is a positive real number and
-`Q_s` is a positive-definite matrix of determinant one, with `Q₀ = P` and `Q₁ = 1`. So `g_s = U Q_s`
-stays in `SL(2, 𝕜)`; it is the polar decomposition of `g_s`, which keeps the unitary factor `U` of
-`g` (`Matrix.SpecialLinearGroup.polarRetraction_polarSegmentHomotopy`) and has positive factor
-`Q_s` (`Matrix.SpecialLinearGroup.sqrt_star_mul_self_polarSegmentHomotopy`). For `g ∈ SU(2)`,
-`P = 1` and `g_s = g` throughout. This gives a strong deformation retraction
-`Matrix.SpecialLinearGroup.polarSegmentHomotopy` of `SL(2, 𝕜)` onto `SU(2)` by explicit algebraic
-formulas in the entries of `g`, continuous by inspection of the formula for `P`, with no matrix
-powers `P ^ (1 - s)` as in the polar homotopy `Matrix.SpecialLinearGroup.polarHomotopy`.
+The matrix $`(1 - s) P + s` is positive definite, so its determinant is a positive real number and
+$`Q_s` is a positive-definite matrix of determinant one, with $`Q_0 = P` and $`Q_1 = 1`. So
+$`g_s = U Q_s` stays in $`\operatorname{SL}(2, \mathbb{k})`; it is the polar decomposition of
+$`g_s`, which keeps the unitary factor $`U` of $`g`
+({forward}`Matrix.SpecialLinearGroup.polarRetraction_polarSegmentHomotopy`) and has positive factor
+$`Q_s` ({forward}`Matrix.SpecialLinearGroup.sqrt_star_mul_self_polarSegmentHomotopy`). For
+$`g \in \operatorname{SU}(2)`, $`P = 1` and $`g_s = g` throughout. This gives a strong deformation
+retraction {forward}`Matrix.SpecialLinearGroup.polarSegmentHomotopy` of
+$`\operatorname{SL}(2, \mathbb{k})` onto $`\operatorname{SU}(2)` by explicit algebraic formulas in
+the entries of $`g`, continuous by inspection of the formula for $`P`, with no matrix powers
+$`P^{1 - s}` as in the polar homotopy {name}`Matrix.SpecialLinearGroup.polarHomotopy`.
 
-Left multiplication by `k ∈ SU(2)` fixes `gᴴ g` and multiplies `U` by `k`, so the deformation
-commutes with it, and in particular with the center `{±1}`. It therefore descends to the projective
-special linear group (`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`), as a strong
-deformation retraction `Matrix.ProjectiveSpecialLinearGroup.polarSegmentHomotopy` of `PSL(2, 𝕜)`
-onto the projective special unitary group `PSU(2)`. For `𝕜 = ℂ` this is the Möbius group of the
-Riemann sphere deformed onto its rotation group.
+Left multiplication by $`k \in \operatorname{SU}(2)` fixes $`g^{\mathsf{H}} g` and multiplies $`U`
+by $`k`, so the deformation commutes with it, and in particular with the center $`\{\pm 1\}`. It
+therefore descends to the projective special linear group
+({name}`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`), as a strong deformation retraction
+{forward}`Matrix.ProjectiveSpecialLinearGroup.polarSegmentHomotopy` of
+$`\operatorname{PSL}(2, \mathbb{k})` onto the projective special unitary group
+$`\operatorname{PSU}(2)`. For $`\mathbb{k} = \mathbb{C}` this is the Möbius group of the Riemann
+sphere deformed onto its rotation group.
 
 ## Main results
 
-* `Matrix.sqrt_mul_star_fin_two_of_norm_det_eq_one`,
-  `Matrix.sqrt_star_mul_fin_two_of_norm_det_eq_one`: the positive factors of the polar
+* {forward}`Matrix.sqrt_mul_star_fin_two_of_norm_det_eq_one`,
+  {forward}`Matrix.sqrt_star_mul_fin_two_of_norm_det_eq_one`: the positive factors of the polar
   decompositions of a matrix whose determinant has norm one.
-* `Matrix.SpecialLinearGroup.coe_polarRetraction_fin_two`: the unitary factor of `g ∈ SL(2, 𝕜)` is
-  `(g + (g⁻¹)ᴴ) / √(tr (g gᴴ) + 2)`.
-* `Matrix.SpecialLinearGroup.polarSegmentHomotopy`: the normalized-segment deformation retraction
-  of `SL(2, 𝕜)` onto `SU(2)`, with its formula `coe_polarSegmentHomotopy_apply`.
-* `Matrix.ProjectiveSpecialLinearGroup.polarSegmentHomotopy`: its descent to `PSL(2, 𝕜)`.
+* {forward}`Matrix.SpecialLinearGroup.coe_polarRetraction_fin_two`: the unitary factor of
+  $`g \in \operatorname{SL}(2, \mathbb{k})` is
+  $`(g + (g^{-1})^{\mathsf{H}}) / \sqrt{\operatorname{tr}(g g^{\mathsf{H}}) + 2}`.
+* {forward}`Matrix.SpecialLinearGroup.polarSegmentHomotopy`: the normalized-segment deformation
+  retraction of $`\operatorname{SL}(2, \mathbb{k})` onto $`\operatorname{SU}(2)`, with its formula
+  {forward (full := Matrix.SpecialLinearGroup.coe_polarSegmentHomotopy_apply)}`coe_polarSegmentHomotopy_apply`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.polarSegmentHomotopy`: its descent to
+  $`\operatorname{PSL}(2, \mathbb{k})`.
 
 ## References
 
-* Bernard W. Levinger, *The square root of a `2 × 2` matrix*, Mathematics Magazine **53** (1980),
-  222–224.
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Bernard W. Levinger, _The square root of a $`2 \times 2` matrix_, Mathematics Magazine *53*
+  (1980), 222–224.
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5 (the polar decomposition).
 -/
 
@@ -96,16 +116,20 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **The left positive factor of a matrix of determinant of norm one.** If `|det A| = 1`, as for
-`A ∈ SL(2, 𝕜)`, then `√(A Aᴴ) = (A Aᴴ + 1) / √(tr (A Aᴴ) + 2)`. -/
+/-- *The left positive factor of a matrix of determinant of norm one.* If $`|\det A| = 1`, as for
+$`A \in \operatorname{SL}(2, \mathbb{k})`, then
+$`\sqrt{A A^{\mathsf{H}}} = (A A^{\mathsf{H}} + 1) / \sqrt{\operatorname{tr}(A A^{\mathsf{H}}) + 2}`.
+-/
 theorem sqrt_mul_star_fin_two_of_norm_det_eq_one {A : Matrix (Fin 2) (Fin 2) 𝕜}
     (hA : ‖A.det‖ = 1) :
     CFC.sqrt (A * star A) = (√(RCLike.re (A * star A).trace + 2))⁻¹ • (A * star A + 1) :=
   (nonneg_iff_posSemidef.1 (mul_star_self_nonneg A)).sqrt_fin_two_of_det_eq_one
     (by rw [det_mul_star, hA, RCLike.ofReal_one, one_pow])
 
-/-- **The right positive factor of a matrix of determinant of norm one.** If `|det A| = 1`, as for
-`A ∈ SL(2, 𝕜)`, then `√(Aᴴ A) = (Aᴴ A + 1) / √(tr (Aᴴ A) + 2)`. -/
+/-- *The right positive factor of a matrix of determinant of norm one.* If $`|\det A| = 1`, as for
+$`A \in \operatorname{SL}(2, \mathbb{k})`, then
+$`\sqrt{A^{\mathsf{H}} A} = (A^{\mathsf{H}} A + 1) / \sqrt{\operatorname{tr}(A^{\mathsf{H}} A) + 2}`.
+-/
 theorem sqrt_star_mul_fin_two_of_norm_det_eq_one {A : Matrix (Fin 2) (Fin 2) 𝕜}
     (hA : ‖A.det‖ = 1) :
     CFC.sqrt (star A * A) = (√(RCLike.re (star A * A).trace + 2))⁻¹ • (star A * A + 1) := by
@@ -119,8 +143,10 @@ namespace Matrix.SpecialLinearGroup
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- For `g ∈ SL(2, 𝕜)`, `(g gᴴ + 1) (g + (g⁻¹)ᴴ) = (tr (g gᴴ) + 2) g`: by Cayley–Hamilton,
-`g gᴴ g = tr (g gᴴ) g - (g⁻¹)ᴴ`. -/
+/-- For $`g \in \operatorname{SL}(2, \mathbb{k})`,
+$`(g g^{\mathsf{H}} + 1)(g + (g^{-1})^{\mathsf{H}}) = (\operatorname{tr}(g g^{\mathsf{H}}) + 2) g`:
+by Cayley–Hamilton,
+$`g g^{\mathsf{H}} g = \operatorname{tr}(g g^{\mathsf{H}})\, g - (g^{-1})^{\mathsf{H}}`. -/
 private theorem mul_star_add_one_mul_add_star_inv (g : SpecialLinearGroup (Fin 2) 𝕜) :
     ((g : Matrix (Fin 2) (Fin 2) 𝕜) * star (g : Matrix (Fin 2) (Fin 2) 𝕜) + 1) *
         ((g : Matrix (Fin 2) (Fin 2) 𝕜) +
@@ -146,8 +172,9 @@ private theorem mul_star_add_one_mul_add_star_inv (g : SpecialLinearGroup (Fin 2
     Matrix.one_mul]
   module
 
-/-- **The unitary factor of `g ∈ SL(2, 𝕜)`.** The polar retraction `SL(2, 𝕜) → SU(2)` sends `g` to
-`(g + (g⁻¹)ᴴ) / √(tr (g gᴴ) + 2)`. -/
+/-- *The unitary factor of $`g \in \operatorname{SL}(2, \mathbb{k})`.* The polar retraction
+$`\operatorname{SL}(2, \mathbb{k}) \to \operatorname{SU}(2)` sends {lean}`g` to
+$`(g + (g^{-1})^{\mathsf{H}}) / \sqrt{\operatorname{tr}(g g^{\mathsf{H}}) + 2}`. -/
 theorem coe_polarRetraction_fin_two (g : SpecialLinearGroup (Fin 2) 𝕜) :
     (polarRetraction (Fin 2) 𝕜 g : Matrix (Fin 2) (Fin 2) 𝕜) =
       (√(RCLike.re ((g : Matrix (Fin 2) (Fin 2) 𝕜) * star (g : Matrix (Fin 2) (Fin 2) 𝕜)).trace +
@@ -195,15 +222,15 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
-/-- The trace `t` of `gᴴ g` is nonnegative, so `t + 2 > 0`. -/
+/-- The trace $`t` of $`g^{\mathsf{H}} g` is nonnegative, so $`t + 2 > 0`. -/
 private theorem re_trace_star_mul_self_add_two_pos (g : SpecialLinearGroup (Fin 2) 𝕜) :
     0 < RCLike.re (star (g : Matrix (Fin 2) (Fin 2) 𝕜) * g).trace + 2 := by
   have h := (RCLike.nonneg_iff.1
     (nonneg_iff_posSemidef.1 (star_mul_self_nonneg (g : Matrix (Fin 2) (Fin 2) 𝕜))).trace_nonneg).1
   linarith
 
-/-- For `0 ≤ s ≤ 1`, the point `(1 - s) • √(gᴴ g) + s • 1` of the segment from the positive factor
-of `g` to `1` is positive definite. -/
+/-- For $`0 \le s \le 1`, the point $`(1 - s) \cdot \sqrt{g^{\mathsf{H}} g} + s \cdot 1` of the
+segment from the positive factor of {lean}`g` to $`1` is positive definite. -/
 private theorem posDef_segment (g : SpecialLinearGroup (Fin 2) 𝕜) (s : I) :
     ((1 - (s : ℝ)) • CFC.sqrt (star (g : Matrix (Fin 2) (Fin 2) 𝕜) * g) +
       (s : ℝ) • (1 : Matrix (Fin 2) (Fin 2) 𝕜)).PosDef := by
@@ -212,15 +239,15 @@ private theorem posDef_segment (g : SpecialLinearGroup (Fin 2) 𝕜) (s : I) :
       (PosSemidef.one.smul (unitInterval.nonneg s))
   · simpa [hs] using PosDef.one
 
-/-- The determinant of the point at time `s` of the segment from `√(gᴴ g)` to `1` has positive real
-part. -/
+/-- The determinant of the point at time {lean}`s` of the segment from $`\sqrt{g^{\mathsf{H}} g}` to
+$`1` has positive real part. -/
 private theorem re_det_segment_pos (g : SpecialLinearGroup (Fin 2) 𝕜) (s : I) :
     0 < RCLike.re ((1 - (s : ℝ)) • CFC.sqrt (star (g : Matrix (Fin 2) (Fin 2) 𝕜) * g) +
       (s : ℝ) • (1 : Matrix (Fin 2) (Fin 2) 𝕜)).det :=
   (RCLike.pos_iff.1 (posDef_segment g s).det_pos).1
 
-/-- The point at time `s` of the segment from the positive factor `√(gᴴ g)` to `1`, divided by the
-square root of its determinant. -/
+/-- The point at time {lean}`s` of the segment from the positive factor $`\sqrt{g^{\mathsf{H}} g}`
+to $`1`, divided by the square root of its determinant. -/
 private def segmentFactor (g : SpecialLinearGroup (Fin 2) 𝕜) (s : ℝ) :
     Matrix (Fin 2) (Fin 2) 𝕜 :=
   (√(RCLike.re ((1 - s) • CFC.sqrt (star (g : Matrix (Fin 2) (Fin 2) 𝕜) * g) +
@@ -245,8 +272,8 @@ private theorem segmentFactor_zero (g : SpecialLinearGroup (Fin 2) 𝕜) :
 private theorem segmentFactor_one (g : SpecialLinearGroup (Fin 2) 𝕜) : segmentFactor g 1 = 1 := by
   simp [segmentFactor]
 
-/-- The segment factor is continuous in the time and the matrix: the positive factor is given by
-the explicit formula `Matrix.sqrt_star_mul_fin_two_of_norm_det_eq_one`, and the determinant stays
+/-- The segment factor is continuous in the time and the matrix: the positive factor is given by the
+explicit formula {name}`Matrix.sqrt_star_mul_fin_two_of_norm_det_eq_one`, and the determinant stays
 positive. -/
 private theorem continuous_segmentFactor :
     Continuous fun p : I × SpecialLinearGroup (Fin 2) 𝕜 => segmentFactor p.2 p.1 := by
@@ -277,14 +304,14 @@ private theorem continuous_segmentFactor :
     fun p => ?_).smul hM
   exact (Real.sqrt_pos.2 (re_det_segment_pos p.2 p.1)).ne'
 
-/-- Left multiplication by a special unitary matrix fixes the positive factor `√(gᴴ g)`, hence the
-segment factor. -/
+/-- Left multiplication by a special unitary matrix fixes the positive factor
+$`\sqrt{g^{\mathsf{H}} g}`, hence the segment factor. -/
 private theorem segmentFactor_toSL_mul (k : specialUnitaryGroup (Fin 2) 𝕜)
     (g : SpecialLinearGroup (Fin 2) 𝕜) (s : ℝ) :
     segmentFactor (toSL k * g) s = segmentFactor g s := by
   simp only [segmentFactor, star_mul_self_toSL_mul]
 
-/-- The positive factor of a special unitary matrix is `1`, hence so is its segment factor. -/
+/-- The positive factor of a special unitary matrix is $`1`, hence so is its segment factor. -/
 private theorem segmentFactor_toSL (k : specialUnitaryGroup (Fin 2) 𝕜) (s : ℝ) :
     segmentFactor (toSL k) s = 1 := by
   have h := star_mul_self_toSL_mul k 1
@@ -293,11 +320,12 @@ private theorem segmentFactor_toSL (k : specialUnitaryGroup (Fin 2) 𝕜) (s : �
     RCLike.one_re, Real.sqrt_one, inv_one]
 
 variable (𝕜) in
-/-- **`SL(2, 𝕜)` deformation retracts onto `SU(2)` along normalized segments.** Write
-`g = U P` with `U` the polar retraction and `P = √(gᴴ g)`. At time `s` the homotopy is
-`g_s = U Q_s` with `Q_s = ((1 - s) P + s) / √(det ((1 - s) P + s))`, which runs from the identity
-to the polar retraction followed by the inclusion `SU(2) → SL(2, 𝕜)`, and fixes `SU(2)`
-throughout. -/
+/-- *$`\operatorname{SL}(2, \mathbb{k})` deformation retracts onto $`\operatorname{SU}(2)` along
+normalized segments.* Write $`g = U P` with $`U` the polar retraction and
+$`P = \sqrt{g^{\mathsf{H}} g}`. At time $`s` the homotopy is $`g_s = U Q_s` with
+$`Q_s = ((1 - s) P + s) / \sqrt{\det((1 - s) P + s)}`, which runs from the identity to the polar
+retraction followed by the inclusion $`\operatorname{SU}(2) \to \operatorname{SL}(2, \mathbb{k})`,
+and fixes $`\operatorname{SU}(2)` throughout. -/
 def polarSegmentHomotopy :
     (ContinuousMap.id (SpecialLinearGroup (Fin 2) 𝕜)).HomotopyRel
       ((⟨toSL, continuous_toSL⟩ :
@@ -321,14 +349,16 @@ def polarSegmentHomotopy :
       (congrArg Subtype.val (polarRetraction_toSL k))).trans ?_)
     rw [segmentFactor_toSL, mul_one, ContinuousMap.id_apply, coe_toSL]
 
-/-- The normalized-segment homotopy at time `s` is `U Q_s`, in terms of the segment factor. -/
+/-- The normalized-segment homotopy at time {lean}`s` is $`U Q_s`, in terms of the segment factor.
+-/
 private theorem coe_polarSegmentHomotopy_apply' (s : I) (g : SpecialLinearGroup (Fin 2) 𝕜) :
     (polarSegmentHomotopy 𝕜 (s, g) : Matrix (Fin 2) (Fin 2) 𝕜) =
       (polarRetraction (Fin 2) 𝕜 g : Matrix (Fin 2) (Fin 2) 𝕜) * segmentFactor g s :=
   (rfl)
 
-/-- The normalized-segment homotopy at time `s` is `U Q_s`, where `U` is the polar retraction,
-`P = √(gᴴ g)` and `Q_s = ((1 - s) P + s) / √(det ((1 - s) P + s))`. -/
+/-- The normalized-segment homotopy at time {lean}`s` is $`U Q_s`, where $`U` is the polar
+retraction, $`P = \sqrt{g^{\mathsf{H}} g}` and
+$`Q_s = ((1 - s) P + s) / \sqrt{\det((1 - s) P + s)}`. -/
 @[simp]
 theorem coe_polarSegmentHomotopy_apply (s : I) (g : SpecialLinearGroup (Fin 2) 𝕜) :
     (polarSegmentHomotopy 𝕜 (s, g) : Matrix (Fin 2) (Fin 2) 𝕜) =
@@ -339,8 +369,8 @@ theorem coe_polarSegmentHomotopy_apply (s : I) (g : SpecialLinearGroup (Fin 2) �
             (s : ℝ) • (1 : Matrix (Fin 2) (Fin 2) 𝕜))) :=
   (rfl)
 
-/-- The right polar decomposition of the normalized-segment homotopy at time `s`: `g_s = U Q_s`
-has unitary factor `U` and positive factor `Q_s`. -/
+/-- The right polar decomposition of the normalized-segment homotopy at time {lean}`s`:
+$`g_s = U Q_s` has unitary factor $`U` and positive factor $`Q_s`. -/
 private theorem polarUnitary_eq_and_sqrt_star_mul_eq_polarSegmentHomotopy (s : I)
     (g : SpecialLinearGroup (Fin 2) 𝕜) :
     (toGL (polarSegmentHomotopy 𝕜 (s, g))).polarUnitary = (toGL g).polarUnitary ∧
@@ -351,8 +381,8 @@ private theorem polarUnitary_eq_and_sqrt_star_mul_eq_polarSegmentHomotopy (s : I
     (posDef_segmentFactor g s).posSemidef.nonneg).1
       (by rw [coe_GL_coe_matrix, coe_polarSegmentHomotopy_apply', coe_polarRetraction_apply])
 
-/-- The normalized-segment homotopy keeps the unitary polar factor: `g_s = U Q_s` has unitary
-factor `U`. -/
+/-- The normalized-segment homotopy keeps the unitary polar factor: $`g_s = U Q_s` has unitary
+factor $`U`. -/
 @[simp]
 theorem polarRetraction_polarSegmentHomotopy (s : I) (g : SpecialLinearGroup (Fin 2) 𝕜) :
     polarRetraction (Fin 2) 𝕜 (polarSegmentHomotopy 𝕜 (s, g)) = polarRetraction (Fin 2) 𝕜 g := by
@@ -360,8 +390,8 @@ theorem polarRetraction_polarSegmentHomotopy (s : I) (g : SpecialLinearGroup (Fi
   rw [coe_polarRetraction_apply, coe_polarRetraction_apply,
     (polarUnitary_eq_and_sqrt_star_mul_eq_polarSegmentHomotopy s g).1]
 
-/-- The positive polar factor of the normalized-segment homotopy at time `s` is
-`Q_s = ((1 - s) P + s) / √(det ((1 - s) P + s))`, where `P = √(gᴴ g)`. -/
+/-- The positive polar factor of the normalized-segment homotopy at time {lean}`s` is
+$`Q_s = ((1 - s) P + s) / \sqrt{\det((1 - s) P + s)}`, where $`P = \sqrt{g^{\mathsf{H}} g}`. -/
 theorem sqrt_star_mul_self_polarSegmentHomotopy (s : I) (g : SpecialLinearGroup (Fin 2) 𝕜) :
     CFC.sqrt (star (polarSegmentHomotopy 𝕜 (s, g) : Matrix (Fin 2) (Fin 2) 𝕜) *
         polarSegmentHomotopy 𝕜 (s, g)) =
@@ -372,7 +402,7 @@ theorem sqrt_star_mul_self_polarSegmentHomotopy (s : I) (g : SpecialLinearGroup 
   have h := (polarUnitary_eq_and_sqrt_star_mul_eq_polarSegmentHomotopy s g).2
   rwa [coe_GL_coe_matrix] at h
 
-/-- The normalized-segment homotopy commutes with left multiplication by `SU(2)`. -/
+/-- The normalized-segment homotopy commutes with left multiplication by $`\operatorname{SU}(2)`. -/
 theorem polarSegmentHomotopy_toSL_mul (s : I) (k : specialUnitaryGroup (Fin 2) 𝕜)
     (g : SpecialLinearGroup (Fin 2) 𝕜) :
     polarSegmentHomotopy 𝕜 (s, toSL k * g) = toSL k * polarSegmentHomotopy 𝕜 (s, g) := by
@@ -389,10 +419,12 @@ open Matrix.specialUnitaryGroup
 variable {𝕜 : Type*} [RCLike 𝕜]
 
 variable (𝕜) in
-/-- **`PSL(2, 𝕜)` deformation retracts onto `PSU(2)` along normalized segments**: the homotopy
-induced by the normalized-segment homotopy of `SL(2, 𝕜)`, which commutes with the center `{±1}`. It
-runs from the identity to the polar retraction followed by the inclusion `PSU(2) → PSL(2, 𝕜)`, and
-fixes `PSU(2)` throughout. -/
+/-- *$`\operatorname{PSL}(2, \mathbb{k})` deformation retracts onto $`\operatorname{PSU}(2)` along
+normalized segments*: the homotopy induced by the normalized-segment homotopy of
+$`\operatorname{SL}(2, \mathbb{k})`, which commutes with the center $`\{\pm 1\}`. It runs from the
+identity to the polar retraction followed by the inclusion
+$`\operatorname{PSU}(2) \to \operatorname{PSL}(2, \mathbb{k})`, and fixes $`\operatorname{PSU}(2)`
+throughout. -/
 def polarSegmentHomotopy :
     (ContinuousMap.id (ProjectiveSpecialLinearGroup (Fin 2) 𝕜)).HomotopyRel
       ((⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -404,7 +436,8 @@ def polarSegmentHomotopy :
     fun s k g _ => SpecialLinearGroup.polarSegmentHomotopy_toSL_mul s k g).cast rfl
       (by rw [polarRetraction_eq_descendRetraction])
 
-/-- The normalized-segment homotopy of `PSL(2, 𝕜)` is induced by that of `SL(2, 𝕜)`. -/
+/-- The normalized-segment homotopy of $`\operatorname{PSL}(2, \mathbb{k})` is induced by that of
+$`\operatorname{SL}(2, \mathbb{k})`. -/
 @[simp]
 theorem polarSegmentHomotopy_mk (s : I) (g : SpecialLinearGroup (Fin 2) 𝕜) :
     polarSegmentHomotopy 𝕜 (s, (g : ProjectiveSpecialLinearGroup (Fin 2) 𝕜)) =

@@ -14,43 +14,58 @@ import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for the Bessel Gram frame and section
 
-Let `J = TauCeti.splitGram r (TauCeti.middleGram 1)` be the split form on the basis
-`e₀, …, e_{r-1}, x_i (i ∈ κ), z, e*₀, …, e*_{r-1}`. The normalized frame
-`N = TauCeti.besselNormalizedFrame k a t` is the sum of `t` at `(x_k, r)`, the matrix sending the
-basis vector of index `j < r` to `e*_j` and the last one to `-z`, and the rank-one part
-`-ā_j a_l w_l` in the rows `e_j`, with `w_l = 1/2` for `l < r` and `w_r = 1`. These pieces have
-operator norms at most `|t|`, `1` and `‖a‖₂²`, so `‖N‖ ≤ 1 + |t| + ‖a‖₂²`. The Bessel Gram frame
-`TauCeti.besselGramFrame k Z` is `N Z` for `a` the last row of `Z⁻¹` and
-`t = (1 - |a_r|²) ^ (1/2)`, so `|t| ≤ 1` and `‖besselGramFrame k Z‖ ≤ (2 + ‖Z⁻¹‖²) ‖Z‖`.
+Let $`J` = {forward_lean (ns := TauCeti)}`TauCeti.splitGram r (TauCeti.middleGram 1)` be the split
+form on the basis $`e_0, \ldots, e_{r-1}, x_i \ (i \in \kappa), z, e^*_0, \ldots, e^*_{r-1}`. The
+normalized frame $`N` = {forward_lean (ns := TauCeti)}`TauCeti.besselNormalizedFrame k a t` is the
+sum of $`t` at $`(x_k, r)`, the matrix sending the basis vector of index $`j < r` to $`e^*_j` and
+the last one to $`-z`, and the rank-one part $`-\bar{a}_j a_l w_l` in the rows $`e_j`, with
+$`w_l = 1/2` for $`l < r` and $`w_r = 1`. These pieces have operator norms at most $`|t|`, $`1` and
+$`\|a\|_2^2`, so $`\|N\| \le 1 + |t| + \|a\|_2^2`. The Bessel Gram frame
+$`\operatorname{besselGramFrame}(k, Z)` is $`N Z` for $`a` the last row of $`Z^{-1}` and
+$`t = (1 - |a_r|^2)^{1/2}`, so $`|t| \le 1` and
+$`\|\operatorname{besselGramFrame}(k, Z)\| \le (2 + \|Z^{-1}\|^2) \|Z\|`.
 
-On `TauCeti.Matrix.besselOpenCell ℂ r`, `TauCeti.besselGramSectionMatrix k Z` agrees with an
-explicit holomorphic function of `(Z, W)` at `W = Zᴴ`, giving real differentiability, the bound
-`‖γ_Z‖ ≤ P ^ 12` when `Z` is bounded in the cell by `P ≥ 8`, and by the Schwarz lemma
-`‖fderiv ℝ γ Z‖ ≤ 2 * P ^ 12 / ρ` on any ball of radius `ρ > 0` in the bounded locus.
+On {forward_lean}`TauCeti.Matrix.besselOpenCell ℂ r`,
+$`\operatorname{besselGramSectionMatrix}(k, Z)` agrees with an explicit holomorphic function of
+$`(Z, W)` at $`W = Z^H`, giving real differentiability, the bound $`\|\gamma_Z\| \le P^{12}` when
+$`Z` is bounded in the cell by $`P \ge 8`, and by the Schwarz lemma
+$`\|\operatorname{fderiv}_{\mathbb{R}}\gamma(Z)\| \le 2 \cdot P^{12} / \rho` on any ball of radius
+$`\rho > 0` in the bounded locus.
 
-Norms of matrices are `ℓ²` operator norms: the results are stated in the scope
-`Matrix.Norms.L2Operator`, which users must open.
+Norms of matrices are $`\mathcal{l}^2` operator norms: the results are stated under
+{syntax command}`open scoped Matrix.Norms.L2Operator`, which users must also write.
 
 ## Main results
 
-* `TauCeti.norm_besselNormalizedFrame_le`: `‖besselNormalizedFrame k a t‖ ≤ 1 + ‖t‖ + ‖a‖₂²`.
-* `TauCeti.norm_besselGramFrame_le`: `‖besselGramFrame k Z‖ ≤ (2 + ‖Z⁻¹‖²) ‖Z‖`, for every `Z`.
-* `TauCeti.differentiableAt_besselGramSectionMatrix`: real differentiability on the open cell.
-* `TauCeti.norm_besselGramSectionMatrix_le`, `TauCeti.norm_fderiv_besselGramSectionMatrix_le`:
-  operator-norm (`≤ P ^ 12`) and Fréchet derivative (`≤ 2 * P ^ 12 / ρ`) bounds on the open cell.
+* {forward}`TauCeti.norm_besselNormalizedFrame_le`:
+  $`\|\operatorname{besselNormalizedFrame}(k, a, t)\| \le 1 + \|t\| + \|a\|_2^2`.
+* {forward}`TauCeti.norm_besselGramFrame_le`:
+  $`\|\operatorname{besselGramFrame}(k, Z)\| \le (2 + \|Z^{-1}\|^2) \|Z\|`, for every $`Z`.
+* {forward}`TauCeti.differentiableAt_besselGramSectionMatrix`: real differentiability on the open
+  cell.
+* {forward}`TauCeti.norm_besselGramSectionMatrix_le`,
+  {forward}`TauCeti.norm_fderiv_besselGramSectionMatrix_le`: operator-norm ($`\le P^{12}`) and
+  Fréchet derivative ($`\le 2 \cdot P^{12} / \rho`) bounds on the open cell.
 
 ## References
 
-Adapted from `grh/src/New/Spanning/Bessel/GramSection.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): `New.RealPlace.norm_sectionCoeff_le`,
-`New.RealPlace.norm_diagLast_le`, `New.RealPlace.differentiableAt_sectionMatrix`,
-`New.RealPlace.IsBoundedInCell.norm_sectionMatrix_le_pow`, and
-`New.RealPlace.norm_fderiv_sectionMatrix_le`.
+Adapted from [grh/src/New/Spanning/Bessel/GramSection.lean][GramSection] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC): the source's bound on the section coefficients, the source's bound on the last diagonal
+matrix, the source's differentiability lemma for the section matrix, the source's power bound for
+the section matrix on bounded cells, and the source's Fréchet derivative bound for the section
+matrix.
+
+[GramSection]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/GramSection.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,8 +77,9 @@ namespace TauCeti
 
 variable {r : ℕ} {κ : Type*} [DecidableEq κ]
 
-/-- **The normalized Bessel frame is bounded**:
-`‖besselNormalizedFrame k a t‖ ≤ 1 + ‖t‖ + ‖a‖₂²` in the `ℓ²` operator norm, for all `a`, `t`. -/
+/-- *The normalized Bessel frame is bounded*:
+$`\|\operatorname{besselNormalizedFrame}(k, a, t)\| \le 1 + \|t\| + \|a\|_2^2` in the
+$`\mathcal{l}^2` operator norm, for all {lean}`a`, {lean}`t`. -/
 theorem norm_besselNormalizedFrame_le [Fintype κ] (k : κ) (a : Fin (r + 1) → ℂ) (t : ℂ) :
     ‖besselNormalizedFrame k a t‖ ≤ 1 + ‖t‖ + ‖WithLp.toLp 2 a‖ ^ 2 := by
   have hdiag {v : Fin (r + 1) → ℂ} (hv : ∀ l, ‖v l‖ ≤ 1) : ‖diagonal v‖ ≤ 1 :=
@@ -86,8 +102,9 @@ theorem norm_besselNormalizedFrame_le [Fintype κ] (k : κ) (a : Fin (r + 1) →
     l2_opNorm_vecMulVec, hstar]
   linarith
 
-/-- **The Bessel Gram frame is bounded**: `‖besselGramFrame k Z‖ ≤ (2 + ‖Z⁻¹‖²) ‖Z‖` in the
-`ℓ²` operator norm, for every square matrix `Z`. -/
+/-- *The Bessel Gram frame is bounded*:
+$`\|\operatorname{besselGramFrame}(k, Z)\| \le (2 + \|Z^{-1}\|^2) \|Z\|` in the $`\mathcal{l}^2`
+operator norm, for every square matrix {lean}`Z`. -/
 theorem norm_besselGramFrame_le [Fintype κ] (k : κ) (Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ) :
     ‖besselGramFrame k Z‖ ≤ (2 + ‖Z⁻¹‖ ^ 2) * ‖Z‖ := by
   have ht : ‖((Real.sqrt (1 - ‖Z⁻¹ (last r) (last r)‖ ^ 2) : ℝ) : ℂ)‖ ≤ 1 := by
@@ -281,7 +298,7 @@ private theorem differentiableAt_sectionMatrix_uncurry (k : κ)
     ((hframe.sub (differentiableAt_const _)).matrix_mul (differentiableAt_const _))).add
     ((hdual.sub (differentiableAt_const _)).matrix_mul (differentiableAt_const _))
 
-/-- **The Gram section matrix is real differentiable on the open cell.** -/
+/-- *The Gram section matrix is real differentiable on the open cell.* -/
 theorem differentiableAt_besselGramSectionMatrix [Fintype κ] (k : κ)
     {Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ} (hZ : Z ∈ besselOpenCell ℂ r) :
     DifferentiableAt ℝ (besselGramSectionMatrix k) Z := by
@@ -356,17 +373,18 @@ private theorem norm_sectionMatrix_le_pow [Fintype κ] (k : κ) {Z W : FrameMat 
     _ ≤ P ^ 12 := by
         obtain ⟨t, ht, rfl⟩ := exists_nonneg_add_of_le hP; rw [← sub_nonneg]; ring_nf; positivity
 
-/-- **Operator-norm bound for the Gram section matrix**: `‖besselGramSectionMatrix k Z‖ ≤ P ^ 12`
-when `Z` is bounded in the open cell by `P ≥ 8`. -/
+/-- *Operator-norm bound for the Gram section matrix*:
+{lean}`‖besselGramSectionMatrix k Z‖ ≤ P ^ 12` when {lean}`Z` is bounded in the open cell by
+$`P \ge 8`. -/
 theorem norm_besselGramSectionMatrix_le [Fintype κ] (k : κ)
     {Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ} {P : ℝ} (hZ : Z.IsBoundedInCell P) (hP : 8 ≤ P) :
     ‖besselGramSectionMatrix k Z‖ ≤ P ^ 12 := by
   rw [← sectionMatrix_conjTranspose_eq k (isBoundedInCell_iff.1 hZ).1]
   exact norm_sectionMatrix_le_pow k hP hZ (by simpa only [conjTranspose_conjTranspose] using hZ)
 
-/-- **Derivative bound for the Gram section matrix**: if `ρ > 0`, `P ≥ 8`, and every matrix within
-`ρ` of `Z` is bounded in the open cell by `P`, then
-`‖fderiv ℝ (besselGramSectionMatrix k) Z‖ ≤ 2 * P ^ 12 / ρ`. -/
+/-- *Derivative bound for the Gram section matrix*: if $`\rho > 0`, $`P \ge 8`, and every matrix
+within {lean}`ρ` of {lean}`Z` is bounded in the open cell by {lean}`P`, then
+{lean}`‖fderiv ℝ (besselGramSectionMatrix k) Z‖ ≤ 2 * P ^ 12 / ρ`. -/
 theorem norm_fderiv_besselGramSectionMatrix_le [Fintype κ] (k : κ)
     {Z : Matrix (Fin (r + 1)) (Fin (r + 1)) ℂ} {P ρ : ℝ} (hρ : 0 < ρ) (hP : 8 ≤ P)
     (hball : ∀ Y ∈ Metric.ball Z ρ, Y.IsBoundedInCell P) :

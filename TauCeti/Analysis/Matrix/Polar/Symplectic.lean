@@ -10,57 +10,63 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 public import TauCeti.LinearAlgebra.SymplecticGroup
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Cartan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of a symplectic matrix
 
-Over `𝕜 = ℝ` or `ℂ`, a symplectic matrix `A`, one with `A J Aᵀ = J`, is invertible, so it has a
-polar decomposition `A = P U` with `P = √(A Aᴴ)` positive definite and `U` unitary (see
-`TauCeti/Analysis/Matrix/Polar.lean`). This file proves that both factors are again symplectic, so
-that `U` lies in the intersection of the symplectic and unitary groups. Over `ℝ` this intersection
-is the orthogonal symplectic group, the realified unitary group; over `ℂ` it is the compact
-symplectic group `Sp(n)`. This is the input for the maximal compact subgroups of the real and
-complex symplectic groups. Over `ℝ`, every real power `P ^ s` of the positive factor is symplectic
-too, so `t ↦ P ^ (1 - t) U` is a path inside the symplectic group from `A` to `U`; this is the input
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, a symplectic matrix $`A`, one with $`A J A^T = J`,
+is invertible, so it has a polar decomposition $`A = P U` with $`P = \sqrt{A A^H}` positive definite
+and $`U` unitary (see {module}`TauCeti.Analysis.Matrix.Polar`). This file proves that both factors
+are again symplectic, so that $`U` lies in the intersection of the symplectic and unitary groups.
+Over $`\mathbb{R}` this intersection is the orthogonal symplectic group, the realified unitary
+group; over $`\mathbb{C}` it is the compact symplectic group $`\operatorname{Sp}(n)`. This is the
+input for the maximal compact subgroups of the real and complex symplectic groups. Over
+$`\mathbb{R}`, every real power $`P^s` of the positive factor is symplectic too, so
+$`t \mapsto P^{1 - t} U` is a path inside the symplectic group from $`A` to $`U`; this is the input
 for the connectedness of the real symplectic group.
 
-For the two factors, write the symplectic condition as `(A⁻¹)ᵀ = J A J⁻¹`. Inverse transpose
-carries the polar decomposition `A = P U` to the polar decomposition `(A⁻¹)ᵀ = (P⁻¹)ᵀ (U⋆)ᵀ`
-(`Matrix.GeneralLinearGroup.sqrt_inverseTranspose` and
-`Matrix.GeneralLinearGroup.polarUnitary_inverseTranspose`), and conjugation by the unitary matrix
-`J` carries it to the polar decomposition `J A J⁻¹ = (J P J⁻¹) (J U J⁻¹)`. By uniqueness of the
-polar decomposition, `(P⁻¹)ᵀ = J P J⁻¹` and `(U⋆)ᵀ = J U J⁻¹`, which are the symplectic conditions
-for `P` and for `U`. Over `ℂ` the condition involves the transpose rather than the conjugate
-transpose, which is why the factors of `(A⁻¹)ᵀ` are needed and not those of `A⋆`.
+For the two factors, write the symplectic condition as $`(A^{-1})^T = J A J^{-1}`. Inverse transpose
+carries the polar decomposition $`A = P U` to the polar decomposition
+$`(A^{-1})^T = (P^{-1})^T (U^\star)^T` ({name}`Matrix.GeneralLinearGroup.sqrt_inverseTranspose` and
+{name}`Matrix.GeneralLinearGroup.polarUnitary_inverseTranspose`), and conjugation by the unitary
+matrix $`J` carries it to the polar decomposition $`J A J^{-1} = (J P J^{-1}) (J U J^{-1})`. By
+uniqueness of the polar decomposition, $`(P^{-1})^T = J P J^{-1}` and $`(U^\star)^T = J U J^{-1}`,
+which are the symplectic conditions for $`P` and for $`U`. Over $`\mathbb{C}` the condition involves
+the transpose rather than the conjugate transpose, which is why the factors of $`(A^{-1})^T` are
+needed and not those of $`A^\star`.
 
-The real powers rest on a sharper identity for a positive semidefinite real symplectic matrix `S`.
-Being symmetric, it satisfies `S J S = J`, so conjugation by `J` inverts it: `J S J⁻¹ = S⁻¹`. Since
-`J` is orthogonal, conjugation by `J` commutes with the continuous functional calculus, which turns
-this into `J S ^ s J⁻¹ = S ^ (-s)` for every real `s`, and that is the symplectic condition for the
-symmetric matrix `S ^ s`.
+The real powers rest on a sharper identity for a positive semidefinite real symplectic matrix $`S`.
+Being symmetric, it satisfies $`S J S = J`, so conjugation by $`J` inverts it:
+$`J S J^{-1} = S^{-1}`. Since $`J` is orthogonal, conjugation by $`J` commutes with the continuous
+functional calculus, which turns this into $`J S^s J^{-1} = S^{-s}` for every real $`s`, and that is
+the symplectic condition for the symmetric matrix $`S^s`.
 
 ## Main results
 
-* `SymplecticGroup.sqrt_mul_star_mem`: the positive factor `√(A Aᴴ)` of a symplectic matrix is
+* {forward}`SymplecticGroup.sqrt_mul_star_mem`: the positive factor $`\sqrt{A A^H}` of a symplectic
+  matrix is symplectic.
+* {forward}`SymplecticGroup.polarUnitary_mem`: the unitary factor of a symplectic matrix is
   symplectic.
-* `SymplecticGroup.polarUnitary_mem`: the unitary factor of a symplectic matrix is symplectic.
-* `TauCeti.GLSymplectic.toUnits_polarUnitary_mem`: the same, for an element of the subgroup
-  `TauCeti.GLSymplectic` of the general linear group.
-* `Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul`: unitary matrices intertwined by
-  a symplectic matrix are intertwined by a unitary symplectic matrix.
-* `SymplecticGroup.rpow_neg_eq_J_conj_rpow`: for a real symplectic matrix `S`,
-  `S ^ (-s) = J S ^ s J⁻¹`.
-* `SymplecticGroup.rpow_mem`: every real power of a positive semidefinite real symplectic matrix is
-  symplectic.
-* `SymplecticGroup.joinedIn_polarUnitary`: a real symplectic matrix is joined to its orthogonal
-  factor by a path of symplectic matrices.
+* {forward}`TauCeti.GLSymplectic.toUnits_polarUnitary_mem`: the same, for an element of the subgroup
+  {name}`TauCeti.GLSymplectic` of the general linear group.
+* {forward}`Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul`: unitary matrices
+  intertwined by a symplectic matrix are intertwined by a unitary symplectic matrix.
+* {forward}`SymplecticGroup.rpow_neg_eq_J_conj_rpow`: for a real symplectic matrix $`S`,
+  $`S^{-s} = J S^s J^{-1}`.
+* {forward}`SymplecticGroup.rpow_mem`: every real power of a positive semidefinite real symplectic
+  matrix is symplectic.
+* {forward}`SymplecticGroup.joinedIn_polarUnitary`: a real symplectic matrix is joined to its
+  orthogonal factor by a path of symplectic matrices.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the symplectic
   linear group and the polar decomposition of its elements).
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5 (polar decompositions of matrix groups closed
   under conjugate transpose).
 -/
@@ -81,7 +87,7 @@ open scoped ComplexOrder
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- The matrix `J` as a unitary matrix. -/
+/-- The matrix {name}`J` as a unitary matrix. -/
 private def unitaryJ : unitary (Matrix (l ⊕ l) (l ⊕ l) 𝕜) :=
   ⟨J l 𝕜, J_mem_unitaryGroup l 𝕜⟩
 
@@ -89,8 +95,9 @@ private theorem coe_unitaryJ : ((unitaryJ : unitary (Matrix (l ⊕ l) (l ⊕ l) 
     Matrix (l ⊕ l) (l ⊕ l) 𝕜) = J l 𝕜 :=
   (rfl)
 
-/-- On an invertible symplectic matrix, inverse transpose is conjugation by `J`
-(`TauCeti.GLSymplectic.coe_cartanInvolution`), here with `J` as a unitary, so that `J⁻¹ = J⋆`. -/
+/-- On an invertible symplectic matrix, inverse transpose is conjugation by {name}`J`
+({name}`TauCeti.GLSymplectic.coe_cartanInvolution`), here with {name}`J` as a unitary, so that
+$`J^{-1} = J^\star`. -/
 private theorem inverseTranspose_eq {A : GL (l ⊕ l) 𝕜}
     (hA : (A : Matrix (l ⊕ l) (l ⊕ l) 𝕜) ∈ symplecticGroup l 𝕜) :
     GeneralLinearGroup.inverseTranspose A =
@@ -101,9 +108,9 @@ private theorem inverseTranspose_eq {A : GL (l ⊕ l) 𝕜}
   refine Units.ext ?_
   simp [TauCeti.GLSymplectic.coe_symJ, coe_unitaryJ, coe_units_inv, J_inv, star_J]
 
-/-- **The unitary polar factor of a symplectic matrix is symplectic.** If `A = P U` is the polar
-decomposition of an invertible symplectic matrix over `ℝ` or `ℂ`, then `U` is symplectic as well as
-unitary. -/
+/-- *The unitary polar factor of a symplectic matrix is symplectic.* If $`A = P U` is the polar
+decomposition of an invertible symplectic matrix over $`\mathbb{R}` or $`\mathbb{C}`, then $`U` is
+symplectic as well as unitary. -/
 theorem polarUnitary_mem {A : GL (l ⊕ l) 𝕜}
     (hA : (A : Matrix (l ⊕ l) (l ⊕ l) 𝕜) ∈ symplecticGroup l 𝕜) :
     ((Units.polarUnitary A : unitary (Matrix (l ⊕ l) (l ⊕ l) 𝕜)) : Matrix (l ⊕ l) (l ⊕ l) 𝕜) ∈
@@ -119,18 +126,18 @@ theorem polarUnitary_mem {A : GL (l ⊕ l) 𝕜}
   exact mem_of_J_conj_eq_transpose (Unitary.star_mul_self_of_mem U.property) (by rwa [J_inv,
       ← star_J])
 
-/-- **The unitary polar factor of a symplectic matrix is symplectic**, for an element of the
-subgroup `TauCeti.GLSymplectic` of the general linear group. -/
+/-- *The unitary polar factor of a symplectic matrix is symplectic*, for an element of the
+subgroup {name}`TauCeti.GLSymplectic` of the general linear group. -/
 theorem _root_.TauCeti.GLSymplectic.toUnits_polarUnitary_mem {A : GL (l ⊕ l) 𝕜}
     (hA : A ∈ TauCeti.GLSymplectic l 𝕜) :
     Unitary.toUnits (Units.polarUnitary A) ∈ TauCeti.GLSymplectic l 𝕜 :=
   TauCeti.GLSymplectic.mem_iff_mem_symplecticGroup.2
     (polarUnitary_mem (TauCeti.GLSymplectic.mem_iff_mem_symplecticGroup.1 hA))
 
-/-- **Unitary matrices conjugate by a symplectic matrix are conjugate by a unitary symplectic
-matrix.** Over `ℝ` or `ℂ`, if a symplectic matrix `P` intertwines unitary matrices, `M P = P N`,
-then so does the unitary factor `W` of its polar decomposition, which is unitary and
-symplectic. -/
+/-- *Unitary matrices conjugate by a symplectic matrix are conjugate by a unitary symplectic
+matrix.* Over $`\mathbb{R}` or $`\mathbb{C}`, if a symplectic matrix {lean}`P` intertwines unitary
+matrices, {lean}`M * P = P * N`, then so does the unitary factor $`W` of its polar decomposition,
+which is unitary and symplectic. -/
 theorem _root_.Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul
     {M N P : Matrix (l ⊕ l) (l ⊕ l) 𝕜}
     (hM : M ∈ unitaryGroup (l ⊕ l) 𝕜) (hN : N ∈ unitaryGroup (l ⊕ l) 𝕜)
@@ -140,8 +147,8 @@ theorem _root_.Matrix.exists_mem_unitaryGroup_mem_symplecticGroup_mul_eq_mul
   exact ⟨P.polarUnitary, P.polarUnitary.prop, polarUnitary_mem hP,
     (P.polarUnitary_mul_eq_mul_polarUnitary_of_mem_unitary hN hM h.symm).symm⟩
 
-/-- **The positive polar factor of a symplectic matrix is symplectic.** If `A` is symplectic over
-`ℝ` or `ℂ`, then so is `√(A Aᴴ)`. -/
+/-- *The positive polar factor of a symplectic matrix is symplectic.* If {lean}`A` is symplectic
+over $`\mathbb{R}` or $`\mathbb{C}`, then so is $`\sqrt{A A^H}`. -/
 theorem sqrt_mul_star_mem {A : Matrix (l ⊕ l) (l ⊕ l) 𝕜} (hA : A ∈ symplecticGroup l 𝕜) :
     CFC.sqrt (A * star A) ∈ symplecticGroup l 𝕜 := by
   obtain ⟨A, rfl⟩ := (isUnit_iff_isUnit_det A).2 (symplectic_det hA)
@@ -159,9 +166,10 @@ section Real
 
 variable {S : Matrix (l ⊕ l) (l ⊕ l) ℝ}
 
-/-- **Conjugation by `J` inverts the real powers of a symplectic matrix.** For a symplectic matrix
-`S` and every real `s`, `S ^ (-s) = J S ^ s J⁻¹`; for `s = 1` and `S` positive semidefinite this
-is `S⁻¹ = J S J⁻¹`. When `S` is not positive semidefinite both sides are `0` by convention. -/
+/-- *Conjugation by {name}`J` inverts the real powers of a symplectic matrix.* For a symplectic
+matrix {lean}`S` and every real {lean}`s`, $`S^{-s} = J S^s J^{-1}`; for $`s = 1` and {lean}`S`
+positive semidefinite this is $`S^{-1} = J S J^{-1}`. When {lean}`S` is not positive semidefinite
+both sides are $`0` by convention. -/
 theorem rpow_neg_eq_J_conj_rpow (hSp : S ∈ symplecticGroup l ℝ) (s : ℝ) :
     S ^ (-s) = J l ℝ * S ^ s * (J l ℝ)⁻¹ := by
   by_cases hS : 0 ≤ S
@@ -180,8 +188,8 @@ theorem rpow_neg_eq_J_conj_rpow (hSp : S ∈ symplecticGroup l ℝ) (s : ℝ) :
   rw [Subtype.coe_mk, hinv, ← CFC.rpow_neg S' s hS, star_J] at h
   rw [h, J_inv]
 
-/-- **Every real power of a positive symplectic matrix is symplectic.** For a positive
-semidefinite symplectic matrix `S`, the matrix `S ^ s` is symplectic for every real `s`. -/
+/-- *Every real power of a positive symplectic matrix is symplectic.* For a positive semidefinite
+symplectic matrix {lean}`S`, the matrix $`S^s` is symplectic for every real {lean}`s`. -/
 theorem rpow_mem (hS : S.PosSemidef) (hSp : S ∈ symplecticGroup l ℝ) (s : ℝ) :
     S ^ s ∈ symplecticGroup l ℝ := by
   have hpos : IsStrictlyPositive S := IsStrictlyPositive.iff_of_unital.2
@@ -194,8 +202,8 @@ theorem rpow_mem (hS : S.PosSemidef) (hSp : S ∈ symplecticGroup l ℝ) (s : �
     ((eq_J_conj_iff_mul_J_eq _ _).1 (rpow_neg_eq_J_conj_rpow hSp s)).symm
   rw [mem_iff, hSym, mul_assoc, hJ, ← mul_assoc, CFC.rpow_mul_rpow_neg s hpos, one_mul]
 
-/-- **The positive factor contracts inside the symplectic group.** An invertible symplectic
-matrix `A = P U` is joined to its orthogonal factor `U` by the path `t ↦ P ^ (1 - t) U` of
+/-- *The positive factor contracts inside the symplectic group.* An invertible symplectic
+matrix $`A = P U` is joined to its orthogonal factor $`U` by the path $`t \mapsto P^{1 - t} U` of
 symplectic matrices. -/
 theorem joinedIn_polarUnitary {A : GL (l ⊕ l) ℝ}
     (hA : (A : Matrix (l ⊕ l) (l ⊕ l) ℝ) ∈ symplecticGroup l ℝ) :

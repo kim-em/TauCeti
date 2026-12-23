@@ -23,10 +23,12 @@ orthogonal to the columns of $`B` improves the bound by adding its Gram matrix t
 the constant positive definite part of the denominator.
 
 This is the affine integration step in the Schur weight estimate of
-`New.RealPlace.exists_majorant_volumeRatio_inv_pow` in [lsernau/grh-lean][schur-weight],
+[New.RealPlace.exists_majorant_volumeRatio_inv_pow][OneRealPlace-928] in
+[lsernau/grh-lean][schur-weight],
 using Hua's integral bound (_Harmonic Analysis of Functions of Several Complex Variables_).
 
 [schur-weight]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean
+[OneRealPlace-928]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean#L928
 -/
 
 public section

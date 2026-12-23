@@ -10,47 +10,56 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.FreeEntries
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.HomogeneousBall
 import Mathlib.Analysis.Complex.ExponentialBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The volume of the homogeneous balls of `U⁰`
+# The volume of the homogeneous balls of $`U^0`
 
-Let `U⁰ = TauCeti.besselU0 ϱ (middleGram N)`, for `N ≠ 0`, be the group of complex isometries of the
-split form of `diag(1_κ, -N)` that are block unitriangular for the levels and fix the frame, with
-the measure `μ⁰ = TauCeti.besselU0Volume ϱ κ N` carried to Lebesgue measure by the free entries.
-The homogeneous ball `B(ρ) = TauCeti.homogeneousBall ϱ κ N ρ` consists of the `u ∈ U⁰` whose
-coordinates satisfy `‖ω(u)‖ ≤ ρ` and `‖μ(u)‖ ≤ ρ²` in the `ℓ²` operator norm. This file proves, with
-`k = Fintype.card κ`,
+Let $`U^0` = {forward_lean (ns := TauCeti)}`besselU0 ϱ (middleGram (κ := κ) N)`, for $`N \ne 0`, be
+the group of complex isometries of the split form of $`\operatorname{diag}(1_{\kappa}, -N)` that are
+block unitriangular for the levels and fix the frame, with the measure $`\mu^0` =
+{forward_lean (ns := TauCeti)}`besselU0Volume ϱ κ N` carried to Lebesgue measure by the free
+entries. The homogeneous ball $`B(\rho)` = {forward_lean (ns := TauCeti)}`homogeneousBall ϱ κ N ρ`
+consists of the $`u \in U^0` whose coordinates satisfy $`\|\omega(u)\| \le \rho` and
+$`\|\mu(u)\| \le \rho^2` in the $`\mathcal{l}^2` operator norm. This file proves, with $`k` =
+{name}`Fintype.card` $`\kappa`,
 
-`μ⁰(B(ρ)) = ρ ^ (2ϱ(k + ϱ)) μ⁰(B(1))` for `ρ > 0`,
+$`\mu^0(B(\rho)) = \rho^{2\varrho(k + \varrho)} \mu^0(B(1))` for $`\rho > 0`,
 
-and that `μ⁰(B(ρ))` is positive for `ρ > 0` and finite for every `ρ`.
+and that $`\mu^0(B(\rho))` is positive for $`\rho > 0` and finite for every $`\rho`.
 
-In the free coordinates, `μ⁰` is Lebesgue measure and `B(ρ)` is the set of `c` with
-`‖ω(c)‖ ≤ ρ` and `‖μ(c)‖ ≤ ρ²`. The linear map multiplying the `ϱk` complex coordinates
-`u (e_a, x_i)` by `ρ`, and the `ϱ(ϱ - 1)/2` complex coordinates `u (e_a, e*_b)` (`a < b`) and the
-`ϱ` real coordinates `Im u (e_a, e*_a)` by `ρ²`, multiplies `ω` by `ρ` and `μ` by `ρ²`. So it
-carries `B(1)` onto `B(ρ)`, and its determinant is `ρ ^ (2ϱk) (ρ²) ^ (ϱ²) = ρ ^ (2ϱ(k + ϱ))`.
+In the free coordinates, $`\mu^0` is Lebesgue measure and $`B(\rho)` is the set of $`c` with
+$`\|\omega(c)\| \le \rho` and $`\|\mu(c)\| \le \rho^2`. The linear map multiplying the $`\varrho k`
+complex coordinates $`u (e_a, x_i)` by $`\rho`, and the $`\varrho(\varrho - 1)/2` complex
+coordinates $`u(e_a, e^*_b)` ($`a < b`) and the $`\varrho` real coordinates
+$`\operatorname{Im} u(e_a, e^*_a)` by $`\rho^2`, multiplies $`\omega` by $`\rho` and $`\mu` by
+$`\rho^2`. So it carries $`B(1)` onto $`B(\rho)`, and its determinant is
+$`\rho^{2\varrho k} (\rho^2)^{\varrho^2} = \rho^{2\varrho(k + \varrho)}`.
 
 ## Main results
 
-* `TauCeti.besselU0Volume_homogeneousBall_eq_volume`: `μ⁰(B(ρ))` is the Lebesgue volume of the
-  free coordinates of `B(ρ)`.
-* `TauCeti.besselU0Volume_homogeneousBall`: `μ⁰(B(ρ)) = ρ ^ (2ϱ(k + ϱ)) μ⁰(B(1))` for `ρ > 0`.
-* `TauCeti.besselU0Volume_homogeneousBall_pos`, `TauCeti.besselU0Volume_homogeneousBall_lt_top`:
-  `0 < μ⁰(B(ρ))` for `ρ > 0`, and `μ⁰(B(ρ)) < ∞`.
-* `TauCeti.besselU0Volume_homogeneousBall_add_le`: `μ⁰(B(r² t + t)) ≤ 3 μ⁰(B(r² t))`, where `r` is
-  the size of the basis, since `(1 + 1/r²) ^ (2ϱ(k + ϱ)) ≤ e`.
+* {forward}`TauCeti.besselU0Volume_homogeneousBall_eq_volume`: $`\mu^0(B(\rho))` is the Lebesgue
+  volume of the free coordinates of $`B(\rho)`.
+* {forward}`TauCeti.besselU0Volume_homogeneousBall`:
+  $`\mu^0(B(\rho)) = \rho^{2\varrho(k + \varrho)} \mu^0(B(1))` for $`\rho > 0`.
+* {forward}`TauCeti.besselU0Volume_homogeneousBall_pos`,
+  {forward}`TauCeti.besselU0Volume_homogeneousBall_lt_top`: $`0 < \mu^0(B(\rho))` for $`\rho > 0`,
+  and $`\mu^0(B(\rho)) < \infty`.
+* {forward}`TauCeti.besselU0Volume_homogeneousBall_add_le`:
+  $`\mu^0(B(r^2 t + t)) \le 3 \mu^0(B(r^2 t))`, where $`r` is the size of the basis, since
+  $`(1 + 1/r^2)^{2\varrho(k + \varrho)} \le e`.
 
 ## References
 
-* The scaling of the volume follows the Lean project grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean`, declarations
-  `New.RealPlace.besselHaar₀_homogeneousBall`,
-  `New.RealPlace.besselHaar₀_homogeneousBall_ne_zero` and
-  `New.RealPlace.besselHaar₀_homogeneousBall_add_le`. There the dilation acts on a parametrisation
-  of `U⁰` by a complex matrix and a real matrix; here it acts on the free coordinates.
-* H. Xue, *Bessel models for real unitary groups: the tempered case*, Duke Math. J. 172 (2023).
+* The scaling of the volume follows the Lean project grh-lean (https://github.com/lsernau/grh-lean,
+  Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Bessel/UnipotentHaarMeasure.lean),
+  declarations for the volume of the homogeneous ball, its nonvanishing and its bound for a sum of
+  radii. There the dilation acts on a parametrisation of $`U^0` by a complex matrix and a real
+  matrix; here it acts on the free coordinates.
+* H. Xue, _Bessel models for real unitary groups: the tempered case_, Duke Math. J. 172 (2023).
 -/
 
 public section
@@ -64,8 +73,8 @@ variable {ϱ : ℕ} {κ : Type*}
 
 variable [Fintype κ]
 
-/-- The dilation of the free coordinates by `ρ`, of weight one on the coordinates `u (e_a, x_i)` and
-of weight two on the others, has determinant `ρ ^ (2ϱ(k + ϱ))`. -/
+/-- The dilation of the free coordinates by {lean}`ρ`, of weight one on the coordinates
+$`u (e_a, x_i)` and of weight two on the others, has determinant $`\rho^{2\varrho(k + \varrho)}`. -/
 private theorem det_prodMap_smul_id_besselFreeCoords (ρ : ℝ) :
     LinearMap.det (((ρ • LinearMap.id).prodMap (ρ ^ 2 • LinearMap.id)) :
         BesselFreeCoords ϱ κ →ₗ[ℝ] BesselFreeCoords ϱ κ) =
@@ -81,7 +90,8 @@ private theorem det_prodMap_smul_id_besselFreeCoords (ρ : ℝ) :
   congr 1
   linear_combination 2 * (Nat.cast_injective h : ϱ.choose 2 * 2 + ϱ = ϱ * ϱ)
 
-/-- The set of free coordinates `c` with `‖ω(c)‖ ≤ ρ` and `‖μ(c)‖ ≤ ρ²` is closed. -/
+/-- The set of free coordinates $`c` with $`\|\omega(c)\| \le \rho` and $`\|\mu(c)\| \le \rho^2` is
+closed. -/
 private theorem isClosed_setOf_norm_besselOmegaOfFreeCoords_le (ρ : ℝ) :
     IsClosed {c : BesselFreeCoords ϱ κ |
       ‖besselOmegaOfFreeCoords c‖ ≤ ρ ∧ ‖besselMuOfFreeCoords c‖ ≤ ρ ^ 2} :=
@@ -93,8 +103,9 @@ variable [DecidableEq κ]
 variable {N : ℂ} [MeasurableSpace (besselU0 ϱ (middleGram (κ := κ) N))]
   [BorelSpace (besselU0 ϱ (middleGram (κ := κ) N))]
 
-/-- **The volume of a homogeneous ball in free coordinates.** For `N ≠ 0`, `μ⁰(B(ρ))` is the
-Lebesgue volume of the set of free coordinates `c` with `‖ω(c)‖ ≤ ρ` and `‖μ(c)‖ ≤ ρ²`. -/
+/-- *The volume of a homogeneous ball in free coordinates.* For $`N \ne 0`, $`\mu^0(B(\rho))` is the
+Lebesgue volume of the set of free coordinates $`c` with $`\|\omega(c)\| \le \rho` and
+$`\|\mu(c)\| \le \rho^2`. -/
 theorem besselU0Volume_homogeneousBall_eq_volume (hN : N ≠ 0) (ρ : ℝ) :
     besselU0Volume ϱ κ N (Subtype.val ⁻¹' homogeneousBall ϱ κ N ρ) =
       volume {c : BesselFreeCoords ϱ κ |
@@ -105,8 +116,9 @@ theorem besselU0Volume_homogeneousBall_eq_volume (hN : N ≠ 0) (ρ : ℝ) :
   ext u
   simp [u.property]
 
-/-- **The volume of the homogeneous balls**: for `N ≠ 0` and `ρ > 0`,
-`μ⁰(B(ρ)) = ρ ^ (2ϱ(k + ϱ)) μ⁰(B(1))`, where `k` is the cardinality of `κ`. -/
+/-- *The volume of the homogeneous balls*: for $`N \ne 0` and $`\rho > 0`,
+$`\mu^0(B(\rho)) = \rho^{2\varrho(k + \varrho)} \mu^0(B(1))`, where $`k` is the cardinality of
+{lean}`κ`. -/
 theorem besselU0Volume_homogeneousBall (hN : N ≠ 0) {ρ : ℝ} (hρ : 0 < ρ) :
     besselU0Volume ϱ κ N (Subtype.val ⁻¹' homogeneousBall ϱ κ N ρ) =
       ENNReal.ofReal (ρ ^ (2 * ϱ * (Fintype.card κ + ϱ))) *
@@ -129,7 +141,7 @@ theorem besselU0Volume_homogeneousBall (hN : N ≠ 0) {ρ : ℝ} (hρ : 0 < ρ) 
   rw [Set.image_preimage_eq _ h_surj, h_det, abs_of_pos (pow_pos hρ _), h_ball] at key
   rw [besselU0Volume_homogeneousBall_eq_volume hN, besselU0Volume_homogeneousBall_eq_volume hN, key]
 
-/-- The homogeneous balls of positive radius have positive volume, for `N ≠ 0`. -/
+/-- The homogeneous balls of positive radius have positive volume, for $`N \ne 0`. -/
 theorem besselU0Volume_homogeneousBall_pos (hN : N ≠ 0) {ρ : ℝ} (hρ : 0 < ρ) :
     0 < besselU0Volume ϱ κ N (Subtype.val ⁻¹' homogeneousBall ϱ κ N ρ) := by
   rw [besselU0Volume_homogeneousBall_eq_volume hN]
@@ -139,7 +151,7 @@ theorem besselU0Volume_homogeneousBall_pos (hN : N ≠ 0) {ρ : ℝ} (hρ : 0 < 
   · exact (continuous_besselMuOfFreeCoords.norm.tendsto' 0 0 (by simp)).eventually_le_const
       (pow_pos hρ 2)
 
-/-- The homogeneous balls have finite volume, for `N ≠ 0`. -/
+/-- The homogeneous balls have finite volume, for $`N \ne 0`. -/
 theorem besselU0Volume_homogeneousBall_lt_top (hN : N ≠ 0) (ρ : ℝ) :
     besselU0Volume ϱ κ N (Subtype.val ⁻¹' homogeneousBall ϱ κ N ρ) < ⊤ := by
   have := FiniteDimensional.proper_rclike ℂ (Matrix κ (Fin ϱ) ℂ)
@@ -160,8 +172,8 @@ theorem besselU0Volume_homogeneousBall_lt_top (hN : N ≠ 0) (ρ : ℝ) :
     ⟨mem_closedBall_zero_iff.2 hω, mem_closedBall_zero_iff.2 hμ⟩,
     besselFreeEntries_besselEichler_besselOmegaOfFreeCoords_besselMuOfFreeCoords c⟩
 
-/-- **Enlarging a homogeneous ball.** For `N ≠ 0`, enlarging the radius from `r² t` to `r² t + t`,
-where `r` is the size of the basis, at most triples the volume. -/
+/-- *Enlarging a homogeneous ball.* For $`N \ne 0`, enlarging the radius from $`r^2 t` to
+$`r^2 t + t`, where $`r` is the size of the basis, at most triples the volume. -/
 theorem besselU0Volume_homogeneousBall_add_le (hN : N ≠ 0) (t : ℝ) :
     besselU0Volume ϱ κ N (Subtype.val ⁻¹' homogeneousBall ϱ κ N
         ((Fintype.card (BesselIndex ϱ κ) : ℝ) ^ 2 * t + t)) ≤

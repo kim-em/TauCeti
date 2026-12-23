@@ -11,47 +11,52 @@ public import TauCeti.Analysis.Matrix.JacobiSOR
 import TauCeti.Algebra.Star.SelfAdjoint
 import TauCeti.Analysis.Matrix.DiscreteLyapunov
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The theorem of Ostrowski and Reich
 
-Let `A` be a Hermitian positive definite matrix over `ℝ` or `ℂ` of size at least one, and `ω` a
-real relaxation parameter. The successive over-relaxation (SOR) iterates `Matrix.sorIterate`
-converge to the solution `A⁻¹ *ᵥ b` of `A *ᵥ x = b` for every right-hand side `b` and every
-starting vector if and only if `0 < ω < 2`. The theorem is due to Reich for the Gauss–Seidel
-iteration `ω = 1` and to Ostrowski in general.
+Let $`A` be a Hermitian positive definite matrix over $`\mathbb{R}` or $`\mathbb{C}` of size at
+least one, and $`\omega` a real relaxation parameter. The successive over-relaxation (SOR) iterates
+{name}`Matrix.sorIterate` converge to the solution $`A^{-1} b` of $`A x = b` for every right-hand
+side $`b` and every starting vector if and only if $`0 < \omega < 2`. The theorem is due to Reich
+for the Gauss–Seidel iteration $`\omega = 1` and to Ostrowski in general.
 
-Write `A = D + L + U` with `D` the diagonal, `L` the strictly lower and `U` the strictly upper
-triangular part, `N = D + ω • L` and `B = N⁻¹ * A`, so that the SOR matrix is `G = 1 - ω • B`
-(`Matrix.sorMatrix_eq_one_sub_smul_nonsing_inv_mul`). For Hermitian `A` and self-adjoint `ω`,
-the energy identity of a relaxed splitting
-(`IsSelfAdjoint.sub_star_one_sub_smul_mul_mul_one_sub_smul`) and `U = Lᴴ` give the identity
+Write $`A = D + L + U` with $`D` the diagonal, $`L` the strictly lower and $`U` the strictly upper
+triangular part, $`N = D + \omega \cdot L` and $`B = N^{-1} \cdot A`, so that the SOR matrix is
+$`G = 1 - \omega \cdot B` ({name}`Matrix.sorMatrix_eq_one_sub_smul_nonsing_inv_mul`). For Hermitian
+$`A` and self-adjoint $`\omega`, the energy identity of a relaxed splitting
+({name}`IsSelfAdjoint.sub_star_one_sub_smul_mul_mul_one_sub_smul`) and $`U = L^{\mathsf{H}}` give
+the identity
 
-  `A - Gᴴ * A * G = (ω * (2 - ω)) • (Bᴴ * D * B)`.
+  $`A - G^{\mathsf{H}} A G = (\omega (2 - \omega)) \cdot (B^{\mathsf{H}} D B)`.
 
-For positive definite `A` and `0 < ω < 2` the right side is positive definite, so `G` strictly
-decreases the energy form `x ↦ re (star x ⬝ᵥ A *ᵥ x)`, and its powers tend to zero by
-`Matrix.isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul`. Conversely, if the powers
-of `G` tend to zero then so do the powers of `det G = (1 - ω) ^ n`, which forces `‖1 - ω‖ < 1`
-when `n ≥ 1`; this direction needs only nonzero diagonal entries.
+For positive definite $`A` and $`0 < \omega < 2` the right side is positive definite, so $`G`
+strictly decreases the energy form $`x \mapsto \operatorname{re}(x^{*} \cdot A x)`, and its powers
+tend to zero by {name}`Matrix.isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul`.
+Conversely, if the powers of $`G` tend to zero then so do the powers of $`\det G = (1 - \omega)^n`,
+which forces $`\|1 - \omega\| < 1` when $`n \ge 1`; this direction needs only nonzero diagonal
+entries.
 
 ## Main results
 
-* `Matrix.sub_conjTranspose_sorMatrix_mul_mul_sorMatrix`: the identity
-  `A - Gᴴ * A * G = (ω * (2 - ω)) • (Bᴴ * D * B)`.
-* `Matrix.norm_one_sub_lt_one_of_isTopologicallyNilpotent_sorMatrix`: if the powers of the SOR
-  matrix tend to zero, then `‖1 - ω‖ < 1`.
-* `Matrix.isTopologicallyNilpotent_sorMatrix_iff`: for positive definite `A` of size at least one,
-  the powers of the SOR matrix tend to zero if and only if `0 < ω < 2`.
-* `Matrix.tendsto_sorIterate_of_posDef`: for positive definite `A` and `0 < ω < 2`, the SOR
-  iterates tend to `A⁻¹ *ᵥ b`.
-* `Matrix.forall_tendsto_sorIterate_iff`: the theorem of Ostrowski and Reich.
+* {forward}`Matrix.sub_conjTranspose_sorMatrix_mul_mul_sorMatrix`: the identity
+  $`A - G^{\mathsf{H}} A G = (\omega (2 - \omega)) \cdot (B^{\mathsf{H}} D B)`.
+* {forward}`Matrix.norm_one_sub_lt_one_of_isTopologicallyNilpotent_sorMatrix`: if the powers of the
+  SOR matrix tend to zero, then $`\|1 - \omega\| < 1`.
+* {forward}`Matrix.isTopologicallyNilpotent_sorMatrix_iff`: for positive definite $`A` of size at
+  least one, the powers of the SOR matrix tend to zero if and only if $`0 < \omega < 2`.
+* {forward}`Matrix.tendsto_sorIterate_of_posDef`: for positive definite $`A` and $`0 < \omega < 2`,
+  the SOR iterates tend to $`A^{-1} b`.
+* {forward}`Matrix.forall_tendsto_sorIterate_iff`: the theorem of Ostrowski and Reich.
 
 ## References
 
-* Yousef Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
-  Theorem 4.10, p. 122, for the direction from `0 < ω < 2` to convergence.
-* A. M. Ostrowski, *On the linear iteration procedures for symmetric matrices*, Rend. Mat. e
+* Yousef Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
+  Theorem 4.10, p. 122, for the direction from $`0 < \omega < 2` to convergence.
+* A. M. Ostrowski, _On the linear iteration procedures for symmetric matrices_, Rend. Mat. e
   Appl. (5) 14 (1954), 140–163.
 * E. Reich, *On the convergence of the classical iterative method of solving linear simultaneous
   equations*, Ann. Math. Statistics 20 (1949), 448–451.
@@ -70,10 +75,12 @@ section StarRing
 
 variable {R : Type*} [CommRing R] [StarRing R]
 
-/-- The energy identity of the SOR iteration: for a Hermitian matrix `A` whose diagonal entries
-are units and a self-adjoint relaxation parameter `ω`, the SOR matrix `G = sorMatrix A ω`
-satisfies `A - Gᴴ * A * G = (ω * (2 - ω)) • (Bᴴ * D * B)`, where `D` and `L` are the diagonal
-and the strictly lower triangular parts of `A` and `B = (D + ω • L)⁻¹ * A`. -/
+/-- The energy identity of the SOR iteration: for a Hermitian matrix {lean}`A` whose diagonal
+entries are units and a self-adjoint relaxation parameter {lean}`ω`, the SOR matrix
+$`G = \operatorname{sorMatrix}(A, \omega)` satisfies
+$`A - G^{\mathsf{H}} A G = (\omega (2 - \omega)) \cdot (B^{\mathsf{H}} D B)`, where $`D` and $`L`
+are the diagonal and the strictly lower triangular parts of {lean}`A` and
+$`B = (D + \omega \cdot L)^{-1} \cdot A`. -/
 theorem sub_conjTranspose_sorMatrix_mul_mul_sorMatrix {A : Matrix ι ι R} (hA : A.IsHermitian)
     (hAd : ∀ i, IsUnit (A i i)) {ω : R} (hω : IsSelfAdjoint ω) :
     A - (sorMatrix A ω)ᴴ * A * sorMatrix A ω =
@@ -107,9 +114,9 @@ section NormedField
 
 variable {𝕜 : Type*} [NormedField 𝕜] [Nonempty ι]
 
-/-- If the powers of the SOR matrix of a matrix `A` of size at least one with nonzero diagonal
-entries tend to zero, then `‖1 - ω‖ < 1`: the powers of `det (sorMatrix A ω) = (1 - ω) ^ n`
-tend to zero. -/
+/-- If the powers of the SOR matrix of a matrix {lean}`A` of size at least one with nonzero diagonal
+entries tend to zero, then $`\|1 - \omega\| < 1`: the powers of
+$`\det(\operatorname{sorMatrix}(A, \omega)) = (1 - \omega)^n` tend to zero. -/
 theorem norm_one_sub_lt_one_of_isTopologicallyNilpotent_sorMatrix {A : Matrix ι ι 𝕜}
     (hA : ∀ i, A i i ≠ 0) {ω : 𝕜} (h : IsTopologicallyNilpotent (sorMatrix A ω)) :
     ‖1 - ω‖ < 1 := by
@@ -125,9 +132,10 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜] {A : Matrix ι ι 𝕜}
 
-/-- For a positive definite matrix `A` and a real relaxation parameter `0 < ω < 2`, the matrix
-`A - Gᴴ * A * G` is positive definite, where `G = sorMatrix A ω`: the SOR matrix strictly
-contracts the energy form `x ↦ re (star x ⬝ᵥ A *ᵥ x)`. -/
+/-- For a positive definite matrix {lean}`A` and a real relaxation parameter $`0 < \omega < 2`, the
+matrix $`A - G^{\mathsf{H}} A G` is positive definite, where
+$`G = \operatorname{sorMatrix}(A, \omega)`: the SOR matrix strictly contracts the energy form
+$`x \mapsto \operatorname{re}(x^{*} \cdot A x)`. -/
 theorem posDef_sub_conjTranspose_sorMatrix_mul_mul_sorMatrix (hA : A.PosDef) {ω : ℝ}
     (hω₀ : 0 < ω) (hω₂ : ω < 2) :
     (A - (sorMatrix A ω)ᴴ * A * sorMatrix A ω).PosDef := by
@@ -141,15 +149,15 @@ theorem posDef_sub_conjTranspose_sorMatrix_mul_mul_sorMatrix (hA : A.PosDef) {ω
   exact (isUnit_nonsing_inv_iff.2 ((isUnit_iff_isUnit_det _).2
     (isUnit_det_diagonal_add_smul_strictLowerPart hAd (ω : 𝕜)))).mul hA.isUnit
 
-/-- For a positive definite matrix `A` and a real relaxation parameter `0 < ω < 2`, the powers of
-the SOR matrix tend to zero. -/
+/-- For a positive definite matrix {lean}`A` and a real relaxation parameter $`0 < \omega < 2`, the
+powers of the SOR matrix tend to zero. -/
 theorem isTopologicallyNilpotent_sorMatrix_of_posDef (hA : A.PosDef) {ω : ℝ} (hω₀ : 0 < ω)
     (hω₂ : ω < 2) : IsTopologicallyNilpotent (sorMatrix A ω) :=
   isTopologicallyNilpotent_of_posDef_sub_conjTranspose_mul_mul hA.posSemidef
     (posDef_sub_conjTranspose_sorMatrix_mul_mul_sorMatrix hA hω₀ hω₂)
 
-/-- For a positive definite matrix `A` of size at least one and a real relaxation parameter `ω`,
-the powers of the SOR matrix tend to zero if and only if `0 < ω < 2`. -/
+/-- For a positive definite matrix {lean}`A` of size at least one and a real relaxation parameter
+{lean}`ω`, the powers of the SOR matrix tend to zero if and only if $`0 < \omega < 2`. -/
 theorem isTopologicallyNilpotent_sorMatrix_iff [Nonempty ι] (hA : A.PosDef) {ω : ℝ} :
     IsTopologicallyNilpotent (sorMatrix A ω) ↔ 0 < ω ∧ ω < 2 := by
   refine ⟨fun h ↦ ?_, fun h ↦ isTopologicallyNilpotent_sorMatrix_of_posDef hA h.1 h.2⟩
@@ -158,10 +166,10 @@ theorem isTopologicallyNilpotent_sorMatrix_iff [Nonempty ι] (hA : A.PosDef) {ω
   rw [← RCLike.ofReal_one, ← RCLike.ofReal_sub, RCLike.norm_ofReal, abs_sub_lt_iff] at h₁
   constructor <;> linarith
 
-/-- The direction of the theorem of Ostrowski and Reich from `0 < ω < 2` to convergence: for a
-positive definite matrix `A` and a real relaxation parameter `0 < ω < 2`, the SOR iterates
-converge to the solution `A⁻¹ *ᵥ b` of `A *ᵥ x = b` from every starting vector `x₀`
-(Saad, Theorem 4.10). -/
+/-- The direction of the theorem of Ostrowski and Reich from $`0 < \omega < 2` to convergence: for a
+positive definite matrix {lean}`A` and a real relaxation parameter $`0 < \omega < 2`, the SOR
+iterates converge to the solution {lean}`A⁻¹ *ᵥ b` of $`A x = b` from every starting vector
+{lean}`x₀` (Saad, Theorem 4.10). -/
 theorem tendsto_sorIterate_of_posDef (hA : A.PosDef) {ω : ℝ} (hω₀ : 0 < ω) (hω₂ : ω < 2)
     (b x₀ : ι → 𝕜) : Tendsto (sorIterate A ω b x₀) atTop (𝓝 (A⁻¹ *ᵥ b)) := by
   rw [sorIterate_def]
@@ -171,10 +179,10 @@ theorem tendsto_sorIterate_of_posDef (hA : A.PosDef) {ω : ℝ} (hω₀ : 0 < ω
     (mem_nonZeroDivisors_of_ne_zero (RCLike.ofReal_ne_zero.2 hω₀.ne')), mulVec_mulVec,
     mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hA.isUnit), one_mulVec]
 
-/-- The theorem of Ostrowski and Reich: for a positive definite matrix `A` of size at least one
-and a real relaxation parameter `ω`, the SOR iterates converge to the solution `A⁻¹ *ᵥ b` of
-`A *ᵥ x = b` for every right-hand side `b` and every starting vector `x₀` if and only if
-`0 < ω < 2`. -/
+/-- The theorem of Ostrowski and Reich: for a positive definite matrix {lean}`A` of size at least
+one and a real relaxation parameter {lean}`ω`, the SOR iterates converge to the solution $`A^{-1} b`
+of $`A x = b` for every right-hand side $`b` and every starting vector $`x_0` if and only if
+$`0 < \omega < 2`. -/
 theorem forall_tendsto_sorIterate_iff [Nonempty ι] (hA : A.PosDef) {ω : ℝ} :
     (∀ b x₀ : ι → 𝕜, Tendsto (sorIterate A ω b x₀) atTop (𝓝 (A⁻¹ *ᵥ b))) ↔ 0 < ω ∧ ω < 2 := by
   refine ⟨fun h ↦ (isTopologicallyNilpotent_sorMatrix_iff hA).1 ?_,

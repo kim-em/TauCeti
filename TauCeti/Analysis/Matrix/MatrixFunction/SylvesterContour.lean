@@ -11,37 +11,40 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import TauCeti.Analysis.Matrix.MatrixFunction.CircleIntegral
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contour solution of the Sylvester equation
 
-Let `A` and `B` be complex square matrices of sizes `m` and `n`, and suppose that a circle
-separates their spectra: the spectrum of `A` lies inside, that of `B` outside the closed disc. Then
-the solution of the Sylvester equation `A X - X B = C` is the contour integral
+Let $`A` and $`B` be complex square matrices of sizes $`m` and $`n`, and suppose that a circle
+separates their spectra: the spectrum of $`A` lies inside, that of $`B` outside the closed disc.
+Then the solution of the Sylvester equation $`A X - X B = C` is the contour integral
 
-`X = (2πi)⁻¹ ∮ (z I - A)⁻¹ C (z I - B)⁻¹ dz`
+$`X = (2\pi i)^{-1} \oint (z I - A)^{-1} C (z I - B)^{-1} \, dz`
 
-over the circle, taken entry by entry (`Matrix.sylvesterMap_circleIntegral`). The spectra are
-disjoint, so it is the only solution (`Matrix.sylvesterMap_eq_iff_eq_circleIntegral`).
+over the circle, taken entry by entry ({forward}`Matrix.sylvesterMap_circleIntegral`). The spectra
+are disjoint, so it is the only solution ({forward}`Matrix.sylvesterMap_eq_iff_eq_circleIntegral`).
 
-Since `A (z I - A)⁻¹ = z (z I - A)⁻¹ - I`, and likewise for `B`, applying `X ↦ A X - X B` to the
-integrand gives `(z I - A)⁻¹ C - C (z I - B)⁻¹`. The integral of the resolvent of `A` is `2πi I`,
-the Cauchy integral formula for the constant function `1`, and that of the resolvent of `B` is
-`0`, since it is holomorphic on the closed disc.
+Since $`A (z I - A)^{-1} = z (z I - A)^{-1} - I`, and likewise for $`B`, applying
+$`X \mapsto A X - X B` to the integrand gives $`(z I - A)^{-1} C - C (z I - B)^{-1}`. The integral
+of the resolvent of $`A` is $`2\pi i I`, the Cauchy integral formula for the constant function $`1`,
+and that of the resolvent of $`B` is $`0`, since it is holomorphic on the closed disc.
 
-The orientation of the separation matters: for scalars `a`, `b` the integral is `c / (a - b)` for
-`a` inside and `b` outside, but `-c / (a - b)` with the roles exchanged, and `0` when both points
-are outside.
+The orientation of the separation matters: for scalars $`a`, $`b` the integral is $`c / (a - b)` for
+$`a` inside and $`b` outside, but $`-c / (a - b)` with the roles exchanged, and $`0` when both
+points are outside.
 
 ## Main results
 
-* `Matrix.sylvesterMap_circleIntegral`: the contour integral solves the Sylvester equation.
-* `Matrix.sylvesterMap_eq_iff_eq_circleIntegral`: it is the only solution.
+* {forward}`Matrix.sylvesterMap_circleIntegral`: the contour integral solves the Sylvester equation.
+* {forward}`Matrix.sylvesterMap_eq_iff_eq_circleIntegral`: it is the only solution.
 
 ## References
 
-* W. Hackbusch, *Hierarchical Matrices: Algorithms and Analysis*, Springer, 2015: Lemma 15.4 and
-  (15.4), p. 372, for `A X + X B = C` (here with `B` replaced by `-B`).
+* W. Hackbusch, _Hierarchical Matrices: Algorithms and Analysis_, Springer, 2015: Lemma 15.4 and
+  (15.4), p. 372, for $`A X + X B = C` (here with $`B` replaced by $`-B`).
 -/
 
 public section
@@ -53,8 +56,8 @@ namespace Matrix
 
 variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
-/-- The Sylvester map sends `(z I - A)⁻¹ C (z I - B)⁻¹` to `(z I - A)⁻¹ C - C (z I - B)⁻¹`, for
-`z` outside both spectra. -/
+/-- The Sylvester map sends $`(z I - A)^{-1} C (z I - B)^{-1}` to
+$`(z I - A)^{-1} C - C (z I - B)^{-1}`, for {lean}`z` outside both spectra. -/
 private theorem sylvesterMap_inv_mul_mul_inv (A : Matrix m m ℂ) (B : Matrix n n ℂ)
     (C : Matrix m n ℂ) {z : ℂ} (hA : z ∉ spectrum ℂ A) (hB : z ∉ spectrum ℂ B) :
     sylvesterMap A B ((z • (1 : Matrix m m ℂ) - A)⁻¹ * C * (z • (1 : Matrix n n ℂ) - B)⁻¹) =
@@ -95,9 +98,10 @@ private theorem sylvesterMap_of_circleIntegral (A : Matrix m m ℂ) (B : Matrix 
     (TauCeti.circleIntegrable_apply (continuousOn_const.matrix_mul hH))
     (TauCeti.circleIntegrable_apply (hH.matrix_mul continuousOn_const))]
 
-/-- **The contour solution of the Sylvester equation.** If the spectrum of `A` lies inside a circle
-and that of `B` outside the closed disc, then `X = (2πi)⁻¹ ∮ (z I - A)⁻¹ C (z I - B)⁻¹ dz`, the
-integral over the circle being taken entry by entry, solves `A X - X B = C`. -/
+/-- *The contour solution of the Sylvester equation.* If the spectrum of {lean}`A` lies inside a
+circle and that of {lean}`B` outside the closed disc, then
+$`X = (2\pi i)^{-1} \oint (z I - A)^{-1} C (z I - B)^{-1} \, dz`, the integral over the circle being
+taken entry by entry, solves $`A X - X B = C`. -/
 theorem sylvesterMap_circleIntegral (A : Matrix m m ℂ) (B : Matrix n n ℂ) (C : Matrix m n ℂ)
     {c : ℂ} {R : ℝ} (hA : spectrum ℂ A ⊆ ball c R)
     (hB : Disjoint (spectrum ℂ B) (closedBall c R)) :
@@ -145,9 +149,9 @@ theorem sylvesterMap_circleIntegral (A : Matrix m m ℂ) (B : Matrix n n ℂ) (C
     (TauCeti.circleIntegrable_apply hCQ), hintA, hintB, sub_zero,
     inv_smul_smul₀ two_pi_I_ne_zero]
 
-/-- If the spectrum of `A` lies inside a circle and that of `B` outside the closed disc, the contour
-integral of `Matrix.sylvesterMap_circleIntegral` is the only solution of the Sylvester equation
-`A X - X B = C`. -/
+/-- If the spectrum of {lean}`A` lies inside a circle and that of {lean}`B` outside the closed disc,
+the contour integral of {name}`Matrix.sylvesterMap_circleIntegral` is the only solution of the
+Sylvester equation $`A X - X B = C`. -/
 theorem sylvesterMap_eq_iff_eq_circleIntegral (A : Matrix m m ℂ) (B : Matrix n n ℂ)
     (C : Matrix m n ℂ) {c : ℂ} {R : ℝ} (hA : spectrum ℂ A ⊆ ball c R)
     (hB : Disjoint (spectrum ℂ B) (closedBall c R)) {X : Matrix m n ℂ} :

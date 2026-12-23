@@ -9,31 +9,36 @@ public import Mathlib.Analysis.Matrix.LDL
 public import TauCeti.LinearAlgebra.Matrix.LU
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonals of the LDL decomposition
 
-Mathlib's LDL decomposition writes a positive-definite matrix `S` as `L * D * Lᴴ` with `L` lower
-triangular and `D` diagonal, but records nothing about the individual diagonal entries. This file
-supplies them: the diagonal of `D` is positive, and both `LDL.lowerInv` and `LDL.lower` carry `1`
-on the diagonal, so the lower factor of the decomposition is unitriangular.
+Mathlib's LDL decomposition writes a positive-definite matrix $`S` as $`L D L^H` with $`L` lower
+triangular and $`D` diagonal, but records nothing about the individual diagonal entries. This file
+supplies them: the diagonal of $`D` is positive, and both {name}`LDL.lowerInv` and {name}`LDL.lower`
+carry $`1` on the diagonal, so the lower factor of the decomposition is unitriangular.
 
-Together these give the Cholesky factorization over `ℝ` or `ℂ`: writing `S = L D Lᴴ`, the matrix
-`B = √D Lᴴ` is upper triangular with positive diagonal and `Bᴴ B = S`.
+Together these give the Cholesky factorization over $`\mathbb{R}` or $`\mathbb{C}`: writing
+$`S = L D L^H`, the matrix $`B = \sqrt{D} L^H` is upper triangular with positive diagonal and
+$`B^H B = S`.
 
 ## Main results
 
-* `LDL.diagEntries_pos` — the diagonal entries of `D` are positive.
-* `LDL.lowerInv_apply_diag` and `LDL.lower_apply_diag` — the lower factor of the LDL
-  decomposition and its inverse are unitriangular.
-* `Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_mul_eq_one` — a positive-definite
-  matrix `S` is normalized to `1` by an upper triangular change of basis: `Pᴴ * S * P = 1`.
-* `Matrix.PosDef.exists_conjTranspose_mul_mul_eq_one` — the same normalization for an index type
-  without an order, where `P` is not required to be triangular.
-* `Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq` — a positive-definite matrix
-  is `Bᴴ B` for an upper triangular `B` with positive diagonal (Cholesky factorization).
-* `Matrix.PosDef.isLU_ldl` — the LDL decomposition `S = L D Lᴴ` is the LU factorization
-  `S = L (D Lᴴ)`.
+* {forward}`LDL.diagEntries_pos` — the diagonal entries of $`D` are positive.
+* {forward}`LDL.lowerInv_apply_diag` and {forward}`LDL.lower_apply_diag` — the lower factor of the
+  LDL decomposition and its inverse are unitriangular.
+* {forward}`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_mul_eq_one` — a
+  positive-definite matrix $`S` is normalized to $`1` by an upper triangular change of basis:
+  $`P^H S P = 1`.
+* {forward}`Matrix.PosDef.exists_conjTranspose_mul_mul_eq_one` — the same normalization for an index
+  type without an order, where $`P` is not required to be triangular.
+* {forward}`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq` — a positive-definite
+  matrix is $`B^H B` for an upper triangular $`B` with positive diagonal (Cholesky factorization).
+* {forward}`Matrix.PosDef.isLU_ldl` — the LDL decomposition $`S = L D L^H` is the LU factorization
+  $`S = L (D L^H)`.
 -/
 
 public section
@@ -55,7 +60,7 @@ theorem _root_.LDL.diagEntries_pos (i : n) : 0 < LDL.diagEntries hS i := by
   simpa [LDL.diag] using hdiag.diag_pos (i := i)
 
 /-- The lower factor in Mathlib's LDL decomposition is unitriangular: its inverse is the
-Gram-Schmidt matrix, which carries `1` on the diagonal. -/
+Gram-Schmidt matrix, which carries $`1` on the diagonal. -/
 @[simp]
 theorem _root_.LDL.lowerInv_apply_diag (i : n) : LDL.lowerInv hS i i = 1 := by
   let := Sᵀ.toNormedAddCommGroup hS.transpose
@@ -64,7 +69,7 @@ theorem _root_.LDL.lowerInv_apply_diag (i : n) : LDL.lowerInv hS i i = 1 := by
   simpa only [Pi.basisFun_repr] using
     (Pi.basisFun 𝕜 n).repr_gramSchmidt_self_eq_one i
 
-/-- The lower factor in Mathlib's LDL decomposition carries `1` on the diagonal, being the
+/-- The lower factor in Mathlib's LDL decomposition carries $`1` on the diagonal, being the
 inverse of a matrix that does. -/
 @[simp]
 theorem _root_.LDL.lower_apply_diag (i : n) : LDL.lower hS i i = 1 := by
@@ -76,9 +81,10 @@ theorem _root_.LDL.lower_apply_diag (i : n) : LDL.lower hS i i = 1 := by
 
 include hS in
 open Matrix in
-/-- **Cholesky factorization**: a positive-definite matrix over `ℝ` or `ℂ` is `Bᴴ B` for an upper
-triangular `B` with positive diagonal. Writing the LDL decomposition as `S = L D Lᴴ`, with `L`
-lower unitriangular and `D` diagonal with positive real entries, take `B = √D Lᴴ`. -/
+/-- *Cholesky factorization*: a positive-definite matrix over $`\mathbb{R}` or $`\mathbb{C}` is
+$`B^H B` for an upper triangular $`B` with positive diagonal. Writing the LDL decomposition as
+$`S = L D L^H`, with $`L` lower unitriangular and $`D` diagonal with positive real entries, take
+$`B = \sqrt{D} L^H`. -/
 theorem _root_.Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq :
     ∃ B : Matrix n n 𝕜, B.IsUpperTriangular ∧ (∀ i, 0 < B i i) ∧ Bᴴ * B = S := by
   have hd := LDL.diagEntries_pos hS
@@ -107,9 +113,9 @@ theorem _root_.Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq 
       _ = S := by rw [htt, LDL.lower_conj_diag]
 
 open Matrix in
-/-- **The LDL decomposition is an LU factorization.** For positive-definite `S`, Mathlib's LDL
-decomposition `S = L D Lᴴ` gives the LU factorization `S = L (D Lᴴ)`: `L` is unit lower
-triangular and `D Lᴴ` is upper triangular. -/
+/-- *The LDL decomposition is an LU factorization.* For positive-definite {lean}`S`, Mathlib's LDL
+decomposition $`S = L D L^H` gives the LU factorization $`S = L (D L^H)`: $`L` is unit lower
+triangular and $`D L^H` is upper triangular. -/
 theorem _root_.Matrix.PosDef.isLU_ldl :
     IsLU S (LDL.lower hS) (LDL.diag hS * (LDL.lower hS)ᴴ) where
   isLowerTriangular := LDL.isLowerTriangular_lower hS
@@ -126,9 +132,9 @@ namespace Matrix.PosDef
 
 variable {𝕜 n : Type*} [RCLike 𝕜] [LinearOrder n] [Fintype n] {S : Matrix n n 𝕜}
 
-/-- **A positive-definite matrix is normalized to `1` by an upper triangular change of basis**:
-there is an upper triangular `P` with `Pᴴ * S * P = 1`. If `L * S * Lᴴ = D` is the `LDL`
-decomposition, then `P = Lᴴ * D^{-1/2}`. -/
+/-- *A positive-definite matrix is normalized to $`1` by an upper triangular change of basis*:
+there is an upper triangular $`P` with $`P^H S P = 1`. If $`L S L^H = D` is the LDL
+decomposition, then $`P = L^H D^{-1/2}`. -/
 theorem exists_isUpperTriangular_conjTranspose_mul_mul_eq_one (hS : S.PosDef) :
     ∃ P : Matrix n n 𝕜, P.IsUpperTriangular ∧ Pᴴ * S * P = 1 := by
   -- Mathlib's `LDL` decomposition is stated for a `LocallyFiniteOrderBot` index type. Every finite
@@ -162,9 +168,9 @@ theorem exists_isUpperTriangular_conjTranspose_mul_mul_eq_one (hS : S.PosDef) :
           exact congrArg diagonal (funext hc)
 
 omit [LinearOrder n] in
-/-- **A positive-definite matrix is normalized to `1` by a change of basis**: there is a matrix
-`P` with `Pᴴ * S * P = 1`. For a linearly ordered index type, `P` can be taken upper triangular:
-see `Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_mul_eq_one`. -/
+/-- *A positive-definite matrix is normalized to $`1` by a change of basis*: there is a matrix
+$`P` with $`P^H S P = 1`. For a linearly ordered index type, $`P` can be taken upper triangular:
+see {name}`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_mul_eq_one`. -/
 theorem exists_conjTranspose_mul_mul_eq_one [DecidableEq n] (hS : S.PosDef) :
     ∃ P : Matrix n n 𝕜, Pᴴ * S * P = 1 := by
   let : LinearOrder n := LinearOrder.lift' _ (Fintype.equivFin n).injective

@@ -8,22 +8,28 @@ module
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 import TauCeti.Analysis.Matrix.OstrowskiTaussky
 
+set_option doc.verso true
+
 /-!
 # Determinant bounds for projections of Bessel frames
 
-When the normalization block `B` is invertible, normalize the columns of a nonpositive
+When the normalization block $`B` is invertible, normalize the columns of a nonpositive
 frame so that their pairings with the standard Bessel frame agree with those of an
 orthonormal negative frame. The difference is orthogonal to the standard frame, and its
 Gram matrix is that of its coordinates in the positive middle block. The Ostrowski–Taussky
 inequality then controls a positive Gram determinant by the absolute pairing determinant.
 This comparison is the pointwise step before
 integrating an inverse determinant power along affine moves of the nonpositive frame.
-For singular `B` the product inequality holds because its left side vanishes.
+For singular $`B` the product inequality holds because its left side vanishes.
 
 The comparison follows the matrix argument of
-`New.RealPlace.IsTriangularBasis.norm_det_mul_le_volumeRatio` in
-`grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`).
+[New.RealPlace.IsTriangularBasis.norm_det_mul_le_volumeRatio][OneRealPlace-644] in
+[grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean][OneRealPlace] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[OneRealPlace]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[OneRealPlace-644]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/RemainingTerms/OneRealPlace.lean#L644
 -/
 
 public section
@@ -33,14 +39,15 @@ namespace Matrix
 open TauCeti
 open scoped ComplexOrder
 
-/-- Let `U` be negative orthonormal (`Uᴴ J U = -1`) and let `V` be nonpositive
-(`-(Vᴴ J V)` is positive semidefinite) for the split Hermitian form `J` with middle block
-`diag(1, -N)` and real `N`. The pairings of `U` and `V` with the standard Bessel frame
-factor through the same rectangular matrix `C`, with right factors `L` and `B`, respectively.
-If `det B ≠ 0`, normalizing `V` by `B⁻¹ L` makes these products agree. For `D` the positive
-middle part of `V B⁻¹ L - U`, the bound is
-`‖det B‖ ‖det (1 + D Dᴴ)‖ ≤ 2^m ‖det L‖ ‖det (Uᴴ J V)‖`.
-If `det B = 0`, the left side vanishes. -/
+/-- Let {lean}`U` be negative orthonormal ($`U^{\mathsf{H}} J U = -1`) and let {lean}`V` be
+nonpositive ($`-(V^{\mathsf{H}} J V)` is positive semidefinite) for the split Hermitian form
+{name}`J` with middle block $`\operatorname{diag}(1, -N)` and real {lean}`N`. The pairings of
+{lean}`U` and {lean}`V` with the standard Bessel frame factor through the same rectangular matrix
+{lean}`C`, with right factors {lean}`L` and {lean}`B`, respectively. If {lean}`det B ≠ 0`,
+normalizing {lean}`V` by $`B^{-1} L` makes these products agree. For $`D` the positive middle part
+of $`V B^{-1} L - U`, the bound is
+$`\|\det B\| \, \|\det(1 + D D^{\mathsf{H}})\| \le 2^m \|\det L\| \, \|\det(U^{\mathsf{H}} J V)\|`.
+If {lean}`det B = 0`, the left side vanishes. -/
 theorem norm_det_mul_le_of_besselFrame_pairing
     {ϱ : ℕ} {k m : Type*} [Fintype k] [DecidableEq k] [Fintype m] [DecidableEq m]
     {N : ℝ} (U V : Matrix (BesselIndex ϱ k) m ℂ) (B L : Matrix m m ℂ)

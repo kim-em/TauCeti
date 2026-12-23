@@ -11,19 +11,24 @@ import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Topology.Algebra.Group.Units
 import TauCeti.MeasureTheory.Group.OrbitalMajorant
 
+set_option doc.verso true
+
 /-!
 # Normalized inverse-norm majorants for Bessel averages
 
-For an average centered at `x`, conjugate the integrating subgroup by `x⁻¹` to apply the
+For an average centered at $`x`, conjugate the integrating subgroup by $`x^{-1}` to apply the
 uniform right-invariant norm-ball bound. Unfolding the orbital majorant eliminates the subgroup
 integral in its total mass. A bound for the conjugated unit ball in terms of the squared
-`L²` norm of the average then controls the majorant after normalization to a prescribed energy.
+$`L^2` norm of the average then controls the majorant after normalization to a prescribed energy.
 
-This is the norm-ball normalization in `New.exists_isDecayMajorant_besselAverage` in
-`New/Spanning/Bessel/CutTailBound.lean` of [lsernau/grh-lean][short-proof]. The exponent and
-matrix-dimension constant here come from the inverse-power bound in `NormBall`.
+This is the norm-ball normalization in the source's Bessel-average decay-majorant lemma in
+[New/Spanning/Bessel/CutTailBound.lean][CutTailBound] of [lsernau/grh-lean][short-proof]. The
+exponent and matrix-dimension constant here come from the inverse-power bound in the norm-ball
+module.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+
+[CutTailBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
 -/
 
 public section
@@ -35,13 +40,13 @@ namespace Matrix.unitaryGroupOf
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n 𝕜}
 
-/-- Normalize a field whose weighted norm is bounded by an orbital inverse-norm kernel.
-The kernel is `C * ‖g‖ ^ (-p)` in operator norm. The measure `μq` unfolds along `j` with
-right-invariant orbit measure `ν` to the left-invariant measure `μ`. If the unit ball of the
-subgroup conjugated by `x⁻¹` has positive mass at most `B` times the original energy, the
-normalized field has a bounded invariant majorant. The product of its bound and its integral
-is at most `C * K * B * N` times the ambient kernel integral. Here `N` is the new energy,
-`K = 3^d * p / (p - 2d)`, and `d` is the real matrix dimension. -/
+/-- Normalize a field whose weighted norm is bounded by an orbital inverse-norm kernel. The kernel
+is $`C \cdot \|g\|^{-p}` in operator norm. The measure {lean}`μq` unfolds along {lean}`j` with
+right-invariant orbit measure {lean}`ν` to the left-invariant measure {lean}`μ`. If the unit ball of
+the subgroup conjugated by $`x^{-1}` has positive mass at most {lean}`B` times the original energy,
+the normalized field has a bounded invariant majorant. The product of its bound and its integral is
+at most $`C \cdot K \cdot B \cdot N` times the ambient kernel integral. Here {lean}`N` is the new
+energy, $`K = 3^d \cdot p / (p - 2d)`, and $`d` is the real matrix dimension. -/
 theorem exists_normalized_orbital_norm_majorant {S E : Type*} [Group S] [MeasurableSpace S]
     [MeasurableMul S] [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace (unitaryGroupOf J)] [BorelSpace (unitaryGroupOf J)]

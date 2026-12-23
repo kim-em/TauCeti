@@ -14,52 +14,59 @@ import TauCeti.Analysis.Matrix.Order
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.LinearAlgebra.Matrix.Block.Spectrum
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix and operator monotone and convex functions
 
-A real function `f` acts on a Hermitian matrix `A` through Mathlib's continuous functional
-calculus `cfc f A`; since the spectrum of a matrix is finite, every `f` is continuous on it and
-`cfc f A` is the spectral value. Square matrices are ordered by the Loewner order of
-`open scoped MatrixOrder`, in which `A ≤ B` means that `B - A` is positive semidefinite.
+A real function $`f` acts on a Hermitian matrix $`A` through Mathlib's continuous functional
+calculus $`\operatorname{cfc}(f, A)`; since the spectrum of a matrix is finite, every $`f` is
+continuous on it and $`\operatorname{cfc}(f, A)` is the spectral value. Square matrices are ordered
+by the Loewner order of {lit}`open scoped MatrixOrder`, in which $`A \le B` means that $`B - A` is
+positive semidefinite.
 
-* `TauCeti.IsMatrixMonotoneOn n f I`: for Hermitian `n × n` complex matrices `A ≤ B` with spectra
-  in `I`, `cfc f A ≤ cfc f B`. `TauCeti.IsOperatorMonotoneOn f I`: this holds for every `n`.
-* `TauCeti.IsMatrixConvexOn n f I`: for Hermitian `n × n` complex matrices `A`, `B` with spectra
-  in `I` and `t ∈ [0, 1]`, `cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B`.
-  `TauCeti.IsOperatorConvexOn f I`: this holds for every `n`, and
-  `TauCeti.IsOperatorConcaveOn f I`: `-f` is operator convex on `I`.
+* {forward_lean}`TauCeti.IsMatrixMonotoneOn n f I`: for Hermitian $`n \times n` complex matrices
+  $`A \le B` with spectra in $`I`, $`\operatorname{cfc}(f, A) \le \operatorname{cfc}(f, B)`.
+  {forward_lean}`TauCeti.IsOperatorMonotoneOn f I`: this holds for every $`n`.
+* {forward_lean}`TauCeti.IsMatrixConvexOn n f I`: for Hermitian $`n \times n` complex matrices $`A`,
+  $`B` with spectra in $`I` and $`t \in [0, 1]`,
+  $`\operatorname{cfc}(f, (1 - t) \cdot A + t \cdot B) \le (1 - t) \cdot \operatorname{cfc}(f, A) + t \cdot \operatorname{cfc}(f, B)`.
+  {forward_lean}`TauCeti.IsOperatorConvexOn f I`: this holds for every $`n`, and
+  {forward_lean}`TauCeti.IsOperatorConcaveOn f I`: $`-f` is operator convex on $`I`.
 
 ## Main results
 
-* `TauCeti.isOperatorConcaveOn_iff_forall_le_cfc`: operator concavity is the reversed convexity
-  inequality at every matrix size.
-* `TauCeti.IsOperatorMonotoneOn.cfc_le_cfc`,
-  `TauCeti.IsOperatorConvexOn.cfc_one_sub_smul_add_smul_le` and
-  `TauCeti.IsOperatorConcaveOn.le_cfc_one_sub_smul_add_smul`: the operator notions apply to
-  Hermitian matrices over any finite index type, not only `Fin n`. The monotone one needs no
-  Hermitian hypothesis: `A ≤ B` with `A` not Hermitian makes both sides `0`.
-* `TauCeti.IsMatrixMonotoneOn.of_le` and `TauCeti.IsMatrixConvexOn.of_le`: matrix monotonicity
-  and convexity of order `n` imply those of every order `m ≤ n`, through the direct sum with a
-  scalar `c ∈ I`.
-* `TauCeti.isMatrixMonotoneOn_zero`, `TauCeti.isMatrixMonotoneOn_one_iff` and their convex
-  counterparts: every function is matrix monotone and convex of order `0`; order `1` is scalar
-  monotonicity on `I` and, when `I` is convex, scalar convexity on `I`. Hence an operator
-  monotone function is monotone on `I` and an operator convex function is convex on a convex `I`.
+* {forward}`TauCeti.isOperatorConcaveOn_iff_forall_le_cfc`: operator concavity is the reversed
+  convexity inequality at every matrix size.
+* {forward}`TauCeti.IsOperatorMonotoneOn.cfc_le_cfc`,
+  {forward}`TauCeti.IsOperatorConvexOn.cfc_one_sub_smul_add_smul_le` and
+  {forward}`TauCeti.IsOperatorConcaveOn.le_cfc_one_sub_smul_add_smul`: the operator notions apply to
+  Hermitian matrices over any finite index type, not only {forward_lean}`Fin n`. The monotone one
+  needs no Hermitian hypothesis: $`A \le B` with $`A` not Hermitian makes both sides $`0`.
+* {forward}`TauCeti.IsMatrixMonotoneOn.of_le` and {forward}`TauCeti.IsMatrixConvexOn.of_le`: matrix
+  monotonicity and convexity of order $`n` imply those of every order $`m \le n`, through the direct
+  sum with a scalar $`c \in I`.
+* {forward}`TauCeti.isMatrixMonotoneOn_zero`, {forward}`TauCeti.isMatrixMonotoneOn_one_iff` and
+  their convex counterparts: every function is matrix monotone and convex of order $`0`; order $`1`
+  is scalar monotonicity on $`I` and, when $`I` is convex, scalar convexity on $`I`. Hence an
+  operator monotone function is monotone on $`I` and an operator convex function is convex on a
+  convex $`I`.
 * The cone properties: sums and nonnegative multiples of matrix and operator monotone, convex
   or concave functions are again so, and constants and the identity are all three.
-* `TauCeti.IsOperatorMonotoneOn.comp`: if `g` is operator monotone on `I` and maps `I` into `J`,
-  and `f` is operator monotone on `J`, then `f ∘ g` is operator monotone on `I`.
-* `TauCeti.isOperatorMonotoneOn_of_tendsto`: a pointwise limit on `I`, along any nontrivial
-  filter, of operator monotone functions on `I` is operator monotone on `I`.
-* `TauCeti.isOperatorConvexOn_sq_and_not_isMatrixMonotoneOn`: squaring is operator convex on
-  `ℝ` but fails matrix monotonicity of order two on `[0, ∞)`.
+* {forward}`TauCeti.IsOperatorMonotoneOn.comp`: if $`g` is operator monotone on $`I` and maps $`I`
+  into $`J`, and $`f` is operator monotone on $`J`, then $`f \circ g` is operator monotone on $`I`.
+* {forward}`TauCeti.isOperatorMonotoneOn_of_tendsto`: a pointwise limit on $`I`, along any
+  nontrivial filter, of operator monotone functions on $`I` is operator monotone on $`I`.
+* {forward}`TauCeti.isOperatorConvexOn_sq_and_not_isMatrixMonotoneOn`: squaring is operator convex
+  on $`\mathbb{R}` but fails matrix monotonicity of order two on $`[0, \infty)`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), Section V.1,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), Section V.1,
   p. 112.
-* R. A. Horn, C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press (1991),
+* R. A. Horn, C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press (1991),
   Definitions 6.6.33, p. 536, and 6.6.47, p. 544.
 -/
 
@@ -74,54 +81,55 @@ variable {m n : ℕ} {f g : ℝ → ℝ} {I J : Set ℝ}
 
 /-! ### The definitions -/
 
-/-- `f` is matrix monotone of order `n` on `I`: it preserves the Loewner order between Hermitian
-`n × n` complex matrices with spectra in `I`. -/
+/-- {lean}`f` is matrix monotone of order {lean}`n` on {lean}`I`: it preserves the Loewner order
+between Hermitian $`n \times n` complex matrices with spectra in {lean}`I`. -/
 def IsMatrixMonotoneOn (n : ℕ) (f : ℝ → ℝ) (I : Set ℝ) : Prop :=
   ∀ ⦃A B : Matrix (Fin n) (Fin n) ℂ⦄, A.IsHermitian → B.IsHermitian → spectrum ℝ A ⊆ I →
     spectrum ℝ B ⊆ I → A ≤ B → cfc f A ≤ cfc f B
 
-/-- `f` is operator monotone on `I`: matrix monotone of every order on `I`. -/
+/-- {lean}`f` is operator monotone on {lean}`I`: matrix monotone of every order on {lean}`I`. -/
 def IsOperatorMonotoneOn (f : ℝ → ℝ) (I : Set ℝ) : Prop :=
   ∀ n, IsMatrixMonotoneOn n f I
 
-/-- `f` is matrix convex of order `n` on `I`: for Hermitian `n × n` complex matrices `A` and `B`
-with spectra in `I` and `t ∈ [0, 1]`,
-`cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B`. -/
+/-- {lean}`f` is matrix convex of order {lean}`n` on {lean}`I`: for Hermitian $`n \times n` complex
+matrices $`A` and $`B` with spectra in {lean}`I` and $`t \in [0, 1]`,
+$`\operatorname{cfc}(f, (1 - t) \cdot A + t \cdot B) \le (1 - t) \cdot \operatorname{cfc}(f, A) + t \cdot \operatorname{cfc}(f, B)`.
+-/
 def IsMatrixConvexOn (n : ℕ) (f : ℝ → ℝ) (I : Set ℝ) : Prop :=
   ∀ ⦃A B : Matrix (Fin n) (Fin n) ℂ⦄, A.IsHermitian → B.IsHermitian → spectrum ℝ A ⊆ I →
     spectrum ℝ B ⊆ I → ∀ ⦃t : ℝ⦄, t ∈ Icc (0 : ℝ) 1 →
       cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B
 
-/-- `f` is operator convex on `I`: matrix convex of every order on `I`. -/
+/-- {lean}`f` is operator convex on {lean}`I`: matrix convex of every order on {lean}`I`. -/
 def IsOperatorConvexOn (f : ℝ → ℝ) (I : Set ℝ) : Prop :=
   ∀ n, IsMatrixConvexOn n f I
 
-/-- `f` is operator concave on `I`: `-f` is operator convex on `I`. -/
+/-- {lean}`f` is operator concave on {lean}`I`: $`-f` is operator convex on {lean}`I`. -/
 def IsOperatorConcaveOn (f : ℝ → ℝ) (I : Set ℝ) : Prop :=
   IsOperatorConvexOn (fun t ↦ -f t) I
 
-/-- Unfolding `TauCeti.IsMatrixMonotoneOn`. -/
+/-- Unfolding {name}`TauCeti.IsMatrixMonotoneOn`. -/
 theorem isMatrixMonotoneOn_iff :
     IsMatrixMonotoneOn n f I ↔ ∀ ⦃A B : Matrix (Fin n) (Fin n) ℂ⦄, A.IsHermitian →
       B.IsHermitian → spectrum ℝ A ⊆ I → spectrum ℝ B ⊆ I → A ≤ B → cfc f A ≤ cfc f B :=
   Iff.rfl
 
-/-- Unfolding `TauCeti.IsOperatorMonotoneOn`. -/
+/-- Unfolding {name}`TauCeti.IsOperatorMonotoneOn`. -/
 theorem isOperatorMonotoneOn_iff : IsOperatorMonotoneOn f I ↔ ∀ n, IsMatrixMonotoneOn n f I :=
   Iff.rfl
 
-/-- Unfolding `TauCeti.IsMatrixConvexOn`. -/
+/-- Unfolding {name}`TauCeti.IsMatrixConvexOn`. -/
 theorem isMatrixConvexOn_iff :
     IsMatrixConvexOn n f I ↔ ∀ ⦃A B : Matrix (Fin n) (Fin n) ℂ⦄, A.IsHermitian →
       B.IsHermitian → spectrum ℝ A ⊆ I → spectrum ℝ B ⊆ I → ∀ ⦃t : ℝ⦄, t ∈ Icc (0 : ℝ) 1 →
         cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B :=
   Iff.rfl
 
-/-- Unfolding `TauCeti.IsOperatorConvexOn`. -/
+/-- Unfolding {name}`TauCeti.IsOperatorConvexOn`. -/
 theorem isOperatorConvexOn_iff : IsOperatorConvexOn f I ↔ ∀ n, IsMatrixConvexOn n f I :=
   Iff.rfl
 
-/-- Unfolding `TauCeti.IsOperatorConcaveOn`. -/
+/-- Unfolding {name}`TauCeti.IsOperatorConcaveOn`. -/
 theorem isOperatorConcaveOn_iff :
     IsOperatorConcaveOn f I ↔ IsOperatorConvexOn (fun t ↦ -f t) I :=
   Iff.rfl
@@ -136,18 +144,18 @@ private theorem subsingleton_of_spectrum_subset_empty {ι : Type*} [Fintype ι] 
     (ContinuousFunctionalCalculus.spectrum_nonempty A hA.isSelfAdjoint).ne_empty
       (subset_empty_iff.1 hAI)
 
-/-- The `1 × 1` real scalar matrix `c` is Hermitian. -/
+/-- The $`1 \times 1` real scalar matrix {lean}`c` is Hermitian. -/
 private theorem isHermitian_algebraMap (c : ℝ) :
     (algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℂ) c).IsHermitian :=
   (IsSelfAdjoint.algebraMap _ (.all c)).isHermitian
 
-/-- The `1 × 1` real scalar matrix `c` has spectrum in `I` when `c ∈ I`. -/
+/-- The $`1 \times 1` real scalar matrix {lean}`c` has spectrum in {lean}`I` when $`c \in I`. -/
 private theorem spectrum_algebraMap_subset {c : ℝ} (hc : c ∈ I) :
     spectrum ℝ (algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℂ) c) ⊆ I := by
   simpa [spectrum.scalar_eq] using hc
 
-/-- The direct sum of a Hermitian matrix with spectrum in `I` and a `1 × 1` real scalar `c ∈ I` is
-Hermitian with spectrum in `I`. -/
+/-- The direct sum of a Hermitian matrix with spectrum in {lean}`I` and a $`1 \times 1` real scalar
+$`c \in I` is Hermitian with spectrum in {lean}`I`. -/
 private theorem fromBlocks_algebraMap {X : Matrix (Fin n) (Fin n) ℂ} (hX : X.IsHermitian)
     (hXI : spectrum ℝ X ⊆ I) {c : ℝ} (hc : c ∈ I) :
     (fromBlocks X 0 0 (algebraMap ℝ (Matrix (Fin 1) (Fin 1) ℂ) c)).IsHermitian ∧
@@ -159,8 +167,8 @@ private theorem fromBlocks_algebraMap {X : Matrix (Fin n) (Fin n) ℂ} (hX : X.I
 
 namespace IsMatrixMonotoneOn
 
-/-- The defining inequality of matrix monotonicity of order `n`, over any index type with `n`
-elements. -/
+/-- The defining inequality of matrix monotonicity of order {lean}`n`, over any index type with
+{lean}`n` elements. -/
 private theorem cfc_le_cfc_of_card_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : IsMatrixMonotoneOn n f I) (hι : Fintype.card ι = n) {A B : Matrix ι ι ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I)
@@ -174,11 +182,11 @@ private theorem cfc_le_cfc_of_card_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     ((AlgEquiv.spectrum_eq (reindexAlgEquiv ℝ ℂ e) B).trans_subset hBI)
     (by rwa [reindex_apply, reindex_apply, submatrix_le_submatrix_iff])
 
-/-- Matrix monotonicity on `I` implies matrix monotonicity on every subset of `I`. -/
+/-- Matrix monotonicity on {lean}`I` implies matrix monotonicity on every subset of {lean}`I`. -/
 theorem mono (hf : IsMatrixMonotoneOn n f I) (hJI : J ⊆ I) : IsMatrixMonotoneOn n f J :=
   fun _ _ hA hB hAJ hBJ hAB ↦ hf hA hB (hAJ.trans hJI) (hBJ.trans hJI) hAB
 
-/-- Matrix monotonicity on `I` depends only on the values of the function on `I`. -/
+/-- Matrix monotonicity on {lean}`I` depends only on the values of the function on {lean}`I`. -/
 theorem congr (hf : IsMatrixMonotoneOn n f I) (hfg : EqOn f g I) : IsMatrixMonotoneOn n g I :=
   fun A B hA hB hAI hBI hAB ↦ by
     rw [← cfc_congr (hfg.mono hAI), ← cfc_congr (hfg.mono hBI)]
@@ -186,13 +194,14 @@ theorem congr (hf : IsMatrixMonotoneOn n f I) (hfg : EqOn f g I) : IsMatrixMonot
 
 end IsMatrixMonotoneOn
 
-/-- Every function is matrix monotone of order `0`, since there is a single `0 × 0` matrix. -/
+/-- Every function is matrix monotone of order $`0`, since there is a single $`0 \times 0` matrix.
+-/
 @[simp]
 theorem isMatrixMonotoneOn_zero (f : ℝ → ℝ) (I : Set ℝ) : IsMatrixMonotoneOn 0 f I :=
   fun A B _ _ _ _ _ ↦ (Subsingleton.elim (cfc f A) (cfc f B)).le
 
 /-- Every function is matrix monotone of every order on the empty set: a Hermitian matrix with
-empty spectrum is the `0 × 0` matrix. -/
+empty spectrum is the $`0 \times 0` matrix. -/
 @[simp]
 theorem isMatrixMonotoneOn_empty (n : ℕ) (f : ℝ → ℝ) : IsMatrixMonotoneOn n f ∅ :=
   fun A B hA _ hAI _ _ ↦
@@ -210,7 +219,7 @@ theorem isMatrixMonotoneOn_const (n : ℕ) (c : ℝ) (I : Set ℝ) :
 theorem isMatrixMonotoneOn_id (n : ℕ) (I : Set ℝ) : IsMatrixMonotoneOn n id I :=
   fun A B hA hB _ _ hAB ↦ by rwa [cfc_id ℝ A hA.isSelfAdjoint, cfc_id ℝ B hB.isSelfAdjoint]
 
-/-- Matrix monotonicity of order `1` is monotonicity on `I`. -/
+/-- Matrix monotonicity of order $`1` is monotonicity on {lean}`I`. -/
 @[simp]
 theorem isMatrixMonotoneOn_one_iff : IsMatrixMonotoneOn 1 f I ↔ MonotoneOn f I := by
   refine ⟨fun hf a ha b hb hab ↦ ?_, fun hf A B hA hB hAI hBI hAB ↦ ?_⟩
@@ -226,8 +235,8 @@ theorem isMatrixMonotoneOn_one_iff : IsMatrixMonotoneOn 1 f I ↔ MonotoneOn f I
 
 namespace IsMatrixMonotoneOn
 
-/-- Matrix monotonicity of order `n + 1` implies matrix monotonicity of order `n`, through the
-direct sum with a `1 × 1` scalar `c ∈ I`. -/
+/-- Matrix monotonicity of order $`n + 1` implies matrix monotonicity of order {lean}`n`, through
+the direct sum with a $`1 \times 1` scalar $`c \in I`. -/
 theorem of_succ (hf : IsMatrixMonotoneOn (n + 1) f I) : IsMatrixMonotoneOn n f I := by
   intro A B hA hB hAI hBI hAB
   rcases I.eq_empty_or_nonempty with rfl | ⟨c, hc⟩
@@ -240,17 +249,17 @@ theorem of_succ (hf : IsMatrixMonotoneOn (n + 1) f I) : IsMatrixMonotoneOn n f I
   rw [cfc_fromBlocks_zero₁₂_zero₂₁ hA hC, cfc_fromBlocks_zero₁₂_zero₂₁ hB hC] at h
   exact (fromBlocks_le_fromBlocks_iff.1 h).1
 
-/-- Matrix monotonicity of order `n` implies matrix monotonicity of every order `m ≤ n`. -/
+/-- Matrix monotonicity of order {lean}`n` implies matrix monotonicity of every order $`m \le n`. -/
 theorem of_le (hf : IsMatrixMonotoneOn n f I) (hmn : m ≤ n) : IsMatrixMonotoneOn m f I := by
   induction n, hmn using Nat.le_induction with
   | base => exact hf
   | succ n _ ih => exact ih hf.of_succ
 
-/-- A matrix monotone function of order `n` on `I` preserves the Loewner order between matrices
-with spectra in `I` over any index type with at most `n` elements.
+/-- A matrix monotone function of order {lean}`n` on {lean}`I` preserves the Loewner order between
+matrices with spectra in {lean}`I` over any index type with at most {lean}`n` elements.
 
-No Hermitian hypothesis is needed: if `A` is not Hermitian, then neither is `B`, and both sides
-are `0` by the junk value of `cfc`. -/
+No Hermitian hypothesis is needed: if {lean}`A` is not Hermitian, then neither is {lean}`B`, and
+both sides are $`0` by the junk value of {name}`cfc`. -/
 theorem cfc_le_cfc_of_card_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : IsMatrixMonotoneOn n f I) (hι : Fintype.card ι ≤ n) {A B : Matrix ι ι ℂ}
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) (hAB : A ≤ B) :
@@ -264,18 +273,18 @@ theorem cfc_le_cfc_of_card_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [cfc_apply_of_not_predicate A (mt isHermitian_iff_isSelfAdjoint.2 hA),
       cfc_apply_of_not_predicate B hB]
 
-/-- A matrix monotone function of order `n` preserves the Loewner order between `n × n` matrices
-with spectra in `I`. -/
+/-- A matrix monotone function of order {lean}`n` preserves the Loewner order between $`n \times n`
+matrices with spectra in {lean}`I`. -/
 theorem cfc_le_cfc (hf : IsMatrixMonotoneOn n f I) {A B : Matrix (Fin n) (Fin n) ℂ}
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) (hAB : A ≤ B) :
     cfc f A ≤ cfc f B :=
   hf.cfc_le_cfc_of_card_le (Fintype.card_fin n).le hAI hBI hAB
 
-/-- A matrix monotone function of positive order on `I` is monotone on `I`. -/
+/-- A matrix monotone function of positive order on {lean}`I` is monotone on {lean}`I`. -/
 theorem monotoneOn (hf : IsMatrixMonotoneOn n f I) (hn : n ≠ 0) : MonotoneOn f I :=
   isMatrixMonotoneOn_one_iff.1 (hf.of_le (Nat.one_le_iff_ne_zero.2 hn))
 
-/-- The sum of two matrix monotone functions of order `n` on `I` is matrix monotone. -/
+/-- The sum of two matrix monotone functions of order {lean}`n` on {lean}`I` is matrix monotone. -/
 theorem add (hf : IsMatrixMonotoneOn n f I) (hg : IsMatrixMonotoneOn n g I) :
     IsMatrixMonotoneOn n (f + g) I :=
   fun A B hA hB hAI hBI hAB ↦ by
@@ -286,7 +295,7 @@ theorem add (hf : IsMatrixMonotoneOn n f I) (hg : IsMatrixMonotoneOn n g I) :
         (B.finite_real_spectrum.continuousOn _)]
     exact add_le_add (hf hA hB hAI hBI hAB) (hg hA hB hAI hBI hAB)
 
-/-- A nonnegative multiple of a matrix monotone function of order `n` on `I` is matrix
+/-- A nonnegative multiple of a matrix monotone function of order {lean}`n` on {lean}`I` is matrix
 monotone. -/
 theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsMatrixMonotoneOn n f I) :
     IsMatrixMonotoneOn n (fun x ↦ c • f x) I :=
@@ -295,8 +304,11 @@ theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsMatrixMonotoneOn n f I) :
       cfc_smul c f B (B.finite_real_spectrum.continuousOn _)]
     exact smul_le_smul_of_nonneg_left (hf hA hB hAI hBI hAB) hc
 
-/-- **Composition.** If `g` is matrix monotone of order `n` on `I` and maps `I` into `J`, and `f`
-is matrix monotone of order `n` on `J`, then `f ∘ g` is matrix monotone of order `n` on `I`. -/
+/-- *Composition.* If {lean}`g` is matrix monotone of order {lean}`n` on {lean}`I` and maps
+{lean}`I` into {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, and {lean}`f` is
+matrix monotone of order {lean}`n` on
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, then $`f \circ g` is matrix
+monotone of order {lean}`n` on {lean}`I`. -/
 theorem comp (hf : IsMatrixMonotoneOn n f J) (hg : IsMatrixMonotoneOn n g I)
     (hgIJ : MapsTo g I J) : IsMatrixMonotoneOn n (f ∘ g) I :=
   fun A B hA hB hAI hBI hAB ↦ by
@@ -315,8 +327,9 @@ theorem comp (hf : IsMatrixMonotoneOn n f J) (hg : IsMatrixMonotoneOn n g I)
 
 end IsMatrixMonotoneOn
 
-/-- **Pointwise limits.** A pointwise limit on `I`, along a nontrivial filter, of matrix monotone
-functions of order `n` on `I` is matrix monotone of order `n` on `I`. -/
+/-- *Pointwise limits.* A pointwise limit on {lean}`I`, along a nontrivial filter, of matrix
+monotone functions of order {lean}`n` on {lean}`I` is matrix monotone of order {lean}`n` on
+{lean}`I`. -/
 theorem isMatrixMonotoneOn_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι → ℝ → ℝ}
     (hF : ∀ k, IsMatrixMonotoneOn n (F k) I)
     (hlim : ∀ x ∈ I, Tendsto (fun k ↦ F k x) l (𝓝 (f x))) : IsMatrixMonotoneOn n f I :=
@@ -336,37 +349,40 @@ theorem isMatrixMonotoneOn (hf : IsOperatorMonotoneOn f I) (n : ℕ) :
     IsMatrixMonotoneOn n f I :=
   hf n
 
-/-- An operator monotone function on `I` preserves the Loewner order between matrices with
-spectra in `I`, over any finite index type. -/
+/-- An operator monotone function on {lean}`I` preserves the Loewner order between matrices with
+spectra in {lean}`I`, over any finite index type. -/
 theorem cfc_le_cfc {ι : Type*} [Fintype ι] [DecidableEq ι] (hf : IsOperatorMonotoneOn f I)
     {A B : Matrix ι ι ℂ} (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) (hAB : A ≤ B) :
     cfc f A ≤ cfc f B :=
   (hf _).cfc_le_cfc_of_card_le le_rfl hAI hBI hAB
 
-/-- Operator monotonicity on `I` implies operator monotonicity on every subset of `I`. -/
+/-- Operator monotonicity on {lean}`I` implies operator monotonicity on every subset of {lean}`I`.
+-/
 theorem mono (hf : IsOperatorMonotoneOn f I) (hJI : J ⊆ I) : IsOperatorMonotoneOn f J :=
   fun n ↦ (hf n).mono hJI
 
-/-- Operator monotonicity on `I` depends only on the values of the function on `I`. -/
+/-- Operator monotonicity on {lean}`I` depends only on the values of the function on {lean}`I`. -/
 theorem congr (hf : IsOperatorMonotoneOn f I) (hfg : EqOn f g I) : IsOperatorMonotoneOn g I :=
   fun n ↦ (hf n).congr hfg
 
-/-- An operator monotone function on `I` is monotone on `I`. -/
+/-- An operator monotone function on {lean}`I` is monotone on {lean}`I`. -/
 theorem monotoneOn (hf : IsOperatorMonotoneOn f I) : MonotoneOn f I :=
   isMatrixMonotoneOn_one_iff.1 (hf 1)
 
-/-- The sum of two operator monotone functions on `I` is operator monotone. -/
+/-- The sum of two operator monotone functions on {lean}`I` is operator monotone. -/
 theorem add (hf : IsOperatorMonotoneOn f I) (hg : IsOperatorMonotoneOn g I) :
     IsOperatorMonotoneOn (f + g) I :=
   fun n ↦ (hf n).add (hg n)
 
-/-- A nonnegative multiple of an operator monotone function on `I` is operator monotone. -/
+/-- A nonnegative multiple of an operator monotone function on {lean}`I` is operator monotone. -/
 theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsOperatorMonotoneOn f I) :
     IsOperatorMonotoneOn (fun x ↦ c • f x) I :=
   fun n ↦ (hf n).smul hc
 
-/-- **Composition.** If `g` is operator monotone on `I` and maps `I` into `J`, and `f` is operator
-monotone on `J`, then `f ∘ g` is operator monotone on `I`. -/
+/-- *Composition.* If {lean}`g` is operator monotone on {lean}`I` and maps {lean}`I` into
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, and {lean}`f` is operator
+monotone on {name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J`, then $`f \circ g`
+is operator monotone on {lean}`I`. -/
 theorem comp (hf : IsOperatorMonotoneOn f J) (hg : IsOperatorMonotoneOn g I)
     (hgIJ : MapsTo g I J) : IsOperatorMonotoneOn (f ∘ g) I :=
   fun n ↦ (hf n).comp (hg n) hgIJ
@@ -388,8 +404,9 @@ theorem isOperatorMonotoneOn_id (I : Set ℝ) : IsOperatorMonotoneOn id I :=
 theorem isOperatorMonotoneOn_empty (f : ℝ → ℝ) : IsOperatorMonotoneOn f ∅ :=
   fun n ↦ isMatrixMonotoneOn_empty n f
 
-/-- **Pointwise limits.** A pointwise limit on `I`, along a nontrivial filter (for instance a
-sequence along `atTop`), of operator monotone functions on `I` is operator monotone on `I`. -/
+/-- *Pointwise limits.* A pointwise limit on {lean}`I`, along a nontrivial filter (for instance a
+sequence along {name}`atTop`), of operator monotone functions on {lean}`I` is operator monotone on
+{lean}`I`. -/
 theorem isOperatorMonotoneOn_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {F : ι → ℝ → ℝ}
     {f : ℝ → ℝ} {I : Set ℝ} (hF : ∀ k, IsOperatorMonotoneOn (F k) I)
     (hlim : ∀ x ∈ I, Tendsto (fun k ↦ F k x) l (𝓝 (f x))) :
@@ -400,8 +417,8 @@ theorem isOperatorMonotoneOn_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {
 
 namespace IsMatrixConvexOn
 
-/-- The defining inequality of matrix convexity of order `n`, over any index type with `n`
-elements. -/
+/-- The defining inequality of matrix convexity of order {lean}`n`, over any index type with
+{lean}`n` elements. -/
 private theorem cfc_one_sub_smul_add_smul_le_of_card_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : IsMatrixConvexOn n f I) (hι : Fintype.card ι = n) {A B : Matrix ι ι ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I)
@@ -419,19 +436,19 @@ private theorem cfc_one_sub_smul_add_smul_le_of_card_eq {ι : Type*} [Fintype ι
     ((AlgEquiv.spectrum_eq (reindexAlgEquiv ℝ ℂ e) A).trans_subset hAI)
     ((AlgEquiv.spectrum_eq (reindexAlgEquiv ℝ ℂ e) B).trans_subset hBI) ht
 
-/-- Matrix convexity on `I` implies matrix convexity on every subset of `I`. -/
+/-- Matrix convexity on {lean}`I` implies matrix convexity on every subset of {lean}`I`. -/
 theorem mono (hf : IsMatrixConvexOn n f I) (hJI : J ⊆ I) : IsMatrixConvexOn n f J :=
   fun _ _ hA hB hAJ hBJ _ ht ↦ hf hA hB (hAJ.trans hJI) (hBJ.trans hJI) ht
 
 end IsMatrixConvexOn
 
-/-- Every function is matrix convex of order `0`, since there is a single `0 × 0` matrix. -/
+/-- Every function is matrix convex of order $`0`, since there is a single $`0 \times 0` matrix. -/
 @[simp]
 theorem isMatrixConvexOn_zero (f : ℝ → ℝ) (I : Set ℝ) : IsMatrixConvexOn 0 f I :=
   fun _ _ _ _ _ _ _ _ ↦ (Subsingleton.elim _ _).le
 
 /-- Every function is matrix convex of every order on the empty set: a Hermitian matrix with
-empty spectrum is the `0 × 0` matrix. -/
+empty spectrum is the $`0 \times 0` matrix. -/
 @[simp]
 theorem isMatrixConvexOn_empty (n : ℕ) (f : ℝ → ℝ) : IsMatrixConvexOn n f ∅ :=
   fun _ _ hA _ hAI _ _ _ ↦
@@ -454,7 +471,7 @@ theorem isMatrixConvexOn_id (n : ℕ) (I : Set ℝ) : IsMatrixConvexOn n id I :=
     rw [cfc_id ℝ _ ((hA.smul (.all (1 - t))).add (hB.smul (.all t))).isSelfAdjoint,
       cfc_id ℝ A hA.isSelfAdjoint, cfc_id ℝ B hB.isSelfAdjoint]
 
-/-- On a convex set, matrix convexity of order `1` is convexity. -/
+/-- On a convex set, matrix convexity of order $`1` is convexity. -/
 @[simp]
 theorem isMatrixConvexOn_one_iff (hI : Convex ℝ I) : IsMatrixConvexOn 1 f I ↔ ConvexOn ℝ I f := by
   -- Real convex combinations of real scalars in the `1 × 1` matrices.
@@ -476,8 +493,8 @@ theorem isMatrixConvexOn_one_iff (hI : Convex ℝ I) : IsMatrixConvexOn 1 f I �
 
 namespace IsMatrixConvexOn
 
-/-- Matrix convexity of order `n + 1` implies matrix convexity of order `n`, through the direct
-sum with a `1 × 1` scalar `c ∈ I`. -/
+/-- Matrix convexity of order $`n + 1` implies matrix convexity of order {lean}`n`, through the
+direct sum with a $`1 \times 1` scalar $`c \in I`. -/
 theorem of_succ (hf : IsMatrixConvexOn (n + 1) f I) : IsMatrixConvexOn n f I := by
   intro A B hA hB hAI hBI t ht
   rcases I.eq_empty_or_nonempty with rfl | ⟨c, hc⟩
@@ -497,14 +514,14 @@ theorem of_succ (hf : IsMatrixConvexOn (n + 1) f I) : IsMatrixConvexOn n f I := 
     cfc_fromBlocks_zero₁₂_zero₂₁ hA hC, cfc_fromBlocks_zero₁₂_zero₂₁ hB hC, hcomb] at h
   exact (fromBlocks_le_fromBlocks_iff.1 h).1
 
-/-- Matrix convexity of order `n` implies matrix convexity of every order `m ≤ n`. -/
+/-- Matrix convexity of order {lean}`n` implies matrix convexity of every order $`m \le n`. -/
 theorem of_le (hf : IsMatrixConvexOn n f I) (hmn : m ≤ n) : IsMatrixConvexOn m f I := by
   induction n, hmn using Nat.le_induction with
   | base => exact hf
   | succ n _ ih => exact ih hf.of_succ
 
-/-- A matrix convex function of order `n` on `I` satisfies the convexity inequality for Hermitian
-matrices with spectra in `I` over any index type with at most `n` elements. -/
+/-- A matrix convex function of order {lean}`n` on {lean}`I` satisfies the convexity inequality for
+Hermitian matrices with spectra in {lean}`I` over any index type with at most {lean}`n` elements. -/
 theorem cfc_one_sub_smul_add_smul_le_of_card_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : IsMatrixConvexOn n f I) (hι : Fintype.card ι ≤ n) {A B : Matrix ι ι ℂ}
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I)
@@ -512,21 +529,21 @@ theorem cfc_one_sub_smul_add_smul_le_of_card_le {ι : Type*} [Fintype ι] [Decid
     cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B :=
   (hf.of_le hι).cfc_one_sub_smul_add_smul_le_of_card_eq rfl hA hB hAI hBI ht
 
-/-- A matrix convex function of order `n` on `I` satisfies the convexity inequality
-`cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B` for Hermitian `n × n` matrices
-with spectra in `I` and `t ∈ [0, 1]`. -/
+/-- A matrix convex function of order {lean}`n` on {lean}`I` satisfies the convexity inequality
+{lean}`cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B` for Hermitian $`n \times n`
+matrices with spectra in {lean}`I` and $`t \in [0, 1]`. -/
 theorem cfc_one_sub_smul_add_smul_le (hf : IsMatrixConvexOn n f I)
     {A B : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B :=
   hf.cfc_one_sub_smul_add_smul_le_of_card_le (Fintype.card_fin n).le hA hB hAI hBI ht
 
-/-- A matrix convex function of positive order on a convex set `I` is convex on `I`. -/
+/-- A matrix convex function of positive order on a convex set {lean}`I` is convex on {lean}`I`. -/
 theorem convexOn (hf : IsMatrixConvexOn n f I) (hn : n ≠ 0) (hI : Convex ℝ I) :
     ConvexOn ℝ I f :=
   (isMatrixConvexOn_one_iff hI).1 (hf.of_le (Nat.one_le_iff_ne_zero.2 hn))
 
-/-- The sum of two matrix convex functions of order `n` on `I` is matrix convex. -/
+/-- The sum of two matrix convex functions of order {lean}`n` on {lean}`I` is matrix convex. -/
 theorem add (hf : IsMatrixConvexOn n f I) (hg : IsMatrixConvexOn n g I) :
     IsMatrixConvexOn n (f + g) I :=
   fun A B hA hB hAI hBI t ht ↦ by
@@ -539,7 +556,8 @@ theorem add (hf : IsMatrixConvexOn n f I) (hg : IsMatrixConvexOn n g I) :
           add_le_add (hf hA hB hAI hBI ht) (hg hA hB hAI hBI ht)
       _ = (1 - t) • (cfc f A + cfc g A) + t • (cfc f B + cfc g B) := by module
 
-/-- A nonnegative multiple of a matrix convex function of order `n` on `I` is matrix convex. -/
+/-- A nonnegative multiple of a matrix convex function of order {lean}`n` on {lean}`I` is matrix
+convex. -/
 theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsMatrixConvexOn n f I) :
     IsMatrixConvexOn n (fun x ↦ c • f x) I :=
   fun A B hA hB hAI hBI t ht ↦ by
@@ -561,29 +579,29 @@ namespace IsOperatorConvexOn
 theorem isMatrixConvexOn (hf : IsOperatorConvexOn f I) (n : ℕ) : IsMatrixConvexOn n f I :=
   hf n
 
-/-- An operator convex function on `I` satisfies the convexity inequality
-`cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B` for Hermitian matrices with
-spectra in `I` and `t ∈ [0, 1]`, over any finite index type. -/
+/-- An operator convex function on {lean}`I` satisfies the convexity inequality
+{lean}`cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B` for Hermitian matrices with
+spectra in {lean}`I` and $`t \in [0, 1]`, over any finite index type. -/
 theorem cfc_one_sub_smul_add_smul_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : IsOperatorConvexOn f I) {A B : Matrix ι ι ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     cfc f ((1 - t) • A + t • B) ≤ (1 - t) • cfc f A + t • cfc f B :=
   (hf _).cfc_one_sub_smul_add_smul_le_of_card_le le_rfl hA hB hAI hBI ht
 
-/-- Operator convexity on `I` implies operator convexity on every subset of `I`. -/
+/-- Operator convexity on {lean}`I` implies operator convexity on every subset of {lean}`I`. -/
 theorem mono (hf : IsOperatorConvexOn f I) (hJI : J ⊆ I) : IsOperatorConvexOn f J :=
   fun n ↦ (hf n).mono hJI
 
-/-- An operator convex function on a convex set `I` is convex on `I`. -/
+/-- An operator convex function on a convex set {lean}`I` is convex on {lean}`I`. -/
 theorem convexOn (hf : IsOperatorConvexOn f I) (hI : Convex ℝ I) : ConvexOn ℝ I f :=
   (isMatrixConvexOn_one_iff hI).1 (hf 1)
 
-/-- The sum of two operator convex functions on `I` is operator convex. -/
+/-- The sum of two operator convex functions on {lean}`I` is operator convex. -/
 theorem add (hf : IsOperatorConvexOn f I) (hg : IsOperatorConvexOn g I) :
     IsOperatorConvexOn (f + g) I :=
   fun n ↦ (hf n).add (hg n)
 
-/-- A nonnegative multiple of an operator convex function on `I` is operator convex. -/
+/-- A nonnegative multiple of an operator convex function on {lean}`I` is operator convex. -/
 theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsOperatorConvexOn f I) :
     IsOperatorConvexOn (fun x ↦ c • f x) I :=
   fun n ↦ (hf n).smul hc
@@ -612,19 +630,21 @@ theorem isOperatorConcaveOn_empty (f : ℝ → ℝ) : IsOperatorConcaveOn f ∅ 
 
 /-! ### Operator concave functions -/
 
-/-- `-f` is operator convex on `I` exactly when `f` is operator concave on `I`. -/
+/-- $`-f` is operator convex on {lean}`I` exactly when {lean}`f` is operator concave on {lean}`I`.
+-/
 @[simp]
 theorem isOperatorConvexOn_neg_iff :
     IsOperatorConvexOn (fun x ↦ -f x) I ↔ IsOperatorConcaveOn f I :=
   Iff.rfl
 
-/-- `-f` is operator concave on `I` exactly when `f` is operator convex on `I`. -/
+/-- $`-f` is operator concave on {lean}`I` exactly when {lean}`f` is operator convex on {lean}`I`.
+-/
 @[simp]
 theorem isOperatorConcaveOn_neg_iff :
     IsOperatorConcaveOn (fun x ↦ -f x) I ↔ IsOperatorConvexOn f I := by
   simp only [isOperatorConcaveOn_iff, neg_neg]
 
-/-- The convexity inequality for `-f` is the reversed convexity inequality for `f`. -/
+/-- The convexity inequality for $`-f` is the reversed convexity inequality for {lean}`f`. -/
 private theorem cfc_neg_one_sub_smul_add_smul_le_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     {A B : Matrix ι ι ℂ} {t : ℝ} :
     cfc (fun x ↦ -f x) ((1 - t) • A + t • B) ≤
@@ -634,9 +654,9 @@ private theorem cfc_neg_one_sub_smul_add_smul_le_iff {ι : Type*} [Fintype ι] [
 
 namespace IsOperatorConcaveOn
 
-/-- An operator concave function on `I` satisfies the concavity inequality
-`(1 - t) • cfc f A + t • cfc f B ≤ cfc f ((1 - t) • A + t • B)` for Hermitian matrices with
-spectra in `I` and `t ∈ [0, 1]`, over any finite index type. -/
+/-- An operator concave function on {lean}`I` satisfies the concavity inequality
+{lean}`(1 - t) • cfc f A + t • cfc f B ≤ cfc f ((1 - t) • A + t • B)` for Hermitian matrices with
+spectra in {lean}`I` and $`t \in [0, 1]`, over any finite index type. -/
 theorem le_cfc_one_sub_smul_add_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hf : IsOperatorConcaveOn f I) {A B : Matrix ι ι ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
@@ -644,15 +664,15 @@ theorem le_cfc_one_sub_smul_add_smul {ι : Type*} [Fintype ι] [DecidableEq ι]
   cfc_neg_one_sub_smul_add_smul_le_iff.1 <|
     (isOperatorConcaveOn_iff.1 hf).cfc_one_sub_smul_add_smul_le hA hB hAI hBI ht
 
-/-- Operator concavity on `I` implies operator concavity on every subset of `I`. -/
+/-- Operator concavity on {lean}`I` implies operator concavity on every subset of {lean}`I`. -/
 theorem mono (hf : IsOperatorConcaveOn f I) (hJI : J ⊆ I) : IsOperatorConcaveOn f J :=
   isOperatorConcaveOn_iff.2 ((isOperatorConcaveOn_iff.1 hf).mono hJI)
 
-/-- An operator concave function on a convex set `I` is concave on `I`. -/
+/-- An operator concave function on a convex set {lean}`I` is concave on {lean}`I`. -/
 theorem concaveOn (hf : IsOperatorConcaveOn f I) (hI : Convex ℝ I) : ConcaveOn ℝ I f :=
   neg_convexOn_iff.1 ((isOperatorConcaveOn_iff.1 hf).convexOn hI)
 
-/-- The sum of two operator concave functions on `I` is operator concave. -/
+/-- The sum of two operator concave functions on {lean}`I` is operator concave. -/
 theorem add (hf : IsOperatorConcaveOn f I) (hg : IsOperatorConcaveOn g I) :
     IsOperatorConcaveOn (f + g) I := by
   have h : (fun x ↦ -(f + g) x) = (fun x ↦ -f x) + fun x ↦ -g x := by
@@ -661,7 +681,7 @@ theorem add (hf : IsOperatorConcaveOn f I) (hg : IsOperatorConcaveOn g I) :
   rw [isOperatorConcaveOn_iff, h]
   exact (isOperatorConcaveOn_iff.1 hf).add (isOperatorConcaveOn_iff.1 hg)
 
-/-- A nonnegative multiple of an operator concave function on `I` is operator concave. -/
+/-- A nonnegative multiple of an operator concave function on {lean}`I` is operator concave. -/
 theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsOperatorConcaveOn f I) :
     IsOperatorConcaveOn (fun x ↦ c • f x) I := by
   have h : (fun x ↦ -(c • f x)) = fun x ↦ c • -f x := by
@@ -673,8 +693,8 @@ theorem smul {c : ℝ} (hc : 0 ≤ c) (hf : IsOperatorConcaveOn f I) :
 end IsOperatorConcaveOn
 
 /-- Operator concavity is the reversed convexity inequality
-`(1 - t) • cfc f A + t • cfc f B ≤ cfc f ((1 - t) • A + t • B)` for Hermitian `n × n` matrices
-with spectra in `I`, `t ∈ [0, 1]` and every `n`. -/
+$`(1 - t) \cdot \operatorname{cfc}(f, A) + t \cdot \operatorname{cfc}(f, B) \le \operatorname{cfc}(f, (1 - t) \cdot A + t \cdot B)`
+for Hermitian $`n \times n` matrices with spectra in {lean}`I`, $`t \in [0, 1]` and every $`n`. -/
 theorem isOperatorConcaveOn_iff_forall_le_cfc :
     IsOperatorConcaveOn f I ↔ ∀ n ⦃A B : Matrix (Fin n) (Fin n) ℂ⦄, A.IsHermitian →
       B.IsHermitian → spectrum ℝ A ⊆ I → spectrum ℝ B ⊆ I → ∀ ⦃t : ℝ⦄, t ∈ Icc (0 : ℝ) 1 →
@@ -696,10 +716,11 @@ theorem isOperatorConcaveOn_id (I : Set ℝ) : IsOperatorConcaveOn id I :=
     rw [cfc_id ℝ _ ((hA.smul (.all (1 - t))).add (hB.smul (.all t))).isSelfAdjoint,
       cfc_id ℝ A hA.isSelfAdjoint, cfc_id ℝ B hB.isSelfAdjoint]
 
-/-- The function `x ↦ x ^ 2` is operator convex on `ℝ`, but is not matrix monotone
-of order two on `[0, ∞)`. The convexity gap is a nonnegative multiple of `(A - B) ^ 2`;
-for monotonicity, the matrices `A = !![1, 1; 1, 1]` and `B = !![2, 1; 1, 1]` satisfy `A ≤ B`
-but `B ^ 2 - A ^ 2` has determinant `-1`. See Bhatia, *Matrix Analysis*, Examples V.1.2 and V.1.3.
+/-- The function $`x \mapsto x^2` is operator convex on $`\mathbb{R}`, but is not matrix monotone of
+order two on $`[0, \infty)`. The convexity gap is a nonnegative multiple of $`(A - B)^2`; for
+monotonicity, the matrices {forward_lean}`A = !![1, 1; 1, 1]` and {forward_lean}`B = !![2, 1; 1, 1]`
+satisfy $`A \le B` but $`B^2 - A^2` has determinant $`-1`. See Bhatia, _Matrix Analysis_, Examples
+V.1.2 and V.1.3.
 -/
 theorem isOperatorConvexOn_sq_and_not_isMatrixMonotoneOn :
     IsOperatorConvexOn (fun x : ℝ ↦ x ^ 2) univ ∧

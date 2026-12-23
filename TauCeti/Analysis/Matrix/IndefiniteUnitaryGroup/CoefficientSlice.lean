@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 
+set_option doc.verso true
+
 /-!
 # Integrating decaying coefficients on translated unitary subgroups
 
@@ -20,10 +22,11 @@ the remaining decay. This bounds each real slice in a Poincaré period before su
 arithmetic cosets.
 
 The slice estimate is the analytic step of
-`New.Exchange.integrable_translatedCoeff_and_integral_norm_le` in
-[lsernau/grh-lean, `New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean`][slices].
+[New.Exchange.integrable\_translatedCoeff\_and\_integral\_norm\_le][slices-238] in
+[lsernau/grh-lean, New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean][slices].
 
 [slices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean
+[slices-238]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/DeepLevelPoincarePeriod.lean#L238
 -/
 
 public section
@@ -35,12 +38,13 @@ namespace Matrix.unitaryGroupOf
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Let `c` be an a.e. strongly measurable coefficient on a product of left translates
-`rᵢ ↦ gᵢ jᵢ(rᵢ)`. Assume the translated operator norms are a.e. measurable and their product is
-at least `t > 0` a.e., and that the left-invariant measures give finite mass to the pulled-back
-unit balls. If `‖c‖` is bounded a.e. by `K` times the product of norms to the power `-(A + B)`,
-with `A > 2 * finrank ℝ (Matrix n n 𝕜)` and `B ≥ 0`, then `c` is integrable and the integral of
-`‖c‖` is at most `K * t ^ (-B)` times the product of the local norm-ball bounds. -/
+/-- Let {lean}`c` be an a.e. strongly measurable coefficient on a product of left translates
+$`r_i \mapsto g_i j_i(r_i)`. Assume the translated operator norms are a.e. measurable and their
+product is at least $`t > 0` a.e., and that the left-invariant measures give finite mass to the
+pulled-back unit balls. If $`\|c\|` is bounded a.e. by {lean}`K` times the product of norms to the
+power $`-(A + B)`, with {lean}`A > 2 * finrank ℝ (Matrix n n 𝕜)` and $`B \ge 0`, then {lean}`c` is
+integrable and the integral of $`\|c\|` is at most $`K \cdot t^{-B}` times the product of the local
+norm-ball bounds. -/
 theorem integrable_and_integral_norm_le_of_norm_mul_rpow_decay
     {ι : Type*} [Fintype ι] {J : ι → Matrix n n 𝕜}
     {G : ι → Type*} [∀ i, Group (G i)] [∀ i, MeasurableSpace (G i)] [∀ i, MeasurableMul (G i)]

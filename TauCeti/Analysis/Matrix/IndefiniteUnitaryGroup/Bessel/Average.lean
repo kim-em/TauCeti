@@ -30,17 +30,18 @@ and these two properties determine the representation.
 For a kernel $`c : G \to \mathbb{C}`, a vector $`v \in E`, a base point $`x \in G` and a
 right-invariant measure $`\nu` on $`S`, the Bessel average ({name}`TauCeti.besselAverage`)
 
-`W(y) = ∫ c(x⁻¹ s y) • π(s)⁻¹ v dν(s)`
+$`W(y) = \int c(x^{-1} s y) \cdot \pi(s)^{-1} v \, d\nu(s)`
 
-is a Bessel function of type $`\pi` as soon as the integrals `∫ ‖c(x⁻¹ s y)‖ dν(s)` are bounded
-uniformly in $`y` ({forward}`TauCeti.isBesselFunction_besselAverage`). Convergence of these
-integrals is not proved here.
+is a Bessel function of type $`\pi` as soon as the integrals $`\int \|c(x^{-1} s y)\| \, d\nu(s)`
+are bounded uniformly in $`y` ({forward}`TauCeti.isBesselFunction_besselAverage`). Convergence of
+these integrals is not proved here.
 
 ## References
 
-* Adapted from `New.DiscreteSeries.besselIntegrand` and `New.DiscreteSeries.besselAverage` in
-  [grh/src/New/Spanning/Bessel/Average.lean][Average] and
-  `New.DiscreteSeries.isBesselFunction_besselAverage` in
+* Adapted from the source's definition of the Bessel integrand (New.DiscreteSeries.besselIntegrand)
+  and the source's definition of the Bessel average (New.DiscreteSeries.besselAverage) in
+  [grh/src/New/Spanning/Bessel/Average.lean][Average] and the source's
+  [theorem that the Bessel average is a Bessel function][LargeFunction-589] in
   [grh/src/New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of [lsernau/grh-lean][short-proof]
   (revision [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC). There the kernel
   is a discrete series coefficient with a large gap, whose decay gives the uniform bound, $`N = 1`,
@@ -50,6 +51,7 @@ integrals is not proved here.
 
 [Average]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Average.lean
 [LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+[LargeFunction-589]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean#L589
 [grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
@@ -117,12 +119,13 @@ theorem continuous_besselSRepresentation
 
 variable [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))]
 
-/-- *The Bessel average of a kernel is a Bessel function.* If `∫ ‖c(x⁻¹ s y)‖ dν(s)` is bounded
-uniformly in $`y`, for a right-invariant measure {lean}`ν` on the Bessel subgroup, then the average
-`y ↦ ∫ c(x⁻¹ s y) • π(s)⁻¹ v dν(s)` is a Bessel function of type {lean}`π`. Integrability is not
-assumed: an integral that does not converge is $`0` by convention. The hypothesis {lean}`hv` follows
-from {name}`continuous_besselSRepresentation` when {lean}`π` is strongly continuous at {lean}`v`,
-the σ-algebra on the group is Borel and {lean}`E` is separable. -/
+/-- *The Bessel average of a kernel is a Bessel function.* If $`\int \|c(x^{-1} s y)\| \, d\nu(s)`
+is bounded uniformly in $`y`, for a right-invariant measure {lean}`ν` on the Bessel subgroup, then
+the average $`y \mapsto \int c(x^{-1} s y) \cdot \pi(s)^{-1} v \, d\nu(s)` is a Bessel function of
+type {lean}`π`. Integrability is not assumed: an integral that does not converge is $`0` by
+convention. The hypothesis {lean}`hv` follows from {name}`continuous_besselSRepresentation` when
+{lean}`π` is strongly continuous at {lean}`v`, the σ-algebra on the group is Borel and {lean}`E` is
+separable. -/
 theorem isBesselFunction_besselAverage
     [MeasurableMul₂ (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)))]
     {π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)}

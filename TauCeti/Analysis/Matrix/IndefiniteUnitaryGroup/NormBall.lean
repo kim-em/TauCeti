@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Integral.Lebesgue.SublevelGrowth
 import TauCeti.Analysis.Matrix.L2OpNorm
 import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+
 /-!
 # Norm balls in groups of matrices: polynomial volume growth and integrable inverse powers
 
@@ -103,7 +105,7 @@ The one-place majorants in `Matrix.unitaryGroupOf.integral_div_norm_pow_le` and
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press (2018), §4.2 (the
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press (2018), §4.2 (the
   volumetric bound on nets).
 -/
 
@@ -120,11 +122,12 @@ section Covering
 
 variable {S : Type*} [Group S] [MeasurableSpace S] [MeasurableMul S]
 
-/-- **Polynomial covering bound in `unitaryGroupOf J`.** Let `J` be a unitary matrix, `ν` a
-left-invariant measure on a group `S`, `j : S →* unitaryGroupOf J` and `y ∈ unitaryGroupOf J`.
-For `ε > 0`, the set where `‖y * j s‖ ≤ R` in the operator norm has measure at most
-`(1 + 2 R² / ε) ^ d` times the measure of the ball where `‖j s - 1‖ ≤ ε`, where `d` is the real
-dimension of the matrices. -/
+/-- *Polynomial covering bound in {lean}`unitaryGroupOf J`.* Let {name}`J` be a unitary matrix,
+{lean}`ν` a left-invariant measure on a group {lean}`S`, {lean}`j : S →* unitaryGroupOf J` and
+$`y \in \operatorname{unitaryGroupOf}(J)`. For $`\varepsilon > 0`, the set where
+$`\|y \cdot j(s)\| \le R` in the operator norm has measure at most $`(1 + 2 R^2 / \varepsilon)^d`
+times the measure of the ball where $`\|j s - 1\| \le \varepsilon`, where $`d` is the real dimension
+of the matrices. -/
 theorem measure_setOf_norm_mul_le_le (ν : Measure S) [ν.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) (y : unitaryGroupOf J)
     {ε R : ℝ} (hε : 0 < ε) :
@@ -138,7 +141,7 @@ theorem measure_setOf_norm_mul_le_le (ν : Measure S) [ν.IsMulLeftInvariant]
     measure_setOf_norm_le_and_norm_inv_le_le ν
       ((unitaryGroupOf J).subtype.comp j) (y : GL n 𝕜) (R := R) (R' := R) hε
 
-/-- The polynomial covering bound for the right translates `j s * y` under a right-invariant
+/-- The polynomial covering bound for the right translates $`j(s) \cdot y` under a right-invariant
 measure. -/
 theorem measure_setOf_norm_mul_le_le_of_isMulRightInvariant (ν : Measure S) [ν.IsMulRightInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) (y : unitaryGroupOf J)
@@ -183,12 +186,12 @@ private theorem lintegral_norm_rpow_neg_le_of_cover
     exact mul_le_mul_left (normBallFactor_le_rpow _ hR) C
   · rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity), mul_comm (A / _), mul_div_assoc]
 
-/-- For a unitary Gram matrix `J`, a right-invariant measure `ν` on a group `S`,
-`j : S →* unitaryGroupOf J` and `y : unitaryGroupOf J`, for `A > 2 d`,
+/-- For a unitary Gram matrix {name}`J`, a right-invariant measure {lean}`ν` on a group {lean}`S`,
+{lean}`j : S →* unitaryGroupOf J` and {lean}`y : unitaryGroupOf J`, for $`A > 2 d`,
 
-`∫⁻ ‖j s * y‖ ^ (-A) ∂ν ≤ 3 ^ d A / (A - 2 d) * ν {s | ‖j s - 1‖ ≤ 1}`,
+$`\int^{-} \|j(s) \cdot y\|^{-A} \, d\nu \le 3^d A / (A - 2 d) \cdot \nu(\{s \mid \|j(s) - 1\| \le 1\})`,
 
-where `d` is the real matrix dimension. The bound is uniform in `y`. -/
+where $`d` is the real matrix dimension. The bound is uniform in {lean}`y`. -/
 theorem lintegral_norm_mul_rpow_neg_le_of_isMulRightInvariant
     (ν : Measure S) [ν.IsMulRightInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) (y : unitaryGroupOf J)
@@ -199,13 +202,14 @@ theorem lintegral_norm_mul_rpow_neg_le_of_isMulRightInvariant
   exact lintegral_norm_rpow_neg_le_of_cover ν hJ (fun s ↦ j s * y)
     (fun _ _ ↦ measure_setOf_norm_mul_le_le_of_isMulRightInvariant ν hJ j y one_pos) hA
 
-/-- **Inverse powers of the norm on `unitaryGroupOf J`.** Let `J` be a unitary matrix, `ν` a
-left-invariant measure on a group `S`, `j : S →* unitaryGroupOf J` and `y : unitaryGroupOf J`.
-For a real `A > 2 d`, where `d` is the real dimension of the matrices,
+/-- *Inverse powers of the norm on {lean}`unitaryGroupOf J`.* Let {name}`J` be a unitary matrix,
+{lean}`ν` a left-invariant measure on a group {lean}`S`, {lean}`j : S →* unitaryGroupOf J` and
+{lean}`y : unitaryGroupOf J`. For a real $`A > 2 d`, where $`d` is the real dimension of the
+matrices,
 
-`∫⁻ ‖y * j s‖ ^ (-A) ∂ν ≤ 3 ^ d A / (A - 2 d) * ν {s | ‖j s - 1‖ ≤ 1}`
+$`\int^{-} \|y \cdot j(s)\|^{-A} \, d\nu \le 3^d A / (A - 2 d) \cdot \nu(\{s \mid \|j(s) - 1\| \le 1\})`
 
-in the operator norm. The bound does not depend on `y`. -/
+in the operator norm. The bound does not depend on {lean}`y`. -/
 theorem lintegral_norm_mul_rpow_neg_le (ν : Measure S) [ν.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) (y : unitaryGroupOf J)
     {A : ℝ} (hA : 2 * finrank ℝ (Matrix n n 𝕜) < A) :
@@ -215,10 +219,10 @@ theorem lintegral_norm_mul_rpow_neg_le (ν : Measure S) [ν.IsMulLeftInvariant]
   exact lintegral_norm_rpow_neg_le_of_cover ν hJ (fun s ↦ y * j s)
     (fun _ _ ↦ measure_setOf_norm_mul_le_le ν hJ j y one_pos) hA
 
-/-- For `A > 2 * finrank ℝ (Matrix n n 𝕜)`, the inverse power of the translated matrix operator
-norm is integrable if that norm is a.e. measurable and the left-invariant measure `ν` has finite
-mass on the pulled-back radius-one ball about the identity. Its integral is bounded by the mass
-of that ball times the covering constant, uniformly in the translate. -/
+/-- For {lean}`A > 2 * finrank ℝ (Matrix n n 𝕜)`, the inverse power of the translated matrix
+operator norm is integrable if that norm is a.e. measurable and the left-invariant measure {lean}`ν`
+has finite mass on the pulled-back radius-one ball about the identity. Its integral is bounded by
+the mass of that ball times the covering constant, uniformly in the translate. -/
 theorem integrable_and_integral_norm_mul_rpow_neg_le (ν : Measure S) [ν.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) (g : unitaryGroupOf J)
     (hj : AEMeasurable (fun r ↦ ‖((g * j r : unitaryGroupOf J) : GL n 𝕜).val‖) ν)
@@ -242,10 +246,10 @@ theorem integrable_and_integral_norm_mul_rpow_neg_le (ν : Measure S) [ν.IsMulL
     ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hν) hle
 
 /-- A kernel whose norm is a.e. measurable and bounded almost everywhere by
-`C * ‖y * j s‖ ^ (-a)` has an integrable absolute moment with weight `‖y * j s‖ ^ k` provided
-`a - k` exceeds twice the real dimension of the matrices. The moment bound is uniform in the
-translating matrix `y`. Instead of continuity of `j`, only a.e. measurability of the translated
-norm is required, together with finite mass of the unit ball about `1`. -/
+$`C \cdot \|y \cdot j(s)\|^{-a}` has an integrable absolute moment with weight $`\|y \cdot j(s)\|^k`
+provided $`a - k` exceeds twice the real dimension of the matrices. The moment bound is uniform in
+the translating matrix {lean}`y`. Instead of continuity of {lean}`j`, only a.e. measurability of the
+translated norm is required, together with finite mass of the unit ball about $`1`. -/
 theorem integrable_and_integral_rpow_mul_norm_le_of_decay {E : Type*} [SeminormedAddCommGroup E]
     (μ : Measure S) [μ.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) (y : unitaryGroupOf J)
@@ -324,11 +328,11 @@ private theorem integral_div_norm_pow_le_of_lintegral_le (ν : Measure S) (f : S
     ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hν) hle
 
-/-- Let `J` be a unitary matrix, `ν` a left-invariant measure on a group `S` and
-`j : S →* unitaryGroupOf J` a homomorphism. For every natural `c > 2 d`, where `d` is the real
-matrix dimension, the integral of `(2 / ‖j s‖) ^ c` is bounded by the mass of the pulled-back
-operator-norm unit ball about `1` times `2 ^ c * (3 ^ d * c / (c - 2 d))`.
-If the integrand is not integrable, its Bochner integral is `0`. -/
+/-- Let {name}`J` be a unitary matrix, {lean}`ν` a left-invariant measure on a group {lean}`S` and
+{lean}`j : S →* unitaryGroupOf J` a homomorphism. For every natural $`c > 2 d`, where $`d` is the
+real matrix dimension, the integral of $`(2 / \|j s\|)^c` is bounded by the mass of the pulled-back
+operator-norm unit ball about $`1` times $`2^c \cdot (3^d \cdot c / (c - 2 d))`. If the integrand is
+not integrable, its Bochner integral is $`0`. -/
 theorem integral_div_norm_pow_le (ν : Measure S) [ν.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) {c : ℕ}
     (hc : 2 * finrank ℝ (Matrix n n 𝕜) < c) :
@@ -340,14 +344,14 @@ theorem integral_div_norm_pow_le (ν : Measure S) [ν.IsMulLeftInvariant]
     (div_nonneg (by positivity) (sub_pos.mpr hc').le) ?_
   simpa only [one_mul] using lintegral_norm_mul_rpow_neg_le ν hJ j 1 hc'
 
-/-- Let `J` be a unitary matrix, `ν` a right-invariant measure on a group `S` and
-`j : S →* unitaryGroupOf J` a homomorphism. For every integer `c > 2 d`, where `d` is the real
-dimension of the matrices,
+/-- Let {name}`J` be a unitary matrix, {lean}`ν` a right-invariant measure on a group {lean}`S` and
+{lean}`j : S →* unitaryGroupOf J` a homomorphism. For every integer $`c > 2 d`, where $`d` is the
+real dimension of the matrices,
 
-`∫ (2 / ‖j s‖) ^ c ∂ν ≤ 2 ^ c 3 ^ d c / (c - 2 d) ν {s | ‖j s - 1‖ ≤ 1}`
+$`\int (2 / \|j(s)\|)^c \, d\nu \le 2^c \, 3^d c / (c - 2 d) \, \nu(\{s \mid \|j(s) - 1\| \le 1\})`
 
 in the operator norm. No finiteness assumption is needed: if the integrand is not integrable,
-its integral is `0`. -/
+its integral is $`0`. -/
 theorem integral_div_norm_pow_le_of_isMulRightInvariant (ν : Measure S) [ν.IsMulRightInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) (j : S →* unitaryGroupOf J) {c : ℕ}
     (hc : 2 * finrank ℝ (Matrix n n 𝕜) < c) :
@@ -359,10 +363,10 @@ theorem integral_div_norm_pow_le_of_isMulRightInvariant (ν : Measure S) [ν.IsM
     (div_nonneg (by positivity) (sub_pos.mpr hc').le) ?_
   simpa only [mul_one] using lintegral_norm_mul_rpow_neg_le_of_isMulRightInvariant ν hJ j 1 hc'
 
-/-- For a unitary matrix `J` and a left-invariant measure `ν`, the scaled inverse power
-`s ↦ (2 / ‖j s‖) ^ c` is integrable when the matrix operator norm of `j s` is a.e. measurable,
-the pulled-back unit ball about `1` has finite measure, and `c > 2 d`, where `d` is the real
-matrix dimension. -/
+/-- For a unitary matrix {name}`J` and a left-invariant measure {lean}`ν`, the scaled inverse power
+$`s \mapsto (2 / \|j s\|)^c` is integrable when the matrix operator norm of $`j(s)` is a.e.
+measurable, the pulled-back unit ball about $`1` has finite measure, and $`c > 2 d`, where $`d` is
+the real matrix dimension. -/
 theorem integrable_div_norm_pow (ν : Measure S) [ν.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) {j : S →* unitaryGroupOf J}
     (hj : AEMeasurable (fun s ↦ ‖(((j s : unitaryGroupOf J) : GL n 𝕜) : Matrix n n 𝕜)‖) ν)
@@ -376,14 +380,14 @@ theorem integrable_div_norm_pow (ν : Measure S) [ν.IsMulLeftInvariant]
 variable [TopologicalSpace S]
 
 omit [MeasurableSpace S] [MeasurableMul S] in
-/-- For continuous `j`, the norm `s ↦ ‖y * j s‖` is continuous. -/
+/-- For continuous {lean}`j`, the norm $`s \mapsto \|y \cdot j(s)\|` is continuous. -/
 private theorem continuous_norm_val_mul {j : S →* unitaryGroupOf J} (hj : Continuous j)
     (y : unitaryGroupOf J) :
     Continuous fun s ↦ ‖(((y * j s : unitaryGroupOf J) : GL n 𝕜) : Matrix n n 𝕜)‖ :=
   (Units.continuous_val.comp (continuous_subtypeVal.comp (continuous_const.mul hj))).norm
 
 omit [MeasurableSpace S] [MeasurableMul S] in
-/-- For continuous `j`, the norm `s ↦ ‖j s * y‖` is continuous. -/
+/-- For continuous {lean}`j`, the norm $`s \mapsto \|j(s) \cdot y\|` is continuous. -/
 private theorem continuous_norm_val_mul_right {j : S →* unitaryGroupOf J} (hj : Continuous j)
     (y : unitaryGroupOf J) :
     Continuous fun s ↦ ‖(((j s * y : unitaryGroupOf J) : GL n 𝕜) : Matrix n n 𝕜)‖ :=
@@ -391,11 +395,12 @@ private theorem continuous_norm_val_mul_right {j : S →* unitaryGroupOf J} (hj 
 
 variable [OpensMeasurableSpace S]
 
-/-- **Integrability of inverse powers of the norm on `unitaryGroupOf J`.** Let `J` be a unitary
-matrix, `ν` a left-invariant measure on a topological group `S` and `j : S →* unitaryGroupOf J`
-continuous, such that the ball `{s | ‖j s - 1‖ ≤ 1}` has finite measure. Then for every
-`y ∈ unitaryGroupOf J` and every real `A > 2 d`, where `d` is the real dimension of the
-matrices, `s ↦ ‖y * j s‖ ^ (-A)` is integrable, in the operator norm. -/
+/-- *Integrability of inverse powers of the norm on {lean}`unitaryGroupOf J`.* Let {name}`J` be a
+unitary matrix, {lean}`ν` a left-invariant measure on a topological group {lean}`S` and
+{lean}`j : S →* unitaryGroupOf J` continuous, such that the ball $`\{s \mid \|j(s) - 1\| \le 1\}`
+has finite measure. Then for every $`y \in \operatorname{unitaryGroupOf}(J)` and every real
+$`A > 2 d`, where $`d` is the real dimension of the matrices, $`s \mapsto \|y \cdot j(s)\|^{-A}` is
+integrable, in the operator norm. -/
 theorem integrable_norm_mul_rpow_neg (ν : Measure S) [ν.IsMulLeftInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) {j : S →* unitaryGroupOf J} (hj : Continuous j)
     (hν : ν {s | ‖(((j s : unitaryGroupOf J) : GL n 𝕜) : Matrix n n 𝕜) - 1‖ ≤ 1} ≠ ⊤)
@@ -404,11 +409,11 @@ theorem integrable_norm_mul_rpow_neg (ν : Measure S) [ν.IsMulLeftInvariant]
   exact (integrable_and_integral_norm_mul_rpow_neg_le ν hJ j y
     (continuous_norm_val_mul hj y).aemeasurable hν hA).1
 
-/-- **Integrability of inverse norm powers under a right-invariant measure.** Let `S` be a group
-with a topology whose open sets are measurable, `ν` a right-invariant measure on `S`, and
-`j : S →* unitaryGroupOf J` continuous, with `J` unitary. If the ball `{s | ‖j s - 1‖ ≤ 1}`
-has finite measure, then `s ↦ ‖j s * y‖ ^ (-A)` is integrable for every `A > 2 d`, where `d` is
-the real matrix dimension. -/
+/-- *Integrability of inverse norm powers under a right-invariant measure.* Let {lean}`S` be a group
+with a topology whose open sets are measurable, {lean}`ν` a right-invariant measure on {lean}`S`,
+and {lean}`j : S →* unitaryGroupOf J` continuous, with {name}`J` unitary. If the ball
+$`\{s \mid \|j(s) - 1\| \le 1\}` has finite measure, then $`s \mapsto \|j(s) \cdot y\|^{-A}` is
+integrable for every $`A > 2 d`, where $`d` is the real matrix dimension. -/
 theorem integrable_norm_mul_rpow_neg_of_isMulRightInvariant
     (ν : Measure S) [ν.IsMulRightInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) {j : S →* unitaryGroupOf J} (hj : Continuous j)
@@ -420,10 +425,10 @@ theorem integrable_norm_mul_rpow_neg_of_isMulRightInvariant
   exact (lintegral_norm_mul_rpow_neg_le_of_isMulRightInvariant ν hJ j y hA).trans_lt
     (by finiteness)
 
-/-- Let `J` be a unitary matrix, `ν` a right-invariant measure on a group `S` and
-`j : S →* unitaryGroupOf J` continuous, such that the ball `{s | ‖j s - 1‖ ≤ 1}` has finite
-measure. For every integer `c > 2 d`, where `d` is the real dimension of the matrices,
-`s ↦ (2 / ‖j s‖) ^ c` is integrable, in the operator norm. -/
+/-- Let {name}`J` be a unitary matrix, {lean}`ν` a right-invariant measure on a group {lean}`S` and
+{lean}`j : S →* unitaryGroupOf J` continuous, such that the ball $`\{s \mid \|j(s) - 1\| \le 1\}`
+has finite measure. For every integer $`c > 2 d`, where $`d` is the real dimension of the matrices,
+$`s \mapsto (2 / \|j s\|)^c` is integrable, in the operator norm. -/
 theorem integrable_div_norm_pow_of_isMulRightInvariant (ν : Measure S) [ν.IsMulRightInvariant]
     (hJ : J ∈ unitary (Matrix n n 𝕜)) {j : S →* unitaryGroupOf J} (hj : Continuous j)
     (hν : ν {s | ‖(((j s : unitaryGroupOf J) : GL n 𝕜) : Matrix n n 𝕜) - 1‖ ≤ 1} ≠ ⊤) {c : ℕ}
@@ -437,10 +442,11 @@ end Covering
 
 variable [MeasurableSpace (unitaryGroupOf J)] [BorelSpace (unitaryGroupOf J)]
 
-/-- **Inverse powers of the norm are integrable for a Haar measure on `unitaryGroupOf J`.** For a
-unitary matrix `J`, such as `diag(1, …, 1, -1, …, -1)` for `U(p, q)`, and a left-invariant measure
-`μ` on `unitaryGroupOf J` that is finite on compact sets, `g ↦ ‖g‖ ^ (-A)` is integrable in the
-operator norm for every real `A > 2 d`, where `d` is the real dimension of the matrices. -/
+/-- *Inverse powers of the norm are integrable for a Haar measure on {lean}`unitaryGroupOf J`.* For
+a unitary matrix {name}`J`, such as $`\operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)` for
+$`U(p, q)`, and a left-invariant measure {lean}`μ` on {lean}`unitaryGroupOf J` that is finite on
+compact sets, $`g \mapsto \|g\|^{-A}` is integrable in the operator norm for every real $`A > 2 d`,
+where $`d` is the real dimension of the matrices. -/
 theorem integrable_norm_rpow_neg (μ : Measure (unitaryGroupOf J)) [μ.IsMulLeftInvariant]
     [IsFiniteMeasureOnCompacts μ] (hJ : J ∈ unitary (Matrix n n 𝕜)) {A : ℝ}
     (hA : 2 * finrank ℝ (Matrix n n 𝕜) < A) :

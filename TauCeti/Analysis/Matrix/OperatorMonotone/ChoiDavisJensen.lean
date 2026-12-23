@@ -15,47 +15,55 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.OperatorJensen
 import TauCeti.Analysis.Matrix.OperatorMonotone.Inverse
 import TauCeti.Analysis.Matrix.OperatorMonotone.Rpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Choi–Davis–Jensen inequality
 
-Let `Φ` be a positive unital linear map from `n × n` to `m × m` complex matrices, and let `f` be
-operator convex on a set `I`. Then for every Hermitian `A` with spectrum in `I`,
+Let $`\Phi` be a positive unital linear map from $`n \times n` to $`m \times m` complex matrices,
+and let $`f` be operator convex on a set $`I`. Then for every Hermitian $`A` with spectrum in $`I`,
 
-`cfc f (Φ A) ≤ Φ (cfc f A)`.
+$`\operatorname{cfc}(f, \Phi(A)) \le \Phi(\operatorname{cfc}(f, A))`.
 
-No complete positivity is needed: `Φ` is only evaluated on the commuting family of spectral
-projections of `A`. The special cases are Kadison's inequality `Φ A ^ 2 ≤ Φ (A ^ 2)`, Choi's
-inequality `(Φ A)⁻¹ ≤ Φ A⁻¹` and the power inequality `Φ (A ^ r) ≤ Φ A ^ r` for `0 ≤ r ≤ 1`.
+No complete positivity is needed: $`\Phi` is only evaluated on the commuting family of spectral
+projections of $`A`. The special cases are Kadison's inequality $`\Phi A^2 \le \Phi (A^2)`, Choi's
+inequality $`(\Phi A)^{-1} \le \Phi A^{-1}` and the power inequality $`\Phi (A^r) \le \Phi A^r` for
+$`0 \le r \le 1`.
 
 ## Main results
 
-* `TauCeti.IsOperatorConvexOn.cfc_map_le_map_cfc`: the Choi–Davis–Jensen inequality.
-* `TauCeti.IsOperatorConcaveOn.map_cfc_le_cfc_map`: its form for operator concave functions.
-* `PositiveLinearMap.sq_map_le_map_sq`: Kadison's inequality `Φ A ^ 2 ≤ Φ (A ^ 2)` for Hermitian
-  `A`.
-* `PositiveLinearMap.inv_map_le_map_inv`: `(Φ A)⁻¹ ≤ Φ A⁻¹` for positive definite `A`.
-* `PositiveLinearMap.map_rpow_le_rpow_map`: `Φ (A ^ r) ≤ Φ A ^ r` for positive semidefinite `A`
-  and `r ∈ [0, 1]`.
+* {forward}`TauCeti.IsOperatorConvexOn.cfc_map_le_map_cfc`: the Choi–Davis–Jensen inequality.
+* {forward}`TauCeti.IsOperatorConcaveOn.map_cfc_le_cfc_map`: its form for operator concave
+  functions.
+* {forward}`PositiveLinearMap.sq_map_le_map_sq`: Kadison's inequality $`\Phi A^2 \le \Phi (A^2)` for
+  Hermitian $`A`.
+* {forward}`PositiveLinearMap.inv_map_le_map_inv`: $`(\Phi A)^{-1} \le \Phi A^{-1}` for positive
+  definite $`A`.
+* {forward}`PositiveLinearMap.map_rpow_le_rpow_map`: $`\Phi (A^r) \le \Phi A^r` for positive
+  semidefinite $`A` and $`r \in [0, 1]`.
 
 ## The argument
 
-Write `A = ∑ i, λᵢ • Pᵢ` with the rank-one eigenprojections `Pᵢ` of `A`. The images `Qᵢ = Φ Pᵢ`
-are positive semidefinite with `∑ i, Qᵢ = Φ 1 = 1`, so their square roots `Kᵢ` satisfy
-`∑ i, Kᵢᴴ * Kᵢ = 1`, and `Φ (cfc g A) = ∑ i, g λᵢ • Qᵢ = ∑ i, Kᵢᴴ * (g λᵢ • 1) * Kᵢ` for every `g`.
-At `g = id` and `g = f`, the claim is Jensen's operator inequality for the Kraus family `Kᵢ` and
-the scalar matrices `λᵢ • 1`, `TauCeti.IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le`.
+Write $`A = \sum_i \lambda_i \cdot P_i` with the rank-one eigenprojections $`P_i` of $`A`. The
+images $`Q_i = \Phi P_i` are positive semidefinite with $`\sum_i Q_i = \Phi(1) = 1`, so their square
+roots $`K_i` satisfy $`\sum_i K_i^H K_i = 1`, and
+$`\Phi(\operatorname{cfc}(g, A)) = \sum_i g(\lambda_i) \cdot Q_i = \sum_i K_i^H (g(\lambda_i) \cdot 1) K_i`
+for every $`g`. At $`g = \operatorname{id}` and $`g = f`, the claim is Jensen's operator inequality
+for the Kraus family $`K_i` and the scalar matrices $`\lambda_i \cdot 1`,
+{name}`TauCeti.IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le`.
 
 ## References
 
-* M.-D. Choi, *A Schwarz inequality for positive linear maps on C⋆-algebras*, Illinois J. Math.
-  **18** (1974), 565–574.
-* C. Davis, *A Schwarz inequality for convex operator functions*, Proc. Amer. Math. Soc. **8**
+* M.-D. Choi, _A Schwarz inequality for positive linear maps on C⋆-algebras_, Illinois J. Math.
+  *18* (1974), 565–574.
+* C. Davis, _A Schwarz inequality for convex operator functions_, Proc. Amer. Math. Soc. *8*
   (1957), 42–44.
-* X. Zhan, *Matrix Inequalities*, Lecture Notes in Mathematics 1790, Springer (2002), Lemma 1.5,
+* X. Zhan, _Matrix Inequalities_, Lecture Notes in Mathematics 1790, Springer (2002), Lemma 1.5,
   p. 6, Theorem 1.7 and Corollary 1.8, p. 7.
 * R. V. Kadison, *A generalized Schwarz inequality and algebraic invariants for operator
-  algebras*, Ann. of Math. **56** (1952), 494–503.
+  algebras*, Ann. of Math. *56* (1952), 494–503.
 -/
 
 public section
@@ -69,9 +77,9 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ} {I : Set ℝ}
 
-/-- **The Choi–Davis–Jensen inequality.** For a positive unital linear map `Φ` between complex
-matrix algebras and a function `f` that is operator convex on `I`,
-`cfc f (Φ A) ≤ Φ (cfc f A)` for every Hermitian `A` with spectrum in `I`. -/
+/-- *The Choi–Davis–Jensen inequality.* For a positive unital linear map {lean}`Φ` between complex
+matrix algebras and a function {lean}`f` that is operator convex on {lean}`I`,
+{lean}`cfc f (Φ A) ≤ Φ (cfc f A)` for every Hermitian {lean}`A` with spectrum in {lean}`I`. -/
 theorem IsOperatorConvexOn.cfc_map_le_map_cfc (hf : IsOperatorConvexOn f I)
     (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ : Φ 1 = 1) {A : Matrix n n ℂ}
     (hA : A.IsHermitian) (hAI : spectrum ℝ A ⊆ I) :
@@ -102,9 +110,10 @@ theorem IsOperatorConvexOn.cfc_map_le_map_cfc (hf : IsOperatorConvexOn f I)
   simp only [cfc_algebraMap] at H
   rwa [hsum fun x ↦ x, hsum, cfc_id' ℝ A] at H
 
-/-- **The Choi–Davis–Jensen inequality for operator concave functions.** For a positive unital
-linear map `Φ` between complex matrix algebras and a function `f` that is operator concave on `I`,
-`Φ (cfc f A) ≤ cfc f (Φ A)` for every Hermitian `A` with spectrum in `I`. -/
+/-- *The Choi–Davis–Jensen inequality for operator concave functions.* For a positive unital linear
+map {lean}`Φ` between complex matrix algebras and a function {lean}`f` that is operator concave on
+{lean}`I`, {lean}`Φ (cfc f A) ≤ cfc f (Φ A)` for every Hermitian {lean}`A` with spectrum in
+{lean}`I`. -/
 theorem IsOperatorConcaveOn.map_cfc_le_cfc_map (hf : IsOperatorConcaveOn f I)
     (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ : Φ 1 = 1) {A : Matrix n n ℂ}
     (hA : A.IsHermitian) (hAI : spectrum ℝ A ⊆ I) :
@@ -116,8 +125,8 @@ end TauCeti
 
 namespace PositiveLinearMap
 
-/-- **Kadison's inequality.** For a positive unital linear map `Φ` between complex matrix
-algebras and a Hermitian matrix `A`, `Φ A ^ 2 ≤ Φ (A ^ 2)`. -/
+/-- *Kadison's inequality.* For a positive unital linear map {lean}`Φ` between complex matrix
+algebras and a Hermitian matrix {lean}`A`, {lean}`Φ A ^ 2 ≤ Φ (A ^ 2)`. -/
 theorem sq_map_le_map_sq (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ : Φ 1 = 1)
     {A : Matrix n n ℂ} (hA : A.IsHermitian) :
     Φ A ^ 2 ≤ Φ (A ^ 2) := by
@@ -126,8 +135,8 @@ theorem sq_map_le_map_sq (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ :
     hA (subset_univ _)
   rwa [cfc_pow_id _ _ hA.isSelfAdjoint, cfc_pow_id _ _ hΦA] at H
 
-/-- For a positive unital linear map `Φ` between complex matrix algebras and a positive definite
-matrix `A`, `(Φ A)⁻¹ ≤ Φ A⁻¹`. -/
+/-- For a positive unital linear map {lean}`Φ` between complex matrix algebras and a positive
+definite matrix {lean}`A`, {lean}`(Φ A)⁻¹ ≤ Φ A⁻¹`. -/
 theorem inv_map_le_map_inv (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ : Φ 1 = 1)
     {A : Matrix n n ℂ} (hA : A.PosDef) :
     (Φ A)⁻¹ ≤ Φ A⁻¹ := by
@@ -139,8 +148,8 @@ theorem inv_map_le_map_inv (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ
   simpa only [cfc_ringInverse_id A hA.isStrictlyPositive.isUnit hA.isHermitian.isSelfAdjoint,
     cfc_ringInverse_id _ hΦA.isUnit hΦA.isSelfAdjoint, ← nonsing_inv_eq_ringInverse] using H
 
-/-- For a positive unital linear map `Φ` between complex matrix algebras, a positive semidefinite
-matrix `A` and `r ∈ [0, 1]`, `Φ (A ^ r) ≤ Φ A ^ r`. -/
+/-- For a positive unital linear map {lean}`Φ` between complex matrix algebras, a positive
+semidefinite matrix {lean}`A` and $`r \in [0, 1]`, {lean}`Φ (A ^ r) ≤ Φ A ^ r`. -/
 theorem map_rpow_le_rpow_map (Φ : Matrix n n ℂ →ₚ[ℂ] Matrix m m ℂ) (hΦ : Φ 1 = 1)
     {A : Matrix n n ℂ} (hA : A.PosSemidef) {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
     Φ (A ^ r) ≤ Φ A ^ r := by

@@ -9,62 +9,69 @@ public import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 public import Mathlib.LinearAlgebra.Matrix.Hessenberg.Defs
 public import TauCeti.Analysis.Matrix.JacobiSOR
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistently ordered matrices and Young's eigenvalue relation
 
-Write a square matrix `A` over a field as `A = D + L + U`, with `D` its diagonal part and `L`, `U`
-its strictly lower and strictly upper triangular parts, and put `L' = D⁻¹ * L`, `U' = D⁻¹ * U`.
-When the diagonal entries of `A` are nonzero, the Jacobi matrix is `-(L' + U')`. The matrix `A` is
-*consistently ordered* (`Matrix.IsConsistentlyOrdered`) if the characteristic polynomial of
-`z • L' + z⁻¹ • U'` does not depend on `z ≠ 0`. Here `D⁻¹` is Mathlib's matrix inverse, which is
-`0` when `D` is singular, so a matrix with a zero diagonal entry is consistently ordered for
-trivial reasons; the notion is meaningful only for nonzero diagonal entries, which all the results
-on the Jacobi and SOR matrices below assume. This is the hypothesis of D. M. Young's theory of
-successive over-relaxation, which relates the eigenvalues of the SOR matrix to those of the
-Jacobi matrix and so determines the optimal relaxation parameter.
+Write a square matrix $`A` over a field as $`A = D + L + U`, with $`D` its diagonal part and $`L`,
+$`U` its strictly lower and strictly upper triangular parts, and put $`L' = D^{-1} \cdot L`,
+$`U' = D^{-1} \cdot U`. When the diagonal entries of $`A` are nonzero, the Jacobi matrix is
+$`-(L' + U')`. The matrix $`A` is _consistently ordered_ ({forward}`Matrix.IsConsistentlyOrdered`)
+if the characteristic polynomial of $`z \cdot L' + z^{-1} \cdot U'` does not depend on $`z \ne 0`.
+Here $`D^{-1}` is Mathlib's matrix inverse, which is $`0` when $`D` is singular, so a matrix with a
+zero diagonal entry is consistently ordered for trivial reasons; the notion is meaningful only for
+nonzero diagonal entries, which all the results on the Jacobi and SOR matrices below assume. This is
+the hypothesis of D. M. Young's theory of successive over-relaxation, which relates the eigenvalues
+of the SOR matrix to those of the Jacobi matrix and so determines the optimal relaxation parameter.
 
-The criterion `Matrix.isConsistentlyOrdered_of_levels` is Varga's definition by an ordering
-vector: if the indices carry levels `b i` such that every nonzero off-diagonal entry `A i j`, or
-`A j i`, with `i < j` has `b j = b i + 1`, then `A` is consistently ordered, since conjugating
-`L' + U'` by `diagonal (z ^ b ·)` multiplies `L'` by `z` and `U'` by `z⁻¹`. Monotone levels
-joining adjacent indices (`Matrix.isConsistentlyOrdered_of_monotone`) and tridiagonal matrices
-(`Matrix.isConsistentlyOrdered_of_isUpperHessenberg_of_isUpperHessenberg_transpose`) are
+The criterion {forward}`Matrix.isConsistentlyOrdered_of_levels` is Varga's definition by an ordering
+vector: if the indices carry levels $`b(i)` such that every nonzero off-diagonal entry $`A(i, j)`,
+or $`A(j, i)`, with $`i < j` has $`b(j) = b(i) + 1`, then $`A` is consistently ordered, since
+conjugating $`L' + U'` by $`\operatorname{diagonal}(z^b \cdot)` multiplies $`L'` by $`z` and $`U'`
+by $`z^{-1}`. Monotone levels joining adjacent indices
+({forward}`Matrix.isConsistentlyOrdered_of_monotone`) and tridiagonal matrices
+({forward}`Matrix.isConsistentlyOrdered_of_isUpperHessenberg_of_isUpperHessenberg_transpose`) are
 special cases.
 
 Young's relation is proved through the determinant identity
-`det (t - sorMatrix A ω) = det ((t + ω - 1) • 1 + ω • (t • L' + U'))`
-(`Matrix.det_scalar_sub_sorMatrix`). For `t = z ^ 2` the matrix
-`t • L' + U'` is `z • (z • L' + z⁻¹ • U')`, whose characteristic polynomial consistent ordering
-replaces by that of `L' + U'`.
+$`\det(t - \operatorname{sorMatrix}(A, \omega)) = \det((t + \omega - 1) \cdot 1 + \omega \cdot (t \cdot L' + U'))`
+({name}`Matrix.det_scalar_sub_sorMatrix`). For $`t = z^2` the matrix $`t \cdot L' + U'` is
+$`z \cdot (z \cdot L' + z^{-1} \cdot U')`, whose characteristic polynomial consistent ordering
+replaces by that of $`L' + U'`.
 
 ## Main declarations
 
-* `Matrix.IsConsistentlyOrdered A`: the characteristic polynomial of `z • L' + z⁻¹ • U'` does not
-  depend on `z ≠ 0`.
-* `Matrix.isConsistentlyOrdered_of_levels`, `Matrix.isConsistentlyOrdered_of_monotone`,
-  `Matrix.isConsistentlyOrdered_of_isUpperHessenberg_of_isUpperHessenberg_transpose`: criteria
-  for consistent ordering.
-* `Matrix.IsConsistentlyOrdered.charpoly_smul_add_inv_smul_eq_charpoly_jacobiMatrix`: for
-  `z ≠ 0`, `z • L' + z⁻¹ • U'` has the characteristic polynomial of the Jacobi matrix.
-* `Matrix.IsConsistentlyOrdered.neg_mem_spectrum_jacobiMatrix`: the spectrum of the Jacobi matrix
-  of a consistently ordered matrix is symmetric about `0`.
-* `Matrix.IsConsistentlyOrdered.sq_mem_spectrum_sorMatrix_iff`: for `z ≠ 0` and `ω ≠ 0`,
-  `z ^ 2` is an eigenvalue of the SOR matrix exactly when `(z ^ 2 + ω - 1) / (ω * z)` is an
-  eigenvalue of the Jacobi matrix.
-* `Matrix.IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff_of_isSquare`,
-  `Matrix.IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff`: **Young's relation**: a nonzero
-  square `λ` (for `ω ≠ 0`), or any `λ` over an algebraically closed field, is an eigenvalue of the
-  SOR matrix exactly when `(λ + ω - 1) ^ 2 = λ * ω ^ 2 * μ ^ 2` for an eigenvalue `μ` of the Jacobi
+* {forward}`Matrix.IsConsistentlyOrdered` $`A`: the characteristic polynomial of
+  $`z \cdot L' + z^{-1} \cdot U'` does not depend on $`z \ne 0`.
+* {forward}`Matrix.isConsistentlyOrdered_of_levels`,
+  {forward}`Matrix.isConsistentlyOrdered_of_monotone`,
+  {forward}`Matrix.isConsistentlyOrdered_of_isUpperHessenberg_of_isUpperHessenberg_transpose`:
+  criteria for consistent ordering.
+* {forward}`Matrix.IsConsistentlyOrdered.charpoly_smul_add_inv_smul_eq_charpoly_jacobiMatrix`: for
+  $`z \ne 0`, $`z \cdot L' + z^{-1} \cdot U'` has the characteristic polynomial of the Jacobi
   matrix.
+* {forward}`Matrix.IsConsistentlyOrdered.neg_mem_spectrum_jacobiMatrix`: the spectrum of the Jacobi
+  matrix of a consistently ordered matrix is symmetric about $`0`.
+* {forward}`Matrix.IsConsistentlyOrdered.sq_mem_spectrum_sorMatrix_iff`: for $`z \ne 0` and
+  $`\omega \ne 0`, $`z^2` is an eigenvalue of the SOR matrix exactly when
+  $`(z^2 + \omega - 1) / (\omega \cdot z)` is an eigenvalue of the Jacobi matrix.
+* {forward}`Matrix.IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff_of_isSquare`,
+  {forward}`Matrix.IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff`: *Young's relation*: a nonzero
+  square $`\lambda` (for $`\omega \ne 0`), or any $`\lambda` over an algebraically closed field, is
+  an eigenvalue of the SOR matrix exactly when
+  $`(\lambda + \omega - 1)^2 = \lambda \cdot \omega^2 \cdot \mu^2` for an eigenvalue $`\mu` of the
+  Jacobi matrix.
 
 ## References
 
-* Richard S. Varga, *Matrix Iterative Analysis*, second edition, Springer, 2000: Definition 4.3,
+* Richard S. Varga, _Matrix Iterative Analysis_, second edition, Springer, 2000: Definition 4.3,
   p. 115, and Theorem 4.4, p. 120.
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Springer, 2016: Criterion 4.24, p. 79, and (4.29b), p. 82, in the proof of Theorem 4.27.
-* David M. Young, *Iterative methods for solving partial difference equations of elliptic type*,
+* David M. Young, _Iterative methods for solving partial difference equations of elliptic type_,
   Trans. Amer. Math. Soc. 76 (1954), 92–111.
 -/
 
@@ -80,13 +87,15 @@ section Defs
 
 variable [DecidableEq ι] [LT ι] [DecidableLT ι]
 
-/-- A square matrix `A` is *consistently ordered* if the characteristic polynomial of
-`z • (D⁻¹ * L) + z⁻¹ • (D⁻¹ * U)` is the same for every `z ≠ 0`, where `D`, `L` and `U` are the
-diagonal, the strictly lower and the strictly upper triangular parts of `A`.
+/-- A square matrix {lean}`A` is _consistently ordered_ if the characteristic polynomial of
+$`z \cdot (D^{-1} \cdot L) + z^{-1} \cdot (D^{-1} \cdot U)` is the same for every $`z \ne 0`, where
+$`D`, $`L` and $`U` are the diagonal, the strictly lower and the strictly upper triangular parts of
+{lean}`A`.
 
-Here `D⁻¹` is Mathlib's matrix inverse, which is `0` when `D` is singular, so every matrix with a
-zero diagonal entry satisfies this definition trivially. The notion is meaningful only when the
-diagonal entries of `A` are nonzero, the hypothesis `hD` of Young's relation. -/
+Here $`D^{-1}` is Mathlib's matrix inverse, which is $`0` when $`D` is singular, so every matrix
+with a zero diagonal entry satisfies this definition trivially. The notion is meaningful only when
+the diagonal entries of {lean}`A` are nonzero, the hypothesis hD ({lean}`∀ i, A i i ≠ 0`) of Young's
+relation. -/
 def IsConsistentlyOrdered (A : Matrix ι ι K) : Prop :=
   ∀ z : K, z ≠ 0 →
     (z • ((diagonal A.diag)⁻¹ * strictLowerPart A) +
@@ -108,9 +117,9 @@ variable [LinearOrder ι]
 
 section Criteria
 
-/-- **Varga's criterion for consistent ordering.** If the indices carry levels `b` such that
-`b j = b i + 1` whenever `i < j` and `A i j ≠ 0` or `A j i ≠ 0`, then `A` is consistently
-ordered. -/
+/-- *Varga's criterion for consistent ordering.* If the indices carry levels {lean}`b` such that
+$`b(j) = b(i) + 1` whenever $`i < j` and $`A i j \ne 0` or $`A j i \ne 0`, then {lean}`A` is
+consistently ordered. -/
 theorem isConsistentlyOrdered_of_levels (A : Matrix ι ι K) (b : ι → ℕ)
     (hb : ∀ i j, i < j → (A i j ≠ 0 ∨ A j i ≠ 0) → b j = b i + 1) :
     A.IsConsistentlyOrdered := by
@@ -139,8 +148,8 @@ theorem isConsistentlyOrdered_of_levels (A : Matrix ι ι K) (b : ι → ℕ)
     simp [det_diagonal, Finset.prod_ne_zero_iff, hz]
   exact charpoly_eq_of_mul_eq_mul hdet hS
 
-/-- **A criterion for consistent ordering.** If `b` is a monotone labelling of the indices by
-levels and every nonzero off-diagonal entry of `A` joins adjacent levels, then `A` is
+/-- *A criterion for consistent ordering.* If {lean}`b` is a monotone labelling of the indices by
+levels and every nonzero off-diagonal entry of {lean}`A` joins adjacent levels, then {lean}`A` is
 consistently ordered. -/
 theorem isConsistentlyOrdered_of_monotone (A : Matrix ι ι K) (b : ι → ℕ) (hb : Monotone b)
     (hA : ∀ i j, i ≠ j → A i j ≠ 0 → b i = b j + 1 ∨ b j = b i + 1) :
@@ -169,10 +178,10 @@ section Young
 
 variable {A : Matrix ι ι K}
 
-/-- If `A` is consistently ordered with nonzero diagonal entries, then for every `z ≠ 0` the
-matrix `z • (D⁻¹ * L) + z⁻¹ • (D⁻¹ * U)` has the characteristic polynomial of the Jacobi matrix,
-where `D`, `L` and `U` are the diagonal, the strictly lower and the strictly upper triangular parts
-of `A`. -/
+/-- If {lean}`A` is consistently ordered with nonzero diagonal entries, then for every $`z \ne 0`
+the matrix $`z \cdot (D^{-1} \cdot L) + z^{-1} \cdot (D^{-1} \cdot U)` has the characteristic
+polynomial of the Jacobi matrix, where $`D`, $`L` and $`U` are the diagonal, the strictly lower and
+the strictly upper triangular parts of {lean}`A`. -/
 theorem IsConsistentlyOrdered.charpoly_smul_add_inv_smul_eq_charpoly_jacobiMatrix
     (hA : A.IsConsistentlyOrdered) (hD : ∀ i, A i i ≠ 0) {z : K} (hz : z ≠ 0) :
     (z • ((diagonal A.diag)⁻¹ * strictLowerPart A) +
@@ -184,8 +193,9 @@ theorem IsConsistentlyOrdered.charpoly_smul_add_inv_smul_eq_charpoly_jacobiMatri
   rw [jacobiMatrix_eq_neg_inv_mul_strictLowerPart_add_inv_mul_strictUpperPart
     fun i ↦ (hD i).isUnit, h, hA z hz]
 
-/-- **The spectrum of the Jacobi matrix is symmetric.** If `A` is consistently ordered with
-nonzero diagonal entries, then `-μ` is an eigenvalue of the Jacobi matrix whenever `μ` is. -/
+/-- *The spectrum of the Jacobi matrix is symmetric.* If {lean}`A` is consistently ordered with
+nonzero diagonal entries, then $`-\mu` is an eigenvalue of the Jacobi matrix whenever {lean}`μ` is.
+-/
 theorem IsConsistentlyOrdered.neg_mem_spectrum_jacobiMatrix (hA : A.IsConsistentlyOrdered)
     (hD : ∀ i, A i i ≠ 0) {μ : K} (hμ : μ ∈ spectrum K (jacobiMatrix A)) :
     -μ ∈ spectrum K (jacobiMatrix A) := by
@@ -198,10 +208,10 @@ theorem IsConsistentlyOrdered.neg_mem_spectrum_jacobiMatrix (hA : A.IsConsistent
     ← mem_spectrum_iff_isRoot_charpoly]
   exact hμ
 
-/-- **Young's relation, for a square eigenvalue.** If `A` is consistently ordered with nonzero
-diagonal entries, `ω ≠ 0` and `z ≠ 0`, then `z ^ 2` is an eigenvalue of the SOR matrix with
-relaxation parameter `ω` exactly when `(z ^ 2 + ω - 1) / (ω * z)` is an eigenvalue of the Jacobi
-matrix. -/
+/-- *Young's relation, for a square eigenvalue.* If {lean}`A` is consistently ordered with nonzero
+diagonal entries, $`\omega \ne 0` and $`z \ne 0`, then $`z^2` is an eigenvalue of the SOR matrix
+with relaxation parameter {lean}`ω` exactly when $`(z^2 + \omega - 1) / (\omega \cdot z)` is an
+eigenvalue of the Jacobi matrix. -/
 theorem IsConsistentlyOrdered.sq_mem_spectrum_sorMatrix_iff (hA : A.IsConsistentlyOrdered)
     (hD : ∀ i, A i i ≠ 0) {ω z : K} (hω : ω ≠ 0) (hz : z ≠ 0) :
     z ^ 2 ∈ spectrum K (sorMatrix A ω) ↔
@@ -226,9 +236,10 @@ theorem IsConsistentlyOrdered.sq_mem_spectrum_sorMatrix_iff (hA : A.IsConsistent
     IsRoot.def, eval_charpoly, det_scalar_sub_sorMatrix (fun i ↦ (hD i).isUnit), hmat, det_smul,
     ← eval_charpoly, hcp, mul_eq_zero_iff_left (pow_ne_zero _ hωz)]
 
-/-- **Young's relation.** If `A` is consistently ordered with nonzero diagonal entries and
-`ω ≠ 0`, a nonzero square `λ` is an eigenvalue of the SOR matrix with relaxation parameter `ω`
-exactly when `(λ + ω - 1) ^ 2 = λ * ω ^ 2 * μ ^ 2` for an eigenvalue `μ` of the Jacobi matrix. -/
+/-- *Young's relation.* If {lean}`A` is consistently ordered with nonzero diagonal entries and
+$`\omega \ne 0`, a nonzero square $`\lambda` is an eigenvalue of the SOR matrix with relaxation
+parameter {lean}`ω` exactly when $`(\lambda + \omega - 1)^2 = \lambda \cdot \omega^2 \cdot \mu^2`
+for an eigenvalue $`\mu` of the Jacobi matrix. -/
 theorem IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff_of_isSquare
     (hA : A.IsConsistentlyOrdered) (hD : ∀ i, A i i ≠ 0) {ω lam : K} (hω : ω ≠ 0)
     (hlam : lam ≠ 0) (hsq : IsSquare lam) :
@@ -252,10 +263,10 @@ theorem IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff_of_isSquare
     · rw [h'']
       exact hA.neg_mem_spectrum_jacobiMatrix hD hμ
 
-/-- **Young's relation** over an algebraically closed field. If `A` is consistently ordered with
-nonzero diagonal entries, then `λ` is an eigenvalue of the SOR matrix with relaxation parameter
-`ω` exactly when `(λ + ω - 1) ^ 2 = λ * ω ^ 2 * μ ^ 2` for an eigenvalue `μ` of the Jacobi
-matrix. -/
+/-- *Young's relation* over an algebraically closed field. If {lean}`A` is consistently ordered with
+nonzero diagonal entries, then $`\lambda` is an eigenvalue of the SOR matrix with relaxation
+parameter {lean}`ω` exactly when $`(\lambda + \omega - 1)^2 = \lambda \cdot \omega^2 \cdot \mu^2`
+for an eigenvalue $`\mu` of the Jacobi matrix. -/
 theorem IsConsistentlyOrdered.mem_spectrum_sorMatrix_iff [IsAlgClosed K]
     (hA : A.IsConsistentlyOrdered) (hD : ∀ i, A i i ≠ 0) (ω lam : K) :
     lam ∈ spectrum K (sorMatrix A ω) ↔

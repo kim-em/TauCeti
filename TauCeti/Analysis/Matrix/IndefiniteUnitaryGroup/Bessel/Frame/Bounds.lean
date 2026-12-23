@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.GramSchmidt.Ortho
 
+set_option doc.verso true
+
 /-!
 # Gram–Schmidt bounds for Bessel frames
 
 A vector orthogonal to the earlier inputs pairs with a Gram–Schmidt residual exactly as it
-pairs with the original input. For a bounded frame of length `2 * n + 1`, if earlier pairings
+pairs with the original input. For a bounded frame of length $`2n+1`, if earlier pairings
 with the antidiagonal partners vanish and the antidiagonal pairings have modulus at least one,
-the first `n + 1` residuals have lengths between the reciprocal bound and the original bound.
+the first $`n+1` residuals have lengths between the reciprocal bound and the original bound.
 This applies to indefinite Hermitian frames by moving the signature isometry to the test vector
 in the positive definite inner product.
 
-The antidiagonal application is the Gram–Schmidt step in `New.besselLength_le_of_dual`
-in [lsernau/grh-lean, `New/Spanning/Bessel/Basic.lean`][short-proof].
+The antidiagonal application is the Gram–Schmidt step in [New.besselLength\_le\_of\_dual][Basic-550]
+in [lsernau/grh-lean, New/Spanning/Bessel/Basic.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/Basic.lean
+[Basic-550]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean#L550
 -/
 
 public section
@@ -31,9 +34,9 @@ open InnerProductSpace
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- For a frame whose pairings vanish for `n ≤ a` and `a + b < 2 * n`, and have modulus
-at least one for `a + b = 2 * n`, bounds on the input vectors give two-sided bounds on the lengths
-of the Gram–Schmidt residuals of the first `n + 1` vectors. The second entry of each pairing is
+/-- For a frame whose pairings vanish for $`n \le a` and $`a + b < 2 \cdot n`, and have modulus at
+least one for $`a + b = 2 \cdot n`, bounds on the input vectors give two-sided bounds on the lengths
+of the Gram–Schmidt residuals of the first $`n + 1` vectors. The second entry of each pairing is
 transported by a linear isometric equivalence. -/
 theorem norm_gramSchmidt_mem_Icc_of_antidiagonal_pairing {n : ℕ} (J : E ≃ₗᵢ[𝕜] E)
     {v : ℕ → E} {L : ℝ} (hL : ∀ a ≤ 2 * n, ‖v a‖ ≤ L)

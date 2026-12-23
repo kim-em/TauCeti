@@ -9,10 +9,12 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 import Mathlib.Basic.Real.Pointwise
 import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+
 /-!
 # Least operator norm in a right coset
 
-The infimum of the matrix operator norm over a right coset `H g` varies continuously with `g`.
+The infimum of the matrix operator norm over a right coset $`H g` varies continuously with $`g`.
 When the form is nonsingular and the subgroup is closed, the infimum is attained. These facts
 allow norm cutoffs on a group of isometries to be imposed on cosets without choosing a section.
 -/
@@ -27,7 +29,7 @@ namespace Subgroup
 variable {𝕜 n : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] {J : Matrix n n 𝕜}
   (H : Subgroup (unitaryGroupOf J))
 
-/-- The infimum of the operator norms of matrices in the right coset `H g`. -/
+/-- The infimum of the operator norms of matrices in the right coset $`H g`. -/
 noncomputable def rightCosetOpNorm (g : unitaryGroupOf J) : ℝ :=
   ⨅ h : H, ‖((h.val * g : GL n 𝕜) : Matrix n n 𝕜)‖
 
@@ -46,7 +48,7 @@ theorem rightCosetOpNorm_le (g : unitaryGroupOf J) (h : H) :
     H.rightCosetOpNorm g ≤ ‖((h.val * g : GL n 𝕜) : Matrix n n 𝕜)‖ :=
   (H.le_rightCosetOpNorm_iff.mp le_rfl) h
 
-/-- Left multiplication by an element of `H` does not change the coset norm. -/
+/-- Left multiplication by an element of {lean}`H` does not change the coset norm. -/
 @[simp] theorem rightCosetOpNorm_mul_left (g : unitaryGroupOf J) (h : H) :
     H.rightCosetOpNorm (h.val * g) = H.rightCosetOpNorm g := by
   simpa only [rightCosetOpNorm, Equiv.coe_mulRight, Subgroup.coe_mul, mul_assoc] using

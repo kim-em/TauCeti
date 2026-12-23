@@ -7,34 +7,44 @@ module
 
 public import TauCeti.Analysis.Matrix.JacobiSOR.Kahan
 public import TauCeti.Analysis.Matrix.JacobiSOR.YoungFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The optimal relaxation parameter of SOR
 
-Let `A` be a consistently ordered complex matrix of order at least one with nonzero diagonal
-entries, whose Jacobi matrix has real spectrum and spectral radius `β < 1`, and put
-`ω_opt = 2 / (1 + √(1 - β ^ 2))`. Then the SOR matrix `L_ω` has the smallest spectral radius
-exactly at `ω = ω_opt`, among all real relaxation parameters: `ρ(L_ω_opt) = ω_opt - 1`, and
-`ρ(L_ω) > ω_opt - 1` for every real `ω ≠ ω_opt`. Gauss–Seidel (`ω = 1`) has `ρ(L_1) = β ^ 2`.
+Let $`A` be a consistently ordered complex matrix of order at least one with nonzero diagonal
+entries, whose Jacobi matrix has real spectrum and spectral radius $`\beta < 1`, and put
+$`\omega_{\mathrm{opt}} = 2 / (1 + \sqrt{1 - \beta^2})`. Then the SOR matrix $`L_{\omega}` has the
+smallest spectral radius exactly at $`\omega = \omega_{\mathrm{opt}}`, among all real relaxation
+parameters: $`\rho(L_{\omega_{\mathrm{opt}}}) = \omega_{\mathrm{opt}} - 1`, and
+$`\rho(L_{\omega}) > \omega_{\mathrm{opt}} - 1` for every real $`\omega \ne \omega_{\mathrm{opt}}`.
+Gauss–Seidel ($`\omega = 1`) has $`\rho(L_1) = \beta^2`.
 
 The proof reads the values off Young's formula
-(`Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_eq`) for `0 ≤ ω < 2`, and uses Kahan's
-bound `ρ(L_ω) ≥ |ω - 1| ≥ 1` (`Matrix.ofReal_abs_sub_one_le_spectralRadius_sorMatrix`) for the
-other real `ω`. With `s = √(1 - β ^ 2)` and `q = 1 - ω + ω ^ 2 * β ^ 2 / 4`, Young's value for
-`0 ≤ ω ≤ ω_opt` is the square `(ω * β / 2 + √q) ^ 2`, and `ω_opt - 1 = (ω_opt * β / 2) ^ 2`; the
-identity `q - ((ω_opt - ω) * β / 2) ^ 2 = (ω_opt - ω) * s` then shows that the value exceeds
-`ω_opt - 1` for `ω < ω_opt`. For `ω_opt < ω < 2` the value is `ω - 1 > ω_opt - 1`.
+({name}`Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_eq`) for $`0 \le \omega < 2`, and uses
+Kahan's bound $`\rho(L_{\omega}) \ge |\omega - 1| \ge 1`
+({name}`Matrix.ofReal_abs_sub_one_le_spectralRadius_sorMatrix`) for the other real $`\omega`. With
+$`s = \sqrt{1 - \beta^2}` and $`q = 1 - \omega + \omega^2 \cdot \beta^2 / 4`, Young's value for
+$`0 \le \omega \le \omega_{\mathrm{opt}}` is the square $`(\omega \cdot \beta / 2 + \sqrt{q})^2`,
+and $`\omega_{\mathrm{opt}} - 1 = (\omega_{\mathrm{opt}} \cdot \beta / 2)^2`; the identity
+$`q - ((\omega_{\mathrm{opt}} - \omega) \cdot \beta / 2)^2 = (\omega_{\mathrm{opt}} - \omega) \cdot s`
+then shows that the value exceeds $`\omega_{\mathrm{opt}} - 1` for
+$`\omega < \omega_{\mathrm{opt}}`. For $`\omega_{\mathrm{opt}} < \omega < 2` the value is
+$`\omega - 1 > \omega_{\mathrm{opt}} - 1`.
 
 ## Main declarations
 
-* `Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_omegaOpt`: `ρ(L_ω_opt) = ω_opt - 1`,
-  every other real `ω` gives a strictly larger spectral radius, and `ρ(L_1) = β ^ 2`.
+* {forward}`Matrix.IsConsistentlyOrdered.spectralRadius_sorMatrix_omegaOpt`:
+  $`\rho(L_{\omega_{\mathrm{opt}}}) = \omega_{\mathrm{opt}} - 1`, every other real $`\omega` gives a
+  strictly larger spectral radius, and $`\rho(L_1) = \beta^2`.
 
 ## References
 
-* Richard S. Varga, *Matrix Iterative Analysis*, second edition, Springer, 2000: Theorem 4.7 and
+* Richard S. Varga, _Matrix Iterative Analysis_, second edition, Springer, 2000: Theorem 4.7 and
   (4.35), p. 125.
-* Wolfgang Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, second edition,
+* Wolfgang Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, second edition,
   Springer, 2016: Theorem 4.27(c), p. 81.
 -/
 
@@ -48,12 +58,14 @@ section Scalar
 
 variable {β s ωopt : ℝ}
 
-/-- With `s ^ 2 = 1 - β ^ 2` and `ω_opt * (1 + s) = 2`: `ω_opt - 1 = (ω_opt * β / 2) ^ 2`. -/
+/-- With $`s^2 = 1 - \beta^2` and $`\omega_{\mathrm{opt}} \cdot (1 + s) = 2`:
+$`\omega_{\mathrm{opt}} - 1 = (\omega_{\mathrm{opt}} \cdot \beta / 2)^2`. -/
 private theorem omegaOpt_sub_one_eq (hs2 : s ^ 2 = 1 - β ^ 2) (hopt : ωopt * (1 + s) = 2) :
     ωopt - 1 = (ωopt * β / 2) ^ 2 := by
   linear_combination (-ωopt ^ 2 / 4) * hs2 + (1 / 2 - ωopt * (1 - s) / 4) * hopt
 
-/-- At `ω = ω_opt`, Young's value is `ω_opt - 1`: the discriminant `q` vanishes there. -/
+/-- At $`\omega = \omega_{\mathrm{opt}}`, Young's value is $`\omega_{\mathrm{opt}} - 1`: the
+discriminant $`q` vanishes there. -/
 private theorem young_omegaOpt (hs2 : s ^ 2 = 1 - β ^ 2) (hopt : ωopt * (1 + s) = 2) :
     1 - ωopt + ωopt ^ 2 * β ^ 2 / 2 + ωopt * β * √(1 - ωopt + ωopt ^ 2 * β ^ 2 / 4) =
       ωopt - 1 := by
@@ -62,7 +74,7 @@ private theorem young_omegaOpt (hs2 : s ^ 2 = 1 - β ^ 2) (hopt : ωopt * (1 + s
   rw [hq, Real.sqrt_zero, mul_zero]
   linear_combination 2 * hq
 
-/-- For `ω < ω_opt`, Young's value exceeds `ω_opt - 1`. -/
+/-- For $`\omega < \omega_{\mathrm{opt}}`, Young's value exceeds $`\omega_{\mathrm{opt}} - 1`. -/
 private theorem omegaOpt_sub_one_lt_young {ω : ℝ} (hβ0 : 0 ≤ β) (hs0 : 0 < s)
     (hs2 : s ^ 2 = 1 - β ^ 2) (hopt : ωopt * (1 + s) = 2) (hω : ω < ωopt) :
     ωopt - 1 < 1 - ω + ω ^ 2 * β ^ 2 / 2 + ω * β * √(1 - ω + ω ^ 2 * β ^ 2 / 4) := by
@@ -84,11 +96,12 @@ end Scalar
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **The optimal relaxation parameter.** Let `A` be a consistently ordered complex matrix of
-order at least one with nonzero diagonal entries, whose Jacobi matrix has real spectrum and
-spectral radius `β < 1`, and let `ω_opt = 2 / (1 + √(1 - β ^ 2))`. Then the SOR matrix has
-spectral radius `ω_opt - 1` at `ω_opt`, every other real `ω` gives a strictly larger spectral
-radius, and Gauss–Seidel has spectral radius `β ^ 2`. -/
+/-- *The optimal relaxation parameter.* Let {lean}`A` be a consistently ordered complex matrix of
+order at least one with nonzero diagonal entries, whose Jacobi matrix has real spectrum and spectral
+radius $`\beta < 1`, and let $`\omega_{\mathrm{opt}} = 2 / (1 + \sqrt{1 - \beta^2})`. Then the SOR
+matrix has spectral radius $`\omega_{\mathrm{opt}} - 1` at $`\omega_{\mathrm{opt}}`, every other
+real $`\omega` gives a strictly larger spectral radius, and Gauss–Seidel has spectral radius
+$`\beta^2`. -/
 theorem IsConsistentlyOrdered.spectralRadius_sorMatrix_omegaOpt [Nonempty ι] {A : Matrix ι ι ℂ}
     (hD : ∀ i, A i i ≠ 0) (hA : IsConsistentlyOrdered A)
     (hreal : ∀ μ ∈ spectrum ℂ (jacobiMatrix A), μ.im = 0)

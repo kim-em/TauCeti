@@ -13,37 +13,49 @@ import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel length bounds for unitary positions
 
-Let `𝕜` be an `RCLike` field and `J₁ = splitGram ϱ (middleGram (κ := κ) (1 : 𝕜))` the split form
-of signature `(card κ + ϱ, ϱ + 1)`. Every unitary position `(v, i₀)` of `U(κ)` in `U(J₁)`
-automatically has last-vector norm `-1` by signature counting
-(`TauCeti.IsUnitaryPosition.gram_last_eq_neg_one`).
+Let $`\mathbb{k}` be an {name}`RCLike` field and
+$`J_1 = \operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))` the split form of signature
+$`(\operatorname{card} \kappa + \varrho, \varrho + 1)`. Every unitary position $`(v, i_0)` of
+$`U(\kappa)` in $`U(J_1)` automatically has last-vector norm $`-1` by signature counting
+({forward}`TauCeti.IsUnitaryPosition.gram_last_eq_neg_one`).
 
-For any `x ∈ U(J₁)` carrying `v` to `besselFrameMatrix`, if the columns of `v` extend to a family
-`w 0, …, w (2 * ϱ)` of Euclidean norm at most `M` whose `J₁`-pairings for `ϱ < a` vanish when
-`a + b < 2 * ϱ` and have modulus at least `1` when `a + b = 2 * ϱ`, then `x` has graded Bessel
-length at most `(4 * ϱ + 4) * M`
-(`TauCeti.besselLength_splitGramGrading_le_of_mul_eq_besselFrameMatrix`). Completing the first `ϱ`
-columns of `v` to a hyperbolic frame with core `[i₀, v_last]`
-(`TauCeti.IsotropicSplitting.exists_dual_isotropic`) yields such an `x` for every unitary position
-`(v, i₀)` in `U(J₁)` over any `RCLike` field
-(`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_and_besselLength_le`), and transporting
-along a unitary frame `p` with `pᴴ J₁ p = J` gives the entrywise bound
-`(4 * ϱ + 4) * (√r * M)` where `r = Fintype.card (BesselIndex ϱ κ)`
-(`TauCeti.IsUnitaryPosition.exists_mul_mul_eq_besselFrameMatrix_and_besselLength_le`).
+For any $`x \in U(J_1)` carrying $`v` to {name}`TauCeti.besselFrameMatrix`, if the columns of $`v`
+extend to a family $`w(0), \ldots, w(2 \cdot \varrho)` of Euclidean norm at most $`M` whose
+$`J_1`-pairings for $`\varrho < a` vanish when $`a + b < 2 \cdot \varrho` and have modulus at least
+$`1` when $`a + b = 2 \cdot \varrho`, then $`x` has graded Bessel length at most
+$`(4 \cdot \varrho + 4) \cdot M`
+({forward}`TauCeti.besselLength_splitGramGrading_le_of_mul_eq_besselFrameMatrix`). Completing the
+first $`\varrho` columns of $`v` to a hyperbolic frame with core $`[i_0, v_{\mathrm{last}}]`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Existence")}`TauCeti.IsotropicSplitting.exists_dual_isotropic`)
+yields such an $`x` for every unitary position $`(v, i_0)` in $`U(J_1)` over any {name}`RCLike`
+field ({forward}`TauCeti.IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_and_besselLength_le`),
+and transporting along a unitary frame $`p` with $`p^H J_1 p = J` gives the entrywise bound
+$`(4 \cdot \varrho + 4) \cdot (\sqrt{r} \cdot M)` where
+$`r = \operatorname{card}(\operatorname{BesselIndex}(\varrho, \kappa))`
+({forward}`TauCeti.IsUnitaryPosition.exists_mul_mul_eq_besselFrameMatrix_and_besselLength_le`).
 
 ## Provenance
 
-Adapted from `New.DiscreteSeries.IsPosition.exists_mul_eq_frameCols_and_besselLength_le` and
-`New.DiscreteSeries.norm_frame_mulVec_le` in `grh/src/New/Spanning/Bessel/LargeFunction.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from `ℂ` to arbitrary `[RCLike 𝕜]` (including `ℝ`),
-deriving the last-vector sign `-1` over `RCLike` fields, completing the isotropic frame directly via
-`TauCeti.IsotropicSplitting.exists_dual_isotropic`, and using the linear constant `4 * ϱ + 4` from
-`TauCeti.besselLength_le_of_antidiagonal_pairing`.
+Adapted from the source's lemma completing a position to a frame with a Bessel length bound and the
+source's lemma bounding the norm of a frame applied to a vector in
+[grh/src/New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1], Apache
+2.0, Copyright 2026 Anthropic, PBC), generalized from $`\mathbb{C}` to arbitrary
+{forward_lean}`[RCLike 𝕜]` (including $`\mathbb{R}`), deriving the last-vector sign $`-1` over
+{name}`RCLike` fields, completing the isotropic frame directly via
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Existence")}`TauCeti.IsotropicSplitting.exists_dual_isotropic`,
+and using the linear constant $`4 \cdot \varrho + 4` from
+{name}`TauCeti.besselLength_le_of_antidiagonal_pairing`.
+
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -58,8 +70,10 @@ section RCLike
 variable {𝕜 : Type*} [RCLike 𝕜] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 variable (𝕜 ϱ κ) in
-/-- The split form `splitGram ϱ (middleGram 1)` is negative definite on a subspace of dimension
-`ϱ + 1`, spanned by `e_a - e*_a` (`a : Fin ϱ`) and `z`. -/
+/-- The split form $`\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1))` is negative
+definite on a subspace of dimension $`\varrho + 1`, spanned by $`e_a - e^*_a`
+($`a \in \operatorname{Fin}(\varrho)`) and $`z`.
+-/
 private theorem exists_finrank_neg_splitGram :
     ∃ W : Submodule 𝕜 (BesselIndex ϱ κ → 𝕜),
       finrank 𝕜 W = ϱ + 1 ∧
@@ -88,10 +102,12 @@ private theorem exists_finrank_neg_splitGram :
     rw [heig, dotProduct_neg, map_neg, neg_lt_zero]
     simpa only [one_mulVec] using Matrix.PosDef.one.re_dotProduct_pos hd
 
-/-- Over an `RCLike` field, every unitary position `(v, i₀)` of `U(κ)` in
-`U(splitGram ϱ (middleGram 1))` has last-vector norm `-1`: a positive last-vector norm would give a
-positive semidefinite subspace of dimension `card κ + ϱ + 1` meeting a negative definite subspace
-of dimension `ϱ + 1` only at `0`, exceeding `card (BesselIndex ϱ κ) = card κ + 2 * ϱ + 1`. -/
+/-- Over an {name}`RCLike` field, every unitary position $`(v, i_0)` of $`U(\kappa)` in
+$`U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)))` has last-vector norm $`-1`: a
+positive last-vector norm would give a positive semidefinite subspace of dimension
+$`\operatorname{card} \kappa + \varrho + 1` meeting a negative definite subspace of dimension
+$`\varrho + 1` only at $`0`, exceeding
+{lean}`Fintype.card (BesselIndex ϱ κ) = Fintype.card κ + 2 * ϱ + 1`. -/
 theorem IsUnitaryPosition.gram_last_eq_neg_one
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) 𝕜} {i₀ : Matrix (BesselIndex ϱ κ) κ 𝕜}
     (hP : IsUnitaryPosition (splitGram ϱ (middleGram (κ := κ) (1 : 𝕜))) 1 ϱ v i₀) :
@@ -122,11 +138,13 @@ theorem IsUnitaryPosition.gram_last_eq_neg_one
     simp only [Fintype.card_sum, Fintype.card_fin, Fintype.card_unit]
     omega) hdisj
 
-/-- **Graded Bessel length bound for an isometry carrying a frame to `besselFrameMatrix`.** If
-`x ∈ U(splitGram ϱ (middleGram 1))` satisfies `x * v = besselFrameMatrix` and the columns of `v`
-extend to `w 0, …, w (2 * ϱ)` of Euclidean norm at most `M` whose pairings for `ϱ < a` vanish when
-`a + b < 2 * ϱ` and have modulus at least `1` when `a + b = 2 * ϱ`, then `x` has graded Bessel
-length at most `(4 * ϱ + 4) * M`. -/
+/-- *Graded Bessel length bound for an isometry carrying a frame to {name}`besselFrameMatrix`.* If
+$`x \in U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)))` satisfies
+$`x \cdot v = \operatorname{besselFrameMatrix}` and the columns of {lean}`v` extend to
+$`w(0), \ldots, w(2 \cdot \varrho)` of Euclidean norm at most {lean}`M` whose pairings for
+$`\varrho < a` vanish when $`a + b < 2 \cdot \varrho` and have modulus at least $`1` when
+$`a + b = 2 \cdot \varrho`, then {lean}`x` has graded Bessel length at most
+$`(4 \cdot \varrho + 4) \cdot M`. -/
 theorem besselLength_splitGramGrading_le_of_mul_eq_besselFrameMatrix
     (x : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) (1 : 𝕜))))
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) 𝕜}
@@ -176,12 +194,14 @@ theorem besselLength_splitGramGrading_le_of_mul_eq_besselFrameMatrix
     (fun a b ha hab ↦ by rw [hpair]; exact hzero a b ha hab)
     (fun a b ha hab ↦ by rw [hpair]; exact hdiag a b ha hab)
 
-/-- **Hyperbolic frame completion with a Bessel length bound.** Over any `RCLike` field, if
-`(v, i₀)` is a unitary position of `U(κ)` in `U(splitGram ϱ (middleGram 1))` whose columns extend
-to `w 0, …, w (2 * ϱ)` of Euclidean norm at most `M` whose pairings for `ϱ < a` vanish when
-`a + b < 2 * ϱ` and have modulus at least `1` when `a + b = 2 * ϱ`, then some `x` carries
-`(v, i₀)` to `(besselFrameMatrix, besselInclusionMatrix)` with graded Bessel length at most
-`(4 * ϱ + 4) * M`. -/
+/-- *Hyperbolic frame completion with a Bessel length bound.* Over any {name}`RCLike` field, if
+$`(v, i_0)` is a unitary position of $`U(\kappa)` in
+$`U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)))` whose columns extend to
+$`w(0), \ldots, w(2 \cdot \varrho)` of Euclidean norm at most {lean}`M` whose pairings for
+$`\varrho < a` vanish when $`a + b < 2 \cdot \varrho` and have modulus at least $`1` when
+$`a + b = 2 \cdot \varrho`, then some $`x` carries $`(v, i_0)` to
+({name}`besselFrameMatrix`, {name}`besselInclusionMatrix`) with graded Bessel length at most
+$`(4 \cdot \varrho + 4) \cdot M`. -/
 theorem IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_and_besselLength_le
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) 𝕜} {i₀ : Matrix (BesselIndex ϱ κ) κ 𝕜}
     (hP : IsUnitaryPosition (splitGram ϱ (middleGram (κ := κ) (1 : 𝕜))) 1 ϱ v i₀)
@@ -205,13 +225,15 @@ theorem IsUnitaryPosition.exists_mul_eq_besselFrameMatrix_and_besselLength_le
   exact ⟨x, hxi, hxv,
     besselLength_splitGramGrading_le_of_mul_eq_besselFrameMatrix x hxv hw hM hzero hdiag⟩
 
-/-- **Unitary change-of-frame version with entrywise vector bounds.** Over any `RCLike` field, if
-`p ∈ U(BesselIndex ϱ κ)` satisfies `pᴴ * splitGram ϱ (middleGram 1) * p = J` and `(v, i₀)` is a
-unitary position in `U(J)` extending to `w 0, …, w (2 * ϱ)` with entrywise bound `M` whose
-`J`-pairings for `ϱ < a` vanish when `a + b < 2 * ϱ` and have modulus at least `1` when
-`a + b = 2 * ϱ`, then some `x ∈ U(splitGram ϱ (middleGram 1))` carries `(p * v, p * i₀)` to
-`(besselFrameMatrix, besselInclusionMatrix)` with graded Bessel length at most
-`(4 * ϱ + 4) * (√(Fintype.card (BesselIndex ϱ κ)) * M)`. -/
+/-- *Unitary change-of-frame version with entrywise vector bounds.* Over any {name}`RCLike` field,
+if $`p \in U(\operatorname{BesselIndex}(\varrho, \kappa))` satisfies
+$`p^H \cdot \operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)) \cdot p = J` and
+$`(v, i_0)` is a unitary position in $`U(J)` extending to $`w(0), \ldots, w(2 \cdot \varrho)` with
+entrywise bound {lean}`M` whose {name}`J`-pairings for $`\varrho < a` vanish when
+$`a + b < 2 \cdot \varrho` and have modulus at least $`1` when $`a + b = 2 \cdot \varrho`, then some
+$`x \in U(\operatorname{splitGram}(\varrho, \operatorname{middleGram}(1)))` carries
+$`(p \cdot v, p \cdot i_0)` to ({name}`besselFrameMatrix`, {name}`besselInclusionMatrix`) with
+graded Bessel length at most {lean}`(4 * ϱ + 4) * (√(Fintype.card (BesselIndex ϱ κ)) * M)`. -/
 theorem IsUnitaryPosition.exists_mul_mul_eq_besselFrameMatrix_and_besselLength_le
     {J : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) 𝕜}
     {v : Matrix (BesselIndex ϱ κ) (Fin (ϱ + 1)) 𝕜} {i₀ : Matrix (BesselIndex ϱ κ) κ 𝕜}

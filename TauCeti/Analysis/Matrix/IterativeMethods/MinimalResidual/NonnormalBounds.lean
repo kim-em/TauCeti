@@ -12,50 +12,56 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual bounds for GMRES with a non-normal matrix
 
-Let `x_k` be a `k`-th minimal residual (GMRES) iterate for `A x = b` from `x₀`
-(`Matrix.IsGMRESIterate`), with residual `r_k = b - A x_k`, over `ℝ` or `ℂ`. For a normal matrix,
-`‖r_k‖` is bounded by the values on the spectrum of `A` of any polynomial `p` of degree at most `k`
-with `p(0) = 1`. This file gives two bounds for matrices that need not be normal. The norms are
-the Euclidean norm of vectors, written `Matrix.energyNorm 1`, and the spectral norm of matrices.
+Let $`x_k` be a $`k`-th minimal residual (GMRES) iterate for $`A x = b` from $`x_0`
+({name}`Matrix.IsGMRESIterate`), with residual $`r_k = b - A x_k`, over $`\mathbb{R}` or
+$`\mathbb{C}`. For a normal matrix, $`\|r_k\|` is bounded by the values on the spectrum of $`A` of
+any polynomial $`p` of degree at most $`k` with $`p(0) = 1`. This file gives two bounds for matrices
+that need not be normal. The norms are the Euclidean norm of vectors, written
+{name}`Matrix.energyNorm` with the matrix $`1`, and the spectral norm of matrices.
 
-If `A = V diag(d) V⁻¹`, then `p(A) = V diag(p(d)) V⁻¹`, and the bound for normal matrices holds with
-the condition number `κ(V) = ‖V‖ ‖V⁻¹‖` of the eigenvector matrix as an additional factor:
-`‖r_k‖ ≤ κ(V) max |p(d i)| ‖r₀‖`.
+If $`A = V \operatorname{diag}(d) V^{-1}`, then $`p(A) = V \operatorname{diag}(p(d)) V^{-1}`, and
+the bound for normal matrices holds with the condition number $`\kappa(V) = \|V\| \|V^{-1}\|` of the
+eigenvector matrix as an additional factor: $`\|r_k\| \le \kappa(V) \max |p(d i)| \|r_0\|`.
 
-If instead the field of values of `A` stays away from `0`, say `|v* A v| ≥ ν > 0` for every unit
-vector `v`, then `A` is invertible and `‖r_k‖ ≤ (1 - ν² / ‖A‖²)^(k/2) ‖r₀‖` (Elman). The factor is
-that of one step of the method which minimises `‖r - α A r‖` over the scalars `α`: the minimum is
-the distance from `r` to the line spanned by `A r`, and the projection of `r` to this line has
-norm at least `|r* A r| / ‖A r‖ ≥ (ν / ‖A‖) ‖r‖`. Each residual of GMRES is at most the result of
-such a step applied to the previous one.
+If instead the field of values of $`A` stays away from $`0`, say $`|v^* A v| \ge \nu > 0` for every
+unit vector $`v`, then $`A` is invertible and $`\|r_k\| \le (1 - \nu^2 / \|A\|^2)^{k/2} \|r_0\|`
+(Elman). The factor is that of one step of the method which minimises $`\|r - \alpha A r\|` over the
+scalars $`\alpha`: the minimum is the distance from $`r` to the line spanned by $`A r`, and the
+projection of $`r` to this line has norm at least $`|r^* A r| / \|A r\| \ge (\nu / \|A\|) \|r\|`.
+Each residual of GMRES is at most the result of such a step applied to the previous one.
 
 ## Main results
 
-* `Matrix.l2_opNorm_aeval_le_conditionNumber_mul`: `‖p(A)‖ ≤ κ(V) M` if `A = V diag(d) V⁻¹` and
-  `|p(d i)| ≤ M` for every `i`.
-* `Matrix.IsGMRESIterate.energyNorm_one_residual_le_conditionNumber`: the bound for diagonalizable
-  matrices.
-* `Matrix.exists_energyNorm_one_sub_smul_mulVec_le`: the one-step estimate
-  `‖v - α A v‖ ≤ √(1 - ν² / ‖A‖²) ‖v‖` for some `α`.
-* `Matrix.IsGMRESIterate.energyNorm_one_residual_succ_le_sub_smul_mulVec`: the residual of a
-  `(k + 1)`-st iterate is at most `‖r_k - α A r_k‖`, for every `α`.
-* `Matrix.IsGMRESIterate.energyNorm_one_residual_le_of_fieldOfValues`: the field-of-values bound.
+* {forward}`Matrix.l2_opNorm_aeval_le_conditionNumber_mul`: $`\|p(A)\| \le \kappa(V) M` if
+  $`A = V \operatorname{diag}(d) V^{-1}` and $`|p(d i)| \le M` for every $`i`.
+* {forward}`Matrix.IsGMRESIterate.energyNorm_one_residual_le_conditionNumber`: the bound for
+  diagonalizable matrices.
+* {forward}`Matrix.exists_energyNorm_one_sub_smul_mulVec_le`: the one-step estimate
+  $`\|v - \alpha A v\| \le \sqrt{1 - \nu^2 / \|A\|^2} \|v\|` for some $`\alpha`.
+* {forward}`Matrix.IsGMRESIterate.energyNorm_one_residual_succ_le_sub_smul_mulVec`: the residual of
+  a $`(k + 1)`-st iterate is at most $`\|r_k - \alpha A r_k\|`, for every $`\alpha`.
+* {forward}`Matrix.IsGMRESIterate.energyNorm_one_residual_le_of_fieldOfValues`: the field-of-values
+  bound.
 
 ## References
 
-* L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, SIAM, 1997, Theorem 35.2.
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM, 2003: Proposition 6.32
+* L. N. Trefethen, D. Bau, _Numerical Linear Algebra_, SIAM, 1997, Theorem 35.2.
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM, 2003: Proposition 6.32
   (diagonalizable matrices) and Theorem 5.10 (one step, for real matrices).
-* A. Greenbaum, *Iterative Methods for Solving Linear Systems*, SIAM, 1997, Theorem 2.2.2 and
+* A. Greenbaum, _Iterative Methods for Solving Linear Systems_, SIAM, 1997, Theorem 2.2.2 and
   (3.16).
 * S. C. Eisenstat, H. C. Elman, M. H. Schultz, *Variational iterative methods for nonsymmetric
   systems of linear equations*, SIAM J. Numer. Anal. 20 (1983), 345–357.
-* The field-of-values bound is adapted from B. Braams, `lean-NASC`,
-  <https://github.com/bjbraams/lean-NASC>.
+* The field-of-values bound is adapted from B. Braams,
+  [bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC),
+  {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -70,8 +76,8 @@ variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A : Matr
 
 /-! ### Diagonalizable matrices -/
 
-/-- If `A = V diag(d) V⁻¹` with `V` invertible and `|p(d i)| ≤ M` for every `i`, then the spectral
-norm of `p(A)` is at most `κ(V) M`. -/
+/-- If $`A = V \operatorname{diag}(d) V^{-1}` with {lean}`V` invertible and $`|p(d i)| \le M` for
+every $`i`, then the spectral norm of $`p(A)` is at most $`\kappa(V) M`. -/
 theorem l2_opNorm_aeval_le_conditionNumber_mul {V : Matrix ι ι 𝕜} (hV : IsUnit V) {d : ι → 𝕜}
     (hA : A = V * diagonal d * V⁻¹) {p : 𝕜[X]} {M : ℝ} (hM : ∀ i, ‖p.eval (d i)‖ ≤ M) :
     ‖aeval A p‖ ≤ TauCeti.conditionNumber V * M := by
@@ -90,9 +96,10 @@ theorem l2_opNorm_aeval_le_conditionNumber_mul {V : Matrix ι ι 𝕜} (hV : IsU
     _ ≤ ‖V‖ * M * ‖V⁻¹‖ := by gcongr
     _ = ‖V‖ * ‖V⁻¹‖ * M := mul_right_comm _ _ _
 
-/-- **The bound for diagonalizable matrices.** Let `A = V diag(d) V⁻¹` with `V` invertible. If a
-polynomial `p` of degree at most `k` with `p(0) = 1` satisfies `|p(d i)| ≤ M` for every `i`, then
-every `k`-th minimal residual iterate has residual at most `κ(V) M ‖r₀‖`. -/
+/-- *The bound for diagonalizable matrices.* Let $`A = V \operatorname{diag}(d) V^{-1}` with
+{lean}`V` invertible. If a polynomial {lean}`p` of degree at most {lean}`k` with $`p(0) = 1`
+satisfies $`|p(d i)| \le M` for every $`i`, then every {lean}`k`-th minimal residual iterate has
+residual at most $`\kappa(V) M \|r_0\|`. -/
 theorem IsGMRESIterate.energyNorm_one_residual_le_conditionNumber {V : Matrix ι ι 𝕜}
     (hV : IsUnit V) {d : ι → 𝕜} (hA : A = V * diagonal d * V⁻¹) {b x₀ x : ι → 𝕜} {k : ℕ}
     (hx : IsGMRESIterate A b x₀ k x) {p : 𝕜[X]} (hp : p.natDegree ≤ k) (hp0 : p.eval 0 = 1)
@@ -106,7 +113,8 @@ theorem IsGMRESIterate.energyNorm_one_residual_le_conditionNumber {V : Matrix ι
 
 /-! ### The field of values -/
 
-/-- A lower bound `ν` for `|v* A v|` on the unit sphere gives `ν ‖v‖² ≤ |v* A v|` for all `v`. -/
+/-- A lower bound {lean}`ν` for $`|v^* A v|` on the unit sphere gives $`\nu \|v\|^2 \le |v^* A v|`
+for all {lean}`v`. -/
 theorem mul_energyNorm_one_sq_le_norm_star_dotProduct_mulVec {ν : ℝ}
     (hW : ∀ v : ι → 𝕜, energyNorm 1 v = 1 → ν ≤ ‖star v ⬝ᵥ (A *ᵥ v)‖) (v : ι → 𝕜) :
     ν * energyNorm 1 v ^ 2 ≤ ‖star v ⬝ᵥ (A *ᵥ v)‖ := by
@@ -122,7 +130,7 @@ theorem mul_energyNorm_one_sq_le_norm_star_dotProduct_mulVec {ν : ℝ}
         gcongr
     _ = ‖star v ⬝ᵥ (A *ᵥ v)‖ := by field_simp
 
-/-- A matrix with `|v* A v| ≥ ν > 0` for every unit vector `v` is invertible. -/
+/-- A matrix with $`|v^* A v| \ge \nu > 0` for every unit vector $`v` is invertible. -/
 theorem isUnit_of_forall_le_norm_star_dotProduct_mulVec {ν : ℝ} (hν : 0 < ν)
     (hW : ∀ v : ι → 𝕜, energyNorm 1 v = 1 → ν ≤ ‖star v ⬝ᵥ (A *ᵥ v)‖) : IsUnit A := by
   refine (MulEquiv.isUnit_map (toEuclideanCLM (n := ι) (𝕜 := 𝕜))).1
@@ -135,8 +143,8 @@ theorem isUnit_of_forall_le_norm_star_dotProduct_mulVec {ν : ℝ} (hν : 0 < ν
   simp only [← ofLp_toEuclideanCLM, WithLp.toLp_ofLp] at h
   simpa only [NNReal.coe_mk] using h
 
-/-- **One step of residual minimisation.** If `ν ‖v‖² ≤ |v* A v|` with `0 ≤ ν`, then
-`‖v - α A v‖ ≤ √(1 - ν² / ‖A‖²) ‖v‖` for some scalar `α`. -/
+/-- *One step of residual minimisation.* If $`\nu \|v\|^2 \le |v^* A v|` with $`0 \le \nu`, then
+$`\|v - \alpha A v\| \le \sqrt{1 - \nu^2 / \|A\|^2} \|v\|` for some scalar $`\alpha`. -/
 theorem exists_energyNorm_one_sub_smul_mulVec_le {ν : ℝ} (hν : 0 ≤ ν) {v : ι → 𝕜}
     (hv : ν * energyNorm 1 v ^ 2 ≤ ‖star v ⬝ᵥ (A *ᵥ v)‖) :
     ∃ α : 𝕜, energyNorm 1 (v - α • A *ᵥ v) ≤ √(1 - ν ^ 2 / ‖A‖ ^ 2) * energyNorm 1 v := by
@@ -172,9 +180,9 @@ theorem exists_energyNorm_one_sub_smul_mulVec_le {ν : ℝ} (hν : 0 ≤ ν) {v 
   rw [← Real.sqrt_sq (norm_nonneg w), ← Real.sqrt_mul' _ (sq_nonneg _)]
   exact Real.le_sqrt_of_sq_le (by linarith)
 
-/-- **Consecutive residuals.** If `x` is a `k`-th and `y` a `(k + 1)`-st minimal residual iterate
-from the same starting vector, then `‖b - A y‖ ≤ ‖r - α A r‖` for `r = b - A x` and every scalar
-`α`. -/
+/-- *Consecutive residuals.* If {lean}`x` is a {lean}`k`-th and {lean}`y` a $`(k + 1)`-st minimal
+residual iterate from the same starting vector, then $`\|b - A y\| \le \|r - \alpha A r\|` for
+$`r = b - A x` and every scalar {lean}`α`. -/
 theorem IsGMRESIterate.energyNorm_one_residual_succ_le_sub_smul_mulVec {b x₀ x y : ι → 𝕜}
     {k : ℕ} (hx : IsGMRESIterate A b x₀ k x) (hy : IsGMRESIterate A b x₀ (k + 1) y) (α : 𝕜) :
     energyNorm 1 (b - A *ᵥ y) ≤ energyNorm 1 (b - A *ᵥ x - α • A *ᵥ (b - A *ᵥ x)) := by
@@ -189,9 +197,9 @@ theorem IsGMRESIterate.energyNorm_one_residual_succ_le_sub_smul_mulVec {b x₀ x
   rwa [map_mul, hstep, ← mulVec_mulVec, ← hpx, sub_mulVec, one_mulVec, smul_mulVec,
     ← energyNorm_one, ← energyNorm_one] at h
 
-/-- **The field-of-values bound** (Elman). If `|v* A v| ≥ ν > 0` for every unit vector `v`, then
-`A` is invertible, `ν ≤ ‖A‖` when the order is positive, and every `k`-th minimal residual iterate
-has residual at most `(1 - ν² / ‖A‖²)^(k/2) ‖r₀‖`. -/
+/-- *The field-of-values bound* (Elman). If $`|v^* A v| \ge \nu > 0` for every unit vector $`v`,
+then {lean}`A` is invertible, $`\nu \le \|A\|` when the order is positive, and every $`k`-th minimal
+residual iterate has residual at most $`(1 - \nu^2 / \|A\|^2)^{k/2} \|r_0\|`. -/
 theorem IsGMRESIterate.energyNorm_one_residual_le_of_fieldOfValues {ν : ℝ} (hν : 0 < ν)
     (hW : ∀ v : ι → 𝕜, energyNorm 1 v = 1 → ν ≤ ‖star v ⬝ᵥ (A *ᵥ v)‖) :
     IsUnit A ∧ (Nonempty ι → ν ≤ ‖A‖) ∧

@@ -8,39 +8,45 @@ module
 public import TauCeti.Analysis.Matrix.SymplecticGroup.Connected
 public import TauCeti.Analysis.Matrix.SymplecticGroup.UnitaryFrame
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic naturality of the Maslov index of a pair of Lagrangian paths
 
-The Maslov index of a pair of paths of Lagrangians `Λ t = γ t ℝⁿ` and `Λ' t = δ t ℝⁿ` of `ℂⁿ`
-(`Matrix.UnitaryGroup.pairMaslovIndex`) is defined through unitary frames, and it is invariant
+The Maslov index of a pair of paths of Lagrangians $`\Lambda t = \gamma t \mathbb{R}^n` and
+$`\Lambda' t = \delta t \mathbb{R}^n` of $`\mathbb{C}^n`
+({name}`Matrix.UnitaryGroup.pairMaslovIndex`) is defined through unitary frames, and it is invariant
 under moving both paths by a path of unitary matrices
-(`Matrix.UnitaryGroup.pairMaslovIndex_mul_mul`). Robbin and Salamon's naturality axiom is
+({name}`Matrix.UnitaryGroup.pairMaslovIndex_mul_mul`). Robbin and Salamon's naturality axiom is
 invariance under the larger group of real symplectic matrices, which is the group of changes of
-symplectic trivialization. This file proves it: moving both paths by a path `Ψ` of symplectic
+symplectic trivialization. This file proves it: moving both paths by a path $`\Psi` of symplectic
 matrices does not change the pair index,
-`μ(Ψ Λ, Ψ Λ') = μ(Λ, Λ')` (`Matrix.UnitaryGroup.pairMaslovIndex_imageUnitaryFrame`).
+$`\mu(\Psi \Lambda, \Psi \Lambda') = \mu(\Lambda, \Lambda')`
+({forward}`Matrix.UnitaryGroup.pairMaslovIndex_imageUnitaryFrame`).
 
-Moving a Lagrangian by a symplectic matrix `Ψ`, acting on `ℂⁿ` in the real coordinates
-`(Re z, Im z)` (`Matrix.realCoordLin`), gives a Lagrangian with the unitary frame
-`TauCeti.GLSymplectic.imageUnitaryFrame Ψ U`, continuous in `Ψ` and `U`.
+Moving a Lagrangian by a symplectic matrix $`\Psi`, acting on $`\mathbb{C}^n` in the real
+coordinates $`(\operatorname{Re} z, \operatorname{Im} z)` ({name}`Matrix.realCoordLin`), gives a
+Lagrangian with the unitary frame {name}`TauCeti.GLSymplectic.imageUnitaryFrame` Ψ U, continuous in
+$`\Psi` and $`U`.
 
-The proof of naturality joins the identity to `Ψ` inside the symplectic group, which is path
-connected, and moves the two paths of Lagrangians along the way. Each symplectic matrix is a
-linear isomorphism, so at the two ends of the paths the intersections keep their dimension, and the
+The proof of naturality joins the identity to $`\Psi` inside the symplectic group, which is path
+connected, and moves the two paths of Lagrangians along the way. Each symplectic matrix is a linear
+isomorphism, so at the two ends of the paths the intersections keep their dimension, and the
 homotopy axiom with moving endpoints
-(`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_homotopy_of_finrank_eq`) applies. The general form
-(`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin`) accepts any unitary
-frames of the moved Lagrangians.
+({name}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_homotopy_of_finrank_eq`) applies. The general form
+({forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin`) accepts any
+unitary frames of the moved Lagrangians.
 
 ## Main declarations
 
-* `Matrix.UnitaryGroup.pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin`,
-  `Matrix.UnitaryGroup.pairMaslovIndex_imageUnitaryFrame`: the naturality axiom.
+* {forward}`Matrix.UnitaryGroup.pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin`,
+  {forward}`Matrix.UnitaryGroup.pairMaslovIndex_imageUnitaryFrame`: the naturality axiom.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827--844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827--844,
   Theorem 3.2 (the naturality axiom for pairs of Lagrangian paths).
 -/
 
@@ -55,10 +61,11 @@ open TauCeti.GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Symplectic naturality of the pair index.** Let `Ψ` be a path of symplectic matrices, and
-let `γ'` and `δ'` be paths of unitary frames of the images `Ψ t (γ t ℝⁿ)` and `Ψ t (δ t ℝⁿ)` of
-the paths of Lagrangians framed by `γ` and `δ`. Then the pairs `(γ', δ')` and `(γ, δ)` have the
-same pair index: `μ(Ψ Λ, Ψ Λ') = μ(Λ, Λ')`. -/
+/-- *Symplectic naturality of the pair index.* Let {lean}`Ψ` be a path of symplectic matrices, and
+let {lean}`γ'` and {lean}`δ'` be paths of unitary frames of the images $`\Psi(t)(\gamma(t)(\mathbb{R}^n))` and
+$`\Psi(t)(\delta(t)(\mathbb{R}^n))` of the paths of Lagrangians framed by {lean}`γ` and {lean}`δ`. Then the pairs
+$`(\gamma', \delta')` and $`(\gamma, \delta)` have the same pair index:
+$`\mu(\Psi \Lambda, \Psi \Lambda') = \mu(\Lambda, \Lambda')`. -/
 theorem pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin {A B : GLSymplectic n ℝ}
     (Ψ : Path A B) {U V U' V' X Y X' Y' : unitaryGroup n ℂ} (γ : Path U V) (δ : Path U' V')
     (γ' : Path X Y) (δ' : Path X' Y')
@@ -103,9 +110,9 @@ theorem pairMaslovIndex_eq_of_realImage_eq_map_realCoordLin {A B : GLSymplectic 
         pairMaslovIndex_eq_of_souriau_eq (fun t ↦ by simp [F₀, F, hg₀])
           (fun t ↦ by simp [G₀, G, hg₀])
 
-/-- **Symplectic naturality of the pair index.** Moving both paths of Lagrangians by the same path
-`Ψ` of symplectic matrices, through the unitary frames
-`TauCeti.GLSymplectic.imageUnitaryFrame`, does not change the pair index. -/
+/-- *Symplectic naturality of the pair index.* Moving both paths of Lagrangians by the same path
+{lean}`Ψ` of symplectic matrices, through the unitary frames
+{name}`TauCeti.GLSymplectic.imageUnitaryFrame`, does not change the pair index. -/
 @[simp]
 theorem pairMaslovIndex_imageUnitaryFrame {A B : GLSymplectic n ℝ} (Ψ : Path A B)
     {U V U' V' : unitaryGroup n ℂ} (γ : Path U V) (δ : Path U' V') :

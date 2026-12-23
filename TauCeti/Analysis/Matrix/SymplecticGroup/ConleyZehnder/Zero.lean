@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Maslov.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero axiom for the Conley–Zehnder index
 
-A path of symplectic matrices along which the eigenvalue `1` keeps the same geometric multiplicity
+A path of symplectic matrices along which the eigenvalue $`1` keeps the same geometric multiplicity
 has Conley–Zehnder index zero
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`).
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`).
 
-The straightened graph `T Γ(A)` of a real matrix `A` meets `ℝ^{n ⊕ n}`, the straightened diagonal,
-in the image of the fixed vectors of `A`, so the dimension of that intersection is the dimension of
-the eigenspace of `A` at `1`
-(`Matrix.finrank_realImage_diagonalStraightening_mul_graphFrame_inf_realSubspace`). The zero axiom
-then follows from the zero axiom for the Maslov index
-(`Matrix.UnitaryGroup.maslovIndex_eq_zero_of_finrank_eq`).
+The straightened graph $`T \Gamma(A)` of a real matrix $`A` meets $`\mathbb{R}^{n \oplus n}`, the
+straightened diagonal, in the image of the fixed vectors of $`A`, so the dimension of that
+intersection is the dimension of the eigenspace of $`A` at $`1`
+({forward}`Matrix.finrank_realImage_diagonalStraightening_mul_graphFrame_inf_realSubspace`). The
+zero axiom then follows from the zero axiom for the Maslov index
+({name}`Matrix.UnitaryGroup.maslovIndex_eq_zero_of_finrank_eq`).
 
 ## Main results
 
-* `Matrix.finrank_realImage_diagonalStraightening_mul_graphFrame_inf_realSubspace`: the graph of
-  `A` meets the diagonal in a space of the dimension of the fixed vectors of `A`.
-* `TauCeti.GLSymplectic.rootMultiplicity_one_charpoly_souriau_graphUnitaryFrame`: the multiplicity
-  of `1` as an eigenvalue of the Souriau map of the unitary graph frame.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`: the zero axiom for
-  the Conley–Zehnder index.
+* {forward}`Matrix.finrank_realImage_diagonalStraightening_mul_graphFrame_inf_realSubspace`: the
+  graph of $`A` meets the diagonal in a space of the dimension of the fixed vectors of $`A`.
+* {forward}`TauCeti.GLSymplectic.rootMultiplicity_one_charpoly_souriau_graphUnitaryFrame`: the
+  multiplicity of $`1` as an eigenvalue of the Souriau map of the unitary graph frame.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq`: the zero
+  axiom for the Conley–Zehnder index.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Theorem 2.3 (the zero axiom) and Section 4.
 -/
 
@@ -45,9 +48,10 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **The graph of `A` meets the diagonal in the fixed vectors of `A`.** The real dimension of the
-intersection of the straightened graph `T Γ(A)` with `ℝ^{n ⊕ n}`, the straightened diagonal, is
-the dimension of the eigenspace of `A` at `1`. -/
+/-- *The graph of {lean}`A` meets the diagonal in the fixed vectors of {lean}`A`.* The real
+dimension of the intersection of the straightened graph $`T \Gamma(A)` with
+$`\mathbb{R}^{n \oplus n}`, the straightened diagonal, is the dimension of the eigenspace of
+{lean}`A` at $`1`. -/
 theorem finrank_realImage_diagonalStraightening_mul_graphFrame_inf_realSubspace
     (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     finrank ℝ ((diagonalStraightening n * graphFrame A).realImage ⊓ realSubspace (n ⊕ n) :
@@ -71,8 +75,8 @@ namespace TauCeti.GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The multiplicity of `1` as an eigenvalue of the Souriau map of the unitary graph frame of a
-symplectic matrix `A` is the dimension of the fixed vectors of `A`. -/
+/-- The multiplicity of $`1` as an eigenvalue of the Souriau map of the unitary graph frame of a
+symplectic matrix {lean}`A` is the dimension of the fixed vectors of {lean}`A`. -/
 theorem rootMultiplicity_one_charpoly_souriau_graphUnitaryFrame (A : GLSymplectic n ℝ) :
     (UnitaryGroup.souriau (graphUnitaryFrame A) :
       Matrix (n ⊕ n) (n ⊕ n) ℂ).charpoly.rootMultiplicity 1 =
@@ -80,9 +84,9 @@ theorem rootMultiplicity_one_charpoly_souriau_graphUnitaryFrame (A : GLSymplecti
   rw [UnitaryGroup.rootMultiplicity_one_charpoly_souriau, realImage_graphUnitaryFrame,
     finrank_realImage_diagonalStraightening_mul_graphFrame_inf_realSubspace]
 
-/-- **The zero axiom for the Conley–Zehnder index.** A path of symplectic matrices along which the
-eigenvalue `1` keeps the same geometric multiplicity has Conley–Zehnder index zero. In particular
-a path of symplectic matrices without the eigenvalue `1` has index zero. -/
+/-- *The zero axiom for the Conley–Zehnder index.* A path of symplectic matrices along which the
+eigenvalue $`1` keeps the same geometric multiplicity has Conley–Zehnder index zero. In particular
+a path of symplectic matrices without the eigenvalue $`1` has index zero. -/
 theorem conleyZehnderIndex_eq_zero_of_finrank_eigenspace_eq {A B : GLSymplectic n ℝ}
     (γ : Path A B) {k : ℕ}
     (h : ∀ t, finrank ℝ (eigenspace (toLin' ((γ t : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ))

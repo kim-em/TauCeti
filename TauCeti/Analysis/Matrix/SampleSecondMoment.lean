@@ -10,46 +10,53 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Analysis.Convex.FiniteMean
 public import TauCeti.LinearAlgebra.Matrix.Trace.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The empirical second-moment matrix
 
-For a finite sample `v : ι → n → 𝕜` of vectors over `ℝ` or `ℂ`, the uncentered empirical
-second-moment matrix is
+For a finite sample $`v : \iota \to n \to \mathbb{k}` of vectors over $`\mathbb{R}` or
+$`\mathbb{C}`, the uncentered empirical second-moment matrix is
 
-`M̂ = r⁻¹ ∑ᵢ vᵢ vᵢᴴ`, with entries `M̂ₖₗ = r⁻¹ ∑ᵢ vᵢₖ conj (vᵢₗ)`,
+$`\hat{M} = r^{-1} \sum_i v_i v_i^H`, with entries
+$`\hat{M}_{kl} = r^{-1} \sum_i v_{ik} \operatorname{conj}(v_{il})`,
 
-where `r = card ι`. It is the mean (`TauCeti.finiteMean`) of the rank-one matrices `vᵢ vᵢᴴ`,
-so it is Hermitian and positive semidefinite. Evaluated on random samples it is the natural
-estimator of a population second-moment matrix `E[V Vᴴ]`; each of its entries is a sample mean of
-products of coordinates, which is what makes the second-moment bounds for sample means apply to it
-entry by entry.
+where $`r = \operatorname{card} \iota`. It is the mean ({name}`TauCeti.finiteMean`) of the rank-one
+matrices $`v_i v_i^H`, so it is Hermitian and positive semidefinite. Evaluated on random samples it
+is the natural estimator of a population second-moment matrix $`E[V V^H]`; each of its entries is a
+sample mean of products of coordinates, which is what makes the second-moment bounds for sample
+means apply to it entry by entry.
 
 ## Main declarations
 
-* `TauCeti.sampleSecondMoment`: the empirical second-moment matrix of a finite sample.
-* `TauCeti.sampleSecondMoment_apply`: its entries are sample means of coordinate products.
-* `TauCeti.isHermitian_sampleSecondMoment`, `TauCeti.posSemidef_sampleSecondMoment`: it is
-  Hermitian, and positive semidefinite in finite dimension.
-* `TauCeti.sampleSecondMoment_eq_inv_smul_transpose_mul`: it is the normalized Gram matrix
-  `r⁻¹ Vᵀ conj V` of the matrix `V` whose rows are the samples.
-* `Matrix.sampleCovariance`: the sample covariance matrix `X Xᴴ / n` of a `p × n` data matrix, whose
-  columns are the samples; `Matrix.sampleCovariance_eq_sampleSecondMoment` identifies it with the
-  empirical second-moment matrix of the columns, and `Matrix.isHermitian_sampleCovariance` and
-  `Matrix.posSemidef_sampleCovariance` give Hermitian and positive semidefinite.
-* `Matrix.re_trace_sampleCovariance`: its real trace is the column-normalized sum of squared
-  entry norms.
-* `Matrix.sampleCovariance_updateCol_zero_add`: zeroing the `k`-th column removes exactly the
-  rank-one term `n⁻¹ xₖ xₖᴴ`, so the leave-one-out matrix depends only on the other columns.
-* `Matrix.trace_pow_sampleCovariance_eq_sum_prod`: the trace-word expansion of its moments, a sum
-  over closed walks alternating between row and column indices.
-* `Matrix.sampleCovariance_smul`: scaling the data scales the covariance quadratically.
-* `Matrix.sampleCovariance_sub_colMean`: empirical centering subtracts the outer product of the
-  empirical mean, including for an empty sample.
+* {forward}`TauCeti.sampleSecondMoment`: the empirical second-moment matrix of a finite sample.
+* {forward}`TauCeti.sampleSecondMoment_apply`: its entries are sample means of coordinate products.
+* {forward}`TauCeti.isHermitian_sampleSecondMoment`,
+  {forward}`TauCeti.posSemidef_sampleSecondMoment`: it is Hermitian, and positive semidefinite in
+  finite dimension.
+* {forward}`TauCeti.sampleSecondMoment_eq_inv_smul_transpose_mul`: it is the normalized Gram matrix
+  $`r^{-1} V^T \operatorname{conj}(V)` of the matrix $`V` whose rows are the samples.
+* {forward}`Matrix.sampleCovariance`: the sample covariance matrix $`X X^H / n` of a $`p \times n`
+  data matrix, whose columns are the samples;
+  {forward}`Matrix.sampleCovariance_eq_sampleSecondMoment` identifies it with the empirical
+  second-moment matrix of the columns, and {forward}`Matrix.isHermitian_sampleCovariance` and
+  {forward}`Matrix.posSemidef_sampleCovariance` give Hermitian and positive semidefinite.
+* {forward}`Matrix.re_trace_sampleCovariance`: its real trace is the column-normalized sum of
+  squared entry norms.
+* {forward}`Matrix.sampleCovariance_updateCol_zero_add`: zeroing the $`k`-th column removes exactly
+  the rank-one term $`n^{-1} x_k x_k^H`, so the leave-one-out matrix depends only on the other
+  columns.
+* {forward}`Matrix.trace_pow_sampleCovariance_eq_sum_prod`: the trace-word expansion of its moments,
+  a sum over closed walks alternating between row and column indices.
+* {forward}`Matrix.sampleCovariance_smul`: scaling the data scales the covariance quadratically.
+* {forward}`Matrix.sampleCovariance_sub_colMean`: empirical centering subtracts the outer product of
+  the empirical mean, including for an empty sample.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), §4.7: the sample covariance matrix.
+* R. Vershynin, _High-Dimensional Probability_ (2018), §4.7: the sample covariance matrix.
 -/
 
 public section
@@ -61,9 +68,9 @@ namespace TauCeti
 
 variable {𝕜 ι n : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- The uncentered empirical second-moment matrix `r⁻¹ ∑ᵢ vᵢ vᵢᴴ` of a finite sample
-`v : ι → n → 𝕜`, where `r = card ι`: the mean of the rank-one matrices `vᵢ vᵢᴴ`. The empty sample
-has second-moment matrix `0`. -/
+/-- The uncentered empirical second-moment matrix $`r^{-1} \sum_i v_i v_i^H` of a finite sample
+$`v : \iota \to n \to \mathbb{k}`, where $`r = \operatorname{card} \iota`: the mean of the rank-one
+matrices $`v_i v_i^H`. The empty sample has second-moment matrix $`0`. -/
 noncomputable def sampleSecondMoment (v : ι → n → 𝕜) : Matrix n n 𝕜 :=
   finiteMean 𝕜 fun i ↦ vecMulVec (v i) (star (v i))
 
@@ -71,8 +78,8 @@ theorem sampleSecondMoment_def (v : ι → n → 𝕜) :
     sampleSecondMoment v = finiteMean 𝕜 fun i ↦ vecMulVec (v i) (star (v i)) :=
   (rfl)
 
-/-- The `(k, l)` entry of the empirical second-moment matrix is the sample mean of the products
-`vᵢₖ conj (vᵢₗ)`. -/
+/-- The $`(k, l)` entry of the empirical second-moment matrix is the sample mean of the products
+$`v_{ik} \operatorname{conj}(v_{il})`. -/
 @[simp]
 theorem sampleSecondMoment_apply (v : ι → n → 𝕜) (k l : n) :
     sampleSecondMoment v k l = finiteMean 𝕜 fun i ↦ v i k * star (v i l) := by
@@ -90,9 +97,10 @@ theorem posSemidef_sampleSecondMoment [Finite n] (v : ι → n → 𝕜) :
   rw [sampleSecondMoment_def, finiteMean_eq_inv_smul_sum]
   exact (posSemidef_sum _ fun i _ ↦ posSemidef_vecMulVec_self_star (v i)).smul (by positivity)
 
-/-- The empirical second-moment matrix of the rows of `Matrix.of v` is its normalized Gram
-matrix: `r⁻¹ ∑ᵢ vᵢ vᵢᴴ = r⁻¹ Vᵀ conj V` with `V = Matrix.of v` and `r = card ι`. Over `ℝ` the
-right side is `r⁻¹ Vᵀ V`. -/
+/-- The empirical second-moment matrix of the rows of {lean}`Matrix.of v` is its normalized Gram
+matrix: $`r^{-1} \sum_i v_i v_i^H = r^{-1} V^T \operatorname{conj}(V)` with
+{forward_lean}`V = Matrix.of v` and $`r = \operatorname{card} \iota`. Over $`\mathbb{R}` the right
+side is $`r^{-1} V^T V`. -/
 theorem sampleSecondMoment_eq_inv_smul_transpose_mul (v : ι → n → 𝕜) :
     sampleSecondMoment v =
       (Fintype.card ι : 𝕜)⁻¹ • ((Matrix.of v)ᵀ * (Matrix.of v).map star) := by
@@ -105,8 +113,8 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜] {p n : Type*} [Fintype n]
 
-/-- The sample covariance matrix `X Xᴴ / n` of a `p × n` data matrix `X`, with the `n` columns
-as samples. When `n` is empty it is `0`. -/
+/-- The sample covariance matrix $`X X^H / n` of a $`p \times n` data matrix {lean}`X`, with the
+{lean}`n` columns as samples. When {lean}`n` is empty it is $`0`. -/
 noncomputable def sampleCovariance (X : Matrix p n 𝕜) : Matrix p p 𝕜 :=
   (1 / (Fintype.card n : ℝ)) • (X * Xᴴ)
 
@@ -114,7 +122,7 @@ theorem sampleCovariance_def (X : Matrix p n 𝕜) :
     sampleCovariance X = (1 / (Fintype.card n : ℝ)) • (X * Xᴴ) :=
   (rfl)
 
-/-- The `(i, j)` entry of the sample covariance matrix. -/
+/-- The $`(i, j)` entry of the sample covariance matrix. -/
 @[simp]
 theorem sampleCovariance_apply (X : Matrix p n 𝕜) (i j : p) :
     sampleCovariance X i j = (1 / (Fintype.card n : ℝ)) • ∑ k, X i k * star (X j k) := by
@@ -143,10 +151,12 @@ theorem re_trace_sampleCovariance [Fintype p] (X : Matrix p n 𝕜) :
   simp [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply,
     RCLike.star_def, RCLike.mul_conj]
 
-/-- **Trace-word expansion of sample covariance moments.** For `k ≠ 0`, the trace of the `k`th
-power of the sample covariance matrix of a `p × n` matrix `X` is `(card n)⁻ᵏ` times the sum, over
-all pairs of sequences `i : Fin k → p` and `j : Fin k → n`, of the products
-`∏ₜ X (i t) (j t) * conj (X (i (t + 1)) (j t))`, the indices of `i` being read cyclically. -/
+/-- *Trace-word expansion of sample covariance moments.* For $`k \ne 0`, the trace of the
+{lean}`k`th power of the sample covariance matrix of a $`p \times n` matrix {lean}`X` is
+$`(\operatorname{card} n)^{-k}` times the sum, over all pairs of sequences
+$`i : \operatorname{Fin}(k) \to p` and $`j : \operatorname{Fin}(k) \to n`, of the products
+$`\prod_t X(i(t), j(t)) \cdot \operatorname{conj}(X(i(t + 1), j(t)))`, the indices of $`i` being
+read cyclically. -/
 theorem trace_pow_sampleCovariance_eq_sum_prod [Fintype p] [DecidableEq p] (X : Matrix p n 𝕜)
     {k : ℕ} (hk : k ≠ 0) :
     (sampleCovariance X ^ k).trace = (Fintype.card n : 𝕜)⁻¹ ^ k *
@@ -156,7 +166,8 @@ theorem trace_pow_sampleCovariance_eq_sum_prod [Fintype p] [DecidableEq p] (X : 
     RCLike.real_smul_eq_coe_mul]
   simp
 
-/-- The sample covariance matrix of `X` is the empirical second-moment matrix of its columns. -/
+/-- The sample covariance matrix of {lean}`X` is the empirical second-moment matrix of its columns.
+-/
 theorem sampleCovariance_eq_sampleSecondMoment (X : Matrix p n 𝕜) :
     sampleCovariance X = TauCeti.sampleSecondMoment (fun k i ↦ X i k) := by
   ext i j
@@ -173,8 +184,9 @@ theorem posSemidef_sampleCovariance [Finite p] (X : Matrix p n 𝕜) :
   rw [sampleCovariance_eq_sampleSecondMoment]
   exact TauCeti.posSemidef_sampleSecondMoment _
 
-/-- Zeroing the `k`-th column of `X` removes exactly the rank-one term `n⁻¹ xₖ xₖᴴ` of the column
-`xₖ = X.col k` from the sample covariance, keeping the normalization by `n = card n`. -/
+/-- Zeroing the {lean}`k`-th column of {lean}`X` removes exactly the rank-one term
+$`n^{-1} x_k x_k^H` of the column $`x_k` = {lean}`X.col k` from the sample covariance, keeping the
+normalization by $`n = \operatorname{card} n`. -/
 theorem sampleCovariance_updateCol_zero_add [DecidableEq n] (X : Matrix p n 𝕜) (k : n) :
     sampleCovariance (X.updateCol k 0) +
         (1 / (Fintype.card n : ℝ)) • vecMulVec (X.col k) (star (X.col k)) =

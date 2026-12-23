@@ -10,64 +10,80 @@ public import TauCeti.LinearAlgebra.Matrix.LDU
 import TauCeti.Analysis.Matrix.DeterminantBound.L2OpNorm
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices bounded in the open cell
 
-Let `Z` be a square matrix of size `ϱ + 1` over a seminormed commutative ring, such as `ℝ` or
-`ℂ`, with leading principal minors
-`D_{ϱ+1} = det Z` and `D_ϱ` (the determinant of the top left block of size `ϱ`). For a real
-number `N` the **discriminant** of `Z` is
+Let $`Z` be a square matrix of size $`\varrho + 1` over a seminormed commutative ring, such as
+$`\mathbb{R}` or $`\mathbb{C}`, with leading principal minors $`D_{\varrho+1} = \det Z` and
+$`D_{\varrho}` (the determinant of the top left block of size $`\varrho`). For a real number $`N`
+the *discriminant* of $`Z` is
 
-`g_N(Z) = |D_{ϱ+1}|² - N² |D_ϱ|²`  (`Matrix.gramDisc N Z`).
+$`g_N(Z) = |D_{\varrho+1}|^2 - N^2 |D_{\varrho}|^2` ({forward}`Matrix.gramDisc` applied to $`N` and
+$`Z`).
 
-The **open cell** (`TauCeti.Matrix.besselOpenCell`) is the set of invertible `Z` whose inverse
-has last diagonal entry `ξ(Z)` of norm less than `1`; put `ν(Z) = (1 - |ξ(Z)|²) ^ (1/2)`
-(`Matrix.openCellNu`). The matrix `Z` is **bounded in the cell by `P`**
-(`Matrix.IsBoundedInCell P Z`) if it lies in the open cell and `‖Z‖`, `‖Z⁻¹‖` and `ν(Z)⁻¹` are at
-most `P`; here `𝕜` is `RCLike` and matrices carry the `ℓ²` operator norm: these definitions and
-results are stated in the scope `Matrix.Norms.L2Operator`, which users must open.
+The *open cell* ({forward}`TauCeti.Matrix.besselOpenCell`) is the set of invertible $`Z` whose
+inverse has last diagonal entry $`\xi(Z)` of norm less than $`1`; put
+$`\nu(Z) = (1 - |\xi(Z)|^2)^{1/2}` ({forward}`Matrix.openCellNu`). The matrix $`Z` is *bounded in
+the cell by $`P`* ({forward}`Matrix.IsBoundedInCell` applied to $`P` and $`Z`) if it lies in the
+open cell and $`\|Z\|`, $`\|Z^{-1}\|` and $`\nu(Z)^{-1}` are at most $`P`; here $`\mathbb{k}` is
+{name}`RCLike` and matrices carry the $`\mathcal{l}^2` operator norm: these definitions and results
+are stated under {lit}`open scoped Matrix.Norms.L2Operator`, which users must also write.
 
-By the cofactor formula `ξ(Z) = D_ϱ / D_{ϱ+1}` (`Matrix.inv_apply_last_last`), so over a normed
-field `1 - |ξ(Z)|² = g_1(Z) / |D_{ϱ+1}|²` for invertible `Z`
-(`Matrix.openCellNu_eq_sqrt_gramDisc_div`): a matrix lies in the open cell exactly when
-`g_1(Z) > 0` (`TauCeti.Matrix.mem_besselOpenCell_iff_gramDisc_pos`), so the open cell is open
-(`TauCeti.Matrix.isOpen_besselOpenCell`), and `ν` is positive there (`Matrix.openCellNu_pos`).
-Bounds on the matrix size and a lower bound for `g_1(Z)` control `‖Z‖`, `‖Z⁻¹‖` and `ν(Z)⁻¹`.
-The determinant and the corner minor have separate Lipschitz constants on an operator-norm ball
-of any radius (`Matrix.abs_gramDisc_sub_le_l2_opNorm`). This lets the cell bounds persist on a
-small ball around `Z`.
+By the cofactor formula $`\xi(Z) = D_{\varrho} / D_{\varrho+1}`
+({name}`Matrix.inv_apply_last_last`), so over a normed field
+$`1 - |\xi(Z)|^2 = g_1(Z) / |D_{\varrho+1}|^2` for invertible $`Z`
+({forward}`Matrix.openCellNu_eq_sqrt_gramDisc_div`): a matrix lies in the open cell exactly when
+$`g_1(Z) > 0` ({forward}`TauCeti.Matrix.mem_besselOpenCell_iff_gramDisc_pos`), so the open cell is
+open ({forward}`TauCeti.Matrix.isOpen_besselOpenCell`), and $`\nu` is positive there
+({forward}`Matrix.openCellNu_pos`). Bounds on the matrix size and a lower bound for $`g_1(Z)`
+control $`\|Z\|`, $`\|Z^{-1}\|` and $`\nu(Z)^{-1}`. The determinant and the corner minor have
+separate Lipschitz constants on an operator-norm ball of any radius
+({forward}`Matrix.abs_gramDisc_sub_le_l2_opNorm`). This lets the cell bounds persist on a small ball
+around $`Z`.
 
 ## Main definitions
 
-* `Matrix.gramDisc N Z`: the discriminant `|det Z|² - N² |D_ϱ|²`.
-* `TauCeti.Matrix.besselOpenCell 𝕜 ϱ`: the open cell.
-* `Matrix.openCellNu Z`: the number `ν(Z) = (1 - |ξ(Z)|²) ^ (1/2)`.
-* `Matrix.IsBoundedInCell P Z`: `Z` is bounded in the cell by `P`.
+* {forward}`Matrix.gramDisc` applied to $`N` and $`Z`: the discriminant
+  $`|\det Z|^2 - N^2 |D_{\varrho}|^2`.
+* {forward}`TauCeti.Matrix.besselOpenCell` applied to 𝕜 and ϱ: the open cell.
+* {forward}`Matrix.openCellNu` of $`Z`: the number $`\nu(Z) = (1 - |\xi(Z)|^2)^{1/2}`.
+* {forward}`Matrix.IsBoundedInCell` applied to $`P` and $`Z`: $`Z` is bounded in the cell by $`P`.
 
 ## Main results
 
-* `TauCeti.Matrix.mem_besselOpenCell_iff_gramDisc_pos`, `TauCeti.Matrix.isOpen_besselOpenCell`,
-  `Matrix.openCellNu_pos` and `Matrix.openCellNu_eq_sqrt_gramDisc_div`: the open cell and `ν`
-  through the discriminant.
-* `TauCeti.Matrix.conjTranspose_mem_besselOpenCell_iff`: the open cell is stable under `ᴴ`.
-* `Matrix.isBoundedInCell_of_inv_le_gramDisc`: if `ϱ + 1 ≤ M`, the entries of `Z` have norm at
-  most `M²` and `g_1(Z) ≥ M⁻¹`, then `Z` is bounded in the cell by every `T ≥ M ^ (8 (ϱ + 1))`.
-* `Matrix.gramDisc_div_two_le_and_isBoundedInCell`: if moreover `M ≥ 2` and
-  `P ≥ M ^ (9 (ϱ + 1))`, every `Z'` with `‖Z' - Z‖ ≤ P⁻⁶` has `g_1(Z') ≥ g_1(Z) / 2` and is bounded
-  in the cell by `P`.
+* {forward}`TauCeti.Matrix.mem_besselOpenCell_iff_gramDisc_pos`,
+  {forward}`TauCeti.Matrix.isOpen_besselOpenCell`, {forward}`Matrix.openCellNu_pos` and
+  {forward}`Matrix.openCellNu_eq_sqrt_gramDisc_div`: the open cell and $`\nu` through the
+  discriminant.
+* {forward}`TauCeti.Matrix.conjTranspose_mem_besselOpenCell_iff`: the open cell is stable under the
+  conjugate transpose $`{}^{\mathsf{H}}` ({name}`Matrix.conjTranspose`).
+* {forward}`Matrix.isBoundedInCell_of_inv_le_gramDisc`: if $`\varrho + 1 \le M`, the entries of $`Z`
+  have norm at most $`M^2` and $`g_1(Z) \ge M^{-1}`, then $`Z` is bounded in the cell by every
+  $`T \ge M^{8 (\varrho + 1)}`.
+* {forward}`Matrix.gramDisc_div_two_le_and_isBoundedInCell`: if moreover $`M \ge 2` and
+  $`P \ge M^{9 (\varrho + 1)}`, every $`Z'` with $`\|Z' - Z\| \le P^{-6}` has
+  $`g_1(Z') \ge g_1(Z) / 2` and is bounded in the cell by $`P`.
 
 ## References
 
-The open cell and these bounds are used in the analysis of Bessel functions on `U(p, q)` near
-the big cell. The statements follow the formal proof in the folder `grh` of
+The open cell and these bounds are used in the analysis of Bessel functions on $`U(p, q)` near the
+big cell. The statements follow the formal proof in the folder grh of
 https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-`New/Spanning/Bessel/OpenCellBound.lean`, declarations
-`New.RealPlace.isBoundedInCell_of_inv_le_gramDiscReal` and
-`New.RealPlace.gramDiscReal_div_two_le_and_isBoundedInCell`. The normalized discriminant,
-its factorization and the cell characterization follow `New.RealPlace.gramDiscReal` (defined in
-`New/Spanning/Bessel/Basic.lean`), `New.RealPlace.gramDiscReal_eq_norm_det_sq_mul` and
-`New.RealPlace.mem_openCell_iff` at the same revision.
+[New/Spanning/Bessel/OpenCellBound.lean][OpenCellBound], declarations the source's lemma deriving
+the cell bounds from a lower bound on the real discriminant and
+[New.RealPlace.gramDiscReal\_div\_two\_le\_and\_isBoundedInCell][OpenCellBound-110]. The
+normalized discriminant, its factorization and the cell characterization follow
+New.RealPlace.gramDiscReal (defined in [New/Spanning/Bessel/Basic.lean][Basic]), the source's
+factorization lemma for the real discriminant and the source's characterization lemma for the open
+cell at the same revision.
+
+[OpenCellBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/OpenCellBound.lean
+[OpenCellBound-110]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/OpenCellBound.lean#L110
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
 -/
 
 public section
@@ -87,12 +103,13 @@ section SeminormedCommRing
 
 variable [SeminormedCommRing 𝕜]
 
-/-- The **discriminant** `g_N(Z) = |D_{ϱ+1}|² - N² |D_ϱ|²` of a square matrix `Z` of size
-`ϱ + 1`, where `D_{ϱ+1} = det Z` and `D_ϱ` is the leading principal minor of order `ϱ`. -/
+/-- The *discriminant* $`g_N(Z) = |D_{\varrho+1}|^2 - N^2 |D_{\varrho}|^2` of a square matrix
+{lean}`Z` of size $`\varrho + 1`, where $`D_{\varrho+1} = \det Z` and $`D_{\varrho}` is the leading
+principal minor of order {lean}`ϱ`. -/
 def gramDisc (N : ℝ) (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) : ℝ :=
   ‖Z.det‖ ^ 2 - N ^ 2 * ‖(Z.submatrix castSucc castSucc).det‖ ^ 2
 
-/-- Unfolding lemma for `Matrix.gramDisc`. -/
+/-- Unfolding lemma for {name}`Matrix.gramDisc`. -/
 theorem gramDisc_def (N : ℝ) (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) :
     gramDisc N Z = ‖Z.det‖ ^ 2 - N ^ 2 * ‖(Z.submatrix castSucc castSucc).det‖ ^ 2 :=
   (rfl)
@@ -111,12 +128,12 @@ theorem gramDisc_mul_mul_of_blockUnitriangular
     det_submatrix_castLE_mul_mul hL hU (Nat.le_succ ϱ)
   simp only [gramDisc_def, hfull, hcorner]
 
-/-- The number `ν(Z) = (1 - |ξ(Z)|²) ^ (1/2)`, where `ξ(Z)` is the last diagonal entry of `Z⁻¹`.
-It is positive on the open cell. -/
+/-- The number $`\nu(Z) = (1 - |\xi(Z)|^2)^{1/2}`, where $`\xi(Z)` is the last diagonal entry of
+$`Z^{-1}`. It is positive on the open cell. -/
 def openCellNu (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) : ℝ :=
   √(1 - ‖Z⁻¹ (last ϱ) (last ϱ)‖ ^ 2)
 
-/-- Unfolding lemma for `Matrix.openCellNu`. -/
+/-- Unfolding lemma for {name}`Matrix.openCellNu`. -/
 theorem openCellNu_def (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) :
     openCellNu Z = √(1 - ‖Z⁻¹ (last ϱ) (last ϱ)‖ ^ 2) :=
   (rfl)
@@ -143,8 +160,8 @@ section SeminormedCommRing
 variable [SeminormedCommRing 𝕜]
 
 variable (𝕜 ϱ) in
-/-- The **open cell** of the Bessel analysis: the invertible square matrices of size `ϱ + 1`
-whose inverse has last diagonal entry of norm less than `1`. -/
+/-- The *open cell* of the Bessel analysis: the invertible square matrices of size $`\varrho + 1`
+whose inverse has last diagonal entry of norm less than $`1`. -/
 def besselOpenCell : Set (Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) :=
   {Z | IsUnit Z ∧ ‖Z⁻¹ (last ϱ) (last ϱ)‖ < 1}
 
@@ -166,7 +183,7 @@ section NormedField
 
 variable [NormedField 𝕜]
 
-/-- A matrix lies in the open cell exactly when its discriminant `g_1(Z)` is positive. -/
+/-- A matrix lies in the open cell exactly when its discriminant $`g_1(Z)` is positive. -/
 @[simp]
 theorem mem_besselOpenCell_iff_gramDisc_pos {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜} :
     Z ∈ besselOpenCell 𝕜 ϱ ↔ 0 < gramDisc 1 Z := by
@@ -191,8 +208,10 @@ theorem isOpen_besselOpenCell : IsOpen (besselOpenCell 𝕜 ϱ) := by
   rw [hcell]
   exact isOpen_Ioi.preimage hg
 
-/-- On the open cell, `det Z * star (det Z) - D * star D ≠ 0`, where `D` is the leading principal
-minor of order `ϱ`: the two products have norms `‖det Z‖²` and `‖D‖²`, and `g_1(Z) > 0`. -/
+/-- On the open cell,
+$`\det Z \cdot \operatorname{star}(\det Z) - D \cdot \operatorname{star}(D) \ne 0`, where $`D` is
+the leading principal minor of order {lean}`ϱ`: the two products have norms $`\|\det Z\|^2` and
+$`\|D\|^2`, and $`g_1(Z) > 0`. -/
 theorem det_mul_star_sub_ne_zero_of_mem_besselOpenCell [StarAddMonoid 𝕜] [NormedStarGroup 𝕜]
     {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜} (hZ : Z ∈ besselOpenCell 𝕜 ϱ) :
     Z.det * star Z.det - (Z.submatrix castSucc castSucc).det *
@@ -214,9 +233,9 @@ namespace Matrix
 
 variable {𝕜 : Type*} {ϱ : ℕ}
 
-/-! ### The number `ν` and bounded matrices -/
+/-! ### The number $`\nu` and bounded matrices -/
 
-/-- `ν(Z)` is positive on the open cell. -/
+/-- $`\nu(Z)` is positive on the open cell. -/
 theorem openCellNu_pos [SeminormedCommRing 𝕜] {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     (hZ : Z ∈ besselOpenCell 𝕜 ϱ) : 0 < openCellNu Z := by
   rw [openCellNu_def, Real.sqrt_pos, sub_pos]
@@ -226,16 +245,16 @@ section NormedField
 
 variable [NormedField 𝕜]
 
-/-- For a nonsingular `Z`, `g_N(Z) = ‖det Z‖² (1 - N² ‖ξ(Z)‖²)`, where `ξ(Z)` is the last
-diagonal entry of `Z⁻¹`. -/
+/-- For a nonsingular {lean}`Z`, $`g_N(Z) = \|\det Z\|^2 (1 - N^2 \|\xi(Z)\|^2)`, where $`\xi(Z)` is
+the last diagonal entry of $`Z^{-1}`. -/
 theorem gramDisc_eq_norm_det_sq_mul (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) (N : ℝ)
     (hZ : Z.det ≠ 0) :
     gramDisc N Z = ‖Z.det‖ ^ 2 * (1 - N ^ 2 * ‖Z⁻¹ (last ϱ) (last ϱ)‖ ^ 2) := by
   rw [gramDisc_def, inv_apply_last_last, Ring.inverse_eq_inv', ← div_eq_inv_mul, norm_div]
   field_simp [norm_ne_zero_iff.mpr hZ]
 
-/-- For an invertible `Z`, `ν(Z) = g_1(Z) ^ (1/2) / |det Z|`, where `ν(Z)` is the square root
-of one minus the squared norm of the last diagonal entry of `Z⁻¹`. -/
+/-- For an invertible {lean}`Z`, $`\nu(Z) = g_1(Z)^{1/2} / |\det Z|`, where $`\nu(Z)` is the square
+root of one minus the squared norm of the last diagonal entry of $`Z^{-1}`. -/
 theorem openCellNu_eq_sqrt_gramDisc_div {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     (hZ : IsUnit Z) : openCellNu Z = √(gramDisc 1 Z) / ‖Z.det‖ := by
   have hdet := ((isUnit_iff_isUnit_det Z).1 hZ).ne_zero
@@ -248,20 +267,20 @@ end NormedField
 
 variable [RCLike 𝕜]
 
-/-- `Z` is **bounded in the cell by `P`**: it lies in the open cell, and its `ℓ²` operator norm,
-that of its inverse, and `ν(Z)⁻¹` are at most `P`. -/
+/-- {lean}`Z` is *bounded in the cell by {lean}`P`*: it lies in the open cell, and its
+$`\mathcal{l}^2` operator norm, that of its inverse, and $`\nu(Z)^{-1}` are at most {lean}`P`. -/
 def IsBoundedInCell (P : ℝ) (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜) : Prop :=
   Z ∈ besselOpenCell 𝕜 ϱ ∧ ‖Z‖ ≤ P ∧ ‖Z⁻¹‖ ≤ P ∧ (openCellNu Z)⁻¹ ≤ P
 
-/-- Unfolding lemma for `Matrix.IsBoundedInCell`. -/
+/-- Unfolding lemma for {name}`Matrix.IsBoundedInCell`. -/
 theorem isBoundedInCell_iff {P : ℝ} {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜} :
     IsBoundedInCell P Z ↔ Z ∈ besselOpenCell 𝕜 ϱ ∧ ‖Z‖ ≤ P ∧ ‖Z⁻¹‖ ≤ P ∧ (openCellNu Z)⁻¹ ≤ P :=
   (Iff.rfl)
 
 /-! ### Bounds from the entries and the discriminant -/
 
-/-- On the open cell the inverse operator norm is at most the `(ϱ + 1)`-dimensional
-matrix norm to the power `ϱ`, divided by the square root of the normalized discriminant. -/
+/-- On the open cell the inverse operator norm is at most the $`(\varrho + 1)`-dimensional
+matrix norm to the power {lean}`ϱ`, divided by the square root of the normalized discriminant. -/
 theorem norm_inv_le_of_gramDisc_pos (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜)
     (hZ : 0 < gramDisc 1 Z) : ‖Z⁻¹‖ ≤ ‖Z‖ ^ ϱ / √(gramDisc 1 Z) := by
   have hdetBound : √(gramDisc 1 Z) ≤ ‖Z.det‖ := by
@@ -271,7 +290,7 @@ theorem norm_inv_le_of_gramDisc_pos (Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) �
     Z.l2_opNorm_inv_le_of_le_norm_det (Real.sqrt_pos.2 hZ) hdetBound
 
 /-- The discriminant is Lipschitz on the zero-centered closed Euclidean operator-norm ball of
-radius `R`. Its constant is the sum of the full determinant and weighted corner constants. -/
+radius {lean}`R`. Its constant is the sum of the full determinant and weighted corner constants. -/
 theorem abs_gramDisc_sub_le_l2_opNorm (N : ℝ)
     {A B : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     {R : ℝ} (hA : ‖A‖ ≤ R) (hB : ‖B‖ ≤ R) :
@@ -294,8 +313,8 @@ theorem abs_gramDisc_sub_le_l2_opNorm (N : ℝ)
   simp only [mul_assoc]
   gcongr
 
-/-- For `R ≥ 1` the normalized discriminant is Lipschitz on the closed operator-norm ball of
-radius `R` with constant `4 * (ϱ + 1) * R ^ (2 * (ϱ + 1))`. -/
+/-- For $`R \ge 1` the normalized discriminant is Lipschitz on the closed operator-norm ball of
+radius {lean}`R` with constant $`4 \cdot (\varrho + 1) \cdot R^{2 \cdot (\varrho + 1)}`. -/
 private theorem abs_gramDisc_one_sub_le_of_one_le {A B : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     {R : ℝ} (hR : 1 ≤ R) (hA : ‖A‖ ≤ R) (hB : ‖B‖ ≤ R) :
     |gramDisc 1 A - gramDisc 1 B| ≤ 4 * (ϱ + 1 : ℝ) * R ^ (2 * (ϱ + 1)) * ‖A - B‖ := by
@@ -310,7 +329,7 @@ private theorem abs_gramDisc_one_sub_le_of_one_le {A B : Matrix (Fin (ϱ + 1)) (
       · omega
     _ = _ := by ring
 
-/-- Convert the entrywise bound at scale `M` into an operator-norm bound. -/
+/-- Convert the entrywise bound at scale {lean}`M` into an operator-norm bound. -/
 private theorem l2_opNorm_le_cube_of_norm_apply_le {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     {M : ℝ} (hM : (ϱ + 1 : ℝ) ≤ M) (hZ : ∀ i j, ‖Z i j‖ ≤ M ^ 2) : ‖Z‖ ≤ M ^ 3 := by
   calc
@@ -351,8 +370,9 @@ private theorem isBoundedInCell_of_norm_le {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ +
         rw [← pow_succ]
         exact pow_le_pow_right₀ hM (by omega)
 
-/-- **Bounded in the cell.** If `ϱ + 1 ≤ M`, the entries of `Z` have norm at most `M²` and
-`g_1(Z) ≥ M⁻¹`, then `Z` is bounded in the cell by every `T ≥ M ^ (8 (ϱ + 1))`. -/
+/-- *Bounded in the cell.* If $`\varrho + 1 \le M`, the entries of {lean}`Z` have norm at most
+$`M^2` and $`g_1(Z) \ge M^{-1}`, then {lean}`Z` is bounded in the cell by every
+$`T \ge M^{8 (\varrho + 1)}`. -/
 theorem isBoundedInCell_of_inv_le_gramDisc {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     {M T : ℝ} (hn : ϱ + 1 ≤ M) (hZ : ∀ i j, ‖Z i j‖ ≤ M ^ 2) (hg : M⁻¹ ≤ gramDisc 1 Z)
     (hT : M ^ (8 * (ϱ + 1)) ≤ T) : IsBoundedInCell T Z := by
@@ -364,7 +384,7 @@ theorem isBoundedInCell_of_inv_le_gramDisc {Z : Matrix (Fin (ϱ + 1)) (Fin (ϱ +
   exact ⟨hc, h₁.trans hT, h₂.trans hT, h₃.trans hT⟩
 
 /-- At the chosen scale the discriminant loss on the small operator-norm ball is at most
-`M⁻¹ / 2`, using radius `M ^ 4` for the enclosing zero-centered ball. -/
+$`M^{-1} / 2`, using radius $`M^4` for the enclosing zero-centered ball. -/
 private theorem gramDisc_perturbation_loss {Z Z' : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜} {M P : ℝ}
     (hM : (ϱ + 1 : ℝ) ≤ M) (hM₂ : 2 ≤ M) (hP : M ^ (9 * (ϱ + 1)) ≤ P)
     (hZ : ‖Z‖ ≤ M ^ 4) (hZ' : ‖Z'‖ ≤ M ^ 4) (hd : ‖Z' - Z‖ ≤ (P ^ 6)⁻¹) :
@@ -391,9 +411,10 @@ private theorem gramDisc_perturbation_loss {Z Z' : Matrix (Fin (ϱ + 1)) (Fin (�
     _ = 8 * M ^ (8 * (ϱ + 1) + 2) := by rw [pow_add]; ring
     _ ≤ _ := hscale
 
-/-- **Bounded in the cell near `Z`.** If the entries of `Z` have norm at most `M²`,
-`g_1(Z) ≥ M⁻¹`, `M ≥ max 2 (ϱ + 1)` and `P ≥ M ^ (9 (ϱ + 1))`, then every `Z'` with
-`‖Z' - Z‖ ≤ P⁻⁶` has `g_1(Z') ≥ g_1(Z) / 2` and is bounded in the cell by `P`. -/
+/-- *Bounded in the cell near {lean}`Z`.* If the entries of {lean}`Z` have norm at most $`M^2`,
+$`g_1(Z) \ge M^{-1}`, {lean}`M ≥ max 2 (ϱ + 1)` and $`P \ge M^{9 (\varrho + 1)}`, then every
+{lean}`Z'` with $`\|Z' - Z\| \le P^{-6}` has $`g_1(Z') \ge g_1(Z) / 2` and is bounded in the cell by
+{lean}`P`. -/
 theorem gramDisc_div_two_le_and_isBoundedInCell {Z Z' : Matrix (Fin (ϱ + 1)) (Fin (ϱ + 1)) 𝕜}
     {M P : ℝ} (hZ : ∀ i j, ‖Z i j‖ ≤ M ^ 2) (hg : M⁻¹ ≤ gramDisc 1 Z)
     (hM : (ϱ + 1 : ℝ) ≤ M) (hM₂ : 2 ≤ M)

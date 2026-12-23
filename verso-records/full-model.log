@@ -3505,3 +3505,5 @@
 2026-12-23 16:00:33 pause: avail 25 GB, swap free 24 GB, load 282
 2026-12-23 16:02:16 chunk 15 done in 2349s: 500 files, chunk cost $35.34, escalated 74, errors 0; total 20607 files, $1320.81
 2026-12-23 16:02:17 chunk 16: 500 files from TauCeti/Analysis/InnerProductSpace/Sphere/Hersch/Stereographic.lean to TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/Cayley.lean
+2026-12-23 16:51:43 chunk 16 done in 2966s: 500 files, chunk cost $45.80, escalated 123, errors 0; total 21107 files, $1366.61
+2026-12-23 16:51:43 chunk 17: 500 files from TauCeti/Analysis/Matrix/IndefiniteUnitaryGroup/CoefficientSlice.lean to TauCeti/Analysis/NeuralNetwork/Robustness/Crown.lean

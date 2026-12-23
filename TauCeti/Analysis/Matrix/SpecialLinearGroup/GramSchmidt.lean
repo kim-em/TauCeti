@@ -13,62 +13,75 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Quaternion.ComplexMatrix
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gram–Schmidt deformation of `SL(2, ℂ)` onto `SU(2)`
+# The Gram–Schmidt deformation of $`\operatorname{SL}(2, \mathbb{C})` onto $`\operatorname{SU}(2)`
 
-For `A = !![a, b; c, d] ∈ SL(2, ℂ)` put `N = |b| ^ 2 + |d| ^ 2` and `r = √N`. The unit vectors
-`u₂ = (b, d) / r` and `u₁ = (conj d, -conj b) / r` are the columns of a matrix of `SU(2)`, and `A`
-has first column `u₁ / r + κ u₂`, with `κ = (a conj b + c conj d) / r`, and second column `r u₂`:
-this is the Gram–Schmidt orthonormalization of the columns of `A`, started from the second. The
-deformation shrinks the second column to `λ r u₂` with `λ = r ^ (-t)`, keeps the determinant one,
-and scales the component of the first column along `u₂` to `(1 - t) λ³ κ`
-(`Matrix.SpecialLinearGroup.jetNormalizationHomotopy`). So at time `t` the second column has
-squared norm `N ^ (1 - t)` and the inner product of the two columns is multiplied by
-`(1 - t) N ^ (-2 t)`. The deformation ends at the unitary matrix `(u₁, u₂)`
-(`Matrix.SpecialLinearGroup.jetNormalizationRetraction`) and fixes `SU(2)` pointwise.
+For $`A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{C})` put
+$`N = |b|^2 + |d|^2` and $`r = \sqrt{N}`. The unit vectors $`u_2 = (b, d) / r` and
+$`u_1 = (\operatorname{conj}(d), -\operatorname{conj}(b)) / r` are the columns of a matrix of
+$`\operatorname{SU}(2)`, and $`A` has first column $`u_1 / r + \kappa u_2`, with
+$`\kappa = (a \operatorname{conj}(b) + c \operatorname{conj}(d)) / r`, and second column $`r u_2`:
+this is the Gram–Schmidt orthonormalization of the columns of $`A`, started from the second. The
+deformation shrinks the second column to $`\lambda r u_2` with $`\lambda = r^{-t}`, keeps the
+determinant one, and scales the component of the first column along $`u_2` to
+$`(1 - t) \lambda^3 \kappa` ({forward}`Matrix.SpecialLinearGroup.jetNormalizationHomotopy`). So at
+time $`t` the second column has squared norm $`N^{1 - t}` and the inner product of the two columns
+is multiplied by $`(1 - t) N^{-2 t}`. The deformation ends at the unitary matrix $`(u_1, u_2)`
+({forward}`Matrix.SpecialLinearGroup.jetNormalizationRetraction`) and fixes $`\operatorname{SU}(2)`
+pointwise.
 
-The deformation commutes with `A ↦ -A`, so it descends to a strong deformation retraction of
-`PSL(2, ℂ)` onto `PSU(2)` (`Matrix.ProjectiveSpecialLinearGroup.jetNormalizationHomotopy`), by
-`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`.
+The deformation commutes with $`A \mapsto -A`, so it descends to a strong deformation retraction of
+$`\operatorname{PSL}(2, \mathbb{C})` onto $`\operatorname{PSU}(2)`
+({forward}`Matrix.ProjectiveSpecialLinearGroup.jetNormalizationHomotopy`), by
+{name}`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`.
 
-Acting on the Riemann sphere, the class of `A` sends `0` to `b / d`, the line spanned by the second
-column, and the deformation keeps that line. It is the jet normalization of Möbius transformations:
-it normalizes the derivative at `0` and contracts the covariant second derivative linearly, as
-shown in `TauCeti.Geometry.Manifold.Instances.OnePoint.SecondJet.Normalization`. This differs from
-the polar deformation `Matrix.ProjectiveSpecialLinearGroup.polarHomotopy`, which ends at the
-unitary factor of the polar decomposition and does not keep the line of the second column.
+Acting on the Riemann sphere, the class of $`A` sends $`0` to $`b / d`, the line spanned by the
+second column, and the deformation keeps that line. It is the jet normalization of Möbius
+transformations: it normalizes the derivative at $`0` and contracts the covariant second derivative
+linearly, as shown in
+{module -checked}`TauCeti.Geometry.Manifold.Instances.OnePoint.SecondJet.Normalization`. This
+differs from the polar deformation
+{name (scope := "TauCeti.Analysis.Matrix.Polar.SpecialLinear")}`Matrix.ProjectiveSpecialLinearGroup.polarHomotopy`,
+which ends at the unitary factor of the polar decomposition and does not keep the line of the second
+column.
 
 ## Main definitions
 
-* `Matrix.SpecialLinearGroup.jetNormalizationRetraction`: the retraction `SL(2, ℂ) → SU(2)` onto
-  the Gram–Schmidt unitary factor of the columns, taken from the second.
-* `Matrix.SpecialLinearGroup.jetNormalizationHomotopy`: the strong deformation retraction of
-  `SL(2, ℂ)` onto `SU(2)` normalizing the second column and contracting the first.
-* `Matrix.ProjectiveSpecialLinearGroup.jetNormalizationRetraction`,
-  `Matrix.ProjectiveSpecialLinearGroup.jetNormalizationHomotopy`: the same for `PSL(2, ℂ)` and
-  `PSU(2)`.
+* {forward}`Matrix.SpecialLinearGroup.jetNormalizationRetraction`: the retraction
+  $`\operatorname{SL}(2, \mathbb{C}) \to \operatorname{SU}(2)` onto the Gram–Schmidt unitary factor
+  of the columns, taken from the second.
+* {forward}`Matrix.SpecialLinearGroup.jetNormalizationHomotopy`: the strong deformation retraction
+  of $`\operatorname{SL}(2, \mathbb{C})` onto $`\operatorname{SU}(2)` normalizing the second column
+  and contracting the first.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.jetNormalizationRetraction`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.jetNormalizationHomotopy`: the same for
+  $`\operatorname{PSL}(2, \mathbb{C})` and $`\operatorname{PSU}(2)`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.coe_jetNormalizationHomotopy_apply`: the deformation at time `t` in
-  matrix entries.
-* `Matrix.SpecialLinearGroup.sqrt_sq_norm_add_sq_norm_rpow_pos_fin_two`: the factor `λ` by which
-  the deformation multiplies the second column is positive.
-* `Matrix.SpecialLinearGroup.sq_norm_add_sq_norm_jetNormalizationHomotopy` and
-  `Matrix.SpecialLinearGroup.mul_conj_add_mul_conj_jetNormalizationHomotopy`: the squared norm of
-  the second column and the inner product of the columns at time `t`.
-* `Matrix.SpecialLinearGroup.jetNormalizationRetraction_toSL`,
-  `Matrix.ProjectiveSpecialLinearGroup.jetNormalizationRetraction_coe`: the retractions fix
-  `SU(2)` and `PSU(2)`.
-* `Matrix.SpecialLinearGroup.jetNormalizationHomotopy_mul_toSL`: the deformation commutes with
-  right multiplication by the diagonal matrices of `SU(2)`.
+* {forward}`Matrix.SpecialLinearGroup.coe_jetNormalizationHomotopy_apply`: the deformation at time
+  $`t` in matrix entries.
+* {forward}`Matrix.SpecialLinearGroup.sqrt_sq_norm_add_sq_norm_rpow_pos_fin_two`: the factor
+  $`\lambda` by which the deformation multiplies the second column is positive.
+* {forward}`Matrix.SpecialLinearGroup.sq_norm_add_sq_norm_jetNormalizationHomotopy` and
+  {forward}`Matrix.SpecialLinearGroup.mul_conj_add_mul_conj_jetNormalizationHomotopy`: the squared
+  norm of the second column and the inner product of the columns at time $`t`.
+* {forward}`Matrix.SpecialLinearGroup.jetNormalizationRetraction_toSL`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.jetNormalizationRetraction_coe`: the retractions fix
+  $`\operatorname{SU}(2)` and $`\operatorname{PSU}(2)`.
+* {forward}`Matrix.SpecialLinearGroup.jetNormalizationHomotopy_mul_toSL`: the deformation commutes
+  with right multiplication by the diagonal matrices of $`\operatorname{SU}(2)`.
 
 ## References
 
-* Anthony W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics
-  140, Birkhäuser, 2002, §VI.4, for the Iwasawa decomposition `G = K A N`, of which the
-  construction is the case `SL(2, ℂ)` with the lower triangular Borel subgroup.
+* Anthony W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics
+  140, Birkhäuser, 2002, §VI.4, for the Iwasawa decomposition $`G = K A N`, of which the
+  construction is the case $`\operatorname{SL}(2, \mathbb{C})` with the lower triangular Borel
+  subgroup.
 -/
 
 public section
@@ -79,37 +92,39 @@ open scoped MatrixGroups
 
 namespace Matrix.SpecialLinearGroup
 
-/-! ### The deformation of `SL(2, ℂ)` -/
+/-! ### The deformation of $`\operatorname{SL}(2, \mathbb{C})` -/
 
 variable (t : I) (A : SL(2, ℂ))
 
-/-- The power `√N ^ x` of the norm `√N = √(|b| ^ 2 + |d| ^ 2)` of the second column of
-`!![a, b; c, d] ∈ SL(2, ℂ)` is positive; for `x = -t` it is the factor `λ` by which the jet
-normalization multiplies the second column at time `t`. -/
+/-- The power $`\sqrt{N}^x` of the norm $`\sqrt{N} = \sqrt{|b|^2 + |d|^2}` of the second column of
+$`\begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \operatorname{SL}(2, \mathbb{C})` is positive;
+for $`x = -t` it is the factor $`\lambda` by which the jet normalization multiplies the second
+column at time $`t`. -/
 theorem sqrt_sq_norm_add_sq_norm_rpow_pos_fin_two (x : ℝ) :
     0 < √(‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ x :=
   Real.rpow_pos_of_pos (Real.sqrt_pos.2 (sq_norm_add_sq_norm_pos_fin_two A)) _
 
-/-- The squared norm `N = |b| ^ 2 + |d| ^ 2` of the second column of `!![a, b; c, d]`. -/
+/-- The squared norm $`N = |b|^2 + |d|^2` of the second column of {forward_lean}`!![a, b; c, d]`. -/
 private noncomputable def colNormSq : ℝ :=
   ‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2
 
-/-- The scale `λ = N ^ (-t / 2)` of the second column at time `t`. -/
+/-- The scale $`\lambda = N^{-t / 2}` of the second column at time {lean}`t`. -/
 private noncomputable def colScale : ℝ :=
   √(colNormSq A) ^ (-(t : ℝ))
 
-/-- The inner product `a conj b + c conj d` of the first column of `!![a, b; c, d]` with the
-second. -/
+/-- The inner product $`a \operatorname{conj}(b) + c \operatorname{conj}(d)` of the first column of
+{forward_lean}`!![a, b; c, d]` with the second. -/
 private def colInner : ℂ :=
   A 0 0 * conj (A 0 1) + A 1 0 * conj (A 1 1)
 
-/-- The coefficient `(1 - t) λ³ (a conj b + c conj d) / N` of `(b, d)` in the first column at
-time `t`. -/
+/-- The coefficient $`(1 - t) \lambda^3 (a \operatorname{conj}(b) + c \operatorname{conj}(d)) / N`
+of $`(b, d)` in the first column at time {lean}`t`. -/
 private noncomputable def colShear : ℂ :=
   (1 - t : ℝ) * (colScale t A : ℂ) ^ 3 * colInner A / (colNormSq A : ℂ)
 
-/-- The matrix of the deformation at time `t`: its second column is `λ (b, d)` and its first column
-is `(λ N)⁻¹ (conj d, -conj b) + μ (b, d)`, where `μ` is `Matrix.SpecialLinearGroup.colShear`. -/
+/-- The matrix of the deformation at time {lean}`t`: its second column is $`\lambda (b, d)` and its
+first column is $`(\lambda N)^{-1} (\operatorname{conj}(d), -\operatorname{conj}(b)) + \mu (b, d)`,
+where $`\mu` is {name}`Matrix.SpecialLinearGroup.colShear`. -/
 private noncomputable def normalizationMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
   !![((colScale t A * colNormSq A)⁻¹ : ℝ) * conj (A 1 1) + colShear t A * A 0 1,
       (colScale t A : ℂ) * A 0 1;
@@ -134,7 +149,7 @@ private theorem det_normalizationMatrix : (normalizationMatrix t A).det = 1 := b
   rw [ofReal_colNormSq]
   ring
 
-/-- The deformation at time `t`, as a matrix of `SL(2, ℂ)`. -/
+/-- The deformation at time {lean}`t`, as a matrix of $`\operatorname{SL}(2, \mathbb{C})`. -/
 private noncomputable def normalization : SL(2, ℂ) :=
   ⟨normalizationMatrix t A, det_normalizationMatrix t A⟩
 
@@ -164,7 +179,7 @@ private theorem continuous_normalization :
     cons_val_zero, cons_val_one, empty_val', cons_val_fin_one, Fin.zero_eta,
     Fin.mk_one, Fin.isValue] <;> fun_prop
 
-/-- At time `0` the deformation is the identity. -/
+/-- At time $`0` the deformation is the identity. -/
 private theorem normalization_zero : normalization 0 A = A := by
   have hN : (colNormSq A : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (colNormSq_pos A).ne'
   have hl : colScale 0 A = 1 := by simp [colScale]
@@ -183,12 +198,17 @@ private theorem normalization_zero : normalization 0 A = A := by
     rw [ofReal_colNormSq]
     linear_combination conj (A 0 1) * hdet
 
-/-- The matrix `r⁻¹ !![conj d, b; -conj b, d]`, `r = √N`, at the end of the deformation. -/
+/-- The matrix
+$`r^{-1} \begin{pmatrix} \operatorname{conj}(d) & b \\ -\operatorname{conj}(b) & d \end{pmatrix}`,
+$`r = \sqrt{N}`, at the end of the deformation. -/
 private noncomputable def retractionMatrix : Matrix (Fin 2) (Fin 2) ℂ :=
   (√(colNormSq A) : ℂ)⁻¹ • !![conj (A 1 1), A 0 1; -conj (A 0 1), A 1 1]
 
-/-- The matrix `r⁻¹ !![conj d, b; -conj b, d]` is the matrix of the quaternion with first column
-`r⁻¹ (conj d, -conj b)`, a unit vector, so it is special unitary. -/
+/-- The matrix
+$`r^{-1} \begin{pmatrix} \operatorname{conj}(d) & b \\ -\operatorname{conj}(b) & d \end{pmatrix}` is
+the matrix of the quaternion with first column
+$`r^{-1}(\operatorname{conj}(d), -\operatorname{conj}(b))`, a unit vector, so it is special unitary.
+-/
 private theorem retractionMatrix_mem_specialUnitaryGroup :
     retractionMatrix A ∈ specialUnitaryGroup (Fin 2) ℂ := by
   set z : Fin 2 → ℂ := (√(colNormSq A) : ℂ)⁻¹ • ![conj (A 1 1), -conj (A 0 1)]
@@ -207,7 +227,9 @@ private theorem retractionMatrix_mem_specialUnitaryGroup :
   exact h ▸ Quaternion.mem_specialUnitaryGroup_toComplexMatrix
     ((Quaternion.ofFirstColumn_mem_unitary_iff z).2 hz)
 
-/-- At time `1` the deformation is the matrix `r⁻¹ !![conj d, b; -conj b, d]`. -/
+/-- At time $`1` the deformation is the matrix
+$`r^{-1} \begin{pmatrix} \operatorname{conj}(d) & b \\ -\operatorname{conj}(b) & d \end{pmatrix}`.
+-/
 private theorem normalization_one :
     (normalization 1 A : Matrix (Fin 2) (Fin 2) ℂ) = retractionMatrix A := by
   have hr := Real.sqrt_pos.2 (colNormSq_pos A)
@@ -224,9 +246,11 @@ private theorem normalization_one :
       Fin.mk_one, Fin.isValue, Matrix.smul_apply, smul_eq_mul, Icc.coe_one, sub_self,
       Complex.ofReal_zero, zero_mul, zero_div, add_zero, Complex.ofReal_inv, mul_neg]
 
-/-- **The jet normalization retraction** `SL(2, ℂ) → SU(2)`: the matrix `!![a, b; c, d]` goes to
-`r⁻¹ !![conj d, b; -conj b, d]`, `r = √(|b| ^ 2 + |d| ^ 2)`, the unitary matrix whose second
-column is the unit vector along `(b, d)`. -/
+/-- *The jet normalization retraction* $`\operatorname{SL}(2, \mathbb{C}) \to \operatorname{SU}(2)`:
+the matrix {forward_lean}`!![a, b; c, d]` goes to
+$`r^{-1} \begin{pmatrix} \operatorname{conj}(d) & b \\ -\operatorname{conj}(b) & d \end{pmatrix}`,
+$`r = \sqrt{|b|^2 + |d|^2}`, the unitary matrix whose second column is the unit vector along
+$`(b, d)`. -/
 noncomputable def jetNormalizationRetraction : C(SL(2, ℂ), specialUnitaryGroup (Fin 2) ℂ) where
   toFun A := ⟨retractionMatrix A, retractionMatrix_mem_specialUnitaryGroup A⟩
   continuous_toFun := by
@@ -237,14 +261,15 @@ noncomputable def jetNormalizationRetraction : C(SL(2, ℂ), specialUnitaryGroup
     funext A
     simp only [Function.comp_apply, coe_GL_coe_matrix, normalization_one]
 
-/-- The jet normalization retraction sends `!![a, b; c, d]` to `r⁻¹ !![conj d, b; -conj b, d]`,
-`r = √(|b| ^ 2 + |d| ^ 2)`. -/
+/-- The jet normalization retraction sends {forward_lean}`!![a, b; c, d]` to
+$`r^{-1} \begin{pmatrix} \operatorname{conj}(d) & b \\ -\operatorname{conj}(b) & d \end{pmatrix}`,
+$`r = \sqrt{|b|^2 + |d|^2}`. -/
 theorem coe_jetNormalizationRetraction_apply :
     (jetNormalizationRetraction A : Matrix (Fin 2) (Fin 2) ℂ) =
       (√(‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) : ℂ)⁻¹ • !![conj (A 1 1), A 0 1; -conj (A 0 1), A 1 1] :=
   (rfl)
 
-/-- On `SU(2)` the deformation is constant. -/
+/-- On $`\operatorname{SU}(2)` the deformation is constant. -/
 private theorem normalization_toSL (k : specialUnitaryGroup (Fin 2) ℂ) :
     normalization t (toSL k) = toSL k := by
   have hU : ((toSL k : SL(2, ℂ)) : Matrix (Fin 2) (Fin 2) ℂ) ∈ unitaryGroup (Fin 2) ℂ := by
@@ -261,7 +286,7 @@ private theorem normalization_toSL (k : specialUnitaryGroup (Fin 2) ℂ) :
   fin_cases i <;> fin_cases j <;>
     simp [normalization, normalizationMatrix, hl, hmu, hN', ha, hc]
 
-/-- The deformation commutes with `A ↦ -A`. -/
+/-- The deformation commutes with $`A \mapsto -A`. -/
 private theorem normalization_neg : normalization t (-A) = -normalization t A := by
   have hN : colNormSq (-A) = colNormSq A := by simp [colNormSq]
   have hl : colScale t (-A) = colScale t A := by simp [colScale, hN]
@@ -274,10 +299,13 @@ private theorem normalization_neg : normalization t (-A) = -normalization t A :=
       cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one, Fin.zero_eta,
       Fin.mk_one, Fin.isValue, map_neg, mul_neg, neg_add]
 
-/-- **`SL(2, ℂ)` deformation retracts onto `SU(2)` by jet normalization.** The homotopy
-`A ↦ (λ⁻¹ N⁻¹ (conj d, -conj b) + μ (b, d), λ (b, d))`, with `N = |b| ^ 2 + |d| ^ 2`,
-`λ = N ^ (-t / 2)` and `μ = (1 - t) λ³ (a conj b + c conj d) / N`, runs from the identity to the
-jet normalization retraction followed by the inclusion `SU(2) → SL(2, ℂ)`, and fixes `SU(2)`
+/-- *$`\operatorname{SL}(2, \mathbb{C})` deformation retracts onto $`\operatorname{SU}(2)` by jet
+normalization.* The homotopy
+$`A \mapsto (\lambda^{-1} N^{-1} (\operatorname{conj}(d), -\operatorname{conj}(b)) + \mu (b, d), \lambda (b, d))`,
+with $`N = |b|^2 + |d|^2`, $`\lambda = N^{-t / 2}` and
+$`\mu = (1 - t) \lambda^3 (a \operatorname{conj}(b) + c \operatorname{conj}(d)) / N`, runs from the
+identity to the jet normalization retraction followed by the inclusion
+$`\operatorname{SU}(2) \to \operatorname{SL}(2, \mathbb{C})`, and fixes $`\operatorname{SU}(2)`
 throughout. It keeps the line of the second column and determinant one. -/
 noncomputable def jetNormalizationHomotopy :
     (ContinuousMap.id SL(2, ℂ)).HomotopyRel
@@ -293,9 +321,11 @@ noncomputable def jetNormalizationHomotopy :
     rintro _ ⟨k, rfl⟩
     exact normalization_toSL t k
 
-/-- **The jet normalization in matrix entries.** At time `t` the matrix `!![a, b; c, d]` becomes
-`!![(λ N)⁻¹ conj d + μ b, λ b; -(λ N)⁻¹ conj b + μ d, λ d]`, where `N = |b| ^ 2 + |d| ^ 2`,
-`λ = √N ^ (-t)` and `μ = (1 - t) λ³ (a conj b + c conj d) / N`. -/
+/-- *The jet normalization in matrix entries.* At time {lean}`t` the matrix
+{forward_lean}`!![a, b; c, d]` becomes
+$`\begin{pmatrix} (\lambda N)^{-1} \operatorname{conj}(d) + \mu b & \lambda b \\ -(\lambda N)^{-1} \operatorname{conj}(b) + \mu d & \lambda d \end{pmatrix}`,
+where $`N = |b|^2 + |d|^2`, $`\lambda = \sqrt{N}^{-t}` and
+$`\mu = (1 - t) \lambda^3 (a \operatorname{conj}(b) + c \operatorname{conj}(d)) / N`. -/
 theorem coe_jetNormalizationHomotopy_apply :
     (jetNormalizationHomotopy (t, A) : Matrix (Fin 2) (Fin 2) ℂ) =
       !![((√(‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ (-(t : ℝ)) * (‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2))⁻¹ : ℝ) *
@@ -312,38 +342,38 @@ theorem coe_jetNormalizationHomotopy_apply :
         ((√(‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ (-(t : ℝ)) : ℝ) : ℂ) * A 1 1] :=
   (rfl)
 
-/-- At time `t` the jet normalization multiplies the second column `(b, d)` by
-`λ = √(|b| ^ 2 + |d| ^ 2) ^ (-t)`; this is its upper entry. -/
+/-- At time {lean}`t` the jet normalization multiplies the second column $`(b, d)` by
+$`\lambda = \sqrt{|b|^2 + |d|^2}^{-t}`; this is its upper entry. -/
 @[simp]
 theorem jetNormalizationHomotopy_apply_zero_one :
     jetNormalizationHomotopy (t, A) 0 1 =
       ((√(‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ (-(t : ℝ)) : ℝ) : ℂ) * A 0 1 :=
   (rfl)
 
-/-- At time `t` the jet normalization multiplies the second column `(b, d)` by
-`λ = √(|b| ^ 2 + |d| ^ 2) ^ (-t)`; this is its lower entry. -/
+/-- At time {lean}`t` the jet normalization multiplies the second column $`(b, d)` by
+$`\lambda = \sqrt{|b|^2 + |d|^2}^{-t}`; this is its lower entry. -/
 @[simp]
 theorem jetNormalizationHomotopy_apply_one_one :
     jetNormalizationHomotopy (t, A) 1 1 =
       ((√(‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ (-(t : ℝ)) : ℝ) : ℂ) * A 1 1 :=
   (rfl)
 
-/-- At time `t` the square of the lower entry `d` of the second column becomes
-`(|b| ^ 2 + |d| ^ 2) ^ (-t) d ^ 2`. -/
+/-- At time {lean}`t` the square of the lower entry $`d` of the second column becomes
+$`(|b|^2 + |d|^2)^{-t} d^2`. -/
 theorem jetNormalizationHomotopy_apply_one_one_sq :
     jetNormalizationHomotopy (t, A) 1 1 ^ 2 =
       (((‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ (-(t : ℝ)) : ℝ) : ℂ) * A 1 1 ^ 2 := by
   rw [jetNormalizationHomotopy_apply_one_one, mul_pow, ← Complex.ofReal_pow,
     Real.sqrt_rpow_sq (sq_norm_add_sq_norm_pos_fin_two A).le]
 
-/-- The jet normalization commutes with `A ↦ -A`. -/
+/-- The jet normalization commutes with $`A \mapsto -A`. -/
 @[simp]
 theorem jetNormalizationHomotopy_neg :
     jetNormalizationHomotopy (t, -A) = -jetNormalizationHomotopy (t, A) :=
   normalization_neg t A
 
-/-- **The jet normalization rescales the second column.** At time `t` the squared norm
-`N = |b| ^ 2 + |d| ^ 2` of the second column becomes `N ^ (1 - t)`. -/
+/-- *The jet normalization rescales the second column.* At time {lean}`t` the squared norm
+$`N = |b|^2 + |d|^2` of the second column becomes $`N^{1 - t}`. -/
 theorem sq_norm_add_sq_norm_jetNormalizationHomotopy :
     ‖jetNormalizationHomotopy (t, A) 0 1‖ ^ 2 + ‖jetNormalizationHomotopy (t, A) 1 1‖ ^ 2 =
       (‖A 0 1‖ ^ 2 + ‖A 1 1‖ ^ 2) ^ (1 - (t : ℝ)) := by
@@ -353,14 +383,15 @@ theorem sq_norm_add_sq_norm_jetNormalizationHomotopy :
     Real.norm_of_nonneg (sqrt_sq_norm_add_sq_norm_rpow_pos_fin_two A _).le, mul_pow, mul_pow,
     ← mul_add, Real.sqrt_rpow_sq hN.le, sub_eq_neg_add, Real.rpow_add_one hN.ne']
 
-/-- The deformation at time `t` is the matrix `Matrix.SpecialLinearGroup.normalizationMatrix`. -/
+/-- The deformation at time {lean}`t` is the matrix
+{name}`Matrix.SpecialLinearGroup.normalizationMatrix`. -/
 private theorem coe_jetNormalizationHomotopy_eq_normalizationMatrix :
     (jetNormalizationHomotopy (t, A) : Matrix (Fin 2) (Fin 2) ℂ) = normalizationMatrix t A :=
   (rfl)
 
-/-- **The jet normalization contracts the inner product of the columns.** At time `t` the inner
-product `a conj b + c conj d` of the two columns is multiplied by `(1 - t) (N ^ (-t)) ^ 2`, where
-`N = |b| ^ 2 + |d| ^ 2`. -/
+/-- *The jet normalization contracts the inner product of the columns.* At time {lean}`t` the inner
+product $`a \operatorname{conj}(b) + c \operatorname{conj}(d)` of the two columns is multiplied by
+$`(1 - t) (N^{-t})^2`, where $`N = |b|^2 + |d|^2`. -/
 theorem mul_conj_add_mul_conj_jetNormalizationHomotopy :
     jetNormalizationHomotopy (t, A) 0 0 * conj (jetNormalizationHomotopy (t, A) 0 1) +
         jetNormalizationHomotopy (t, A) 1 0 * conj (jetNormalizationHomotopy (t, A) 1 1) =
@@ -378,13 +409,14 @@ theorem mul_conj_add_mul_conj_jetNormalizationHomotopy :
   rw [ofReal_colNormSq]
   ring
 
-/-- **The jet normalization retraction fixes `SU(2)`.** -/
+/-- *The jet normalization retraction fixes $`\operatorname{SU}(2)`.* -/
 @[simp]
 theorem jetNormalizationRetraction_toSL (k : specialUnitaryGroup (Fin 2) ℂ) :
     jetNormalizationRetraction (toSL k) = k :=
   retraction_toSL_of_homotopyRel jetNormalizationHomotopy k
 
-/-- The jet normalization commutes with the center `{±1}` of `SL(2, ℂ)`. -/
+/-- The jet normalization commutes with the center $`\{\pm 1\}` of
+$`\operatorname{SL}(2, \mathbb{C})`. -/
 theorem jetNormalizationHomotopy_toSL_mul (t : I) (k : specialUnitaryGroup (Fin 2) ℂ)
     (A : SL(2, ℂ)) (hk : toSL k ∈ Subgroup.center SL(2, ℂ)) :
     jetNormalizationHomotopy (t, toSL k * A) = toSL k * jetNormalizationHomotopy (t, A) := by
@@ -392,10 +424,12 @@ theorem jetNormalizationHomotopy_toSL_mul (t : I) (k : specialUnitaryGroup (Fin 
   · rw [one_mul, one_mul]
   · rw [neg_one_mul, neg_one_mul, jetNormalizationHomotopy_neg]
 
-/-- **The jet normalization commutes with right multiplication by the diagonal matrices of
-`SU(2)`.** A matrix `k ∈ SU(2)` with `k 0 1 = 0` is `!![conj d, 0; 0, d]` with `|d| = 1`; right
-multiplication by it multiplies the first column by `conj d` and the second by `d`, which the
-Gram–Schmidt deformation follows. These are the matrices of the rotations fixing `0`. -/
+/-- *The jet normalization commutes with right multiplication by the diagonal matrices of
+$`\operatorname{SU}(2)`.* A matrix $`k \in \operatorname{SU}(2)` with
+{lean}`(k : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = 0` is {forward_lean}`!![conj d, 0; 0, d]` with
+$`|d| = 1`; right multiplication by it multiplies the first column by $`\operatorname{conj}(d)` and
+the second by $`d`, which the Gram–Schmidt deformation follows. These are the matrices of the
+rotations fixing $`0`. -/
 theorem jetNormalizationHomotopy_mul_toSL (k : specialUnitaryGroup (Fin 2) ℂ)
     (hk : (k : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = 0) :
     jetNormalizationHomotopy (t, A * toSL k) = jetNormalizationHomotopy (t, A) * toSL k := by
@@ -449,27 +483,28 @@ end Matrix.SpecialLinearGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-! ### The deformation of `PSL(2, ℂ)` -/
+/-! ### The deformation of $`\operatorname{PSL}(2, \mathbb{C})` -/
 
-/-- **The jet normalization retraction** `PSL(2, ℂ) → PSU(2)`, induced by the jet normalization
-retraction `SL(2, ℂ) → SU(2)`. It keeps the image of `0`, and when that image is finite it sends a
-Möbius transformation to the rotation with the same image of `0` whose derivative there is a
-positive multiple of the original one. -/
+/-- *The jet normalization retraction*
+$`\operatorname{PSL}(2, \mathbb{C}) \to \operatorname{PSU}(2)`, induced by the jet normalization
+retraction $`\operatorname{SL}(2, \mathbb{C}) \to \operatorname{SU}(2)`. It keeps the image of $`0`,
+and when that image is finite it sends a Möbius transformation to the rotation with the same image
+of $`0` whose derivative there is a positive multiple of the original one. -/
 noncomputable def jetNormalizationRetraction :
     C(PSL(2, ℂ), (toPSL : specialUnitaryGroup (Fin 2) ℂ →* PSL(2, ℂ)).range) :=
   descendRetraction SpecialLinearGroup.jetNormalizationRetraction
     (SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel _
       SpecialLinearGroup.jetNormalizationHomotopy_toSL_mul)
 
-/-- The jet normalization retraction sends the class of `A` to the class of its jet normalization
-retraction. -/
+/-- The jet normalization retraction sends the class of {lean}`A` to the class of its jet
+normalization retraction. -/
 @[simp]
 theorem jetNormalizationRetraction_mk (A : SL(2, ℂ)) :
     jetNormalizationRetraction (A : PSL(2, ℂ)) =
       toPSL.rangeRestrict (SpecialLinearGroup.jetNormalizationRetraction A) :=
   descendRetraction_mk _ _ A
 
-/-- **The jet normalization retraction fixes `PSU(2)`.** -/
+/-- *The jet normalization retraction fixes $`\operatorname{PSU}(2)`.* -/
 @[simp]
 theorem jetNormalizationRetraction_coe
     (k : (toPSL : specialUnitaryGroup (Fin 2) ℂ →* PSL(2, ℂ)).range) :
@@ -477,11 +512,13 @@ theorem jetNormalizationRetraction_coe
   obtain ⟨_, k, rfl⟩ := k
   exact descendRetraction_toPSL _ _ SpecialLinearGroup.jetNormalizationRetraction_toSL k
 
-/-- **`PSL(2, ℂ)` deformation retracts onto `PSU(2)` by jet normalization.** The homotopy induced
-by the jet normalization of `SL(2, ℂ)` runs from the identity to the jet normalization retraction
-followed by the inclusion `PSU(2) → PSL(2, ℂ)`, and fixes `PSU(2)` throughout. At time `t` it keeps
-the image `p` of `0`, multiplies the derivative at `0` by `ρ ^ (-t)`, where `ρ` is the spherical
-derivative, and multiplies the covariant second derivative at `0` by `1 - t`. -/
+/-- *$`\operatorname{PSL}(2, \mathbb{C})` deformation retracts onto $`\operatorname{PSU}(2)` by jet
+normalization.* The homotopy induced by the jet normalization of $`\operatorname{SL}(2, \mathbb{C})`
+runs from the identity to the jet normalization retraction followed by the inclusion
+$`\operatorname{PSU}(2) \to \operatorname{PSL}(2, \mathbb{C})`, and fixes $`\operatorname{PSU}(2)`
+throughout. At time $`t` it keeps the image $`p` of $`0`, multiplies the derivative at $`0` by
+$`\rho^{-t}`, where $`\rho` is the spherical derivative, and multiplies the covariant second
+derivative at $`0` by $`1 - t`. -/
 noncomputable def jetNormalizationHomotopy :
     (ContinuousMap.id PSL(2, ℂ)).HomotopyRel
       ((⟨Subtype.val, continuous_subtypeVal⟩ :
@@ -491,7 +528,8 @@ noncomputable def jetNormalizationHomotopy :
   descendHomotopyRel SpecialLinearGroup.jetNormalizationHomotopy
     SpecialLinearGroup.jetNormalizationHomotopy_toSL_mul
 
-/-- The jet normalization of `PSL(2, ℂ)` is induced by that of `SL(2, ℂ)`. -/
+/-- The jet normalization of $`\operatorname{PSL}(2, \mathbb{C})` is induced by that of
+$`\operatorname{SL}(2, \mathbb{C})`. -/
 @[simp]
 theorem jetNormalizationHomotopy_mk (t : I) (A : SL(2, ℂ)) :
     jetNormalizationHomotopy (t, (A : PSL(2, ℂ))) =

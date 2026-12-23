@@ -11,42 +11,46 @@ import Mathlib.Algebra.Order.Star.Conjugate
 import TauCeti.Analysis.Matrix.OperatorJensen
 import TauCeti.Analysis.Matrix.OperatorMonotone.ChoiDavisJensen
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Sqrt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator perspectives
 
-For a real function `f` and positive definite matrices `C` and `D`, the operator perspective of
-`f` at `(C, D)` is `D^(1/2) f(D^(-1/2) C D^(-1/2)) D^(1/2)`, which is the operator mean
-`TauCeti.opMean f D C`.
+For a real function $`f` and positive definite matrices $`C` and $`D`, the operator perspective of
+$`f` at $`(C, D)` is $`D^{1/2} f(D^{-1/2} C D^{-1/2}) D^{1/2}`, which is the operator mean
+{name}`TauCeti.opMean` of $`f`, $`D` and $`C`.
 
 ## Main results
 
-* `TauCeti.IsOperatorConvexOn.opMean_sum_smul_le`: for `f` operator convex on `(0, ∞)` and
-  weights `θ j ≥ 0`, `opMean f (∑ θ j • D j) (∑ θ j • C j) ≤ ∑ θ j • opMean f (D j) (C j)`.
-* `TauCeti.isOperatorConvexOn_Ioi_iff_opMean`: the Effros–Ebadian–Nikoufar–Gharakhanlu theorem,
-  `f` is operator convex on `(0, ∞)` iff its operator perspective is jointly convex on pairs of
-  positive definite matrices of every size.
-* `TauCeti.opMean_map_le_map_opMean`: for `f` operator convex on `(0, ∞)`, a positive linear
-  map `Φ` and positive definite `A`, `B` with `Φ A` positive definite,
-  `opMean f (Φ A) (Φ B) ≤ Φ (opMean f A B)`.
+* {forward}`TauCeti.IsOperatorConvexOn.opMean_sum_smul_le`: for $`f` operator convex on
+  $`(0, \infty)` and weights $`\theta j \ge 0`,
+  $`\operatorname{opMean}(f, \sum \theta j \cdot D j, \sum \theta j \cdot C j) \le \sum \theta j \cdot \operatorname{opMean}(f, D j, C j)`.
+* {forward}`TauCeti.isOperatorConvexOn_Ioi_iff_opMean`: the Effros–Ebadian–Nikoufar–Gharakhanlu
+  theorem, $`f` is operator convex on $`(0, \infty)` iff its operator perspective is jointly convex
+  on pairs of positive definite matrices of every size.
+* {forward}`TauCeti.opMean_map_le_map_opMean`: for $`f` operator convex on $`(0, \infty)`, a
+  positive linear map $`\Phi` and positive definite $`A`, $`B` with $`\Phi A` positive definite,
+  $`\operatorname{opMean}(f, \Phi(A), \Phi(B)) \le \Phi(\operatorname{opMean}(f, A, B))`.
 
 ## Implementation notes
 
-Joint convexity is Simon's proof: with `D = ∑ θ j • D j`, the matrices
-`K j = √(θ j) • D j ^ (1/2) D ^ (-1/2)` satisfy `∑ (K j)ᴴ K j = 1`, and the Jensen operator
-inequality `TauCeti.IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le` for the matrices
-`D j ^ (-1/2) C j D j ^ (-1/2)`, conjugated by `D ^ (1/2)`, is the claim. The converse takes
-`D₀ = D₁ = 1`, where the operator perspective is `cfc f C`.
+Joint convexity is Simon's proof: with $`D = \sum \theta j \cdot D j`, the matrices
+$`K j = \sqrt{\theta j} \cdot D j^{1/2} D^{-1/2}` satisfy $`\sum (K j)^{H} K j = 1`, and the Jensen
+operator inequality {name}`TauCeti.IsOperatorConvexOn.cfc_sum_conjTranspose_mul_mul_le` for the
+matrices $`D j^{-1/2} C j D j^{-1/2}`, conjugated by $`D^{1/2}`, is the claim. The converse takes
+$`D_0 = D_1 = 1`, where the operator perspective is $`\operatorname{cfc}(f, C)`.
 
-For positive maps, with `X = A ^ (-1/2) B A ^ (-1/2)`, the map
-`Ψ Y = (Φ A) ^ (-1/2) Φ (A ^ (1/2) Y A ^ (1/2)) (Φ A) ^ (-1/2)` is positive and unital, and
-`Ψ X = (Φ A) ^ (-1/2) Φ B (Φ A) ^ (-1/2)`. The Choi–Davis–Jensen inequality
-`TauCeti.IsOperatorConvexOn.cfc_map_le_map_cfc` gives `f (Ψ X) ≤ Ψ (f X)`, and conjugating by
-`(Φ A) ^ (1/2)` gives the claim.
+For positive maps, with $`X = A^{-1/2} B A^{-1/2}`, the map
+$`\Psi Y = (\Phi A)^{-1/2} \Phi (A^{1/2} Y A^{1/2}) (\Phi A)^{-1/2}` is positive and unital, and
+$`\Psi X = (\Phi A)^{-1/2} \Phi B (\Phi A)^{-1/2}`. The Choi–Davis–Jensen inequality
+{name}`TauCeti.IsOperatorConvexOn.cfc_map_le_map_cfc` gives $`f(\Psi X) \le \Psi(f(X))`, and
+conjugating by $`(\Phi A)^{1/2}` gives the claim.
 
 ## References
 
-* B. Simon, *Loewner's Theorem on Monotone Matrix Functions*, Grundlehren der mathematischen
+* B. Simon, _Loewner's Theorem on Monotone Matrix Functions_, Grundlehren der mathematischen
   Wissenschaften 354, Springer, 2019, Theorem 39.1, p. 393.
 -/
 
@@ -59,7 +63,8 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {f : ℝ → ℝ}
 
-/-- The joint convexity of the operator perspective when `∑ θ j • D j` is strictly positive. -/
+/-- The joint convexity of the operator perspective when {lean}`∑ j, θ j • D j` is strictly
+positive. -/
 private theorem opMean_sum_smul_le_of_isStrictlyPositive (hf : IsOperatorConvexOn f (Ioi 0))
     {J : Type*} [Fintype J] {θ : J → ℝ} (hθ : ∀ j, 0 ≤ θ j) {C D : J → Matrix ι ι ℂ}
     (hC : ∀ j, (C j).PosDef) (hD : ∀ j, (D j).PosDef)
@@ -91,9 +96,10 @@ private theorem opMean_sum_smul_le_of_isStrictlyPositive (hf : IsOperatorConvexO
   rw [opMean_def]
   exact (conjSqrt_le_iff hDs).2 hJ
 
-/-- **Joint convexity of the operator perspective.** For `f` operator convex on `(0, ∞)`,
-positive definite `C j` and `D j` and weights `θ j ≥ 0`,
-`opMean f (∑ θ j • D j) (∑ θ j • C j) ≤ ∑ θ j • opMean f (D j) (C j)`. -/
+/-- *Joint convexity of the operator perspective.* For {lean}`f` operator convex on $`(0, \infty)`,
+positive definite $`C j` and $`D j` and weights $`\theta j \ge 0`,
+$`\operatorname{opMean}(f, \sum \theta j \cdot D j, \sum \theta j \cdot C j) \le \sum \theta j \cdot \operatorname{opMean}(f, D j, C j)`.
+-/
 theorem IsOperatorConvexOn.opMean_sum_smul_le (hf : IsOperatorConvexOn f (Ioi 0)) {J : Type*}
     [Fintype J] {θ : J → ℝ} (hθ : ∀ j, 0 ≤ θ j) {C D : J → Matrix ι ι ℂ}
     (hC : ∀ j, (C j).PosDef) (hD : ∀ j, (D j).PosDef) :
@@ -108,9 +114,10 @@ theorem IsOperatorConvexOn.opMean_sum_smul_le (hf : IsOperatorConvexOn f (Ioi 0)
   exact ((hD j₀).smul (lt_of_le_of_ne (hθ j₀) (Ne.symm hj₀))).add_posSemidef
     (posSemidef_sum _ fun j _ ↦ (hD j).posSemidef.smul (hθ j))
 
-/-- **The Effros–Ebadian–Nikoufar–Gharakhanlu theorem.** `f` is operator convex on `(0, ∞)` iff
-its operator perspective `(C, D) ↦ D^(1/2) f(D^(-1/2) C D^(-1/2)) D^(1/2) = opMean f D C` is
-jointly convex on pairs of positive definite matrices of every size. -/
+/-- *The Effros–Ebadian–Nikoufar–Gharakhanlu theorem.* {lean}`f` is operator convex on
+$`(0, \infty)` iff its operator perspective
+$`(C, D) \mapsto D^{1/2} f(D^{-1/2} C D^{-1/2}) D^{1/2} = \operatorname{opMean}(f, D, C)` is jointly
+convex on pairs of positive definite matrices of every size. -/
 theorem isOperatorConvexOn_Ioi_iff_opMean :
     IsOperatorConvexOn f (Ioi 0) ↔
       ∀ (n : ℕ) (C₀ C₁ D₀ D₁ : Matrix (Fin n) (Fin n) ℂ), C₀.PosDef → C₁.PosDef → D₀.PosDef →
@@ -130,9 +137,9 @@ theorem isOperatorConvexOn_Ioi_iff_opMean :
 
 variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-- **The operator perspective under positive maps.** For `f` operator convex on `(0, ∞)`, a
-positive linear map `Φ` and positive definite `A`, `B` with `Φ A` positive definite,
-`opMean f (Φ A) (Φ B) ≤ Φ (opMean f A B)`. -/
+/-- *The operator perspective under positive maps.* For {lean}`f` operator convex on $`(0, \infty)`,
+a positive linear map {lean}`Φ` and positive definite {lean}`A`, {lean}`B` with {lean}`Φ A` positive
+definite, {lean}`opMean f (Φ A) (Φ B) ≤ Φ (opMean f A B)`. -/
 theorem opMean_map_le_map_opMean (hf : IsOperatorConvexOn f (Ioi 0))
     (Φ : Matrix n n ℂ →ₗ[ℂ] Matrix m m ℂ) (hΦ : ∀ X, X.PosSemidef → (Φ X).PosSemidef)
     {A B : Matrix n n ℂ} (hA : A.PosDef) (hB : B.PosDef) (hΦA : (Φ A).PosDef) :

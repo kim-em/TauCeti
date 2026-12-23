@@ -16,50 +16,61 @@ import TauCeti.Topology.Algebra.Group.Strict
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 import TauCeti.Data.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `PSL(2, ℝ) ≃ₜ* PU(1, 1)` through the Cayley transform
+# $`\operatorname{PSL}(2, \mathbb{R}) \simeq_{t*} \operatorname{PU}(1, 1)` through the Cayley
+transform
 
-Conjugation by the Cayley matrix `C = [[i, i], [1, -1]]` gives the continuous homomorphism
-`TauCeti.Matrix.cayleyHom : SL(2, ℝ) →* U(1, 1)`, `M ↦ C⁻¹ M C`. Its composition with the quotient
-map onto `PU(1, 1)` has kernel the centre `{± 1}` of `SL(2, ℝ)`. It is surjective: for
-`g ∈ U(1, 1)` take a square root `μ` of `det g`, so `|μ| = 1` and `μ⁻¹ g` has determinant one, and
-so is in the image of `cayleyHom`. A continuous surjective homomorphism of a σ-compact group onto
-a locally compact Hausdorff group is open, so the induced map
-`TauCeti.Matrix.pslEquivProjectiveIndefiniteUnitaryGroup : PSL(2, ℝ) ≃ₜ* PU(1, 1)` is an
-isomorphism of topological groups.
+Conjugation by the Cayley matrix $`C = [[i, i], [1, -1]]` gives the continuous homomorphism
+{name}`TauCeti.Matrix.cayleyHom` from $`\operatorname{SL}(2, \mathbb{R})` to $`U(1, 1)`,
+$`M \mapsto C^{-1} M C`. Its composition with the quotient map onto $`\operatorname{PU}(1, 1)` has
+kernel the centre $`\{\pm 1\}` of $`\operatorname{SL}(2, \mathbb{R})`. It is surjective: for
+$`g \in U(1, 1)` take a square root $`\mu` of $`\det g`, so $`|\mu| = 1` and $`\mu^{-1} g` has
+determinant one, and so is in the image of {forward_lean (ns := TauCeti.Matrix)}`cayleyHom`.
+A continuous surjective homomorphism of a σ-compact group onto a locally compact Hausdorff group is
+open, so the induced map {forward}`TauCeti.Matrix.pslEquivProjectiveIndefiniteUnitaryGroup` from
+$`\operatorname{PSL}(2, \mathbb{R})` to $`\operatorname{PU}(1, 1)` is an isomorphism of topological
+groups.
 
-The isomorphism intertwines the action of `PU(1, 1)` on the unit disc, through
-`Matrix.GeneralLinearGroup.ballMap`, with the Möbius action of `PSL(2, ℝ)` on the upper
-half-plane, through the Cayley transform `w ↦ i (1 + w) / (1 - w)` of the disc onto the upper
-half-plane, whose inverse is `z ↦ (z - i) / (z + i)`. The reason is that `C⁻¹ (z, 1)` is a
-multiple of `(1, (z - i) / (z + i))`.
+The isomorphism intertwines the action of $`\operatorname{PU}(1, 1)` on the unit disc, through
+{name}`Matrix.GeneralLinearGroup.ballMap`, with the Möbius action of
+$`\operatorname{PSL}(2, \mathbb{R})` on the upper half-plane, through the Cayley transform
+$`w \mapsto i (1 + w) / (1 - w)` of the disc onto the upper half-plane, whose inverse is
+$`z \mapsto (z - i) / (z + i)`. The reason is that $`C^{-1} (z, 1)` is a multiple of
+$`(1, (z - i) / (z + i))`.
 
-The rotation `w ↦ -w` of the disc corresponds to the inversion `z ↦ -1 / z`: the image under
-`cayleyHom` of `[[0, -1], [1, 0]]` is `i • diag(1, -1)`.
+The rotation $`w \mapsto -w` of the disc corresponds to the inversion $`z \mapsto -1 / z`: the image
+under {forward_lean (ns := TauCeti.Matrix)}`cayleyHom` of $`[[0, -1], [1, 0]]` is
+$`i \cdot \operatorname{diag}(1, -1)`.
 
 ## Main definitions
 
-* `TauCeti.Matrix.pslEquivProjectiveIndefiniteUnitaryGroup`: the isomorphism of topological
-  groups `PSL(2, ℝ) ≃ₜ* PU(1, 1)` induced by `TauCeti.Matrix.cayleyHom`.
+* {forward}`TauCeti.Matrix.pslEquivProjectiveIndefiniteUnitaryGroup`: the isomorphism of topological
+  groups $`\operatorname{PSL}(2, \mathbb{R}) \simeq_{t*} \operatorname{PU}(1, 1)` induced by
+  {name}`TauCeti.Matrix.cayleyHom`.
 
 ## Main statements
 
-* `TauCeti.Matrix.continuous_cayleyHom`: `cayleyHom` is continuous.
-* `TauCeti.Matrix.exists_eq_scalarHom_mul_cayleyHom`: every element of `U(1, 1)` is a unit
-  scalar times an element of the image of `cayleyHom`.
-* `Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGroup_mk`: the isomorphism sends
-  the class of `M` to the class of `cayleyHom M`.
-* `TauCeti.Matrix.ballMap_apply_zero_of_mk_eq`: if `h ∈ U(1, 1)` represents the image of
-  `g ∈ PSL(2, ℝ)`, then `h` sends `(z - i) / (z + i)` to `(g • z - i) / (g • z + i)`.
-* `TauCeti.Matrix.I_mul_one_add_ballMap_div_one_sub_ballMap`: the same statement through the
-  Cayley transform `w ↦ i (1 + w) / (1 - w)`.
-* `TauCeti.Matrix.ballMap_cayleyHom_eq_neg`: the image of `[[0, -1], [1, 0]]` acts on the
-  disc by `w ↦ -w`.
+* {forward}`TauCeti.Matrix.continuous_cayleyHom`: {forward_lean (ns := TauCeti.Matrix)}`cayleyHom`
+  is continuous.
+* {forward}`TauCeti.Matrix.exists_eq_scalarHom_mul_cayleyHom`: every element of $`U(1, 1)` is a unit
+  scalar times an element of the image of {forward_lean (ns := TauCeti.Matrix)}`cayleyHom`.
+* {forward}`Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGroup_mk`: the isomorphism
+  sends the class of $`M` to the class of {forward_lean (ns := TauCeti.Matrix)}`cayleyHom M`.
+* {forward}`TauCeti.Matrix.ballMap_apply_zero_of_mk_eq`: if $`h \in U(1, 1)` represents the image of
+  $`g \in \operatorname{PSL}(2, \mathbb{R})`, then $`h` sends $`(z - i) / (z + i)` to
+  $`(g \cdot z - i) / (g \cdot z + i)`.
+* {forward}`TauCeti.Matrix.I_mul_one_add_ballMap_div_one_sub_ballMap`: the same statement through
+  the Cayley transform $`w \mapsto i (1 + w) / (1 - w)`.
+* {forward}`TauCeti.Matrix.ballMap_cayleyHom_eq_neg`: the image of $`[[0, -1], [1, 0]]` acts on the
+  disc by $`w \mapsto -w`.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford Mathematical Monographs, Oxford University
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford Mathematical Monographs, Oxford University
   Press (1999), Chapter 3.
 -/
 
@@ -70,7 +81,8 @@ open scoped MatrixGroups
 
 namespace TauCeti.Matrix
 
-/-- The homomorphism `M ↦ C⁻¹ M C` from `SL(2, ℝ)` to `U(1, 1)` is continuous. -/
+/-- The homomorphism $`M \mapsto C^{-1} M C` from $`\operatorname{SL}(2, \mathbb{R})` to $`U(1, 1)`
+is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_cayleyHom : Continuous cayleyHom := by
   have h : Continuous fun M : SL(2, ℝ) =>
@@ -80,7 +92,8 @@ theorem continuous_cayleyHom : Continuous cayleyHom := by
   refine continuous_induced_rng.2 (Units.continuous_iff.2 ⟨h, ?_⟩)
   simpa only [Function.comp_def, ← Subgroup.coe_inv, ← map_inv] using h.comp continuous_inv
 
-/-- Every element of `U(1, 1)` is a unit scalar times an element of the image of `cayleyHom`. -/
+/-- Every element of $`U(1, 1)` is a unit scalar times an element of the image of {name}`cayleyHom`.
+-/
 theorem exists_eq_scalarHom_mul_cayleyHom (g : indefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ) :
     ∃ (u : unitary ℂ) (M : SL(2, ℝ)),
       g = unitaryGroupOf.scalarHom (indefiniteDiagonal (Fin 1) (Fin 1) ℂ) u * cayleyHom M := by
@@ -101,7 +114,7 @@ theorem exists_eq_scalarHom_mul_cayleyHom (g : indefiniteUnitaryGroup (Fin 1) (F
       linear_combination (starRingEnd ℂ (u : ℂ) * u + 1) * hu
   exact ⟨u, M, by rw [hM, ← mul_assoc, ← map_mul, Unitary.mul_star_self, map_one, one_mul]⟩
 
-/-- `cayleyHom` followed by the quotient map onto `PU(1, 1)` is surjective. -/
+/-- {name}`cayleyHom` followed by the quotient map onto $`\operatorname{PU}(1, 1)` is surjective. -/
 theorem mk_cayleyHom_surjective :
     Function.Surjective fun M : SL(2, ℝ) =>
       (cayleyHom M : ProjectiveIndefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ) := by
@@ -115,8 +128,9 @@ theorem mk_cayleyHom_surjective :
     exact ⟨u, rfl⟩
   rw [QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff _).mpr hu, one_mul]
 
-/-- The isomorphism of topological groups `PSL(2, ℝ) ≃ₜ* PU(1, 1)` induced by conjugation by the
-Cayley matrix, `[M] ↦ [C⁻¹ M C]`. -/
+/-- The isomorphism of topological groups
+$`\operatorname{PSL}(2, \mathbb{R}) \simeq_{t*} \operatorname{PU}(1, 1)` induced by conjugation by
+the Cayley matrix, $`[M] \mapsto [C^{-1} M C]`. -/
 noncomputable def pslEquivProjectiveIndefiniteUnitaryGroup :
     PSL(2, ℝ) ≃ₜ* ProjectiveIndefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ :=
   ((ContinuousMulEquiv.refl _).quotientCongr _ _ (by simp [ker_mk_comp_cayleyHom])).trans
@@ -126,8 +140,8 @@ noncomputable def pslEquivProjectiveIndefiniteUnitaryGroup :
         (Set.range_eq_univ.mpr mk_cayleyHom_surjective ▸ isClosed_univ))
       mk_cayleyHom_surjective)
 
-/-- The isomorphism `PSL(2, ℝ) ≃ₜ* PU(1, 1)` sends the class of `M` to the class of
-`cayleyHom M`. -/
+/-- The isomorphism $`\operatorname{PSL}(2, \mathbb{R}) \simeq_{t*} \operatorname{PU}(1, 1)` sends
+the class of {lean}`M` to the class of {lean}`cayleyHom M`. -/
 @[simp]
 theorem _root_.Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGroup_mk
     (M : SL(2, ℝ)) :
@@ -137,8 +151,8 @@ theorem _root_.Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGrou
     ContinuousMulEquiv.quotientCongr_mk, ContinuousMulEquiv.refl_apply]
   exact ContinuousMulEquiv.quotientKerEquivOfSurjective_apply_mk _ _ _ M
 
-/-- The inverse isomorphism `PU(1, 1) ≃ₜ* PSL(2, ℝ)` sends the class of `cayleyHom M` to the class
-of `M`. -/
+/-- The inverse isomorphism $`\operatorname{PU}(1, 1) \simeq_{t*} \operatorname{PSL}(2, \mathbb{R})`
+sends the class of {lean}`cayleyHom M` to the class of {lean}`M`. -/
 @[simp]
 theorem _root_.Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGroup_symm_mk
     (M : SL(2, ℝ)) :
@@ -147,8 +161,8 @@ theorem _root_.Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGrou
   (ContinuousMulEquiv.symm_apply_eq _).2
     (Matrix.SpecialLinearGroup.pslEquivProjectiveIndefiniteUnitaryGroup_mk M).symm
 
-/-- `C⁻¹ M C` sends the vector `(1, (z - i) / (z + i))` to a multiple of
-`(M • z + i, M • z - i)`. -/
+/-- $`C^{-1} M C` sends the vector $`(1, (z - i) / (z + i))` to a multiple of
+$`(M \cdot z + i, M \cdot z - i)`. -/
 theorem _root_.Matrix.SpecialLinearGroup.cayleyHom_mulVec_sumElim (M : SL(2, ℝ)) (z : ℍ)
     {w : Fin 1 → ℂ}
     (hw : w 0 = ((z : ℂ) - I) / (z + I)) :
@@ -182,8 +196,8 @@ theorem _root_.Matrix.SpecialLinearGroup.cayleyHom_mulVec_sumElim (M : SL(2, ℝ
     field_simp <;>
     linear_combination (-2 * ((M 0 0 : ℝ) * (z : ℂ) + (M 0 1 : ℝ))) * I_sq
 
-/-- `cayleyHom M` acts on the unit disc as `M` acts on the upper half-plane, through
-`z ↦ (z - i) / (z + i)`. -/
+/-- {lean}`cayleyHom M` acts on the unit disc as {lean}`M` acts on the upper half-plane, through
+$`z \mapsto (z - i) / (z + i)`. -/
 theorem _root_.Matrix.SpecialLinearGroup.ballMap_cayleyHom_apply_zero (M : SL(2, ℝ)) (z : ℍ)
     {w : EuclideanSpace ℂ (Fin 1)}
     (hw : w 0 = ((z : ℂ) - I) / (z + I)) :
@@ -195,8 +209,9 @@ theorem _root_.Matrix.SpecialLinearGroup.ballMap_cayleyHom_apply_zero (M : SL(2,
   exact mul_div_mul_left _ _
     (div_ne_zero (denom_ne_zero _ z) (add_I_ne_zero_of_im_nonneg z.im_pos.le))
 
-/-- **Intertwining.** If `h ∈ U(1, 1)` represents the image of `g ∈ PSL(2, ℝ)` in `PU(1, 1)`,
-then `h` sends the point `(z - i) / (z + i)` of the unit disc to `(g • z - i) / (g • z + i)`. -/
+/-- *Intertwining.* If $`h \in U(1, 1)` represents the image of
+$`g \in \operatorname{PSL}(2, \mathbb{R})` in $`\operatorname{PU}(1, 1)`, then {lean}`h` sends the
+point $`(z - i) / (z + i)` of the unit disc to $`(g \cdot z - i) / (g \cdot z + i)`. -/
 theorem ballMap_apply_zero_of_mk_eq {g : PSL(2, ℝ)}
     {h : indefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ}
     (hh : (h : ProjectiveIndefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ) =
@@ -213,9 +228,10 @@ theorem ballMap_apply_zero_of_mk_eq {g : PSL(2, ℝ)}
   rw [indefiniteUnitaryGroup.eqOn_ballMap_ball_iff.mpr hh hwb,
     M.ballMap_cayleyHom_apply_zero z hw, pslMk_smul]
 
-/-- **Intertwining through the Cayley transform.** If `h ∈ U(1, 1)` represents the image of
-`g ∈ PSL(2, ℝ)` in `PU(1, 1)` and `z = i (1 + w) / (1 - w)`, then the Cayley transform of the
-image of `w` under `h` is `g • z`. -/
+/-- *Intertwining through the Cayley transform.* If $`h \in U(1, 1)` represents the image of
+$`g \in \operatorname{PSL}(2, \mathbb{R})` in $`\operatorname{PU}(1, 1)` and
+$`z = i(1 + w) / (1 - w)`, then the Cayley transform of the image of {lean}`w` under {lean}`h` is
+$`g \cdot z`. -/
 theorem I_mul_one_add_ballMap_div_one_sub_ballMap {g : PSL(2, ℝ)}
     {h : indefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ}
     (hh : (h : ProjectiveIndefiniteUnitaryGroup (Fin 1) (Fin 1) ℂ) =
@@ -231,8 +247,8 @@ theorem I_mul_one_add_ballMap_div_one_sub_ballMap {g : PSL(2, ℝ)}
       (by rw [hz, sub_I_div_add_I_I_mul_one_add_div_one_sub hw1]),
     I_mul_one_add_sub_I_div_add_I_div_one_sub (add_I_ne_zero_of_im_nonneg (g • z).im_pos.le)]
 
-/-- The image under `cayleyHom` of `[[0, -1], [1, 0]]`, which acts on the upper half-plane
-by `z ↦ -1 / z`, acts on the unit disc by `w ↦ -w`. -/
+/-- The image under {name}`cayleyHom` of $`[[0, -1], [1, 0]]`, which acts on the upper half-plane
+by $`z \mapsto -1 / z`, acts on the unit disc by $`w \mapsto -w`. -/
 theorem ballMap_cayleyHom_eq_neg {M : SL(2, ℝ)}
     (hM : (M : Matrix (Fin 2) (Fin 2) ℝ) = !![0, -1; 1, 0]) (w : EuclideanSpace ℂ (Fin 1)) :
     GeneralLinearGroup.ballMap (cayleyHom M : GL (Fin 1 ⊕ Fin 1) ℂ) w = -w := by

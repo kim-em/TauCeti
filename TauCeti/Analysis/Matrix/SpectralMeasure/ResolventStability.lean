@@ -11,6 +11,9 @@ public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.Basic
 public import TauCeti.Analysis.Matrix.Resolvent.RankBound
 import TauCeti.Analysis.Matrix.MeasurableSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of spectral-measure resolvent transforms
@@ -23,10 +26,13 @@ perturbation into a low-rank part and a Frobenius-small remainder combines both 
 
 ## Main results
 
-* `Matrix.norm_resolventTransform_spectralMeasure_sub_le`: a joint stability estimate.
-* `Matrix.norm_resolventTransform_spectralMeasure_sub_le_matrix`: fixed-parameter stability.
-* `Matrix.norm_resolventTransform_spectralMeasure_sub_le_frobenius`: a normalized Frobenius bound.
-* `Matrix.norm_resolventTransform_spectralMeasure_sub_le_rank_add_frobenius`: the mixed bound.
+* {forward}`Matrix.norm_resolventTransform_spectralMeasure_sub_le`: a joint stability estimate.
+* {forward}`Matrix.norm_resolventTransform_spectralMeasure_sub_le_matrix`: fixed-parameter
+  stability.
+* {forward}`Matrix.norm_resolventTransform_spectralMeasure_sub_le_frobenius`: a normalized Frobenius
+  bound.
+* {forward}`Matrix.norm_resolventTransform_spectralMeasure_sub_le_rank_add_frobenius`: the mixed
+  bound.
 -/
 
 public section
@@ -91,7 +97,7 @@ theorem norm_resolventTransform_spectralMeasure_sub_le_matrix
 
 open scoped Matrix.Norms.Frobenius in
 /-- At a fixed nonreal parameter, the transform error is bounded by the Frobenius error
-divided by the square root of the dimension and by `|Im z|²`. -/
+divided by the square root of the dimension and by $`|\operatorname{Im} z|^2`. -/
 theorem norm_resolventTransform_spectralMeasure_sub_le_frobenius
     {𝕜 : Type*} [RCLike 𝕜] {A B : Matrix n n 𝕜}
     (hA : A.IsHermitian) (hB : B.IsHermitian) {z : ℂ} (hz : z.im ≠ 0) :
@@ -103,8 +109,8 @@ theorem norm_resolventTransform_spectralMeasure_sub_le_frobenius
       hA hB (Complex.lipschitzWith_resolvent_real hz)
 
 open scoped Matrix.Norms.Frobenius in
-/-- Splitting a Hermitian perturbation into a low-rank part `P` and a small Frobenius remainder
-controls its spectral-transform error without controlling the norm of `P`. -/
+/-- Splitting a Hermitian perturbation into a low-rank part {lean}`P` and a small Frobenius
+remainder controls its spectral-transform error without controlling the norm of {lean}`P`. -/
 theorem norm_resolventTransform_spectralMeasure_sub_le_rank_add_frobenius
     {A B P : Matrix n n ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hP : P.IsHermitian) {z : ℂ} (hz : z.im ≠ 0) :

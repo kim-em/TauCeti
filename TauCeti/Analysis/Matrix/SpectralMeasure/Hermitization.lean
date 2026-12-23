@@ -11,45 +11,50 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.SingularValues
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.LinearAlgebra.Matrix.SecularEquation
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.LogIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Girko's hermitization
 
-For a complex square matrix `A` of size `n` and a point `z` that is not an eigenvalue of `A`,
-the logarithmic potential of the eigenvalue measure of `A` is
-`U(z) = n⁻¹ log |det (A - z)| = ∫ log s dν(s)`, where `ν` is the singular-value measure of
-`A - z`. By `Matrix.integral_log_spectralMeasure_conjTranspose_mul_self`, this also equals
-`½ ∫ log x dL(x)` for the spectral measure `L` of the Hermitian matrix `(A - z)ᴴ (A - z)`. The
-spectrum is finite, so the potential identity holds for Lebesgue-almost every `z`; for random
-matrices it holds, for almost every `z`, almost surely and simultaneously for a whole sequence of
-matrices.
+For a complex square matrix $`A` of size $`n` and a point $`z` that is not an eigenvalue of $`A`,
+the logarithmic potential of the eigenvalue measure of $`A` is
+$`U(z) = n^{-1} \log |\det(A - z)| = \int \log s \, d\nu(s)`, where $`\nu` is the singular-value
+measure of $`A - z`. By {name}`Matrix.integral_log_spectralMeasure_conjTranspose_mul_self`, this
+also equals $`\tfrac{1}{2} \int \log x \, dL(x)` for the spectral measure $`L` of the Hermitian
+matrix $`(A - z)^{\mathsf{H}} (A - z)`. The spectrum is finite, so the potential identity holds for
+Lebesgue-almost every $`z`; for random matrices it holds, for almost every $`z`, almost surely and
+simultaneously for a whole sequence of matrices.
 
-This is how the eigenvalues of a non-Hermitian matrix are controlled through the singular values
-of its shifts. Weak limits of eigenvalue measures follow from limits of `∫ log s dν(s)` for
-almost every shift `z`. The normalized squared Frobenius norm bounds the logarithmic tail at
+This is how the eigenvalues of a non-Hermitian matrix are controlled through the singular values of
+its shifts. Weak limits of eigenvalue measures follow from limits of $`\int \log s \, d\nu(s)` for
+almost every shift $`z`. The normalized squared Frobenius norm bounds the logarithmic tail at
 infinity, leaving the tail at zero to be estimated from the small singular values.
 
 ## Main results
 
-* `Matrix.logarithmicPotential_eigenvalueMeasure_eq_log_norm_det`: off the spectrum,
-  `U(z) = n⁻¹ log ‖det (A - z • 1)‖`.
-* `Matrix.logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure`: Girko's
-  hermitization identity off the spectrum, with its almost-everywhere and random-matrix forms
-  `Matrix.ae_logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure` and
-  `Matrix.ae_ae_logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure`.
-* `Matrix.ae_tendsto_eigenvalueMeasure_of_ae_tendsto_singularValueMeasure`: transfer of almost-sure
-  eigenvalue convergence from a reference sequence via common limiting singular-value laws and
-  logarithmic tail bounds.
-* `Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure`: Girko's
+* {forward}`Matrix.logarithmicPotential_eigenvalueMeasure_eq_log_norm_det`: off the spectrum,
+  $`U(z) = n^{-1} \log \|\det (A - z \cdot 1)\|`.
+* {forward}`Matrix.logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure`:
+  Girko's hermitization identity off the spectrum, with its almost-everywhere and random-matrix
+  forms
+  {forward}`Matrix.ae_logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure`
+  and
+  {forward}`Matrix.ae_ae_logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure`.
+* {forward}`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_tendsto_singularValueMeasure`: transfer of
+  almost-sure eigenvalue convergence from a reference sequence via common limiting singular-value
+  laws and logarithmic tail bounds.
+* {forward}`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure`: Girko's
   hermitization lemma, identifying the almost-sure weak limit of the eigenvalue measures from
   limiting singular-value laws whose logarithmic integrals are its logarithmic potential.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.8.3, identity (2.179).
-* V. L. Girko, *The circular law*, Teor. Veroyatnost. i Primenen. 29 (1984), 669–679.
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89,
+* V. L. Girko, _The circular law_, Teor. Veroyatnost. i Primenen. 29 (1984), 669–679.
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89,
   Lemma 4.3, for the hermitization lemma identifying the limit by its logarithmic potential.
 -/
 
@@ -64,7 +69,7 @@ section Eigenvalues
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
 /-- Off the spectrum, the logarithmic potential of the eigenvalue measure of a complex matrix is
-the normalized logarithm of `‖det (A - z • 1)‖`. -/
+the normalized logarithm of {lean}`‖det (A - z • 1)‖`. -/
 theorem logarithmicPotential_eigenvalueMeasure_eq_log_norm_det (A : Matrix n n ℂ) {z : ℂ}
     (hz : z ∉ spectrum ℂ A) :
     (A.eigenvalueMeasure : Measure ℂ).logarithmicPotential z =
@@ -85,8 +90,9 @@ theorem logarithmicPotential_eigenvalueMeasure_eq_log_norm_det (A : Matrix n n �
     rintro _ ⟨w, hw, rfl⟩
     exact norm_ne_zero_iff.mpr (sub_ne_zero.mpr (hroot w hw))
 
-/-- **Girko's hermitization.** If `z` is not an eigenvalue of `A`, the logarithmic potential of
-the eigenvalue measure of `A` at `z` is the mean logarithm of the singular values of `A - z • 1`.
+/-- *Girko's hermitization.* If {lean}`z` is not an eigenvalue of {lean}`A`, the logarithmic
+potential of the eigenvalue measure of {lean}`A` at {lean}`z` is the mean logarithm of the singular
+values of $`A - z \cdot 1`.
 -/
 theorem logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure
     (A : Matrix n n ℂ) {z : ℂ} (hz : z ∉ spectrum ℂ A) :
@@ -97,8 +103,9 @@ theorem logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeas
   rw [logarithmicPotential_eigenvalueMeasure_eq_log_norm_det A hz,
     integral_log_singularValueMeasure_eq_log_norm_det hdet]
 
-/-- **Girko's hermitization**, for Lebesgue-almost every `z`: the logarithmic potential of the
-eigenvalue measure of `A` at `z` is the mean logarithm of the singular values of `A - z • 1`. -/
+/-- *Girko's hermitization*, for Lebesgue-almost every $`z`: the logarithmic potential of the
+eigenvalue measure of {lean}`A` at $`z` is the mean logarithm of the singular values of
+$`A - z \cdot 1`. -/
 theorem ae_logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure
     (A : Matrix n n ℂ) :
     ∀ᵐ z ∂volume, (A.eigenvalueMeasure : Measure ℂ).logarithmicPotential z =
@@ -138,11 +145,11 @@ theorem ae_ae_forall_notMem_spectrum
   rw [hmk k]
   exact hω k
 
-/-- **Girko's hermitization for random matrices.** For a sequence of almost-everywhere measurable
-random complex square matrices, for Lebesgue-almost every `z` it holds almost surely, for every
-index `k`, that the logarithmic potential of the eigenvalue measure of `A k` at `z` is the mean
-logarithm of the singular values of `A k - z • 1`. This is the form consumed by
-`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_logarithmicPotential`. -/
+/-- *Girko's hermitization for random matrices.* For a sequence of almost-everywhere measurable
+random complex square matrices, for Lebesgue-almost every $`z` it holds almost surely, for every
+index $`k`, that the logarithmic potential of the eigenvalue measure of $`A(k)` at $`z` is the mean
+logarithm of the singular values of $`A k - z \cdot 1`. This is the form consumed by
+{name}`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_logarithmicPotential`. -/
 theorem ae_ae_logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure
     {ιs : ℕ → Type*} [∀ k, Fintype (ιs k)] [∀ k, DecidableEq (ιs k)] [∀ k, Nonempty (ιs k)]
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [SFinite P]
@@ -253,12 +260,12 @@ theorem ae_tendsto_eigenvalueMeasure_of_ae_tendsto_singularValueMeasure
     logarithmicPotential_eigenvalueMeasure_eq_integral_log_singularValueMeasure _ (hsωY _)]
   simpa only [sub_self] using hlogX.sub hlogY
 
-/-- **Girko's hermitization lemma**, almost-sure form. Suppose that at almost every shift `z`,
-almost surely, the singular-value measures of `X n - z • 1` converge weakly to a probability
-measure whose logarithmic integral is the logarithmic potential of `μ` at `z`. If moreover the
-normalized squared Frobenius norms of `X n` are almost surely bounded and, at almost every shift,
+/-- *Girko's hermitization lemma*, almost-sure form. Suppose that at almost every shift $`z`, almost
+surely, the singular-value measures of $`X n - z \cdot 1` converge weakly to a probability measure
+whose logarithmic integral is the logarithmic potential of {lean}`μ` at $`z`. If moreover the
+normalized squared Frobenius norms of $`X(n)` are almost surely bounded and, at almost every shift,
 the logarithmic tails at zero almost surely vanish uniformly in the limit, then almost surely the
-eigenvalue measures of `X n` converge weakly to `μ`. -/
+eigenvalue measures of $`X(n)` converge weakly to {lean}`μ`. -/
 theorem ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure
     (hX : ∀ n, AEMeasurable (X n) P)
     (hμ : Integrable (fun w : ℂ ↦ Real.posLog ‖w‖) (μ : Measure ℂ))

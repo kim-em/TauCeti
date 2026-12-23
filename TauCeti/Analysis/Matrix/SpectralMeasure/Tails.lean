@@ -9,22 +9,24 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import Mathlib.MeasureTheory.Measure.Tight
 public import Mathlib.Topology.Algebra.Order.Field
 
+set_option doc.verso true
+
 /-!
 # Spectral tails controlled by trace powers
 
 A normalized even trace controls both the mass outside a bounded interval and the tails of
 all lower absolute moments of the empirical spectral measure. In particular, a uniform bound
-on normalized traces of order `2 * k` gives uniformly small absolute-moment tails of every
-order strictly below `2 * k`, even when matrix dimensions vary. Such estimates justify
+on normalized traces of order $`2 \cdot k` gives uniformly small absolute-moment tails of every
+order strictly below $`2 \cdot k`, even when matrix dimensions vary. Such estimates justify
 truncating unbounded monomials in the moment method; a positive even trace bound also gives
 tightness of the spectral measures.
 
 The estimates use eigenvalues with multiplicity, not distinct spectral points. Matrices are
-Hermitian over an arbitrary `RCLike` field and have positive dimension.
+Hermitian over an arbitrary {name}`RCLike` field and have positive dimension.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.
 -/
 
@@ -39,9 +41,9 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [Nonempty n] [RCLike 𝕜]
 
-/-- The absolute moment of order `p` beyond radius `R` is bounded by the normalized even trace
-of order `2 * k`, divided by `R ^ (2 * k - p)`. The radius is strictly positive, and equality
-of the two orders is allowed. -/
+/-- The absolute moment of order {lean}`p` beyond radius {lean}`R` is bounded by the normalized even
+trace of order $`2 \cdot k`, divided by $`R^{2 \cdot k - p}`. The radius is strictly positive, and
+equality of the two orders is allowed. -/
 theorem setIntegral_abs_pow_spectralMeasure_le_trace_pow (A : Matrix n n 𝕜)
     (hA : A.IsHermitian) {p k : ℕ} (hp : p ≤ 2 * k) {R : ℝ} (hR : 0 < R) :
     ∫ x in {x : ℝ | R ≤ |x|}, |x| ^ p ∂(A.spectralMeasure hA : Measure ℝ) ≤
@@ -70,8 +72,8 @@ theorem setIntegral_abs_pow_spectralMeasure_le_trace_pow (A : Matrix n n 𝕜)
         exact div_nonneg (by rw [pow_mul]; positivity) (by positivity)
     _ = _ := by rw [← Finset.sum_div]; ring
 
-/-- The proportion of eigenvalues of absolute value at least `R` is at most the normalized
-trace of `A ^ (2 * k)` divided by `R ^ (2 * k)`. -/
+/-- The proportion of eigenvalues of absolute value at least {lean}`R` is at most the normalized
+trace of $`A^{2 \cdot k}` divided by $`R^{2 \cdot k}`. -/
 theorem spectralMeasure_real_abs_ge_le_trace_pow (A : Matrix n n 𝕜) (hA : A.IsHermitian)
     (k : ℕ) {R : ℝ} (hR : 0 < R) :
     (A.spectralMeasure hA : Measure ℝ).real {x : ℝ | R ≤ |x|} ≤

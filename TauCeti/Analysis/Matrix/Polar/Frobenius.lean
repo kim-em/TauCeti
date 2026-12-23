@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.Matrix.Cartan.Basic
 public import TauCeti.Analysis.Matrix.Exponential.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Frobenius displacement of the polar unitary factor
 
 The distance to the polar unitary factor is bounded by the displacement under the
-Cartan involution `g ↦ (g⁻¹)ᴴ`.
+Cartan involution $`g \mapsto (g^{-1})^{\mathsf{H}}`.
 -/
 
 public section

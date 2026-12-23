@@ -11,6 +11,9 @@ public import TauCeti.Topology.Algebra.Matrix.Realify
 import TauCeti.Topology.Algebra.Group.Connected
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
 import TauCeti.Topology.Algebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path connectedness of the real symplectic group
@@ -21,13 +24,13 @@ The intersection of the symplectic and orthogonal groups is the realification of
 unitary group, which is path connected. Concatenating these paths joins every symplectic matrix
 to the identity.
 
-We provide path connectedness both for the native matrix submonoid `Matrix.symplecticGroup`
-and for the subgroup `TauCeti.GLSymplectic` of the general linear group, as well as for its
-`Fin (n + n)` version `TauCeti.GLSymplecticFin`.
+We provide path connectedness both for the native matrix submonoid {name}`Matrix.symplecticGroup`
+and for the subgroup {name}`TauCeti.GLSymplectic` of the general linear group, as well as for its
+{forward_lean}`Fin (n + n)` version {name}`TauCeti.GLSymplecticFin`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition,
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition,
   Oxford University Press, 2017, Section 2.2.
 -/
 
@@ -84,7 +87,8 @@ instance instPathConnectedSpaceGLSymplectic : PathConnectedSpace (GLSymplectic n
   (GLSymplectic.symplecticGroupContinuousMulEquiv n ℝ).surjective.pathConnectedSpace
     (GLSymplectic.symplecticGroupContinuousMulEquiv n ℝ).continuous
 
-/-- The real symplectic group `Sp(2n, ℝ)` on `Fin (n + n)` is path connected. -/
+/-- The real symplectic group $`\operatorname{Sp}(2n, \mathbb{R})` on {forward_lean}`Fin (n + n)` is
+path connected. -/
 instance instPathConnectedSpaceGLSymplecticFin (m : ℕ) :
     PathConnectedSpace (GLSymplecticFin m ℝ) := by
   rw [GLSymplecticFin_eq_map_reindexGL]

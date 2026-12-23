@@ -9,19 +9,23 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar spectral measures of Hermitian matrices
 
-Using the orthonormal eigenbasis from `Mathlib.Analysis.Matrix.Spectrum`,
-`Matrix.IsHermitian.vectorSpectralMeasure` assigns each eigenvalue the squared norm of the
-corresponding coordinates of a vector, rather than counting eigenvalues with equal weights
-as in the empirical `Matrix.spectralMeasure`. Its total mass is the vector's squared Euclidean
-norm (`Matrix.IsHermitian.vectorSpectralMeasure_univ`,
-`Matrix.IsHermitian.vectorSpectralMeasure_real_univ`), and arbitrary functions are integrated by
-a weighted sum (`Matrix.IsHermitian.integral_vectorSpectralMeasure`).
-For real polynomials, these integrals are quadratic forms of the polynomial in the matrix
-(`Matrix.IsHermitian.integral_eval_vectorSpectralMeasure`).
+Using the orthonormal eigenbasis from {module}`Mathlib.Analysis.Matrix.Spectrum`,
+{forward}`Matrix.IsHermitian.vectorSpectralMeasure` assigns each eigenvalue the squared norm of the
+corresponding coordinates of a vector, rather than counting eigenvalues with equal weights as in the
+empirical {name (scope := "TauCeti.Analysis.Matrix.SpectralMeasure.Basic")}`Matrix.spectralMeasure`.
+Its total mass is the vector's squared Euclidean norm
+({forward}`Matrix.IsHermitian.vectorSpectralMeasure_univ`,
+{forward}`Matrix.IsHermitian.vectorSpectralMeasure_real_univ`), and arbitrary functions are
+integrated by a weighted sum ({forward}`Matrix.IsHermitian.integral_vectorSpectralMeasure`). For
+real polynomials, these integrals are quadratic forms of the polynomial in the matrix
+({forward}`Matrix.IsHermitian.integral_eval_vectorSpectralMeasure`).
 -/
 
 public section
@@ -33,23 +37,23 @@ namespace Matrix.IsHermitian
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A : Matrix ι ι 𝕜}
 
-/-- The scalar spectral measure of a Hermitian matrix `A` at `b`: at each eigenvalue it
+/-- The scalar spectral measure of a Hermitian matrix {lean}`A` at {lean}`b`: at each eigenvalue it
 places a Dirac mass weighted by the squared modulus of the corresponding eigenbasis
-coordinate of `b`. Weights at repeated eigenvalues add. -/
+coordinate of {lean}`b`. Weights at repeated eigenvalues add. -/
 noncomputable def vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜) : Measure ℝ :=
   ∑ i, ENNReal.ofReal (‖hA.eigenvectorBasis.repr (WithLp.toLp 2 b) i‖ ^ 2) •
     Measure.dirac (hA.eigenvalues i)
 
-/-- The measure `hA.vectorSpectralMeasure b` is the weighted sum of Dirac measures at
-the eigenvalues of `A`. -/
+/-- The measure {lean}`hA.vectorSpectralMeasure b` is the weighted sum of Dirac measures at
+the eigenvalues of {lean}`A`. -/
 theorem vectorSpectralMeasure_eq_sum (hA : A.IsHermitian) (b : ι → 𝕜) :
     hA.vectorSpectralMeasure b =
       ∑ i, ENNReal.ofReal (‖hA.eigenvectorBasis.repr (WithLp.toLp 2 b) i‖ ^ 2) •
         Measure.dirac (hA.eigenvalues i) := by
   rw [vectorSpectralMeasure]
 
-/-- The mass of a set `s` under `hA.vectorSpectralMeasure b` sums the squared coordinate weights
-from precisely the eigenvalues in `s`. -/
+/-- The mass of a set {lean}`s` under {lean}`hA.vectorSpectralMeasure b` sums the squared coordinate
+weights from precisely the eigenvalues in {lean}`s`. -/
 @[simp] theorem vectorSpectralMeasure_apply (hA : A.IsHermitian) (b : ι → 𝕜) (s : Set ℝ) :
     hA.vectorSpectralMeasure b s =
       ∑ i, ENNReal.ofReal (‖hA.eigenvectorBasis.repr (WithLp.toLp 2 b) i‖ ^ 2) *
@@ -57,15 +61,16 @@ from precisely the eigenvalues in `s`. -/
   rw [vectorSpectralMeasure_eq_sum]
   simp only [sum_apply, smul_apply, smul_eq_mul, Measure.dirac_apply]
 
-/-- The total mass of `hA.vectorSpectralMeasure b` is the squared Euclidean norm of `b`. -/
+/-- The total mass of {lean}`hA.vectorSpectralMeasure b` is the squared Euclidean norm of {lean}`b`.
+-/
 theorem vectorSpectralMeasure_univ (hA : A.IsHermitian) (b : ι → 𝕜) :
     hA.vectorSpectralMeasure b Set.univ = ENNReal.ofReal (‖WithLp.toLp 2 b‖ ^ 2) := by
   simp only [vectorSpectralMeasure_apply, Set.indicator_univ, Pi.one_apply, mul_one]
   rw [← ENNReal.ofReal_sum_of_nonneg fun i _ ↦ sq_nonneg _]
   simp only [hA.eigenvectorBasis.repr_apply_apply, hA.eigenvectorBasis.sum_sq_norm_inner_right]
 
-/-- The total mass of `hA.vectorSpectralMeasure b`, as a real number, is the squared Euclidean
-norm of `b`. -/
+/-- The total mass of {lean}`hA.vectorSpectralMeasure b`, as a real number, is the squared Euclidean
+norm of {lean}`b`. -/
 @[simp]
 theorem vectorSpectralMeasure_real_univ (hA : A.IsHermitian) (b : ι → 𝕜) :
     (hA.vectorSpectralMeasure b).real Set.univ = ‖WithLp.toLp 2 b‖ ^ 2 := by
@@ -78,7 +83,7 @@ instance (hA : A.IsHermitian) (b : ι → 𝕜) : IsFiniteMeasure (hA.vectorSpec
   exact ENNReal.ofReal_lt_top
 
 /-- Every function into a seminormed additive commutative group is integrable against
-`hA.vectorSpectralMeasure b`, which is concentrated on finitely many eigenvalues. -/
+{lean}`hA.vectorSpectralMeasure b`, which is concentrated on finitely many eigenvalues. -/
 theorem integrable_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜)
     {E : Type*} [SeminormedAddCommGroup E] (f : ℝ → E) :
     Integrable f (hA.vectorSpectralMeasure b) := by
@@ -86,8 +91,8 @@ theorem integrable_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜)
   exact integrable_finsetSum_measure.mpr fun _ _ ↦
     (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top
 
-/-- Integrating `f` against `hA.vectorSpectralMeasure b` sums its values at the eigenvalues
-weighted by the squared norms of the eigen-coordinates of `b`. -/
+/-- Integrating {lean}`f` against {lean}`hA.vectorSpectralMeasure b` sums its values at the
+eigenvalues weighted by the squared norms of the eigen-coordinates of {lean}`b`. -/
 theorem integral_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (f : ℝ → E) :
     ∫ x, f x ∂hA.vectorSpectralMeasure b =
@@ -97,8 +102,8 @@ theorem integral_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜)
   rw [vectorSpectralMeasure_eq_sum, integral_finsetSum_measure hf]
   simp only [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal (sq_nonneg _)]
 
-/-- The integral of `x ^ k` against `hA.vectorSpectralMeasure b`, cast to `𝕜`, is the moment
-`star b ⬝ᵥ ((A ^ k) *ᵥ b)`. -/
+/-- The integral of $`x^k` against {lean}`hA.vectorSpectralMeasure b`, cast to {lean}`𝕜`, is the
+moment {lean}`star b ⬝ᵥ ((A ^ k) *ᵥ b)`. -/
 theorem integral_pow_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜) (k : ℕ) :
     ((∫ x : ℝ, x ^ k ∂hA.vectorSpectralMeasure b : ℝ) : 𝕜) =
       star b ⬝ᵥ ((A ^ k) *ᵥ b) := by
@@ -120,8 +125,9 @@ theorem integral_pow_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜
     _ = _ := by
       simp only [S, v, Matrix.toLpLin_apply, EuclideanSpace.inner_toLp_toLp, dotProduct_comm]
 
-/-- Integrating the values of a real polynomial `p` against `hA.vectorSpectralMeasure b`
-gives the quadratic form of `Polynomial.aeval A p` at `b`, after casting to `𝕜`. -/
+/-- Integrating the values of a real polynomial {lean}`p` against {lean}`hA.vectorSpectralMeasure b`
+gives the quadratic form of {lean}`Polynomial.aeval A p` at {lean}`b`, after casting to {lean}`𝕜`.
+-/
 theorem integral_eval_vectorSpectralMeasure (hA : A.IsHermitian) (b : ι → 𝕜)
     (p : Polynomial ℝ) :
     ((∫ x, p.eval x ∂hA.vectorSpectralMeasure b : ℝ) : 𝕜) =

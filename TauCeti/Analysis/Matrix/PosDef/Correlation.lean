@@ -8,33 +8,39 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Correlations of a positive definite matrix and of its inverse
 
-For a positive definite real matrix `Q` and indices `a, b`, the correlation coefficient of `Q` at
-`(a, b)` is `Q_{ab} / √(Q_{aa} Q_{bb})`. On an index type covered by two distinct indices, the
-correlation coefficient of `Q⁻¹` is the negative of that of `Q`.
+For a positive definite real matrix $`Q` and indices $`a, b`, the correlation coefficient of $`Q` at
+$`(a, b)` is $`Q_{ab} / \sqrt{Q_{aa} Q_{bb}}`. On an index type covered by two distinct indices, the
+correlation coefficient of $`Q^{-1}` is the negative of that of $`Q`.
 
 ## Main results
 
-* `Matrix.PosDef.inv_apply_div_sqrt_eq_neg_apply_div_sqrt`: for a positive definite real matrix
-  on an index type covered by `a ≠ b`,
-  `Q⁻¹_{ab} / √(Q⁻¹_{aa} Q⁻¹_{bb}) = -Q_{ab} / √(Q_{aa} Q_{bb})`.
+* {forward}`Matrix.PosDef.inv_apply_div_sqrt_eq_neg_apply_div_sqrt`: for a positive definite real
+  matrix on an index type covered by $`a \ne b`,
+  $`Q^{-1}_{ab} / \sqrt{Q^{-1}_{aa} Q^{-1}_{bb}} = -Q_{ab} / \sqrt{Q_{aa} Q_{bb}}`.
 
-The proof follows the matrix step of `condCorr_gaussianLaw_coord` in
-`MSSS/Lattice/GaussianMarkov.lean` of B. Braams, `lean-MSSS`
-<https://github.com/bjbraams/lean-MSSS>, computing the inverse without a reindexing by `Fin 2`.
+The proof follows the matrix step of
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Conditional.PartialCorrelation")}`condCorr_gaussianLaw_coord`
+in the file MSSS/Lattice/GaussianMarkov.lean of B. Braams, lean-MSSS
+{url}`https://github.com/bjbraams/lean-MSSS`, computing the inverse without a reindexing by
+{lean}`Fin 2`.
 -/
 
 public section
 
 namespace Matrix.PosDef
 
-/-- **The correlations of a positive definite matrix and of its inverse, in dimension two.** Let
-`Q` be a positive definite real matrix on an index type covered by two distinct indices `a` and
-`b`. Then `Q⁻¹_{ab} / √(Q⁻¹_{aa} Q⁻¹_{bb}) = -Q_{ab} / √(Q_{aa} Q_{bb})`: inverting a `2 × 2`
-positive definite matrix changes the sign of its correlation coefficient. -/
+/-- *The correlations of a positive definite matrix and of its inverse, in dimension two.* Let
+{lean}`Q` be a positive definite real matrix on an index type covered by two distinct indices
+{lean}`a` and {lean}`b`. Then
+$`Q^{-1}_{ab} / \sqrt{Q^{-1}_{aa} Q^{-1}_{bb}} = -Q_{ab} / \sqrt{Q_{aa} Q_{bb}}`: inverting a
+$`2 \times 2` positive definite matrix changes the sign of its correlation coefficient. -/
 theorem inv_apply_div_sqrt_eq_neg_apply_div_sqrt {n : Type*} [Fintype n] [DecidableEq n]
     {Q : Matrix n n ℝ} (hQ : Q.PosDef) {a b : n} (hab : a ≠ b) (hn : ∀ k, k = a ∨ k = b) :
     Q⁻¹ a b / √(Q⁻¹ a a * Q⁻¹ b b) = -Q a b / √(Q a a * Q b b) := by

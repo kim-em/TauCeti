@@ -21,66 +21,74 @@ import TauCeti.MeasureTheory.Measure.Haar.Matrix.Complex
 import TauCeti.LinearAlgebra.Matrix.Kronecker.MulLeftMulRight
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.LinearAlgebra.Matrix.Determinant.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar formula for the Gram map on bases
 
-Let `A` be an invertible Hermitian complex matrix of size `r`, for instance a Hermitian involution
-`J = diag(1, …, 1, -1, …, -1)`, and `U(A) = Matrix.unitaryGroupOf A`. The Gram map
-`Y ↦ Yᴴ A Y` is invariant under `U(A)` acting on the left. Given a section `σ` of the Gram map
-over an open set `V` of Hermitian matrices (`Matrix.IsGramSection A V σ`), every `Y` with
-`Yᴴ A Y ∈ V` is `γ σ(Yᴴ A Y)` for a unique `γ ∈ U(A)`. The **polar formula**
-(`Matrix.IsGramSection.lintegral_eq`) computes Lebesgue measure `dY` in these coordinates: for
-every measurable `K ≥ 0`,
+Let $`A` be an invertible Hermitian complex matrix of size $`r`, for instance a Hermitian involution
+$`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)`, and $`U(A)` =
+{name}`Matrix.unitaryGroupOf` $`A`. The Gram map $`Y \mapsto Y^\mathrm{H} A Y` is invariant under
+$`U(A)` acting on the left. Given a section $`\sigma` of the Gram map over an open set $`V` of
+Hermitian matrices ({name}`Matrix.IsGramSection` for A, V and σ), every $`Y` with
+$`Y^\mathrm{H} A Y \in V` is $`\gamma \sigma(Y^\mathrm{H} A Y)` for a unique $`\gamma \in U(A)`. The
+*polar formula* ({forward}`Matrix.IsGramSection.lintegral_eq`) computes Lebesgue measure $`dY` in
+these coordinates: for every measurable $`K \ge 0`,
 
-`∫_{Yᴴ A Y ∈ V} K(Y) dY = 2 ^ (-r) |det A| ^ (-2 r) ∫_V ∫_{U(A)} K(γ σ(T)) dμ^c(γ) dT`,
+$`\int_{Y^\mathrm{H} A Y \in V} K(Y)\, dY = 2^{-r} |\det A|^{-2 r} \int_V \int_{U(A)} K(\gamma \sigma(T))\, d\mu^c(\gamma)\, dT`,
 
-where `dT` is `TauCeti.hermitianLebesgue r` and `μ^c` is the Cayley measure
-(`Matrix.unitaryGroupOf.cayleyMeasure`) built from the Lebesgue measure
-`TauCeti.skewHermitianLebesgue r` of the coordinates `Im S_aa`, `Re S_ab`, `Im S_ab` (`a < b`) of
-skew-Hermitian matrices. For a Hermitian involution `|det A| = 1`, and for the compact-dual
-normalisation `μ^c / vol U(r)` the constant becomes `vol U(r) / 2 ^ r`, the same for every
-signature.
+where $`dT` is {forward_lean}`TauCeti.hermitianLebesgue r` and $`\mu^c` is the Cayley measure
+({name}`Matrix.unitaryGroupOf.cayleyMeasure`) built from the Lebesgue measure
+{forward_lean}`TauCeti.skewHermitianLebesgue r` of the coordinates $`\operatorname{Im} S_{aa}`,
+$`\operatorname{Re} S_{ab}`, $`\operatorname{Im} S_{ab}` ($`a < b`) of skew-Hermitian matrices. For
+a Hermitian involution $`|\det A| = 1`, and for the compact-dual normalisation
+$`\mu^c / \operatorname{vol} U(r)` the constant becomes $`\operatorname{vol} U(r) / 2^r`, the same
+for every signature.
 
 ## Proof
 
-The map `Ψ(Z) = φ(S) σ(T)`, with `Z = S + T / 2` split into its skew-Hermitian part `S` and
-Hermitian part `T / 2` and `φ` the Cayley chart of `U(A)`, is injective on the set of `Z` with `S`
-in the source of the chart and `T ∈ V`, and its image is, up to a null set, the set of `Y` with
-`Yᴴ A Y ∈ V`. The exceptional `Y = γ σ(T)` are those with `1 + γ` singular; for each `Y`, almost
-every `g ∈ U(A)` moves `Y` to a nonexceptional `g Y` (right invariance of `μ^c`, and `μ^c` lives
-on the image of the chart), so by Fubini's theorem and the invariance of `dY` under `U(A)` almost
-every `Y` is nonexceptional. The Jacobian of `Ψ` is computed after multiplying by `Yᴴ A`:
-`Yᴴ A dΨ(dZ) = σᴴ ω(dS) σ + σᴴ A dσ(dT)`, with `ω` the logarithmic derivative of the chart, whose
-Jacobian is the Cayley density. The first term is skew-Hermitian, and the Hermitian part of the
-second is `dT / 2`, so in skew-Hermitian and Hermitian coordinates this map is block triangular,
-with Jacobian `|det σ| ^ (2 r)` times the Cayley density. Left multiplication by `Yᴴ A` has
-Jacobian `|det σ| ^ (2 r) |det A| ^ (2 r)`, so `|det dΨ|` is the Cayley density divided by
-`|det A| ^ (2 r)`. Finally `dZ = 2 ^ (-r) dS dT`
-(`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add`).
+The map $`\Psi(Z) = \varphi(S) \sigma(T)`, with $`Z = S + T / 2` split into its skew-Hermitian part
+$`S` and Hermitian part $`T / 2` and $`\varphi` the Cayley chart of $`U(A)`, is injective on the set
+of $`Z` with $`S` in the source of the chart and $`T \in V`, and its image is, up to a null set, the
+set of $`Y` with $`Y^\mathrm{H} A Y \in V`. The exceptional $`Y = \gamma \sigma(T)` are those with
+$`1 + \gamma` singular; for each $`Y`, almost every $`g \in U(A)` moves $`Y` to a nonexceptional
+$`g Y` (right invariance of $`\mu^c`, and $`\mu^c` lives on the image of the chart), so by Fubini's
+theorem and the invariance of $`dY` under $`U(A)` almost every $`Y` is nonexceptional. The Jacobian
+of $`\Psi` is computed after multiplying by $`Y^\mathrm{H} A`:
+$`Y^\mathrm{H} A \, d\Psi(dZ) = \sigma^\mathrm{H} \omega(dS) \sigma + \sigma^\mathrm{H} A \, d\sigma(dT)`,
+with $`\omega` the logarithmic derivative of the chart, whose Jacobian is the Cayley density. The
+first term is skew-Hermitian, and the Hermitian part of the second is $`dT / 2`, so in
+skew-Hermitian and Hermitian coordinates this map is block triangular, with Jacobian
+$`|\det \sigma|^{2 r}` times the Cayley density. Left multiplication by $`Y^\mathrm{H} A` has
+Jacobian $`|\det \sigma|^{2 r} |\det A|^{2 r}`, so $`|\det d\Psi|` is the Cayley density divided by
+$`|\det A|^{2 r}`. Finally $`dZ = 2^{-r} \, dS \, dT`
+({name}`TauCeti.lintegral_eq_inv_two_pow_mul_lintegral_lintegral_add`).
 
 Derivatives are taken for the Frobenius norm on matrices, as in
-`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley`.
+{module}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Cayley`.
 
 ## Main results
 
-* `Matrix.IsGramSection.lintegral_eq`: the polar formula.
-* `Matrix.IsGramSection.lintegral_eq_of_mul_self_eq_one`: the polar formula for a Hermitian
+* {forward}`Matrix.IsGramSection.lintegral_eq`: the polar formula.
+* {forward}`Matrix.IsGramSection.lintegral_eq_of_mul_self_eq_one`: the polar formula for a Hermitian
   involution.
 
 ## Provenance
 
-Adapted from `New.IsGramSection.lintegral_eq`, `New.IsGramSection.lintegral_eq_cayleyChart_mul`,
-`New.IsGramSection.exists_hasFDerivAt_cayleyChart_mul`,
-`New.IsGramSection.abs_det_skewAddHerm_symm_comp`, `New.IsGramSection.ae_isUnit_add`,
-`New.IsGramSection.injOn_cayleyChart_mul` and `New.IsGramSection.preimage_gramCoords_ae_eq_image` in
-`src/Lib/DiscreteSeries/Haar/GramPolar.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC). There `A` is a Hermitian involution, matrices are
-read in real coordinates of their own, and the Haar measure is normalised; here `A` is any
-invertible Hermitian matrix, the Hermitian and skew-Hermitian matrices are the submodules of Tau
-Ceti's Cayley chart and Gram sections, and the constant is explicit for the unnormalised Cayley
-measure. The measure on the tuples of vectors with a prescribed Gram matrix goes back to
-C. L. Siegel, *Über die analytische Theorie der quadratischen Formen*, Ann. of Math. 36 (1935).
+Adapted from the source's polar formula, its version for the Cayley chart times the section, its
+derivative lemma for that map, its lemma for the absolute determinant of that derivative, its
+almost-everywhere invertibility lemma, its injectivity lemma and its lemma identifying, up to a null
+set, the preimage of the Gram coordinates with the image in
+[src/Lib/DiscreteSeries/Haar/GramPolar.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Haar/GramPolar.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). There
+$`A` is a Hermitian involution, matrices are read in real coordinates of their own, and the Haar
+measure is normalised; here $`A` is any invertible Hermitian matrix, the Hermitian and
+skew-Hermitian matrices are the submodules of Tau Ceti's Cayley chart and Gram sections, and the
+constant is explicit for the unnormalised Cayley measure. The measure on the tuples of vectors with
+a prescribed Gram matrix goes back to C. L. Siegel, _Über die analytische Theorie der quadratischen
+Formen_, Ann. of Math. 36 (1935).
 -/
 
 public section
@@ -98,9 +106,10 @@ section Coordinates
 
 variable {n : Type*}
 
-/-- Square matrices in Hermitian and skew-Hermitian coordinates, `Z ↦ (Z + Zᴴ, (Z - Zᴴ) / 2)`, with
-inverse `(T, S) ↦ S + T / 2`: Mathlib's decomposition `StarModule.decomposeProdAdjoint` into
-self-adjoint and skew-adjoint parts, with the self-adjoint part doubled. -/
+/-- Square matrices in Hermitian and skew-Hermitian coordinates,
+$`Z \mapsto (Z + Z^\mathrm{H}, (Z - Z^\mathrm{H}) / 2)`, with inverse $`(T, S) \mapsto S + T / 2`:
+Mathlib's decomposition {name}`StarModule.decomposeProdAdjoint` into self-adjoint and skew-adjoint
+parts, with the self-adjoint part doubled. -/
 private def polarCoordEquiv :
     Matrix n n ℂ ≃ₗ[ℝ] selfAdjoint.submodule ℝ (Matrix n n ℂ) ×
       skewAdjoint.submodule ℝ (Matrix n n ℂ) :=
@@ -108,13 +117,13 @@ private def polarCoordEquiv :
     ((LinearEquiv.smulOfNeZero ℝ (selfAdjoint.submodule ℝ (Matrix n n ℂ)) 2 two_ne_zero).prodCongr
       (LinearEquiv.refl ℝ (skewAdjoint.submodule ℝ (Matrix n n ℂ))))
 
-/-- The Hermitian coordinate `Z + Zᴴ`, twice the self-adjoint part, of a square matrix
-`Z = S + T / 2`. -/
+/-- The Hermitian coordinate $`Z + Z^\mathrm{H}`, twice the self-adjoint part, of a square matrix
+$`Z = S + T / 2`. -/
 private def hermCoord : Matrix n n ℂ →ₗ[ℝ] selfAdjoint.submodule ℝ (Matrix n n ℂ) :=
   LinearMap.fst ℝ _ _ ∘ₗ polarCoordEquiv.toLinearMap
 
-/-- The skew-Hermitian coordinate `(Z - Zᴴ) / 2`, the skew-adjoint part, of a square matrix
-`Z = S + T / 2`. -/
+/-- The skew-Hermitian coordinate $`(Z - Z^\mathrm{H}) / 2`, the skew-adjoint part, of a square
+matrix $`Z = S + T / 2`. -/
 private def skewCoord : Matrix n n ℂ →ₗ[ℝ] skewAdjoint.submodule ℝ (Matrix n n ℂ) :=
   LinearMap.snd ℝ _ _ ∘ₗ polarCoordEquiv.toLinearMap
 
@@ -183,12 +192,13 @@ variable {A : Matrix n n ℂ} {V : Set (selfAdjoint.submodule ℝ (Matrix n n �
 
 section Jacobian
 
-/-- The **polar map** `Z = S + T / 2 ↦ φ(S) σ(T)`, with `φ` the Cayley chart of `U(A)`. -/
+/-- The *polar map* $`Z = S + T / 2 \mapsto \varphi(S) \sigma(T)`, with $`\varphi` the Cayley chart
+of $`U(A)`. -/
 private def polarMap (A : Matrix n n ℂ) (σ : selfAdjoint.submodule ℝ (Matrix n n ℂ) → Matrix n n ℂ)
     (Z : Matrix n n ℂ) : Matrix n n ℂ :=
   cayleyChart A (skewCoord Z) * σ (hermCoord Z)
 
-/-- The domain of the polar map: `S` in the source of the chart and `T ∈ V`. -/
+/-- The domain of the polar map: $`S` in the source of the chart and $`T \in V`. -/
 private def polarDomain (A : Matrix n n ℂ) (V : Set (selfAdjoint.submodule ℝ (Matrix n n ℂ))) :
     Set (Matrix n n ℂ) :=
   {Z | skewCoord Z ∈ cayleyChartSource A ∧ hermCoord Z ∈ V}
@@ -200,7 +210,7 @@ private theorem isOpen_polarDomain (hV : IsOpen V) : IsOpen (polarDomain A V) :=
     (hV.preimage (LinearMap.continuous_of_finiteDimensional hermCoord))
 
 /-- The polar map is differentiable on its domain, with derivative
-`dZ ↦ φ(S) dσ(dT) + dφ(dS) σ(T)`. -/
+$`dZ \mapsto \varphi(S) \, d\sigma(dT) + d\varphi(dS) \, \sigma(T)`. -/
 private theorem exists_hasFDerivAt_polarMap (hσ : IsGramSection A V σ) {Z : Matrix n n ℂ}
     (hZ : Z ∈ polarDomain A V) :
     ∃ D : Matrix n n ℂ →L[ℝ] Matrix n n ℂ, HasFDerivAt (polarMap A σ) D Z ∧
@@ -212,9 +222,11 @@ private theorem exists_hasFDerivAt_polarMap (hσ : IsGramSection A V σ) {Z : Ma
     (LinearMap.toContinuousLinearMap hermCoord).hasFDerivAt
   exact ⟨_, h1.mul' h2, fun _ ↦ rfl⟩
 
-/-- After multiplication by `Yᴴ A`, with `Y = φ(S) σ(T)` the value of the polar map at
-`Z = S + T / 2`, its derivative at `S' + T' / 2` is `σ(T)ᴴ A dσ(T') + σ(T)ᴴ ω(S') σ(T)`, where
-`ω(S') = φ(S)ᴴ A dφ(S')` is the logarithmic derivative of the chart. -/
+/-- After multiplication by $`Y^\mathrm{H} A`, with $`Y = \varphi(S) \sigma(T)` the value of the
+polar map at $`Z = S + T / 2`, its derivative at $`S' + T' / 2` is
+$`\sigma(T)^\mathrm{H} A \, d\sigma(T') + \sigma(T)^\mathrm{H} \omega(S') \sigma(T)`, where
+$`\omega(S') = \varphi(S)^\mathrm{H} A \, d\varphi(S')` is the logarithmic derivative of the chart.
+-/
 private theorem mul_fderiv_polarMap (hA : A.IsHermitian) {Z : Matrix n n ℂ}
     (hZ : Z ∈ polarDomain A V) {D : Matrix n n ℂ →L[ℝ] Matrix n n ℂ}
     (hD : ∀ W, D W = cayleyChart A (skewCoord Z) * fderiv ℝ σ (hermCoord Z) (hermCoord W) +
@@ -231,11 +243,12 @@ private theorem mul_fderiv_polarMap (hA : A.IsHermitian) {Z : Matrix n n ℂ}
   rw [hD, polarCoordEquiv_symm_apply, hermCoord_add_smul, skewCoord_add_smul]
   simp only [star_mul, Matrix.mul_add, Matrix.mul_assoc, hc]
 
-/-- **The polar derivative is block triangular.** Read in Hermitian and skew-Hermitian
-coordinates, the derivative `D` of the polar map followed by multiplication by `Yᴴ A` keeps the
-Hermitian coordinate, by `Matrix.IsGramSection.conjTranspose_mul_mul_fderiv_add`, and on
-skew-Hermitian matrices its skew-Hermitian coordinate is `X ↦ σᴴ ω(X) σ`, with `ω` the logarithmic
-derivative of the chart. So both have the same determinant. -/
+/-- *The polar derivative is block triangular.* Read in Hermitian and skew-Hermitian coordinates,
+the derivative {lean}`D` of the polar map followed by multiplication by $`Y^\mathrm{H} A` keeps the
+Hermitian coordinate, by {name}`Matrix.IsGramSection.conjTranspose_mul_mul_fderiv_add`, and on
+skew-Hermitian matrices its skew-Hermitian coordinate is
+$`X \mapsto \sigma^\mathrm{H} \omega(X) \sigma`, with $`\omega` the logarithmic derivative of the
+chart. So both have the same determinant. -/
 private theorem det_mulLeft_comp_fderiv_polarMap (hA : A.IsHermitian) (hA' : IsUnit A)
     (hσ : IsGramSection A V σ) {Z : Matrix n n ℂ} (hZ : Z ∈ polarDomain A V)
     {D : Matrix n n ℂ →L[ℝ] Matrix n n ℂ}
@@ -293,9 +306,9 @@ private theorem det_mulLeft_comp_fderiv_polarMap (hA : A.IsHermitian) (hA' : IsU
       conjTranspose_conjTranspose]
   rw [← hg2, ← LinearMap.det_eq_det_snd_comp_comp_inr hg1, LinearMap.det_conj]
 
-/-- **The Jacobian of the polar map.** At a point `Z = S + T / 2` of its domain, the derivative of
-the polar map has determinant of absolute value `|det A| ^ (-2 n)` times the Cayley density
-`|det (1 - A⁻¹ S / 2)| ^ (-2 n)`. -/
+/-- *The Jacobian of the polar map.* At a point $`Z = S + T / 2` of its domain, the derivative of
+the polar map has determinant of absolute value $`|\det A|^{-2 n}` times the Cayley density
+$`|\det (1 - A^{-1} S / 2)|^{-2 n}`. -/
 private theorem abs_det_polarMap (hA : A.IsHermitian) (hA' : IsUnit A)
     (hσ : IsGramSection A V σ) {Z : Matrix n n ℂ} (hZ : Z ∈ polarDomain A V)
     {D : Matrix n n ℂ →L[ℝ] Matrix n n ℂ}
@@ -348,7 +361,7 @@ end Jacobian
 
 section Parametrisation
 
-/-- On the domain of the polar map, the Gram matrix of `Ψ(S + T / 2)` is `T`. -/
+/-- On the domain of the polar map, the Gram matrix of $`\Psi(S + T / 2)` is $`T`. -/
 private theorem gram_polarMap (hA : A.IsHermitian) (hσ : IsGramSection A V σ)
     {Z : Matrix n n ℂ} (hZ : Z ∈ polarDomain A V) :
     hA.gram (polarMap A σ Z) = hermCoord Z := by
@@ -368,7 +381,8 @@ private theorem injOn_polarMap (hA : A.IsHermitian) (hA' : IsUnit A)
   have hS := injOn_cayleyChart hA' hZ.1 hZ'.1 hc
   rw [← coe_skewCoord_add_smul_hermCoord Z, ← coe_skewCoord_add_smul_hermCoord Z', hS, hT]
 
-/-- Every `Y` with `T = Yᴴ A Y ∈ V` is `γ σ(T)` for some `γ` in the unitary group of `A`. -/
+/-- Every {lean}`Y` with $`T = Y^\mathrm{H} A Y \in V` is $`\gamma \sigma(T)` for some $`\gamma` in
+the unitary group of {lean}`A`. -/
 private theorem exists_mul_eq (hA : A.IsHermitian) (hA' : IsUnit A)
     (hσ : IsGramSection A V σ) {Y : Matrix n n ℂ} (hY : hA.gram Y ∈ V) :
     ∃ γ : unitaryGroupOf A, ((γ : GL n ℂ) : Matrix n n ℂ) * σ (hA.gram Y) = Y := by
@@ -386,8 +400,8 @@ private theorem exists_mul_eq (hA : A.IsHermitian) (hA' : IsUnit A)
   refine ⟨ofMatrix hA' (Y * s⁻¹) hγ, ?_⟩
   simp [Matrix.mul_assoc, nonsing_inv_mul _ hsd]
 
-/-- Every `Y = γ σ(T)` with `T = Yᴴ A Y ∈ V` and `Y + σ(T)` invertible, that is, with `1 + γ`
-invertible, is in the image of the polar map. -/
+/-- Every $`Y = \gamma \sigma(T)` with $`T = Y^\mathrm{H} A Y \in V` and $`Y + \sigma(T)`
+invertible, that is, with $`1 + \gamma` invertible, is in the image of the polar map. -/
 private theorem mem_image_polarMap (hA : A.IsHermitian) (hA' : IsUnit A)
     (hσ : IsGramSection A V σ) {Y : Matrix n n ℂ} (hY : hA.gram Y ∈ V)
     (hYu : IsUnit (Y + σ (hA.gram Y))) : Y ∈ polarMap A σ '' polarDomain A V := by
@@ -424,10 +438,11 @@ namespace IsGramSection
 variable {V : Set (selfAdjoint.submodule ℝ (Matrix m m ℂ))}
   {σ : selfAdjoint.submodule ℝ (Matrix m m ℂ) → Matrix m m ℂ}
 
-/-- For Lebesgue-almost every `Y` with `T = Yᴴ A Y ∈ V`, written `Y = γ σ(T)` with `γ ∈ U(A)`,
-the matrix `Y + σ(T) = (γ + 1) σ(T)` is invertible. For each `Y` this holds for `g Y` with almost
-every `g ∈ U(A)`; by Fubini's theorem it holds for almost every `g Y` for some `g`, and `g`
-preserves Lebesgue measure. -/
+/-- For Lebesgue-almost every $`Y` with $`T = Y^\mathrm{H} A Y \in V`, written
+$`Y = \gamma \sigma(T)` with $`\gamma \in U(A)`, the matrix
+$`Y + \sigma(T) = (\gamma + 1) \sigma(T)` is invertible. For each $`Y` this holds for $`g Y` with
+almost every $`g \in U(A)`; by Fubini's theorem it holds for almost every $`g Y` for some $`g`, and
+$`g` preserves Lebesgue measure. -/
 private theorem ae_isUnit_add (hA : A.IsHermitian) (hA' : IsUnit A) (hσ : IsGramSection A V σ)
     (μ : Measure (skewAdjoint.submodule ℝ (Matrix m m ℂ))) [μ.IsAddHaarMeasure] :
     ∀ᵐ Y : Matrix m m ℂ, hA.gram Y ∈ V → IsUnit (Y + σ (hA.gram Y)) := by
@@ -489,7 +504,7 @@ variable {r : ℕ} {A : Matrix (Fin r) (Fin r) ℂ}
 
 namespace IsGramSection
 
-/-- Up to a null set, the `Y` with `Yᴴ A Y ∈ V` are the values of the polar map. -/
+/-- Up to a null set, the $`Y` with $`Y^\mathrm{H} A Y \in V` are the values of the polar map. -/
 private theorem gram_preimage_ae_eq_image (hA : A.IsHermitian) (hA' : IsUnit A)
     (hσ : IsGramSection A V σ) :
     hA.gram ⁻¹' V =ᵐ[volume] polarMap A σ '' polarDomain A V := by
@@ -500,8 +515,8 @@ private theorem gram_preimage_ae_eq_image (hA : A.IsHermitian) (hA' : IsUnit A)
   rw [Set.mem_preimage, gram_polarMap hA hσ hZ]
   exact hZ.2
 
-/-- The integrand `ρ(S) K(φ(S) σ(T))` of the polar formula at `Z = S + T / 2`, with `ρ` the Cayley
-density and `φ` the group-valued Cayley chart. -/
+/-- The integrand $`\rho(S) K(\varphi(S) \sigma(T))` of the polar formula at $`Z = S + T / 2`, with
+$`\rho` the Cayley density and $`\varphi` the group-valued Cayley chart. -/
 private def polarIntegrand (A : Matrix (Fin r) (Fin r) ℂ)
     (σ : selfAdjoint.submodule ℝ (Matrix (Fin r) (Fin r) ℂ) → Matrix (Fin r) (Fin r) ℂ)
     (K : Matrix (Fin r) (Fin r) ℂ → ℝ≥0∞) (Z : Matrix (Fin r) (Fin r) ℂ) : ℝ≥0∞ :=
@@ -521,8 +536,8 @@ private theorem measurable_polarIntegrand (hA : A.IsHermitian) (hσ : IsGramSect
       (hσ.measurable.comp hherm)))
 
 omit [MeasurableSpace (unitaryGroupOf A)] [BorelSpace (unitaryGroupOf A)] in
-/-- On the domain of the polar map, the Jacobian times `K ∘ Ψ` is `|det A| ^ (-2 r)` times the
-integrand of the polar formula. -/
+/-- On the domain of the polar map, the Jacobian times $`K \circ \Psi` is $`|\det A|^{-2 r}` times
+the integrand of the polar formula. -/
 private theorem ofReal_abs_det_mul_eq (hA : A.IsHermitian) (hA' : IsUnit A)
     (hσ : IsGramSection A V σ) {K : Matrix (Fin r) (Fin r) ℂ → ℝ≥0∞} {Z : Matrix (Fin r) (Fin r) ℂ}
     (hZ : Z ∈ polarDomain A V) {D : Matrix (Fin r) (Fin r) ℂ →L[ℝ] Matrix (Fin r) (Fin r) ℂ}
@@ -563,14 +578,15 @@ private theorem ofReal_inv_mul_inv_two_pow (hA' : IsUnit A) :
     ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm,
     ENNReal.mul_inv (Or.inl (by simp)) (Or.inl (by simp)), mul_comm]
 
-/-- **The polar formula for the Gram map on bases.** Let `A` be an invertible Hermitian matrix of
-size `r` and `σ` a section of the Gram map `Y ↦ Yᴴ A Y` over the open set `V` of Hermitian
-matrices (`Matrix.IsGramSection`). For every measurable `K ≥ 0` on square matrices,
+/-- *The polar formula for the Gram map on bases.* Let {lean}`A` be an invertible Hermitian matrix
+of size {lean}`r` and {lean}`σ` a section of the Gram map $`Y \mapsto Y^\mathrm{H} A Y` over the
+open set {lean}`V` of Hermitian matrices ({name}`Matrix.IsGramSection`). For every measurable
+$`K \ge 0` on square matrices,
 
-`∫_{Yᴴ A Y ∈ V} K(Y) dY = (2 ^ r |det A| ^ (2 r))⁻¹ ∫_V ∫_{U(A)} K(γ σ(T)) dμ^c(γ) dT`,
+$`\int_{Y^\mathrm{H} A Y \in V} K(Y)\, dY = (2^r |\det A|^{2 r})^{-1} \int_V \int_{U(A)} K(\gamma \sigma(T))\, d\mu^c(\gamma)\, dT`,
 
-where `dY` is Lebesgue measure, `dT` is `TauCeti.hermitianLebesgue r` and `μ^c` is the Cayley
-measure of `U(A)` built from `TauCeti.skewHermitianLebesgue r`. -/
+where $`dY` is Lebesgue measure, $`dT` is {lean}`TauCeti.hermitianLebesgue r` and $`\mu^c` is the
+Cayley measure of $`U(A)` built from {lean}`TauCeti.skewHermitianLebesgue r`. -/
 theorem lintegral_eq (hA : A.IsHermitian) (hA' : IsUnit A) (hσ : IsGramSection A V σ)
     {K : Matrix (Fin r) (Fin r) ℂ → ℝ≥0∞} (hK : Measurable K) :
     ∫⁻ Y in (fun Y ↦ Yᴴ * A * Y) ⁻¹' ((↑) '' V), K Y =
@@ -598,10 +614,10 @@ theorem lintegral_eq (hA : A.IsHermitian) (hA' : IsUnit A) (hσ : IsGramSection 
       K (((γ : GL (Fin r) ℂ) : Matrix (Fin r) (Fin r) ℂ) * σ T)).symm
   · simp only [Set.indicator_of_notMem hT, lintegral_zero]
 
-/-- **The polar formula for a Hermitian involution** `J` (`J * J = 1`):
-`∫_{Yᴴ J Y ∈ V} K(Y) dY = 2 ^ (-r) ∫_V ∫_{U(J)} K(γ σ(T)) dμ^c(γ) dT`. For the compact-dual
-normalisation `μ^c / vol U(r)` of the Cayley measure the constant is `vol U(r) / 2 ^ r`, the same
-for every signature. -/
+/-- *The polar formula for a Hermitian involution* {name}`J` ($`J \cdot J = 1`):
+$`\int_{Y^\mathrm{H} J Y \in V} K(Y)\, dY = 2^{-r} \int_V \int_{U(J)} K(\gamma \sigma(T))\, d\mu^c(\gamma)\, dT`.
+For the compact-dual normalisation $`\mu^c / \operatorname{vol} U(r)` of the Cayley measure the
+constant is $`\operatorname{vol} U(r) / 2^r`, the same for every signature. -/
 theorem lintegral_eq_of_mul_self_eq_one (hA : A.IsHermitian) (hAA : A * A = 1)
     (hσ : IsGramSection A V σ) {K : Matrix (Fin r) (Fin r) ℂ → ℝ≥0∞} (hK : Measurable K) :
     ∫⁻ Y in (fun Y ↦ Yᴴ * A * Y) ⁻¹' ((↑) '' V), K Y =

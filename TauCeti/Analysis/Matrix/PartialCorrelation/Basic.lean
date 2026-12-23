@@ -15,20 +15,23 @@ import TauCeti.Algebra.Order.BigOperators.Sum.IioIci
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cholesky construction from partial correlations
 
-Strictly lower coordinates in `(-1, 1)` determine a lower-triangular matrix with positive
+Strictly lower coordinates in $`(-1, 1)` determine a lower-triangular matrix with positive
 diagonal and unit-length rows. Its Gram matrix is therefore positive definite with unit
-diagonal. The determinant factors as the product of `1 - zᵢⱼ²`. These formulas are the
+diagonal. The determinant factors as the product of $`1 - z_{ij}^2`. These formulas are the
 algebraic part of the partial-correlation change of variables for correlation matrices.
 The unit-diagonal and determinant identities also hold on the closed cube.
 
-Conversely, `Matrix.partialCorrelationOfCholesky` reads partial correlations off a triangular
-factor, `zᵢⱼ = Lᵢⱼ / √(1 - ∑ k<j, Lᵢₖ²)`. Every lower-triangular matrix with positive diagonal and
-unit-length rows arises from exactly one point of the open cube in this way, so the triangular
-construction is a bijection from the open cube onto such matrices.
+Conversely, {forward}`Matrix.partialCorrelationOfCholesky` reads partial correlations off a
+triangular factor, $`z_{ij} = L_{ij} / \sqrt{1 - \sum_{k<j} L_{ik}^2}`. Every lower-triangular
+matrix with positive diagonal and unit-length rows arises from exactly one point of the open cube in
+this way, so the triangular construction is a bijection from the open cube onto such matrices.
 
 ## References
 
@@ -44,13 +47,14 @@ open scoped BigOperators Matrix ContDiff Matrix.Norms.Elementwise
 
 namespace TauCeti
 
-/-- The strictly lower positions `(i, j)`, `j < i`, of a `p × p` matrix. A unit-diagonal
+/-- The strictly lower positions $`(i, j)`, $`j < i`, of a $`p \times p` matrix. A unit-diagonal
 symmetric matrix, in particular a correlation matrix, is determined by its entries there. -/
 abbrev strictLowerTriangle (p : ℕ) := {ij : Fin p × Fin p // ij.2 < ij.1}
 
 variable {p : ℕ}
 
-/-- The strict-lower positions in column `j` correspond to the row indices strictly above `j`. -/
+/-- The strict-lower positions in column {lean}`j` correspond to the row indices strictly above
+{lean}`j`. -/
 def strictLowerTriangleColumnEquiv (j : Fin p) :
     {ij : strictLowerTriangle p // ij.val.2 = j} ≃ Set.Ioi j where
   toFun ij := ⟨ij.val.val.1, by simpa [ij.property] using ij.val.property⟩
@@ -76,13 +80,15 @@ theorem strictLowerTriangleColumnEquiv_symm_apply_coe (j : Fin p) (i : Set.Ioi j
     ((strictLowerTriangleColumnEquiv j).symm i).val = ⟨(i.val, j), i.property⟩ := by
   rfl
 
-/-- Column `j` of the strict lower triangle of a `p × p` matrix has `p - 1 - j` entries. -/
+/-- Column {lean}`j` of the strict lower triangle of a $`p \times p` matrix has $`p - 1 - j`
+entries. -/
 theorem card_strictLowerTriangle_column (j : Fin p) :
     Fintype.card {ij : strictLowerTriangle p // ij.val.2 = j} = p - 1 - j.val := by
   rw [Fintype.card_congr (strictLowerTriangleColumnEquiv j), Fintype.card_Ioi, Fin.card_Ioi]
 
-/-- Distinct strictly lower positions `ij ≠ kl` have an index of `ij` that is not an index of
-`kl`. Flipping the sign of that axis negates entry `ij` and fixes entry `kl`. -/
+/-- Distinct strictly lower positions $`ij \ne kl` have an index of {lean}`ij` that is not an index
+of {lean}`kl`. Flipping the sign of that axis negates entry {lean}`ij` and fixes entry {lean}`kl`.
+-/
 theorem strictLowerTriangle.exists_index_ne_ne_of_ne {ij kl : strictLowerTriangle p}
     (hne : ij ≠ kl) : ∃ v : Fin p, (v = ij.val.1 ∨ v = ij.val.2) ∧ v ≠ kl.val.1 ∧ v ≠ kl.val.2 := by
   have hp : ij.val ≠ kl.val := Subtype.coe_injective.ne hne
@@ -98,9 +104,10 @@ theorem strictLowerTriangle.exists_index_ne_ne_of_ne {ij kl : strictLowerTriangl
 private def partialCorrelationRow (z : strictLowerTriangle p → ℝ) (i j : Fin p) : ℝ :=
   if h : j < i then z ⟨(i, j), h⟩ else 0
 
-/-- The triangular factor associated to partial correlations `z`. Below the diagonal its
-`(i,j)` entry is `zᵢⱼ ∏ k<j, √(1-zᵢₖ²)`; the diagonal is `∏ k<i, √(1-zᵢₖ²)` and entries
-above it are zero. Square roots retain their usual totalization outside the closed cube. -/
+/-- The triangular factor associated to partial correlations {lean}`z`. Below the diagonal its
+$`(i,j)` entry is $`z_{ij} \prod_{k<j} \sqrt{1-z_{ik}^2}`; the diagonal is
+$`\prod_{k<i} \sqrt{1-z_{ik}^2}` and entries above it are zero. Square roots retain their usual
+totalization outside the closed cube. -/
 def partialCorrelationCholesky (z : strictLowerTriangle p → ℝ) : Matrix (Fin p) (Fin p) ℝ :=
   fun i j ↦ (if j < i then partialCorrelationRow z i j else if i = j then 1 else 0) *
     ∏ k ∈ Finset.Iio j, Real.sqrt (1 - partialCorrelationRow z i k ^ 2)
@@ -211,7 +218,7 @@ theorem partialCorrelationGram_apply_eq_sum_Iic (z : strictLowerTriangle p → �
   rw [partialCorrelationCholesky_apply_of_lt z hik, zero_mul]
 
 /-- Each entry of the partial-correlation Gram matrix sums triangular column products up to
-`min i j`. -/
+{lean}`min i j`. -/
 theorem partialCorrelationGram_apply_eq_sum_Iic_min (z : strictLowerTriangle p → ℝ)
     (i j : Fin p) :
     partialCorrelationGram z i j =
@@ -263,7 +270,7 @@ private theorem cholesky_sq {z : strictLowerTriangle p → ℝ}
   split_ifs <;> simp
 
 /-- Every row of the partial-correlation Cholesky factor has squared norm one on the
-closed cube, including at boundary coordinates equal to `±1`. -/
+closed cube, including at boundary coordinates equal to $`\pm1`. -/
 theorem sum_sq_partialCorrelationCholesky {z : strictLowerTriangle p → ℝ}
     (hz : ∀ ij, |z ij| ≤ 1) (i : Fin p) :
     ∑ j, partialCorrelationCholesky z i j ^ 2 = 1 := by
@@ -306,7 +313,7 @@ theorem posSemidef_partialCorrelationGram (z : strictLowerTriangle p → ℝ) :
   simpa [partialCorrelationGram, Matrix.conjTranspose_eq_transpose_of_trivial] using
     Matrix.posSemidef_self_mul_conjTranspose (partialCorrelationCholesky z)
 
-/-- Coordinates strictly between `-1` and `1` give a positive-definite correlation matrix. -/
+/-- Coordinates strictly between $`-1` and $`1` give a positive-definite correlation matrix. -/
 theorem posDef_partialCorrelationGram {z : strictLowerTriangle p → ℝ}
     (hz : ∀ ij, |z ij| < 1) : (partialCorrelationGram z).PosDef := by
   have hdet : IsUnit (partialCorrelationCholesky z).det := by
@@ -318,7 +325,7 @@ theorem posDef_partialCorrelationGram {z : strictLowerTriangle p → ℝ}
       (Matrix.vecMul_injective_iff_isUnit.2 ((Matrix.isUnit_iff_isUnit_det _).2 hdet))
 
 /-- On the closed cube the Gram determinant is the product of the residual variances
-`1 - zᵢⱼ²`. This includes the empty product in dimensions zero and one. -/
+$`1 - z_{ij}^2`. This includes the empty product in dimensions zero and one. -/
 theorem det_partialCorrelationGram {z : strictLowerTriangle p → ℝ}
     (hz : ∀ ij, |z ij| ≤ 1) :
     (partialCorrelationGram z).det = ∏ ij, (1 - z ij ^ 2) := by
@@ -401,12 +408,12 @@ theorem injOn_partialCorrelationGram :
     (isLowerTriangular_partialCorrelationCholesky w)
     (partialCorrelationCholesky_diag_pos hz) (partialCorrelationCholesky_diag_pos hw) heq
 
-/-- Partial correlations read off a triangular factor: the coordinate at `(i, j)`, `j < i`, is
-`L i j / √(1 - ∑ k < j, L i k ^ 2)`. For a lower-triangular `L` with positive diagonal and
-unit-length rows these lie in the open cube and their triangular factor is `L`
-(`TauCeti.partialCorrelationCholesky_partialCorrelationOfCholesky`); on the open cube this
-inverts `TauCeti.partialCorrelationCholesky`
-(`TauCeti.partialCorrelationOfCholesky_partialCorrelationCholesky`). -/
+/-- Partial correlations read off a triangular factor: the coordinate at $`(i, j)`, $`j < i`, is
+$`L(i, j) / \sqrt{1 - \sum_{k < j} L(i, k)^2}`. For a lower-triangular {lean}`L` with positive
+diagonal and unit-length rows these lie in the open cube and their triangular factor is {lean}`L`
+({forward}`TauCeti.partialCorrelationCholesky_partialCorrelationOfCholesky`); on the open cube this
+inverts {name}`TauCeti.partialCorrelationCholesky`
+({forward}`TauCeti.partialCorrelationOfCholesky_partialCorrelationCholesky`). -/
 def _root_.Matrix.partialCorrelationOfCholesky (L : Matrix (Fin p) (Fin p) ℝ) :
     strictLowerTriangle p → ℝ :=
   fun ij ↦ L ij.val.1 ij.val.2 / Real.sqrt (1 - ∑ k ∈ Finset.Iio ij.val.2, L ij.val.1 k ^ 2)
@@ -440,7 +447,7 @@ theorem abs_partialCorrelationOfCholesky_lt_one (hdiag : ∀ i, L i i ≠ 0)
   linarith
 
 /-- The residual products of the recovered partial correlations telescope to the residual
-`1 - ∑ k < j, L i k ^ 2` of row `i`. -/
+{lean}`1 - ∑ k < j, L i k ^ 2` of row {lean}`i`. -/
 private theorem prod_one_sub_sq_partialCorrelationOfCholesky (hdiag : ∀ i, L i i ≠ 0)
     (hrow : ∀ i, ∑ j, L i j ^ 2 = 1) (i j : Fin p) (hji : j ≤ i) :
     ∏ k ∈ Finset.Iio j, (1 - partialCorrelationRow L.partialCorrelationOfCholesky i k ^ 2) =

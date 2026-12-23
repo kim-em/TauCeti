@@ -10,48 +10,56 @@ import TauCeti.Algebra.LinearRecurrence.GeometricGrowth
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full multigrid error and work recursions
 
-Full multigrid computes approximations `ûₖ` on a sequence of nested grids with mesh sizes
-`hₖ = 2 hₖ₊₁`: the coarsest problem is solved exactly, and on each finer level `ûₖ₊₁` is
-obtained from the prolongation of `ûₖ` by `r` iterations of a level iteration contracting the
-error by `ζ`. With `ρ = ζ ^ r` and `c hₖ₊₁` a bound on the distance between the discrete
-solutions on consecutive levels, the errors `eₖ` satisfy `e₀ = 0` and
-`eₖ₊₁ ≤ ρ (c hₖ₊₁ + eₖ)`. This file solves this scalar recursion: when `2 ρ < 1`, the error at
-every level is of the order of the mesh size, `eₖ ≤ c ρ / (1 - 2 ρ) hₖ`, which is the scalar step
-of the convergence theorem of full multigrid.
+Full multigrid computes approximations {forward_lean}`ûₖ` on a sequence of nested grids with mesh
+sizes $`h_k = 2 h_{k+1}`: the coarsest problem is solved exactly, and on each finer level
+$`\hat{u}_{k+1}` is obtained from the prolongation of {forward_lean}`ûₖ` by $`r` iterations of a
+level iteration contracting the error by $`\zeta`. With $`\rho = \zeta^r` and $`c h_{k+1}` a bound
+on the distance between the discrete solutions on consecutive levels, the errors $`e_k` satisfy
+$`e_0 = 0` and $`e_{k+1} \le \rho (c h_{k+1} + e_k)`. This file solves this scalar recursion: when
+$`2 \rho < 1`, the error at every level is of the order of the mesh size,
+$`e_k \le c \rho / (1 - 2 \rho) h_k`, which is the scalar step of the convergence theorem of full
+multigrid.
 
-If the nonnegative level sizes grow geometrically by a factor of four up to a uniform constant,
-the work of one cycle and the accumulated work of full multigrid are bounded by multiples of
-the current level size, provided the number of recursive coarse cycles is less than four,
-the cycle work satisfies `W₀ ≤ C n₀` and `Wₖ₊₁ ≤ C nₖ₊₁ + p Wₖ` with `C, p ≥ 0`,
-and the accumulated work satisfies `Wh₀ ≤ r W₀` and `Whₖ₊₁ ≤ Whₖ + r Wₖ₊₁` with `r ≥ 0`.
+If the nonnegative level sizes grow geometrically by a factor of four up to a uniform constant, the
+work of one cycle and the accumulated work of full multigrid are bounded by multiples of the current
+level size, provided the number of recursive coarse cycles is less than four, the cycle work
+satisfies $`W_0 \le C n_0` and $`W_{k+1} \le C n_{k+1} + p W_k` with $`C, p \ge 0`, and the
+accumulated work satisfies $`Wh_0 \le r W_0` and $`Wh_{k+1} \le Wh_k + r W_{k+1}` with $`r \ge 0`.
 
 The geometric-sum forms hold over ordered commutative semirings, and with equality over every
 commutative semiring; the final bound is stated over a linearly ordered field.
 
 ## Main declarations
 
-* `TauCeti.fullMultigrid_dyadic_error_le_geom_sum`: for `ρ ≥ 0`, `e₀ ≤ 0`, halving mesh sizes and
-  `eₖ₊₁ ≤ ρ (c hₖ₊₁ + eₖ)`, the error satisfies `eₖ ≤ c ρ (∑ i < k, (2 ρ) ^ i) hₖ`.
-* `TauCeti.fullMultigrid_dyadic_error_eq_geom_sum`: when `e₀ = 0` and the recursion holds with
-  equality, `eₖ = c ρ (∑ i < k, (2 ρ) ^ i) hₖ`, so the previous bound is attained.
-* `TauCeti.fullMultigrid_dyadic_error_le`: if moreover `c ≥ 0`, `h₀ ≥ 0` and `2 ρ < 1`, then
-  `eₖ ≤ c ρ / (1 - 2 ρ) hₖ` for every `k`.
+* {forward}`TauCeti.fullMultigrid_dyadic_error_le_geom_sum`: for $`\rho \ge 0`, $`e_0 \le 0`,
+  halving mesh sizes and $`e_{k+1} \le \rho (c h_{k+1} + e_k)`, the error satisfies
+  $`e_k \le c \rho \left(\sum_{i < k} (2 \rho)^i\right) h_k`.
+* {forward}`TauCeti.fullMultigrid_dyadic_error_eq_geom_sum`: when $`e_0 = 0` and the recursion holds
+  with equality, $`e_k = c \rho \left(\sum_{i < k} (2 \rho)^i\right) h_k`, so the previous bound is
+  attained.
+* {forward}`TauCeti.fullMultigrid_dyadic_error_le`: if moreover $`c \ge 0`, $`h_0 \ge 0` and
+  $`2 \rho < 1`, then $`e_k \le c \rho / (1 - 2 \rho) h_k` for every $`k`.
 
-* `TauCeti.fullMultigrid_work_le`: for geometric level growth and the work recursions
+* {forward}`TauCeti.fullMultigrid_work_le`: for geometric level growth and the work recursions
   above, bounds both the work of one cycle and the accumulated work of full multigrid by
   constants times the level size.
 
 ## References
 
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3rd ed.,
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_, 3rd ed.,
   Texts in Applied Mathematics 15, Springer, 2008, Theorem 6.7.1 and its proof, p. 170,
   and the proof of Proposition 6.7.4 with (6.7.3), (6.7.5)–(6.7.6), p. 171.
-* B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), `NASC/Multilevel.lean`
+* B. Braams, [lean-NASC](https://github.com/bjbraams/lean-NASC), [NASC/Multilevel.lean][Multilevel]
   (commit 609a366), for a related full multigrid error recursion.
+
+[Multilevel]: https://github.com/bjbraams/lean-NASC/blob/609a3666274affdcb167952718103215fe94431e/NASC/Multilevel.lean
 -/
 
 public section
@@ -62,9 +70,9 @@ namespace TauCeti
 
 variable {α : Type*}
 
-/-- The algebraic step of the full multigrid recursion: with `hₖ = 2 hₖ₊₁`, adding the level
-discrepancy `c hₖ₊₁` to the bound `c ρ (∑ i < k, (2 ρ) ^ i) hₖ` and contracting by `ρ` gives the
-bound at the next level. -/
+/-- The algebraic step of the full multigrid recursion: with $`h_k = 2 h_{k+1}`, adding the level
+discrepancy $`c h_{k+1}` to the bound $`c \rho \left(\sum_{i < k} (2 \rho)^i\right) h_k` and
+contracting by {lean}`ρ` gives the bound at the next level. -/
 private theorem fullMultigrid_dyadic_step [CommSemiring α] {h : ℕ → α} {c ρ : α} {k : ℕ}
     (hh : h k = 2 * h (k + 1)) :
     ρ * (c * h (k + 1) + c * ρ * (∑ i ∈ range k, (2 * ρ) ^ i) * h k) =
@@ -72,9 +80,9 @@ private theorem fullMultigrid_dyadic_step [CommSemiring α] {h : ℕ → α} {c 
   rw [geom_sum_succ, hh]
   ring
 
-/-- **The full multigrid recursion, geometric-sum form.** Let `ρ ≥ 0` and let the mesh sizes
-halve, `hₖ = 2 hₖ₊₁`. If `e₀ ≤ 0` and `eₖ₊₁ ≤ ρ (c hₖ₊₁ + eₖ)` for every `k`, then
-`eₖ ≤ c ρ (∑ i < k, (2 ρ) ^ i) hₖ` for every `k`. -/
+/-- *The full multigrid recursion, geometric-sum form.* Let $`\rho \ge 0` and let the mesh sizes
+halve, $`h_k = 2 h_{k+1}`. If $`e_0 \le 0` and $`e_{k+1} \le \rho (c h_{k+1} + e_k)` for every
+{lean}`k`, then $`e_k \le c \rho \left(\sum_{i < k} (2 \rho)^i\right) h_k` for every {lean}`k`. -/
 theorem fullMultigrid_dyadic_error_le_geom_sum [CommSemiring α] [PartialOrder α]
     [IsOrderedRing α] {e h : ℕ → α} {c ρ : α} (hρ : 0 ≤ ρ) (hh : ∀ k, h k = 2 * h (k + 1))
     (he0 : e 0 ≤ 0) (he : ∀ k, e (k + 1) ≤ ρ * (c * h (k + 1) + e k)) (k : ℕ) :
@@ -86,9 +94,9 @@ theorem fullMultigrid_dyadic_error_le_geom_sum [CommSemiring α] [PartialOrder �
       _ ≤ ρ * (c * h (k + 1) + c * ρ * (∑ i ∈ range k, (2 * ρ) ^ i) * h k) := by gcongr
       _ = _ := fullMultigrid_dyadic_step (hh k)
 
-/-- **The full multigrid recursion with equality.** Let the mesh sizes halve, `hₖ = 2 hₖ₊₁`.
-If `e₀ = 0` and `eₖ₊₁ = ρ (c hₖ₊₁ + eₖ)` for every `k`, then
-`eₖ = c ρ (∑ i < k, (2 ρ) ^ i) hₖ` for every `k`. -/
+/-- *The full multigrid recursion with equality.* Let the mesh sizes halve, $`h_k = 2 h_{k+1}`.
+If $`e_0 = 0` and $`e_{k+1} = \rho (c h_{k+1} + e_k)` for every {lean}`k`, then
+$`e_k = c \rho \left(\sum_{i < k} (2 \rho)^i\right) h_k` for every {lean}`k`. -/
 theorem fullMultigrid_dyadic_error_eq_geom_sum [CommSemiring α] {e h : ℕ → α} {c ρ : α}
     (hh : ∀ k, h k = 2 * h (k + 1)) (he0 : e 0 = 0)
     (he : ∀ k, e (k + 1) = ρ * (c * h (k + 1) + e k)) (k : ℕ) :
@@ -97,11 +105,11 @@ theorem fullMultigrid_dyadic_error_eq_geom_sum [CommSemiring α] {e h : ℕ → 
   | zero => simpa using he0
   | succ k ih => rw [he k, ih, fullMultigrid_dyadic_step (hh k)]
 
-/-- **The full multigrid error bound** (Brenner–Scott, proof of Theorem 6.7.1). Let `c ≥ 0`,
-`ρ ≥ 0` with `2 ρ < 1`, and let the mesh sizes satisfy `h₀ ≥ 0` and `hₖ = 2 hₖ₊₁`. If `e₀ ≤ 0`
-and `eₖ₊₁ ≤ ρ (c hₖ₊₁ + eₖ)` for every `k`, then `eₖ ≤ c ρ / (1 - 2 ρ) hₖ` for every `k`.
-For full multigrid, `ρ = ζ ^ r` is the contraction of `r` steps of a level iteration with
-contraction number `ζ`. -/
+/-- *The full multigrid error bound* (Brenner–Scott, proof of Theorem 6.7.1). Let $`c \ge 0`,
+$`\rho \ge 0` with $`2 \rho < 1`, and let the mesh sizes satisfy $`h_0 \ge 0` and
+$`h_k = 2 h_{k+1}`. If $`e_0 \le 0` and $`e_{k+1} \le \rho (c h_{k+1} + e_k)` for every {lean}`k`,
+then $`e_k \le c \rho / (1 - 2 \rho) h_k` for every {lean}`k`. For full multigrid, $`\rho = \zeta^r`
+is the contraction of $`r` steps of a level iteration with contraction number $`\zeta`. -/
 theorem fullMultigrid_dyadic_error_le [Field α] [LinearOrder α] [IsStrictOrderedRing α]
     {e h : ℕ → α} {c ρ : α} (hc : 0 ≤ c) (hρ : 0 ≤ ρ) (hρ2 : 2 * ρ < 1) (hh0 : 0 ≤ h 0)
     (hh : ∀ k, h k = 2 * h (k + 1)) (he0 : e 0 ≤ 0)
@@ -119,12 +127,12 @@ theorem fullMultigrid_dyadic_error_le [Field α] [LinearOrder α] [IsStrictOrder
     _ ≤ c * ρ * (1 / (1 - 2 * ρ)) * h k := by gcongr
     _ = c * ρ / (1 - 2 * ρ) * h k := by rw [mul_one_div]
 
-/-- **The full multigrid work bound** (Brenner–Scott, proof of Proposition 6.7.4).
-Let the level sizes `nₖ` be nonnegative with `4^k nⱼ ≤ d 4^j nₖ` for `j ≤ k`.
-Let `C, r ≥ 0` and `0 ≤ p < 4`. If the cycle work satisfies `W₀ ≤ C n₀` and
-`Wₖ₊₁ ≤ C nₖ₊₁ + p Wₖ`, and the full multigrid work satisfies `Wh₀ ≤ r W₀` and
-`Whₖ₊₁ ≤ Whₖ + r Wₖ₊₁`, then both work sequences are bounded linearly in the level size, with
-`Wₖ ≤ 4 C d / (4 - p) nₖ` and `Whₖ ≤ 16 r C d² / (3 (4 - p)) nₖ`. -/
+/-- *The full multigrid work bound* (Brenner–Scott, proof of Proposition 6.7.4). Let the level sizes
+$`n_k` be nonnegative with $`4^k n_j \le d 4^j n_k` for $`j \le k`. Let $`C, r \ge 0` and
+$`0 \le p < 4`. If the cycle work satisfies $`W_0 \le C n_0` and $`W_{k+1} \le C n_{k+1} + p W_k`,
+and the full multigrid work satisfies $`Wh_0 \le r W_0` and $`Wh_{k+1} \le Wh_k + r W_{k+1}`, then
+both work sequences are bounded linearly in the level size, with $`W_k \le 4 C d / (4 - p) n_k` and
+$`Wh_k \le 16 r C d^2 / (3 (4 - p)) n_k`. -/
 theorem fullMultigrid_work_le [Field α] [LinearOrder α] [IsStrictOrderedRing α]
     {n W Wh : ℕ → α} {C d p r : α} (hC : 0 ≤ C) (hr : 0 ≤ r)
     (hp0 : 0 ≤ p) (hp : p < 4) (hn0 : ∀ k, 0 ≤ n k)

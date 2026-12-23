@@ -11,31 +11,35 @@ import Mathlib.Topology.Order.LeftRightLim
 import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.Order
 import TauCeti.Analysis.Matrix.PosSemidef.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of matrix monotone functions
 
-A function that is matrix monotone of order two on a set `I` is continuous at every interior
-point of `I`. Monotonicity of order one alone does not give this: a scalar monotone function can
+A function that is matrix monotone of order two on a set $`I` is continuous at every interior
+point of $`I`. Monotonicity of order one alone does not give this: a scalar monotone function can
 jump.
 
 ## Main results
 
-* `TauCeti.IsMatrixMonotoneOn.continuousAt`: if `f` is matrix monotone of order `n ≥ 2` on `I`
-  and `I` is a neighbourhood of `x`, then `f` is continuous at `x`.
+* {forward}`TauCeti.IsMatrixMonotoneOn.continuousAt`: if $`f` is matrix monotone of order $`n \ge 2`
+  on $`I` and $`I` is a neighbourhood of $`x`, then $`f` is continuous at $`x`.
 
 ## The argument
 
-For `δ > 0` take the Hermitian `2 × 2` matrices `A = diag(x - 65δ, x + 2δ)` and
-`B = x + δ M` with `M = !![11, -12; -12, 4]`. Then `B - A` is positive semidefinite, `(3, 4)` is an
-eigenvector of `B` for `x - 5δ`, and the spectra of `A` and `B` lie in `[x - 65δ, x + 20δ]`.
-Comparing `f(A) ≤ f(B)` on the vector `(3, 4)` gives
-`9 f(x - 65δ) + 16 f(x + 2δ) ≤ 25 f(x - 5δ)`. As `δ → 0⁺` this reads `9 L + 16 R ≤ 25 L` for
-the one-sided limits `L ≤ R` of `f` at `x`, so `L = R`.
+For $`\delta > 0` take the Hermitian $`2 \times 2` matrices
+$`A = \operatorname{diag}(x - 65\delta, x + 2\delta)` and $`B = x + \delta M` with
+{forward_lean}`M = !![11, -12; -12, 4]`. Then $`B - A` is positive semidefinite, $`(3, 4)` is an
+eigenvector of $`B` for $`x - 5\delta`, and the spectra of $`A` and $`B` lie in
+$`[x - 65\delta, x + 20\delta]`. Comparing $`f(A) \le f(B)` on the vector $`(3, 4)` gives
+$`9 f(x - 65\delta) + 16 f(x + 2\delta) \le 25 f(x - 5\delta)`. As $`\delta \to 0^+` this reads
+$`9 L + 16 R \le 25 L` for the one-sided limits $`L \le R` of $`f` at $`x`, so $`L = R`.
 
 ## References
 
-* B. Simon, *Loewner's Theorem on Monotone Matrix Functions*, Grundlehren der mathematischen
+* B. Simon, _Loewner's Theorem on Monotone Matrix Functions_, Grundlehren der mathematischen
   Wissenschaften 354, Springer (2019), Chapter 6.
 -/
 
@@ -48,8 +52,8 @@ namespace TauCeti
 
 variable {n : ℕ} {f : ℝ → ℝ} {I : Set ℝ}
 
-/-- Comparing `cfc f A ≤ cfc f B` on the vector `(3, 4)`, for `A` with eigenvectors `e₁`, `e₂`
-and `B` with eigenvector `(3, 4)`. -/
+/-- Comparing {lean}`cfc f A ≤ cfc f B` on the vector $`(3, 4)`, for {lean}`A` with eigenvectors
+$`e_1`, $`e_2` and {lean}`B` with eigenvector $`(3, 4)`. -/
 private theorem IsMatrixMonotoneOn.mul_add_mul_le_mul_of_mul_eq_mul (hf : IsMatrixMonotoneOn 2 f I)
     {A B : Matrix (Fin 2) (Fin 2) ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian)
     (hAI : spectrum ℝ A ⊆ I) (hBI : spectrum ℝ B ⊆ I) (hAB : A ≤ B) {a a' b : ℝ}
@@ -79,8 +83,9 @@ private theorem IsMatrixMonotoneOn.mul_add_mul_le_mul_of_mul_eq_mul (hf : IsMatr
     ring
   exact_mod_cast key
 
-/-- The test inequality `9 f(x - 65δ) + 16 f(x + 2δ) ≤ 25 f(x - 5δ)` for a function that is
-matrix monotone of order two on a set containing `[x - 65δ, x + 20δ]`. -/
+/-- The test inequality $`9 f(x - 65\delta) + 16 f(x + 2\delta) \le 25 f(x - 5\delta)` for a
+function that is matrix monotone of order two on a set containing $`[x - 65\delta, x + 20\delta]`.
+-/
 private theorem IsMatrixMonotoneOn.mul_add_mul_le_mul_of_Icc_subset
     (hf : IsMatrixMonotoneOn 2 f I) {x δ : ℝ} (hδ : 0 < δ)
     (hI : Icc (x - 65 * δ) (x + 20 * δ) ⊆ I) :
@@ -116,9 +121,9 @@ private theorem IsMatrixMonotoneOn.mul_add_mul_le_mul_of_Icc_subset
   all_goals ext i j; fin_cases i <;> fin_cases j <;>
     simp [A, B, Algebra.algebraMap_eq_smul_one] <;> ring
 
-/-- **Matrix monotone functions are continuous inside their domain.** A function that is matrix
-monotone of order `n ≥ 2` on `I` is continuous at every point `x` of which `I` is a
-neighbourhood. -/
+/-- *Matrix monotone functions are continuous inside their domain.* A function that is matrix
+monotone of order $`n \ge 2` on {lean}`I` is continuous at every point {lean}`x` of which {lean}`I`
+is a neighbourhood. -/
 theorem IsMatrixMonotoneOn.continuousAt (hf : IsMatrixMonotoneOn n f I) (hn : 2 ≤ n) {x : ℝ}
     (hx : I ∈ 𝓝 x) : ContinuousAt f x := by
   replace hf := hf.of_le hn

@@ -9,27 +9,31 @@ public import TauCeti.Analysis.Matrix.Polar
 public import TauCeti.Analysis.Matrix.Exponential.Log
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import Mathlib.Topology.Homotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth polar deformation of the general linear group
 
-For the polar decomposition `A = P U` over `ℝ` or `ℂ`, the map
-`Matrix.GeneralLinearGroup.polarDeformation A t = P ^ (1 - t) U` contracts the positive factor.
-It is jointly smooth in time and the invertible matrix, starts at `A`, ends at the native polar
-unitary factor, and fixes every unitary matrix throughout. The resulting relative homotopy
-`Matrix.GeneralLinearGroup.polarHomotopy` is a strong deformation onto the unitary subgroup
-(the orthogonal subgroup over `ℝ`). The deformation is equivariant under unitary multiplication
-on both sides and preserves determinant one.
+For the polar decomposition $`A = P U` over $`\mathbb{R}` or $`\mathbb{C}`, the map
+{forward}`Matrix.GeneralLinearGroup.polarDeformation` $`A` $`t` $`= P^{1 - t} U` contracts the
+positive factor. It is jointly smooth in time and the invertible matrix, starts at $`A`, ends at the
+native polar unitary factor, and fixes every unitary matrix throughout. The resulting relative
+homotopy {forward}`Matrix.GeneralLinearGroup.polarHomotopy` is a strong deformation onto the unitary
+subgroup (the orthogonal subgroup over $`\mathbb{R}`). The deformation is equivariant under unitary
+multiplication on both sides and preserves determinant one.
 
-Smoothness is for the native manifold structure on units of the matrix algebra, using the
-Euclidean operator norm, which induces the usual matrix topology. It follows from the smooth
-positive-definite logarithm in `TauCeti.Analysis.Matrix.Exponential.Log` and the identity
-`P ^ s = exp (s • log P)`. The factorization and equivariance use `Units.polarUnitary` and the
-uniqueness API in `TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Basic`.
+Smoothness is for the native manifold structure on units of the matrix algebra, using the Euclidean
+operator norm, which induces the usual matrix topology. It follows from the smooth positive-definite
+logarithm in {module}`TauCeti.Analysis.Matrix.Exponential.Log` and the identity
+$`P^s = \exp(s \cdot \log P)`. The factorization and equivariance use {name}`Units.polarUnitary` and
+the uniqueness API in
+{module}`TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Polar.Basic`.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5.
 -/
 
@@ -76,7 +80,7 @@ theorem contMDiff_toUnits_polarUnitary {k : ℕ∞ω} :
   apply ContMDiff.of_comp_isOpenEmbedding Units.isOpenEmbedding_val
   exact contMDiff_coe_polarUnitary
 
-/-- Contract the positive factor in `A = P U` by `P ^ (1 - t) U`. It is defined for every real
+/-- Contract the positive factor in $`A = P U` by $`P^{1 - t} U`. It is defined for every real
 time, and stays invertible even outside the homotopy interval. -/
 def polarDeformation (A : GL n 𝕜) (t : ℝ) : GL n 𝕜 :=
   (IsStrictlyPositive.rpow _ (1 - t) (Units.isStrictlyPositive_sqrt_mul_star A)).isUnit.unit *
@@ -175,7 +179,7 @@ theorem det_polarDeformation_of_det_eq_one {A : GL n 𝕜}
 
 variable (n 𝕜) in
 /-- The polar homotopy from the identity to the unitary retraction, relative to the unitary
-subgroup. Its real-time extension `polarDeformation` is jointly smooth. -/
+subgroup. Its real-time extension {name}`polarDeformation` is jointly smooth. -/
 def polarHomotopy :
     ContinuousMap.HomotopyRel (ContinuousMap.id (GL n 𝕜))
       ⟨fun A ↦ Unitary.toUnits A.polarUnitary,

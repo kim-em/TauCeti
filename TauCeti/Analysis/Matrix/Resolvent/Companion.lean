@@ -9,17 +9,19 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 
+set_option doc.verso true
+
 /-!
 # Companion covariance resolvents
 
 Rectangular Gram matrices formed from the same data have the same nonzero spectrum.
 Their transforms differ by the exact dimension correction at zero. Expressing the
 correction in the field of scalars gives a single identity for both orders of the two
-dimensions. The companion of `XXᴴ/n` is `XᴴX/n`, with the same divisor.
+dimensions. The companion of $`XX^{H}/n` is $`X^{H}X/n`, with the same divisor.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2.
 -/
 

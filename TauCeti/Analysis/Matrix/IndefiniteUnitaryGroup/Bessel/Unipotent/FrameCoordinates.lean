@@ -7,21 +7,27 @@ module
 
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Unipotent.Volume
 public import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame coordinates for the measure on the Bessel unipotent group
 
-The free entries of `U` split into two lists. The first consists of the strictly upper entries
-of the block on the frame. The others have exactly the indices of the free entries of the
-frame fixer `U⁰`. The resulting chart carries `besselUVolume` to product Lebesgue measure.
-This lets one restrict the frame block in an integral while leaving the other entries free.
+The free entries of $`U` split into two lists. The first consists of the strictly upper entries of
+the block on the frame. The others have exactly the indices of the free entries of the frame fixer
+$`U^0`. The resulting chart carries {forward_lean (ns := TauCeti)}`besselUVolume` to product
+Lebesgue measure. This lets one restrict the frame block in an integral while leaving the other
+entries free.
 
 ## Provenance
 
-[ShortProof] is lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
-The frame variables come from `New.lintegral_mul_le_of_frameMatrix_le` in
-`grh/src/New/Spanning/Bessel/SobolevBound.lean`. Here we split the matrix entries before
-changing variables in each fiber to multiplication by elements of the frame fixer.
+\[ShortProof\] is lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207. The frame
+variables come from the source's lemma bounding the lower integral of a product under a frame-matrix
+bound in
+[grh/src/New/Spanning/Bessel/SobolevBound.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/SobolevBound.lean).
+Here we split the matrix entries before changing variables in each fiber to multiplication by
+elements of the frame fixer.
 -/
 
 public section
@@ -76,7 +82,7 @@ variable [Fintype κ] [DecidableEq κ] {N : ℂ} [NeZero N]
   [MeasurableSpace (besselU ϱ (middleGram (κ := κ) N))]
   [BorelSpace (besselU ϱ (middleGram (κ := κ) N))]
 
-/-- Read the strict upper triangle on the frame and the remaining free entries of `U`. -/
+/-- Read the strict upper triangle on the frame and the remaining free entries of $`U`. -/
 noncomputable def besselUFrameFreeEntries (hN : star N = N) :
     besselU ϱ (middleGram (κ := κ) N) ≃ᵐ
       (FinStrictUpper (ϱ + 1) → ℂ) × BesselFreeCoords ϱ κ :=

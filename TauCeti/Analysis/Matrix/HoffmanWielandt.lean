@@ -27,7 +27,7 @@ This is the matrix form of the operator inequality
 {name}`LinearMap.IsSymmetric.sum_sq_eigenvalues_sub_le_sum_sq_norm_apply`, applied to
 {name}`Matrix.toEuclideanLin` of $`A` and {name}`Matrix.toEuclideanLin` of $`B` in the standard
 orthonormal basis. The Frobenius norm is Mathlib's {name}`Matrix.frobeniusNormedAddCommGroup`,
-available through `open scoped Matrix.Norms.Frobenius`.
+available through {syntax command}`open scoped Matrix.Norms.Frobenius`.
 
 Combined with the Cauchy–Schwarz inequality it shows that integrals of Lipschitz functions
 against empirical spectral measures are Lipschitz in the matrix: if $`f` is $`K`-Lipschitz, then

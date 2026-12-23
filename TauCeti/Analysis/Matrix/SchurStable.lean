@@ -13,21 +13,24 @@ import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.Analysis.Matrix.SpectralPower
 import TauCeti.Analysis.Normed.Algebra.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur stability of real matrices
 
-A real matrix is Schur stable if all its complex eigenvalues lie in the open unit disc.
-Its spectrum over `ℂ` is finite, so this is equivalent to a spectral radius below one
-(`Matrix.isSchurStable_iff_spectralRadius_lt_one`).
-By `Matrix.isSchurStable_iff_isTopologicallyNilpotent`, it is also equivalent to convergence
-of the powers of the matrix to zero.
-Transposition preserves Schur stability (`Matrix.isSchurStable_transpose`).
+A real matrix is Schur stable if all its complex eigenvalues lie in the open unit disc. Its spectrum
+over $`\mathbb{C}` is finite, so this is equivalent to a spectral radius below one
+({forward}`Matrix.isSchurStable_iff_spectralRadius_lt_one`). By
+{forward}`Matrix.isSchurStable_iff_isTopologicallyNilpotent`, it is also equivalent to convergence
+of the powers of the matrix to zero. Transposition preserves Schur stability
+({forward}`Matrix.isSchurStable_transpose`).
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, second edition, Definition C.5.2, p. 492
-  (under the name *convergent*).
+* E. D. Sontag, _Mathematical Control Theory_, second edition, Definition C.5.2, p. 492
+  (under the name _convergent_).
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {A : Matrix n n ℝ}
 
-/-- A real square matrix is *Schur stable* if every complex eigenvalue has modulus below one. -/
+/-- A real square matrix is _Schur stable_ if every complex eigenvalue has modulus below one. -/
 def IsSchurStable (A : Matrix n n ℝ) : Prop :=
   ∀ μ ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ)), ‖μ‖ < 1
 
@@ -58,7 +61,7 @@ theorem IsSchurStable.norm_lt_one (hA : A.IsSchurStable) {μ : ℂ}
 theorem IsSchurStable.of_isEmpty [IsEmpty n] (A : Matrix n n ℝ) : A.IsSchurStable := by
   simp [isSchurStable_iff, spectrum.of_subsingleton]
 
-/-- A real square matrix is Schur stable exactly when the spectral radius of `A`, viewed as a
+/-- A real square matrix is Schur stable exactly when the spectral radius of {lean}`A`, viewed as a
 complex matrix, is less than one. -/
 theorem isSchurStable_iff_spectralRadius_lt_one :
     A.IsSchurStable ↔ spectralRadius ℂ (A.map ((↑) : ℝ → ℂ)) < 1 := by

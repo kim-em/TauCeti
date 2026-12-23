@@ -10,37 +10,43 @@ public import Mathlib.Analysis.Matrix.Order
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.LinearAlgebra.Matrix.Hadamard
 import TauCeti.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oppenheim's inequality
 
-For positive-semidefinite matrices `A` and `B` over `ℝ` or `ℂ`, Oppenheim's inequality bounds the
-determinant of the Hadamard (entrywise) product from below:
-`det A * ∏ i, B i i ≤ det (A ⊙ B)`. Together with Hadamard's inequality `det B ≤ ∏ i, B i i`,
-applied to `B` and to the positive-semidefinite `A ⊙ B` (Schur's product theorem), it gives the
-chain `det A * det B ≤ det A * ∏ bᵢᵢ ≤ det (A ⊙ B) ≤ ∏ aᵢᵢ bᵢᵢ`.
+For positive-semidefinite matrices $`A` and $`B` over $`\mathbb{R}` or $`\mathbb{C}`, Oppenheim's
+inequality bounds the determinant of the Hadamard (entrywise) product from below:
+$`\det A \cdot \prod_i B_{ii} \le \det (A \odot B)`. Together with Hadamard's inequality
+$`\det B \le \prod_i B_{ii}`, applied to $`B` and to the positive-semidefinite $`A \odot B` (Schur's
+product theorem), it gives the chain
+$`\det A \cdot \det B \le \det A \cdot \prod b_{ii} \le \det (A \odot B) \le \prod a_{ii} b_{ii}`.
 
 ## Main results
 
-* `Matrix.PosSemidef.det_hadamard_mul_det_schur_hadamard_le`: the block step,
-  `det (P ⊙ Q) * det (S ⊙ E) ≤ det (A ⊙ B)` with `S` the Schur complement of `P` in `A`.
-* `Matrix.PosSemidef.det_mul_prod_diag_le_det_hadamard`: Oppenheim's inequality.
-* `TauCeti.det_mul_prod_diag_le_det_hadamard`: the chain of three inequalities.
+* {forward}`Matrix.PosSemidef.det_hadamard_mul_det_schur_hadamard_le`: the block step,
+  $`\det (P \odot Q) \cdot \det (S \odot E) \le \det (A \odot B)` with $`S` the Schur complement of
+  $`P` in $`A`.
+* {forward}`Matrix.PosSemidef.det_mul_prod_diag_le_det_hadamard`: Oppenheim's inequality.
+* {forward}`TauCeti.det_mul_prod_diag_le_det_hadamard`: the chain of three inequalities.
 
 ## Method
 
-Induction on the index type, through `Fintype.induction_empty_option`. For `A` positive definite
-on `α ⊕ Unit`, write `A = fromBlocks P u uᴴ d` with Schur complement `s = d - uᴴ P⁻¹ u`, so that
-`det A = det P * s`. Lowering the corner `d` to `d - s` leaves a positive-semidefinite matrix,
-whose Hadamard product with `B` is positive semidefinite; adding back `s * b` in the corner
-raises the determinant to at least `det (P ⊙ Q) * s * b` by
-`Matrix.PosSemidef.det_mul_det_le_det_fromBlocks_add`. This block step holds for blocks of any
-size (`Matrix.PosSemidef.det_hadamard_mul_det_schur_hadamard_le`); the induction hypothesis bounds
-`det (P ⊙ Q)` from below.
+Induction on the index type, through {name}`Fintype.induction_empty_option`. For $`A` positive
+definite on {forward_lean}`α ⊕ Unit`, write $`A = \operatorname{fromBlocks}(P, u, u^H, d)` with
+Schur complement $`s = d - u^H P^{-1} u`, so that $`\det A = \det P \cdot s`. Lowering the corner
+$`d` to $`d - s` leaves a positive-semidefinite matrix, whose Hadamard product with $`B` is positive
+semidefinite; adding back $`s \cdot b` in the corner raises the determinant to at least
+$`\det (P \odot Q) \cdot s \cdot b` by {name}`Matrix.PosSemidef.det_mul_det_le_det_fromBlocks_add`.
+This block step holds for blocks of any size
+({forward}`Matrix.PosSemidef.det_hadamard_mul_det_schur_hadamard_le`); the induction hypothesis
+bounds $`\det (P \odot Q)` from below.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, Cambridge University Press, 1985,
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, Cambridge University Press, 1985,
   Theorem 7.8.6, p. 480, and the chain stated after it, p. 481.
 -/
 
@@ -52,9 +58,10 @@ namespace Matrix
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- For positive-semidefinite block matrices `fromBlocks P u uᴴ D` and `fromBlocks Q v vᴴ E` with
-`P` positive definite, the determinant of their Hadamard product is at least
-`det (P ⊙ Q) * det (S ⊙ E)`, where `S = D - uᴴ P⁻¹ u` is the Schur complement of `P`. -/
+/-- For positive-semidefinite block matrices {lean}`fromBlocks P u uᴴ D` and
+{lean}`fromBlocks Q v vᴴ E` with {lean}`P` positive definite, the determinant of their Hadamard
+product is at least $`\det (P \odot Q) \cdot \det (S \odot E)`, where $`S =`
+{lean}`D - uᴴ * P⁻¹ * u` is the Schur complement of {lean}`P`. -/
 theorem PosSemidef.det_hadamard_mul_det_schur_hadamard_le {m n : Type*} [Fintype m]
     [DecidableEq m] [Fintype n] [DecidableEq n] {P Q : Matrix m m 𝕜} {u v : Matrix m n 𝕜}
     {D E : Matrix n n 𝕜} (hA : (fromBlocks P u uᴴ D).PosSemidef) (hP : P.PosDef)
@@ -82,8 +89,8 @@ private theorem det_mul_prod_diag_le_det_hadamard_submatrix_iff {α β : Type*} 
   have hprod : ∏ i, B.submatrix e e i i = ∏ j, B j j := e.prod_comp fun j ↦ B j j
   rw [det_submatrix_equiv_self, hprod, ← submatrix_hadamard, det_submatrix_equiv_self]
 
-/-- **Oppenheim's inequality**: for positive-semidefinite `A` and `B` over `ℝ` or `ℂ`,
-`det A * ∏ i, B i i ≤ det (A ⊙ B)`. -/
+/-- *Oppenheim's inequality*: for positive-semidefinite {lean}`A` and {lean}`B` over $`\mathbb{R}`
+or $`\mathbb{C}`, {lean}`det A * ∏ i, B i i ≤ det (A ⊙ B)`. -/
 theorem PosSemidef.det_mul_prod_diag_le_det_hadamard {ι : Type*} [Fintype ι]
     [DecidableEq ι] {A B : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) :
     A.det * ∏ i, B i i ≤ (A ⊙ B).det := by
@@ -133,8 +140,9 @@ end Matrix
 
 namespace TauCeti
 
-/-- **Oppenheim's inequality, with Schur's and Hadamard's bounds.** For positive-semidefinite
-`A`, `B`: `det A det B ≤ det A ∏ bᵢᵢ ≤ det (A ⊙ B) ≤ ∏ aᵢᵢ bᵢᵢ`. -/
+/-- *Oppenheim's inequality, with Schur's and Hadamard's bounds.* For positive-semidefinite
+{lean}`A`, {lean}`B`:
+$`\det A \det B \le \det A \prod b_{ii} \le \det (A \odot B) \le \prod a_{ii} b_{ii}`. -/
 theorem det_mul_prod_diag_le_det_hadamard {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
     {A B : Matrix ι ι 𝕜} (hA : A.PosSemidef) (hB : B.PosSemidef) :
     A.det * B.det ≤ A.det * ∏ i, B i i ∧ A.det * ∏ i, B i i ≤ (A ⊙ B).det ∧

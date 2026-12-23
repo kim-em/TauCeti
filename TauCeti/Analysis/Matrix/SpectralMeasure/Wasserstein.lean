@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 
+set_option doc.verso true
+
 /-!
 # Wasserstein bounds for empirical spectral measures
 
@@ -15,19 +17,20 @@ Pair the decreasingly sorted eigenvalues of two Hermitian matrices, with multipl
 couple their empirical spectral measures. The quadratic cost of this coupling is the average
 squared displacement of the sorted eigenvalues. The Hoffman–Wielandt inequality therefore gives
 
-`W₂(L_A, L_B) ≤ ‖A - B‖_F / √(card n)`.
+$`W_2(L_A, L_B) \le \|A - B\|_F / \sqrt{\operatorname{card} n}`.
 
-The same estimate holds for `W₁` by monotonicity in the exponent. These bounds transfer small
+The same estimate holds for $`W_1` by monotonicity in the exponent. These bounds transfer small
 Frobenius perturbations of matrices to small transport distances between their spectral laws,
 with the dimension normalization needed for truncation arguments in global spectral limits.
-The norms in this file are Frobenius norms, through `Matrix.Norms.Frobenius`.
+The norms in this file are Frobenius norms, through the scoped instances enabled by
+{lit}`open scoped Matrix.Norms.Frobenius`, such as {name}`Matrix.frobeniusNormedAddCommGroup`.
 
-The construction reuses `TauCeti.Probability.empiricalMeasureOfFintype`; the matrix inequality
-is `Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`.
+The construction reuses {name}`TauCeti.Probability.empiricalMeasureOfFintype`; the matrix inequality
+is {name}`Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Lemma 2.1.19 and §2.3.1.
 -/
 
@@ -43,8 +46,8 @@ namespace Matrix
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [Nonempty n] [RCLike 𝕜]
   (A B : Matrix n n 𝕜) (hA : A.IsHermitian) (hB : B.IsHermitian)
 
-/-- The empirical coupling pairing the decreasingly sorted eigenvalues of `A` and `B`,
-with mass `1 / card n` at each pair, counted with multiplicity. -/
+/-- The empirical coupling pairing the decreasingly sorted eigenvalues of {lean}`A` and {lean}`B`,
+with mass $`1 / \operatorname{card} n` at each pair, counted with multiplicity. -/
 def spectralCoupling : ProbabilityMeasure (ℝ × ℝ) :=
   empiricalMeasureOfFintype fun i ↦ (hA.eigenvalues₀ i, hB.eigenvalues₀ i)
 
@@ -54,7 +57,7 @@ theorem spectralCoupling_def :
       empiricalMeasureOfFintype (fun i ↦ (hA.eigenvalues₀ i, hB.eigenvalues₀ i)) :=
   (rfl)
 
-/-- The first marginal of the sorted spectral coupling is the spectral measure of `A`. -/
+/-- The first marginal of the sorted spectral coupling is the spectral measure of {lean}`A`. -/
 @[simp]
 theorem fst_spectralCoupling :
     (spectralCoupling A B hA hB : Measure (ℝ × ℝ)).fst = A.spectralMeasure hA := by
@@ -63,7 +66,7 @@ theorem fst_spectralCoupling :
     spectralMeasure_eq_empiricalMeasureOfFintype_eigenvalues₀]
   rfl
 
-/-- The second marginal of the sorted spectral coupling is the spectral measure of `B`. -/
+/-- The second marginal of the sorted spectral coupling is the spectral measure of {lean}`B`. -/
 @[simp]
 theorem snd_spectralCoupling :
     (spectralCoupling A B hA hB : Measure (ℝ × ℝ)).snd = B.spectralMeasure hB := by
@@ -97,7 +100,7 @@ theorem lintegral_edist_sq_spectralCoupling :
   rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_inv_of_pos (by positivity),
     ENNReal.ofReal_natCast, ENNReal.ofReal_sum_of_nonneg (fun _ _ ↦ sq_nonneg _)]
 
-/-- **Spectral Wasserstein bound, squared form.** The squared `W₂` distance between the
+/-- *Spectral Wasserstein bound, squared form.* The squared $`W_2` distance between the
 empirical spectral measures is at most the normalized squared Frobenius distance. -/
 theorem wassersteinEDist_two_spectralMeasure_sq_le :
     wassersteinEDist 2 (A.spectralMeasure hA : Measure ℝ)
@@ -113,8 +116,9 @@ theorem wassersteinEDist_two_spectralMeasure_sq_le :
     (hA.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq hB)
     (by positivity : 0 ≤ (Fintype.card n : ℝ)⁻¹)
 
-/-- **Spectral `W₂` bound.** A Frobenius perturbation of size `ε` moves the empirical spectral
-measure by at most `ε / √(card n)` in quadratic Wasserstein distance. -/
+/-- *Spectral $`W_2` bound.* A Frobenius perturbation of size $`\varepsilon` moves the empirical
+spectral measure by at most $`\varepsilon / \sqrt{\operatorname{card} n}` in quadratic Wasserstein
+distance. -/
 theorem wassersteinEDist_two_spectralMeasure_le :
     wassersteinEDist 2 (A.spectralMeasure hA : Measure ℝ)
         (B.spectralMeasure hB : Measure ℝ) ≤
@@ -127,7 +131,7 @@ theorem wassersteinEDist_two_spectralMeasure_le :
   exact (ENNReal.rpow_le_rpow_iff (by norm_num : (0 : ℝ) < 2)).mp
     (by simpa only [ENNReal.rpow_two] using h)
 
-/-- **Spectral `W₁` bound.** The normalized Frobenius bound also controls the linear
+/-- *Spectral $`W_1` bound.* The normalized Frobenius bound also controls the linear
 Wasserstein distance between empirical spectral measures. -/
 theorem wassersteinEDist_one_spectralMeasure_le :
     wassersteinEDist 1 (A.spectralMeasure hA : Measure ℝ)

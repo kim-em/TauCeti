@@ -9,38 +9,44 @@ public import TauCeti.Analysis.Matrix.Polar.Deformation
 public import TauCeti.Analysis.Matrix.Polar.Symplectic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar factors of an invertible real symplectic matrix
 
-By `TauCeti/Analysis/Matrix/Polar/Symplectic.lean`, both polar factors of a real symplectic matrix
-`A = P U` are symplectic. This file packages that fact for the symplectic subgroup
-`TauCeti.GLSymplectic` of the general linear group: the polar deformation `P ^ (1 - t) U` of
-`Matrix.GeneralLinearGroup.polarDeformation` stays in `TauCeti.GLSymplectic`, and the orthogonal
-polar factor is a continuous map from `TauCeti.GLSymplectic` to its orthogonal elements, which is
-the identity on them, turns direct sums into direct sums, and sends the Levi element
-`diag(A, A⁻ᵀ)` to `diag(U, U)` for the orthogonal polar factor `U` of `A`.
+By {module}`TauCeti.Analysis.Matrix.Polar.Symplectic`, both polar factors of a real symplectic
+matrix $`A = P U` are symplectic. This file packages that fact for the symplectic subgroup
+{name}`TauCeti.GLSymplectic` of the general linear group: the polar deformation $`P^{1 - t} U` of
+{name}`Matrix.GeneralLinearGroup.polarDeformation` stays in {name}`TauCeti.GLSymplectic`, and the
+orthogonal polar factor is a continuous map from {name}`TauCeti.GLSymplectic` to its orthogonal
+elements, which is the identity on them, turns direct sums into direct sums, and sends the Levi
+element $`\operatorname{diag}(A, A^{-T})` to $`\operatorname{diag}(U, U)` for the orthogonal polar
+factor $`U` of $`A`.
 
 ## Main definitions
 
-* `TauCeti.GLSymplectic.polarUnitary`: the orthogonal polar factor of a symplectic matrix.
-* `TauCeti.GLSymplectic.polarHomotopy`: the polar deformation, as a homotopy through symplectic
-  matrices from the identity to the orthogonal polar factor.
+* {forward}`TauCeti.GLSymplectic.polarUnitary`: the orthogonal polar factor of a symplectic matrix.
+* {forward}`TauCeti.GLSymplectic.polarHomotopy`: the polar deformation, as a homotopy through
+  symplectic matrices from the identity to the orthogonal polar factor.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.polarDeformation_mem`: the polar deformation stays symplectic.
-* `TauCeti.GLSymplectic.polarUnitary_inclusion`: an orthogonal symplectic matrix is its own
+* {forward}`TauCeti.GLSymplectic.polarDeformation_mem`: the polar deformation stays symplectic.
+* {forward}`TauCeti.GLSymplectic.polarUnitary_inclusion`: an orthogonal symplectic matrix is its own
   orthogonal polar factor.
-* `TauCeti.GLSymplectic.continuous_polarUnitary`: the orthogonal polar factor is continuous.
-* `TauCeti.GLSymplectic.coe_polarUnitary_sum`: the orthogonal polar factor of a direct sum is the
-  direct sum of the orthogonal polar factors.
-* `TauCeti.GLSymplectic.coe_polarUnitary_leviHom`: the orthogonal polar factor of
-  `diag(A, A⁻ᵀ)` is `diag(U, U)`, for the orthogonal polar factor `U` of `A`.
+* {forward}`TauCeti.GLSymplectic.continuous_polarUnitary`: the orthogonal polar factor is
+  continuous.
+* {forward}`TauCeti.GLSymplectic.coe_polarUnitary_sum`: the orthogonal polar factor of a direct sum
+  is the direct sum of the orthogonal polar factors.
+* {forward}`TauCeti.GLSymplectic.coe_polarUnitary_leviHom`: the orthogonal polar factor of
+  $`\operatorname{diag}(A, A^{-T})` is $`\operatorname{diag}(U, U)`, for the orthogonal polar factor
+  $`U` of $`A`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (Proposition 2.2.11
   for the polar decomposition of symplectic matrices).
 -/
@@ -54,7 +60,7 @@ namespace TauCeti.GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The polar deformation `P ^ (1 - t) U` of a symplectic matrix `A = P U` stays symplectic at
+/-- The polar deformation $`P^{1 - t} U` of a symplectic matrix $`A = P U` stays symplectic at
 every real time. -/
 theorem polarDeformation_mem {A : GL (n ⊕ n) ℝ} (hA : A ∈ GLSymplectic n ℝ) (t : ℝ) :
     polarDeformation A t ∈ GLSymplectic n ℝ := by
@@ -64,14 +70,15 @@ theorem polarDeformation_mem {A : GL (n ⊕ n) ℝ} (hA : A ∈ GLSymplectic n �
     (nonneg_iff_posSemidef.1 (CFC.sqrt_nonneg _)) (SymplecticGroup.sqrt_mul_star_mem hA) _)
     (SymplecticGroup.polarUnitary_mem hA)
 
-/-- The orthogonal polar factor `U` of a symplectic matrix `A = P U`, as an orthogonal symplectic
+/-- The orthogonal polar factor $`U` of a symplectic matrix $`A = P U`, as an orthogonal symplectic
 matrix. -/
 noncomputable def polarUnitary (A : GLSymplectic n ℝ) :
     ↥(GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ)) :=
   ⟨Unitary.toUnits (Units.polarUnitary (A : GL (n ⊕ n) ℝ)),
     toUnits_polarUnitary_mem A.property, by simp [Units.unitary_eq]⟩
 
-/-- The orthogonal polar factor, as a matrix, is the unitary polar factor `Units.polarUnitary`. -/
+/-- The orthogonal polar factor, as a matrix, is the unitary polar factor
+{name}`Units.polarUnitary`. -/
 @[simp]
 theorem coe_polarUnitary (A : GLSymplectic n ℝ) :
     ((polarUnitary A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) =
@@ -105,7 +112,7 @@ theorem continuous_inclusion_polarUnitary :
   continuous_induced_rng.2 ((continuous_subtypeVal.comp continuous_polarUnitary).congr fun _ ↦
     (Subgroup.coe_inclusion _ _).symm)
 
-/-- The **symplectic polar homotopy** `(t, A) ↦ P ^ (1 - t) U` of a symplectic matrix `A = P U`:
+/-- The *symplectic polar homotopy* $`(t, A) \mapsto P^{1 - t} U` of a symplectic matrix $`A = P U`:
 it contracts the positive factor through symplectic matrices, from the identity to the orthogonal
 polar factor. -/
 noncomputable def polarHomotopy :
@@ -154,9 +161,11 @@ theorem coe_polarUnitary_sum {m : Type*} [Fintype m] [DecidableEq m] (A : GLSymp
       Units.sqrt_mul_star_mul_polarUnitary])
   rw [coe_polarUnitary, coe_polarUnitary, coe_polarUnitary, h]
 
-/-- **The polar decomposition on the Levi subgroup.** If `A = P U` is the polar decomposition of
-`A`, then `diag(A, A⁻ᵀ) = diag(P, P⁻ᵀ) diag(U, U)` is that of `diag(A, A⁻ᵀ)`: its orthogonal polar
-factor is `diag(U, U)`. -/
+/-- *The polar decomposition on the Levi subgroup.* If $`A = P U` is the polar decomposition of
+{lean}`A`, then
+$`\operatorname{diag}(A, A^{-T}) = \operatorname{diag}(P, P^{-T}) \operatorname{diag}(U, U)` is that
+of $`\operatorname{diag}(A, A^{-T})`: its orthogonal polar factor is $`\operatorname{diag}(U, U)`.
+-/
 theorem coe_polarUnitary_leviHom (A : GL n ℝ) :
     ((polarUnitary (leviHom A) : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) =
       fromBlocks (Units.polarUnitary A : Matrix n n ℝ) 0 0 (Units.polarUnitary A) := by

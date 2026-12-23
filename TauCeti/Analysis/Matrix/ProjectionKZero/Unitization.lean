@@ -9,19 +9,22 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Basic
 import TauCeti.Analysis.Matrix.ProjectionKZero.Basic
 
+set_option doc.verso true
+
 /-!
 # Scalar ranks and nonunital K₀
 
-For a star algebra over `ℝ` or `ℂ`, `TauCeti.ProjectionKZero.rankAddEquiv` identifies
-the augmentation of a projection class with the rank of its scalar part. When the scalar
-ranks agree, padding the projections into opposite corners and conjugating the first by
-a scalar unitary makes their scalar parts equal. This follows from
-`TauCeti.hasProjectionCancellation_rclike` and
-`TauCeti.UnitizationKZero.of_mk_sub_of_mk_mem_iff_exists_unitary_conj_scalar_parts_eq`.
+For a star algebra over $`\mathbb{R}` or $`\mathbb{C}`, {name}`TauCeti.ProjectionKZero.rankAddEquiv`
+identifies the augmentation of a projection class with the rank of its scalar part. When the scalar
+ranks agree, padding the projections into opposite corners and conjugating the first by a scalar
+unitary makes their scalar parts equal. This follows from
+{name (scope := "TauCeti.Analysis.Matrix.ProjectionCancellation")}`TauCeti.hasProjectionCancellation_rclike`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Unitization.Representatives")}`TauCeti.UnitizationKZero.of_mk_sub_of_mk_mem_iff_exists_unitary_conj_scalar_parts_eq`.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed. (1998), §§5.4–5.5.
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed. (1998), §§5.4–5.5.
 -/
 
 public section
@@ -34,7 +37,7 @@ variable {𝕜 A m n : Type*} [RCLike 𝕜] [NonUnitalSemiring A] [StarRing A] [
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [StarModule 𝕜 A] [Fintype m] [Fintype n]
   {p : Matrix m m (Unitization 𝕜 A)} {q : Matrix n n (Unitization 𝕜 A)}
 
-/-- A difference of projection classes over the unitization lies in `K₀(A)` exactly when
+/-- A difference of projection classes over the unitization lies in $`K_0(A)` exactly when
 the scalar parts have equal rank. -/
 theorem of_mk_sub_of_mk_mem_iff_scalar_rank_eq (hp : IsStarProjection p)
     (hq : IsStarProjection q) :

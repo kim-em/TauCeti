@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Matrix.OperatorMonotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions that are not matrix convex
 
-This file gives explicit `2 × 2` counterexamples to matrix convexity.
+This file gives explicit $`2 \times 2` counterexamples to matrix convexity.
 
 ## Main statements
 
-* `TauCeti.not_isMatrixConvexOn_cube`: the function `x ↦ x ^ 3` is not matrix convex of order two
-  on `[0, ∞)`.
+* {forward}`TauCeti.not_isMatrixConvexOn_cube`: the function $`x \mapsto x^3` is not matrix convex
+  of order two on $`[0, \infty)`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), Section V.1.
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), Section V.1.
 -/
 
 public section
@@ -29,10 +32,11 @@ open scoped MatrixOrder ComplexOrder
 
 namespace TauCeti
 
-/-- The function `x ↦ x ^ 3` is not matrix convex of order two on `[0, ∞)`. The matrices
-`A = !![1, 1; 1, 1]` and `B = !![3, 1; 1, 1]` are positive semidefinite, and at `t = 1 / 2` the
-gap `(A ^ 3 + B ^ 3) / 2 - ((A + B) / 2) ^ 3 = !![6, 1; 1, 0]` has determinant `-1`.
-See Bhatia, *Matrix Analysis*, Example V.1.4. -/
+/-- The function $`x \mapsto x^3` is not matrix convex of order two on $`[0, \infty)`. The matrices
+{forward_lean}`A = !![1, 1; 1, 1]` and {forward_lean}`B = !![3, 1; 1, 1]` are positive semidefinite,
+and at $`t = 1 / 2` the gap
+{forward_lean}`((A ^ 3 + B ^ 3) / 2 - ((A + B) / 2) ^ 3 : Matrix (Fin 2) (Fin 2) ℝ) = !![6, 1; 1, 0]`
+has determinant $`-1`. See Bhatia, _Matrix Analysis_, Example V.1.4. -/
 theorem not_isMatrixConvexOn_cube : ¬ IsMatrixConvexOn 2 (fun x : ℝ ↦ x ^ 3) (Ici 0) := by
   intro hf
   let A : Matrix (Fin 2) (Fin 2) ℂ := vecMulVec 1 1

@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.SingularValues
 import TauCeti.Analysis.Matrix.SingularValues.RowDistance
 import TauCeti.Analysis.Real.SumInvSqrt
 
+set_option doc.verso true
+
 /-!
 # Logarithmic tails of singular-value measures
 
@@ -24,8 +26,8 @@ Girko's hermitization.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), §4.2.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), §4.2.
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.8.3.
 -/
 
@@ -123,9 +125,9 @@ private theorem sum_logTail_le {N r : ℕ} {σ : Fin N → ℝ}
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- Bound the logarithmic integral on `(0, a)` using a positive lower bound `b` for the
-first `r` singular values and a linear lower bound for the rest, counted from the smallest
-singular value. The error from the linear part decays as `a^(1/4)`. -/
+/-- Bound the logarithmic integral on $`(0, a)` using a positive lower bound {lean}`b` for the
+first {lean}`r` singular values and a linear lower bound for the rest, counted from the smallest
+singular value. The error from the linear part decays as $`a^{1/4}`. -/
 theorem lintegral_neg_log_singularValueMeasure_le {m : Type*} [Fintype m] {N : ℕ} [NeZero N]
     (A : Matrix m (Fin N) 𝕜) {r : ℕ} {a b c : ℝ}
     (hb : 0 < b) (hc : 0 < c)
@@ -191,10 +193,11 @@ theorem log_tail_zero_of_singularValues_lower_bounds
   · rw [hcutoff, Nat.cast_succ]
     linarith only [hb]
 
-/-- Suppose the least singular value is at least `(n + 1)^(-B)` and, after removing `k` rows
-for each `r n ≤ k ≤ n / 2`, the remaining rows are at distance at least `c √((k + 1) / (n + 1))`
-from the spans of the other remaining rows. If `r n log(n + 1) / (n + 1)` tends to zero,
-the logarithmic tails of the singular-value measures vanish at zero. -/
+/-- Suppose the least singular value is at least $`(n + 1)^{-B}` and, after removing $`k` rows for
+each $`r n \le k \le n / 2`, the remaining rows are at distance at least
+$`c \sqrt{(k + 1) / (n + 1)}` from the spans of the other remaining rows. If
+$`r(n) \log(n + 1) / (n + 1)` tends to zero, the logarithmic tails of the singular-value measures
+vanish at zero. -/
 theorem log_tail_zero_of_row_distances
     (A : ∀ n : ℕ, Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜) {r : ℕ → ℕ} {B c : ℝ} (hc : 0 < c)
     (hcut : Tendsto (fun n ↦ (r n : ℝ) / (n + 1) * Real.log (n + 1)) atTop (𝓝 0))

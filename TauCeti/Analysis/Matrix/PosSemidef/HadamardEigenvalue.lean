@@ -7,29 +7,36 @@ module
 
 public import TauCeti.Analysis.Matrix.Eigenvalues.Order
 import Mathlib.LinearAlgebra.Matrix.Hadamard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's lower eigenvalue bound for Hadamard products
 
-For positive-semidefinite matrices `A` and `B` over an `RCLike` field, every eigenvalue of the
-Hadamard (entrywise) product `A ⊙ B` is at least `λ_min(A) · minᵢ bᵢᵢ`. The proof is in the
-Loewner order: if `a • 1 ≤ A` then `A - a • 1` is positive semidefinite, so by Schur's product
-theorem `(A - a • 1) ⊙ B = A ⊙ B - a • diagonal (bᵢᵢ)` is too, and `a • diagonal (bᵢᵢ)` dominates
-`(a * d) • 1` when `0 ≤ a` and `d ≤ bᵢᵢ` for every `i`.
+For positive-semidefinite matrices $`A` and $`B` over an {name}`RCLike` field, every eigenvalue of
+the Hadamard (entrywise) product $`A \odot B` is at least $`\lambda_{\min}(A) \cdot \min_i b_{ii}`.
+The proof is in the Loewner order: if $`a \cdot 1 \le A` then $`A - a \cdot 1` is positive
+semidefinite, so by Schur's product theorem
+$`(A - a \cdot 1) \odot B = A \odot B - a \cdot \operatorname{diagonal}(b_{ii})` is too, and
+$`a \cdot \operatorname{diagonal}(b_{ii})` dominates $`(a \cdot d) \cdot 1` when $`0 \le a` and
+$`d \le b_{ii}` for every $`i`.
 
 ## Main results
 
-* `Matrix.PosSemidef.hadamard_sub_mul_smul_one`: if `a • 1 ≤ A` with `0 ≤ a`, `B` is positive
-  semidefinite and `d ≤ re bᵢᵢ` for every `i`, then `(a * d) • 1 ≤ A ⊙ B`.
-* `Matrix.PosSemidef.iInf_mul_iInf_le_eigenvalues₀_hadamard`: **Schur's lower eigenvalue
-  bound**, `λ_min(A) · minᵢ re bᵢᵢ ≤ λₖ(A ⊙ B)` for every `k`.
+* {forward}`Matrix.PosSemidef.hadamard_sub_mul_smul_one`: if $`a \cdot 1 \le A` with $`0 \le a`,
+  $`B` is positive semidefinite and $`d \le re b_{ii}` for every $`i`, then
+  $`(a \cdot d) \cdot 1 \le A \odot B`.
+* {forward}`Matrix.PosSemidef.iInf_mul_iInf_le_eigenvalues₀_hadamard`: *Schur's lower eigenvalue
+  bound*, $`\lambda_{\min}(A) \cdot \min_i \operatorname{re} b_{ii} \le \lambda_k(A \odot B)` for
+  every $`k`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press, 1991,
+* R. A. Horn and C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press, 1991,
   Theorem 5.3.4, p. 316.
 * I. Schur, Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen
-  Veränderlichen, *J. Reine Angew. Math.* 140 (1911), 1–28.
+  Veränderlichen, _J. Reine Angew. Math._ 140 (1911), 1–28.
 -/
 
 public section
@@ -41,9 +48,10 @@ namespace Matrix
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι 𝕜}
 
 omit [Fintype ι] in
-/-- **Loewner form of Schur's bound.** If `A - a • 1` is positive semidefinite (`a • 1 ≤ A`) with
-`0 ≤ a`, `B` is positive semidefinite and `d ≤ re (B i i)` for every `i`, then
-`A ⊙ B - (a * d) • 1` is positive semidefinite (`(a * d) • 1 ≤ A ⊙ B`). -/
+/-- *Loewner form of Schur's bound.* If $`A - a \cdot 1` is positive semidefinite
+($`a \cdot 1 \le A`) with $`0 \le a`, {lean}`B` is positive semidefinite and
+$`d \le \operatorname{re}(B(i, i))` for every $`i`, then $`A \odot B - (a \cdot d) \cdot 1` is
+positive semidefinite ($`(a \cdot d) \cdot 1 \le A \odot B`). -/
 theorem PosSemidef.hadamard_sub_mul_smul_one {a d : ℝ}
     (hA : (A - a • (1 : Matrix ι ι 𝕜)).PosSemidef) (ha : 0 ≤ a) (hB : B.PosSemidef)
     (hd : ∀ i, d ≤ RCLike.re (B i i)) :
@@ -65,9 +73,9 @@ theorem PosSemidef.hadamard_sub_mul_smul_one {a d : ℝ}
   have h := h₁.add (h₂.smul ha)
   rwa [smul_sub, smul_smul, ← add_sub_assoc, e] at h
 
-/-- **Schur's lower eigenvalue bound.** For positive-semidefinite `A` and `B`, every sorted
-eigenvalue of the Hadamard product `A ⊙ B` is at least the least eigenvalue of `A` times the least
-diagonal entry of `B`. -/
+/-- *Schur's lower eigenvalue bound.* For positive-semidefinite {lean}`A` and {lean}`B`, every
+sorted eigenvalue of the Hadamard product $`A \odot B` is at least the least eigenvalue of {lean}`A`
+times the least diagonal entry of {lean}`B`. -/
 theorem PosSemidef.iInf_mul_iInf_le_eigenvalues₀_hadamard (hA : A.PosSemidef) (hB : B.PosSemidef)
     (k : Fin (Fintype.card ι)) :
     (⨅ j, hA.isHermitian.eigenvalues₀ j) * (⨅ i, RCLike.re (B i i)) ≤

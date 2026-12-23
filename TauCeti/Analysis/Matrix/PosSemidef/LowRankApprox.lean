@@ -9,43 +9,48 @@ public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Analysis.Matrix.PosDef
 import TauCeti.Analysis.Matrix.HoffmanWielandt
 import TauCeti.Data.Fin.PrefixCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Best positive semidefinite approximation of bounded rank
 
-Let `B` be a Hermitian matrix over `ℝ` or `ℂ` with eigenvalues `λ₀ ≥ λ₁ ≥ ⋯ ≥ λ_{n-1}`, listed
-with multiplicity. Among the positive semidefinite matrices `C` of rank at most `k`, the least
-squared Frobenius distance `‖B - C‖_F² = ∑ᵢⱼ |Bᵢⱼ - Cᵢⱼ|²` is
+Let $`B` be a Hermitian matrix over $`\mathbb{R}` or $`\mathbb{C}` with eigenvalues
+$`\lambda_0 \ge \lambda_1 \ge \cdots \ge \lambda_{n-1}`, listed with multiplicity. Among the
+positive semidefinite matrices $`C` of rank at most $`k`, the least squared Frobenius distance
+$`\|B - C\|_F^2 = \sum_{i,j} |B_{ij} - C_{ij}|^2` is
 
-`∑_{j < k} min(λⱼ, 0)² + ∑_{j ≥ k} λⱼ²`,
+$`\sum_{j < k} \min(\lambda_j, 0)^2 + \sum_{j \ge k} \lambda_j^2`,
 
-attained by keeping the positive parts of the `k` largest eigenvalues in the spectral
-decomposition of `B` and replacing the others by `0`.
+attained by keeping the positive parts of the $`k` largest eigenvalues in the spectral
+decomposition of $`B` and replacing the others by $`0`.
 
-For a real symmetric dissimilarity matrix, let `B` be the result of double centering the
-entrywise squared dissimilarities and multiplying by `-1/2`. Classical (Torgerson) scaling
-then minimizes `‖B - B̂‖_F²` over Gram matrices `B̂` of configurations in `ℝ^k`.
+For a real symmetric dissimilarity matrix, let $`B` be the result of double centering the entrywise
+squared dissimilarities and multiplying by $`-1/2`. Classical (Torgerson) scaling then minimizes
+$`\|B - \hat{B}\|_F^2` over Gram matrices $`\hat{B}` of configurations in $`\mathbb{R}^k`.
 
 The lower bound is the Hoffman–Wielandt inequality
-`Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`: the sorted eigenvalues
-`γⱼ` of `C` are nonnegative and vanish from index `k` on, and `min(λ, 0)² ≤ (λ - γ)²` for `γ ≥ 0`.
-The bound holds for every `k`; for `k ≥ n` it is the squared distance from `B` to the cone of
-positive semidefinite matrices.
+{name}`Matrix.IsHermitian.sum_sq_eigenvalues₀_sub_le_frobenius_norm_sub_sq`: the sorted eigenvalues
+$`\gamma_j` of $`C` are nonnegative and vanish from index $`k` on, and
+$`\min(\lambda, 0)^2 \le (\lambda - \gamma)^2` for $`\gamma \ge 0`. The bound holds for every $`k`;
+for $`k \ge n` it is the squared distance from $`B` to the cone of positive semidefinite matrices.
 
 ## Main results
 
-* `Matrix.IsHermitian.posSemidefTruncation`: the spectral truncation, which keeps the positive
-  parts of the `k` largest eigenvalues of `B` and replaces the others by `0`.
-* `Matrix.IsHermitian.posSemidef_posSemidefTruncation`,
-  `Matrix.IsHermitian.rank_posSemidefTruncation_le` and
-  `Matrix.IsHermitian.frobenius_norm_sub_posSemidefTruncation_sq`: the spectral truncation is
-  positive semidefinite, has rank at most `k` and attains the stated error.
-* `Matrix.IsHermitian.isLeast_posSemidef_rank_le`: the least value of `∑ᵢⱼ ‖Bᵢⱼ - Cᵢⱼ‖²` over the
-  positive semidefinite `C` of rank at most `k` is `∑_{j < k} min(λⱼ, 0)² + ∑_{j ≥ k} λⱼ²`.
+* {forward}`Matrix.IsHermitian.posSemidefTruncation`: the spectral truncation, which keeps the
+  positive parts of the $`k` largest eigenvalues of $`B` and replaces the others by $`0`.
+* {forward}`Matrix.IsHermitian.posSemidef_posSemidefTruncation`,
+  {forward}`Matrix.IsHermitian.rank_posSemidefTruncation_le` and
+  {forward}`Matrix.IsHermitian.frobenius_norm_sub_posSemidefTruncation_sq`: the spectral truncation
+  is positive semidefinite, has rank at most $`k` and attains the stated error.
+* {forward}`Matrix.IsHermitian.isLeast_posSemidef_rank_le`: the least value of
+  $`\sum_{i,j} \|B_{ij} - C_{ij}\|^2` over the positive semidefinite $`C` of rank at most $`k` is
+  $`\sum_{j < k} \min(\lambda_j, 0)^2 + \sum_{j \ge k} \lambda_j^2`.
 
 ## References
 
-* K. V. Mardia, J. T. Kent and J. M. Bibby, *Multivariate Analysis*, Academic Press, 1979,
+* K. V. Mardia, J. T. Kent and J. M. Bibby, _Multivariate Analysis_, Academic Press, 1979,
   Theorem 14.4.2, p. 408.
 -/
 
@@ -57,8 +62,9 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- The lower bound: a positive semidefinite `C` of rank at most `k` is at squared Frobenius
-distance at least `∑_{j < k} min(λⱼ, 0)² + ∑_{j ≥ k} λⱼ²` from `B`. -/
+/-- The lower bound: a positive semidefinite {lean}`C` of rank at most {lean}`k` is at squared
+Frobenius distance at least $`\sum_{j < k} \min(\lambda_j, 0)^2 + \sum_{j \ge k} \lambda_j^2` from
+{lean}`B`. -/
 private theorem sum_ite_le_frobenius_norm_sub_sq {B C : Matrix n n 𝕜} (hB : B.IsHermitian)
     (hC : C.PosSemidef) {k : ℕ} (hrank : C.rank ≤ k) :
     (∑ j : Fin (Fintype.card n),
@@ -76,11 +82,11 @@ private theorem sum_ite_le_frobenius_norm_sub_sq {B C : Matrix n n 𝕜} (hB : B
       exact sq_nonneg _
   · rw [hC.eigenvalues₀_eq_zero_of_rank_le hrank j (not_lt.1 hj), sub_zero]
 
-/-- The spectral truncation of a Hermitian matrix `B`: keep the positive parts of the first `k`
-sorted eigenvalues of `B` in its chosen eigenbasis and set the remaining eigenvalues to zero. The
-position of an eigenvalue in the sorted list is read off through the equivalence between
-`Fin (Fintype.card n)` and `n` that relates `Matrix.IsHermitian.eigenvalues₀` to
-`Matrix.IsHermitian.eigenvalues`. -/
+/-- The spectral truncation of a Hermitian matrix {lean}`B`: keep the positive parts of the first
+{lean}`k` sorted eigenvalues of {lean}`B` in its chosen eigenbasis and set the remaining eigenvalues
+to zero. The position of an eigenvalue in the sorted list is read off through the equivalence
+between {lean}`Fin (Fintype.card n)` and {lean}`n` that relates
+{name}`Matrix.IsHermitian.eigenvalues₀` to {name}`Matrix.IsHermitian.eigenvalues`. -/
 noncomputable def IsHermitian.posSemidefTruncation {B : Matrix n n 𝕜}
     (hB : B.IsHermitian) (k : ℕ) : Matrix n n 𝕜 :=
   Unitary.conjStarAlgAut 𝕜 _ hB.eigenvectorUnitary (diagonal fun i ↦
@@ -88,7 +94,7 @@ noncomputable def IsHermitian.posSemidefTruncation {B : Matrix n n 𝕜}
       max (hB.eigenvalues i) 0 else 0 : ℝ) : 𝕜))
 
 /-- The defining formula of the spectral truncation, with the conjugation by the eigenvector
-unitary `U` of `B` written as a matrix product `U D Uᴴ`. -/
+unitary $`U` of {lean}`B` written as a matrix product $`U D U^H`. -/
 theorem IsHermitian.posSemidefTruncation_def {B : Matrix n n 𝕜} (hB : B.IsHermitian) (k : ℕ) :
     hB.posSemidefTruncation k =
       (hB.eigenvectorUnitary : Matrix n n 𝕜) *
@@ -106,7 +112,7 @@ theorem IsHermitian.posSemidef_posSemidefTruncation {B : Matrix n n 𝕜} (hB : 
   split_ifs
   exacts [le_max_right _ _, le_rfl]
 
-/-- The spectral truncation at `k` has rank at most `k`. -/
+/-- The spectral truncation at {lean}`k` has rank at most {lean}`k`. -/
 theorem IsHermitian.rank_posSemidefTruncation_le {B : Matrix n n 𝕜} (hB : B.IsHermitian)
     (k : ℕ) : (hB.posSemidefTruncation k).rank ≤ k := by
   classical
@@ -117,9 +123,10 @@ theorem IsHermitian.rank_posSemidefTruncation_le {B : Matrix n n 𝕜} (hB : B.I
   refine Fin.card_subtype_le_of_forall_val_lt fun i hi ↦ lt_of_not_ge fun h ↦ hi ?_
   simp [h.not_gt]
 
-/-- The squared Frobenius distance from `B` to its spectral truncation at `k` is
-`∑_{j < k} min(λⱼ, 0)² + ∑_{j ≥ k} λⱼ²`, the least value over the positive semidefinite matrices
-of rank at most `k` (`Matrix.IsHermitian.isLeast_posSemidef_rank_le`). -/
+/-- The squared Frobenius distance from {lean}`B` to its spectral truncation at {lean}`k` is
+$`\sum_{j < k} \min(\lambda_j, 0)^2 + \sum_{j \ge k} \lambda_j^2`, the least value over the positive
+semidefinite matrices of rank at most {lean}`k`
+({forward}`Matrix.IsHermitian.isLeast_posSemidef_rank_le`). -/
 theorem IsHermitian.frobenius_norm_sub_posSemidefTruncation_sq {B : Matrix n n 𝕜}
     (hB : B.IsHermitian) (k : ℕ) :
     ‖B - hB.posSemidefTruncation k‖ ^ 2 =
@@ -150,10 +157,11 @@ theorem IsHermitian.frobenius_norm_sub_posSemidefTruncation_sq {B : Matrix n n �
   · rw [← min_sub_sub_left, sub_self, sub_zero, min_comm]
   · rw [sub_zero]
 
-/-- **Best positive semidefinite approximation of rank at most `k`** in the Frobenius norm: for a
-Hermitian `B` with eigenvalues `λ₀ ≥ λ₁ ≥ ⋯` (`Matrix.IsHermitian.eigenvalues₀`), the least value
-of `∑ᵢⱼ ‖Bᵢⱼ - Cᵢⱼ‖²` over the positive semidefinite `C` of rank at most `k` is
-`∑_{j < k} min(λⱼ, 0)² + ∑_{j ≥ k} λⱼ²`. -/
+/-- *Best positive semidefinite approximation of rank at most {lean}`k`* in the Frobenius norm: for
+a Hermitian {lean}`B` with eigenvalues $`\lambda_0 \ge \lambda_1 \ge \cdots`
+({name}`Matrix.IsHermitian.eigenvalues₀`), the least value of $`\sum_{i,j} \|B_{ij} - C_{ij}\|^2`
+over the positive semidefinite $`C` of rank at most {lean}`k` is
+$`\sum_{j < k} \min(\lambda_j, 0)^2 + \sum_{j \ge k} \lambda_j^2`. -/
 theorem IsHermitian.isLeast_posSemidef_rank_le {B : Matrix n n 𝕜} (hB : B.IsHermitian) (k : ℕ) :
     IsLeast {t | ∃ C : Matrix n n 𝕜, C.PosSemidef ∧ C.rank ≤ k ∧
         t = ∑ i, ∑ j, ‖B i j - C i j‖ ^ 2}

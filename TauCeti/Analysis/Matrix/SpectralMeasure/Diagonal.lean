@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.ResolventStability
 public import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 
+set_option doc.verso true
+
 /-!
 # Negligible diagonal perturbations of empirical spectral measures
 
@@ -18,14 +20,15 @@ A diagonal perturbation preserves weak spectral limits if, for each positive thr
 proportion of its entries exceeding that threshold in absolute value tends to zero. Neither
 its operator norm nor its normalized Frobenius norm needs to tend to zero.
 
-The quantitative estimate splits the diagonal into a part of operator norm at most `ε` and a
-part whose rank is at most the number of entries larger than `ε` in absolute value. Applying
-the operator-norm and rank bounds to their resolvent transforms yields weak-limit stability. This
-permits removing heavy-tailed diagonals in global spectral laws without a moment hypothesis.
+The quantitative estimate splits the diagonal into a part of operator norm at most $`\varepsilon`
+and a part whose rank is at most the number of entries larger than $`\varepsilon` in absolute value.
+Applying the operator-norm and rank bounds to their resolvent transforms yields weak-limit
+stability. This permits removing heavy-tailed diagonals in global spectral laws without a moment
+hypothesis.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), proof of Theorem 2.1 (removal of the diagonal).
 -/
 
@@ -88,9 +91,9 @@ private theorem norm_resolventTransform_spectralMeasure_add_diagonal_sub_le_comp
       gcongr
     _ = _ := by ring
 
-/-- For `0 ≤ ε` and nonreal `z`, adding a real diagonal `d` changes the empirical spectral
-transform at `z` by at most `ε / |z.im| ^ 2` plus the number of entries exceeding `ε` in
-absolute value divided by `Fintype.card n * |z.im|`. -/
+/-- For $`0 \le \varepsilon` and nonreal {lean}`z`, adding a real diagonal {lean}`d` changes the
+empirical spectral transform at {lean}`z` by at most {lean}`ε / |z.im| ^ 2` plus the number of
+entries exceeding {lean}`ε` in absolute value divided by {lean}`Fintype.card n * |z.im|`. -/
 theorem norm_resolventTransform_spectralMeasure_add_diagonal_sub_le
     (A : Matrix n n 𝕜) (hA : A.IsHermitian) (d : n → ℝ)
     {ε : ℝ} (hε : 0 ≤ ε) {z : ℂ} (hz : z.im ≠ 0) :

@@ -8,35 +8,39 @@ module
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Analysis.Matrix.Polar
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary polar factor is the nearest unitary matrix
 
-For the Frobenius norm, a unitary matrix `U` with `Uᴴ M` positive semidefinite is a unitary matrix
-nearest to `M`, and if `Uᴴ M` is positive definite it is the only one. The reason is the identity
-(`Matrix.frobenius_norm_sub_sq_eq_add`)
+For the Frobenius norm, a unitary matrix $`U` with $`U^{\mathsf{H}} M` positive semidefinite is a
+unitary matrix nearest to $`M`, and if $`U^{\mathsf{H}} M` is positive definite it is the only one.
+The reason is the identity ({forward}`Matrix.frobenius_norm_sub_sq_eq_add`)
 
-  `‖M - V‖² = ‖M - U‖² + ‖√(Uᴴ M) (Uᴴ V - 1)‖²`
+  $`\|M - V\|^2 = \|M - U\|^2 + \|\sqrt{U^{\mathsf{H}} M}\,(U^{\mathsf{H}} V - 1)\|^2`
 
-for every unitary `V`. For an invertible matrix `A = P U` with `P = √(A Aᴴ)` (Tau Ceti's
-`Units.polarUnitary`), `Uᴴ A = Uᴴ P U` is positive definite, so the unitary polar factor is the
-unique unitary matrix nearest to `A`
-(`Matrix.GeneralLinearGroup.eq_polarUnitary_of_frobenius_norm_sub_le`).
+for every unitary $`V`. For an invertible matrix $`A = P U` with $`P = \sqrt{A A^{\mathsf{H}}}` (Tau
+Ceti's {name}`Units.polarUnitary`), $`U^{\mathsf{H}} A = U^{\mathsf{H}} P U` is positive definite,
+so the unitary polar factor is the unique unitary matrix nearest to $`A`
+({forward}`Matrix.GeneralLinearGroup.eq_polarUnitary_of_frobenius_norm_sub_le`).
 
 ## Main results
 
-* `Matrix.frobenius_norm_sub_sq_eq_add`: the identity above.
-* `Matrix.frobenius_norm_sub_le_of_posSemidef`, `Matrix.eq_of_frobenius_norm_sub_le_of_posDef`:
-  `U` is nearest to `M`, uniquely when `Uᴴ M` is positive definite.
-* `Matrix.GeneralLinearGroup.frobenius_norm_sub_polarUnitary_le`,
-  `Matrix.GeneralLinearGroup.eq_polarUnitary_of_frobenius_norm_sub_le`: the unitary polar factor of
-  an invertible matrix is its unique nearest unitary matrix.
+* {forward}`Matrix.frobenius_norm_sub_sq_eq_add`: the identity above.
+* {forward}`Matrix.frobenius_norm_sub_le_of_posSemidef`,
+  {forward}`Matrix.eq_of_frobenius_norm_sub_le_of_posDef`: $`U` is nearest to $`M`, uniquely when
+  $`U^{\mathsf{H}} M` is positive definite.
+* {forward}`Matrix.GeneralLinearGroup.frobenius_norm_sub_polarUnitary_le`,
+  {forward}`Matrix.GeneralLinearGroup.eq_polarUnitary_of_frobenius_norm_sub_le`: the unitary polar
+  factor of an invertible matrix is its unique nearest unitary matrix.
 
 ## References
 
-* K. Fan and A. J. Hoffman, *Some metric inequalities in the space of matrices*, Proc. Amer.
+* K. Fan and A. J. Hoffman, _Some metric inequalities in the space of matrices_, Proc. Amer.
   Math. Soc. 6 (1955), 111–116.
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, §8.1, Theorem 8.4.
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, §8.1, Theorem 8.4.
 -/
 
 public section
@@ -47,8 +51,10 @@ namespace Matrix
 
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- **The distance to a unitary matrix.** If `U` and `V` are unitary and `Uᴴ M` is positive
-semidefinite, then `‖M - V‖² = ‖M - U‖² + ‖√(Uᴴ M) (Uᴴ V - 1)‖²` for the Frobenius norm. -/
+/-- *The distance to a unitary matrix.* If {lean}`U` and {lean}`V` are unitary and
+$`U^{\mathsf{H}} M` is positive semidefinite, then
+$`\|M - V\|^2 = \|M - U\|^2 + \|\sqrt{U^{\mathsf{H}} M}\,(U^{\mathsf{H}} V - 1)\|^2` for the
+Frobenius norm. -/
 theorem frobenius_norm_sub_sq_eq_add {M U V : Matrix n n 𝕜} (hU : U ∈ unitaryGroup n 𝕜)
     (hV : V ∈ unitaryGroup n 𝕜) (hP : (Uᴴ * M).PosSemidef) :
     ‖M - V‖ ^ 2 = ‖M - U‖ ^ 2 + ‖CFC.sqrt (Uᴴ * M) * (Uᴴ * V - 1)‖ ^ 2 := by
@@ -86,8 +92,8 @@ theorem frobenius_norm_sub_sq_eq_add {M U V : Matrix n n 𝕜} (hU : U ∈ unita
   have h₂ : (Wᴴ * W - 1).trace = 0 := by rw [hWW, sub_self, trace_zero]
   rw [key, trace_add, trace_add, h₁, h₂, add_zero, add_zero]
 
-/-- If `U` is unitary and `Uᴴ M` is positive semidefinite, then `U` is a unitary matrix nearest
-to `M` for the Frobenius norm. -/
+/-- If {lean}`U` is unitary and $`U^{\mathsf{H}} M` is positive semidefinite, then {lean}`U` is a
+unitary matrix nearest to {lean}`M` for the Frobenius norm. -/
 theorem frobenius_norm_sub_le_of_posSemidef {M U V : Matrix n n 𝕜} (hU : U ∈ unitaryGroup n 𝕜)
     (hV : V ∈ unitaryGroup n 𝕜) (hP : (Uᴴ * M).PosSemidef) : ‖M - U‖ ≤ ‖M - V‖ := by
   have h := frobenius_norm_sub_sq_eq_add hU hV hP
@@ -95,8 +101,8 @@ theorem frobenius_norm_sub_le_of_posSemidef {M U V : Matrix n n 𝕜} (hU : U �
   rw [h]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
-/-- If `U` is unitary and `Uᴴ M` is positive definite, then `U` is the only unitary matrix nearest
-to `M` for the Frobenius norm. -/
+/-- If {lean}`U` is unitary and $`U^{\mathsf{H}} M` is positive definite, then {lean}`U` is the only
+unitary matrix nearest to {lean}`M` for the Frobenius norm. -/
 theorem eq_of_frobenius_norm_sub_le_of_posDef {M U V : Matrix n n 𝕜} (hU : U ∈ unitaryGroup n 𝕜)
     (hV : V ∈ unitaryGroup n 𝕜) (hP : (Uᴴ * M).PosDef) (h : ‖M - V‖ ≤ ‖M - U‖) : V = U := by
   have hsq := frobenius_norm_sub_sq_eq_add hU hV hP.posSemidef
@@ -115,7 +121,8 @@ theorem eq_of_frobenius_norm_sub_le_of_posDef {M U V : Matrix n n 𝕜} (hU : U 
 
 namespace GeneralLinearGroup
 
-/-- For the polar decomposition `A = P U`, `Uᴴ A = √(Aᴴ A)` is positive definite. -/
+/-- For the polar decomposition $`A = P U`, $`U^{\mathsf{H}} A = \sqrt{A^{\mathsf{H}} A}` is
+positive definite. -/
 theorem posDef_conjTranspose_polarUnitary_mul (A : GL n 𝕜) :
     (((Units.polarUnitary A : unitaryGroup n 𝕜) : Matrix n n 𝕜)ᴴ * (A : Matrix n n 𝕜)).PosDef := by
   rw [← Units.polarUnitary_mul_sqrt_star_mul A, ← star_eq_conjTranspose, ← mul_assoc,

@@ -10,36 +10,45 @@ import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Charpoly.FinTwo
 import TauCeti.LinearAlgebra.Matrix.Determinant.Reindex
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Conley–Zehnder indices of hyperbolic paths and rotation loops of `2 × 2` matrices
+# Conley–Zehnder indices of hyperbolic paths and rotation loops of $`2 \times 2` matrices
 
 This file computes the Conley–Zehnder index of two model paths in
-`TauCeti.GLSymplectic (Fin 1) ℝ`, the symplectic `2 × 2` matrices indexed by `Fin 1 ⊕ Fin 1`.
+{lean}`TauCeti.GLSymplectic (Fin 1) ℝ`, the symplectic $`2 \times 2` matrices indexed by
+{lean}`Fin 1 ⊕ Fin 1`.
 
-* **The positive hyperbolic path.** `TauCeti.GLSymplectic.hyperbolic x` is the symplectic matrix
-  `[[cosh x, sinh x], [sinh x, cosh x]]`, and `TauCeti.GLSymplectic.hyperbolicPath x` is the path
-  `t ↦ hyperbolic (x t)` from the identity. No matrix on it has the eigenvalue `-1`, and the
-  symmetric matrix `Ψᵀ J - J Ψ` of `Ψ = hyperbolic y` is `diag (2 sinh y, -2 sinh y)`, of
-  signature zero. By the signature formula
-  (`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`) the path has
-  index `0` (`TauCeti.GLSymplectic.conleyZehnderIndex_hyperbolicPath`).
-* **Rotation loops.** For even `k`, the realified rotation path `t ↦ e^(i k π t)` is a loop at the
-  identity of `k / 2` turns, `TauCeti.GLSymplectic.rotationLoop`. By the computation on rotations
-  `TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath` it has index `-k`
-  (`TauCeti.GLSymplectic.conleyZehnderIndex_rotationLoop`).
+* *The positive hyperbolic path.* {forward_lean}`TauCeti.GLSymplectic.hyperbolic x` is the
+  symplectic matrix
+  $`[[\operatorname{cosh}(x), \operatorname{sinh}(x)], [\operatorname{sinh}(x), \operatorname{cosh}(x)]]`,
+  and {forward_lean}`TauCeti.GLSymplectic.hyperbolicPath x` is the path
+  $`t \mapsto \operatorname{hyperbolic}(x t)` from the identity. No matrix on it has the eigenvalue
+  $`-1`, and the symmetric matrix $`\Psi^T J - J \Psi` of
+  {forward_lean (ns := TauCeti.GLSymplectic)}`Ψ = hyperbolic y` is
+  $`\operatorname{diag}(2 \sinh y, -2 \sinh y)`, of signature zero. By the signature formula
+  ({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_signature_sub_of_isUnit_det_add_one`) the path
+  has index $`0` ({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_hyperbolicPath`).
+* *Rotation loops.* For even $`k`, the realified rotation path $`t \mapsto e^{i k \pi t}` is a loop
+  at the identity of $`k / 2` turns, {forward}`TauCeti.GLSymplectic.rotationLoop`. By the
+  computation on rotations
+  {name}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath` it has index $`-k`
+  ({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_rotationLoop`).
 
-Reindexed from `Fin 1 ⊕ Fin 1` to `Fin 2` by `finSumFinEquiv`, the matrices on these paths are
-the hyperbolic matrices (`TauCeti.GLSymplectic.reindex_coe_hyperbolic`) and the rotation matrices
-(`TauCeti.GLSymplectic.reindex_coe_map_ofUnitary_diagonalExpPath_apply`), and `det (1 - Ψ)` is
-`2 - 2 cosh x` and `2 - 2 cos (b t)` respectively
-(`TauCeti.GLSymplectic.det_one_sub_coe_hyperbolic`,
-`TauCeti.GLSymplectic.det_one_sub_coe_map_ofUnitary_diagonalExpPath_apply`).
+Reindexed from {lean}`Fin 1 ⊕ Fin 1` to {lean}`Fin 2` by {name}`finSumFinEquiv`, the matrices on
+these paths are the hyperbolic matrices ({forward}`TauCeti.GLSymplectic.reindex_coe_hyperbolic`) and
+the rotation matrices
+({forward}`TauCeti.GLSymplectic.reindex_coe_map_ofUnitary_diagonalExpPath_apply`), and
+$`\det (1 - \Psi)` is $`2 - 2 \cosh x` and $`2 - 2 \cos(b t)` respectively
+({forward}`TauCeti.GLSymplectic.det_one_sub_coe_hyperbolic`,
+{forward}`TauCeti.GLSymplectic.det_one_sub_coe_map_ofUnitary_diagonalExpPath_apply`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Section 2.4.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Section 2.4.
 -/
 
 public section
@@ -54,7 +63,7 @@ namespace GLSymplectic
 
 /-! ### The positive hyperbolic path -/
 
-/-- The matrix `[[cosh x, sinh x], [sinh x, cosh x]]`, indexed by `Fin 1 ⊕ Fin 1`. -/
+/-- The matrix {lean}`[[cosh x, sinh x], [sinh x, cosh x]]`, indexed by {lean}`Fin 1 ⊕ Fin 1`. -/
 private def hypMatrix (x : ℝ) : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ :=
   fromBlocks !![Real.cosh x] !![Real.sinh x] !![Real.sinh x] !![Real.cosh x]
 
@@ -76,7 +85,7 @@ private theorem hypMatrix_zero : hypMatrix 0 = 1 := by
   rw [map_one, coe_reindexAlgEquiv, reindex_hypMatrix, Real.cosh_zero, Real.sinh_zero,
     one_fin_two]
 
-/-- `hypMatrix x` as an invertible matrix, with inverse `hypMatrix (-x)`. -/
+/-- {lean}`hypMatrix x` as an invertible matrix, with inverse {lean}`hypMatrix (-x)`. -/
 private def hypUnit (x : ℝ) : GL (Fin 1 ⊕ Fin 1) ℝ where
   val := hypMatrix x
   inv := hypMatrix (-x)
@@ -93,7 +102,7 @@ private theorem hypUnit_mem (x : ℝ) : hypUnit x ∈ GLSymplectic (Fin 1) ℝ :
     ← det_reindex_self finSumFinEquiv, coe_hypUnit, reindex_hypMatrix, det_fin_two_of, ← sq, ← sq,
     Real.cosh_sq_sub_sinh_sq]
 
-/-- The positive hyperbolic symplectic matrix `[[cosh x, sinh x], [sinh x, cosh x]]`. -/
+/-- The positive hyperbolic symplectic matrix {lean}`[[cosh x, sinh x], [sinh x, cosh x]]`. -/
 def hyperbolic (x : ℝ) : GLSymplectic (Fin 1) ℝ :=
   ⟨hypUnit x, hypUnit_mem x⟩
 
@@ -102,8 +111,8 @@ private theorem coe_hyperbolic (x : ℝ) :
       hypMatrix x :=
   rfl
 
-/-- Read on `Fin 2`, `TauCeti.GLSymplectic.hyperbolic x` is
-`[[cosh x, sinh x], [sinh x, cosh x]]`. -/
+/-- Read on {lean}`Fin 2`, {lean}`TauCeti.GLSymplectic.hyperbolic x` is
+{lean}`[[cosh x, sinh x], [sinh x, cosh x]]`. -/
 theorem reindex_coe_hyperbolic (x : ℝ) :
     reindex finSumFinEquiv finSumFinEquiv
         ((hyperbolic x : GL (Fin 1 ⊕ Fin 1) ℝ) : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ) =
@@ -126,7 +135,7 @@ theorem continuous_hyperbolic : Continuous hyperbolic := by
         cons_val_fin_one] <;> fun_prop
   exact Continuous.subtype_mk ((Units.continuous_iff (f := hypUnit)).2 ⟨h, h.comp continuous_neg⟩) _
 
-/-- `det (1 - hyperbolic x) = 2 - 2 cosh x`, negative for `x ≠ 0`. -/
+/-- {lean}`(1 - ((hyperbolic x : GL (Fin 1 ⊕ Fin 1) ℝ) : Matrix _ _ ℝ)).det = 2 - 2 * Real.cosh x`, negative for $`x \ne 0`. -/
 theorem det_one_sub_coe_hyperbolic (x : ℝ) :
     (1 - ((hyperbolic x : GL (Fin 1 ⊕ Fin 1) ℝ) :
       Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)).det = 2 - 2 * Real.cosh x := by
@@ -134,7 +143,8 @@ theorem det_one_sub_coe_hyperbolic (x : ℝ) :
     trace_fin_two_of, det_fin_two_of]
   linear_combination Real.cosh_sq_sub_sinh_sq x
 
-/-- The path `t ↦ hyperbolic (x t)`, `t ∈ [0, 1]`, of positive hyperbolic symplectic matrices. -/
+/-- The path $`t \mapsto \operatorname{hyperbolic}(x t)`, $`t \in [0, 1]`, of positive hyperbolic
+symplectic matrices. -/
 def hyperbolicPath (x : ℝ) : Path 1 (hyperbolic x) where
   toFun t := hyperbolic (x * t)
   continuous_toFun := continuous_hyperbolic.comp (continuous_const.mul continuous_subtypeVal)
@@ -146,7 +156,8 @@ theorem hyperbolicPath_apply (x : ℝ) (t : unitInterval) :
     hyperbolicPath x t = hyperbolic (x * t) :=
   (rfl)
 
-/-- The matrix `Ψᵀ J - J Ψ` of `Ψ = hypMatrix y` is `diag (2 sinh y, -2 sinh y)`. -/
+/-- The matrix $`\Psi^T J - J \Psi` of $`\Psi = \operatorname{hypMatrix}(y)` is
+$`\operatorname{diag}(2 \sinh y, -2 \sinh y)`. -/
 private theorem hypMatrix_transpose_mul_J_sub (y : ℝ) :
     (hypMatrix y)ᵀ * J (Fin 1) ℝ - J (Fin 1) ℝ * hypMatrix y =
       diagonal (Sum.elim (fun _ ↦ 2 * Real.sinh y) fun _ ↦ -(2 * Real.sinh y)) := by
@@ -169,7 +180,7 @@ private theorem signature_hypMatrix_transpose_mul_J_sub (y : ℝ) :
     have h₃ : -(2 * Real.sinh y) < 0 := by linarith
     simp [h₁, h₂, h₃]
 
-/-- **The hyperbolic path has index zero.** -/
+/-- *The hyperbolic path has index zero.* -/
 theorem conleyZehnderIndex_hyperbolicPath (x : ℝ) :
     conleyZehnderIndex (hyperbolicPath x) = 0 := by
   -- No matrix on the path has the eigenvalue `-1`, and the signature of `Ψᵀ J - J Ψ` vanishes at
@@ -185,7 +196,8 @@ theorem conleyZehnderIndex_hyperbolicPath (x : ℝ) :
 
 /-! ### Rotation loops -/
 
-/-- Read on `Fin 2`, the realified rotation path `t ↦ e^(i b t)` is the rotation by `b t`. -/
+/-- Read on {lean}`Fin 2`, the realified rotation path $`t \mapsto e^{i b t}` is the rotation by
+$`b t`. -/
 theorem reindex_coe_map_ofUnitary_diagonalExpPath_apply (b : ℝ) (t : unitInterval) :
     reindex finSumFinEquiv finSumFinEquiv
         ((((diagonalExpPath (Fin 1) b).map continuous_ofUnitary) t : GL (Fin 1 ⊕ Fin 1) ℝ) :
@@ -196,7 +208,7 @@ theorem reindex_coe_map_ofUnitary_diagonalExpPath_apply (b : ℝ) (t : unitInter
     reindex_finSumFinEquiv_symm_eq_fromBlocks_fin_one]
   ext (i | i) (j | j) <;> simp [Fin.fin_one_eq_zero i, Fin.fin_one_eq_zero j]
 
-/-- `det (1 - Ψ) = 2 - 2 cos (b t)` for the realified rotation `Ψ = e^(i b t)`. -/
+/-- $`\det(1 - \Psi) = 2 - 2 \cos(b t)` for the realified rotation $`\Psi = e^{i b t}`. -/
 theorem det_one_sub_coe_map_ofUnitary_diagonalExpPath_apply (b : ℝ) (t : unitInterval) :
     (1 - ((((diagonalExpPath (Fin 1) b).map continuous_ofUnitary) t : GL (Fin 1 ⊕ Fin 1) ℝ) :
       Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℝ)).det = 2 - 2 * Real.cos (b * t) := by
@@ -204,8 +216,8 @@ theorem det_one_sub_coe_map_ofUnitary_diagonalExpPath_apply (b : ℝ) (t : unitI
     det_one_sub_fin_two, trace_fin_two_of, det_fin_two_of]
   linear_combination Real.cos_sq_add_sin_sq (b * t)
 
-/-- For even `k`, the realified rotation path `t ↦ e^(i k π t)` is a loop at the identity of
-`k / 2` turns. -/
+/-- For even {lean}`k`, the realified rotation path $`t \mapsto e^{i k \pi t}` is a loop at the
+identity of $`k / 2` turns. -/
 def rotationLoop {k : ℤ} (hk : Even k) : Path (1 : GLSymplectic (Fin 1) ℝ) 1 :=
   ((diagonalExpPath (Fin 1) (k * Real.pi)).map continuous_ofUnitary).cast
     (by simp [← Pi.one_def]) (by
@@ -220,7 +232,7 @@ theorem rotationLoop_apply {k : ℤ} (hk : Even k) (t : unitInterval) :
     rotationLoop hk t = ((diagonalExpPath (Fin 1) (k * Real.pi)).map continuous_ofUnitary) t :=
   (rfl)
 
-/-- **The rotation loop of `k / 2` turns has index `-k`.** -/
+/-- *The rotation loop of $`k / 2` turns has index $`-k`.* -/
 theorem conleyZehnderIndex_rotationLoop {k : ℤ} (hk : Even k) :
     conleyZehnderIndex (rotationLoop hk) = -k := by
   rw [conleyZehnderIndex_congr _ _ (rotationLoop_apply hk),

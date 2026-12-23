@@ -10,47 +10,54 @@ public import TauCeti.Analysis.Matrix.IterativeMethods.CoarseGridBound
 public import TauCeti.Analysis.Matrix.IterativeMethods.Multigrid
 public import TauCeti.Analysis.Matrix.IterativeMethods.SmoothingProperty
 import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # W-cycle convergence
 
 The convergence proof of the multigrid W-cycle by perturbation of the two-grid bound reduces to a
-scalar recursive inequality: if `ζ` bounds the two-grid iteration matrix and `C` the perturbation
-caused by solving the coarse problem approximately with `γ` cycles, the norms `z ℓ` of the
-multigrid iteration matrices satisfy `z 0 = 0` and `z (ℓ + 1) ≤ ζ + C * z ℓ ^ γ`. This file
-proves that such a sequence stays bounded, uniformly in the level `ℓ`, once `ζ` is below an
-explicit threshold. The smoothing and approximation properties, together with uniform bounds
-on the smoother powers and prolongation, then give arbitrarily small multigrid iteration matrix
-norms with sufficiently many pre-smoothing steps, uniformly in the level.
+scalar recursive inequality: if $`\zeta` bounds the two-grid iteration matrix and $`C` the
+perturbation caused by solving the coarse problem approximately with $`\gamma` cycles, the norms
+$`z \mathcal{l}` of the multigrid iteration matrices satisfy $`z(0) = 0` and
+$`z(\mathcal{l} + 1) \le \zeta + C \cdot z(\mathcal{l})^{\gamma}`. This file proves that such a
+sequence stays bounded, uniformly in the level $`\mathcal{l}`, once $`\zeta` is below an explicit
+threshold. The smoothing and approximation properties, together with uniform bounds on the smoother
+powers and prolongation, then give arbitrarily small multigrid iteration matrix norms with
+sufficiently many pre-smoothing steps, uniformly in the level.
 
 ## Main declarations
 
-* `TauCeti.le_of_wCycle_recursion`: if `γ ≥ 2`, `C γ > 1` and
-  `ζ ≤ ((γ - 1) / γ) (C γ)^(-1 / (γ - 1))`, every nonnegative sequence with `z 0 = 0` and
-  `z (ℓ + 1) ≤ ζ + C * z ℓ ^ γ` satisfies `z ℓ ≤ γ ζ / (γ - 1)` for every `ℓ`, and this bound is
-  less than `1`.
-* `TauCeti.LevelHierarchy.norm_multigridMatrix_succ_le`: the one-level perturbation estimate
-  for a cycle with pre-smoothing only.
-* `TauCeti.LevelHierarchy.norm_multigridMatrix_le_of_wCycle`: uniform convergence for cycles
-  with at least two recursive coarse solves.
+* {forward}`TauCeti.le_of_wCycle_recursion`: if $`\gamma \ge 2`, $`C \gamma > 1` and
+  $`\zeta \le ((\gamma - 1) / \gamma) (C \gamma)^{-1 / (\gamma - 1)}`, every nonnegative sequence
+  with $`z(0) = 0` and $`z(\mathcal{l} + 1) \le \zeta + C \cdot z(\mathcal{l})^{\gamma}` satisfies
+  $`z \mathcal{l} \le \gamma \zeta / (\gamma - 1)` for every $`\mathcal{l}`, and this bound is less
+  than $`1`.
+* {forward}`TauCeti.LevelHierarchy.norm_multigridMatrix_succ_le`: the one-level perturbation
+  estimate for a cycle with pre-smoothing only.
+* {forward}`TauCeti.LevelHierarchy.norm_multigridMatrix_le_of_wCycle`: uniform convergence for
+  cycles with at least two recursive coarse solves.
 
 ## References
 
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed., Applied
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed., Applied
   Mathematical Sciences 95, Springer, 2016, Lemma 11.40 with (11.68c), p. 302, and
   (11.68a) and Theorem 11.42, p. 303.
-* lean-NASC (B. J. Braams, Apache-2.0), `NASC/Multilevel.lean`, whose
-  `NASC.exists_wCycle_uniform_bound` is a uniform bound for a W-cycle recursion of this kind.
+* lean-NASC (B. J. Braams, Apache-2.0), the file Multilevel.lean in its NASC directory, whose
+  the source's W-cycle uniform-bound lemma is a uniform bound for a W-cycle recursion of this kind.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **The W-cycle recursion** (Hackbusch, Lemma 11.40). Let `γ ≥ 2` and `C γ > 1`, and let
-`ζ ≤ ((γ - 1) / γ) (C γ)^(-1 / (γ - 1))`. Every sequence `z` of nonnegative reals with `z 0 = 0`
-and `z (ℓ + 1) ≤ ζ + C * z ℓ ^ γ` for all `ℓ` satisfies `z ℓ ≤ γ / (γ - 1) * ζ` for all `ℓ`, and
-`γ / (γ - 1) * ζ < 1`. -/
+/-- *The W-cycle recursion* (Hackbusch, Lemma 11.40). Let $`\gamma \ge 2` and $`C \gamma > 1`, and
+let $`\zeta \le ((\gamma - 1) / \gamma) (C \gamma)^{-1 / (\gamma - 1)}`. Every sequence {lean}`z` of
+nonnegative reals with {lean}`z 0 = 0` and
+$`z(\mathcal{l} + 1) \le \zeta + C \cdot z(\mathcal{l})^{\gamma}` for all $`\mathcal{l}` satisfies
+$`z(\mathcal{l}) \le \gamma / (\gamma - 1) \cdot \zeta` for all $`\mathcal{l}`, and
+$`\gamma / (\gamma - 1) \cdot \zeta < 1`. -/
 theorem le_of_wCycle_recursion {γ : ℕ} (hγ : 2 ≤ γ) {C ζ : ℝ} (hC : 1 < C * γ)
     (hζC : ζ ≤ ((γ - 1) / γ) * (C * γ) ^ (-(1 / ((γ : ℝ) - 1)))) {z : ℕ → ℝ}
     (hz : ∀ ℓ, 0 ≤ z ℓ) (hz0 : z 0 = 0) (hrec : ∀ ℓ, z (ℓ + 1) ≤ ζ + C * z ℓ ^ γ) :
@@ -110,9 +117,9 @@ open scoped Matrix.Norms.L2Operator
 variable {𝕜 : Type*} [RCLike 𝕜] (H : LevelHierarchy 𝕜)
 
 /-- With no post-smoothing, the multigrid matrix norm is bounded
-by the two-grid norm plus a perturbation. If the smoother power is bounded by `C_S` and
-prolongation has lower bound `‖x‖ ≤ C_p ‖p x‖`, the coefficient of the coarse
-multigrid norm to the power `γ` is at most `‖p‖ C_p (C_S + ‖M^TG(ν, 0)‖)`. -/
+by the two-grid norm plus a perturbation. If the smoother power is bounded by {lean}`C_S` and
+prolongation has lower bound $`\|x\| \le C_p \|p x\|`, the coefficient of the coarse
+multigrid norm to the power {lean}`γ` is at most $`\|p\| C_p (C_S + \|M^{TG}(\nu, 0)\|)`. -/
 theorem norm_multigridMatrix_succ_le {ℓ ν γ : ℕ} {C_S C_p : ℝ}
     (hS : ‖H.smoother (ℓ + 1) ^ ν‖ ≤ C_S)
     (hp : ∀ x : EuclideanSpace 𝕜 (Fin (H.size ℓ)),
@@ -154,12 +161,12 @@ theorem norm_multigridMatrix_succ_le {ℓ ν γ : ℕ} {C_S C_p : ℝ}
                 (C_p * (C_S + ‖H.twoGridMatrix ν 0 ℓ‖)) := by gcongr
           _ = _ := by ring
 
-/-- **W-cycle convergence** (Hackbusch, Theorem 11.42). Suppose `γ ≥ 2`, every fine system
-matrix is invertible, and the smoothing and approximation properties hold. If positive powers
-of the smoother are uniformly bounded by `C_S` and prolongation satisfies the uniform bounds
-`‖x‖ ≤ C_p ‖p x‖` and `‖p x‖ ≤ Cbar_p ‖x‖`, then for every `ζ > 0` sufficiently many
-pre-smoothing steps and no post-smoothing give multigrid matrix norms at most `ζ` on every
-level. -/
+/-- *W-cycle convergence* (Hackbusch, Theorem 11.42). Suppose $`\gamma \ge 2`, every fine system
+matrix is invertible, and the smoothing and approximation properties hold. If positive powers of the
+smoother are uniformly bounded by {lean}`C_S` and prolongation satisfies the uniform bounds
+$`\|x\| \le C_p \|p x\|` and $`\|p x\| \le \bar{C}_p \|x\|`, then for every $`\zeta > 0`
+sufficiently many pre-smoothing steps and no post-smoothing give multigrid matrix norms at most
+{lean}`ζ` on every level. -/
 theorem norm_multigridMatrix_le_of_wCycle {η : ℕ → ℝ} {C_A C_S C_p Cbar_p : ℝ} {γ : ℕ}
     (hγ : 2 ≤ γ) (hunit : ∀ ℓ, IsUnit (H.A (ℓ + 1))) (hsm : H.HasSmoothingProperty η)
     (happ : H.HasApproximationProperty C_A)

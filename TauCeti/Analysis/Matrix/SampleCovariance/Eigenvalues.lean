@@ -12,6 +12,8 @@ import TauCeti.Analysis.Matrix.Eigenvalues.Basic
 import TauCeti.Analysis.Matrix.SampleCovariance.Rank
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 
+set_option doc.verso true
+
 /-!
 # Eigenvalues of sample covariance matrices
 
@@ -133,8 +135,8 @@ theorem eventually_lt_eigenvalues₀_sampleCovariance_of_tendsto_norm_sub_div_sq
       ((posSemidef_sampleCovariance (X i)).eigenvalues₀_nonneg k)
 
 omit [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] in
-/-- If the aspect ratio tends to `y`, an asymptotic lower bound of `(1 - √(y⁻¹)) ^ 2`
-for the sample covariance of the adjoint gives a lower bound of `(√y - 1) ^ 2` for the
+/-- If the aspect ratio tends to {lean}`y`, an asymptotic lower bound of $`(1 - \sqrt{y^{-1}})^2`
+for the sample covariance of the adjoint gives a lower bound of $`(\sqrt{y} - 1)^2` for the
 original covariance eigenvalues indexed below the sample size. -/
 theorem eventually_lt_eigenvalues₀_sampleCovariance_of_conjTranspose
     {ι : Type*} {p q : ι → Type*} [∀ i, Fintype (p i)] [∀ i, Fintype (q i)]

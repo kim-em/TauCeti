@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Matrix.ConstantOffDiagonal
 public import TauCeti.Analysis.Matrix.SpectralMeasure.ResolventStability
 public import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 
+set_option doc.verso true
+
 /-!
 # Spectral stability under constant upper-entry perturbations
 
@@ -17,9 +19,9 @@ uniformly in both the dimension and the unperturbed matrix. The lower entries ar
 and the diagonal is zero. No operator-norm bound or rank bound on the whole perturbation is
 assumed: for a purely imaginary upper entry it can have full rank.
 
-For block size `d + 1` and nonreal `z`, the transform error is at most
+For block size $`d + 1` and nonreal $`z`, the transform error is at most
 
-`2 / ((d + 1) |Im z|) + √(d + 1) ‖c‖ / |Im z|²`.
+$`\frac{2}{(d + 1) |\operatorname{Im} z|} + \frac{\sqrt{d + 1}\, \|c\|}{|\operatorname{Im} z|^2}`.
 
 The first term comes from the rank of the block approximation, and the second from the
 Frobenius norm of its error. First let the upper entry tend to zero, then let the block size
@@ -41,7 +43,7 @@ open scoped Topology Matrix.Norms.Frobenius
 namespace Matrix
 
 /-- A dimension-independent bound for the spectral-transform error of a constant upper-entry
-perturbation. The block size `d + 1` is free and positive, and `c` may be nonreal. -/
+perturbation. The block size $`d + 1` is free and positive, and {lean}`c` may be nonreal. -/
 theorem norm_resolventTransform_spectralMeasure_add_hermitianOffDiagonal_sub_le
     {n : ℕ} [NeZero n] {A : Matrix (Fin n) (Fin n) ℂ} (hA : A.IsHermitian)
     (c : ℂ) (d : ℕ) {z : ℂ} (hz : z.im ≠ 0) :

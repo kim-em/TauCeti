@@ -9,35 +9,41 @@ public import TauCeti.Analysis.InnerProductSpace.SpecialOrthogonal
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Topology.Algebra.OrthogonalGroup
 import TauCeti.Analysis.InnerProductSpace.OrthogonalSpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real special orthogonal matrices as Euclidean operators
 
-Over `ℝ`, the topological group isomorphism `TauCeti.matrixUnitaryContinuousMulEquivEuclidean`
-induced by `Matrix.toEuclideanCLM` restricts to determinant-one subgroups, identifying the matrix
-special orthogonal group `Matrix.specialOrthogonalGroup ι ℝ` with the operator-norm special
-orthogonal group `TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ ι)`.
+Over $`\mathbb{R}`, the topological group isomorphism
+{name}`TauCeti.matrixUnitaryContinuousMulEquivEuclidean` induced by {name}`Matrix.toEuclideanCLM`
+restricts to determinant-one subgroups, identifying the matrix special orthogonal group
+{name}`Matrix.specialOrthogonalGroup` of real $`\iota \times \iota` matrices with the
+operator-norm special orthogonal group {name}`TauCeti.specialOrthogonalGroup` of
+{forward_lean}`EuclideanSpace ℝ ι`.
 
 ## Main definitions
 
-* `TauCeti.matrixSpecialOrthogonalContinuousMulEquivEuclidean`: topological group isomorphism
-  between real special orthogonal matrices and
-  `TauCeti.specialOrthogonalGroup (EuclideanSpace ℝ ι)`.
-* `TauCeti.sphereRotationUnitary`: the rotation `TauCeti.sphereRotation b y` as an orthogonal
-  operator of `ℝᴺ`, taking `b` to `y` (`TauCeti.sphereRotationUnitary_apply_of_ne`) and depending
-  continuously on `y` away from `-b` (`TauCeti.continuousOn_sphereRotationUnitary`).
+* {forward}`TauCeti.matrixSpecialOrthogonalContinuousMulEquivEuclidean`: topological group
+  isomorphism between real special orthogonal matrices and
+  {name}`TauCeti.specialOrthogonalGroup` of {forward_lean}`EuclideanSpace ℝ ι`.
+* {forward}`TauCeti.sphereRotationUnitary`: the rotation {forward_lean}`TauCeti.sphereRotation b y`
+  as an orthogonal operator of $`\mathbb{R}^N`, taking $`b` to $`y`
+  ({forward}`TauCeti.sphereRotationUnitary_apply_of_ne`) and depending continuously on $`y` away
+  from $`-b` ({forward}`TauCeti.continuousOn_sphereRotationUnitary`).
 
 ## Main results
 
-* `Matrix.SpecialOrthogonalGroup.smul_eq_toLp_mulVec`: a real special orthogonal matrix acts on
-  `EuclideanSpace ℝ ι` by matrix-vector multiplication of coordinates.
-* `TauCeti.exists_mem_stabilizer_smul_eq`: in dimension at least three, the rotations fixing a
-  vector `η` act transitively on each set `{x : ⟪η, x⟫ = a, |x| = r}`. The rotation is a product
-  of two reflections: in `x - y`, which exchanges `x` and `y`, and in a nonzero vector orthogonal
-  to `η` and `y`.
-* `TauCeti.apply_eq_of_inner_eq_of_norm_eq`: consequently, in dimension at least three, a
-  function invariant under the rotations fixing `η` takes the same value at two points with the
-  same inner product with `η` and the same norm.
+* {forward}`Matrix.SpecialOrthogonalGroup.smul_eq_toLp_mulVec`: a real special orthogonal matrix
+  acts on {forward_lean}`EuclideanSpace ℝ ι` by matrix-vector multiplication of coordinates.
+* {forward}`TauCeti.exists_mem_stabilizer_smul_eq`: in dimension at least three, the rotations
+  fixing a vector $`\eta` act transitively on each set
+  $`\{x : \langle \eta, x \rangle = a,\ |x| = r\}`. The rotation is a product of two reflections: in
+  $`x - y`, which exchanges $`x` and $`y`, and in a nonzero vector orthogonal to $`\eta` and $`y`.
+* {forward}`TauCeti.apply_eq_of_inner_eq_of_norm_eq`: consequently, in dimension at least three, a
+  function invariant under the rotations fixing $`\eta` takes the same value at two points with the
+  same inner product with $`\eta` and the same norm.
 -/
 
 public section
@@ -49,8 +55,9 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable (ι) in
-/-- Real special orthogonal `ι × ι` matrices and the special orthogonal operator group of
-`EuclideanSpace ℝ ι` are isomorphic as topological groups via `Matrix.toEuclideanCLM`. -/
+/-- Real special orthogonal $`\iota \times \iota` matrices and the special orthogonal operator group
+of {lean}`EuclideanSpace ℝ ι` are isomorphic as topological groups via
+{name}`Matrix.toEuclideanCLM`. -/
 def matrixSpecialOrthogonalContinuousMulEquivEuclidean :
     Matrix.specialOrthogonalGroup ι ℝ ≃ₜ* specialOrthogonalGroup (EuclideanSpace ℝ ι) where
   toFun A :=
@@ -86,8 +93,8 @@ def matrixSpecialOrthogonalContinuousMulEquivEuclidean :
       ((matrixUnitaryContinuousMulEquivEuclidean ι ℝ).symm.continuous.comp
         continuous_subtypeVal)).subtype_mk _
 
-/-- The underlying continuous linear map of `matrixSpecialOrthogonalContinuousMulEquivEuclidean` is
-`Matrix.toEuclideanCLM`. -/
+/-- The underlying continuous linear map of
+{name}`matrixSpecialOrthogonalContinuousMulEquivEuclidean` is {name}`Matrix.toEuclideanCLM`. -/
 @[simp]
 theorem coe_matrixSpecialOrthogonalContinuousMulEquivEuclidean
     (A : Matrix.specialOrthogonalGroup ι ℝ) :
@@ -97,8 +104,8 @@ theorem coe_matrixSpecialOrthogonalContinuousMulEquivEuclidean
       Matrix.toEuclideanCLM (n := ι) (𝕜 := ℝ) (A : Matrix ι ι ℝ) :=
   coe_matrixUnitaryContinuousMulEquivEuclidean ⟨A.val, A.property.1⟩
 
-/-- The underlying matrix of `(matrixSpecialOrthogonalContinuousMulEquivEuclidean ι).symm` is given
-by `Matrix.toEuclideanCLM.symm`. -/
+/-- The underlying matrix of {lean}`(matrixSpecialOrthogonalContinuousMulEquivEuclidean ι).symm` is
+given by {lean}`(Matrix.toEuclideanCLM (n := ι) (𝕜 := ℝ)).symm`. -/
 @[simp]
 theorem coe_matrixSpecialOrthogonalContinuousMulEquivEuclidean_symm
     (g : specialOrthogonalGroup (EuclideanSpace ℝ ι)) :
@@ -117,23 +124,23 @@ open Metric
 
 variable {N : ℕ}
 
-/-- The rotation `sphereRotation b y` of `ℝᴺ` taking the unit vector `b` to the unit vector
-`y ≠ -b`, as an orthogonal operator. -/
+/-- The rotation {lean}`sphereRotation b y` of $`\mathbb{R}^N` taking the unit vector {lean}`b` to
+the unit vector $`y \ne -b`, as an orthogonal operator. -/
 noncomputable def sphereRotationUnitary (b y : sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :
     unitary (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) :=
   (matrixSpecialOrthogonalContinuousMulEquivEuclidean (Fin N) (sphereRotation b y) :
     unitary (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)))
 
-/-- `sphereRotationUnitary b y` is the image of the special orthogonal matrix
-`sphereRotation b y`, so it lies in `TauCeti.specialOrthogonalGroup`. -/
+/-- {lean}`sphereRotationUnitary b y` is the image of the special orthogonal matrix
+{lean}`sphereRotation b y`, so it lies in {name}`TauCeti.specialOrthogonalGroup`. -/
 theorem sphereRotationUnitary_def (b y : sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :
     sphereRotationUnitary b y =
       (matrixSpecialOrthogonalContinuousMulEquivEuclidean (Fin N) (sphereRotation b y) :
         unitary (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N))) :=
   (rfl)
 
-/-- The underlying continuous linear map of `sphereRotationUnitary b y` is the matrix
-`sphereRotation b y` acting through `Matrix.toEuclideanCLM`. -/
+/-- The underlying continuous linear map of {lean}`sphereRotationUnitary b y` is the matrix
+{lean}`sphereRotation b y` acting through {name}`Matrix.toEuclideanCLM`. -/
 @[simp]
 theorem coe_sphereRotationUnitary (b y : sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :
     (sphereRotationUnitary b y : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) =
@@ -141,7 +148,7 @@ theorem coe_sphereRotationUnitary (b y : sphere (0 : EuclideanSpace ℝ (Fin N))
         (sphereRotation b y : Matrix (Fin N) (Fin N) ℝ) := by
   rw [sphereRotationUnitary_def, coe_matrixSpecialOrthogonalContinuousMulEquivEuclidean]
 
-/-- The operator `sphereRotationUnitary b y` takes `b` to `y` when `y ≠ -b`. -/
+/-- The operator {lean}`sphereRotationUnitary b y` takes {lean}`b` to {lean}`y` when $`y \ne -b`. -/
 theorem sphereRotationUnitary_apply_of_ne {b y : sphere (0 : EuclideanSpace ℝ (Fin N)) 1}
     (h : y ≠ -b) :
     (sphereRotationUnitary b y : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) b =
@@ -150,7 +157,8 @@ theorem sphereRotationUnitary_apply_of_ne {b y : sphere (0 : EuclideanSpace ℝ 
     ← WithLp.toLp_ofLp (p := 2) (b : EuclideanSpace ℝ (Fin N)), Matrix.toEuclideanCLM_toLp,
     sphereRotation_mulVec h, WithLp.toLp_ofLp]
 
-/-- The operator `sphereRotationUnitary b y` depends continuously on `y` away from `-b`. -/
+/-- The operator {forward_lean}`sphereRotationUnitary b y` depends continuously on $`y` away from
+$`-b`. -/
 theorem continuousOn_sphereRotationUnitary (b : sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :
     ContinuousOn (sphereRotationUnitary b) {-b}ᶜ :=
   continuous_subtypeVal.comp_continuousOn
@@ -166,7 +174,7 @@ section Stabilizer
 open _root_.Matrix
 open scoped InnerProductSpace
 
-/-- A real special orthogonal matrix acts on `EuclideanSpace ℝ ι` by matrix-vector
+/-- A real special orthogonal matrix acts on {lean}`EuclideanSpace ℝ ι` by matrix-vector
 multiplication of coordinates. -/
 theorem _root_.Matrix.SpecialOrthogonalGroup.smul_eq_toLp_mulVec
     (k : Matrix.specialOrthogonalGroup ι ℝ) (z : EuclideanSpace ℝ ι) :
@@ -174,9 +182,9 @@ theorem _root_.Matrix.SpecialOrthogonalGroup.smul_eq_toLp_mulVec
   rw [Submonoid.smul_def, ← WithLp.toLp_ofLp (p := 2) ((k : Matrix ι ι ℝ) • z),
     WithLp.ofLp_smul, Matrix.smul_eq_mulVec]
 
-/-- **The stabilizer of `η` is transitive on the parallel spheres.** In dimension at least three,
-two vectors `x` and `y` with the same inner product with `η` and the same norm are related by a
-rotation fixing `η`. -/
+/-- *The stabilizer of {lean}`η` is transitive on the parallel spheres.* In dimension at least
+three, two vectors {lean}`x` and {lean}`y` with the same inner product with {lean}`η` and the same
+norm are related by a rotation fixing {lean}`η`. -/
 theorem exists_mem_stabilizer_smul_eq (hι : 3 ≤ Fintype.card ι) {η x y : EuclideanSpace ℝ ι}
     (hinner : ⟪η, x⟫_ℝ = ⟪η, y⟫_ℝ) (hnorm : ‖x‖ = ‖y‖) :
     ∃ k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup ι ℝ) η, k • x = y := by
@@ -224,8 +232,8 @@ theorem exists_mem_stabilizer_smul_eq (hι : 3 ≤ Fintype.card ι) {η x y : Eu
     simp only [EuclideanSpace.ofLp_dotProduct_ofLp, hwy, mul_zero, zero_smul, sub_zero,
       WithLp.toLp_ofLp]
 
-/-- In dimension at least three, a function invariant under the rotations fixing `η` takes the
-same value at two vectors with the same inner product with `η` and the same norm. -/
+/-- In dimension at least three, a function invariant under the rotations fixing {lean}`η` takes the
+same value at two vectors with the same inner product with {lean}`η` and the same norm. -/
 theorem apply_eq_of_inner_eq_of_norm_eq {α : Type*} (hι : 3 ≤ Fintype.card ι)
     {η : EuclideanSpace ℝ ι} {f : EuclideanSpace ℝ ι → α}
     (hf : ∀ k ∈ MulAction.stabilizer (Matrix.specialOrthogonalGroup ι ℝ) η, ∀ x, f (k • x) = f x)

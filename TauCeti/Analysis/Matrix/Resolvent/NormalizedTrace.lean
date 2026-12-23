@@ -10,12 +10,14 @@ public import TauCeti.Analysis.Matrix.Trace.Normalized
 
 import TauCeti.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Normalized matrix resolvent traces
 
 The normalized resolvent trace is continuous along continuous matrix families wherever
 the shifted matrices are invertible. This includes Hermitian families at nonreal parameters.
-Over an `RCLike` field, it is the bundled normalized trace applied to the resolvent.
+Over an {name}`RCLike` field, it is the bundled normalized trace applied to the resolvent.
 For a complex Hermitian matrix in positive dimension, it has positive imaginary part
 at every parameter in the upper half-plane.
 -/
@@ -24,8 +26,8 @@ public section
 
 namespace Matrix
 
-/-- The trace of `(A - z • 1)⁻¹` divided by the dimension of `A`. It is zero if
-`A - z • 1` is singular or if the dimension vanishes in the coefficient field. -/
+/-- The trace of $`(A - z \cdot 1)^{-1}` divided by the dimension of {lean}`A`. It is zero if
+$`A - z \cdot 1` is singular or if the dimension vanishes in the coefficient field. -/
 noncomputable def normalizedResolventTrace {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [Field 𝕜]
     (A : Matrix n n 𝕜) (z : 𝕜) : 𝕜 :=
   (Fintype.card n : 𝕜)⁻¹ * (A - z • 1)⁻¹.trace

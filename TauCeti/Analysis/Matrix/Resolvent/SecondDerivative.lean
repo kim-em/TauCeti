@@ -12,56 +12,63 @@ import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.IteratedFDeriv.RingInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives of resolvent traces
 
-Let `A` be a complex square matrix and `z` a scalar with `A - z • 1` invertible, for instance a
-Hermitian `A` and a nonreal `z`, and let `R = (A - z • 1)⁻¹`. A complex entry `w` placed at
-position `(p, q)`, together with its conjugate at `(q, p)`, perturbs `A` by the Hermitian matrix
-`w • E + conj w • Eᴴ`, where `E` is the matrix unit at `(p, q)`. Writing `w = c (u + i v)` with
-real coordinates `u` and `v`, the second derivatives of the resolvent trace in `u` and in `v` are
-`2 tr(R B R B R)` for `B = c • E + conj c • Eᴴ` and for `B = (i c) • E + conj (i c) • Eᴴ`. Their
-difference is
+Let $`A` be a complex square matrix and $`z` a scalar with $`A - z \cdot 1` invertible, for instance
+a Hermitian $`A` and a nonreal $`z`, and let $`R = (A - z \cdot 1)^{-1}`. A complex entry $`w`
+placed at position $`(p, q)`, together with its conjugate at $`(q, p)`, perturbs $`A` by the
+Hermitian matrix $`w \cdot E + \operatorname{conj}(w) \cdot E^H`, where $`E` is the matrix unit at
+$`(p, q)`. Writing $`w = c (u + i v)` with real coordinates $`u` and $`v`, the second derivatives of
+the resolvent trace in $`u` and in $`v` are $`2 \operatorname{tr}(R B R B R)` for
+$`B = c \cdot E + \operatorname{conj}(c) \cdot E^H` and for
+$`B = (i c) \cdot E + \operatorname{conj}(i c) \cdot E^H`. Their difference is
 
-`4 (c² R q p (R²) q p + conj c ² R p q (R²) p q)`:
+$`4 (c^2 R_{qp} (R^2)_{qp} + \operatorname{conj}(c)^2 R_{pq} (R^2)_{pq})`:
 
-the mixed terms in `E` and `Eᴴ` cancel. For Hermitian `A` and nonreal `z`, the sum of these
-differences over any set of positions is at most `8 ‖c‖² N |Im z|⁻³` in norm, where `N` is the
-dimension, by the Cauchy–Schwarz inequality and the bound of the Frobenius norm by `√N` times the
-operator norm. Each single second derivative is only bounded by a constant times
-`‖c‖² |Im z|⁻³`, so summing these bounds over all `N²` positions gives only
-`N² ‖c‖² |Im z|⁻³`; the cancellation gains the factor `N`.
+the mixed terms in $`E` and $`E^H` cancel. For Hermitian $`A` and nonreal $`z`, the sum of these
+differences over any set of positions is at most $`8 \|c\|^2 N |\operatorname{Im} z|^{-3}` in norm,
+where $`N` is the dimension, by the Cauchy–Schwarz inequality and the bound of the Frobenius norm by
+$`\sqrt{N}` times the operator norm. Each single second derivative is only bounded by a constant
+times $`\|c\|^2 |\operatorname{Im} z|^{-3}`, so summing these bounds over all $`N^2` positions gives
+only $`N^2 \|c\|^2 |\operatorname{Im} z|^{-3}`; the cancellation gains the factor $`N`.
 
 In Gaussian comparison arguments for random matrices with independent complex entries, these
-differences are the second-order terms produced by changing the pseudo-variance `E w²` of the
-entries while keeping `E |w|²` fixed. With `‖c‖² = 1/n` and the normalized trace of a
-`2n`-dimensional Hermitian dilation they are of order `1/n`, so the limits of normalized
+differences are the second-order terms produced by changing the pseudo-variance $`E w^2` of the
+entries while keeping $`E |w|^2` fixed. With $`\|c\|^2 = 1/n` and the normalized trace of a
+$`2n`-dimensional Hermitian dilation they are of order $`1/n`, so the limits of normalized
 resolvent traces do not depend on the pseudo-variance.
 
-Along an affine family `y ↦ A + Λ y` whose value at `x` is Hermitian, the second derivative of the
-resolvent trace at `x` is bounded by `2 N ‖Λ‖² |Im z|⁻³`, by the ring-inverse bound
-`TauCeti.norm_iteratedFDeriv_two_ringInverse_add_le` and `|tr M| ≤ N ‖M‖`. For a Hermitian family
-this bound is uniform in `x`, which is the bounded-second-derivative hypothesis of Gaussian
-interpolation (`TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`).
+Along an affine family $`y \mapsto A + \Lambda y` whose value at $`x` is Hermitian, the second
+derivative of the resolvent trace at $`x` is bounded by
+$`2 N \|\Lambda\|^2 |\operatorname{Im} z|^{-3}`, by the ring-inverse bound
+{name}`TauCeti.norm_iteratedFDeriv_two_ringInverse_add_le` and $`|tr M| \le N \|M\|`. For a
+Hermitian family this bound is uniform in $`x`, which is the bounded-second-derivative hypothesis of
+Gaussian interpolation
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Interpolation")}`TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`).
 
 ## Main results
 
-* `Matrix.iteratedDeriv_two_trace_inv_add_smul_sub_smul_one`: the second derivative
-  `2 tr(R B R B R)` of a resolvent trace along a perturbation `B`.
-* `Matrix.iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two`: the exact
+* {forward}`Matrix.iteratedDeriv_two_trace_inv_add_smul_sub_smul_one`: the second derivative
+  $`2 \operatorname{tr}(R B R B R)` of a resolvent trace along a perturbation $`B`.
+* {forward}`Matrix.iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two`: the exact
   difference of the second derivatives along the real and imaginary directions of one entry.
-* `Matrix.IsHermitian.norm_sum_iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two_le`
-  bounds the sum of these differences over any set of positions by `8 ‖c‖² N |Im z|⁻³`.
-* `Matrix.IsHermitian.norm_iteratedFDeriv_two_trace_inv_add_sub_smul_one_le`: along an affine
-  family `y ↦ A + Λ y`, Hermitian at `x`, the second derivative of the resolvent trace at `x` has
-  norm at most `2 N ‖Λ‖² |Im z|⁻³`.
+* {forward}`Matrix.IsHermitian.norm_sum_iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two_le`
+  bounds the sum of these differences over any set of positions by
+  $`8 \|c\|^2 N |\operatorname{Im} z|^{-3}`.
+* {forward}`Matrix.IsHermitian.norm_iteratedFDeriv_two_trace_inv_add_sub_smul_one_le`: along an
+  affine family $`y \mapsto A + \Lambda y`, Hermitian at $`x`, the second derivative of the
+  resolvent trace at $`x` has norm at most $`2 N \|\Lambda\|^2 |\operatorname{Im} z|^{-3}`.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §4.5
-  (the limit of the singular-value laws of `X/√n - z` depends only on `E |w|²`).
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018, Lemma 7.2.7
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §4.5
+  (the limit of the singular-value laws of $`X/\sqrt{n} - z` depends only on $`E |w|^2`).
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018, Lemma 7.2.7
   (Gaussian interpolation).
 -/
 
@@ -78,7 +85,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The trace `tr(R E R E R)` for the matrix unit `E` at `(p, q)` is `R q p (R²) q p`. -/
+/-- The trace $`\operatorname{tr}(R E R E R)` for the matrix unit $`E` at $`(p, q)` is
+$`R q p (R^2) q p`. -/
 private theorem trace_mul_single_mul_single_mul (R : Matrix n n ℂ) (p q : n) :
     (R * single p q 1 * R * single p q 1 * R).trace = R q p * (R * R) q p := by
   have h : single p q (1 : ℂ) * (R * (single p q 1 * R)) = single p q (R q p) * R := by
@@ -87,7 +95,7 @@ private theorem trace_mul_single_mul_single_mul (R : Matrix n n ℂ) (p q : n) :
   rw [h, trace_mul_comm, Matrix.mul_assoc, trace_single_mul, smul_eq_mul]
 
 omit [DecidableEq n] in
-/-- Expansion of `tr(R B R B R)` for `B = a • E + b • F`. -/
+/-- Expansion of $`\operatorname{tr}(R B R B R)` for $`B = a \cdot E + b \cdot F`. -/
 private theorem trace_mul_smul_add_smul_sq (R E F : Matrix n n ℂ) (a b : ℂ) :
     (R * (a • E + b • F) * R * (a • E + b • F) * R).trace =
       a ^ 2 * (R * E * R * E * R).trace +
@@ -97,9 +105,9 @@ private theorem trace_mul_smul_add_smul_sq (R E F : Matrix n n ℂ) (a b : ℂ) 
     trace_smul, smul_eq_mul]
   ring
 
-/-- The second derivative of a resolvent trace along any perturbation `B` is
-`2 tr(R B R B R)`, where `R` is the resolvent at the evaluation point. Invertibility is needed
-only at that point. -/
+/-- The second derivative of a resolvent trace along any perturbation {lean}`B` is
+$`2 \operatorname{tr}(R B R B R)`, where $`R` is the resolvent at the evaluation point.
+Invertibility is needed only at that point. -/
 theorem iteratedDeriv_two_trace_inv_add_smul_sub_smul_one {A B : Matrix n n ℂ} {t : ℝ} {z : ℂ}
     (h : IsUnit (A + t • B - z • 1)) :
     iteratedDeriv 2 (fun s : ℝ ↦ (A + s • B - z • 1)⁻¹.trace) t =
@@ -121,16 +129,18 @@ theorem iteratedDeriv_two_trace_inv_add_smul_sub_smul_one {A B : Matrix n n ℂ}
   norm_num [pow_two, Matrix.mul_assoc]
 
 omit [Fintype n] in
-/-- The perturbation `c • E + conj c • Eᴴ` of an entry and its conjugate. -/
+/-- The perturbation $`c \cdot E + \operatorname{conj}(c) \cdot E^H` of an entry and its conjugate.
+-/
 private theorem single_add_conjTranspose_single (p q : n) (c : ℂ) :
     single p q c + (single p q c)ᴴ = c • single p q 1 + conj c • single q p 1 := by
   rw [conjTranspose_single, smul_single, smul_single, smul_eq_mul, smul_eq_mul, mul_one,
     mul_one, starRingEnd_apply]
 
-/-- **Real and imaginary directions of one entry.** The second derivatives of a resolvent trace
-along `c • E + conj c • Eᴴ` and along `(i c) • E + conj (i c) • Eᴴ`, where `E` is the matrix unit
-at `(p, q)`, differ by `4 (c² R q p (R²) q p + conj c ² R p q (R²) p q)`. Invertibility is needed
-only at the evaluation point. -/
+/-- *Real and imaginary directions of one entry.* The second derivatives of a resolvent trace along
+$`c \cdot E + \operatorname{conj}(c) \cdot E^H` and along
+$`(i c) \cdot E + \operatorname{conj}(i c) \cdot E^H`, where $`E` is the matrix unit at $`(p, q)`,
+differ by $`4 (c^2 R_{qp} (R^2)_{qp} + \operatorname{conj}(c)^2 R_{pq} (R^2)_{pq})`. Invertibility
+is needed only at the evaluation point. -/
 theorem iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two {A : Matrix n n ℂ}
     {z : ℂ} (h : IsUnit (A - z • 1)) (p q : n) (c : ℂ) :
     let R := (A - z • 1)⁻¹
@@ -154,12 +164,13 @@ theorem iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two {A : M
 
 namespace IsHermitian
 
-/-- **Pseudo-variance cancellation.** Summed over any set `s` of positions, the differences
+/-- *Pseudo-variance cancellation.* Summed over any set {lean}`s` of positions, the differences
 between the second derivatives of a resolvent trace along the real and imaginary directions
-`c • E + conj c • Eᴴ` and `(i c) • E + conj (i c) • Eᴴ` of the entries are at most
-`8 ‖c‖² N |Im z|⁻³` in norm, where `N` is the dimension. Each single second derivative can be of
-order `‖c‖² |Im z|⁻³`, so the bound gains a factor `N` over the trivial bound when `s` has order
-`N²` positions. -/
+$`c \cdot E + \operatorname{conj}(c) \cdot E^H` and
+$`(i c) \cdot E + \operatorname{conj}(i c) \cdot E^H` of the entries are at most
+$`8 \|c\|^2 N |\operatorname{Im} z|^{-3}` in norm, where $`N` is the dimension. Each single second
+derivative can be of order $`\|c\|^2 |\operatorname{Im} z|^{-3}`, so the bound gains a factor $`N`
+over the trivial bound when {lean}`s` has order $`N^2` positions. -/
 theorem norm_sum_iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two_le
     {A : Matrix n n ℂ} (hA : A.IsHermitian) (c : ℂ) (s : Finset (n × n)) {z : ℂ} (hz : z.im ≠ 0) :
     ‖∑ pq ∈ s, (iteratedDeriv 2 (fun t : ℝ ↦
@@ -213,11 +224,13 @@ theorem norm_sum_iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_t
     _ = 8 * ‖c‖ ^ 2 * Fintype.card n * (‖R‖ * ‖R * R‖) := by ring
     _ ≤ _ := by gcongr
 
-/-- **Second derivatives of resolvent traces along affine families.** If `A + Λ x` is Hermitian
-and `z` is nonreal, then the second derivative at `x` of `y ↦ tr((A + Λ y - z • 1)⁻¹)` has norm at
-most `2 N ‖Λ‖² |Im z|⁻³`, where `N` is the dimension and `‖Λ‖` is measured with the `ℓ²` operator
-norm on matrices. For a family of Hermitian matrices the bound is uniform in `x`. Over `𝕜 = ℝ`
-the hypothesis on `z` never holds; real matrices are covered by viewing them as complex matrices. -/
+/-- *Second derivatives of resolvent traces along affine families.* If {lean}`A + Λ x` is Hermitian
+and {lean}`z` is nonreal, then the second derivative at {lean}`x` of
+$`y \mapsto tr((A + \Lambda y - z \cdot 1)^{-1})` has norm at most
+$`2 N \|\Lambda\|^2 |\operatorname{Im} z|^{-3}`, where $`N` is the dimension and $`\|\Lambda\|` is
+measured with the $`\mathcal{l}^2` operator norm on matrices. For a family of Hermitian matrices the
+bound is uniform in {lean}`x`. Over $`\mathbb{k} = \mathbb{R}` the hypothesis on {lean}`z` never
+holds; real matrices are covered by viewing them as complex matrices. -/
 theorem norm_iteratedFDeriv_two_trace_inv_add_sub_smul_one_le {𝕜 E : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Matrix n n 𝕜} {Λ : E →L[ℝ] Matrix n n 𝕜}
     {x : E} (hx : (A + Λ x).IsHermitian) {z : 𝕜} (hz : RCLike.im z ≠ 0) :

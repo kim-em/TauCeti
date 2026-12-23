@@ -11,31 +11,35 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.Analysis.Matrix.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-determinant and the trace of a positive definite matrix
 
-For a real positive definite matrix `A` of size `n`, `log det A ≤ tr A - n`, with equality only
-at `A = 1`: this is `log t ≤ t - 1` summed over the eigenvalues. Applied to the congruence of `S`
-by the inverse square root of `C` it shows that, for positive definite `S` and `C`, the function
-`C ↦ log det C + tr (S * C⁻¹)` has the unique minimizer `C = S`, where its value is
-`log det S + n`. This is the matrix inequality behind the maximum likelihood estimator of the
-covariance of a Gaussian sample.
+For a real positive definite matrix $`A` of size $`n`, $`\log \det A \le tr A - n`, with equality
+only at $`A = 1`: this is $`\log t \le t - 1` summed over the eigenvalues. Applied to the congruence
+of $`S` by the inverse square root of $`C` it shows that, for positive definite $`S` and $`C`, the
+function $`C \mapsto \log \det C + tr (S \cdot C^{-1})` has the unique minimizer $`C = S`, where its
+value is $`\log \det S + n`. This is the matrix inequality behind the maximum likelihood estimator
+of the covariance of a Gaussian sample.
 
 ## Main results
 
-* `Matrix.PosDef.log_det_le_trace_sub_card`, `Matrix.PosDef.log_det_eq_trace_sub_card_iff`:
-  `log det A ≤ tr A - n`, with equality exactly at `A = 1`.
-* `Matrix.PosDef.log_det_add_card_le_log_det_add_trace_mul_inv`,
-  `Matrix.PosDef.log_det_add_card_eq_log_det_add_trace_mul_inv_iff`:
-  `log det S + n ≤ log det C + tr (S * C⁻¹)`, with equality exactly at `C = S`.
+* {forward}`Matrix.PosDef.log_det_le_trace_sub_card`,
+  {forward}`Matrix.PosDef.log_det_eq_trace_sub_card_iff`: $`\log \det A \le tr A - n`, with equality
+  exactly at $`A = 1`.
+* {forward}`Matrix.PosDef.log_det_add_card_le_log_det_add_trace_mul_inv`,
+  {forward}`Matrix.PosDef.log_det_add_card_eq_log_det_add_trace_mul_inv_iff`:
+  $`\log \det S + n \le \log \det C + tr (S \cdot C^{-1})`, with equality exactly at $`C = S`.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Lemma 3.2.2, p. 69.
 
-Adapted from B. Braams, `lean-CKSD` (https://github.com/bjbraams/lean-CKSD).
+Adapted from B. Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD).
 -/
 
 public section
@@ -46,13 +50,13 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- For a real positive definite matrix `A` of size `n`, `log det A ≤ tr A - n`. -/
+/-- For a real positive definite matrix {lean}`A` of size $`n`, $`\log \det A \le tr A - n`. -/
 theorem PosDef.log_det_le_trace_sub_card {A : Matrix ι ι ℝ} (hA : A.PosDef) :
     Real.log A.det ≤ A.trace - Fintype.card ι :=
   (Real.log_le_iff_le_exp hA.det_pos).2
     (by simpa using hA.posSemidef.re_det_le_exp_re_trace_sub_card)
 
-/-- Equality holds in `log det A ≤ tr A - n` for a real positive definite matrix exactly at the
+/-- Equality holds in $`\log \det A \le tr A - n` for a real positive definite matrix exactly at the
 identity matrix. -/
 theorem PosDef.log_det_eq_trace_sub_card_iff {A : Matrix ι ι ℝ} (hA : A.PosDef) :
     Real.log A.det = A.trace - Fintype.card ι ↔ A = 1 := by
@@ -75,9 +79,9 @@ theorem PosDef.log_det_eq_trace_sub_card_iff {A : Matrix ι ι ℝ} (hA : A.PosD
   rw [hA.isHermitian.spectral_theorem, hone]
   simp
 
-/-- For real positive definite matrices `S` and `C` of size `n`,
-`log det S + n ≤ log det C + tr (S * C⁻¹)`: the right-hand side, as a function of `C`, is
-minimal at `C = S`. -/
+/-- For real positive definite matrices {lean}`S` and {lean}`C` of size $`n`,
+$`\log \det S + n \le \log \det C + tr (S \cdot C^{-1})`: the right-hand side, as a function of
+{lean}`C`, is minimal at $`C = S`. -/
 theorem PosDef.log_det_add_card_le_log_det_add_trace_mul_inv {S C : Matrix ι ι ℝ}
     (hS : S.PosDef) (hC : C.PosDef) :
     Real.log S.det + Fintype.card ι ≤ Real.log C.det + (S * C⁻¹).trace := by
@@ -86,8 +90,8 @@ theorem PosDef.log_det_add_card_le_log_det_add_trace_mul_inv {S C : Matrix ι ι
     hC.posSemidef.det_inv_sqrt_mul_mul_inv_sqrt, Real.log_div hS.det_pos.ne' hC.det_pos.ne'] at h
   linarith
 
-/-- For real positive definite matrices `S` and `C` of size `n`, equality holds in
-`log det S + n ≤ log det C + tr (S * C⁻¹)` exactly when `C = S`. -/
+/-- For real positive definite matrices {lean}`S` and {lean}`C` of size $`n`, equality holds in
+$`\log \det S + n \le \log \det C + tr (S \cdot C^{-1})` exactly when $`C = S`. -/
 theorem PosDef.log_det_add_card_eq_log_det_add_trace_mul_inv_iff {S C : Matrix ι ι ℝ}
     (hS : S.PosDef) (hC : C.PosDef) :
     Real.log S.det + Fintype.card ι = Real.log C.det + (S * C⁻¹).trace ↔ C = S := by

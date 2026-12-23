@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Analysis.Matrix.PartialCorrelation.Powers
 public import TauCeti.LinearAlgebra.Matrix.Triangular.GramMonomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of partial-correlation Gram entries
 
-A monomial in entries of the partial-correlation Gram matrix expands into a finite sum of
-monomials in entries of its lower-triangular Cholesky factor, for arbitrary partial correlations
-`z`. This reduces mixed moments of the Gram entries, such as the mixed entry moments of the LKJ
-law, to moments of Cholesky monomials. The expansion is the general lower-triangular one,
-`Matrix.IsLowerTriangular.prod_mul_transpose_apply_pow_eq_sum`, applied to
-`partialCorrelationCholesky z`. On the closed partial-correlation cube, combining it with the
-coordinatewise factorization of Cholesky monomials expresses every such monomial as a finite sum
-of coordinatewise products of powers of `z ij` and nonnegative half-integer powers of
-`1 - z ij ^ 2` (`TauCeti.prod_pow_partialCorrelationGram_eq_sum_prod`).
+A monomial in entries of the partial-correlation Gram matrix expands into a finite sum of monomials
+in entries of its lower-triangular Cholesky factor, for arbitrary partial correlations $`z`. This
+reduces mixed moments of the Gram entries, such as the mixed entry moments of the LKJ law, to
+moments of Cholesky monomials. The expansion is the general lower-triangular one,
+{name}`Matrix.IsLowerTriangular.prod_mul_transpose_apply_pow_eq_sum`, applied to
+{forward_lean (ns := TauCeti)}`partialCorrelationCholesky z`. On the closed partial-correlation
+cube, combining it with the coordinatewise factorization of Cholesky monomials expresses every such
+monomial as a finite sum of coordinatewise products of powers of $`z_{ij}` and nonnegative
+half-integer powers of $`1 - z ij^2`
+({forward}`TauCeti.prod_pow_partialCorrelationGram_eq_sum_prod`).
 -/
 
 public section
@@ -31,7 +35,7 @@ namespace TauCeti
 variable {p : ℕ}
 
 /-- A monomial in partial-correlation Gram entries is the finite sum of the Cholesky monomials
-obtained by choosing a column `k ≤ min i j` for each occurrence of each Gram entry `(i, j)`. -/
+obtained by choosing a column $`k \le \min i j` for each occurrence of each Gram entry $`(i, j)`. -/
 theorem prod_pow_partialCorrelationGram_eq_sum
     (z : strictLowerTriangle p → ℝ) (n : Fin p × Fin p → ℕ) :
     (∏ ij, partialCorrelationGram z ij.1 ij.2 ^ n ij) =
@@ -41,8 +45,8 @@ theorem prod_pow_partialCorrelationGram_eq_sum
   exact (isLowerTriangular_partialCorrelationCholesky z).prod_mul_transpose_apply_pow_eq_sum n
 
 /-- On the closed partial-correlation cube, every mixed natural monomial in the entries of
-`partialCorrelationGram z` expands into a finite sum of coordinatewise products of natural powers
-of `z ij` and nonnegative half-integer powers of `1 - z ij ^ 2`. -/
+{lean}`partialCorrelationGram z` expands into a finite sum of coordinatewise products of natural
+powers of $`z_{ij}` and nonnegative half-integer powers of $`1 - z ij^2`. -/
 theorem prod_pow_partialCorrelationGram_eq_sum_prod
     {z : strictLowerTriangle p → ℝ} (hz : ∀ ij, |z ij| ≤ 1) (n : Fin p × Fin p → ℕ) :
     (∏ ij, partialCorrelationGram z ij.1 ij.2 ^ n ij) =

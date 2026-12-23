@@ -9,17 +9,20 @@ public import TauCeti.Analysis.InnerProductSpace.Polar.Finite
 public import TauCeti.Analysis.Matrix.Polar
 
 import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary polar factor of a matrix as a linear map
 
-An invertible matrix `A` has two polar factors: the unitary factor `Units.polarUnitary A` of the
-unit `A` of the star-ordered algebra `Matrix n n 𝕜`, defined through the continuous functional
-calculus, and the canonical polar factor `LinearMap.polarFactor` of the linear map
-`Matrix.toEuclideanLin A` on `EuclideanSpace 𝕜 n`, defined through the finite-dimensional modulus.
-They agree: the matrix of the canonical polar factor is unitary, and it multiplies the positive
-matrix of the modulus to `A`, so the uniqueness of the right polar decomposition identifies it
-with `Units.polarUnitary A`.
+An invertible matrix $`A` has two polar factors: the unitary factor {name}`Units.polarUnitary` of
+the unit $`A` of the star-ordered algebra {forward_lean}`Matrix n n 𝕜`, defined through the
+continuous functional calculus, and the canonical polar factor {name}`LinearMap.polarFactor` of
+the linear map {name}`Matrix.toEuclideanLin` of $`A` on {forward_lean}`EuclideanSpace 𝕜 n`, defined
+through the finite-dimensional modulus. They agree: the matrix of the canonical polar factor is
+unitary, and it multiplies the positive matrix of the modulus to $`A`, so the uniqueness of
+the right polar decomposition identifies it with {name}`Units.polarUnitary` of $`A`.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- The unitary polar factor of an invertible matrix acts on `EuclideanSpace 𝕜 n` as the
+/-- The unitary polar factor of an invertible matrix acts on {lean}`EuclideanSpace 𝕜 n` as the
 canonical polar factor of the matrix. -/
 theorem toEuclideanLin_polarUnitary (A : GL n 𝕜) :
     toEuclideanLin (A.polarUnitary : Matrix n n 𝕜) =

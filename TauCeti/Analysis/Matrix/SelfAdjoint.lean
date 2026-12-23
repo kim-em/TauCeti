@@ -13,26 +13,35 @@ public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import Mathlib.Topology.UniformSpace.Matrix
 import TauCeti.Topology.Algebra.Module.Determinant
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius geometry and unitary conjugation on self-adjoint matrix subspaces
 
-For `[RCLike 𝕜]`, `selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)` is the real symmetric
-subspace at `𝕜 = ℝ` and the complex Hermitian subspace at `𝕜 = ℂ`. This file equips it uniformly
-over `𝕜` with the ambient Frobenius norm and real inner product `⟪A, B⟫ = RCLike.re tr(B * A)` on
-the subtype uniformity, builds `Matrix.UnitaryGroup.selfAdjointConj` as a real linear isometry
-equivalence, and reads the subspace in real diagonal and strict upper coordinates. The Borel
-structure and `volume` live in `TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic`.
+For {forward_lean}`[RCLike 𝕜]`, {forward_lean}`selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)`
+is the real symmetric subspace at $`\mathbb{k} = \mathbb{R}` and the complex Hermitian subspace at
+$`\mathbb{k} = \mathbb{C}`. This file equips it uniformly over $`\mathbb{k}` with the ambient
+Frobenius norm and real inner product
+$`\langle A, B\rangle = \operatorname{re}(\operatorname{tr}(B A))` on the subtype uniformity, builds
+{forward}`Matrix.UnitaryGroup.selfAdjointConj` as a real linear isometry equivalence, and reads the
+subspace in real diagonal and strict upper coordinates. The Borel structure and
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` live in
+{module -checked}`TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic`.
 
 ## Main declarations
 
-* `TauCeti.selfAdjointMatrixNormedAddCommGroup`, `TauCeti.selfAdjointMatrixInnerProductSpace`.
-* `selfAdjoint.coe_inner`, `selfAdjoint.isHermitian_coe`, `selfAdjoint.conjTranspose_coe`,
-  `selfAdjoint.inner_eq_rclike_re_trace_mul`, `selfAdjoint.norm_sq_eq_rclike_re_trace_sq`.
-* `Matrix.UnitaryGroup.selfAdjointConj`.
-* `TauCeti.selfAdjointCoordinates` reads the real diagonal and strict upper entries.
-* `TauCeti.selfAdjointDiagonal` embeds real diagonal entries as a self-adjoint diagonal matrix.
-* `TauCeti.unitaryConjCoordinates` expresses unitary conjugation in these coordinates.
+* {forward}`TauCeti.selfAdjointMatrixNormedAddCommGroup`,
+  {forward}`TauCeti.selfAdjointMatrixInnerProductSpace`.
+* {forward}`selfAdjoint.coe_inner`, {forward}`selfAdjoint.isHermitian_coe`,
+  {forward}`selfAdjoint.conjTranspose_coe`, {forward}`selfAdjoint.inner_eq_rclike_re_trace_mul`,
+  {forward}`selfAdjoint.norm_sq_eq_rclike_re_trace_sq`.
+* {forward}`Matrix.UnitaryGroup.selfAdjointConj`.
+* {forward}`TauCeti.selfAdjointCoordinates` reads the real diagonal and strict upper entries.
+* {forward}`TauCeti.selfAdjointDiagonal` embeds real diagonal entries as a self-adjoint diagonal
+  matrix.
+* {forward}`TauCeti.unitaryConjCoordinates` expresses unitary conjugation in these coordinates.
 -/
 
 public section
@@ -46,16 +55,18 @@ namespace TauCeti
 section instances
 variable (p : ℕ) (𝕜 : Type*) [RCLike 𝕜]
 
-/-! Scoped in `TauCeti.SelfAdjointMatrix` (and re-exported globally at `ℝ` and `ℂ`) so the global
-`ℝ` instance elaborates `selfAdjoint.submodule` with `Real.instAddCommMonoid` rather than
-`RCLike.toNormedAddCommGroup` and avoids `[RCLike ?𝕜]` branching on `ESeminormedAddMonoid`. -/
+/-! Scoped in the namespace TauCeti.SelfAdjointMatrix (and re-exported globally at $`\mathbb{R}` and
+$`\mathbb{C}`) so the global $`\mathbb{R}` instance elaborates {name}`selfAdjoint.submodule` with
+{name}`Real.instAddCommMonoid` rather than
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`RCLike.toNormedAddCommGroup` and avoids
+{lean}`[RCLike ?𝕜]` branching on {name}`ESeminormedAddMonoid`. -/
 
 section Norm
 
 variable (ι : Type*) [Fintype ι]
 
-/-- The real self-adjoint matrix subspace over `𝕜` carries the ambient Frobenius norm rebuilt on
-the subtype uniformity. -/
+/-- The real self-adjoint matrix subspace over {lean}`𝕜` carries the ambient Frobenius norm rebuilt
+on the subtype uniformity. -/
 @[expose, instance_reducible] def selfAdjointMatrixNormedAddCommGroup :
     NormedAddCommGroup (selfAdjoint.submodule ℝ (Matrix (ι) (ι) 𝕜)) :=
   letI : NormedAddCommGroup (Matrix (ι) (ι) 𝕜) := Matrix.frobeniusNormedAddCommGroup
@@ -66,8 +77,8 @@ end Norm
 
 attribute [local instance] selfAdjointMatrixNormedAddCommGroup
 
-/-- The real self-adjoint matrix subspace over `𝕜` carries the real Frobenius inner product
-(`selfAdjoint.inner_eq_rclike_re_trace_mul`). -/
+/-- The real self-adjoint matrix subspace over {lean}`𝕜` carries the real Frobenius inner product
+({forward}`selfAdjoint.inner_eq_rclike_re_trace_mul`). -/
 @[expose, instance_reducible] def selfAdjointMatrixInnerProductSpace :
     InnerProductSpace ℝ (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :=
   letI : NormedAddCommGroup (Matrix (Fin p) (Fin p) 𝕜) := Matrix.frobeniusNormedAddCommGroup
@@ -87,24 +98,24 @@ attribute [local instance] selfAdjointMatrixNormedAddCommGroup
 
 attribute [local instance] selfAdjointMatrixInnerProductSpace
 
-/-- Uniform additive group structure on the self-adjoint matrix subspace over `𝕜`. -/
+/-- Uniform additive group structure on the self-adjoint matrix subspace over {lean}`𝕜`. -/
 theorem selfAdjointMatrixIsUniformAddGroup :
     IsUniformAddGroup (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :=
   SeminormedAddCommGroup.to_isUniformAddGroup
 
-/-- Second-countable topology on the self-adjoint matrix subspace over `𝕜`. -/
+/-- Second-countable topology on the self-adjoint matrix subspace over {lean}`𝕜`. -/
 theorem selfAdjointMatrixSecondCountableTopology :
     SecondCountableTopology (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :=
   letI : ProperSpace (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :=
     FiniteDimensional.proper ℝ _
   secondCountable_of_proper
 
-/-- Completeness of the self-adjoint matrix subspace over `𝕜`. -/
+/-- Completeness of the self-adjoint matrix subspace over {lean}`𝕜`. -/
 theorem selfAdjointMatrixCompleteSpace :
     CompleteSpace (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :=
   FiniteDimensional.completeSpace ℝ _
 
-/-- Continuous extended norm on the self-adjoint matrix subspace over `𝕜`. -/
+/-- Continuous extended norm on the self-adjoint matrix subspace over {lean}`𝕜`. -/
 @[expose, instance_reducible] def selfAdjointMatrixContinuousENorm :
     ContinuousENorm (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :=
   ESeminormedAddMonoid.toContinuousENorm
@@ -127,7 +138,8 @@ open scoped Matrix.Norms.Frobenius in
 @[simp] theorem coe_inner (A B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :
     ⟪A, B⟫ = ⟪(A : Matrix (Fin p) (Fin p) 𝕜), (B : Matrix (Fin p) (Fin p) 𝕜)⟫ := (rfl)
 
-/-- Every element of `selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)` is a Hermitian matrix. -/
+/-- Every element of {lean}`selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)` is a Hermitian
+matrix. -/
 theorem isHermitian_coe (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :
     (A : Matrix (Fin p) (Fin p) 𝕜).IsHermitian := A.property
 
@@ -151,7 +163,8 @@ theorem inner_eq_rclike_re_trace_mul {ι : Type*} [Fintype ι]
     Matrix.frobenius_inner_eq_trace_conjTranspose_mul, A.property.isHermitian.eq,
     Matrix.trace_mul_comm]
 
-/-- On the self-adjoint matrix subspace over `𝕜`, `‖A‖ ^ 2 = RCLike.re tr(A ^ 2)`. -/
+/-- On the self-adjoint matrix subspace over {lean}`𝕜`,
+$`\|A\|^2 = \operatorname{re}(\operatorname{tr}(A^2))`. -/
 theorem norm_sq_eq_rclike_re_trace_sq (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) 𝕜)) :
     ‖A‖ ^ 2 = RCLike.re (((A : Matrix (Fin p) (Fin p) 𝕜) ^ 2).trace) := by
   rw [← real_inner_self_eq_norm_sq, sq]
@@ -163,8 +176,8 @@ namespace Matrix.UnitaryGroup
 section Algebra
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι]
 
-/-- Unitary conjugation `A ↦ U * A * Uᴴ` as a real linear isometry equivalence of
-`selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)`. -/
+/-- Unitary conjugation $`A \mapsto U A U^{\mathsf{H}}` as a real linear isometry equivalence of
+{lean}`selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)`. -/
 def selfAdjointConj (U : Matrix.unitaryGroup ι 𝕜) :
     selfAdjoint.submodule ℝ (Matrix ι ι 𝕜) ≃ₗᵢ[ℝ]
       selfAdjoint.submodule ℝ (Matrix ι ι 𝕜) :=
@@ -184,7 +197,7 @@ def selfAdjointConj (U : Matrix.unitaryGroup ι 𝕜) :
         (star (U : Matrix ι ι 𝕜)) (A : Matrix ι ι 𝕜) (star U).property
       rwa [star_eq_conjTranspose, Matrix.conjTranspose_conjTranspose] at hsq }
 
-/-- Ambient matrix coercion of `Matrix.UnitaryGroup.selfAdjointConj`. -/
+/-- Ambient matrix coercion of {name}`Matrix.UnitaryGroup.selfAdjointConj`. -/
 @[simp] theorem coe_selfAdjointConj_apply (U : Matrix.unitaryGroup ι 𝕜)
     (A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)) :
     (selfAdjointConj U A : Matrix ι ι 𝕜) =
@@ -200,7 +213,7 @@ theorem continuous_selfAdjointConj :
   simp only [coe_selfAdjointConj_apply]
   fun_prop
 
-/-- Ambient matrix coercion of the inverse of `Matrix.UnitaryGroup.selfAdjointConj`. -/
+/-- Ambient matrix coercion of the inverse of {name}`Matrix.UnitaryGroup.selfAdjointConj`. -/
 @[simp] theorem coe_selfAdjointConj_symm_apply (U : Matrix.unitaryGroup ι 𝕜)
     (A : selfAdjoint.submodule ℝ (Matrix ι ι 𝕜)) :
     ((selfAdjointConj U).symm A : Matrix ι ι 𝕜) =
@@ -211,7 +224,7 @@ theorem continuous_selfAdjointConj :
     selfAdjointConj (1 : Matrix.unitaryGroup ι 𝕜) = LinearIsometryEquiv.refl ℝ _ :=
   LinearIsometryEquiv.ext fun _ ↦ Subtype.ext <| by simp
 
-/-- Unitary conjugation is a left action of `Matrix.unitaryGroup`. -/
+/-- Unitary conjugation is a left action of {name}`Matrix.unitaryGroup`. -/
 theorem selfAdjointConj_mul (U V : Matrix.unitaryGroup ι 𝕜) :
     selfAdjointConj (U * V) = (selfAdjointConj V).trans (selfAdjointConj U) :=
   LinearIsometryEquiv.ext fun A ↦ Subtype.ext <| by
@@ -225,7 +238,7 @@ theorem selfAdjointConj_mul_apply (U V : Matrix.unitaryGroup ι 𝕜)
     selfAdjointConj (U * V) A = selfAdjointConj U (selfAdjointConj V A) := by
   rw [selfAdjointConj_mul, LinearIsometryEquiv.trans_apply]
 
-/-- Conjugating by `U⁻¹` is the inverse linear isometry equivalence. -/
+/-- Conjugating by $`U^{-1}` is the inverse linear isometry equivalence. -/
 @[simp] theorem selfAdjointConj_inv (U : Matrix.unitaryGroup ι 𝕜) :
     selfAdjointConj U⁻¹ = (selfAdjointConj U).symm :=
   LinearIsometryEquiv.ext fun _ ↦ Subtype.ext <| by

@@ -8,58 +8,64 @@ module
 public import TauCeti.Analysis.Matrix.SymplecticGroup.ConleyZehnder.Homotopy
 public import TauCeti.Analysis.Matrix.SymplecticGroup.Connected
 import TauCeti.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Conley–Zehnder index
 
-The Conley–Zehnder index of a path `Ψ` of symplectic matrices
-(`TauCeti.GLSymplectic.conleyZehnderIndex`) is invariant under conjugation by a constant
-symplectic matrix: `CZ(P Ψ P⁻¹) = CZ(Ψ)` (`TauCeti.GLSymplectic.conleyZehnderIndex_map_conj`).
-This is the naturality axiom of the index.
+The Conley–Zehnder index of a path $`\Psi` of symplectic matrices
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex`) is invariant under conjugation by a constant
+symplectic matrix: $`\operatorname{CZ}(P \Psi P^{-1}) = \operatorname{CZ}(\Psi)`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_conj`). This is the naturality axiom of the
+index.
 
 The proof goes through the homotopy axiom
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_finrank_eigenspace_eq`). The
-symplectic group is path connected, so `P` is joined to the identity by a path `δ`, and
-`(s, t) ↦ δ s Ψ(t) (δ s)⁻¹` is a homotopy from `Ψ` to `P Ψ P⁻¹`. Its paths
-`s ↦ δ s Ψ(0) (δ s)⁻¹` and `s ↦ δ s Ψ(1) (δ s)⁻¹` through the endpoints run through conjugates
-of a fixed matrix, so the eigenvalue `1` keeps its multiplicity along them.
+({name}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopy_of_finrank_eigenspace_eq`). The
+symplectic group is path connected, so $`P` is joined to the identity by a path $`\delta`, and
+$`(s, t) \mapsto \delta s \Psi(t) (\delta s)^{-1}` is a homotopy from $`\Psi` to $`P \Psi P^{-1}`.
+Its paths $`s \mapsto \delta s \Psi(0) (\delta s)^{-1}` and
+$`s \mapsto \delta s \Psi(1) (\delta s)^{-1}` through the endpoints run through conjugates of a
+fixed matrix, so the eigenvalue $`1` keeps its multiplicity along them.
 
-Together with the loop axiom (`TauCeti.GLSymplectic.conleyZehnderIndex_mul`) it describes how the
-index changes under a change of symplectic trivialization. Two trivializations of a symplectic
-vector bundle along a loop differ by a loop `Φ` of symplectic matrices, based at some `P`, and a
-path `Ψ` of matrices in the first trivialization becomes `t ↦ Φ(t) Ψ(t) P⁻¹` in the second. Its
-index is `CZ(Ψ) - 2 μ(Φ)`, where `μ` is the Maslov index of loops
-(`TauCeti.GLSymplectic.conleyZehnderIndex_mul_mul_refl_inv`). For the linearized flow along a
-periodic orbit this is the change of the index under a change of the trivialization along the
-orbit; the loop axiom alone covers only loops based at the identity.
+Together with the loop axiom ({name}`TauCeti.GLSymplectic.conleyZehnderIndex_mul`) it describes how
+the index changes under a change of symplectic trivialization. Two trivializations of a symplectic
+vector bundle along a loop differ by a loop $`\Phi` of symplectic matrices, based at some $`P`, and
+a path $`\Psi` of matrices in the first trivialization becomes $`t \mapsto \Phi(t) \Psi(t) P^{-1}`
+in the second. Its index is $`\operatorname{CZ}(\Psi) - 2 \mu(\Phi)`, where $`\mu` is the Maslov
+index of loops ({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_mul_mul_refl_inv`). For the
+linearized flow along a periodic orbit this is the change of the index under a change of the
+trivialization along the orbit; the loop axiom alone covers only loops based at the identity.
 
-Both indices are also natural under reindexing the coordinates: if `γ'` is pointwise the
-reindexing of a path `γ` of symplectic matrices on `n ⊕ n` along an equivalence `e : m ≃ n` acting
-on both summands, then `CZ(γ') = CZ(γ)`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_coe_eq_submatrix`), and likewise for the Maslov
-index of loops (`TauCeti.GLSymplectic.maslovIndex_eq_of_coe_eq_submatrix`). Reindexing carries
-the graph of each matrix to the graph of the reindexed matrix and the diagonal straightening to
-itself (`Matrix.graphFrame_submatrix`, `TauCeti.diagonalStraightening_submatrix`), so the
-reindexed unitary graph frames of `γ` frame the straightened graphs of `γ'`, and reindexing frames
-does not change the Maslov index of a path of frames
-(`Matrix.UnitaryGroup.maslovIndex_eq_of_coe_eq_submatrix`). This lets the indices be read in a
-symplectic basis indexed by any finite type.
+Both indices are also natural under reindexing the coordinates: if $`\gamma'` is pointwise the
+reindexing of a path $`\gamma` of symplectic matrices on $`n \oplus n` along an equivalence
+$`e : m \simeq n` acting on both summands, then
+$`\operatorname{CZ}(\gamma') = \operatorname{CZ}(\gamma)`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_coe_eq_submatrix`), and likewise for the
+Maslov index of loops ({forward}`TauCeti.GLSymplectic.maslovIndex_eq_of_coe_eq_submatrix`).
+Reindexing carries the graph of each matrix to the graph of the reindexed matrix and the diagonal
+straightening to itself ({name}`Matrix.graphFrame_submatrix`,
+{name}`TauCeti.diagonalStraightening_submatrix`), so the reindexed unitary graph frames of $`\gamma`
+frame the straightened graphs of $`\gamma'`, and reindexing frames does not change the Maslov index
+of a path of frames ({name}`Matrix.UnitaryGroup.maslovIndex_eq_of_coe_eq_submatrix`). This lets the
+indices be read in a symplectic basis indexed by any finite type.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.conleyZehnderIndex_map_conj`: naturality under conjugation by a constant
-  symplectic matrix.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_mul_mul_refl_inv`: the change of the index under a
-  change of symplectic trivialization along a loop.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_coe_eq_submatrix`,
-  `TauCeti.GLSymplectic.maslovIndex_eq_of_coe_eq_submatrix`: naturality under reindexing.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_conj`: naturality under conjugation by a
+  constant symplectic matrix.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_mul_mul_refl_inv`: the change of the index under
+  a change of symplectic trivialization along a loop.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_coe_eq_submatrix`,
+  {forward}`TauCeti.GLSymplectic.maslovIndex_eq_of_coe_eq_submatrix`: naturality under reindexing.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Theorem 2.3 (the naturality axiom).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999 (the naturality and loop axioms of the Conley–Zehnder index).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999 (the naturality and loop axioms of the Conley–Zehnder index).
 -/
 
 public section
@@ -71,8 +77,9 @@ namespace TauCeti.GLSymplectic
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Naturality of the Conley–Zehnder index.** Conjugating a path of symplectic matrices by a
-constant symplectic matrix `P` does not change its Conley–Zehnder index: `CZ(P Ψ P⁻¹) = CZ(Ψ)`. -/
+/-- *Naturality of the Conley–Zehnder index.* Conjugating a path of symplectic matrices by a
+constant symplectic matrix {lean}`P` does not change its Conley–Zehnder index:
+$`\operatorname{CZ}(P \Psi P^{-1}) = \operatorname{CZ}(\Psi)`. -/
 theorem conleyZehnderIndex_map_conj (P : GLSymplectic n ℝ) {A B : GLSymplectic n ℝ}
     (γ : Path A B) :
     conleyZehnderIndex (γ.map (f := fun X ↦ P * X * P⁻¹) (by fun_prop)) =
@@ -92,14 +99,16 @@ theorem conleyZehnderIndex_map_conj (P : GLSymplectic n ℝ) {A B : GLSymplectic
   exact (conleyZehnderIndex_eq_of_homotopy_of_finrank_eigenspace_eq γ _ F (fun t ↦ by simp [F, δ])
     (fun t ↦ by simp [F, δ]) (hk 0) (hk 1)).symm
 
-/-- **Change of symplectic trivialization along a loop.** Let `Φ` be a loop of symplectic
-matrices based at `P`, not necessarily the identity, and `γ` a path of symplectic matrices. Then
-the path `t ↦ Φ(t) γ(t) P⁻¹` has Conley–Zehnder index `CZ(γ) - 2 μ(Φ)`, where `μ` is the Maslov
-index of loops of symplectic matrices.
+/-- *Change of symplectic trivialization along a loop.* Let {lean}`Φ` be a loop of symplectic
+matrices based at {lean}`P`, not necessarily the identity, and {lean}`γ` a path of symplectic
+matrices. Then the path $`t \mapsto \Phi(t) \gamma(t) P^{-1}` has Conley–Zehnder index
+$`\operatorname{CZ}(\gamma) - 2 \mu(\Phi)`, where $`\mu` is the Maslov index of loops of symplectic
+matrices.
 
-If `γ` is the linearized flow along a periodic orbit in a symplectic trivialization of the
-tangent bundle along the orbit, and `Φ` compares a second such trivialization with the first,
-then the linearized flow in the second trivialization is `t ↦ Φ(t) γ(t) Φ(0)⁻¹`. -/
+If {lean}`γ` is the linearized flow along a periodic orbit in a symplectic trivialization of the
+tangent bundle along the orbit, and {lean}`Φ` compares a second such trivialization with the first,
+then the linearized flow in the second trivialization is
+$`t \mapsto \Phi(t) \gamma(t) \Phi(0)^{-1}`. -/
 theorem conleyZehnderIndex_mul_mul_refl_inv {P : GLSymplectic n ℝ} (Φ : Path P P)
     {A B : GLSymplectic n ℝ} (γ : Path A B) :
     conleyZehnderIndex ((Φ.mul γ).mul (Path.refl P⁻¹)) =
@@ -120,9 +129,10 @@ section Reindex
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- **Naturality under reindexing.** A path `γ'` of symplectic matrices on the coordinates
-`m ⊕ m` that is pointwise the reindexing of a path `γ` on the coordinates `n ⊕ n` along an
-equivalence `e : m ≃ n`, acting on both summands, has the same Conley–Zehnder index. -/
+/-- *Naturality under reindexing.* A path {lean}`γ'` of symplectic matrices on the coordinates
+$`m \oplus m` that is pointwise the reindexing of a path {lean}`γ` on the coordinates $`n \oplus n`
+along an equivalence $`e : m \simeq n`, acting on both summands, has the same Conley–Zehnder index.
+-/
 theorem conleyZehnderIndex_eq_of_coe_eq_submatrix {A B : GLSymplectic n ℝ}
     {A' B' : GLSymplectic m ℝ} (γ : Path A B) (γ' : Path A' B') (e : m ≃ n)
     (h : ∀ t, ((γ' t : GL (m ⊕ m) ℝ) : Matrix (m ⊕ m) (m ⊕ m) ℝ) =
@@ -146,9 +156,10 @@ theorem conleyZehnderIndex_eq_of_coe_eq_submatrix {A B : GLSymplectic n ℝ}
     Matrix.UnitaryGroup.maslovIndex_eq_of_coe_eq_submatrix (γ.map continuous_graphUnitaryFrame) δ
       (e.sumCongr e) hδ]
 
-/-- **Naturality of the Maslov index under reindexing.** A loop `γ'` of symplectic matrices on
-the coordinates `m ⊕ m` that is pointwise the reindexing of a loop `γ` on the coordinates `n ⊕ n`
-along an equivalence `e : m ≃ n`, acting on both summands, has the same Maslov index. -/
+/-- *Naturality of the Maslov index under reindexing.* A loop {lean}`γ'` of symplectic matrices on
+the coordinates $`m \oplus m` that is pointwise the reindexing of a loop {lean}`γ` on the
+coordinates $`n \oplus n` along an equivalence $`e : m \simeq n`, acting on both summands, has the
+same Maslov index. -/
 theorem maslovIndex_eq_of_coe_eq_submatrix {A : GLSymplectic n ℝ} {A' : GLSymplectic m ℝ}
     (γ : Path A A) (γ' : Path A' A') (e : m ≃ n)
     (h : ∀ t, ((γ' t : GL (m ⊕ m) ℝ) : Matrix (m ⊕ m) (m ⊕ m) ℝ) =

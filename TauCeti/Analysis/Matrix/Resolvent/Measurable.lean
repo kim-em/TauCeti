@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.Resolvent.SelfConsistency
 public import TauCeti.Analysis.Matrix.MeasurableSpace
 
+set_option doc.verso true
+
 /-!
 # Measurability of matrix minor resolvents
 

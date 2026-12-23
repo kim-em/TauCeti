@@ -9,47 +9,54 @@ public import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Nucl
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix nuclear-norm trace duality, orthogonal additivity, and low-rank decomposition
 
 Matrix specializations of the operator-level nuclear-norm theory from
-`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Nuclear`. The nuclear norm of a
-rectangular matrix `A : Matrix m n 𝕜` is represented directly as
-`TauCeti.UnitarilyInvariantSeminorm.nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m)` applied to
-`A.toEuclideanLin`, matching the convention of `TauCeti.Analysis.Matrix.SingularValues` without
-introducing a second definition.
+{module}`TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Nuclear.Basic`. The nuclear
+norm of a rectangular matrix {forward_lean}`(A : Matrix m n 𝕜)` is represented directly as
+{name}`TauCeti.UnitarilyInvariantSeminorm.nuclear` 𝕜 ({name}`EuclideanSpace` 𝕜 n)
+({name}`EuclideanSpace` 𝕜 m) applied to {name}`Matrix.toEuclideanLin` of $`A`, matching the
+convention of {module -checked}`TauCeti.Analysis.Matrix.SingularValues` without introducing a second
+definition.
 
-Because `Matrix.Norms.L2Operator` and `Matrix.Norms.Frobenius` provide competing scoped `Norm`
-instances on `Matrix m n 𝕜`, trace-duality theorem statements open `Matrix.Norms.L2Operator`
-(so `‖A‖` is the `ℓ²` operator norm and the Frobenius pairing is written explicitly as
-`(Aᴴ * B).trace` or `∑ i, ∑ j, conj (A i j) * B i j`), whereas low-rank decomposition
-theorem statements open `Matrix.Norms.Frobenius` (so `‖Δ‖` is the Frobenius norm and Frobenius
-orthogonality is `⟪Δ₁, Δ₂⟫_𝕜 = 0`).
+Because the scoped namespace Matrix.Norms.L2Operator and the scoped namespace Matrix.Norms.Frobenius
+provide competing scoped {name}`Norm` instances on {forward_lean}`Matrix m n 𝕜`, trace-duality
+theorem statements open the scoped namespace Matrix.Norms.L2Operator (so $`\|A\|` is the
+$`\mathcal{l}^2` operator norm and the Frobenius pairing is written explicitly as
+$`\operatorname{tr}(A^H B)` or $`\sum_i \sum_j \overline{A_{ij}} B_{ij}`), whereas low-rank
+decomposition theorem statements open the scoped namespace Matrix.Norms.Frobenius (so $`\|\Delta\|`
+is the Frobenius norm and Frobenius orthogonality is
+$`\langle \Delta_1, \Delta_2 \rangle_{\Bbbk} = 0`).
 
 ## Main declarations
 
-* `Matrix.nuclear_toEuclideanLin_conjTranspose`, `Matrix.nuclear_toEuclideanLin_vecMulVec`:
-  conjugate-transpose invariance and the nuclear norm of a rank-one outer product.
-* `Matrix.norm_trace_conjTranspose_mul_le_l2_opNorm_mul_nuclear`,
-  `Matrix.norm_trace_conjTranspose_mul_le_nuclear_mul_l2_opNorm`,
-  `Matrix.norm_sum_conj_mul_le_l2_opNorm_mul_nuclear`,
-  `Matrix.abs_sum_mul_le_l2_opNorm_mul_nuclear`:
-  matrix trace duality `‖tr (Aᴴ B)‖ ≤ ‖A‖ ‖B‖₁` and its entrywise and real forms.
-* `Matrix.exists_l2_opNorm_le_one_trace_conjTranspose_mul_eq_nuclear`,
-  `Matrix.exists_nuclear_le_one_trace_conjTranspose_mul_eq_l2_opNorm`:
-  attainment of matrix trace duality for both the nuclear norm and the `ℓ²` operator norm.
-* `Matrix.nuclear_toEuclideanLin_add_of_twoSidedOrthogonal`:
-  `‖A + B‖₁ = ‖A‖₁ + ‖B‖₁` whenever `Aᴴ * B = 0` and `A * Bᴴ = 0`.
-* `Matrix.exists_lowRank_decomposition`:
-  Wainwright's low-rank tangent–normal decomposition for matrices of rank at most `r`.
+* {forward}`Matrix.nuclear_toEuclideanLin_conjTranspose`,
+  {forward}`Matrix.nuclear_toEuclideanLin_vecMulVec`: conjugate-transpose invariance and the nuclear
+  norm of a rank-one outer product.
+* {forward}`Matrix.norm_trace_conjTranspose_mul_le_l2_opNorm_mul_nuclear`,
+  {forward}`Matrix.norm_trace_conjTranspose_mul_le_nuclear_mul_l2_opNorm`,
+  {forward}`Matrix.norm_sum_conj_mul_le_l2_opNorm_mul_nuclear`,
+  {forward}`Matrix.abs_sum_mul_le_l2_opNorm_mul_nuclear`: matrix trace duality
+  $`\|\operatorname{tr}(A^H B)\| \le \|A\| \, \|B\|_1` and its entrywise and real forms.
+* {forward}`Matrix.exists_l2_opNorm_le_one_trace_conjTranspose_mul_eq_nuclear`,
+  {forward}`Matrix.exists_nuclear_le_one_trace_conjTranspose_mul_eq_l2_opNorm`: attainment of matrix
+  trace duality for both the nuclear norm and the $`\mathcal{l}^2` operator norm.
+* {forward}`Matrix.nuclear_toEuclideanLin_add_of_twoSidedOrthogonal`:
+  $`\|A + B\|_1 = \|A\|_1 + \|B\|_1` whenever $`A^H B = 0` and $`A B^H = 0`.
+* {forward}`Matrix.exists_lowRank_decomposition`:
+  Wainwright's low-rank tangent–normal decomposition for matrices of rank at most $`r`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer, 1997, Section IV.2.
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
   2013, Section 7.4.
-* M. J. Wainwright, *High-Dimensional Statistics: A Non-Asymptotic Viewpoint*, Cambridge
+* M. J. Wainwright, _High-Dimensional Statistics: A Non-Asymptotic Viewpoint_, Cambridge
   University Press, 2019, Section 10.2.1.
 -/
 
@@ -69,7 +76,7 @@ theorem nuclear_toEuclideanLin_conjTranspose [DecidableEq m] (A : Matrix m n �
   rw [toEuclideanLin_conjTranspose_eq_adjoint, nuclear_apply, LinearMap.singularValues_adjoint,
     ← nuclear_apply]
 
-/-- The nuclear norm of a rank-one outer product `u vᴴ` is `‖u‖ * ‖v‖`. -/
+/-- The nuclear norm of a rank-one outer product $`u v^H` is $`\|u\| \cdot \|v\|`. -/
 @[simp]
 theorem nuclear_toEuclideanLin_vecMulVec (u : EuclideanSpace 𝕜 m) (v : EuclideanSpace 𝕜 n) :
     nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m)
@@ -86,21 +93,23 @@ section TraceDuality
 
 open scoped Matrix.Norms.L2Operator
 
-/-- **Matrix trace duality**: `‖(Aᴴ * B).trace‖ ≤ ‖A‖ * ‖B‖₁`. -/
+/-- *Matrix trace duality*: $`\|\operatorname{tr}(A^H B)\| \le \|A\| \cdot \|B\|_1`. -/
 theorem norm_trace_conjTranspose_mul_le_l2_opNorm_mul_nuclear (A B : Matrix m n 𝕜) :
     ‖(Aᴴ * B).trace‖ ≤
       ‖A‖ * nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m) B.toEuclideanLin := by
   rw [← trace_adjoint_comp_toEuclideanLin, ← opNorm_toEuclideanLin]
   exact norm_trace_adjoint_comp_le_opNorm_mul_nuclear A.toEuclideanLin B.toEuclideanLin
 
-/-- **Matrix trace duality (symmetric form)**: `‖(Aᴴ * B).trace‖ ≤ ‖A‖₁ * ‖B‖`. -/
+/-- *Matrix trace duality (symmetric form)*:
+$`\|\operatorname{tr}(A^H B)\| \le \|A\|_1 \cdot \|B\|`. -/
 theorem norm_trace_conjTranspose_mul_le_nuclear_mul_l2_opNorm (A B : Matrix m n 𝕜) :
     ‖(Aᴴ * B).trace‖ ≤
       nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m) A.toEuclideanLin * ‖B‖ := by
   rw [← trace_adjoint_comp_toEuclideanLin, ← opNorm_toEuclideanLin]
   exact norm_trace_adjoint_comp_le_nuclear_mul_opNorm A.toEuclideanLin B.toEuclideanLin
 
-/-- **Entrywise matrix trace duality**: `‖∑ i, ∑ j, conj (A i j) * B i j‖ ≤ ‖A‖ * ‖B‖₁`. -/
+/-- *Entrywise matrix trace duality*:
+$`\left\|\sum_i \sum_j \overline{A_{ij}} B_{ij}\right\| \le \|A\| \cdot \|B\|_1`. -/
 theorem norm_sum_conj_mul_le_l2_opNorm_mul_nuclear (A B : Matrix m n 𝕜) :
     ‖∑ i, ∑ j, conj (A i j) * B i j‖ ≤
       ‖A‖ * nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m) B.toEuclideanLin := by
@@ -110,15 +119,16 @@ theorem norm_sum_conj_mul_le_l2_opNorm_mul_nuclear (A B : Matrix m n 𝕜) :
   rw [htr]
   exact norm_trace_conjTranspose_mul_le_l2_opNorm_mul_nuclear A B
 
-/-- **Real entrywise matrix trace duality**: `|∑ i, ∑ j, A i j * B i j| ≤ ‖A‖ * ‖B‖₁`. -/
+/-- *Real entrywise matrix trace duality*:
+$`\left|\sum_i \sum_j A_{ij} B_{ij}\right| \le \|A\| \cdot \|B\|_1`. -/
 theorem abs_sum_mul_le_l2_opNorm_mul_nuclear (A B : Matrix m n ℝ) :
     |∑ i, ∑ j, A i j * B i j| ≤
       ‖A‖ * nuclear ℝ (EuclideanSpace ℝ n) (EuclideanSpace ℝ m) B.toEuclideanLin := by
   simpa only [Real.norm_eq_abs, conj_trivial] using
     norm_sum_conj_mul_le_l2_opNorm_mul_nuclear A B
 
-/-- **Attainment of matrix trace duality for the nuclear norm**: every matrix `B` admits a matrix
-`U` with `‖U‖ ≤ 1` and `(Uᴴ * B).trace = ‖B‖₁`. -/
+/-- *Attainment of matrix trace duality for the nuclear norm*: every matrix {lean}`B` admits a
+matrix $`U` with $`\|U\| \le 1` and $`\operatorname{tr}(U^H B) = \|B\|_1`. -/
 theorem exists_l2_opNorm_le_one_trace_conjTranspose_mul_eq_nuclear (B : Matrix m n 𝕜) :
     ∃ U : Matrix m n 𝕜, ‖U‖ ≤ 1 ∧
       (Uᴴ * B).trace =
@@ -131,8 +141,8 @@ theorem exists_l2_opNorm_le_one_trace_conjTranspose_mul_eq_nuclear (B : Matrix m
   · rw [← trace_adjoint_comp_toEuclideanLin, toEuclideanLin.apply_symm_apply]
     exact hU_tr
 
-/-- **Attainment of matrix trace duality for the `ℓ²` operator norm**: every matrix `A` admits a
-matrix `B` with `‖B‖₁ ≤ 1` and `(Aᴴ * B).trace = ‖A‖`. -/
+/-- *Attainment of matrix trace duality for the $`\mathcal{l}^2` operator norm*: every matrix
+{lean}`A` admits a matrix $`B` with $`\|B\|_1 \le 1` and $`\operatorname{tr}(A^H B) = \|A\|`. -/
 theorem exists_nuclear_le_one_trace_conjTranspose_mul_eq_l2_opNorm (A : Matrix m n 𝕜) :
     ∃ B : Matrix m n 𝕜,
       nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m) B.toEuclideanLin ≤ 1 ∧
@@ -149,8 +159,8 @@ end TraceDuality
 
 /-! ### Orthogonal additivity and low-rank decomposition -/
 
-/-- **Orthogonal additivity of the matrix nuclear norm**: if `Aᴴ * B = 0` and `A * Bᴴ = 0`, then
-`‖A + B‖₁ = ‖A‖₁ + ‖B‖₁`. -/
+/-- *Orthogonal additivity of the matrix nuclear norm*: if {lean}`Aᴴ * B = 0` and
+{lean}`A * Bᴴ = 0`, then $`\|A + B\|_1 = \|A\|_1 + \|B\|_1`. -/
 theorem nuclear_toEuclideanLin_add_of_twoSidedOrthogonal {A B : Matrix m n 𝕜}
     (h₁ : Aᴴ * B = 0) (h₂ : A * Bᴴ = 0) :
     nuclear 𝕜 (EuclideanSpace 𝕜 n) (EuclideanSpace 𝕜 m) (A + B).toEuclideanLin =
@@ -168,10 +178,12 @@ section LowRankDecomposition
 
 open scoped Matrix.Norms.Frobenius
 
-/-- **Wainwright's low-rank matrix decomposition**: if `Θ.rank ≤ r`, then every perturbation
-`Δ : Matrix m n 𝕜` decomposes as `Δ = Δ₁ + Δ₂` where `Δ₁.rank ≤ 2 * r`, `Θᴴ * Δ₂ = 0`,
-`Θ * Δ₂ᴴ = 0`, `⟪Δ₁, Δ₂⟫_𝕜 = 0`,
-`‖Θ‖₁ + ‖Δ₂‖₁ - ‖Δ₁‖₁ ≤ ‖Θ + Δ‖₁`, and `‖Δ₁‖₁ ≤ √(2 * r) * ‖Δ‖` (Frobenius norm). -/
+/-- *Wainwright's low-rank matrix decomposition*: if {lean}`Θ.rank ≤ r`, then every perturbation
+{lean}`Δ : Matrix m n 𝕜` decomposes as $`\Delta = \Delta_1 + \Delta_2` where
+$`\operatorname{rank}(\Delta_1) \le 2 r`, $`\Theta^H \Delta_2 = 0`, $`\Theta \Delta_2^H = 0`,
+$`\langle \Delta_1, \Delta_2 \rangle_{\Bbbk} = 0`,
+$`\|\Theta\|_1 + \|\Delta_2\|_1 - \|\Delta_1\|_1 \le \|\Theta + \Delta\|_1`, and
+$`\|\Delta_1\|_1 \le \sqrt{2 r} \cdot \|\Delta\|` (Frobenius norm). -/
 theorem exists_lowRank_decomposition {r : ℕ} {Θ : Matrix m n 𝕜}
     (hΘ : Θ.rank ≤ r) (Δ : Matrix m n 𝕜) :
     ∃ Δ₁ Δ₂ : Matrix m n 𝕜,

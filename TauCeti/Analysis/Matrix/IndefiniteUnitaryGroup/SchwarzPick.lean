@@ -10,29 +10,34 @@ public import TauCeti.Analysis.InnerProductSpace.Euclidean.BallDist
 import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Biholomorphism
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz-Pick contraction between complex balls
 
-A holomorphic map `f` from the open unit ball of `EuclideanSpace ℂ p` into the open unit ball of
-`EuclideanSpace ℂ q` does not increase the closed-form distance `TauCeti.ballDist`:
-`ballDist (f x) (f y) ≤ ballDist x y` for `x` and `y` in the open unit ball. The index types `p`
-and `q` can differ.
+A holomorphic map $`f` from the open unit ball of {forward_lean}`EuclideanSpace ℂ p` into the open
+unit ball of {forward_lean}`EuclideanSpace ℂ q` does not increase the closed-form distance
+{name}`TauCeti.ballDist`: $`\operatorname{ballDist}(f(x), f(y)) \le \operatorname{ballDist}(x, y)`
+for $`x` and $`y` in the open unit ball. The index types $`p` and $`q` can differ.
 
-The proof reduces to the Schwarz lemma `Complex.norm_le_norm_of_mapsTo_ball`. By transitivity of
-`U(1, p)` on the ball (`TauCeti.Matrix.indefiniteUnitaryGroup.exists_ballMap_zero_eq`), choose `g`
-with `g · 0 = x` and `h` with `h · 0 = f x`. The map `h⁻¹ ∘ f ∘ g` is holomorphic, maps the ball
-into itself and fixes `0`, so it does not increase the norm. The distance is invariant under
-`U(1, ·)` (`Matrix.GeneralLinearGroup.ballDist_ballMap`), and the distance from the origin
-`ballDist 0 w = √2 * artanh ‖w‖` (`TauCeti.ballDist_zero_left`) is monotone in `‖w‖`.
+The proof reduces to the Schwarz lemma {name}`Complex.norm_le_norm_of_mapsTo_ball`. By transitivity
+of $`U(1, p)` on the ball ({name}`TauCeti.Matrix.indefiniteUnitaryGroup.exists_ballMap_zero_eq`),
+choose $`g` with $`g \cdot 0 = x` and $`h` with $`h \cdot 0 = f x`. The map
+$`h^{-1} \circ f \circ g` is holomorphic, maps the ball into itself and fixes $`0`, so it does not
+increase the norm. The distance is invariant under $`U(1, \cdot)`
+({name}`Matrix.GeneralLinearGroup.ballDist_ballMap`), and the distance from the origin
+$`\operatorname{ballDist}(0, w) = \sqrt{2} \operatorname{artanh} \|w\|`
+({name}`TauCeti.ballDist_zero_left`) is monotone in $`\|w\|`.
 
 ## Main statements
 
-* `TauCeti.ballDist_le_ballDist_of_mapsTo_ball`: the Schwarz-Pick contraction.
+* {forward}`TauCeti.ballDist_le_ballDist_of_mapsTo_ball`: the Schwarz-Pick contraction.
 
 ## References
 
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford Mathematical Monographs, Oxford University
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford Mathematical Monographs, Oxford University
   Press (1999), Chapter 3.
 -/
 
@@ -42,9 +47,10 @@ open Metric Real Set Matrix.GeneralLinearGroup TauCeti.Matrix.indefiniteUnitaryG
 
 namespace TauCeti
 
-/-- **The Schwarz-Pick contraction**: a holomorphic map `f` from the open unit ball of
-`EuclideanSpace ℂ p` into the open unit ball of `EuclideanSpace ℂ q` does not increase the
-distance: `ballDist (f x) (f y) ≤ ballDist x y` for `x` and `y` in the open unit ball. -/
+/-- *The Schwarz-Pick contraction*: a holomorphic map {lean}`f` from the open unit ball of
+{lean}`EuclideanSpace ℂ p` into the open unit ball of {lean}`EuclideanSpace ℂ q` does not increase
+the distance: {lean}`ballDist (f x) (f y) ≤ ballDist x y` for {lean}`x` and {lean}`y` in the open
+unit ball. -/
 theorem ballDist_le_ballDist_of_mapsTo_ball {p q : Type*} [Fintype p] [Fintype q]
     {f : EuclideanSpace ℂ p → EuclideanSpace ℂ q} (hf : DifferentiableOn ℂ f (ball 0 1))
     (hmaps : MapsTo f (ball 0 1) (ball 0 1)) {x y : EuclideanSpace ℂ p} (hx : x ∈ ball 0 1)

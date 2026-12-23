@@ -11,56 +11,66 @@ import TauCeti.Analysis.Matrix.FunctionalCalculus
 import TauCeti.Analysis.Matrix.OperatorJensen
 import TauCeti.Analysis.Matrix.OperatorMonotone.Continuity
 import TauCeti.Analysis.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator monotone versus operator concave on a half-line
 
-Let `I` be an upper set of `ℝ`, that is a half-line `[a, ∞)` or `(a, ∞)` (or `ℝ` itself). A
-function `f` that is operator monotone on `I` is operator concave there, and a function bounded
-below on `I` that is operator concave there is operator monotone there. So for functions bounded
-below on `I`, in particular for nonnegative ones on `[0, ∞)`, the two notions agree.
+Let $`I` be an upper set of $`\mathbb{R}`, that is a half-line $`[a, \infty)` or $`(a, \infty)` (or
+$`\mathbb{R}` itself). A function $`f` that is operator monotone on $`I` is operator concave there,
+and a function bounded below on $`I` that is operator concave there is operator monotone there. So
+for functions bounded below on $`I`, in particular for nonnegative ones on $`[0, \infty)`, the two
+notions agree.
 
-Both directions need `I` to be an upper set: on `(-∞, 0)` the function `t ↦ -t⁻¹` is operator
-monotone but strictly convex, and on `(-∞, 0]` the function `t ↦ -t` is operator concave and
-nonnegative but decreasing. The converse also needs the lower bound: `t ↦ -t` is operator concave
-on `[0, ∞)` but decreasing.
+Both directions need $`I` to be an upper set: on $`(-\infty, 0)` the function $`t \mapsto -t^{-1}`
+is operator monotone but strictly convex, and on $`(-\infty, 0]` the function $`t \mapsto -t` is
+operator concave and nonnegative but decreasing. The converse also needs the lower bound:
+$`t \mapsto -t` is operator concave on $`[0, \infty)` but decreasing.
 
 ## Main results
 
-* `TauCeti.IsOperatorMonotoneOn.isOperatorConcaveOn`: operator monotone implies operator concave
-  on an upper set `I`.
-* `TauCeti.IsOperatorMonotoneOn.conjTranspose_mul_cfc_mul_le_cfc`: an operator monotone
-  function `f` on an upper set `I ∋ 0` with `f 0 ≥ 0` satisfies `Kᴴ f(A) K ≤ f(Kᴴ A K)` for every
-  contraction `K` and every Hermitian `A` with spectrum in `I`.
-* `TauCeti.IsMatrixConvexOn.isMatrixMonotoneOn_of_bddBelow`: at a fixed matrix order `d`, if `-f`
-  is matrix convex and `f` is bounded below on an upper set `I`, then `f` is matrix monotone there.
-* `TauCeti.IsOperatorConcaveOn.isOperatorMonotoneOn`: operator concave implies operator monotone
-  on an upper set `I`, for `f` bounded below there.
-* `TauCeti.isOperatorMonotoneOn_iff_isOperatorConcaveOn`: the equivalence, for `f` bounded below
-  on an upper set `I`.
+* {forward}`TauCeti.IsOperatorMonotoneOn.isOperatorConcaveOn`: operator monotone implies operator
+  concave on an upper set $`I`.
+* {forward}`TauCeti.IsOperatorMonotoneOn.conjTranspose_mul_cfc_mul_le_cfc`: an operator monotone
+  function $`f` on an upper set $`I \ni 0` with $`f 0 \ge 0` satisfies
+  $`K^{\mathsf{H}} f(A) K \le f(K^{\mathsf{H}} A K)` for every contraction $`K` and every Hermitian
+  $`A` with spectrum in $`I`.
+* {forward}`TauCeti.IsMatrixConvexOn.isMatrixMonotoneOn_of_bddBelow`: at a fixed matrix order $`d`,
+  if $`-f` is matrix convex and $`f` is bounded below on an upper set $`I`, then $`f` is matrix
+  monotone there.
+* {forward}`TauCeti.IsOperatorConcaveOn.isOperatorMonotoneOn`: operator concave implies operator
+  monotone on an upper set $`I`, for $`f` bounded below there.
+* {forward}`TauCeti.isOperatorMonotoneOn_iff_isOperatorConcaveOn`: the equivalence, for $`f` bounded
+  below on an upper set $`I`.
 
 ## The argument
 
 Monotone implies concave. By Davis's isometry criterion
-(`TauCeti.isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le`) it suffices to show
-`Vᴴ f(A) V ≤ f(Vᴴ A V)` for an isometry `V` and Hermitian `A` with spectrum in `I`. Let `c ∈ I` be
-the least eigenvalue of `A` and `X = Vᴴ A V ≥ c`. Let `P = V Vᴴ`, `Q = 1 - P`, and for `s ≠ 0` let
-`R = s P - s⁻¹ Q` and `B = A + Rᴴ (A - c) R ≥ A`. Then `B V = V ((1 + s²) (X - c) + c)`, so `B` maps
-the range of `V` into itself, and the functional calculus preserves this intertwining:
-`Vᴴ f(A) V ≤ Vᴴ f(B) V = f((1 + s²) (X - c) + c)`. Let `s → 0`: `f` is continuous on the interior
-of `I` (`TauCeti.IsMatrixMonotoneOn.continuousAt`), which contains every eigenvalue of `X` above
-`c`, and the perturbation fixes the eigenvalue `c`, so no continuity at `c` is needed.
+({name}`TauCeti.isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le`) it suffices to show
+$`V^{\mathsf{H}} f(A) V \le f(V^{\mathsf{H}} A V)` for an isometry $`V` and Hermitian $`A` with
+spectrum in $`I`. Let $`c \in I` be the least eigenvalue of $`A` and
+$`X = V^{\mathsf{H}} A V \ge c`. Let $`P = V V^{\mathsf{H}}`, $`Q = 1 - P`, and for $`s \ne 0` let
+$`R = s P - s^{-1} Q` and $`B = A + R^{\mathsf{H}} (A - c) R \ge A`. Then
+$`B V = V ((1 + s^2) (X - c) + c)`, so $`B` maps the range of $`V` into itself, and the functional
+calculus preserves this intertwining:
+$`V^{\mathsf{H}} f(A) V \le V^{\mathsf{H}} f(B) V = f((1 + s^2) (X - c) + c)`. Let $`s \to 0`: $`f`
+is continuous on the interior of $`I` ({name}`TauCeti.IsMatrixMonotoneOn.continuousAt`), which
+contains every eigenvalue of $`X` above $`c`, and the perturbation fixes the eigenvalue $`c`, so no
+continuity at $`c` is needed.
 
-Concave implies monotone. For `A ≤ B` with spectra in `I` and `0 < λ < 1`, write
-`B = λ A + (1 - λ) C` with `C = A + (1 - λ)⁻¹ (B - A) ≥ A`, whose spectrum lies in `I` since `I` is
-an upper set. If `f ≥ b` on `I`, concavity gives `λ f(A) + (1 - λ) b I ≤ f(B)`. Letting `λ → 1`
-gives `f(A) ≤ f(B)` without continuity. The matrix order is fixed throughout.
+Concave implies monotone. For $`A \le B` with spectra in $`I` and $`0 < \lambda < 1`, write
+$`B = \lambda A + (1 - \lambda) C` with $`C = A + (1 - \lambda)^{-1} (B - A) \ge A`, whose spectrum
+lies in $`I` since $`I` is an upper set. If $`f \ge b` on $`I`, concavity gives
+$`\lambda f(A) + (1 - \lambda) b I \le f(B)`. Letting $`\lambda \to 1` gives $`f(A) \le f(B)`
+without continuity. The matrix order is fixed throughout.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997),
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997),
   Theorem V.2.5, p. 120.
-* B. Simon, *Loewner's Theorem on Monotone Matrix Functions*, Grundlehren der mathematischen
+* B. Simon, _Loewner's Theorem on Monotone Matrix Functions_, Grundlehren der mathematischen
   Wissenschaften 354, Springer (2019), Theorem 10.2, p. 108, and Theorem 10.8, p. 110.
 -/
 
@@ -73,9 +83,10 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ} {I : Set ℝ} {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The compression inequality up to a perturbation. Let `f` be operator monotone on an upper set
-`I`, let `A` be Hermitian with spectrum in `I` and `c ≤ A` for some `c ∈ I`, let `V` be an
-isometry and `s ≠ 0`. For the compression `X = Vᴴ A V`, `Vᴴ f(A) V ≤ f((1 + s²) (X - c) + c)`. -/
+/-- The compression inequality up to a perturbation. Let {lean}`f` be operator monotone on an upper
+set {lean}`I`, let {lean}`A` be Hermitian with spectrum in {lean}`I` and $`c \le A` for some
+$`c \in I`, let {lean}`V` be an isometry and $`s \ne 0`. For the compression
+$`X = V^{\mathsf{H}} A V`, $`V^{\mathsf{H}} f(A) V \le f((1 + s^2) (X - c) + c)`. -/
 private theorem IsOperatorMonotoneOn.conjTranspose_mul_cfc_mul_le_cfc_smul_add
     (hf : IsOperatorMonotoneOn f I) (hI : IsUpperSet I) {m : Type*} [Fintype m] [DecidableEq m]
     {A : Matrix m m ℂ} (hA : A.IsHermitian) (hAI : spectrum ℝ A ⊆ I) {c : ℝ} (hcI : c ∈ I)
@@ -108,9 +119,9 @@ private theorem IsOperatorMonotoneOn.conjTranspose_mul_cfc_mul_le_cfc_smul_add
       rw [Matrix.mul_assoc, hB.cfc_mul_eq_mul_cfc hZh hBV' f, ← Matrix.mul_assoc, hV,
         Matrix.one_mul]
 
-/-- **Operator monotone implies operator concave on a half-line.** A function that is
-operator monotone on an upper set `I` of `ℝ`, such as `[a, ∞)` or `(a, ∞)`, is operator concave
-on `I`. -/
+/-- *Operator monotone implies operator concave on a half-line.* A function that is operator
+monotone on an upper set {lean}`I` of $`\mathbb{R}`, such as $`[a, \infty)` or $`(a, \infty)`, is
+operator concave on {lean}`I`. -/
 theorem IsOperatorMonotoneOn.isOperatorConcaveOn (hf : IsOperatorMonotoneOn f I)
     (hI : IsUpperSet I) : IsOperatorConcaveOn f I := by
   rw [isOperatorConcaveOn_iff, isOperatorConvexOn_iff_forall_cfc_conjTranspose_mul_mul_le]
@@ -153,10 +164,10 @@ theorem IsOperatorMonotoneOn.isOperatorConcaveOn (hf : IsOperatorMonotoneOn f I)
   rw [hZ]
   exact hf.conjTranspose_mul_cfc_mul_le_cfc_smul_add hI hA hAI hcI hcA hV hs
 
-/-- **The contraction inequality for operator monotone functions.** An operator monotone function
-`f` on an upper set `I` of `ℝ` containing `0`, with `f 0 ≥ 0`, satisfies `Kᴴ f(A) K ≤ f(Kᴴ A K)`
-for every rectangular contraction `K` (`Kᴴ K ≤ 1`) and every Hermitian `A` with spectrum in
-`I`. -/
+/-- *The contraction inequality for operator monotone functions.* An operator monotone function
+{lean}`f` on an upper set {lean}`I` of $`\mathbb{R}` containing $`0`, with {lean}`f 0 ≥ 0`,
+satisfies $`K^{\mathsf{H}} f(A) K \le f(K^{\mathsf{H}} A K)` for every rectangular contraction
+{lean}`K` ({lean}`Kᴴ * K ≤ 1`) and every Hermitian {lean}`A` with spectrum in {lean}`I`. -/
 theorem IsOperatorMonotoneOn.conjTranspose_mul_cfc_mul_le_cfc
     (hf : IsOperatorMonotoneOn f I) (hI : IsUpperSet I) (h0 : 0 ∈ I) (hf0 : 0 ≤ f 0)
     {m : Type*} [Fintype m] [DecidableEq m] {A : Matrix m m ℂ} (hA : A.IsHermitian)
@@ -165,9 +176,9 @@ theorem IsOperatorMonotoneOn.conjTranspose_mul_cfc_mul_le_cfc
   (hf.isOperatorConcaveOn hI).conjTranspose_mul_cfc_mul_le_cfc_of_conjTranspose_mul_self_le_one
     h0 hf0 hA hAI hK
 
-/-- **Matrix concave implies matrix monotone of the same order on a half-line.** If `f` is
-bounded below on an upper set `I` of `ℝ` and `-f` is matrix convex of order `d` there, then `f` is
-matrix monotone of order `d` on `I`. -/
+/-- *Matrix concave implies matrix monotone of the same order on a half-line.* If {lean}`f` is
+bounded below on an upper set {lean}`I` of $`\mathbb{R}` and $`-f` is matrix convex of order
+{lean}`d` there, then {lean}`f` is matrix monotone of order {lean}`d` on {lean}`I`. -/
 theorem IsMatrixConvexOn.isMatrixMonotoneOn_of_bddBelow {d : ℕ}
     (hf : IsMatrixConvexOn d (fun x ↦ -f x) I) (hI : IsUpperSet I) (hbdd : BddBelow (f '' I)) :
     IsMatrixMonotoneOn d f I := by
@@ -208,17 +219,18 @@ theorem IsMatrixConvexOn.isMatrixMonotoneOn_of_bddBelow {d : ℕ}
   exact le_of_tendsto hlimA
     (Filter.mem_of_superset (Ioo_mem_nhdsLT one_pos) key)
 
-/-- **Operator concave implies operator monotone on a half-line.** A function that is
-bounded below and operator concave on an upper set `I` of `ℝ` is operator monotone on `I`. -/
+/-- *Operator concave implies operator monotone on a half-line.* A function that is bounded below
+and operator concave on an upper set {lean}`I` of $`\mathbb{R}` is operator monotone on {lean}`I`.
+-/
 theorem IsOperatorConcaveOn.isOperatorMonotoneOn (hf : IsOperatorConcaveOn f I)
     (hI : IsUpperSet I) (hbdd : BddBelow (f '' I)) :
     IsOperatorMonotoneOn f I :=
   isOperatorMonotoneOn_iff.2 fun d ↦
     ((isOperatorConcaveOn_iff.1 hf).isMatrixConvexOn d).isMatrixMonotoneOn_of_bddBelow hI hbdd
 
-/-- **Operator monotone equals operator concave on a half-line** for functions bounded below:
-on an upper set `I` of `ℝ`, such as `[0, ∞)`, a function `f` bounded below on `I` is operator
-monotone on `I` if and only if it is operator concave on `I`. -/
+/-- *Operator monotone equals operator concave on a half-line* for functions bounded below: on an
+upper set {lean}`I` of $`\mathbb{R}`, such as $`[0, \infty)`, a function {lean}`f` bounded below on
+{lean}`I` is operator monotone on {lean}`I` if and only if it is operator concave on {lean}`I`. -/
 theorem isOperatorMonotoneOn_iff_isOperatorConcaveOn (hI : IsUpperSet I)
     (hbdd : BddBelow (f '' I)) :
     IsOperatorMonotoneOn f I ↔ IsOperatorConcaveOn f I :=

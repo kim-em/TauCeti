@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 import TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.QuasiReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bessel frame Gram fibers
@@ -18,10 +21,12 @@ On the open cell the cross Gram matrix of the standard frame and its translate c
 isometry up to the pointwise stabilizer of the frame on each side. The open-cell condition
 ensures that the combined frame has nonsingular Gram matrix, so Witt extension applies to a
 map that fixes the first frame and carries one translated frame to the other
-(`TauCeti.frameGram_eq_iff_exists_mul_mul_of_mem_besselOpenCell`).
+({forward}`TauCeti.frameGram_eq_iff_exists_mul_mul_of_mem_besselOpenCell`).
 
-The fiber description is that of `New.RealPlace.exists_eq_mul_gramSection_mul` in
-`grh/src/New/Spanning/Bessel/GramSection.lean` of lsernau/grh-lean at `72fead1`.
+The fiber description is that of the source's Gram-section factorization lemma (New.RealPlace,
+exists-eq-mul-gramSection-mul) in
+[grh/src/New/Spanning/Bessel/GramSection.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/GramSection.lean)
+of lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -64,8 +69,8 @@ private theorem frameColumns_gram_pair_det_ne_zero (g : G)
   exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
     (TauCeti.Matrix.det_mul_star_sub_ne_zero_of_mem_besselOpenCell hg)
 
-/-- On the Bessel open cell, the Gram fiber of `g` is exactly the double coset of `g` by the
-pointwise frame stabilizer. -/
+/-- On the Bessel open cell, the Gram fiber of {lean}`g` is exactly the double coset of {lean}`g` by
+the pointwise frame stabilizer. -/
 theorem frameGram_eq_iff_exists_mul_mul_of_mem_besselOpenCell (g h : G)
     (hg : frameGram T (mat g) ∈ TauCeti.Matrix.besselOpenCell ℂ r) :
     frameGram T (mat g) = frameGram T (mat h) ↔

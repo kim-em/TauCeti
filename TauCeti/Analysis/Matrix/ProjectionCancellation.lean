@@ -8,13 +8,17 @@ module
 public import TauCeti.Analysis.Matrix.MurrayVonNeumann
 public import TauCeti.LinearAlgebra.Matrix.ProjectionMonoid.Cancellation
 import TauCeti.LinearAlgebra.Matrix.Rank.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projection cancellation over `ℝ` and `ℂ`
+# Projection cancellation over $`\mathbb{R}` and $`\mathbb{C}`
 
-Every `RCLike` field has projection cancellation (`TauCeti.hasProjectionCancellation_rclike`):
-matrix projections over `ℝ` or `ℂ` are Murray–von Neumann equivalent exactly when they have the
-same rank, and rank is additive on block sums.
+Every {name}`RCLike` field has projection cancellation
+({forward}`TauCeti.hasProjectionCancellation_rclike`): matrix projections over $`\mathbb{R}` or
+$`\mathbb{C}` are Murray–von Neumann equivalent exactly when they have the same rank, and rank is
+additive on block sums.
 
 ## References
 
@@ -28,8 +32,9 @@ open Matrix
 
 namespace TauCeti
 
-/-- **Projection cancellation over `ℝ` and `ℂ`.** Every `RCLike` field `𝕜` has projection
-cancellation: for matrix projections `p`, `q`, `r` over `𝕜`, `p ⊕ r ∼ q ⊕ r` implies `p ∼ q`. -/
+/-- *Projection cancellation over $`\mathbb{R}` and $`\mathbb{C}`.* Every {name}`RCLike` field
+{lean}`𝕜` has projection cancellation: for matrix projections {lean}`p`, {lean}`q`, {lean}`r` over
+{lean}`𝕜`, $`p \oplus r \sim q \oplus r` implies $`p \sim q`. -/
 theorem hasProjectionCancellation_rclike (𝕜 : Type*) [RCLike 𝕜] :
     HasProjectionCancellation 𝕜 := by
   refine hasProjectionCancellation_iff.2 fun k l j p q r hpqr ↦ ?_

@@ -8,21 +8,23 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
+set_option doc.verso true
+
 /-!
 # Kernel and range constraints for positive-semidefinite block matrices
 
-For a positive-semidefinite matrix `S` on a sum of two finite coordinate types, the kernel of
+For a positive-semidefinite matrix $`S` on a sum of two finite coordinate types, the kernel of
 each diagonal block is contained in the kernel of the off-diagonal block in the same column.
 Dually, the range of each off-diagonal block is contained in the range of the diagonal block
 in the same row. These constraints allow singular covariance blocks in Schur complements
 and Gaussian conditioning.
 
-The kernel and range statements use `Matrix.toEuclideanLin` and apply over both real and
+The kernel and range statements use {name}`Matrix.toEuclideanLin` and apply over both real and
 complex scalars. All statements include zero blocks and empty coordinate types.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., 2003,
   Chapter 2 (partitioned covariance matrices and conditional Gaussian distributions).
 -/
 

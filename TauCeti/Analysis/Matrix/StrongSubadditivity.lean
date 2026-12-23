@@ -16,6 +16,9 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Vec
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of the relative entropy and strong subadditivity
@@ -24,69 +27,84 @@ This file proves that the Umegaki relative entropy of positive definite matrices
 under the partial trace, and deduces its joint convexity and the strong subadditivity of the von
 Neumann entropy.
 
-We follow Petz's proof through the relative modular operator. Matrices `X : Matrix m m 𝕜` form a
-Hilbert space under the Hilbert–Schmidt inner product `⟪X, Y⟫ = Tr (Xᴴ * Y)`; in column-stacked
-coordinates `Matrix.vec X` it is the standard inner product, `Matrix.star_vec_dotProduct_vec`.
+We follow Petz's proof through the relative modular operator. Matrices
+$`X : \operatorname{Matrix}(m, m, \Bbbk)` form a Hilbert space under the Hilbert–Schmidt inner
+product $`\langle X, Y \rangle = \operatorname{Tr}(X^{\mathsf{H}} \cdot Y)`; in column-stacked
+coordinates {forward_lean}`Matrix.vec X` it is the standard inner product,
+{name}`Matrix.star_vec_dotProduct_vec`.
 
-* The *relative modular operator* of `ρ` and `σ` is `Δ(ρ, σ) : X ↦ σ * X * ρ⁻¹`, which acts on
-  column-stacked matrices as the Kronecker product `(ρ⁻¹)ᵀ ⊗ₖ σ`
-  (`Matrix.relativeModularOperator`). For positive definite `ρ` and `σ` it is positive definite,
-  its logarithm is `X ↦ log σ * X - X * log ρ`, and the relative entropy is the quadratic form
-  `D(ρ ‖ σ) = -⟪ρ^(1/2), log Δ(ρ, σ) ρ^(1/2)⟫`.
-* For a positive definite `ρ` on a bipartite system indexed by `m × n`, with reduced matrix
-  `ρ_A = Tr₂ ρ`, the *partial-trace isometry* `V` sends `x * ρ_A^(1/2)` to `(x ⊗ₖ 1) * ρ^(1/2)`
-  (`Matrix.partialTraceIsometry`). It is an isometry, `Vᴴ * V = 1`, it sends `ρ_A^(1/2)` to
-  `ρ^(1/2)`, and it compresses relative modular operators to those of the reduced matrices:
-  `Vᴴ * Δ(ρ, σ) * V = Δ(ρ_A, σ_A)`.
+* The _relative modular operator_ of $`\rho` and $`\sigma` is
+  $`\Delta(\rho, \sigma) : X \mapsto \sigma \cdot X \cdot \rho^{-1}`, which acts on column-stacked
+  matrices as the Kronecker product $`(\rho^{-1})^{T} \otimes_k \sigma`
+  ({forward}`Matrix.relativeModularOperator`). For positive definite $`\rho` and $`\sigma` it is
+  positive definite, its logarithm is $`X \mapsto \log \sigma \cdot X - X \cdot \log \rho`, and the
+  relative entropy is the quadratic form
+  $`D(\rho \| \sigma) = -\langle \rho^{1/2}, \log \Delta(\rho, \sigma) \rho^{1/2} \rangle`.
+* For a positive definite $`\rho` on a bipartite system indexed by $`m \times n`, with reduced
+  matrix $`\rho_A = \operatorname{Tr}_2 \rho`, the _partial-trace isometry_ $`V` sends
+  $`x \cdot \rho_A^{1/2}` to $`(x \otimes_k 1) \cdot \rho^{1/2}`
+  ({forward}`Matrix.partialTraceIsometry`). It is an isometry, $`V^{\mathsf{H}} \cdot V = 1`, it
+  sends $`\rho_A^{1/2}` to $`\rho^{1/2}`, and it compresses relative modular operators to those of
+  the reduced matrices:
+  $`V^{\mathsf{H}} \cdot \Delta(\rho, \sigma) \cdot V = \Delta(\rho_A, \sigma_A)`.
 
-Jensen's operator inequality for the operator concave logarithm and the isometry `V`
-(`Matrix.PosDef.conjTranspose_mul_log_mul_le_log`) gives
-`Vᴴ * log Δ(ρ, σ) * V ≤ log Δ(ρ_A, σ_A)`. Evaluating both quadratic forms at `ρ_A^(1/2)` is the
-monotonicity `D(ρ_A ‖ σ_A) ≤ D(ρ ‖ σ)`. The logarithm is operator concave on complex matrices,
-which carry a C⋆-algebra structure, so the monotonicity and its consequences are stated over `ℂ`.
+Jensen's operator inequality for the operator concave logarithm and the isometry $`V`
+({name}`Matrix.PosDef.conjTranspose_mul_log_mul_le_log`) gives
+$`V^{\mathsf{H}} \cdot \log \Delta(\rho, \sigma) \cdot V \le \log \Delta(\rho_A, \sigma_A)`.
+Evaluating both quadratic forms at $`\rho_A^{1/2}` is the monotonicity
+$`D(\rho_A \| \sigma_A) \le D(\rho \| \sigma)`. The logarithm is operator concave on complex
+matrices, which carry a C⋆-algebra structure, so the monotonicity and its consequences are stated
+over $`\mathbb{C}`.
 
-Monotonicity applied to the block-diagonal matrices `blockDiagonal ρ` and `blockDiagonal σ` on
-`m × ι`, whose relative entropy is `∑ᵢ D(ρᵢ ‖ σᵢ)` and whose partial traces over `ι` are `∑ᵢ ρᵢ`
-and `∑ᵢ σᵢ`, gives the joint subadditivity `D(∑ᵢ ρᵢ ‖ ∑ᵢ σᵢ) ≤ ∑ᵢ D(ρᵢ ‖ σᵢ)`; with the homogeneity
-`D(c • ρ ‖ c • σ) = c D(ρ ‖ σ)` it gives the joint convexity of the relative entropy, for positive
-definite arguments.
+Monotonicity applied to the block-diagonal matrices $`\operatorname{blockDiagonal}(\rho)` and
+$`\operatorname{blockDiagonal}(\sigma)` on $`m \times \iota`, whose relative entropy is
+$`\sum_i D(\rho_i \| \sigma_i)` and whose partial traces over $`\iota` are $`\sum_i \rho_i` and
+$`\sum_i \sigma_i`, gives the joint subadditivity
+$`D(\sum_i \rho_i \| \sum_i \sigma_i) \le \sum_i D(\rho_i \| \sigma_i)`; with the homogeneity
+$`D(c \cdot \rho \| c \cdot \sigma) = c D(\rho \| \sigma)` it gives the joint convexity of the
+relative entropy, for positive definite arguments.
 
-Monotonicity applied to a positive definite state `ρ` of a tripartite system and the reference
-`1 ⊗ₖ ρ_BC`, tracing out the third factor, is the **strong subadditivity** of the entropy,
-`S(ρ) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC)`. Since the entropy is continuous on the Hermitian matrices,
-it extends to every positive semidefinite `ρ` by letting `t → 0⁺` in `ρ + t • 1`.
+Monotonicity applied to a positive definite state $`\rho` of a tripartite system and the reference
+$`1 \otimes_k \rho_{BC}`, tracing out the third factor, is the *strong subadditivity* of the
+entropy, $`S(\rho) + S(\rho_B) \le S(\rho_{AB}) + S(\rho_{BC})`. Since the entropy is continuous on
+the Hermitian matrices, it extends to every positive semidefinite $`\rho` by letting $`t \to 0^+` in
+$`\rho + t \cdot 1`.
 
 ## Main definitions
 
-* `Matrix.relativeModularOperator`: the relative modular operator `Δ(ρ, σ)` on column-stacked
-  matrices.
-* `Matrix.partialTraceIsometry`: the partial-trace isometry of a bipartite `ρ`.
+* {forward}`Matrix.relativeModularOperator`: the relative modular operator $`\Delta(\rho, \sigma)`
+  on column-stacked matrices.
+* {forward}`Matrix.partialTraceIsometry`: the partial-trace isometry of a bipartite $`\rho`.
 
 ## Main results
 
-* `Matrix.PosDef.star_vec_dotProduct_cfc_log_relativeModularOperator_mulVec_vec`: the relative
-  entropy as a quadratic form of `log Δ(ρ, σ)`.
-* `Matrix.PosDef.conjTranspose_mul_partialTraceIsometry`: `Vᴴ * V = 1`.
-* `Matrix.PosDef.conjTranspose_mul_relativeModularOperator_mul_partialTraceIsometry`: the modular
-  compression identity `Vᴴ * Δ(ρ, σ) * V = Δ(ρ_A, σ_A)`.
-* `Matrix.PosDef.relativeEntropy_partialTraceRight_le`: monotonicity of the relative entropy under
-  the partial trace, `D(Tr₂ ρ ‖ Tr₂ σ) ≤ D(ρ ‖ σ)`, for positive definite `ρ` and `σ`.
-* `Matrix.PosDef.relativeEntropy_sum_le`: joint subadditivity
-  `D(∑ᵢ ρᵢ ‖ ∑ᵢ σᵢ) ≤ ∑ᵢ D(ρᵢ ‖ σᵢ)` for positive definite `ρᵢ` and `σᵢ`.
-* `Matrix.PosDef.relativeEntropy_smul_add_smul_le`: joint convexity
-  `D(a ρ₁ + b ρ₂ ‖ a σ₁ + b σ₂) ≤ a D(ρ₁ ‖ σ₁) + b D(ρ₂ ‖ σ₂)` for `a, b ≥ 0` and positive definite
-  arguments.
-* `Matrix.PosSemidef.vonNeumannEntropy_strong_subadditivity`: strong subadditivity,
-  `S(ρ) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC)`.
+* {forward}`Matrix.PosDef.star_vec_dotProduct_cfc_log_relativeModularOperator_mulVec_vec`: the
+  relative entropy as a quadratic form of $`\log \Delta(\rho, \sigma)`.
+* {forward}`Matrix.PosDef.conjTranspose_mul_partialTraceIsometry`: $`V^{\mathsf{H}} \cdot V = 1`.
+* {forward}`Matrix.PosDef.conjTranspose_mul_relativeModularOperator_mul_partialTraceIsometry`: the
+  modular compression identity
+  $`V^{\mathsf{H}} \cdot \Delta(\rho, \sigma) \cdot V = \Delta(\rho_A, \sigma_A)`.
+* {forward}`Matrix.PosDef.relativeEntropy_partialTraceRight_le`: monotonicity of the relative
+  entropy under the partial trace,
+  $`D(\operatorname{Tr}_2 \rho \| \operatorname{Tr}_2 \sigma) \le D(\rho \| \sigma)`, for positive
+  definite $`\rho` and $`\sigma`.
+* {forward}`Matrix.PosDef.relativeEntropy_sum_le`: joint subadditivity
+  $`D(\sum_i \rho_i \| \sum_i \sigma_i) \le \sum_i D(\rho_i \| \sigma_i)` for positive definite
+  $`\rho_i` and $`\sigma_i`.
+* {forward}`Matrix.PosDef.relativeEntropy_smul_add_smul_le`: joint convexity
+  $`D(a \rho_1 + b \rho_2 \| a \sigma_1 + b \sigma_2) \le a D(\rho_1 \| \sigma_1) + b D(\rho_2 \| \sigma_2)`
+  for $`a, b \ge 0` and positive definite arguments.
+* {forward}`Matrix.PosSemidef.vonNeumannEntropy_strong_subadditivity`: strong subadditivity,
+  $`S(\rho) + S(\rho_B) \le S(\rho_{AB}) + S(\rho_{BC})`.
 
 ## References
 
-* D. Petz, *Quasi-entropies for finite quantum systems*, Rep. Math. Phys. **23** (1986), 57–65.
-* M. Ohya, D. Petz, *Quantum Entropy and Its Use*, Texts and Monographs in Physics, Springer
+* D. Petz, _Quasi-entropies for finite quantum systems_, Rep. Math. Phys. *23* (1986), 57–65.
+* M. Ohya, D. Petz, _Quantum Entropy and Its Use_, Texts and Monographs in Physics, Springer
   (1993), Chapter 1 (relative entropy, its monotonicity and strong subadditivity).
-* E. H. Lieb, M. B. Ruskai, *Proof of the strong subadditivity of quantum-mechanical entropy*,
-  J. Math. Phys. **14** (1973), 1938–1941.
-* E. A. Carlen, *Trace inequalities and quantum entropy: an introductory course*, Contemporary
+* E. H. Lieb, M. B. Ruskai, _Proof of the strong subadditivity of quantum-mechanical entropy_,
+  J. Math. Phys. *14* (1973), 1938–1941.
+* E. A. Carlen, _Trace inequalities and quantum entropy: an introductory course_, Contemporary
   Mathematics 529 (2010), Section 7.
 -/
 
@@ -102,23 +120,27 @@ namespace Matrix
 variable {𝕜 : Type*} [RCLike 𝕜] {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
   [DecidableEq n]
 
-/-- The *relative modular operator* `Δ(ρ, σ) : X ↦ σ * X * ρ⁻¹` on the Hilbert–Schmidt space of
-`m × m` matrices, as a matrix acting on column-stacked matrices `Matrix.vec X`. -/
+/-- The _relative modular operator_
+$`\Delta(\rho, \sigma) : X \mapsto \sigma \cdot X \cdot \rho^{-1}` on the Hilbert–Schmidt space of
+$`m \times m` matrices, as a matrix acting on column-stacked matrices {forward_lean}`Matrix.vec X`.
+-/
 def relativeModularOperator (ρ σ : Matrix m m 𝕜) : Matrix (m × m) (m × m) 𝕜 :=
   (ρ⁻¹)ᵀ ⊗ₖ σ
 
-/-- The relative modular operator `Δ(ρ, σ)` is the Kronecker product `(ρ⁻¹)ᵀ ⊗ₖ σ`. -/
+/-- The relative modular operator $`\Delta(\rho, \sigma)` is the Kronecker product
+{lean}`(ρ⁻¹)ᵀ ⊗ₖ σ`. -/
 theorem relativeModularOperator_def (ρ σ : Matrix m m 𝕜) :
     relativeModularOperator ρ σ = (ρ⁻¹)ᵀ ⊗ₖ σ := (rfl)
 
-/-- The relative modular operator `Δ(ρ, σ)` sends `X` to `σ * X * ρ⁻¹`. -/
+/-- The relative modular operator $`\Delta(\rho, \sigma)` sends {lean}`X` to
+$`\sigma \cdot X \cdot \rho^{-1}`. -/
 @[simp]
 theorem relativeModularOperator_mulVec_vec (ρ σ X : Matrix m m 𝕜) :
     relativeModularOperator ρ σ *ᵥ vec X = vec (σ * X * ρ⁻¹) := by
   rw [relativeModularOperator_def, kronecker_mulVec_vec, transpose_transpose]
 
-/-- For positive definite `ρ` and `σ`, the logarithm of `Δ(ρ, σ)` acts by
-`X ↦ log σ * X - X * log ρ`. -/
+/-- For positive definite {lean}`ρ` and {lean}`σ`, the logarithm of $`\Delta(\rho, \sigma)` acts by
+$`X \mapsto \log \sigma \cdot X - X \cdot \log \rho`. -/
 theorem PosDef.cfc_log_relativeModularOperator {ρ σ : Matrix m m 𝕜} (hρ : ρ.PosDef)
     (hσ : σ.PosDef) :
     cfc Real.log (relativeModularOperator ρ σ) =
@@ -129,8 +151,10 @@ theorem PosDef.cfc_log_relativeModularOperator {ρ σ : Matrix m m 𝕜} (hρ : 
   ext
   simp
 
-/-- **The relative entropy as a modular quadratic form.** For positive definite `ρ` and `σ`,
-`⟪ρ^(1/2), log Δ(ρ, σ) ρ^(1/2)⟫ = -Tr (ρ (log ρ - log σ))`, whose real part is `-D(ρ ‖ σ)`. -/
+/-- *The relative entropy as a modular quadratic form.* For positive definite {lean}`ρ` and
+{lean}`σ`,
+$`\langle \rho^{1/2}, \log \Delta(\rho, \sigma) \rho^{1/2} \rangle = -\operatorname{Tr}(\rho (\log \rho - \log \sigma))`,
+whose real part is $`-D(\rho \| \sigma)`. -/
 theorem PosDef.star_vec_dotProduct_cfc_log_relativeModularOperator_mulVec_vec {ρ σ : Matrix m m 𝕜}
     (hρ : ρ.PosDef) (hσ : σ.PosDef) :
     star (vec (CFC.sqrt ρ)) ⬝ᵥ cfc Real.log (relativeModularOperator ρ σ) *ᵥ vec (CFC.sqrt ρ) =
@@ -156,17 +180,20 @@ private theorem mulVec_vec_eq_vec_kronecker_one_mul (B : Matrix (m × n) (m × n
     Fintype.sum_prod_type, kronecker_apply, Matrix.one_apply]
   simp [mul_comm]
 
-/-- The *partial-trace isometry* of a positive definite `ρ` on a bipartite system indexed by
-`m × n`: the matrix, on column-stacked matrices, of
-`Y ↦ ((Y * ρ_A^(-1/2)) ⊗ₖ 1) * ρ^(1/2)`, where `ρ_A = Tr₂ ρ`. It sends `x * ρ_A^(1/2)` to
-`(x ⊗ₖ 1) * ρ^(1/2)`. -/
+/-- The _partial-trace isometry_ of a positive definite {lean}`ρ` on a bipartite system indexed by
+$`m \times n`: the matrix, on column-stacked matrices, of
+$`Y \mapsto ((Y \cdot \rho_A^{-1/2}) \otimes_k 1) \cdot \rho^{1/2}`, where
+$`\rho_A = \operatorname{Tr}_2 \rho`. It sends $`x \cdot \rho_A^{1/2}` to
+$`(x \otimes_k 1) \cdot \rho^{1/2}`. -/
 def partialTraceIsometry (ρ : Matrix (m × n) (m × n) 𝕜) :
     Matrix ((m × n) × (m × n)) (m × m) 𝕜 :=
   of fun p q ↦ if p.2.1 = q.2 then
     (((CFC.sqrt ρ.partialTraceRight)⁻¹ ⊗ₖ (1 : Matrix n n 𝕜)) * CFC.sqrt ρ) (q.1, p.2.2) p.1
     else 0
 
-/-- The partial-trace isometry of `ρ` sends `Y` to `((Y * ρ_A^(-1/2)) ⊗ₖ 1) * ρ^(1/2)`. -/
+/-- The partial-trace isometry of {lean}`ρ` sends {lean}`Y` to
+$`((Y \cdot \rho_A^{-1/2}) \otimes_k 1) \cdot \rho^{1/2}`.
+-/
 @[simp]
 theorem partialTraceIsometry_mulVec_vec (ρ : Matrix (m × n) (m × n) 𝕜) (Y : Matrix m m 𝕜) :
     partialTraceIsometry ρ *ᵥ vec Y =
@@ -174,7 +201,8 @@ theorem partialTraceIsometry_mulVec_vec (ρ : Matrix (m × n) (m × n) 𝕜) (Y 
   rw [partialTraceIsometry, mulVec_vec_eq_vec_kronecker_one_mul, ← Matrix.mul_assoc,
     ← mul_kronecker_mul, Matrix.one_mul]
 
-/-- The partial-trace isometry of a positive definite `ρ` sends `ρ_A^(1/2)` to `ρ^(1/2)`. -/
+/-- The partial-trace isometry of a positive definite {lean}`ρ` sends $`\rho_A^{1/2}` to
+$`\rho^{1/2}`. -/
 theorem PosDef.partialTraceIsometry_mulVec_vec_sqrt [Nonempty n]
     {ρ : Matrix (m × n) (m × n) 𝕜} (hρ : ρ.PosDef) :
     partialTraceIsometry ρ *ᵥ vec (CFC.sqrt ρ.partialTraceRight) = vec (CFC.sqrt ρ) := by
@@ -182,8 +210,8 @@ theorem PosDef.partialTraceIsometry_mulVec_vec_sqrt [Nonempty n]
     (hρ.partialTraceRight.isUnit_det_sqrt), one_kronecker_one,
     Matrix.one_mul]
 
-/-- The partial-trace isometry of a positive definite `ρ` is an isometry for the Hilbert–Schmidt
-inner product: `Vᴴ * V = 1`. -/
+/-- The partial-trace isometry of a positive definite {lean}`ρ` is an isometry for the
+Hilbert–Schmidt inner product: $`V^{\mathsf{H}} \cdot V = 1`. -/
 theorem PosDef.conjTranspose_mul_partialTraceIsometry [Nonempty n]
     {ρ : Matrix (m × n) (m × n) 𝕜} (hρ : ρ.PosDef) :
     (partialTraceIsometry ρ)ᴴ * partialTraceIsometry ρ = 1 := by
@@ -212,9 +240,10 @@ theorem PosDef.conjTranspose_mul_partialTraceIsometry [Nonempty n]
   rw [trace_mul_comm]
   simp only [Matrix.mul_assoc, mul_nonsing_inv _ hs, Matrix.mul_one]
 
-/-- **The modular compression identity.** Compressing the relative modular operator `Δ(ρ, σ)`
-by the partial-trace isometry of `ρ` gives the relative modular operator `Δ(ρ_A, σ_A)` of the
-reduced matrices `ρ_A = Tr₂ ρ` and `σ_A = Tr₂ σ`. -/
+/-- *The modular compression identity.* Compressing the relative modular operator
+$`\Delta(\rho, \sigma)` by the partial-trace isometry of {lean}`ρ` gives the relative modular
+operator $`\Delta(\rho_A, \sigma_A)` of the reduced matrices $`\rho_A = \operatorname{Tr}_2 \rho`
+and $`\sigma_A = \operatorname{Tr}_2 \sigma`. -/
 theorem PosDef.conjTranspose_mul_relativeModularOperator_mul_partialTraceIsometry [Nonempty n]
     {ρ : Matrix (m × n) (m × n) 𝕜} (hρ : ρ.PosDef) (σ : Matrix (m × n) (m × n) 𝕜) :
     (partialTraceIsometry ρ)ᴴ * relativeModularOperator ρ σ * partialTraceIsometry ρ =
@@ -249,9 +278,10 @@ theorem PosDef.relativeModularOperator {ρ σ : Matrix m m 𝕜} (hρ : ρ.PosDe
     (Matrix.relativeModularOperator ρ σ).PosDef :=
   hρ.inv.transpose.kronecker hσ
 
-/-- **Monotonicity of the relative entropy under the partial trace.** For positive definite
-complex matrices `ρ` and `σ` on a bipartite system indexed by `m × n`, tracing out the second
-factor does not increase the relative entropy: `D(Tr₂ ρ ‖ Tr₂ σ) ≤ D(ρ ‖ σ)`. -/
+/-- *Monotonicity of the relative entropy under the partial trace.* For positive definite complex
+matrices {lean}`ρ` and {lean}`σ` on a bipartite system indexed by $`m \times n`, tracing out the
+second factor does not increase the relative entropy:
+$`D(\operatorname{Tr}_2 \rho \| \operatorname{Tr}_2 \sigma) \le D(\rho \| \sigma)`. -/
 theorem PosDef.relativeEntropy_partialTraceRight_le {ρ σ : Matrix (m × n) (m × n) ℂ}
     (hρ : ρ.PosDef) (hσ : σ.PosDef) :
     relativeEntropy ρ.partialTraceRight σ.partialTraceRight ≤ relativeEntropy ρ σ := by
@@ -281,8 +311,8 @@ theorem PosDef.relativeEntropy_partialTraceRight_le {ρ σ : Matrix (m × n) (m 
 
 section JointConvexity
 
-/-- **Joint subadditivity of the relative entropy.** For positive definite complex matrices `ρᵢ`
-and `σᵢ`, `D(∑ᵢ ρᵢ ‖ ∑ᵢ σᵢ) ≤ ∑ᵢ D(ρᵢ ‖ σᵢ)`. -/
+/-- *Joint subadditivity of the relative entropy.* For positive definite complex matrices $`\rho_i`
+and $`\sigma_i`, $`D(\sum_i \rho_i \| \sum_i \sigma_i) \le \sum_i D(\rho_i \| \sigma_i)`. -/
 theorem PosDef.relativeEntropy_sum_le {ι : Type*} [Fintype ι] {ρ σ : ι → Matrix m m ℂ}
     (hρ : ∀ i, (ρ i).PosDef) (hσ : ∀ i, (σ i).PosDef) :
     relativeEntropy (∑ i, ρ i) (∑ i, σ i) ≤ ∑ i, relativeEntropy (ρ i) (σ i) := by
@@ -292,9 +322,10 @@ theorem PosDef.relativeEntropy_sum_le {ι : Type*} [Fintype ι] {ρ σ : ι → 
   exact (posDef_blockDiagonal_iff.2 hρ).relativeEntropy_partialTraceRight_le
     (posDef_blockDiagonal_iff.2 hσ)
 
-/-- **Joint convexity of the relative entropy.** For positive definite complex matrices `ρ₁`,
-`ρ₂`, `σ₁`, `σ₂` and `a, b ≥ 0`,
-`D(a • ρ₁ + b • ρ₂ ‖ a • σ₁ + b • σ₂) ≤ a D(ρ₁ ‖ σ₁) + b D(ρ₂ ‖ σ₂)`. -/
+/-- *Joint convexity of the relative entropy.* For positive definite complex matrices {lean}`ρ₁`,
+{lean}`ρ₂`, {lean}`σ₁`, {lean}`σ₂` and $`a, b \ge 0`,
+$`D(a \cdot \rho_1 + b \cdot \rho_2 \| a \cdot \sigma_1 + b \cdot \sigma_2) \le a D(\rho_1 \| \sigma_1) + b D(\rho_2 \| \sigma_2)`.
+-/
 theorem PosDef.relativeEntropy_smul_add_smul_le {ρ₁ ρ₂ σ₁ σ₂ : Matrix m m ℂ} (hρ₁ : ρ₁.PosDef)
     (hρ₂ : ρ₂.PosDef) (hσ₁ : σ₁.PosDef) (hσ₂ : σ₂.PosDef) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     relativeEntropy (a • ρ₁ + b • ρ₂) (a • σ₁ + b • σ₂) ≤
@@ -312,7 +343,7 @@ theorem PosDef.relativeEntropy_smul_add_smul_le {ρ₁ ρ₂ σ₁ σ₂ : Matri
 end JointConvexity
 
 /-- Strong subadditivity for positive definite matrices, by monotonicity of the relative entropy
-under the partial trace over the third factor, applied to `ρ` and `1 ⊗ₖ ρ_BC`. -/
+under the partial trace over the third factor, applied to {lean}`ρ` and $`1 \otimes_k \rho_{BC}`. -/
 private theorem PosDef.vonNeumannEntropy_add_le {a b c : Type*} [Fintype a] [DecidableEq a]
     [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c]
     {ρ : Matrix ((a × b) × c) ((a × b) × c) ℂ} (hρ : ρ.PosDef) :
@@ -354,10 +385,11 @@ private theorem PosDef.vonNeumannEntropy_add_le {a b c : Type*} [Fintype a] [Dec
   rw [hlog, EReal.coe_le_coe_iff] at hmono
   linarith
 
-/-- **Strong subadditivity of the von Neumann entropy.** For a positive semidefinite complex matrix
-`ρ` on a tripartite system indexed by `(a × b) × c`, with reduced matrices `ρ_AB = Tr₃ ρ`,
-`ρ_B = Tr₁ ρ_AB` and `ρ_BC = Tr₁ ρ` (after regrouping the indices to `a × (b × c)`),
-`S(ρ) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC)`. -/
+/-- *Strong subadditivity of the von Neumann entropy.* For a positive semidefinite complex matrix
+{lean}`ρ` on a tripartite system indexed by $`(a \times b) \times c`, with reduced matrices
+$`\rho_{AB} = \operatorname{Tr}_3 \rho`, $`\rho_B = \operatorname{Tr}_1 \rho_{AB}` and
+$`\rho_{BC} = \operatorname{Tr}_1 \rho` (after regrouping the indices to $`a \times (b \times c)`),
+$`S(\rho) + S(\rho_B) \le S(\rho_{AB}) + S(\rho_{BC})`. -/
 theorem PosSemidef.vonNeumannEntropy_strong_subadditivity
     {a b c : Type*} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] [Fintype c]
     [DecidableEq c] {ρ : Matrix ((a × b) × c) ((a × b) × c) ℂ} (hρ : ρ.PosSemidef) :

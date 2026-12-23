@@ -12,21 +12,23 @@ public import TauCeti.Analysis.Matrix.Resolvent.Basic
 import TauCeti.Analysis.Matrix.Eigenvalues.Gram
 import TauCeti.Analysis.Matrix.Spectrum
 
+set_option doc.verso true
+
 /-!
 # The negative second-moment identity
 
 For a real or complex rectangular matrix with linearly independent rows, the sum of the
 reciprocal squared singular values is the sum of the reciprocal squared distances of the rows
 from the spans of the other rows. The singular-value sum runs over the row dimension, so the
-artificial zero tail of `LinearMap.singularValues` is excluded.
+artificial zero tail of {name}`LinearMap.singularValues` is excluded.
 
-The intermediate trace formula identifies this sum with the real trace of `(A * Aᴴ)⁻¹`.
-The identity converts control of row distances into control of small singular values.
-Empty row types are allowed; both sums are then empty.
+The intermediate trace formula identifies this sum with the real trace of
+$`(A A^{\mathsf{H}})^{-1}`. The identity converts control of row distances into control of small
+singular values. Empty row types are allowed; both sums are then empty.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, Section 2.7, negative second-moment identity.
+* T. Tao, _Topics in Random Matrix Theory_, Section 2.7, negative second-moment identity.
 -/
 
 public section
@@ -55,7 +57,7 @@ theorem re_trace_mul_conjTranspose_self_inv_eq_sum_inv_sq_singularValues
   exact hH.sum_comp_eigenvalues fun x ↦ x⁻¹
 
 omit [DecidableEq m] in
-/-- **The negative second-moment identity.** For a matrix with linearly independent rows,
+/-- *The negative second-moment identity.* For a matrix with linearly independent rows,
 the sum of reciprocal squared singular values equals the sum of reciprocal squared distances
 of each row from the span of all the other rows. This includes rectangular matrices and the
 empty matrix. -/

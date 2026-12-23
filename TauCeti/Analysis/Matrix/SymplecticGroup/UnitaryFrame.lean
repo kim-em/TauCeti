@@ -8,37 +8,41 @@ module
 public import TauCeti.LinearAlgebra.TotallyReal.Lagrangian
 public import TauCeti.LinearAlgebra.TotallyReal.RealCoord
 import TauCeti.Geometry.Symplectic.WittExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary frames of images of Lagrangians under symplectic matrices
 
-A real symplectic matrix `Ψ` acts on `ℂⁿ` in the real coordinates `(Re z, Im z)`
-(`Matrix.realCoordLin`), and maps the Lagrangian `U ℝⁿ` framed by a unitary matrix `U` to a
-Lagrangian with the invertible frame `Matrix.realCoordMul Ψ U` (`Matrix.det_realCoordMul_ne_zero`).
-Its real orthonormalization is a unitary frame of the image
-(`TauCeti.GLSymplectic.imageUnitaryFrame`), continuous in `Ψ` and `U`
-(`TauCeti.GLSymplectic.continuous_imageUnitaryFrame`). A symplectic matrix is a linear
-isomorphism, so it keeps the dimension of the intersection of two Lagrangians
-(`TauCeti.GLSymplectic.finrank_realImage_imageUnitaryFrame_inf`).
+A real symplectic matrix $`\Psi` acts on $`\mathbb{C}^n` in the real coordinates
+$`(\operatorname{Re} z, \operatorname{Im} z)` ({name}`Matrix.realCoordLin`), and maps the Lagrangian
+$`U \mathbb{R}^n` framed by a unitary matrix $`U` to a Lagrangian with the invertible frame
+`Matrix.realCoordMul Ψ U` ({name}`Matrix.det_realCoordMul_ne_zero`). Its real orthonormalization is
+a unitary frame of the image ({forward}`TauCeti.GLSymplectic.imageUnitaryFrame`), continuous in
+$`\Psi` and $`U` ({forward}`TauCeti.GLSymplectic.continuous_imageUnitaryFrame`). A symplectic matrix
+is a linear isomorphism, so it keeps the dimension of the intersection of two Lagrangians
+({forward}`TauCeti.GLSymplectic.finrank_realImage_imageUnitaryFrame_inf`).
 
-Every real-linear symplectomorphism of `ℂⁿ` for `Im ⟪·, ·⟫` acts in real coordinates by a
-symplectic matrix (`Matrix.exists_realCoordLin_eq_of_isSymplectomorphism`). By the
-linear Darboux theorem some symplectomorphism carries the Lagrangian `ℝⁿ`
-(`TauCeti.isLagrangian_realSubspace`) onto any given Lagrangian `L`, so moving the identity frame
-of `ℝⁿ` by its matrix gives a unitary frame of `L`: every Lagrangian subspace of `ℂⁿ` is `U ℝⁿ` for
-a unitary matrix `U` (`Matrix.UnitaryGroup.exists_realImage_eq_of_isLagrangian`).
+Every real-linear symplectomorphism of $`\mathbb{C}^n` for `Im ⟪·, ·⟫` acts in real coordinates by a
+symplectic matrix ({forward}`Matrix.exists_realCoordLin_eq_of_isSymplectomorphism`). By the linear
+Darboux theorem some symplectomorphism carries the Lagrangian $`\mathbb{R}^n`
+({name}`TauCeti.isLagrangian_realSubspace`) onto any given Lagrangian $`L`, so moving the identity
+frame of $`\mathbb{R}^n` by its matrix gives a unitary frame of $`L`: every Lagrangian subspace of
+$`\mathbb{C}^n` is $`U \mathbb{R}^n` for a unitary matrix $`U`
+({forward}`Matrix.UnitaryGroup.exists_realImage_eq_of_isLagrangian`).
 
 ## Main declarations
 
-* `TauCeti.GLSymplectic.imageUnitaryFrame`: a unitary frame of the image of a Lagrangian under a
-  symplectic matrix.
-* `TauCeti.GLSymplectic.realImage_imageUnitaryFrame`: it frames the image.
-* `Matrix.UnitaryGroup.exists_realImage_eq_of_isLagrangian`: Lagrangian subspaces of `ℂⁿ` have
-  unitary frames.
+* {forward}`TauCeti.GLSymplectic.imageUnitaryFrame`: a unitary frame of the image of a Lagrangian
+  under a symplectic matrix.
+* {forward}`TauCeti.GLSymplectic.realImage_imageUnitaryFrame`: it frames the image.
+* {forward}`Matrix.UnitaryGroup.exists_realImage_eq_of_isLagrangian`: Lagrangian subspaces of
+  $`\mathbb{C}^n` have unitary frames.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.3 (the action of the symplectic group on the Lagrangian
   Grassmannian).
 -/
@@ -65,17 +69,18 @@ private theorem coe_realCoordMulUnit (Ψ : GLSymplectic n ℝ) (U : unitaryGroup
       realCoordMul ((Ψ : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) U :=
   IsUnit.unit_spec _
 
-/-- **A unitary frame of the image of a Lagrangian under a symplectic matrix.** The image
-`Ψ (U ℝⁿ)` of the Lagrangian `U ℝⁿ` under a symplectic matrix `Ψ`, acting on `ℂⁿ` in real
-coordinates (`Matrix.realCoordLin`), is again Lagrangian; this is the real orthonormalization of
-its frame `Matrix.realCoordMul Ψ U`, which is unitary. -/
+/-- *A unitary frame of the image of a Lagrangian under a symplectic matrix.* The image `Ψ (U ℝⁿ)`
+of the Lagrangian $`U \mathbb{R}^n` under a symplectic matrix {lean}`Ψ`, acting on $`\mathbb{C}^n`
+in real coordinates ({name}`Matrix.realCoordLin`), is again Lagrangian; this is the real
+orthonormalization of its frame `Matrix.realCoordMul Ψ U`, which is unitary. -/
 def imageUnitaryFrame (Ψ : GLSymplectic n ℝ) (U : unitaryGroup n ℂ) : unitaryGroup n ℂ :=
   ⟨realOrthonormalize (realCoordMulUnit Ψ U), realOrthonormalize_mem_unitaryGroup (by
     rw [coe_realCoordMulUnit,
       map_im_conjTranspose_mul_self_realCoordMul (mem_iff_mem_symplecticGroup.1 Ψ.property),
       map_im_conjTranspose_mul_self_of_mem_unitaryGroup U.property])⟩
 
-/-- `TauCeti.GLSymplectic.imageUnitaryFrame Ψ U` frames the image of `U ℝⁿ` under `Ψ`. -/
+/-- {lean}`TauCeti.GLSymplectic.imageUnitaryFrame Ψ U` frames the image of $`U \mathbb{R}^n` under
+{lean}`Ψ`. -/
 @[simp]
 theorem realImage_imageUnitaryFrame (Ψ : GLSymplectic n ℝ) (U : unitaryGroup n ℂ) :
     (imageUnitaryFrame Ψ U : Matrix n n ℂ).realImage =
@@ -129,8 +134,8 @@ open TauCeti TauCeti.SymplecticForm
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A linear symplectomorphism of `ℂⁿ` for `Im ⟪·, ·⟫` is `Matrix.realCoordLin P` for a
-symplectic matrix `P`, read in the symplectic subgroup of the general linear group. -/
+/-- A linear symplectomorphism of $`\mathbb{C}^n` for `Im ⟪·, ·⟫` is `Matrix.realCoordLin P` for a
+symplectic matrix $`P`, read in the symplectic subgroup of the general linear group. -/
 theorem exists_realCoordLin_eq_of_isSymplectomorphism
     {g : EuclideanSpace ℂ n ≃ₗ[ℝ] EuclideanSpace ℂ n}
     (hg : IsSymplectomorphism (imInnerSymplecticForm _) (imInnerSymplecticForm _) g) :
@@ -147,8 +152,9 @@ theorem exists_realCoordLin_eq_of_isSymplectomorphism
 
 namespace UnitaryGroup
 
-/-- **Lagrangian subspaces of `ℂⁿ` have unitary frames.** Every Lagrangian subspace of `ℂⁿ`, for
-the form `Im ⟪·, ·⟫`, is the image `U ℝⁿ` of `ℝⁿ` under a unitary matrix `U`. -/
+/-- *Lagrangian subspaces of $`\mathbb{C}^n` have unitary frames.* Every Lagrangian subspace of
+$`\mathbb{C}^n`, for the form `Im ⟪·, ·⟫`, is the image $`U \mathbb{R}^n` of $`\mathbb{R}^n` under a
+unitary matrix $`U`. -/
 theorem exists_realImage_eq_of_isLagrangian {L : Submodule ℝ (EuclideanSpace ℂ n)}
     (hL : (imInnerSymplecticForm (EuclideanSpace ℂ n)).IsLagrangian L) :
     ∃ U : unitaryGroup n ℂ, (U : Matrix n n ℂ).realImage = L := by

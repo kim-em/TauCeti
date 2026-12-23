@@ -12,6 +12,8 @@ public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Algebra.BigOperators.Finset.Pairs
 public import TauCeti.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Strict upper coordinates for skew-adjoint matrices
 

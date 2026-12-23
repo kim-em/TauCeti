@@ -12,18 +12,20 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
 
+set_option doc.verso true
+
 /-!
 # Spectral measures of Hermitian dilations
 
-The spectral measure of the Hermitian dilation `[[0, Aᴴ], [A, 0]]` of a square matrix
-is the symmetrized singular-value measure of `A`. For nonreal `z`, its resolvent transform
-at `z` equals `z` times the transform of the squared singular-value measure at `z²`.
-In particular, for `A = X - a • 1`, block resolvent estimates for the dilation give
-information about the singular values needed in Girko's hermitization.
+The spectral measure of the Hermitian dilation $`\begin{pmatrix} 0 & A^H \\ A & 0 \end{pmatrix}` of
+a square matrix is the symmetrized singular-value measure of $`A`. For nonreal $`z`, its resolvent
+transform at $`z` equals $`z` times the transform of the squared singular-value measure at $`z^2`.
+In particular, for $`A = X - a \cdot 1`, block resolvent estimates for the dilation give information
+about the singular values needed in Girko's hermitization.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probability Surveys 9 (2012),
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probability Surveys 9 (2012),
   Lemma 4.19.
 -/
 
@@ -38,8 +40,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
-/-- The resolvent transform of the Hermitian dilation of a square matrix at `z` equals
-`z` times the Gram spectral transform at `z²`, for nonreal `z`. -/
+/-- The resolvent transform of the Hermitian dilation of a square matrix at {lean}`z` equals
+{lean}`z` times the Gram spectral transform at $`z^2`, for nonreal {lean}`z`. -/
 theorem resolventTransform_spectralMeasure_fromBlocks_zero_conjTranspose
     (A : Matrix n n ℂ) {z : ℂ} (hz : z.im ≠ 0) :
     let D := fromBlocks 0 Aᴴ A 0

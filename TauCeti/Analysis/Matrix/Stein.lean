@@ -11,26 +11,29 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.DiscreteLyapunov
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Analysis.Normed.Algebra.Stein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stein equation for real matrices
 
-For the iteration `x (k + 1) = A x k`, the Stein equation `Aᵀ * P * A - P = -Q` says that
-the quadratic form of `P` decreases by the quadratic form of `Q` in one step.
+For the iteration $`x(k + 1) = A \cdot x(k)`, the Stein equation $`A^T \cdot P \cdot A - P = -Q`
+says that the quadratic form of $`P` decreases by the quadratic form of $`Q` in one step.
 
-When `A` is Schur stable, summing those decrements along each orbit gives the solution
-`P = ∑' k, Aᵀ ^ k * Q * A ^ k`. The series converges even for nonsymmetric `Q`. The positivity
-and stability implications then follow from the discrete Lyapunov inequalities.
+When $`A` is Schur stable, summing those decrements along each orbit gives the solution
+$`P = \sum_{k} (A^T)^k \cdot Q \cdot A^k`. The series converges even for nonsymmetric $`Q`. The
+positivity and stability implications then follow from the discrete Lyapunov inequalities.
 
 ## Main results
 
-* `Matrix.IsSchurStable.stein_eq_iff`: the series gives the unique solution.
-* `Matrix.isSchurStable_iff_forall_posDef_exists_posDef`: Schur stability is equivalent to
-  existence of a positive definite solution for every positive definite `Q`.
+* {forward}`Matrix.IsSchurStable.stein_eq_iff`: the series gives the unique solution.
+* {forward}`Matrix.isSchurStable_iff_forall_posDef_exists_posDef`: Schur stability is equivalent to
+  existence of a positive definite solution for every positive definite $`Q`.
 
 ## References
 
-* E. D. Sontag, *Mathematical Control Theory*, second edition, Lemma/Exercise 5.7.19, p. 231.
+* E. D. Sontag, _Mathematical Control Theory_, second edition, Lemma/Exercise 5.7.19, p. 231.
 -/
 
 public section
@@ -65,7 +68,7 @@ private theorem stein_eq_iff_sub_conjTranspose_mul_mul {P Q : Matrix n n ℝ} :
     Aᵀ * P * A - P = -Q ↔ P - Aᴴ * P * A = Q := by
   rw [conjTranspose_eq_transpose_of_trivial, ← neg_sub, neg_inj]
 
-/-- **Stein's theorem.** A real matrix is Schur stable if and only if every positive definite
+/-- *Stein's theorem.* A real matrix is Schur stable if and only if every positive definite
 right-hand side admits a positive definite solution of the Stein equation. -/
 theorem isSchurStable_iff_forall_posDef_exists_posDef (A : Matrix n n ℝ) :
     A.IsSchurStable ↔

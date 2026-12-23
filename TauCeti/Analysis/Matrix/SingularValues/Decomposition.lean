@@ -7,39 +7,47 @@ module
 
 public import TauCeti.Analysis.Matrix.SingularValues
 public import TauCeti.Analysis.Matrix.EuclideanLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The singular value decomposition in matrix form
 
-`Matrix.rectDiagonal d` is the `m × n` matrix with `d i` at position `(i, i)` and `0`
-elsewhere, and `Matrix.singularValueDiagonal A` is the rectangular diagonal matrix of the singular
-values of `A`, which are Mathlib's `LinearMap.singularValues` of `Matrix.toEuclideanLin A`.
+{forward}`Matrix.rectDiagonal` $`d` is the $`m \times n` matrix with $`d(i)` at position $`(i, i)`
+and $`0` elsewhere, and {forward}`Matrix.singularValueDiagonal` $`A` is the rectangular diagonal
+matrix of the singular values of $`A`, which are Mathlib's {name}`LinearMap.singularValues` of
+{name}`Matrix.toEuclideanLin` $`A`.
 
-Every `m × n` matrix `A` over `ℝ` or `ℂ` has a singular value decomposition `Uᴴ A V = Σ`, with
-`U`, `V` unitary and `Σ` the rectangular diagonal of the singular values in decreasing order, and
-the diagonal of such a factorization is determined by `A`.
+Every $`m \times n` matrix $`A` over $`\mathbb{R}` or $`\mathbb{C}` has a singular value
+decomposition $`U^{\mathsf{H}} A V = \Sigma`, with $`U`, $`V` unitary and $`\Sigma` the rectangular
+diagonal of the singular values in decreasing order, and the diagonal of such a factorization is
+determined by $`A`.
 
 ## Main definitions
 
-* `Matrix.rectDiagonal d`: the rectangular diagonal matrix with diagonal `d 0, d 1, …`.
-* `Matrix.singularValueDiagonal A`: the rectangular diagonal matrix of the singular values of `A`.
+* {forward}`Matrix.rectDiagonal` $`d`: the rectangular diagonal matrix with diagonal
+  $`d 0, d 1, \ldots`.
+* {forward}`Matrix.singularValueDiagonal` $`A`: the rectangular diagonal matrix of the singular
+  values of $`A`.
 
 ## Main results
 
-* `Matrix.singularValues_rectDiagonal`: a rectangular diagonal matrix with nonnegative entries,
-  decreasing on the first `min m n` indices, has these entries as its singular values.
-* `Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal`: the singular value
+* {forward}`Matrix.singularValues_rectDiagonal`: a rectangular diagonal matrix with nonnegative
+  entries, decreasing on the first $`\min(m, n)` indices, has these entries as its singular values.
+* {forward}`Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal`: the singular value
   decomposition.
-* `Matrix.singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal`: uniqueness of its diagonal.
+* {forward}`Matrix.singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal`: uniqueness of its
+  diagonal.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press
   (2013), Theorem 7.3.5.
-* L. N. Trefethen and D. Bau, *Numerical Linear Algebra*, SIAM (1997), Theorems 4.1 and 5.1–5.5.
+* L. N. Trefethen and D. Bau, _Numerical Linear Algebra_, SIAM (1997), Theorems 4.1 and 5.1–5.5.
 * The singular value decomposition is adapted from
-  `exists_unitary_conjTranspose_mul_eq_singularValueDiagonal` in
-  `NASC/EigenvalueMethods/DecompositionsAndIteration.lean` of
+  {forward (full := Matrix.exists_unitary_conjTranspose_mul_eq_singularValueDiagonal)}`exists_unitary_conjTranspose_mul_eq_singularValueDiagonal`
+  in the file NASC/EigenvalueMethods/DecompositionsAndIteration.lean of
   https://github.com/bjbraams/lean-NASC.
 -/
 
@@ -55,8 +63,8 @@ section RectDiagonal
 
 variable {l m n : ℕ}
 
-/-- The `m × n` rectangular diagonal matrix with diagonal `d 0, d 1, …`: its entry at `(i, j)` is
-`d i` when `i` and `j` are the same natural number, and `0` otherwise. -/
+/-- The $`m \times n` rectangular diagonal matrix with diagonal $`d 0, d 1, \ldots`: its entry at
+$`(i, j)` is $`d(i)` when $`i` and $`j` are the same natural number, and $`0` otherwise. -/
 def rectDiagonal (d : ℕ → ℝ) : Matrix (Fin m) (Fin n) 𝕜 :=
   fun i j ↦ if i.val = j.val then (d i.val : 𝕜) else 0
 
@@ -83,8 +91,8 @@ theorem conjTranspose_rectDiagonal (d : ℕ → ℝ) :
   · rw [RCLike.star_def, RCLike.conj_ofReal, h]
   · exact star_zero _
 
-/-- The product of an `l × m` and an `m × n` rectangular diagonal matrix is the `l × n`
-rectangular diagonal matrix of the products of the diagonals, cut off at `m`. -/
+/-- The product of an $`l \times m` and an $`m \times n` rectangular diagonal matrix is the
+$`l \times n` rectangular diagonal matrix of the products of the diagonals, cut off at {lean}`m`. -/
 theorem rectDiagonal_mul_rectDiagonal (d e : ℕ → ℝ) :
     (rectDiagonal d : Matrix (Fin l) (Fin m) 𝕜) * (rectDiagonal e : Matrix (Fin m) (Fin n) 𝕜) =
       rectDiagonal fun i ↦ if i < m then d i * e i else 0 := by
@@ -102,7 +110,7 @@ theorem rectDiagonal_mul_rectDiagonal (d e : ℕ → ℝ) :
     · simp [hij, show j.val ≠ k.val from fun h ↦ hik (hij.trans h)]
     · simp [hij]
 
-/-- The rectangular diagonal matrix of the singular values of `A`. -/
+/-- The rectangular diagonal matrix of the singular values of {lean}`A`. -/
 def singularValueDiagonal (A : Matrix (Fin m) (Fin n) 𝕜) : Matrix (Fin m) (Fin n) 𝕜 :=
   rectDiagonal fun i ↦ A.toEuclideanLin.singularValues i
 
@@ -129,9 +137,9 @@ theorem adjoint_comp_toEuclideanLin_rectDiagonal_apply (d : ℕ → ℝ) (k : Fi
   congr 1
   split_ifs <;> simp [sq]
 
-/-- **Singular values of a rectangular diagonal matrix.** If `d` is nonnegative and decreasing on
-the first `min m n` indices, the singular values of the `m × n` rectangular diagonal matrix of `d`
-are `d 0, …, d (min m n - 1)`. -/
+/-- *Singular values of a rectangular diagonal matrix.* If {lean}`d` is nonnegative and decreasing
+on the first {lean}`min m n` indices, the singular values of the $`m \times n` rectangular diagonal
+matrix of {lean}`d` are {lean}`d 0`, …, {lean}`d (min m n - 1)`. -/
 theorem singularValues_rectDiagonal (d : ℕ → ℝ) (hd : ∀ i < min m n, 0 ≤ d i)
     (hanti : AntitoneOn d (Set.Iio (min m n))) (i : ℕ) (hi : i < min m n) :
     (rectDiagonal (𝕜 := 𝕜) (m := m) (n := n) d).toEuclideanLin.singularValues i = d i := by
@@ -151,9 +159,9 @@ theorem singularValues_rectDiagonal (d : ℕ → ℝ) (hd : ∀ i < min m n, 0 �
   simp only [μ, (lt_min_iff.1 hi).1, ↓reduceIte] at h
   exact (sq_eq_sq₀ (LinearMap.singularValues_nonneg _ _) (hd i hi)).1 h
 
-/-- **The singular value decomposition.** For every `m × n` matrix `A` there are unitary
-matrices `U`, `V` (orthogonal over `ℝ`) such that `Uᴴ A V` is the rectangular diagonal matrix of
-the singular values of `A`, in decreasing order. -/
+/-- *The singular value decomposition.* For every $`m \times n` matrix {lean}`A` there are unitary
+matrices $`U`, $`V` (orthogonal over $`\mathbb{R}`) such that $`U^{\mathsf{H}} A V` is the
+rectangular diagonal matrix of the singular values of {lean}`A`, in decreasing order. -/
 theorem exists_unitary_conjTranspose_mul_eq_singularValueDiagonal
     (A : Matrix (Fin m) (Fin n) 𝕜) :
     ∃ U ∈ unitary (Matrix (Fin m) (Fin m) 𝕜), ∃ V ∈ unitary (Matrix (Fin n) (Fin n) 𝕜),
@@ -174,9 +182,10 @@ theorem exists_unitary_conjTranspose_mul_eq_singularValueDiagonal
   refine ⟨(star U : unitaryGroup (Fin m) 𝕜), (star U).property, V, V.property, ?_⟩
   simpa only [Unitary.coe_star, star_eq_conjTranspose, conjTranspose_conjTranspose] using h.symm
 
-/-- **Uniqueness of the singular value diagonal.** In every factorization `Uᴴ A V = rectDiagonal d`
-with `U`, `V` unitary and `d` nonnegative and decreasing on the first `min m n` indices, `d i` is
-the `i`-th singular value of `A` for `i < min m n`. -/
+/-- *Uniqueness of the singular value diagonal.* In every factorization
+{lean}`Uᴴ * A * V = rectDiagonal d` with {lean}`U`, {lean}`V` unitary and {lean}`d` nonnegative and
+decreasing on the first {lean}`min m n` indices, {lean}`d i` is the {lean}`i`-th singular value of
+{lean}`A` for {lean}`i < min m n`. -/
 theorem singularValues_eq_of_conjTranspose_mul_eq_rectDiagonal (A : Matrix (Fin m) (Fin n) 𝕜)
     {U : Matrix (Fin m) (Fin m) 𝕜} {V : Matrix (Fin n) (Fin n) 𝕜}
     (hU : U ∈ unitary (Matrix (Fin m) (Fin m) 𝕜)) (hV : V ∈ unitary (Matrix (Fin n) (Fin n) 𝕜))

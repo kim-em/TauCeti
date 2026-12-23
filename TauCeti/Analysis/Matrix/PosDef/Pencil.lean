@@ -8,30 +8,33 @@ module
 public import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.Analysis.Matrix.Order
 import TauCeti.Analysis.Matrix.LDL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pencil of a Hermitian and a positive definite matrix
 
-Let `A` be Hermitian and `M` positive definite, as for a linear system `A x = b` with the
-preconditioner `M`. The preconditioned operator `M⁻¹ A` is self-adjoint for the inner product
-`⟨x, y⟩_M = y* M x`, because `M (M⁻¹ A) = A`; it is positive for this inner product when `A` is
-positive definite. Its eigenvalues bound the pencil `A - γ M` in the Loewner order: `γ M ≤ A`
-exactly when `γ` is at most every eigenvalue of `M⁻¹ A`, and `A ≤ γ M` exactly when `γ` is at
-least every eigenvalue. The proof writes `Pᴴ M P = 1` with an invertible `P`; then
-`Pᴴ (A - γ M) P = Pᴴ A P - γ`, and `M⁻¹ A = P (Pᴴ A P) P⁻¹` is similar to the Hermitian matrix
-`Pᴴ A P`.
+Let $`A` be Hermitian and $`M` positive definite, as for a linear system $`A x = b` with the
+preconditioner $`M`. The preconditioned operator $`M^{-1} A` is self-adjoint for the inner product
+$`\langle x, y\rangle_M = y^* M x`, because $`M (M^{-1} A) = A`; it is positive for this inner
+product when $`A` is positive definite. Its eigenvalues bound the pencil $`A - \gamma M` in the
+Loewner order: $`\gamma M \le A` exactly when $`\gamma` is at most every eigenvalue of $`M^{-1} A`,
+and $`A \le \gamma M` exactly when $`\gamma` is at least every eigenvalue. The proof writes
+$`P^{H} M P = 1` with an invertible $`P`; then $`P^{H} (A - \gamma M) P = P^{H} A P - \gamma`, and
+$`M^{-1} A = P (P^{H} A P) P^{-1}` is similar to the Hermitian matrix $`P^{H} A P`.
 
 ## Main results
 
-* `Matrix.IsHermitian.inv_mul_isSelfAdjoint_inner`: `M⁻¹ A` is self-adjoint for `⟨·, ·⟩_M`, and
-  positive when `A` is positive definite.
-* `Matrix.IsHermitian.posSemidef_sub_smul_iff`: the Loewner bounds `γ M ≤ A` and `A ≤ γ M` in
-  terms of the spectrum of `M⁻¹ A`.
+* {forward}`Matrix.IsHermitian.inv_mul_isSelfAdjoint_inner`: $`M^{-1} A` is self-adjoint for
+  $`\langle\cdot, \cdot\rangle_M`, and positive when $`A` is positive definite.
+* {forward}`Matrix.IsHermitian.posSemidef_sub_smul_iff`: the Loewner bounds $`\gamma M \le A` and
+  $`A \le \gamma M` in terms of the spectrum of $`M^{-1} A`.
 
 ## References
 
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM, 2003, §9.2.1, p. 277.
-* W. Hackbusch, *Iterative Solution of Large Sparse Systems of Equations*, 2nd ed., Springer,
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM, 2003, §9.2.1, p. 277.
+* W. Hackbusch, _Iterative Solution of Large Sparse Systems of Equations_, 2nd ed., Springer,
   2016, (10.23) and Theorem 10.17, p. 242.
 -/
 
@@ -43,9 +46,9 @@ namespace Matrix
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A M : Matrix ι ι 𝕜}
 
-/-- **The preconditioned operator.** For Hermitian `A` and an invertible Hermitian `M`, the
-operator `M⁻¹ A` is self-adjoint for the form `⟨x, y⟩_M = y* M x`, and it is positive for this
-form when `A` is positive definite: `y* M (M⁻¹ A x) = y* A x`. -/
+/-- *The preconditioned operator.* For Hermitian {lean}`A` and an invertible Hermitian {lean}`M`,
+the operator $`M^{-1} A` is self-adjoint for the form $`\langle x, y\rangle_M = y^* M x`, and it is
+positive for this form when {lean}`A` is positive definite: $`y^* M (M^{-1} A x) = y^* A x`. -/
 theorem IsHermitian.inv_mul_isSelfAdjoint_inner (hA : A.IsHermitian) (hM : M.IsHermitian)
     (hMu : IsUnit M) :
     (∀ x y : ι → 𝕜, star y ⬝ᵥ (M *ᵥ ((M⁻¹ * A) *ᵥ x)) = star ((M⁻¹ * A) *ᵥ y) ⬝ᵥ (M *ᵥ x)) ∧
@@ -61,9 +64,10 @@ theorem IsHermitian.inv_mul_isSelfAdjoint_inner (hA : A.IsHermitian) (hM : M.IsH
   · rw [mulVec_mulVec, hMM]
     exact (RCLike.pos_iff.1 (hApos.dotProduct_mulVec_pos hx)).1
 
-/-- **The spectral constants of a pencil.** For Hermitian `A` and positive definite `M`,
-`γ M ≤ A` in the Loewner order exactly when `γ` is at most every eigenvalue of `M⁻¹ A`, and
-`A ≤ γ M` exactly when `γ` is at least every eigenvalue of `M⁻¹ A`. -/
+/-- *The spectral constants of a pencil.* For Hermitian {lean}`A` and positive definite {lean}`M`,
+$`\gamma M \le A` in the Loewner order exactly when {lean}`γ` is at most every eigenvalue of
+$`M^{-1} A`, and $`A \le \gamma M` exactly when {lean}`γ` is at least every eigenvalue of
+$`M^{-1} A`. -/
 theorem IsHermitian.posSemidef_sub_smul_iff (hA : A.IsHermitian) (hM : M.PosDef) (γ : ℝ) :
     ((A - γ • M).PosSemidef ↔ ∀ μ ∈ spectrum 𝕜 (M⁻¹ * A), (γ : 𝕜) ≤ μ) ∧
       ((γ • M - A).PosSemidef ↔ ∀ μ ∈ spectrum 𝕜 (M⁻¹ * A), μ ≤ (γ : 𝕜)) := by

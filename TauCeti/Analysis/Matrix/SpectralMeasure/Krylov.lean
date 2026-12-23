@@ -9,44 +9,51 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.Support
 public import TauCeti.LinearAlgebra.Matrix.Krylov
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krylov spaces and the support of the scalar spectral measure
 
-Let `A` be a Hermitian matrix, `b` a vector and `μ = hA.vectorSpectralMeasure b` the scalar
-spectral measure of `A` at `b`. In the orthonormal eigenbasis of `A`, a polynomial `p` acts on
-the coordinates of `b` by multiplication with its values at the eigenvalues
-(`Matrix.IsHermitian.eigenvectorBasis_repr_aeval_mulVec`), so `p(A) b = 0` exactly when `p`
-vanishes on the support of `μ` (`Matrix.IsHermitian.aeval_mulVec_eq_zero_iff`).
+Let $`A` be a Hermitian matrix, $`b` a vector and
+$`\mu = \operatorname{vectorSpectralMeasure}(hA, b)` the scalar spectral measure of $`A` at $`b`. In
+the orthonormal eigenbasis of $`A`, a polynomial $`p` acts on the coordinates of $`b` by
+multiplication with its values at the eigenvalues
+({forward}`Matrix.IsHermitian.eigenvectorBasis_repr_aeval_mulVec`), so $`p(A) b = 0` exactly when
+$`p` vanishes on the support of $`\mu` ({forward}`Matrix.IsHermitian.aeval_mulVec_eq_zero_iff`).
 
-The Krylov space `K_k(A, b)` is the image of the polynomials of degree less than `k` under
-`p ↦ p(A) b`, and the evaluation of these polynomials at the points of the support of `μ` has
-the same kernel. The latter is a rectangular Vandermonde matrix of rank `min k |supp μ|`, so
-`dim K_k(A, b) = min k |supp μ|` (`Matrix.IsHermitian.finrank_krylov`). In particular the grade
-of `b`, the dimension of the largest Krylov space, is the number of atoms of `μ`
-(`Matrix.IsHermitian.finrank_krylov_card`), and `b, A b, …, A ^ (k - 1) b` are linearly
-independent exactly when `k` is at most this number
-(`Matrix.IsHermitian.linearIndependent_pow_mulVec_iff`). This is how the number of steps of
+The Krylov space $`K_k(A, b)` is the image of the polynomials of degree less than $`k` under
+$`p \mapsto p(A) b`, and the evaluation of these polynomials at the points of the support of $`\mu`
+has the same kernel. The latter is a rectangular Vandermonde matrix of rank
+$`\min(k, |\operatorname{supp} \mu|)`, so $`\dim K_k(A, b) = \min(k, |\operatorname{supp} \mu|)`
+({forward}`Matrix.IsHermitian.finrank_krylov`). In particular the grade of $`b`, the dimension of
+the largest Krylov space, is the number of atoms of $`\mu`
+({forward}`Matrix.IsHermitian.finrank_krylov_card`), and $`b, A b, \ldots, A^{k - 1} b` are linearly
+independent exactly when $`k` is at most this number
+({forward}`Matrix.IsHermitian.linearIndependent_pow_mulVec_iff`). This is how the number of steps of
 the Lanczos process and of conjugate gradients is read off the spectral measure.
 
 ## Main results
 
-* `Matrix.IsHermitian.aeval_mulVec_eq_zero_iff`: `p(A) b = 0` if and only if `p` vanishes on
-  the support of `μ`.
-* `Matrix.IsHermitian.ncard_support_vectorSpectralMeasure_le_natDegree`: a nonzero `p` with
-  `p(A) b = 0` has degree at least `|supp μ|`.
-* `Matrix.IsHermitian.finrank_krylov`: `dim K_k(A, b) = min k |supp μ|`.
-* `Matrix.IsHermitian.finrank_krylov_card`: the grade of `b` is `|supp μ|`.
-* `Matrix.IsHermitian.isGreatest_finrank_krylov`: the largest grade over all starting vectors
-  is the number of distinct eigenvalues.
-* `Matrix.IsHermitian.linearIndependent_pow_mulVec_iff`: the first `k` Krylov vectors are
-  linearly independent if and only if `k ≤ |supp μ|`.
+* {forward}`Matrix.IsHermitian.aeval_mulVec_eq_zero_iff`: $`p(A) b = 0` if and only if $`p` vanishes
+  on the support of $`\mu`.
+* {forward}`Matrix.IsHermitian.ncard_support_vectorSpectralMeasure_le_natDegree`: a nonzero $`p`
+  with $`p(A) b = 0` has degree at least $`|\operatorname{supp} \mu|`.
+* {forward}`Matrix.IsHermitian.finrank_krylov`:
+  $`\dim K_k(A, b) = \min(k, |\operatorname{supp} \mu|)`.
+* {forward}`Matrix.IsHermitian.finrank_krylov_card`: the grade of $`b` is
+  $`|\operatorname{supp} \mu|`.
+* {forward}`Matrix.IsHermitian.isGreatest_finrank_krylov`: the largest grade over all starting
+  vectors is the number of distinct eigenvalues.
+* {forward}`Matrix.IsHermitian.linearIndependent_pow_mulVec_iff`: the first $`k` Krylov vectors are
+  linearly independent if and only if $`k \le |\operatorname{supp} \mu|`.
 
 ## References
 
-* J. Liesen, Z. Strakoš, *Krylov Subspace Methods: Principles and Analysis*, Oxford University
+* J. Liesen, Z. Strakoš, _Krylov Subspace Methods: Principles and Analysis_, Oxford University
   Press, 2013, §2.2 and §3.1.
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd ed., SIAM, 2003, §6.2.
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, 2nd ed., SIAM, 2003, §6.2.
 -/
 
 public section
@@ -57,8 +64,9 @@ namespace Matrix.IsHermitian
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜] {A : Matrix ι ι 𝕜}
 
-/-- In the orthonormal eigenbasis of a Hermitian matrix `A`, the coordinates of `p(A) b` are
-the coordinates of `b` multiplied by the values of `p` at the corresponding eigenvalues. -/
+/-- In the orthonormal eigenbasis of a Hermitian matrix {lean}`A`, the coordinates of $`p(A) b` are
+the coordinates of {lean}`b` multiplied by the values of {lean}`p` at the corresponding eigenvalues.
+-/
 theorem eigenvectorBasis_repr_aeval_mulVec {R : Type*} [CommSemiring R] [Algebra R 𝕜]
     (hA : A.IsHermitian) (b : ι → 𝕜) (p : R[X]) (i : ι) :
     hA.eigenvectorBasis.repr (WithLp.toLp 2 (aeval A p *ᵥ b)) i =
@@ -77,9 +85,10 @@ theorem eigenvectorBasis_repr_aeval_mulVec {R : Type*} [CommSemiring R] [Algebra
     (fun j ↦ Module.End.aeval_apply_of_mem_apply_eq_smul (hA.toEuclideanLin_eigenvectorBasis j))
     _ i
 
-/-- For a Hermitian matrix `A`, a polynomial `p` annihilates `b`, that is `p(A) b = 0`, if and
-only if `p` vanishes on the support of the scalar spectral measure of `A` at `b`, the set of
-eigenvalues of `A` whose eigenspaces are not orthogonal to `b`. -/
+/-- For a Hermitian matrix {lean}`A`, a polynomial {lean}`p` annihilates {lean}`b`, that is
+$`p(A) b = 0`, if and only if {lean}`p` vanishes on the support of the scalar spectral measure of
+{lean}`A` at {lean}`b`, the set of eigenvalues of {lean}`A` whose eigenspaces are not orthogonal to
+{lean}`b`. -/
 theorem aeval_mulVec_eq_zero_iff {R : Type*} [CommSemiring R] [Algebra R 𝕜]
     (hA : A.IsHermitian) (b : ι → 𝕜) {p : R[X]} :
     aeval A p *ᵥ b = 0 ↔ ∀ t ∈ (hA.vectorSpectralMeasure b).support, aeval (t : 𝕜) p = 0 := by
@@ -95,8 +104,8 @@ theorem aeval_mulVec_eq_zero_iff {R : Type*} [CommSemiring R] [Algebra R 𝕜]
     · exact .inr hi
     · exact .inl (h _ ⟨i, rfl, hi⟩)
 
-/-- For a Hermitian matrix `A`, a nonzero polynomial `p` with `p(A) b = 0` has degree at least
-the number of atoms of the scalar spectral measure of `A` at `b`. -/
+/-- For a Hermitian matrix {lean}`A`, a nonzero polynomial {lean}`p` with $`p(A) b = 0` has degree
+at least the number of atoms of the scalar spectral measure of {lean}`A` at {lean}`b`. -/
 theorem ncard_support_vectorSpectralMeasure_le_natDegree {R : Type*} [CommRing R] [IsDomain R]
     [Algebra R 𝕜] [Module.IsTorsionFree R 𝕜] (hA : A.IsHermitian) (b : ι → 𝕜) {p : R[X]}
     (hp : p ≠ 0) (hpb : aeval A p *ᵥ b = 0) :
@@ -106,9 +115,10 @@ theorem ncard_support_vectorSpectralMeasure_le_natDegree {R : Type*} [CommRing R
     (fun t ht ↦ mem_rootSet.2 ⟨hp, (hA.aeval_mulVec_eq_zero_iff b).1 hpb t ht⟩)
     RCLike.ofReal_injective.injOn (rootSet_finite p 𝕜)).trans (ncard_rootSet_le p 𝕜)
 
-/-- **The dimension of a Krylov space.** For a Hermitian matrix `A`, the Krylov space
-`K_k(A, b) = span {b, A b, …, A ^ (k - 1) b}` has dimension `min k |supp μ|`, where `μ` is the
-scalar spectral measure of `A` at `b` and `|supp μ|` the number of its atoms. -/
+/-- *The dimension of a Krylov space.* For a Hermitian matrix {lean}`A`, the Krylov space
+$`K_k(A, b) = \operatorname{span} \{b, A b, \ldots, A^{k - 1} b\}` has dimension
+$`\min(k, |\operatorname{supp} \mu|)`, where $`\mu` is the scalar spectral measure of {lean}`A` at
+{lean}`b` and $`|\operatorname{supp} \mu|` the number of its atoms. -/
 theorem finrank_krylov (hA : A.IsHermitian) (b : ι → 𝕜) (k : ℕ) :
     finrank 𝕜 (krylov A b k) = min k (hA.vectorSpectralMeasure b).support.ncard := by
   -- `ξ ↦ ∑ j, ξ j • A ^ j b` has range `K_k(A, b)` and the kernel of the Vandermonde matrix of
@@ -135,9 +145,9 @@ theorem finrank_krylov (hA : A.IsHermitian) (b : ι → 𝕜) (k : ℕ) :
     exact_mod_cast hV.trans Nat.mono_cast.map_min.symm
   omega
 
-/-- **The grade is the number of atoms.** For a Hermitian matrix `A`, the grade of `b`, the
-dimension of the Krylov space `K_n(A, b)` for `n` the size of `A`, is the number of atoms of the
-scalar spectral measure of `A` at `b`. -/
+/-- *The grade is the number of atoms.* For a Hermitian matrix {lean}`A`, the grade of {lean}`b`,
+the dimension of the Krylov space $`K_n(A, b)` for $`n` the size of {lean}`A`, is the number of
+atoms of the scalar spectral measure of {lean}`A` at {lean}`b`. -/
 theorem finrank_krylov_card (hA : A.IsHermitian) (b : ι → 𝕜) :
     finrank 𝕜 (krylov A b (Fintype.card ι)) = (hA.vectorSpectralMeasure b).support.ncard := by
   rw [hA.finrank_krylov, min_eq_right_iff]
@@ -166,9 +176,9 @@ theorem isGreatest_finrank_krylov (hA : A.IsHermitian) :
     exact Set.ncard_le_ncard (hA.support_vectorSpectralMeasure_subset_range_eigenvalues b)
       (Set.finite_range _)
 
-/-- For a Hermitian matrix `A`, the vectors `b, A b, …, A ^ (k - 1) b` are linearly independent
-if and only if `k` is at most the number of atoms of the scalar spectral measure of `A` at
-`b`. -/
+/-- For a Hermitian matrix {lean}`A`, the vectors $`b, A b, \ldots, A^{k - 1} b` are linearly
+independent if and only if {lean}`k` is at most the number of atoms of the scalar spectral measure
+of {lean}`A` at {lean}`b`. -/
 theorem linearIndependent_pow_mulVec_iff (hA : A.IsHermitian) (b : ι → 𝕜) {k : ℕ} :
     LinearIndependent 𝕜 (fun i : Fin k ↦ (A ^ (i : ℕ)) *ᵥ b) ↔
       k ≤ (hA.vectorSpectralMeasure b).support.ncard := by

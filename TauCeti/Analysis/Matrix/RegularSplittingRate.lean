@@ -12,52 +12,57 @@ import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.Comparison
 import TauCeti.LinearAlgebra.Matrix.PerronFrobenius.NeumannSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rate of a regular splitting
 
-Let `A = M - N` be a weak regular splitting of a real square matrix: `M` is invertible, and `M⁻¹`
-and `G = M⁻¹ * N` are entrywise nonnegative. If `A` is invertible with entrywise nonnegative
-inverse, then the spectral radius of `G` over `ℂ` is `τ / (1 + τ)`, where `τ` is the spectral
-radius of `T = A⁻¹ * N`. So the stationary iteration converges at the rate `τ / (1 + τ) < 1`.
-Regular splittings and their convergence theory are due to Varga (*Matrix Iterative Analysis*).
+Let $`A = M - N` be a weak regular splitting of a real square matrix: $`M` is invertible, and
+$`M^{-1}` and $`G = M^{-1} \cdot N` are entrywise nonnegative. If $`A` is invertible with entrywise
+nonnegative inverse, then the spectral radius of $`G` over $`\mathbb{C}` is $`\tau / (1 + \tau)`,
+where $`\tau` is the spectral radius of $`T = A^{-1} \cdot N`. So the stationary iteration converges
+at the rate $`\tau / (1 + \tau) < 1`. Regular splittings and their convergence theory are due to
+Varga (_Matrix Iterative Analysis_).
 
-Let `A` be invertible with entrywise nonnegative inverse. Two regular splittings
-`A = M₁ - N₁ = M₂ - N₂` with `N₁ ≤ N₂` entrywise compare in the same direction: the spectral
-radius of `M₁⁻¹ * N₁` is at most that of `M₂⁻¹ * N₂`, because
-`0 ≤ A⁻¹ * N₁ ≤ A⁻¹ * N₂` and `t ↦ t / (1 + t)` is increasing on `[0, ∞)`.
+Let $`A` be invertible with entrywise nonnegative inverse. Two regular splittings
+$`A = M_1 - N_1 = M_2 - N_2` with $`N_1 \le N_2` entrywise compare in the same direction: the
+spectral radius of $`M_1^{-1} \cdot N_1` is at most that of $`M_2^{-1} \cdot N_2`, because
+$`0 \le A^{-1} \cdot N_1 \le A^{-1} \cdot N_2` and $`t \mapsto t / (1 + t)` is increasing on
+$`[0, \infty)`.
 
-The proof uses only Perron eigenvectors. A nonnegative eigenvector `x` of `G` for its spectral
-radius `g` satisfies `(1 - g) • (T *ᵥ x) = g • x`, and `g < 1` by the convergence criterion of
-weak regular splittings, so `g / (1 - g) ≤ τ` by the Collatz–Wielandt bound. A nonnegative
-eigenvector `y` of `T` for `τ` satisfies `(1 + τ) • (G *ᵥ y) = τ • y`, so `τ / (1 + τ) ≤ g`.
-Both eigenvector relations are instances of
-`Matrix.smul_inv_mul_mulVec_eq_smul_of_inv_mul_mulVec_eq_smul`, for `A = M + (-1) • N` and for
-`M = A + 1 • N`.
+The proof uses only Perron eigenvectors. A nonnegative eigenvector $`x` of $`G` for its spectral
+radius $`g` satisfies $`(1 - g) \cdot (T x) = g \cdot x`, and $`g < 1` by the convergence criterion
+of weak regular splittings, so $`g / (1 - g) \le \tau` by the Collatz–Wielandt bound. A nonnegative
+eigenvector $`y` of $`T` for $`\tau` satisfies $`(1 + \tau) \cdot (G y) = \tau \cdot y`, so
+$`\tau / (1 + \tau) \le g`. Both eigenvector relations are instances of
+{name}`Matrix.smul_inv_mul_mulVec_eq_smul_of_inv_mul_mulVec_eq_smul`, for $`A = M + (-1) \cdot N`
+and for $`M = A + 1 \cdot N`.
 
 ## Main results
 
-* `Matrix.spectralRadius_inv_mul_eq_of_weakRegular`: for a weak regular splitting `A = M - N` of
-  an invertible `A` with entrywise nonnegative inverse, `ρ(M⁻¹ * N) = τ / (1 + τ)` with
-  `τ = ρ(A⁻¹ * N)`.
-* `Matrix.spectralRadius_inv_mul_eq`: the same identity for a regular splitting.
-* `Matrix.isUnit_and_inv_nonneg_of_eq_sub_of_le`: if `A = M - N` is a regular splitting of an
-  invertible `A` with entrywise nonnegative inverse and `A = M' - N'` with `0 ≤ N' ≤ N`, then `M'`
-  is invertible with entrywise nonnegative inverse.
-* `Matrix.spectralRadius_inv_mul_le_spectralRadius_inv_mul_of_le`: if `A` is invertible with
-  entrywise nonnegative inverse, and `A = M₁ - N₁ = M₂ - N₂` are two regular splittings with
-  `N₁ ≤ N₂`, then the spectral radius of the first is at most that of the second.
+* {forward}`Matrix.spectralRadius_inv_mul_eq_of_weakRegular`: for a weak regular splitting
+  $`A = M - N` of an invertible $`A` with entrywise nonnegative inverse,
+  $`\rho(M^{-1} \cdot N) = \tau / (1 + \tau)` with $`\tau = \rho(A^{-1} \cdot N)`.
+* {forward}`Matrix.spectralRadius_inv_mul_eq`: the same identity for a regular splitting.
+* {forward}`Matrix.isUnit_and_inv_nonneg_of_eq_sub_of_le`: if $`A = M - N` is a regular splitting of
+  an invertible $`A` with entrywise nonnegative inverse and $`A = M' - N'` with $`0 \le N' \le N`,
+  then $`M'` is invertible with entrywise nonnegative inverse.
+* {forward}`Matrix.spectralRadius_inv_mul_le_spectralRadius_inv_mul_of_le`: if $`A` is invertible
+  with entrywise nonnegative inverse, and $`A = M_1 - N_1 = M_2 - N_2` are two regular splittings
+  with $`N_1 \le N_2`, then the spectral radius of the first is at most that of the second.
 
 ## References
 
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
   Theorem 4.4, p. 118, the convergence criterion that this file refines.
-* R. S. Varga, *Matrix Iterative Analysis*, Prentice-Hall, Englewood Cliffs, 1962; second
+* R. S. Varga, _Matrix Iterative Analysis_, Prentice-Hall, Englewood Cliffs, 1962; second
   edition, Springer Series in Computational Mathematics 27, Springer, Berlin, 2000: regular
   splittings and the comparison theorem for regular splittings.
-* L. Elsner, *Comparisons of weak regular splittings and multisplitting methods*,
+* L. Elsner, _Comparisons of weak regular splittings and multisplitting methods_,
   Numer. Math. 56 (1989), 283-289: Section 3, Lemma, case a), the comparison argument that
-  `Matrix.spectralRadius_inv_mul_le_spectralRadius_inv_mul_of_le` follows.
+  {forward}`Matrix.spectralRadius_inv_mul_le_spectralRadius_inv_mul_of_le` follows.
 -/
 
 public section
@@ -68,9 +73,9 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- For a weak regular splitting `A = M - N` of an invertible `A` with entrywise nonnegative
-inverse, the spectral radii of `A⁻¹ * N` and `M⁻¹ * N` are `τ` and `τ / (1 + τ)` for a real
-`τ ≥ 0`. -/
+/-- For a weak regular splitting $`A = M - N` of an invertible {lean}`A` with entrywise nonnegative
+inverse, the spectral radii of $`A^{-1} \cdot N` and $`M^{-1} \cdot N` are $`\tau` and
+$`\tau / (1 + \tau)` for a real $`\tau \ge 0`. -/
 private theorem exists_spectralRadius_eq_div_of_weakRegular {A M N : Matrix ι ι ℝ}
     (hAMN : A = M - N) (hM : IsUnit M) (hMinv : ∀ i j, 0 ≤ M⁻¹ i j)
     (hG : ∀ i j, 0 ≤ (M⁻¹ * N) i j) (hA : IsUnit A) (hAinv : ∀ i j, 0 ≤ A⁻¹ i j) :
@@ -108,10 +113,10 @@ private theorem exists_spectralRadius_eq_div_of_weakRegular {A M N : Matrix ι �
       rw [div_eq_inv_mul, mul_smul, ← hGy, one_mul, inv_smul_smul₀ (by positivity)]
     rwa [hρG, ENNReal.ofReal_le_ofReal_iff hg] at hle
 
-/-- **The rate of a weak regular splitting.** Let `A = M - N` with `M` invertible, `M⁻¹` and
-`M⁻¹ * N` entrywise nonnegative, and `A` invertible with entrywise nonnegative inverse. Then the
-spectral radius of `M⁻¹ * N` is `τ / (1 + τ)`, where `τ` is the spectral radius of `A⁻¹ * N`,
-both viewed as complex matrices. -/
+/-- *The rate of a weak regular splitting.* Let $`A = M - N` with {lean}`M` invertible, $`M^{-1}`
+and $`M^{-1} \cdot N` entrywise nonnegative, and {lean}`A` invertible with entrywise nonnegative
+inverse. Then the spectral radius of $`M^{-1} \cdot N` is $`\tau / (1 + \tau)`, where $`\tau` is the
+spectral radius of $`A^{-1} \cdot N`, both viewed as complex matrices. -/
 theorem spectralRadius_inv_mul_eq_of_weakRegular {A M N : Matrix ι ι ℝ} (hAMN : A = M - N)
     (hM : IsUnit M) (hMinv : ∀ i j, 0 ≤ M⁻¹ i j) (hG : ∀ i j, 0 ≤ (M⁻¹ * N) i j)
     (hA : IsUnit A) (hAinv : ∀ i j, 0 ≤ A⁻¹ i j) :
@@ -123,10 +128,10 @@ theorem spectralRadius_inv_mul_eq_of_weakRegular {A M N : Matrix ι ι ℝ} (hAM
   rw [hρG, hρT, ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_add zero_le_one hτ,
     ENNReal.ofReal_one]
 
-/-- **The rate of a regular splitting.** Let `A = M - N` with `M` invertible, `M⁻¹` and `N`
-entrywise nonnegative, and `A` invertible with entrywise nonnegative inverse. Then the spectral
-radius of `M⁻¹ * N` is `τ / (1 + τ)`, where `τ` is the spectral radius of `A⁻¹ * N`, both viewed
-as complex matrices. -/
+/-- *The rate of a regular splitting.* Let $`A = M - N` with {lean}`M` invertible, $`M^{-1}` and
+{lean}`N` entrywise nonnegative, and {lean}`A` invertible with entrywise nonnegative inverse. Then
+the spectral radius of $`M^{-1} \cdot N` is $`\tau / (1 + \tau)`, where $`\tau` is the spectral
+radius of $`A^{-1} \cdot N`, both viewed as complex matrices. -/
 theorem spectralRadius_inv_mul_eq {A M N : Matrix ι ι ℝ} (hAMN : A = M - N)
     (hM : IsUnit M) (hMinv : ∀ i j, 0 ≤ M⁻¹ i j) (hN : ∀ i j, 0 ≤ N i j)
     (hA : IsUnit A) (hAinv : ∀ i j, 0 ≤ A⁻¹ i j) :
@@ -135,9 +140,9 @@ theorem spectralRadius_inv_mul_eq {A M N : Matrix ι ι ℝ} (hAMN : A = M - N)
         (1 + spectralRadius ℂ ((A⁻¹ * N).map ((↑) : ℝ → ℂ))) :=
   spectralRadius_inv_mul_eq_of_weakRegular hAMN hM hMinv (mul_apply_nonneg hMinv hN) hA hAinv
 
-/-- Let `A = M - N` be a regular splitting of an invertible `A` with entrywise nonnegative
-inverse. If `A = M' - N'` with `0 ≤ N' ≤ N` entrywise, then `M'` is invertible with entrywise
-nonnegative inverse, so `A = M' - N'` is a regular splitting too. -/
+/-- Let $`A = M - N` be a regular splitting of an invertible {lean}`A` with entrywise nonnegative
+inverse. If $`A = M' - N'` with $`0 \le N' \le N` entrywise, then {lean}`M'` is invertible with
+entrywise nonnegative inverse, so $`A = M' - N'` is a regular splitting too. -/
 theorem isUnit_and_inv_nonneg_of_eq_sub_of_le {A M N M' N' : Matrix ι ι ℝ} (hAMN : A = M - N)
     (hAMN' : A = M' - N') (hM : IsUnit M) (hMinv : ∀ i j, 0 ≤ M⁻¹ i j)
     (hN' : ∀ i j, 0 ≤ N' i j) (hle : ∀ i j, N' i j ≤ N i j) (hA : IsUnit A)
@@ -158,10 +163,10 @@ theorem isUnit_and_inv_nonneg_of_eq_sub_of_le {A M N M' N' : Matrix ι ι ℝ} (
       (spectralRadius_inv_mul_lt_one_iff hAMN hM hMinv fun i j ↦
         (hN' i j).trans (hle i j)).2 ⟨hA, hAinv⟩
 
-/-- **Comparison of regular splittings.** Let `A` be invertible with entrywise nonnegative
-inverse, and let `A = M₁ - N₁ = M₂ - N₂` with `M₂` invertible, `M₂⁻¹` entrywise nonnegative and
-`0 ≤ N₁ ≤ N₂` entrywise. Then the spectral radius of `M₁⁻¹ * N₁` is at most that of `M₂⁻¹ * N₂`,
-both viewed as complex matrices.
+/-- *Comparison of regular splittings.* Let {lean}`A` be invertible with entrywise nonnegative
+inverse, and let $`A = M_1 - N_1 = M_2 - N_2` with {lean}`M₂` invertible, $`M_2^{-1}` entrywise
+nonnegative and $`0 \le N_1 \le N_2` entrywise. Then the spectral radius of $`M_1^{-1} \cdot N_1` is
+at most that of $`M_2^{-1} \cdot N_2`, both viewed as complex matrices.
 
 Both splittings are then regular, and for regular splittings this is Varga's comparison theorem.
 The proof follows case a) of the Lemma in Section 3 of Elsner, *Comparisons of weak regular

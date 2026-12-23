@@ -11,54 +11,66 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Analysis.Matrix.Eigenvalues.Inertia
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 import TauCeti.LinearAlgebra.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sign and vanishing of the Gram determinant of two frames in `U(p, q)`
+# Sign and vanishing of the Gram determinant of two frames in $`U(p, q)`
 
-Let `J = diag(1, …, 1, -1, …, -1)` be the Gram matrix of the Hermitian form of signature
-`(p, q)` on `𝕜^(p ⊕ q)`, over `ℝ` or `ℂ`. Let `F` and `F'` be frames of `n + 1` vectors of norms
-`-T` and `-T'` (`Matrix.det_conjTranspose_fromCols_mul_mul_fromCols_of_frame`): the first `n`
-vectors of each are isotropic and orthogonal to the whole frame, and the last has norm `-T`,
-respectively `-T'`. Let `Z = Fᴴ * J * F'` be the matrix of the products `⟨F_a, F'_b⟩` and `D` its
-leading principal minor of order `n`. If `q ≤ n + 1` and `T ≥ 0`, then
+Let $`J = \operatorname{diag}(1, \ldots, 1, -1, \ldots, -1)` be the Gram matrix of the Hermitian
+form of signature $`(p, q)` on $`\mathbb{k}^{p \oplus q}`, over $`\mathbb{R}` or $`\mathbb{C}`. Let
+$`F` and $`F'` be frames of $`n + 1` vectors of norms $`-T` and $`-T'`
+({name}`Matrix.det_conjTranspose_fromCols_mul_mul_fromCols_of_frame`): the first $`n` vectors of
+each are isotropic and orthogonal to the whole frame, and the last has norm $`-T`, respectively
+$`-T'`. Let $`Z = F^{\mathsf{H}} J F'` be the matrix of the products $`\langle F_a, F'_b\rangle` and
+$`D` its leading principal minor of order $`n`. If $`q \le n + 1` and $`T \ge 0`, then
 
-`T T' |D|² ≤ |det Z|²`
+$`T T' |D|^2 \le |\det Z|^2`
 
-(`Matrix.mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame`). For `n = 0` this is the
-reverse Cauchy–Schwarz inequality `T T' ≤ |⟨z, z'⟩|²` for two vectors `z`, `z'` of norms `-T`,
-`-T'` in a space of signature `(p, 1)`.
+({forward}`Matrix.mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame`). For $`n = 0` this is the
+reverse Cauchy–Schwarz inequality $`T T' \le |\langle z, z'\rangle|^2` for two vectors $`z`, $`z'`
+of norms $`-T`, $`-T'` in a space of signature $`(p, 1)`.
 
-The Gram determinant of the `2n + 2` vectors `F ∪ F'` is `(-1) ^ (n + 1) * (|det Z|² - T T' |D|²)`.
-On the span of the first frame the form is `-T |c_n|² ≤ 0`, and on the vectors whose image has
-vanishing `q` coordinates it is nonnegative. These two subspaces have dimensions `n + 1` and at
-least `2n + 2 - q ≥ n + 1`, so by the count of the indices of inertia of the Gram matrix
-(`Matrix.IsHermitian.neg_one_pow_finrank_mul_re_det_nonneg`) the sign of the Gram determinant is
-`(-1) ^ (n + 1)` unless it vanishes.
+The Gram determinant of the $`2n + 2` vectors $`F \cup F'` is
+$`(-1)^{n + 1} (|\det Z|^2 - T T' |D|^2)`. On the span of the first frame the form is
+$`-T |c_n|^2 \le 0`, and on the vectors whose image has vanishing $`q` coordinates it is
+nonnegative. These two subspaces have dimensions $`n + 1` and at least $`2n + 2 - q \ge n + 1`, so
+by the count of the indices of inertia of the Gram matrix
+({name}`Matrix.IsHermitian.neg_one_pow_finrank_mul_re_det_nonneg`) the sign of the Gram determinant
+is $`(-1)^{n + 1}` unless it vanishes.
 
-A nonpositive vector orthogonal to a nonpositive subspace of dimension `q` belongs to that
+A nonpositive vector orthogonal to a nonpositive subspace of dimension $`q` belongs to that
 subspace. Thus the combined Gram matrix of two such frames is singular exactly when their
 spans meet nontrivially. For Bessel frames this characterizes the vanishing of the frame
 discriminant, separating the intersecting-frame terms from the open-cell ones.
 
 ## Main results
 
-* `Matrix.mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame`: the inequality for two frames.
-* `TauCeti.Matrix.indefiniteUnitaryGroup.mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame`:
-  the inequality for a frame and the image of a frame under an element of `U(p, q)`.
-* `Matrix.det_conjTranspose_fromCols_mul_mul_fromCols_ne_zero_iff`: nonsingularity of the combined
-  Gram matrix is equivalent to disjointness of the column spaces.
-* `Matrix.norm_det_sq_eq_mul_mul_norm_det_submatrix_castSucc_sq_iff_not_disjoint`: equality in
-  the bound for independent Bessel frames is equivalent to a nontrivial intersection of their spans.
+* {forward}`Matrix.mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame`: the inequality for two
+  frames.
+* {forward}`TauCeti.Matrix.indefiniteUnitaryGroup.mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame`:
+  the inequality for a frame and the image of a frame under an element of $`U(p, q)`.
+* {forward}`Matrix.det_conjTranspose_fromCols_mul_mul_fromCols_ne_zero_iff`: nonsingularity of the
+  combined Gram matrix is equivalent to disjointness of the column spaces.
+* {forward}`Matrix.norm_det_sq_eq_mul_mul_norm_det_submatrix_castSucc_sq_iff_not_disjoint`: equality
+  in the bound for independent Bessel frames is equivalent to a nontrivial intersection of their
+  spans.
 
 ## References
 
-The statement is the sign of the function `Gr` of the big cell of `U(p, q)` relative to a Bessel
-subgroup, used in the analysis of Bessel models of discrete series. The Gram determinant identity
-it rests on is adapted from grh-lean, see `TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram`.
+The statement is the sign of the function $`\operatorname{Gr}` of the big cell of $`U(p, q)`
+relative to a Bessel subgroup, used in the analysis of Bessel models of discrete series. The Gram
+determinant identity it rests on is adapted from grh-lean, see
+{module}`TauCeti.LinearAlgebra.Matrix.Determinant.FrameGram`.
 
-The vanishing criterion is the matrix form of `New.Filling.termDisc_eq_zero_iff` in
-`New/Spanning/Unfolding/Link.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead1`.
+The vanishing criterion is the matrix form of [New.Filling.termDisc\_eq\_zero\_iff][Link-929] in
+[New/Spanning/Unfolding/Link.lean][Link] of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+at revision [72fead1][grhlean-72fead1].
+
+[Link]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Link.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Link-929]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Link.lean#L929
 -/
 
 public section
@@ -87,8 +99,9 @@ theorem re_star_dotProduct_mulVec_nonpos_of_frame (hT : 0 ≤ T)
   rw [hF, h_val, RCLike.ofReal_re]
   exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hT) (sq_nonneg _)
 
-/-- The form of the Gram matrix of `fromCols F F'` is nonpositive on the span of the first
-frame `F`, the image of `fromRows 1 0`: at `fromRows 1 0 *ᵥ c` it is `-T * ‖c (last n)‖ ^ 2`. -/
+/-- The form of the Gram matrix of {lean}`fromCols F F'` is nonpositive on the span of the first
+frame {lean}`F`, the image of $`\operatorname{fromRows}(1, 0)`: at
+{lean}`(fromRows 1 0 *ᵥ c : Fin (n + 1) ⊕ Fin (n + 1) → 𝕜)` it is {lean}`-T * ‖c (last n)‖ ^ 2`. -/
 private theorem re_star_dotProduct_fromCols_mulVec_fromRows_one_zero_nonpos (hT : 0 ≤ T)
     (hF : Fᴴ * indefiniteDiagonal p q 𝕜 * F = single (last n) (last n) (-(T : 𝕜)))
     (c : Fin (n + 1) → 𝕜) :
@@ -104,8 +117,8 @@ private theorem re_star_dotProduct_fromCols_mulVec_fromRows_one_zero_nonpos (hT 
       simp only [conjTranspose_mul, Matrix.mul_assoc], hPE]
   exact re_star_dotProduct_mulVec_nonpos_of_frame hT hF c
 
-/-- The form of the Gram matrix `Pᴴ * J * P` is nonnegative at the vectors `v` whose image
-`P v` has vanishing `q` coordinates. -/
+/-- The form of the Gram matrix $`P^{\mathsf{H}} J P` is nonnegative at the vectors {lean}`v` whose
+image {lean}`P *ᵥ v` has vanishing {lean}`q` coordinates. -/
 private theorem re_star_dotProduct_gram_mulVec_nonneg_of_mem_ker {m : Type*} [Fintype m]
     {P : Matrix (p ⊕ q) m 𝕜} {v : m → 𝕜}
     (hv : v ∈ LinearMap.ker (P.submatrix Sum.inr id).mulVecLin) :
@@ -116,8 +129,8 @@ private theorem re_star_dotProduct_gram_mulVec_nonneg_of_mem_ker {m : Type*} [Fi
   simp only [h_q, norm_zero, zero_pow two_ne_zero, Finset.sum_const_zero, sub_zero]
   positivity
 
-/-- The real part of `(-1) ^ (n + 1) * (a * star a - T * T' * (b * star b))` is
-`(-1) ^ (n + 1) * (‖a‖ ^ 2 - T * T' * ‖b‖ ^ 2)`. -/
+/-- The real part of {lean}`(-1) ^ (n + 1) * (a * star a - T * T' * (b * star b))` is
+$`(-1)^{n + 1} \cdot (\|a\|^2 - T \cdot T' \cdot \|b\|^2)`. -/
 private theorem re_neg_one_pow_mul_sub_mul_mul (a b : 𝕜) :
     RCLike.re ((-1 : 𝕜) ^ (n + 1) * (a * star a - (T : 𝕜) * T' * (b * star b))) =
       (-1) ^ (n + 1) * (‖a‖ ^ 2 - T * T' * ‖b‖ ^ 2) := by
@@ -130,11 +143,12 @@ private theorem re_neg_one_pow_mul_sub_mul_mul (a b : 𝕜) :
     ring
   rw [h, RCLike.ofReal_re]
 
-/-- **The Gram determinant of two frames in `U(p, q)`.** Let `F` and `F'` be frames of norms
-`-T` and `-T'` for the form `J` of signature `(p, q)`, with `q ≤ n + 1` and `T ≥ 0`. With
-`Z = Fᴴ * J * F'` the matrix of the products `⟨F_a, F'_b⟩` and `D` its leading principal minor of
-order `n`, `T T' |D|² ≤ |det Z|²`: the Gram determinant of `F ∪ F'`, which is
-`(-1) ^ (n + 1) * (|det Z|² - T T' |D|²)`, has the sign `(-1) ^ (n + 1)` or vanishes. -/
+/-- *The Gram determinant of two frames in $`U(p, q)`.* Let {lean}`F` and {lean}`F'` be frames of
+norms $`-T` and $`-T'` for the form {name}`J` of signature $`(p, q)`, with $`q \le n + 1` and
+$`T \ge 0`. With $`Z = F^{\mathsf{H}} J F'` the matrix of the products $`\langle F_a, F'_b\rangle`
+and $`D` its leading principal minor of order {lean}`n`, $`T T' |D|^2 \le |\det Z|^2`: the Gram
+determinant of $`F \cup F'`, which is $`(-1)^{n + 1} (|\det Z|^2 - T T' |D|^2)`, has the sign
+$`(-1)^{n + 1}` or vanishes. -/
 theorem mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame (hq : Fintype.card q ≤ n + 1)
     (hT : 0 ≤ T)
     (hF : Fᴴ * indefiniteDiagonal p q 𝕜 * F = single (last n) (last n) (-(T : 𝕜)))
@@ -250,10 +264,11 @@ open _root_.Matrix
 variable {p q 𝕜 : Type*} [Fintype p] [Fintype q] [DecidableEq p] [DecidableEq q] [RCLike 𝕜]
   {n : ℕ} {F F' : _root_.Matrix (p ⊕ q) (Fin (n + 1)) 𝕜} {T T' : ℝ}
 
-/-- **The Gram determinant of a frame and the image of a frame under `U(p, q)`.** Let `F` and
-`F'` be frames of norms `-T` and `-T'` for the form `J` of signature `(p, q)`, with `q ≤ n + 1`
-and `T ≥ 0`, and let `x ∈ U(p, q)`. With `Z` the matrix of the products `⟨F_a, x F'_b⟩` and `D`
-its leading principal minor of order `n`, `T T' |D|² ≤ |det Z|²`. -/
+/-- *The Gram determinant of a frame and the image of a frame under $`U(p, q)`.* Let {lean}`F` and
+{lean}`F'` be frames of norms $`-T` and $`-T'` for the form {name}`J` of signature $`(p, q)`, with
+$`q \le n + 1` and $`T \ge 0`, and let $`x \in U(p, q)`. With $`Z` the matrix of the products
+$`\langle F_a, x F'_b\rangle` and $`D` its leading principal minor of order {lean}`n`,
+$`T T' |D|^2 \le |\det Z|^2`. -/
 theorem mul_mul_norm_det_submatrix_castSucc_sq_le_of_frame (hq : Fintype.card q ≤ n + 1)
     (hT : 0 ≤ T)
     {x : GL (p ⊕ q) 𝕜} (hx : x ∈ indefiniteUnitaryGroup p q 𝕜)

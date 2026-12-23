@@ -8,42 +8,48 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Gram.Polar
 public import TauCeti.MeasureTheory.Measure.HermitianMatrix.GramDensity
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The total mass of the Cayley measure of `U(n)`
+# The total mass of the Cayley measure of $`U(n)`
 
-Let `μ^c` be the Cayley measure (`Matrix.unitaryGroupOf.cayleyMeasure`) on the compact unitary
-group `U(n) = Matrix.unitaryGroupOf 1` of the identity form, built from the Lebesgue measure
-`TauCeti.skewHermitianLebesgue n` of skew-Hermitian matrices. Its total mass is
-`vol U(n) = ∏_{1 ≤ i ≤ n} 2 π ^ i / (i - 1)!` (`TauCeti.unitaryGroupVolume`), so the compact-dual
-measure `μ^c / vol U(n)` is a probability measure, and by uniqueness of Haar measure it is the
-Haar probability measure of `U(n)`.
+Let $`\mu^c` be the Cayley measure ({name}`Matrix.unitaryGroupOf.cayleyMeasure`) on the compact
+unitary group $`U(n) = \operatorname{unitaryGroupOf}(1)` of the identity form, built from the
+Lebesgue measure {forward_lean}`TauCeti.skewHermitianLebesgue n` of skew-Hermitian matrices. Its
+total mass is $`\operatorname{vol} U(n) = \prod_{1 \le i \le n} 2 \pi^i / (i - 1)!`
+({name}`TauCeti.unitaryGroupVolume`), so the compact-dual measure $`\mu^c / \operatorname{vol} U(n)`
+is a probability measure, and by uniqueness of Haar measure it is the Haar probability measure of
+$`U(n)`.
 
 ## Proof
 
-Compute the Lebesgue measure of the set of `Y ∈ M_n(ℂ)` whose Gram matrix `Yᴴ Y` lies in a small
-open neighbourhood `S` of `1` in two ways. The density of the Gram map near the identity
-(`TauCeti.exists_restrict_map_hermitianGram_eq`) gives `(vol U(n) / 2 ^ n) vol(S)`. The polar
-formula (`Matrix.IsGramSection.lintegral_eq_of_mul_self_eq_one`), applied to a section of the Gram
-map over `S` (`Matrix.exists_isGramSection`), gives `2 ^ (-n) μ^c(U(n)) vol(S)`. Since `S` is open,
-nonempty and bounded, `0 < vol(S) < ∞`, and the two expressions give `μ^c(U(n)) = vol U(n)`.
+Compute the Lebesgue measure of the set of $`Y \in M_n(\mathbb{C})` whose Gram matrix $`Y^H Y` lies
+in a small open neighbourhood $`S` of $`1` in two ways. The density of the Gram map near the
+identity ({name}`TauCeti.exists_restrict_map_hermitianGram_eq`) gives
+$`(\operatorname{vol} U(n) / 2^n) \operatorname{vol}(S)`. The polar formula
+({name}`Matrix.IsGramSection.lintegral_eq_of_mul_self_eq_one`), applied to a section of the Gram map
+over $`S` ({name}`Matrix.exists_isGramSection`), gives $`2^{-n} \mu^c(U(n)) \operatorname{vol}(S)`.
+Since $`S` is open, nonempty and bounded, $`0 < \operatorname{vol}(S) < \infty`, and the two
+expressions give $`\mu^c(U(n)) = \operatorname{vol} U(n)`.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.cayleyMeasure_one_univ`: `μ^c(U(n)) = vol U(n)`.
-* `Matrix.unitaryGroupOf.isProbabilityMeasure_inv_smul_cayleyMeasure_one`: `μ^c / vol U(n)` is a
-  probability measure.
-* `Matrix.unitaryGroupOf.eq_inv_smul_cayleyMeasure_one`: every Haar probability measure on `U(n)`
-  is `μ^c / vol U(n)`.
+* {forward}`Matrix.unitaryGroupOf.cayleyMeasure_one_univ`: $`\mu^c(U(n)) = \operatorname{vol} U(n)`.
+* {forward}`Matrix.unitaryGroupOf.isProbabilityMeasure_inv_smul_cayleyMeasure_one`:
+  $`\mu^c / \operatorname{vol} U(n)` is a probability measure.
+* {forward}`Matrix.unitaryGroupOf.eq_inv_smul_cayleyMeasure_one`: every Haar probability measure on
+  $`U(n)` is $`\mu^c / \operatorname{vol} U(n)`.
 
 ## Provenance
 
-Adapted from `New.isProbabilityMeasure_haarU` in `src/Lib/DiscreteSeries/Haar/TotalMass.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where
-the Haar measure is normalised by `vol U(n)` in its definition. The volume of `U(n)` goes back to
-L. K. Hua, *Harmonic analysis of functions of several complex variables in the classical domains*,
-1963, Chapter III; see also I. G. Macdonald, *The volume of a compact Lie group*, Invent. Math. 56
-(1980).
+Adapted from the source's lemma that its Haar measure of $`U(n)` is a probability measure in the
+file src/Lib/DiscreteSeries/Haar/TotalMass.lean of grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC), where the Haar measure is normalised by
+$`\operatorname{vol} U(n)` in its definition. The volume of $`U(n)` goes back to L. K. Hua,
+_Harmonic analysis of functions of several complex variables in the classical domains_, 1963,
+Chapter III; see also I. G. Macdonald, _The volume of a compact Lie group_, Invent. Math. 56 (1980).
 -/
 
 public section
@@ -62,9 +68,9 @@ variable {n : ℕ}
 variable [MeasurableSpace (unitaryGroupOf (1 : Matrix (Fin n) (Fin n) ℂ))]
   [BorelSpace (unitaryGroupOf (1 : Matrix (Fin n) (Fin n) ℂ))]
 
-/-- **The total mass of the Cayley measure of `U(n)`**: the Cayley measure of the unitary group
-of the identity form, built from `TauCeti.skewHermitianLebesgue n`, has total mass
-`vol U(n) = TauCeti.unitaryGroupVolume n`. -/
+/-- *The total mass of the Cayley measure of $`U(n)`*: the Cayley measure of the unitary group
+of the identity form, built from {lean}`TauCeti.skewHermitianLebesgue n`, has total mass
+$`\operatorname{vol} U(n)` = {lean}`TauCeti.unitaryGroupVolume n`. -/
 theorem cayleyMeasure_one_univ :
     cayleyMeasure (1 : Matrix (Fin n) (Fin n) ℂ) (skewHermitianLebesgue n) univ =
       ENNReal.ofReal (unitaryGroupVolume n) := by
@@ -102,9 +108,9 @@ theorem cayleyMeasure_one_univ :
   exact ((ENNReal.mul_left_inj hS_pos hS_fin).1
     ((ENNReal.mul_right_inj (ENNReal.inv_ne_zero.2 h2') (ENNReal.inv_ne_top.2 h2)).1 hpolar)).symm
 
-/-- **The compact-dual measure of `U(n)` is a probability measure**: the Cayley measure of the
-unitary group of the identity form, divided by `vol U(n) = TauCeti.unitaryGroupVolume n`, has total
-mass one. -/
+/-- *The compact-dual measure of $`U(n)` is a probability measure*: the Cayley measure of the
+unitary group of the identity form, divided by $`\operatorname{vol} U(n)` =
+{lean}`TauCeti.unitaryGroupVolume n`, has total mass one. -/
 theorem isProbabilityMeasure_inv_smul_cayleyMeasure_one :
     IsProbabilityMeasure ((ENNReal.ofReal (unitaryGroupVolume n))⁻¹ •
       cayleyMeasure (1 : Matrix (Fin n) (Fin n) ℂ) (skewHermitianLebesgue n)) := by
@@ -113,9 +119,9 @@ theorem isProbabilityMeasure_inv_smul_cayleyMeasure_one :
     ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.2 (unitaryGroupVolume_pos n)).ne'
       ENNReal.ofReal_ne_top]
 
-/-- **The compact-dual measure of `U(n)` is its Haar probability measure**: every left Haar
+/-- *The compact-dual measure of $`U(n)` is its Haar probability measure*: every left Haar
 measure on the unitary group of the identity form with total mass one is the Cayley measure
-divided by `vol U(n) = TauCeti.unitaryGroupVolume n`. -/
+divided by $`\operatorname{vol} U(n)` = {lean}`TauCeti.unitaryGroupVolume n`. -/
 theorem eq_inv_smul_cayleyMeasure_one
     (μ : Measure (unitaryGroupOf (1 : Matrix (Fin n) (Fin n) ℂ)))
     [IsProbabilityMeasure μ] [μ.IsHaarMeasure] :

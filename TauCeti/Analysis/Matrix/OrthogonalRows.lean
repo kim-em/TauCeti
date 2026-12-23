@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending orthonormal rows to a unitary matrix
 
-A matrix `V : Matrix m n 𝕜` over `𝕜 = ℝ` or `ℂ` with `V * Vᴴ = 1` has orthonormal rows. Given an
-injection `e : m → n`, placing these rows at the indices `e i` and extending them to an orthonormal
-basis of `EuclideanSpace 𝕜 n` exhibits `V` as the rows `e i` of a unitary matrix (an orthogonal
-matrix when `𝕜 = ℝ`).
+A matrix $`V : \operatorname{Matrix}(m, n, \mathbb{k})` over $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}` with $`V \cdot V^H = 1` has orthonormal rows. Given an injection $`e : m \to n`,
+placing these rows at the indices $`e(i)` and extending them to an orthonormal basis of
+{forward_lean}`EuclideanSpace 𝕜 n` exhibits $`V` as the rows $`e(i)` of a unitary matrix (an
+orthogonal matrix when $`\mathbb{k} = \mathbb{R}`).
 
-Dividing an arbitrary `M` by a square factor `T` of its Gram matrix `M * Mᴴ` leaves orthonormal
-rows, so `M = T * Q.submatrix e id` for a unitary `Q`. This is the `LQ` decomposition of a matrix
-of full row rank, and it is what factors a congruence by such a matrix into a rotation followed by
-a coordinate selection.
+Dividing an arbitrary $`M` by a square factor $`T` of its Gram matrix $`M \cdot M^H` leaves
+orthonormal rows, so $`M = T \cdot \operatorname{submatrix}(Q, e, \operatorname{id})` for a unitary
+$`Q`. This is the $`LQ` decomposition of a matrix of full row rank, and it is what factors a
+congruence by such a matrix into a rotation followed by a coordinate selection.
 
 ## Main results
 
-* `Matrix.exists_mul_conjTranspose_eq_one_and_submatrix_eq` — a matrix with orthonormal rows
-  consists of some rows of a unitary matrix.
-* `Matrix.exists_mul_conjTranspose_eq_one_and_eq_mul_submatrix` — a matrix is an invertible
+* {forward}`Matrix.exists_mul_conjTranspose_eq_one_and_submatrix_eq` — a matrix with orthonormal
+  rows consists of some rows of a unitary matrix.
+* {forward}`Matrix.exists_mul_conjTranspose_eq_one_and_eq_mul_submatrix` — a matrix is an invertible
   square factor of its Gram matrix times such a row selection.
-* `Matrix.exists_orthogonal_mul_eq_mul_submatrix_one` — the same over `ℝ`, with the row selection
-  written as a submatrix of the identity matrix times an invertible orthogonal matrix.
+* {forward}`Matrix.exists_orthogonal_mul_eq_mul_submatrix_one` — the same over $`\mathbb{R}`, with
+  the row selection written as a submatrix of the identity matrix times an invertible orthogonal
+  matrix.
 -/
 
 public section
@@ -36,8 +41,10 @@ namespace Matrix
 
 variable {𝕜 m n : Type*} [RCLike 𝕜] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-- **A matrix with orthonormal rows is a row selection of a unitary matrix.** If `V * Vᴴ = 1` and
-`e : m → n` is injective, then `V` consists of the rows `e i` of a unitary matrix `Q`. -/
+/-- *A matrix with orthonormal rows is a row selection of a unitary matrix.* If {lean}`V * Vᴴ = 1`
+and $`e : m \to n` is injective, then {lean}`V` consists of the rows $`e(i)` of a unitary matrix
+$`Q`.
+-/
 theorem exists_mul_conjTranspose_eq_one_and_submatrix_eq (V : Matrix m n 𝕜) {e : m → n}
     (he : Function.Injective e) (hV : V * Vᴴ = 1) :
     ∃ Q : Matrix n n 𝕜, Q * Qᴴ = 1 ∧ Q.submatrix e id = V := by
@@ -57,10 +64,11 @@ theorem exists_mul_conjTranspose_eq_one_and_submatrix_eq (V : Matrix m n 𝕜) {
   ext i j
   simp [Module.Basis.toMatrix_apply, hb _ (Set.mem_range_self i), he.extend_apply, hv]
 
-/-- **A matrix is a square factor of its Gram matrix times a row selection of a unitary matrix.**
-If `T * Tᴴ = M * Mᴴ` with `T` invertible and `e : m → n` injective, then `T⁻¹ * M` has orthonormal
-rows, hence consists of the rows `e i` of a unitary matrix `Q`, and `M = T * Q.submatrix e id`.
-This is the `LQ` decomposition of a matrix of full row rank. -/
+/-- *A matrix is a square factor of its Gram matrix times a row selection of a unitary matrix.* If
+{lean}`T * Tᴴ = M * Mᴴ` with {lean}`T` invertible and $`e : m \to n` injective, then
+$`T^{-1} \cdot M` has orthonormal rows, hence consists of the rows $`e(i)` of a unitary matrix $`Q`,
+and $`M = T \cdot \operatorname{submatrix}(Q, e, \operatorname{id})`. This is the $`LQ`
+decomposition of a matrix of full row rank. -/
 theorem exists_mul_conjTranspose_eq_one_and_eq_mul_submatrix [Fintype m] (M : Matrix m n 𝕜)
     {e : m → n} (he : Function.Injective e) {T : Matrix m m 𝕜} (hTdet : T.det ≠ 0)
     (hT : T * Tᴴ = M * Mᴴ) :
@@ -73,10 +81,10 @@ theorem exists_mul_conjTranspose_eq_one_and_eq_mul_submatrix [Fintype m] (M : Ma
   obtain ⟨Q, hQ, hQV⟩ := exists_mul_conjTranspose_eq_one_and_submatrix_eq (T⁻¹ * M) he hVV
   exact ⟨Q, hQ, by simp [hQV, ← Matrix.mul_assoc]⟩
 
-/-- **A matrix is an invertible square factor times a row selection of an orthogonal matrix.** Over
-`ℝ`, if `T * Tᵀ = A * Aᵀ` with `T` invertible and `e : m → n` injective, then `A = T * (E * Q)`
-for a row selection `E` of the identity matrix at the indices `e i` and an invertible orthogonal
-matrix `Q`. -/
+/-- *A matrix is an invertible square factor times a row selection of an orthogonal matrix.* Over
+$`\mathbb{R}`, if $`T \cdot T^T = A \cdot A^T` with $`T` invertible and $`e : m \to n` injective,
+then $`A = T \cdot (E \cdot Q)` for a row selection $`E` of the identity matrix at the indices
+$`e(i)` and an invertible orthogonal matrix $`Q`. -/
 theorem exists_orthogonal_mul_eq_mul_submatrix_one {m n : Type*} [Fintype m] [DecidableEq m]
     [Fintype n] [DecidableEq n] {e : m → n} (he : Function.Injective e) (A : Matrix m n ℝ)
     (Tm : Matrix m m ℝ) (hTm : Tm.det ≠ 0) (hA : Tm * Tmᵀ = A * Aᵀ) :

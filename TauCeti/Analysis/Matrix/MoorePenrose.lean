@@ -8,52 +8,59 @@ module
 public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
 public import Mathlib.Analysis.Matrix.Normed
 import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore–Penrose inverse of a matrix
 
-`Matrix.moorePenroseInverse A` is the matrix of `LinearMap.moorePenroseInverse` of the Euclidean
-operator `Matrix.toEuclideanLin A`. It is defined for every rectangular matrix, with no rank
-hypothesis, and it is the unique matrix `D` satisfying the four Penrose equations
+{forward}`Matrix.moorePenroseInverse` of $`A` is the matrix of {name}`LinearMap.moorePenroseInverse`
+of the Euclidean operator {name}`Matrix.toEuclideanLin` of $`A`. It is defined for every rectangular
+matrix, with no rank hypothesis, and it is the unique matrix $`D` satisfying the four Penrose
+equations
 
-```text
+```
 A D A = A     D A D = D     (A D)ᴴ = A D     (D A)ᴴ = D A
 ```
 
-When `A Aᴴ` is invertible (that is, `A` has full row rank) the Moore–Penrose inverse is the right
-inverse `Aᴴ (A Aᴴ)⁻¹`, and dually it is the left inverse `(Aᴴ A)⁻¹ Aᴴ` when `Aᴴ A` is invertible.
-In the first case its squared Frobenius norm is the trace of `(A Aᴴ)⁻¹`; this is the identity
-through which the moments of the pseudoinverse of a Gaussian matrix reduce to the mean of an
-inverse-Wishart matrix.
+When $`A A^H` is invertible (that is, $`A` has full row rank) the Moore–Penrose inverse is the right
+inverse $`A^H (A A^H)^{-1}`, and dually it is the left inverse $`(A^H A)^{-1} A^H` when $`A^H A` is
+invertible. In the first case its squared Frobenius norm is the trace of $`(A A^H)^{-1}`; this is
+the identity through which the moments of the pseudoinverse of a Gaussian matrix reduce to the mean
+of an inverse-Wishart matrix.
 
 ## Main definitions
 
-* `Matrix.moorePenroseInverse A`: the Moore–Penrose inverse of a rectangular matrix.
+* {forward}`Matrix.moorePenroseInverse` of $`A`: the Moore–Penrose inverse of a rectangular matrix.
 
 ## Main results
 
-* `Matrix.toEuclideanLin_moorePenroseInverse`: its Euclidean operator is the Moore–Penrose
-  inverse of the Euclidean operator of `A`.
-* `Matrix.mul_moorePenroseInverse_mul_self`, `Matrix.moorePenroseInverse_mul_self_mul`,
-  `Matrix.isHermitian_mul_moorePenroseInverse`, `Matrix.isHermitian_moorePenroseInverse_mul`:
-  the four Penrose equations.
-* `Matrix.moorePenroseInverse_mulVec_eq_zero_iff`: `A⁺ v = 0` iff `Aᴴ v = 0`.
-* `Matrix.eq_moorePenroseInverse_of_penrose`: the Penrose equations characterize it.
-* `Matrix.moorePenroseInverse_moorePenroseInverse`, `Matrix.moorePenroseInverse_conjTranspose`
-  and `Matrix.moorePenroseInverse_eq_inv`: it is involutive, commutes with the conjugate
+* {forward}`Matrix.toEuclideanLin_moorePenroseInverse`: its Euclidean operator is the Moore–Penrose
+  inverse of the Euclidean operator of $`A`.
+* {forward}`Matrix.mul_moorePenroseInverse_mul_self`,
+  {forward}`Matrix.moorePenroseInverse_mul_self_mul`,
+  {forward}`Matrix.isHermitian_mul_moorePenroseInverse`,
+  {forward}`Matrix.isHermitian_moorePenroseInverse_mul`: the four Penrose equations.
+* {forward}`Matrix.moorePenroseInverse_mulVec_eq_zero_iff`: $`A^+ v = 0` iff $`A^H v = 0`.
+* {forward}`Matrix.eq_moorePenroseInverse_of_penrose`: the Penrose equations characterize it.
+* {forward}`Matrix.moorePenroseInverse_moorePenroseInverse`,
+  {forward}`Matrix.moorePenroseInverse_conjTranspose` and
+  {forward}`Matrix.moorePenroseInverse_eq_inv`: it is involutive, commutes with the conjugate
   transpose, and is the inverse of an invertible square matrix.
-* `Matrix.moorePenroseInverse_conjTranspose_mul_self_mul_conjTranspose`: `A⁺ = (Aᴴ A)⁺ Aᴴ`.
-* `Matrix.moorePenroseInverse_eq_conjTranspose_mul_inv` and
-  `Matrix.moorePenroseInverse_eq_inv_mul_conjTranspose`: the full-row-rank and full-column-rank
-  formulas.
-* `Matrix.frobenius_norm_moorePenroseInverse_sq`: for invertible `A Aᴴ`,
-  `‖A⁺‖_F² = re (tr (A Aᴴ)⁻¹)`.
+* {forward}`Matrix.moorePenroseInverse_conjTranspose_mul_self_mul_conjTranspose`:
+  $`A^+ = (A^H A)^+ A^H`.
+* {forward}`Matrix.moorePenroseInverse_eq_conjTranspose_mul_inv` and
+  {forward}`Matrix.moorePenroseInverse_eq_inv_mul_conjTranspose`: the full-row-rank and
+  full-column-rank formulas.
+* {forward}`Matrix.frobenius_norm_moorePenroseInverse_sq`: for invertible $`A A^H`,
+  $`\|A^+\|_F^2 = \operatorname{re}(\operatorname{tr}((A A^H)^{-1}))`.
 
 ## References
 
-* R. Penrose, *A generalized inverse for matrices*, Proc. Cambridge Philos. Soc. **51** (1955),
+* R. Penrose, _A generalized inverse for matrices_, Proc. Cambridge Philos. Soc. *51* (1955),
   406–413.
-* A. Ben-Israel, T. N. E. Greville, *Generalized Inverses: Theory and Applications*, 2nd ed.,
+* A. Ben-Israel, T. N. E. Greville, _Generalized Inverses: Theory and Applications_, 2nd ed.,
   CMS Books in Mathematics, Springer (2003), Chapter 1.
 -/
 
@@ -66,69 +73,71 @@ namespace Matrix
 variable {𝕜 : Type*} [RCLike 𝕜] {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n]
   [DecidableEq n]
 
-/-- The **Moore–Penrose inverse** of a rectangular matrix: the matrix of the Moore–Penrose
-inverse `LinearMap.moorePenroseInverse` of its Euclidean operator. It exists for every matrix,
+/-- The *Moore–Penrose inverse* of a rectangular matrix: the matrix of the Moore–Penrose
+inverse {name}`LinearMap.moorePenroseInverse` of its Euclidean operator. It exists for every matrix,
 whatever its rank, and is characterized by the four Penrose equations
-(`Matrix.eq_moorePenroseInverse_of_penrose`). -/
+({forward}`Matrix.eq_moorePenroseInverse_of_penrose`). -/
 def moorePenroseInverse (A : Matrix m n 𝕜) : Matrix n m 𝕜 :=
   toEuclideanLin.symm (toEuclideanLin A).moorePenroseInverse
 
-/-- The Euclidean operator of the Moore–Penrose inverse of `A` is the Moore–Penrose inverse of
-the Euclidean operator of `A`. -/
+/-- The Euclidean operator of the Moore–Penrose inverse of {lean}`A` is the Moore–Penrose inverse of
+the Euclidean operator of {lean}`A`. -/
 @[simp]
 theorem toEuclideanLin_moorePenroseInverse (A : Matrix m n 𝕜) :
     toEuclideanLin A.moorePenroseInverse = (toEuclideanLin A).moorePenroseInverse :=
   toEuclideanLin.apply_symm_apply _
 
-/-- The Euclidean operator of the Moore–Penrose inverse is a Moore–Penrose inverse of the
-Euclidean operator of `A`, in the sense of the predicate `LinearMap.IsMoorePenroseInverse`. -/
+/-- The Euclidean operator of the Moore–Penrose inverse is a Moore–Penrose inverse of the Euclidean
+operator of {lean}`A`, in the sense of the predicate {name}`LinearMap.IsMoorePenroseInverse`. -/
 theorem isMoorePenroseInverse_toEuclideanLin_moorePenroseInverse (A : Matrix m n 𝕜) :
     (toEuclideanLin A).IsMoorePenroseInverse (toEuclideanLin A.moorePenroseInverse) := by
   rw [toEuclideanLin_moorePenroseInverse]
   exact (toEuclideanLin A).isMoorePenroseInverse_moorePenroseInverse
 
-/-- The first Penrose equation, `A A⁺ A = A`. -/
+/-- The first Penrose equation, $`A A^+ A = A`. -/
 theorem mul_moorePenroseInverse_mul_self (A : Matrix m n 𝕜) :
     A * A.moorePenroseInverse * A = A :=
   toEuclideanLin.injective <| by
     simpa only [toLpLin_mul_same, LinearMap.comp_assoc] using
       (isMoorePenroseInverse_toEuclideanLin_moorePenroseInverse A).comp_comp_self
 
-/-- The second Penrose equation, `A⁺ A A⁺ = A⁺`. -/
+/-- The second Penrose equation, $`A^+ A A^+ = A^+`. -/
 theorem moorePenroseInverse_mul_self_mul (A : Matrix m n 𝕜) :
     A.moorePenroseInverse * A * A.moorePenroseInverse = A.moorePenroseInverse :=
   toEuclideanLin.injective <| by
     simpa only [toLpLin_mul_same, LinearMap.comp_assoc] using
       (isMoorePenroseInverse_toEuclideanLin_moorePenroseInverse A).comp_comp_self'
 
-/-- The third Penrose equation: `A A⁺` is Hermitian. -/
+/-- The third Penrose equation: $`A A^+` is Hermitian. -/
 theorem isHermitian_mul_moorePenroseInverse (A : Matrix m n 𝕜) :
     (A * A.moorePenroseInverse).IsHermitian := by
   rw [← isSymmetric_toEuclideanLin_iff, toLpLin_mul_same]
   exact (isMoorePenroseInverse_toEuclideanLin_moorePenroseInverse A).isSymmetric_comp
 
-/-- The fourth Penrose equation: `A⁺ A` is Hermitian. -/
+/-- The fourth Penrose equation: $`A^+ A` is Hermitian. -/
 theorem isHermitian_moorePenroseInverse_mul (A : Matrix m n 𝕜) :
     (A.moorePenroseInverse * A).IsHermitian := by
   rw [← isSymmetric_toEuclideanLin_iff, toLpLin_mul_same]
   exact (isMoorePenroseInverse_toEuclideanLin_moorePenroseInverse A).isSymmetric_comp'
 
-/-- The bilinear form of `A⁺` at `v ᵥ* A` and `A *ᵥ w` reduces to `v ⬝ᵥ (A *ᵥ w)` by the
-first Penrose equation `A A⁺ A = A`. -/
+/-- The bilinear form of $`A^+` at {lean}`v ᵥ* A` and {lean}`A *ᵥ w` reduces to
+{lean}`v ⬝ᵥ (A *ᵥ w)` by the first Penrose equation $`A A^+ A = A`. -/
 theorem dotProduct_mulVec_moorePenroseInverse_mulVec (A : Matrix m n 𝕜) (v : m → 𝕜) (w : n → 𝕜) :
     (v ᵥ* A) ⬝ᵥ (A.moorePenroseInverse *ᵥ (A *ᵥ w)) = v ⬝ᵥ (A *ᵥ w) := by
   rw [← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, mul_moorePenroseInverse_mul_self]
 
-/-- The kernel of `A⁺` is the kernel of the conjugate transpose: `A⁺ v = 0` iff `Aᴴ v = 0`.
-This is `LinearMap.moorePenroseInverse_apply_eq_zero_iff` read through `Matrix.toEuclideanLin`. -/
+/-- The kernel of $`A^+` is the kernel of the conjugate transpose: $`A^+ v = 0` iff $`A^H v = 0`.
+This is {name}`LinearMap.moorePenroseInverse_apply_eq_zero_iff` read through
+{name}`Matrix.toEuclideanLin`. -/
 theorem moorePenroseInverse_mulVec_eq_zero_iff {A : Matrix m n 𝕜} {v : m → 𝕜} :
     A.moorePenroseInverse *ᵥ v = 0 ↔ Aᴴ *ᵥ v = 0 := by
   have h := (toEuclideanLin A).moorePenroseInverse_apply_eq_zero_iff (y := WithLp.toLp 2 v)
   simpa only [← toEuclideanLin_moorePenroseInverse, ← toEuclideanLin_conjTranspose_eq_adjoint,
     toLpLin_apply, WithLp.ofLp_toLp, WithLp.toLp_eq_zero] using h
 
-/-- **The Penrose equations characterize the Moore–Penrose inverse**: a matrix `D` with
-`A D A = A`, `D A D = D` and `A D`, `D A` Hermitian is `A⁺`. -/
+/-- *The Penrose equations characterize the Moore–Penrose inverse*: a matrix {lean}`D` with
+{lean}`A * D * A = A`, {lean}`D * A * D = D` and {lean}`A * D`, {lean}`D * A` Hermitian is $`A^+`.
+-/
 theorem eq_moorePenroseInverse_of_penrose {A : Matrix m n 𝕜} {D : Matrix n m 𝕜}
     (h₁ : A * D * A = A) (h₂ : D * A * D = D) (h₃ : (A * D).IsHermitian)
     (h₄ : (D * A).IsHermitian) : D = A.moorePenroseInverse :=
@@ -142,13 +151,13 @@ theorem eq_moorePenroseInverse_of_penrose {A : Matrix m n 𝕜} {D : Matrix n m 
 theorem moorePenroseInverse_zero : (0 : Matrix m n 𝕜).moorePenroseInverse = 0 :=
   toEuclideanLin.injective <| by simp
 
-/-- The Moore–Penrose inverse is involutive: `(A⁺)⁺ = A`. -/
+/-- The Moore–Penrose inverse is involutive: $`(A^+)^+ = A`. -/
 @[simp]
 theorem moorePenroseInverse_moorePenroseInverse (A : Matrix m n 𝕜) :
     A.moorePenroseInverse.moorePenroseInverse = A :=
   toEuclideanLin.injective <| by simp
 
-/-- The Moore–Penrose inverse commutes with the conjugate transpose: `(Aᴴ)⁺ = (A⁺)ᴴ`. -/
+/-- The Moore–Penrose inverse commutes with the conjugate transpose: $`(A^H)^+ = (A^+)^H`. -/
 @[simp]
 theorem moorePenroseInverse_conjTranspose (A : Matrix m n 𝕜) :
     Aᴴ.moorePenroseInverse = A.moorePenroseInverseᴴ :=
@@ -166,8 +175,8 @@ theorem moorePenroseInverse_eq_inv {A : Matrix n n 𝕜} (h : IsUnit A) :
       (by rw [← toLpLin_mul_same, mul_nonsing_inv A hdet, toLpLin_one])
       (by rw [← toLpLin_mul_same, nonsing_inv_mul A hdet, toLpLin_one]))
 
-/-- The Moore–Penrose inverse of `A` is `(Aᴴ A)⁺ Aᴴ`, with the Moore–Penrose inverse of the
-positive semidefinite square matrix `Aᴴ A`. -/
+/-- The Moore–Penrose inverse of {lean}`A` is {lean}`(Aᴴ * A).moorePenroseInverse * Aᴴ`, with the
+Moore–Penrose inverse of the positive semidefinite square matrix $`A^H A`. -/
 theorem moorePenroseInverse_conjTranspose_mul_self_mul_conjTranspose (A : Matrix m n 𝕜) :
     (Aᴴ * A).moorePenroseInverse * Aᴴ = A.moorePenroseInverse := by
   have hA : A.moorePenroseInverseᴴ * (Aᴴ * A) = A := by
@@ -188,8 +197,8 @@ theorem moorePenroseInverse_conjTranspose_mul_self_mul_conjTranspose (A : Matrix
   · simp only [IsHermitian, conjTranspose_mul, conjTranspose_conjTranspose, hP, Matrix.mul_assoc]
   · simpa only [Matrix.mul_assoc] using h₄
 
-/-- **Full row rank.** When `A Aᴴ` is invertible, the Moore–Penrose inverse of `A` is the right
-inverse `Aᴴ (A Aᴴ)⁻¹`. -/
+/-- *Full row rank.* When $`A A^H` is invertible, the Moore–Penrose inverse of {lean}`A` is the
+right inverse $`A^H (A A^H)^{-1}`. -/
 theorem moorePenroseInverse_eq_conjTranspose_mul_inv {A : Matrix m n 𝕜} (h : IsUnit (A * Aᴴ)) :
     A.moorePenroseInverse = Aᴴ * (A * Aᴴ)⁻¹ := by
   have hM : ((A * Aᴴ)⁻¹)ᴴ = (A * Aᴴ)⁻¹ := (isHermitian_mul_conjTranspose_self A).inv
@@ -203,8 +212,8 @@ theorem moorePenroseInverse_eq_conjTranspose_mul_inv {A : Matrix m n 𝕜} (h : 
   · simp only [IsHermitian, conjTranspose_mul, conjTranspose_conjTranspose, hM,
       Matrix.mul_assoc]
 
-/-- **Full column rank.** When `Aᴴ A` is invertible, the Moore–Penrose inverse of `A` is the left
-inverse `(Aᴴ A)⁻¹ Aᴴ`. -/
+/-- *Full column rank.* When $`A^H A` is invertible, the Moore–Penrose inverse of {lean}`A` is the
+left inverse $`(A^H A)^{-1} A^H`. -/
 theorem moorePenroseInverse_eq_inv_mul_conjTranspose {A : Matrix m n 𝕜} (h : IsUnit (Aᴴ * A)) :
     A.moorePenroseInverse = (Aᴴ * A)⁻¹ * Aᴴ := by
   have hM : ((Aᴴ * A)⁻¹)ᴴ = (Aᴴ * A)⁻¹ := (isHermitian_conjTranspose_mul_self A).inv
@@ -219,8 +228,8 @@ theorem moorePenroseInverse_eq_inv_mul_conjTranspose {A : Matrix m n 𝕜} (h : 
     exact isHermitian_one
 
 open scoped Matrix.Norms.Frobenius in
-/-- When `A Aᴴ` is invertible, the squared Frobenius norm of the Moore–Penrose inverse of `A` is
-the trace of `(A Aᴴ)⁻¹`. -/
+/-- When $`A A^H` is invertible, the squared Frobenius norm of the Moore–Penrose inverse of
+{lean}`A` is the trace of $`(A A^H)^{-1}`. -/
 theorem frobenius_norm_moorePenroseInverse_sq {A : Matrix m n 𝕜} (h : IsUnit (A * Aᴴ)) :
     ‖A.moorePenroseInverse‖ ^ 2 = RCLike.re (A * Aᴴ)⁻¹.trace := by
   have hM : ((A * Aᴴ)⁻¹)ᴴ = (A * Aᴴ)⁻¹ := (isHermitian_mul_conjTranspose_self A).inv

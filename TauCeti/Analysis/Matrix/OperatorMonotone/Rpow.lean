@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.Matrix.OperatorMonotone.Basic
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The powers `t ↦ t ^ r` with `0 ≤ r ≤ 1` are operator monotone and operator concave
+# The powers $`t \mapsto t^r` with $`0 \le r \le 1` are operator monotone and operator concave
 
-On Hermitian matrices with spectrum in `[0, ∞)`, that is on positive semidefinite matrices, the
-functional calculus of `t ↦ t ^ r` is the real power `A ^ r`. Mathlib proves that `a ↦ a ^ r` is
-monotone (`CFC.monotone_rpow`) and concave (`CFC.concaveOn_rpow`) on the nonnegative elements of a
-unital C⋆-algebra for `r ∈ [0, 1]`; on complex matrices these are operator monotonicity and
-operator concavity of `t ↦ t ^ r` on `[0, ∞)`.
+On Hermitian matrices with spectrum in $`[0, \infty)`, that is on positive semidefinite matrices,
+the functional calculus of $`t \mapsto t^r` is the real power $`A^r`. Mathlib proves that
+$`a \mapsto a^r` is monotone ({name}`CFC.monotone_rpow`) and concave ({name}`CFC.concaveOn_rpow`) on
+the nonnegative elements of a unital C⋆-algebra for $`r \in [0, 1]`; on complex matrices these are
+operator monotonicity and operator concavity of $`t \mapsto t^r` on $`[0, \infty)`.
 
 ## Main results
 
-* `TauCeti.isOperatorMonotoneOn_rpow`: for `r ∈ [0, 1]`, `t ↦ t ^ r` is operator monotone on
-  `[0, ∞)`.
-* `TauCeti.isOperatorConcaveOn_rpow`: for `r ∈ [0, 1]`, `t ↦ t ^ r` is operator concave on
-  `[0, ∞)`.
+* {forward}`TauCeti.isOperatorMonotoneOn_rpow`: for $`r \in [0, 1]`, $`t \mapsto t^r` is operator
+  monotone on $`[0, \infty)`.
+* {forward}`TauCeti.isOperatorConcaveOn_rpow`: for $`r \in [0, 1]`, $`t \mapsto t^r` is operator
+  concave on $`[0, \infty)`.
 
 ## References
 
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997),
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997),
   Theorem V.1.9, p. 115, and Theorem V.2.5, p. 120.
 -/
 
@@ -38,8 +41,8 @@ open scoped MatrixOrder ComplexOrder
 
 namespace TauCeti
 
-/-- **The powers `t ↦ t ^ r` with `0 ≤ r ≤ 1` are operator monotone** on `[0, ∞)`: for positive
-semidefinite matrices `A ≤ B`, `A ^ r ≤ B ^ r`. -/
+/-- *The powers $`t \mapsto t^r` with $`0 \le r \le 1` are operator monotone* on $`[0, \infty)`: for
+positive semidefinite matrices $`A \le B`, $`A^r \le B^r`. -/
 theorem isOperatorMonotoneOn_rpow {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
     IsOperatorMonotoneOn (fun x : ℝ ↦ x ^ r) (Ici 0) :=
     isOperatorMonotoneOn_iff.2 fun n ↦ isMatrixMonotoneOn_iff.2 fun A B hA hB hAI hBI hAB ↦ by
@@ -50,9 +53,9 @@ theorem isOperatorMonotoneOn_rpow {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
   rw [← CFC.rpow_eq_cfc_real hA0, ← CFC.rpow_eq_cfc_real hB0]
   exact CFC.rpow_le_rpow hr hAB
 
-/-- **The powers `t ↦ t ^ r` with `0 ≤ r ≤ 1` are operator concave** on `[0, ∞)`: for
-positive semidefinite matrices `A`, `B` and `t ∈ [0, 1]`,
-`(1 - t) • A ^ r + t • B ^ r ≤ ((1 - t) • A + t • B) ^ r`. -/
+/-- *The powers $`t \mapsto t^r` with $`0 \le r \le 1` are operator concave* on $`[0, \infty)`: for
+positive semidefinite matrices {lean}`A`, {lean}`B` and $`t \in [0, 1]`,
+$`(1 - t) \cdot A^r + t \cdot B^r \le ((1 - t) \cdot A + t \cdot B)^r`. -/
 theorem isOperatorConcaveOn_rpow {r : ℝ} (hr : r ∈ Icc (0 : ℝ) 1) :
     IsOperatorConcaveOn (fun x : ℝ ↦ x ^ r) (Ici 0) :=
     isOperatorConcaveOn_iff_forall_le_cfc.2 fun n A B hA hB hAI hBI t ht ↦ by

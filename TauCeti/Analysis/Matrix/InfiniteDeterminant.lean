@@ -14,43 +14,49 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import TauCeti.Analysis.Matrix.DeterminantBound
 import TauCeti.LinearAlgebra.Matrix.Determinant.AddSmulOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite determinants with absolutely summable entries
 
-Let `B` be a square matrix over a complete seminormed commutative ring (for instance `ℂ`, or a
-commutative Banach algebra of functions), indexed by an arbitrary type `ι`, whose entries are
-absolutely summable: `∑_{i, j} ‖B i j‖ < ∞`. Its principal minors form a summable
-family, and the determinants of `1 + B` on the finite sets of indices converge, along the
-filter of finite sets ordered by inclusion, to the sum of all principal minors of `B`, the empty
-minor counting `1`. In particular, for `ι = ℤ`, the determinants of `1 + B` on `[-N, N]²`
-converge as `N → ∞` (Whittaker–Watson §§2.8–2.82; the infinite determinants of Hill's method).
+Let $`B` be a square matrix over a complete seminormed commutative ring (for instance $`\mathbb{C}`,
+or a commutative Banach algebra of functions), indexed by an arbitrary type $`\iota`, whose entries
+are absolutely summable: $`\sum_{i, j} \|B i j\| < \infty`. Its principal minors form a summable
+family, and the determinants of $`1 + B` on the finite sets of indices converge, along the filter of
+finite sets ordered by inclusion, to the sum of all principal minors of $`B`, the empty minor
+counting $`1`. In particular, for $`\iota = \mathbb{Z}`, the determinants of $`1 + B` on
+$`[-N, N]^2` converge as $`N \to \infty` (Whittaker–Watson §§2.8–2.82; the infinite determinants of
+Hill's method).
 
 The proof bounds each nonempty principal minor by the product of the row sums
-`r i = ∑_j ‖B i j‖` (Hadamard's bound `Matrix.norm_det_le_prod_sum_norm_of_nonempty`); these
-products are summable over the finite sets of indices
-(`summable_finsetProd_of_summable_nonneg`). The finite expansion of `det (1 + B_S)` into the
-principal minors supported in `S` is the case `t = 1` of the expansion of `det (B_S + t • 1)`
-(`Matrix.det_submatrix_add_smul_one_eq_sum_principalMinor`).
+$`r i = \sum_j \|B i j\|` (Hadamard's bound {name}`Matrix.norm_det_le_prod_sum_norm_of_nonempty`);
+these products are summable over the finite sets of indices
+({name}`summable_finsetProd_of_summable_nonneg`). The finite expansion of $`\det (1 + B_S)` into the
+principal minors supported in $`S` is the case $`t = 1` of the expansion of
+$`\det (B_S + t \cdot 1)` ({name}`Matrix.det_submatrix_add_smul_one_eq_sum_principalMinor`).
 
 ## Main results
 
-* `Matrix.summable_principalMinor_of_summable_norm`: the principal minors of a matrix with
+* {forward}`Matrix.summable_principalMinor_of_summable_norm`: the principal minors of a matrix with
   absolutely summable entries form a summable family.
-* `Matrix.det_one_add_submatrix_eq_sum_principalMinor`: for a finite set `S` of indices,
-  `det (1 + B_S)` is the sum of the principal minors of `B` on the subsets of `S`.
-* `Matrix.tendsto_det_one_add_submatrix_of_summable_norm`: the determinants `det (1 + B_S)`
-  converge along the finite sets `S` to the sum of all principal minors.
-* `TauCeti.tendsto_det_one_add_of_summable`: for `B` indexed by `ℤ × ℤ`, the determinants of
-  `1 + B` on `[-N, N]²` converge, and the limit is the sum of all principal minors of `B`.
+* {forward}`Matrix.det_one_add_submatrix_eq_sum_principalMinor`: for a finite set $`S` of indices,
+  $`\det (1 + B_S)` is the sum of the principal minors of $`B` on the subsets of $`S`.
+* {forward}`Matrix.tendsto_det_one_add_submatrix_of_summable_norm`: the determinants
+  $`\det (1 + B_S)` converge along the finite sets $`S` to the sum of all principal minors.
+* {forward}`TauCeti.tendsto_det_one_add_of_summable`: for $`B` indexed by
+  $`\mathbb{Z} \times \mathbb{Z}`, the determinants of $`1 + B` on $`[-N, N]^2` converge, and the
+  limit is the sum of all principal minors of $`B`.
 
 ## References
 
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, 4th ed., Cambridge
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, 4th ed., Cambridge
   University Press, 1927, §§2.8–2.82, pp. 36–38.
 
-The first three results are adapted from `DLMFMathlib/Analysis/Matrix/InfiniteDeterminant.lean`
-in B. Braams' lean-DLMF (<https://github.com/bjbraams/lean-DLMF>).
+The first three results are adapted from
+[DLMFMathlib/Analysis/Matrix/InfiniteDeterminant.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMFMathlib/Analysis/Matrix/InfiniteDeterminant.lean)
+in B. Braams' lean-DLMF ({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -61,9 +67,9 @@ namespace Matrix
 
 variable {ι R : Type*} [DecidableEq ι]
 
-/-- **Summability of principal minors.** Over a complete seminormed commutative ring, if the
-entries of a matrix `A` are absolutely summable, then its principal minors `A.principalMinor s`,
-indexed by the finite sets `s` of indices, form a summable family. -/
+/-- *Summability of principal minors.* Over a complete seminormed commutative ring, if the entries
+of a matrix {lean}`A` are absolutely summable, then its principal minors {lean}`A.principalMinor`
+applied to $`s`, indexed by the finite sets $`s` of indices, form a summable family. -/
 theorem summable_principalMinor_of_summable_norm [SeminormedCommRing R] [CompleteSpace R]
     (A : Matrix ι ι R) (hA : Summable fun ij : ι × ι ↦ ‖A ij.1 ij.2‖) :
     Summable fun s : Finset ι ↦ A.principalMinor s := by
@@ -87,9 +93,10 @@ theorem summable_principalMinor_of_summable_norm [SeminormedCommRing R] [Complet
   by_contra h
   exact hs (hbound s (ne_empty_iff_nonempty.1 h))
 
-/-- **Finite principal-minor expansion.** For a finite set `S` of indices, the determinant of
-`1 + A_S`, where `A_S` is the restriction of `A` to the rows and columns in `S`, is the sum of the
-principal minors of `A` on the subsets of `S` (the empty minor being `1`). -/
+/-- *Finite principal-minor expansion.* For a finite set {lean}`S` of indices, the determinant of
+$`1 + A_S`, where $`A_S` is the restriction of {lean}`A` to the rows and columns in {lean}`S`, is
+the sum of the principal minors of {lean}`A` on the subsets of {lean}`S` (the empty minor being
+$`1`). -/
 theorem det_one_add_submatrix_eq_sum_principalMinor [CommRing R] (A : Matrix ι ι R)
     (S : Finset ι) :
     (1 + A.submatrix (Subtype.val : S → ι) Subtype.val).det =
@@ -98,10 +105,10 @@ theorem det_one_add_submatrix_eq_sum_principalMinor [CommRing R] (A : Matrix ι 
     det_submatrix_add_smul_one_eq_sum_principalMinor]
   simp only [one_pow, one_mul]
 
-/-- **Infinite determinants.** Over a complete seminormed commutative ring, if the entries of `A`
-are absolutely summable, then the determinants of `1 + A_S` on the finite sets `S` of indices
-converge, along the finite sets ordered by inclusion, to the sum of all principal minors of
-`A`. -/
+/-- *Infinite determinants.* Over a complete seminormed commutative ring, if the entries of
+{lean}`A` are absolutely summable, then the determinants of $`1 + A_S` on the finite sets $`S` of
+indices converge, along the finite sets ordered by inclusion, to the sum of all principal minors of
+{lean}`A`. -/
 theorem tendsto_det_one_add_submatrix_of_summable_norm [SeminormedCommRing R] [CompleteSpace R]
     (A : Matrix ι ι R) (hA : Summable fun ij : ι × ι ↦ ‖A ij.1 ij.2‖) :
     Tendsto (fun S : Finset ι ↦ (1 + A.submatrix (Subtype.val : S → ι) Subtype.val).det)
@@ -114,10 +121,10 @@ end Matrix
 
 namespace TauCeti
 
-/-- **Infinite determinants indexed by `ℤ`.** Over a complete seminormed commutative ring, if
-`∑_{m, n ∈ ℤ} ‖B m n‖ < ∞`, then the determinants of `1 + B` restricted to `[-N, N]²` converge as
-`N → ∞`, and the limit is the sum of all principal minors of `B`, the empty minor counting
-`1`. -/
+/-- *Infinite determinants indexed by $`\mathbb{Z}`.* Over a complete seminormed commutative ring,
+if $`\sum_{m, n \in \mathbb{Z}} \|B m n\| < \infty`, then the determinants of $`1 + B` restricted to
+$`[-N, N]^2` converge as $`N \to \infty`, and the limit is the sum of all principal minors of
+{lean}`B`, the empty minor counting $`1`. -/
 theorem tendsto_det_one_add_of_summable {R : Type*} [SeminormedCommRing R] [CompleteSpace R]
     (B : ℤ → ℤ → R) (hB : Summable fun p : ℤ × ℤ ↦ ‖B p.1 p.2‖) :
     ∃ D : R, Tendsto (fun N : ℕ ↦ Matrix.det (Matrix.of fun i j : Finset.Icc (-(N : ℤ)) N ↦

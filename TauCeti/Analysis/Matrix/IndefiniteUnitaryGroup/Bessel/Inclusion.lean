@@ -8,27 +8,36 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Topology.Algebra.Star.Unitary
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inclusion of `U(X₀)` in the split unitary group is continuous and preserves the operator norm
+# The inclusion of $`U(X_0)` in the split unitary group is continuous and preserves the operator
+norm
 
-Let `𝕜` be `ℝ` or `ℂ` (any `RCLike` field). The embedding `ι = TauCeti.splitInclusion ϱ N` of the
-unitary group `U(κ)` of `X₀ = 𝕜^κ` into the unitary group of the split form of `diag(1_κ, -N)`
-takes values in matrices that are unitary for the standard hermitian form
-(`TauCeti.coe_splitInclusion_mem_unitaryGroup`). Hence left multiplication by `ι(h)` preserves the
-`ℓ²` operator norm of `Matrix.Norms.L2Operator`. The matrix of `ι(h)` is a block matrix with
-the blocks `h`, `1` and `0`, so `ι` is continuous.
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field). The embedding
+$`\iota` $`=` {name}`TauCeti.splitInclusion` applied to $`\varrho` and $`N` of the unitary group
+$`U(\kappa)` of $`X_0 = \mathbb{k}^{\kappa}` into the unitary group of the split form of
+$`\operatorname{diag}(1_{\kappa}, -N)` takes values in matrices that are unitary for the standard
+hermitian form ({name}`TauCeti.coe_splitInclusion_mem_unitaryGroup`). Hence left multiplication by
+$`\iota(h)` preserves the $`\mathcal{l}^2` operator norm (the scoped
+instance {name}`Matrix.instL2OpNormedAddCommGroup`, enabled by
+{lit}`open scoped Matrix.Norms.L2Operator`). The matrix of $`\iota(h)` is a block matrix with the
+blocks $`h`, $`1` and $`0`, so $`\iota` is continuous.
 
 ## Main results
 
-* `TauCeti.norm_splitInclusion_mul`: `‖ι(h) * u‖ = ‖u‖` for the `ℓ²` operator norm.
-* `TauCeti.continuous_splitInclusion`: `ι` is continuous.
+* {forward}`TauCeti.norm_splitInclusion_mul`: $`\|\iota(h) \cdot u\| = \|u\|` for the
+  $`\mathcal{l}^2` operator norm.
+* {forward}`TauCeti.continuous_splitInclusion`: $`\iota` is continuous.
 
 ## References
 
-* The statement follows the Lean project grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/DiscreteSeries/Bessel/Basic.lean`,
-  declaration `New.RealPlace.norm_embedH_mul`, there over `ℂ` with `N = 1`.
+* The statement follows the Lean project grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), file src/Lib/DiscreteSeries/Bessel/Basic.lean, declaration the
+  source's lemma on the norm of a product with the embedded matrix, there over $`\mathbb{C}` with
+  $`N = 1`.
 -/
 
 public section
@@ -40,9 +49,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **The inclusion of `U(X₀)` preserves the operator norm.** Left multiplication by the matrix of
-`ι(h)` preserves the `ℓ²` operator norm, since that matrix is unitary for the standard hermitian
-form. -/
+/-- *The inclusion of $`U(X_0)` preserves the operator norm.* Left multiplication by the matrix of
+$`\iota(h)` preserves the $`\mathcal{l}^2` operator norm, since that matrix is unitary for the
+standard hermitian form. -/
 theorem norm_splitInclusion_mul (N : 𝕜) (h : unitaryGroup κ 𝕜)
     (u : Matrix (BesselIndex ϱ κ) (BesselIndex ϱ κ) 𝕜) :
     ‖((splitInclusion ϱ N h : GL (BesselIndex ϱ κ) 𝕜) :
@@ -51,9 +60,9 @@ theorem norm_splitInclusion_mul (N : 𝕜) (h : unitaryGroup κ 𝕜)
 
 
 variable (ϱ) in
-/-- **The inclusion of `U(X₀)` is continuous**, for the topology of the unitary group of the split
-form as a subgroup of the general linear group: the matrix of `ι(h)` is a block matrix with the
-blocks `h`, `1` and `0`, and `ι(h)⁻¹ = ι(h⁻¹)`. -/
+/-- *The inclusion of $`U(X_0)` is continuous*, for the topology of the unitary group of the split
+form as a subgroup of the general linear group: the matrix of $`\iota(h)` is a block matrix with the
+blocks $`h`, $`1` and $`0`, and $`\iota(h)^{-1} = \iota(h^{-1})`. -/
 @[fun_prop]
 theorem continuous_splitInclusion (N : 𝕜) : Continuous (splitInclusion (κ := κ) ϱ N) := by
   have h_mat : Continuous fun h : unitaryGroup κ 𝕜 ↦

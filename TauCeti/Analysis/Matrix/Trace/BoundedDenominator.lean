@@ -12,25 +12,33 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.ConjugatedDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-denominator trace formulas
 
 Combining an integral adjugate lift of a conjugated diagonal weight projector with a
-denominator-clearing multiplier `κ : B` (`θ κ ≠ 0`) yields coefficients `z : ι → K` of norm `≤ 1`
-recovering every compatible weight multiplicity `|{i | w = k₁ i}|` from traces up to `(θ κ)⁻¹`.
+denominator-clearing multiplier $`\kappa : B` ($`\theta \kappa \ne 0`) yields coefficients
+$`z : \iota \to K` of norm $`\le 1` recovering every compatible weight multiplicity
+`|{i | w = k₁ i}|` from traces up to $`(\theta \kappa)^{-1}`.
 
 ## Main results
 
-* `Module.Basis.exists_forall_norm_le_one_and_inv_mul_sum_mul_trace_eq_card_filter`: coefficients
-  of norm `≤ 1` from a bounded-denominator multiplier `κ`.
+* {forward}`Module.Basis.exists_forall_norm_le_one_and_inv_mul_sum_mul_trace_eq_card_filter`:
+  coefficients of norm $`\le 1` from a bounded-denominator multiplier $`\kappa`.
 
 ## Provenance
 
 Adapted and generalized from `New.Period.exists_uniform_trace_sum_eq_jump` in
-`src/Lib/PadicHodge/Limit/TraceLimit.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+[src/Lib/PadicHodge/Limit/TraceLimit.lean][TraceLimit] of `grh-lean`
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[TraceLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/TraceLimit.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -39,12 +47,13 @@ namespace Module.Basis
 
 open Matrix
 
-/-- Bounded-denominator trace formula for weight multiplicities: given an integral adjugate lift
-of the conjugated weight projector and a multiplier `κ : B` (`θ κ ≠ 0`) satisfying `hbound`
-(`‖θ (κ * z)‖ ≤ 1` whenever `e • z` lies in the image of `O`), there exist coefficients
-`z : ι → K` with `‖z s‖ ≤ 1` such that `(θ κ)⁻¹ * ∑ s, z s * (u (ε s)).trace = |{i | w = k₁ i}|`
-for every unit matrix `P`, weight map `k₁`, and family `u : T → Matrix κ' κ' K` with `u x = 1`
-whose entries `((P⁻¹ * u ·) i c)` agree with functionals in the `K`-span of
+/-- Bounded-denominator trace formula for weight multiplicities: given an integral adjugate lift of
+the conjugated weight projector and a multiplier $`\kappa : B` ({lean}`θ κ ≠ 0`) satisfying
+{lean}`hbound` (`‖θ (κ * z)‖ ≤ 1` whenever $`e \cdot z` lies in the image of {lean}`O`), there exist
+coefficients $`z : \iota \to K` with $`\|z s\| \le 1` such that
+`(θ κ)⁻¹ * ∑ s, z s * (u (ε s)).trace = |{i | w = k₁ i}|` for every unit matrix $`P`, weight map
+$`k_1`, and family `u : T → Matrix κ' κ' K` with `u x = 1` whose entries
+$`((P^{-1} \cdot u \cdot)(i, c))` agree with functionals in the {lean}`K`-span of
 `β '' {l | k l = k₁ i}`. -/
 theorem exists_forall_norm_le_one_and_inv_mul_sum_mul_trace_eq_card_filter
     {R₀ A S B K T ι α : Type*} [CommSemiring R₀] [CommSemiring A] [CommRing S] [CommRing B]

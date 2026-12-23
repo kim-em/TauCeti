@@ -12,70 +12,80 @@ public import TauCeti.Analysis.Matrix.SymplecticGroup.Maslov
 public import TauCeti.Analysis.Matrix.UnitaryGroup.Torus
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar coordinates on `Sp(2, ℝ)`: an open disc times a circle
 
-A real symplectic `2 × 2` matrix `A` factors as `A = P U`, with `P = √(A Aᵀ)` positive definite
-and symplectic and `U` orthogonal and symplectic, that is, a rotation. This file writes both
-factors in explicit coordinates, for `Sp(2, ℝ) = TauCeti.GLSymplectic ι ℝ` with a one-element
-index type `ι`.
+A real symplectic $`2 \times 2` matrix $`A` factors as `A = P U`, with $`P = \sqrt{A A^T}` positive
+definite and symplectic and $`U` orthogonal and symplectic, that is, a rotation. This file writes
+both factors in explicit coordinates, for `Sp(2, ℝ) = TauCeti.GLSymplectic ι ℝ` with a one-element
+index type $`\iota`.
 
-* **The positive factor.** The symmetric matrices in the symplectic Lie algebra `𝔰𝔭(2, ℝ)` are
-  exactly the matrices `[[a, b], [b, -a]]` (`TauCeti.GLSymplectic.spSymmMatrix`,
-  `TauCeti.GLSymplectic.eq_spSymmMatrix`), so `P = exp [[a, b], [b, -a]]` for a unique
-  `(a, b) ∈ ℝ²`. The point `(a, b)` is recorded through the disc coordinate
-  `(a, b) / √(1 + a² + b²)` of the open unit disc, whose inverse is `v / √(1 - ‖v‖²)`. This is
-  Mathlib's `Homeomorph.unitBall`; it is a diffeomorphism of the open disc onto the plane
+* *The positive factor.* The symmetric matrices in the symplectic Lie algebra `𝔰𝔭(2, ℝ)` are exactly
+  the matrices $`[[a, b], [b, -a]]` ({forward}`TauCeti.GLSymplectic.spSymmMatrix`,
+  {forward}`TauCeti.GLSymplectic.eq_spSymmMatrix`), so $`P = \exp [[a, b], [b, -a]]` for a unique
+  $`(a, b) \in \mathbb{R}^2`. The point $`(a, b)` is recorded through the disc coordinate
+  $`(a, b) / \sqrt{1 + a^2 + b^2}` of the open unit disc, whose inverse is `v / √(1 - ‖v‖²)`. This
+  is Mathlib's {name}`Homeomorph.unitBall`; it is a diffeomorphism of the open disc onto the plane
   (`TauCeti.unitBallDiffeomorph`).
-* **The orthogonal factor.** The rotation `U` is the realification of a `1 × 1` unitary matrix
-  `(z)`, `|z| = 1`, which has the entries `Re z, -Im z; Im z, Re z`
-  (`Matrix.realify_apply_inl_inl` and its siblings). The point `z` of the circle is the
-  determinant of `(z)` (`Matrix.UnitaryGroup.detCircleEquivOfUnique`), so it is the value
-  `ρ(A)` of the map `TauCeti.GLSymplectic.maslovPhase` whose winding along a loop of symplectic
-  matrices is its Maslov index (`TauCeti.GLSymplectic.polarDiscHomeomorph_apply_snd`).
+* *The orthogonal factor.* The rotation $`U` is the realification of a $`1 \times 1` unitary matrix
+  $`(z)`, $`|z| = 1`, which has the entries `Re z, -Im z; Im z, Re z`
+  ({name}`Matrix.realify_apply_inl_inl` and its siblings). The point $`z` of the circle is the
+  determinant of $`(z)` ({name}`Matrix.UnitaryGroup.detCircleEquivOfUnique`), so it is the value
+  $`\rho(A)` of the map {name}`TauCeti.GLSymplectic.maslovPhase` whose winding along a loop of
+  symplectic matrices is its Maslov index
+  ({forward}`TauCeti.GLSymplectic.polarDiscHomeomorph_apply_snd`).
 
-Together, `A ↦ ((a, b) / √(1 + a² + b²), z)` is a homeomorphism from `Sp(2, ℝ)` onto the product
-of the open unit disc and the circle (`TauCeti.GLSymplectic.polarDiscHomeomorph`), with inverse
+Together, $`A \mapsto ((a, b) / \sqrt{1 + a^2 + b^2}, z)` is a homeomorphism from `Sp(2, ℝ)` onto
+the product of the open unit disc and the circle
+({forward}`TauCeti.GLSymplectic.polarDiscHomeomorph`), with inverse
 `(v, z) ↦ exp [[a, b], [b, -a]] * realify (z)`, `(a, b) = v / √(1 - ‖v‖²)`
-(`TauCeti.GLSymplectic.val_polarDiscHomeomorph_symm_apply`). It is the case `n = 1` of the
-Cartan decomposition `TauCeti.GLSymplectic.leftCartanHomeomorph` in the factor order `A = P U`.
+({forward}`TauCeti.GLSymplectic.val_polarDiscHomeomorph_symm_apply`). It is the case $`n = 1` of the
+Cartan decomposition {name}`TauCeti.GLSymplectic.leftCartanHomeomorph` in the factor order
+`A = P U`.
 
-The matrix with polar coordinates `(v, 1)` is the positive factor `P` of every matrix with disc
-coordinate `v`, and the trace of the matrix with polar coordinates `(v, z)` is `Re z · trace P`
-(`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`). Since `P` is positive semidefinite of
-determinant one, `trace P ≥ 2` (`TauCeti.GLSymplectic.two_le_polarTrace`), with equality exactly at
-the centre of the disc (`TauCeti.GLSymplectic.polarTrace_eq_two_iff`).
+The matrix with polar coordinates $`(v, 1)` is the positive factor $`P` of every matrix with disc
+coordinate $`v`, and the trace of the matrix with polar coordinates $`(v, z)` is
+$`\operatorname{Re} z \cdot \operatorname{trace}(P)`
+({forward}`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`). Since $`P` is positive
+semidefinite of determinant one, {tactic}`trace P ≥ 2`
+({forward}`TauCeti.GLSymplectic.two_le_polarTrace`), with equality exactly at the centre of the disc
+({forward}`TauCeti.GLSymplectic.polarTrace_eq_two_iff`).
 
 ## Main definitions
 
-* `TauCeti.GLSymplectic.spSymmMatrix`: the matrix `[[a, b], [b, -a]]`, with scalar blocks.
-* `TauCeti.GLSymplectic.spSymmHomeomorph`: the coordinates `(a, b)` on the symmetric elements of
-  `𝔰𝔭(2, ℝ)`.
-* `TauCeti.GLSymplectic.polarDiscHomeomorph`: the homeomorphism
+* {forward}`TauCeti.GLSymplectic.spSymmMatrix`: the matrix $`[[a, b], [b, -a]]`, with scalar blocks.
+* {forward}`TauCeti.GLSymplectic.spSymmHomeomorph`: the coordinates $`(a, b)` on the symmetric
+  elements of `𝔰𝔭(2, ℝ)`.
+* {forward}`TauCeti.GLSymplectic.polarDiscHomeomorph`: the homeomorphism
   `Sp(2, ℝ) ≃ₜ ball (0 : ℝ²) 1 × Circle`.
-* `TauCeti.GLSymplectic.polarTrace`: the trace of the positive polar factor, as a function of the
-  disc coordinate.
+* {forward}`TauCeti.GLSymplectic.polarTrace`: the trace of the positive polar factor, as a function
+  of the disc coordinate.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.polarDiscHomeomorph_apply_snd`: the circle coordinate is `ρ(A)`.
-* `TauCeti.GLSymplectic.coe_polarDiscHomeomorph_apply_fst`: the disc coordinate is
-  `(a, b) / √(1 + a² + b²)`, with `[[a, b], [b, -a]] = log √(A Aᵀ)`.
-* `TauCeti.GLSymplectic.val_polarDiscHomeomorph_symm_apply`: the inverse map.
-* `TauCeti.GLSymplectic.sqrt_mul_star_eq_exp_spSymmMatrix` and
-  `TauCeti.GLSymplectic.coe_polarUnitary_eq_realify_diagonal_maslovPhase`: the two polar factors
-  of `A` in these coordinates.
-* `TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`: the trace of the matrix with polar
-  coordinates `(v, z)` is `Re z · polarTrace ι v`.
-* `TauCeti.GLSymplectic.two_le_polarTrace`, `TauCeti.GLSymplectic.polarTrace_eq_two_iff`: the
-  trace of the positive polar factor is at least `2`, with equality exactly at the centre.
+* {forward}`TauCeti.GLSymplectic.polarDiscHomeomorph_apply_snd`: the circle coordinate is
+  $`\rho(A)`.
+* {forward}`TauCeti.GLSymplectic.coe_polarDiscHomeomorph_apply_fst`: the disc coordinate is
+  $`(a, b) / \sqrt{1 + a^2 + b^2}`, with $`[[a, b], [b, -a]] = \log \sqrt{A A^T}`.
+* {forward}`TauCeti.GLSymplectic.val_polarDiscHomeomorph_symm_apply`: the inverse map.
+* {forward}`TauCeti.GLSymplectic.sqrt_mul_star_eq_exp_spSymmMatrix` and
+  {forward}`TauCeti.GLSymplectic.coe_polarUnitary_eq_realify_diagonal_maslovPhase`: the two polar
+  factors of $`A` in these coordinates.
+* {forward}`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`: the trace of the matrix with polar
+  coordinates $`(v, z)` is $`\operatorname{Re} z \cdot \operatorname{polarTrace}(\iota, v)`.
+* {forward}`TauCeti.GLSymplectic.two_le_polarTrace`,
+  {forward}`TauCeti.GLSymplectic.polarTrace_eq_two_iff`: the trace of the positive polar factor is
+  at least $`2`, with equality exactly at the centre.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the polar
-  decomposition of symplectic matrices and the map `ρ`).
+  decomposition of symplectic matrices and the map $`\rho`).
 -/
 
 public section
@@ -92,13 +102,13 @@ variable {ι : Type*} [DecidableEq ι]
 /-! ### Symmetric elements of `𝔰𝔭(2, ℝ)` -/
 
 variable (ι) in
-/-- The matrix `[[a, b], [b, -a]]`, with scalar `ι × ι` blocks. For a one-element index type every
-symmetric element of the symplectic Lie algebra `𝔰𝔭(2, ℝ)` has this form
-(`TauCeti.GLSymplectic.eq_spSymmMatrix`). -/
+/-- The matrix $`[[a, b], [b, -a]]`, with scalar $`\iota \times \iota` blocks. For a one-element
+index type every symmetric element of the symplectic Lie algebra `𝔰𝔭(2, ℝ)` has this form
+({forward}`TauCeti.GLSymplectic.eq_spSymmMatrix`). -/
 def spSymmMatrix (a b : ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ :=
   fromBlocks (diagonal fun _ ↦ a) (diagonal fun _ ↦ b) (diagonal fun _ ↦ b) (diagonal fun _ ↦ -a)
 
-/-- `TauCeti.GLSymplectic.spSymmMatrix` in block form. -/
+/-- {name}`TauCeti.GLSymplectic.spSymmMatrix` in block form. -/
 theorem spSymmMatrix_def (a b : ℝ) :
     spSymmMatrix ι a b =
       fromBlocks (diagonal fun _ ↦ a) (diagonal fun _ ↦ b) (diagonal fun _ ↦ b)
@@ -146,8 +156,8 @@ theorem spSymmMatrix_mem_sp (a b : ℝ) : spSymmMatrix ι a b ∈ LieAlgebra.Sym
 
 variable [Unique ι]
 
-/-- **The symmetric elements of `𝔰𝔭(2, ℝ)`**: a symmetric `2 × 2` matrix in the symplectic Lie
-algebra is `[[a, b], [b, -a]]`. -/
+/-- *The symmetric elements of `𝔰𝔭(2, ℝ)`*: a symmetric $`2 \times 2` matrix in the symplectic Lie
+algebra is $`[[a, b], [b, -a]]`. -/
 theorem eq_spSymmMatrix {X : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ} (hX : IsSelfAdjoint X)
     (hXsp : X ∈ LieAlgebra.Symplectic.sp ι ℝ) :
     X = spSymmMatrix ι (X (.inl default) (.inl default)) (X (.inl default) (.inr default)) := by
@@ -158,7 +168,7 @@ theorem eq_spSymmMatrix {X : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ} (hX : IsSelfAdj
     Subsingleton.elim j default, h, hs (.inl default) (.inr default)]
 
 variable (ι) in
-/-- The coordinates `(a, b)` of the symmetric elements `[[a, b], [b, -a]]` of the symplectic Lie
+/-- The coordinates $`(a, b)` of the symmetric elements $`[[a, b], [b, -a]]` of the symplectic Lie
 algebra `𝔰𝔭(2, ℝ)`, a homeomorphism onto the Euclidean plane. -/
 def spSymmHomeomorph : {X : selfAdjoint (Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) //
       (X : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) ∈ LieAlgebra.Symplectic.sp ι ℝ} ≃ₜ
@@ -194,18 +204,18 @@ theorem coe_spSymmHomeomorph_symm_apply (v : EuclideanSpace ℝ (Fin 2)) :
 /-! ### Polar coordinates -/
 
 variable (ι) in
-/-- **Polar coordinates on `Sp(2, ℝ)`**: writing `A = P U` with `P = exp [[a, b], [b, -a]]` and
-`U = realify (z)` the rotation by a point `z` of the circle, the map
-`A ↦ ((a, b) / √(1 + a² + b²), z)` is a homeomorphism from `Sp(2, ℝ)` onto the product of the open
-unit disc and the circle. The circle coordinate is `ρ(A)`
-(`TauCeti.GLSymplectic.polarDiscHomeomorph_apply_snd`). -/
+/-- *Polar coordinates on `Sp(2, ℝ)`*: writing `A = P U` with $`P = \exp [[a, b], [b, -a]]` and
+$`U = \operatorname{realify}(z)` the rotation by a point $`z` of the circle, the map
+$`A \mapsto ((a, b) / \sqrt{1 + a^2 + b^2}, z)` is a homeomorphism from `Sp(2, ℝ)` onto the product
+of the open unit disc and the circle. The circle coordinate is $`\rho(A)`
+({forward}`TauCeti.GLSymplectic.polarDiscHomeomorph_apply_snd`). -/
 def polarDiscHomeomorph : GLSymplectic ι ℝ ≃ₜ ball (0 : EuclideanSpace ℝ (Fin 2)) 1 × Circle :=
   (leftCartanHomeomorph ι).symm.trans
     (((spSymmHomeomorph ι).trans Homeomorph.unitBall).prodCongr
       (UnitaryGroup.detCircleEquivOfUnique ι).toHomeomorph)
 
-/-- The circle coordinate of `A ∈ Sp(2, ℝ)` is `ρ(A)`, the map
-`TauCeti.GLSymplectic.maslovPhase` that defines the Maslov index. -/
+/-- The circle coordinate of `A ∈ Sp(2, ℝ)` is $`\rho(A)`, the map
+{name}`TauCeti.GLSymplectic.maslovPhase` that defines the Maslov index. -/
 @[simp]
 theorem polarDiscHomeomorph_apply_snd (A : GLSymplectic ι ℝ) :
     (polarDiscHomeomorph ι A).2 = maslovPhase A := by
@@ -214,8 +224,8 @@ theorem polarDiscHomeomorph_apply_snd (A : GLSymplectic ι ℝ) :
     ContinuousMulEquiv.symm_apply_apply]
   exact UnitaryGroup.detCircleEquivOfUnique_apply _
 
-/-- The disc coordinate of `A ∈ Sp(2, ℝ)` is `x / √(1 + ‖x‖²)`, where `x = (a, b)` are the
-entries of the logarithm `[[a, b], [b, -a]]` of the positive polar factor `√(A Aᵀ)`. -/
+/-- The disc coordinate of `A ∈ Sp(2, ℝ)` is `x / √(1 + ‖x‖²)`, where $`x = (a, b)` are the
+entries of the logarithm $`[[a, b], [b, -a]]` of the positive polar factor $`\sqrt{A A^T}`. -/
 theorem coe_polarDiscHomeomorph_apply_fst (A : GLSymplectic ι ℝ) :
     ((polarDiscHomeomorph ι A).1 : EuclideanSpace ℝ (Fin 2)) =
       let L := cfc Real.log (CFC.sqrt (((A : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) *
@@ -227,7 +237,7 @@ theorem coe_polarDiscHomeomorph_apply_fst (A : GLSymplectic ι ℝ) :
   simp [polarDiscHomeomorph, Homeomorph.unitBall_apply_coe,
     OpenPartialHomeomorph.univUnitBall_apply]
 
-/-- The inverse of the polar coordinates on `Sp(2, ℝ)` sends `(v, z)` to
+/-- The inverse of the polar coordinates on `Sp(2, ℝ)` sends $`(v, z)` to
 `exp [[a, b], [b, -a]] * realify (z)`, where `(a, b) = v / √(1 - ‖v‖²)`. -/
 theorem val_polarDiscHomeomorph_symm_apply (p : ball (0 : EuclideanSpace ℝ (Fin 2)) 1 × Circle) :
     (((polarDiscHomeomorph ι).symm p : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) =
@@ -244,7 +254,7 @@ theorem val_polarDiscHomeomorph_symm_apply (p : ball (0 : EuclideanSpace ℝ (Fi
       (OpenPartialHomeomorph.univUnitBall_symm_apply _)
   simp [polarDiscHomeomorph, ContinuousMulEquiv.symm_toHomeomorph, hy]
 
-/-- The identity has disc coordinate `0` and circle coordinate `1`. -/
+/-- The identity has disc coordinate $`0` and circle coordinate $`1`. -/
 @[simp]
 theorem polarDiscHomeomorph_one :
     polarDiscHomeomorph ι 1 = (⟨0, mem_ball_self one_pos⟩, 1) := by
@@ -268,8 +278,8 @@ private theorem polar_eq_polarDiscHomeomorph (A : GLSymplectic ι ℝ) :
   exact GeneralLinearGroup.sqrt_mul_star_eq_exp_and_polarUnitary_eq_realify
     (isSelfAdjoint_spSymmMatrix _ _) _ h
 
-/-- **The positive polar factor in polar coordinates**: `√(A Aᵀ) = exp [[a, b], [b, -a]]`, where
-`(a, b) = v / √(1 - ‖v‖²)` for the disc coordinate `v` of `A`. -/
+/-- *The positive polar factor in polar coordinates*: $`\sqrt{A A^T} = \exp [[a, b], [b, -a]]`,
+where `(a, b) = v / √(1 - ‖v‖²)` for the disc coordinate $`v` of {lean}`A`. -/
 theorem sqrt_mul_star_eq_exp_spSymmMatrix (A : GLSymplectic ι ℝ) :
     CFC.sqrt (((A : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) *
         star ((A : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ)) =
@@ -278,8 +288,9 @@ theorem sqrt_mul_star_eq_exp_spSymmMatrix (A : GLSymplectic ι ℝ) :
       NormedSpace.exp (spSymmMatrix ι (y 0) (y 1)) :=
   (polar_eq_polarDiscHomeomorph A).1
 
-/-- **The orthogonal polar factor in polar coordinates**: the orthogonal polar factor of
-`A ∈ Sp(2, ℝ)` is the rotation `realify (ρ(A))`, with entries `Re ρ(A), -Im ρ(A); Im ρ(A), Re ρ(A)`.
+/-- *The orthogonal polar factor in polar coordinates*: the orthogonal polar factor of
+`A ∈ Sp(2, ℝ)` is the rotation $`\operatorname{realify}(\rho(A))`, with entries
+`Re ρ(A), -Im ρ(A); Im ρ(A), Re ρ(A)`.
 -/
 theorem coe_polarUnitary_eq_realify_diagonal_maslovPhase (A : GLSymplectic ι ℝ) :
     ((A : GL (ι ⊕ ι) ℝ).polarUnitary : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ) =
@@ -290,14 +301,14 @@ theorem coe_polarUnitary_eq_realify_diagonal_maslovPhase (A : GLSymplectic ι �
 /-! ### The trace in polar coordinates -/
 
 variable (ι) in
-/-- The trace of the matrix of `Sp(2, ℝ)` with polar coordinates `(v, 1)`. That matrix is the
-positive polar factor `√(A Aᵀ)` of every `A ∈ Sp(2, ℝ)` with disc coordinate `v`, and the trace of
-the matrix with polar coordinates `(v, z)` is `Re z` times this number
-(`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`). -/
+/-- The trace of the matrix of `Sp(2, ℝ)` with polar coordinates $`(v, 1)`. That matrix is the
+positive polar factor $`\sqrt{A A^T}` of every `A ∈ Sp(2, ℝ)` with disc coordinate {lean}`v`, and
+the trace of the matrix with polar coordinates $`(v, z)` is $`\operatorname{Re} z` times this number
+({forward}`TauCeti.GLSymplectic.trace_polarDiscHomeomorph_symm`). -/
 def polarTrace (v : ball (0 : EuclideanSpace ℝ (Fin 2)) 1) : ℝ :=
   (((polarDiscHomeomorph ι).symm (v, 1) : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ).trace
 
-/-- The matrix with polar coordinates `(v, 1)` is positive semidefinite: it is the positive polar
+/-- The matrix with polar coordinates $`(v, 1)` is positive semidefinite: it is the positive polar
 factor of itself. -/
 private theorem posSemidef_polarDiscHomeomorph_symm_one
     (v : ball (0 : EuclideanSpace ℝ (Fin 2)) 1) :
@@ -312,8 +323,8 @@ private theorem posSemidef_polarDiscHomeomorph_symm_one
   rw [h, val_polarDiscHomeomorph_symm_apply]
   simp
 
-/-- **The trace in polar coordinates.** The trace of the matrix of `Sp(2, ℝ)` with polar
-coordinates `(v, z)` is `Re z · TauCeti.GLSymplectic.polarTrace ι v`. -/
+/-- *The trace in polar coordinates.* The trace of the matrix of `Sp(2, ℝ)` with polar
+coordinates $`(v, z)` is `Re z · TauCeti.GLSymplectic.polarTrace ι v`. -/
 theorem trace_polarDiscHomeomorph_symm (v : ball (0 : EuclideanSpace ℝ (Fin 2)) 1) (z : Circle) :
     (((polarDiscHomeomorph ι).symm (v, z) : GL (ι ⊕ ι) ℝ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ).trace =
       (z : ℂ).re * polarTrace ι v := by
@@ -337,8 +348,8 @@ theorem trace_polarDiscHomeomorph_symm (v : ball (0 : EuclideanSpace ℝ (Fin 2)
   rw [hz, polarTrace, trace_sum_unique, trace_sum_unique, hl, hr, hP]
   ring
 
-/-- The trace of the positive polar factor is at least `2`, with equality only at the centre of the
-disc: a positive semidefinite `2 × 2` matrix of determinant one has trace at least `2`, with
+/-- The trace of the positive polar factor is at least $`2`, with equality only at the centre of the
+disc: a positive semidefinite $`2 \times 2` matrix of determinant one has trace at least $`2`, with
 equality only for the identity. -/
 private theorem two_le_polarTrace_and_eq_center (v : ball (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     2 ≤ polarTrace ι v ∧ (polarTrace ι v = 2 → v = ⟨0, mem_ball_self one_pos⟩) := by
@@ -364,11 +375,11 @@ private theorem two_le_polarTrace_and_eq_center (v : ball (0 : EuclideanSpace �
   have := congrArg (fun B ↦ (polarDiscHomeomorph ι B).1) hA
   simpa [A] using this
 
-/-- The trace of the positive polar factor of a matrix of `Sp(2, ℝ)` is at least `2`. -/
+/-- The trace of the positive polar factor of a matrix of `Sp(2, ℝ)` is at least $`2`. -/
 theorem two_le_polarTrace (v : ball (0 : EuclideanSpace ℝ (Fin 2)) 1) : 2 ≤ polarTrace ι v :=
   (two_le_polarTrace_and_eq_center v).1
 
-/-- The trace of the positive polar factor of a matrix of `Sp(2, ℝ)` is `2` exactly at the centre
+/-- The trace of the positive polar factor of a matrix of `Sp(2, ℝ)` is $`2` exactly at the centre
 of the disc, that is, exactly for the matrices of `Sp(2, ℝ)` that are rotations. -/
 theorem polarTrace_eq_two_iff {v : ball (0 : EuclideanSpace ℝ (Fin 2)) 1} :
     polarTrace ι v = 2 ↔ v = ⟨0, mem_ball_self one_pos⟩ := by

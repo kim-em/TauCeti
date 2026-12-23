@@ -8,17 +8,22 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unitary matrices preserve Haar measure on `ℂ^κ`
+# Unitary matrices preserve Haar measure on $`\mathbb{C}^{\kappa}`
 
-For an invertible Gram matrix `A`, every element of `Matrix.unitaryGroupOf A` has a determinant
-of norm one (`Matrix.norm_det_eq_one_of_mem_unitaryGroupOf`), so multiplication by it preserves
-every additive Haar measure on `κ → ℂ` (`Matrix.unitaryGroupOf.measurePreserving_mulVec`). This
-covers both the compact unitary group `U(κ) = unitaryGroupOf 1` and the indefinite unitary groups
-`U(p, q)`. For a σ-algebra on the group containing the open sets, the joint action
-`(h, ω) ↦ h ω` is measurable (`Matrix.unitaryGroupOf.measurable_mulVec_uncurry`), as needed to
-exchange integrals over the group and over `κ → ℂ`.
+For an invertible Gram matrix $`A`, every element of $`\operatorname{unitaryGroupOf}(A)` has a
+determinant of norm one ({name}`Matrix.norm_det_eq_one_of_mem_unitaryGroupOf`), so multiplication by
+it preserves every additive Haar measure on $`\kappa \to \mathbb{C}`
+({forward}`Matrix.unitaryGroupOf.measurePreserving_mulVec`). This covers both the compact unitary
+group $`U(\kappa) = \operatorname{unitaryGroupOf}(1)` and the indefinite unitary groups $`U(p, q)`.
+For a σ-algebra on the group containing the open sets, the joint action
+$`(h, \omega) \mapsto h \omega` is measurable
+({forward}`Matrix.unitaryGroupOf.measurable_mulVec_uncurry`), as needed to exchange integrals over
+the group and over $`\kappa \to \mathbb{C}`.
 -/
 
 public section
@@ -31,9 +36,9 @@ namespace unitaryGroupOf
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- **Unitary matrices preserve Haar measure on `ℂ^κ`.** For an invertible Gram matrix `A`, every
-element of `unitaryGroupOf A` has determinant of norm one, so multiplication by it preserves every
-additive Haar measure on `κ → ℂ`. -/
+/-- *Unitary matrices preserve Haar measure on $`\mathbb{C}^{\kappa}`.* For an invertible Gram
+matrix {lean}`A`, every element of {lean}`unitaryGroupOf A` has determinant of norm one, so
+multiplication by it preserves every additive Haar measure on $`\kappa \to \mathbb{C}`. -/
 theorem measurePreserving_mulVec {A : Matrix κ κ ℂ} (hA : IsUnit A) (h : unitaryGroupOf A)
     (μ : Measure (κ → ℂ)) [μ.IsAddHaarMeasure] :
     MeasurePreserving (fun ω : κ → ℂ ↦ ((h : GL κ ℂ) : Matrix κ κ ℂ) *ᵥ ω) μ μ := by
@@ -43,7 +48,8 @@ theorem measurePreserving_mulVec {A : Matrix κ κ ℂ} (hA : IsUnit A) (h : uni
   rw [TauCeti.map_mulVec_addHaar_eq_smul (GeneralLinearGroup.det_ne_zero (h : GL κ ℂ))]
   simp [h_norm]
 
-/-- The action `(h, ω) ↦ h ω` of `unitaryGroupOf A` on `κ → ℂ` is jointly measurable. -/
+/-- The action $`(h, \omega) \mapsto h \omega` of {lean}`unitaryGroupOf A` on
+$`\kappa \to \mathbb{C}` is jointly measurable. -/
 theorem measurable_mulVec_uncurry {A : Matrix κ κ ℂ} [MeasurableSpace (unitaryGroupOf A)]
     [OpensMeasurableSpace (unitaryGroupOf A)] :
     Measurable fun p : unitaryGroupOf A × (κ → ℂ) ↦ ((p.1 : GL κ ℂ) : Matrix κ κ ℂ) *ᵥ p.2 :=

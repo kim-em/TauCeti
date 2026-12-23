@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Length
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.OrbitalDecay
 
+set_option doc.verso true
+
 /-!
 # Decay of Bessel orbital averages
 
@@ -17,18 +19,20 @@ subgroup, so the estimate can be used with a lower bound for a Bessel period at 
 
 ## Main results
 
-* `TauCeti.lintegral_le_mul_scaledBesselLength_rpow_neg`: for a base point below the scaling
-  threshold, the orbital integral decays like the scaled Bessel length to the power `-a`.
+* {forward}`TauCeti.lintegral_le_mul_scaledBesselLength_rpow_neg`: for a base point below the
+  scaling threshold, the orbital integral decays like the scaled Bessel length to the power $`-a`.
 
 ## References
 
-* [ShortProof]: the orbital decay step in `New.exists_isDecayMajorant_besselAverage`, in
-  `grh/src/New/Spanning/Bessel/CutTailBound.lean` of [lsernau/grh-lean][short-proof]
+* ShortProof: the orbital decay step in
+  [New.exists_isDecayMajorant_besselAverage][CutTailBound-348], in the file
+  grh/src/New/Spanning/Bessel/CutTailBound.lean of [lsernau/grh-lean][short-proof]
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
 * https://github.com/TauCetiProject/TauCeti/pull/50762 (sqrt-of-2): the statement and proof are
   adapted from it.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+[CutTailBound-348]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean#L348
 -/
 
 public section
@@ -43,9 +47,9 @@ variable {𝕜 X : Type*} [RCLike 𝕜] [Fintype X] [DecidableEq X] {s : ℕ}
 local notation "G" => unitaryGroupOf (gradedGram X s (1 : 𝕜))
 local notation "R" => gradedBesselGroup X s (1 : 𝕜)
 
-/-- An orbit integral of a kernel decaying with exponent `a + A` decays like the scaled
-Bessel length to the power `-a`, provided the base point lies below the scaling threshold.
-The constant uses the measure of the unit ball for the Bessel subgroup conjugated by `x`. -/
+/-- An orbit integral of a kernel decaying with exponent $`a + A` decays like the scaled
+Bessel length to the power $`-a`, provided the base point lies below the scaling threshold.
+The constant uses the measure of the unit ball for the Bessel subgroup conjugated by {lean}`x`. -/
 theorem lintegral_le_mul_scaledBesselLength_rpow_neg [MeasurableSpace R] [MeasurableMul R]
     (ν : Measure R) [ν.IsMulLeftInvariant] [ν.IsMulRightInvariant]
     (x y : G) {b : ℝ} (hx : besselLength x ≤ b ^ (6 * ((s + 1) / 2)))

@@ -7,24 +7,27 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise norms of eigenvectors of dominated matrices
 
-Let `A` be a square matrix over a normed field and `B` a real square matrix dominating it entrywise,
-`‖A i j‖ ≤ B i j`. If `A z = μ z`, then the triangle inequality in each row gives
-`‖μ‖ ‖z‖ ≤ B ‖z‖` entrywise, where `‖z‖` is the real vector of norms of the entries of `z`.
-Comparison theorems for nonnegative real matrices, such as the Collatz–Wielandt bound of
-Perron–Frobenius theory, then control the eigenvalues of `A` through this real inequality. The main
-case is an entrywise nonnegative real matrix `A`, viewed as a complex matrix and dominated by
+Let $`A` be a square matrix over a normed field and $`B` a real square matrix dominating it
+entrywise, $`\|A i j\| \le B i j`. If $`A z = \mu z`, then the triangle inequality in each row gives
+$`\|\mu\| \|z\| \le B \|z\|` entrywise, where $`\|z\|` is the real vector of norms of the entries of
+$`z`. Comparison theorems for nonnegative real matrices, such as the Collatz–Wielandt bound of
+Perron–Frobenius theory, then control the eigenvalues of $`A` through this real inequality. The main
+case is an entrywise nonnegative real matrix $`A`, viewed as a complex matrix and dominated by
 itself.
 
 ## Main results
 
-* `Matrix.norm_smul_le_mulVec_norm_of_norm_le`: `‖μ‖ ‖z‖ ≤ B ‖z‖` entrywise for an eigenvector `z`
-  of a matrix `A` with `‖A i j‖ ≤ B i j`.
-* `Matrix.norm_smul_le_mulVec_norm`: `‖μ‖ ‖z‖ ≤ A ‖z‖` entrywise for a complex eigenvector `z` of
-  an entrywise nonnegative real matrix `A`.
+* {forward}`Matrix.norm_smul_le_mulVec_norm_of_norm_le`: $`\|\mu\| \|z\| \le B \|z\|` entrywise for
+  an eigenvector $`z` of a matrix $`A` with $`\|A i j\| \le B i j`.
+* {forward}`Matrix.norm_smul_le_mulVec_norm`: $`\|\mu\| \|z\| \le A \|z\|` entrywise for a complex
+  eigenvector $`z` of an entrywise nonnegative real matrix $`A`.
 -/
 
 public section
@@ -35,9 +38,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n]
 
-/-- If a real matrix `B` dominates a matrix `A` over a normed field entrywise, `‖A i j‖ ≤ B i j`,
-and `z` is an eigenvector of `A` for `μ`, then the norms of the entries of `z` satisfy
-`‖μ‖ ‖z‖ ≤ B ‖z‖`, by the triangle inequality. -/
+/-- If a real matrix {lean}`B` dominates a matrix {lean}`A` over a normed field entrywise,
+$`\|A i j\| \le B i j`, and {lean}`z` is an eigenvector of {lean}`A` for {lean}`μ`, then the norms
+of the entries of {lean}`z` satisfy $`\|\mu\| \|z\| \le B \|z\|`, by the triangle inequality. -/
 theorem norm_smul_le_mulVec_norm_of_norm_le {𝕜 : Type*} [NormedField 𝕜] {A : Matrix n n 𝕜}
     {B : Matrix n n ℝ} (hAB : ∀ i j, ‖A i j‖ ≤ B i j) {μ : 𝕜} {z : n → 𝕜}
     (hAz : A *ᵥ z = μ • z) : ‖μ‖ • (fun i => ‖z i‖) ≤ B *ᵥ fun i => ‖z i‖ := by
@@ -49,8 +52,9 @@ theorem norm_smul_le_mulVec_norm_of_norm_le {𝕜 : Type*} [NormedField 𝕜] {A
       gcongr with j
       exact hAB i j
 
-/-- For an entrywise nonnegative real matrix `A` and a complex eigenvector `z` for `μ`, the moduli
-of the entries of `z` satisfy `‖μ‖ ‖z‖ ≤ A ‖z‖`, by the triangle inequality. -/
+/-- For an entrywise nonnegative real matrix {lean}`A` and a complex eigenvector {lean}`z` for
+{lean}`μ`, the moduli of the entries of {lean}`z` satisfy $`\|\mu\| \|z\| \le A \|z\|`, by the
+triangle inequality. -/
 theorem norm_smul_le_mulVec_norm {A : Matrix n n ℝ} (hA : ∀ i j, 0 ≤ A i j) {μ : ℂ} {z : n → ℂ}
     (hAz : A.map (↑) *ᵥ z = μ • z) : ‖μ‖ • (fun i => ‖z i‖) ≤ A *ᵥ fun i => ‖z i‖ :=
   norm_smul_le_mulVec_norm_of_norm_le

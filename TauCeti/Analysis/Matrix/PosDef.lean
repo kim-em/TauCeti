@@ -17,64 +17,70 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive-definite cone in the space of all square matrices
 
 The positive-definite cone of matrices over a star-ordered ring is convex over any star-ordered
 scalar ring acting strictly monotonically on the entries; in particular, the cone of real or
-complex matrices is convex over `ℝ`.
+complex matrices is convex over $`\mathbb{R}`.
 
-Positivity of the real part of `star x ⬝ᵥ M *ᵥ x` on nonzero vectors cuts out an open set
+Positivity of the real part of $`x^{*} \cdot M x` on nonzero vectors cuts out an open set
 of real or complex square matrices, Hermitian or not. Hence it survives a small multiple of a
 converging perturbation, eventually along any filter. A sesquilinear form has this positivity
 exactly when its Gram matrix in a finite basis does, and then the Gram matrix of a Hermitian form
 is positive definite.
 
-The positive-definite cone itself is not open in the space of all square matrices — the
-Hermitian condition cuts out a proper subspace once there are at least two rows. On the
-Hermitian subspace over either `ℝ` or `ℂ`, the cone is open: positivity is uniform on the compact
-unit sphere and persists under small perturbations.
-For real matrices the cone is measurable ambiently, being the intersection of the closed
-Hermitian condition with the open set of `isOpen_setOfPred_re_dotProduct_pos`.
+The positive-definite cone itself is not open in the space of all square matrices — the Hermitian
+condition cuts out a proper subspace once there are at least two rows. On the Hermitian subspace
+over either $`\mathbb{R}` or $`\mathbb{C}`, the cone is open: positivity is uniform on the compact
+unit sphere and persists under small perturbations. For real matrices the cone is measurable
+ambiently, being the intersection of the closed Hermitian condition with the open set of
+{forward (full := TauCeti.isOpen_setOfPred_re_dotProduct_pos)}`isOpen_setOfPred_re_dotProduct_pos`.
 
-Inverse segments between continuously varying positive-definite endpoints depend continuously
-on the endpoints and the segment parameter. On a compact family, their entries have a common
-bound. These inverse-segment arguments are adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
+Inverse segments between continuously varying positive-definite endpoints depend continuously on the
+endpoints and the segment parameter. On a compact family, their entries have a common bound. These
+inverse-segment arguments are adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
 
 ## Main declarations
 
-* `TauCeti.convex_setOfPred_posDef` — the positive-definite matrices form a convex set;
-* `TauCeti.isOpen_setOfPred_re_dotProduct_pos` — positivity of the quadratic form on nonzero
-  vectors is an open condition on real or complex square matrices;
-* `TauCeti.exists_pos_eventually_re_add_smul_pos` — this positivity persists, eventually, under
-  a small fixed multiple of a converging perturbation;
-* `LinearMap.forall_re_pos_iff_toMatrix₂` — a sesquilinear form has this positivity exactly when
-  its Gram matrix in a finite basis does;
-* `Module.Basis.posDef_toMatrix₂` — the Gram matrix of a Hermitian form with this positivity is
-  positive definite;
-* `TauCeti.measurableSet_setOfPred_posDef` — the positive-definite real matrices form a
+* {forward}`TauCeti.convex_setOfPred_posDef` — the positive-definite matrices form a convex set;
+* {forward}`TauCeti.isOpen_setOfPred_re_dotProduct_pos` — positivity of the quadratic form on
+  nonzero vectors is an open condition on real or complex square matrices;
+* {forward}`TauCeti.exists_pos_eventually_re_add_smul_pos` — this positivity persists, eventually,
+  under a small fixed multiple of a converging perturbation;
+* {forward}`LinearMap.forall_re_pos_iff_toMatrix₂` — a sesquilinear form has this positivity exactly
+  when its Gram matrix in a finite basis does;
+* {forward}`Module.Basis.posDef_toMatrix₂` — the Gram matrix of a Hermitian form with this
+  positivity is positive definite;
+* {forward}`TauCeti.measurableSet_setOfPred_posDef` — the positive-definite real matrices form a
   measurable set.
-* `TauCeti.strictlyAccretiveEntries` — the strictly accretive real entry arrays, whose quadratic
-  form is positive on nonzero vectors, an open set (`TauCeti.isOpen_strictlyAccretiveEntries`);
-* `TauCeti.isClosed_setOf_le_dotProduct` — the real entry arrays with
-  `c (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (of p *ᵥ ξ)` form a closed set, compact once the entries are bounded
-  (`TauCeti.isCompact_setOf_le_dotProduct_inter_closedBall`);
-* `Matrix.isOpen_setOfPred_posDef_selfAdjoint` — the positive-definite cone is open in the
-  Hermitian subspace over `ℝ` or `ℂ`;
-* `Matrix.PosDef.mem_strictlyAccretiveEntries` — the entries of a positive-definite real matrix
-  form a strictly accretive array;
-* `Matrix.PosDef.tendsto_re_dotProduct_mulVec_nhds_zero_iff` — the quadratic form of a
+* {forward}`TauCeti.strictlyAccretiveEntries` — the strictly accretive real entry arrays, whose
+  quadratic form is positive on nonzero vectors, an open set
+  ({forward}`TauCeti.isOpen_strictlyAccretiveEntries`);
+* {forward}`TauCeti.isClosed_setOf_le_dotProduct` — the real entry arrays with
+  $`c(\xi \cdot \xi) \le \xi \cdot (\operatorname{of}(p)\, \xi)` form a closed set, compact once the
+  entries are bounded ({forward}`TauCeti.isCompact_setOf_le_dotProduct_inter_closedBall`);
+* {forward}`Matrix.isOpen_setOfPred_posDef_selfAdjoint` — the positive-definite cone is open in the
+  Hermitian subspace over $`\mathbb{R}` or $`\mathbb{C}`;
+* {forward}`Matrix.PosDef.mem_strictlyAccretiveEntries` — the entries of a positive-definite real
+  matrix form a strictly accretive array;
+* {forward}`Matrix.PosDef.tendsto_re_dotProduct_mulVec_nhds_zero_iff` — the quadratic form of a
   positive-definite matrix tends to zero along a family of vectors exactly when the vectors do;
-* `TauCeti.continuousAt_inv_segment` and `TauCeti.continuous_inv_segment_pairs` — continuity
-  of inverse segments with positive-definite endpoints;
-* `TauCeti.exists_uniform_inv_segment_apply_bound` — a common entry bound on compact fields;
-* `Matrix.PosDef.of_le` — a matrix above a positive-definite matrix in Loewner order is positive
-  definite.
-* `Matrix.posDef_diagonal_inv_mul_iff_forall_mem_spectrum_pos` — for a positive vector `κ` and a
-  real matrix `A` with `diag(κ)⁻¹ A` symmetric, `diag(κ)⁻¹ A` is positive definite exactly when
-  the real spectrum of `A` is positive.
+* {forward}`TauCeti.continuousAt_inv_segment` and {forward}`TauCeti.continuous_inv_segment_pairs` —
+  continuity of inverse segments with positive-definite endpoints;
+* {forward}`TauCeti.exists_uniform_inv_segment_apply_bound` — a common entry bound on compact
+  fields;
+* {forward}`Matrix.PosDef.of_le` — a matrix above a positive-definite matrix in Loewner order is
+  positive definite.
+* {forward}`Matrix.posDef_diagonal_inv_mul_iff_forall_mem_spectrum_pos` — for a positive vector
+  $`\kappa` and a real matrix $`A` with $`\operatorname{diag}(\kappa)^{-1} A` symmetric,
+  $`\operatorname{diag}(\kappa)^{-1} A` is positive definite exactly when the real spectrum of $`A`
+  is positive.
 -/
 
 public section
@@ -93,9 +99,10 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The positive-definite matrices over a star-ordered ring `R` form a convex set over any
-star-ordered scalar ring `𝕜` whose positive elements act strictly monotonically on `R`; for
-instance, the positive-definite real or complex matrices form a convex set over `ℝ`. -/
+/-- The positive-definite matrices over a star-ordered ring {lean}`R` form a convex set over any
+star-ordered scalar ring {lean}`𝕜` whose positive elements act strictly monotonically on {lean}`R`;
+for instance, the positive-definite real or complex matrices form a convex set over $`\mathbb{R}`.
+-/
 theorem convex_setOfPred_posDef {𝕜 R n : Type*} [CommSemiring 𝕜] [PartialOrder 𝕜]
     [StarRing 𝕜] [StarOrderedRing 𝕜] [Ring R] [PartialOrder R] [StarRing R] [AddLeftMono R]
     [Algebra 𝕜 R] [StarModule 𝕜 R] [PosSMulStrictMono 𝕜 R] :
@@ -130,9 +137,9 @@ theorem isOpen_setOfPred_re_dotProduct_pos {ι 𝕜 : Type*} [Fintype ι] [RCLik
   exact (mul_pos_iff_of_pos_left (inv_pos.mpr hx0)).mp
     ((mul_pos_iff_of_pos_left (inv_pos.mpr hx0)).mp h)
 
-/-- If `G a → G₀` and `D a → D₀` along a filter, and the quadratic form of `G₀` has positive real
-part on nonzero vectors, then for some `t > 0` the quadratic form of `G a + t • D a` eventually
-has positive real part on nonzero vectors. -/
+/-- If $`G a \to G_0` and $`D a \to D_0` along a filter, and the quadratic form of {lean}`G₀` has
+positive real part on nonzero vectors, then for some $`t > 0` the quadratic form of
+$`G a + t \cdot D a` eventually has positive real part on nonzero vectors. -/
 theorem exists_pos_eventually_re_add_smul_pos {ι α 𝕜 : Type*} [Fintype ι] [RCLike 𝕜]
     {l : Filter α} {G D : α → Matrix ι ι 𝕜} {G₀ D₀ : Matrix ι ι 𝕜}
     (hG : Filter.Tendsto G l (𝓝 G₀)) (hD : Filter.Tendsto D l (𝓝 D₀))
@@ -165,8 +172,8 @@ section StrictlyAccretiveEntries
 variable {n : Type*} [Fintype n]
 
 /-- The strictly accretive real entry arrays: those whose matrix has a quadratic form that is
-positive on nonzero vectors. The matrix need not be symmetric; over `ℝ` this says exactly that
-`of p + (of p)ᵀ` is positive definite. -/
+positive on nonzero vectors. The matrix need not be symmetric; over $`\mathbb{R}` this says exactly
+that $`of p + (of p)^T` is positive definite. -/
 def strictlyAccretiveEntries (n : Type*) [Fintype n] : Set (n → n → ℝ) :=
   {p | ∀ ξ : n → ℝ, ξ ≠ 0 → 0 < ξ ⬝ᵥ (Matrix.of p *ᵥ ξ)}
 
@@ -183,7 +190,8 @@ theorem isOpen_strictlyAccretiveEntries : IsOpen (strictlyAccretiveEntries n) :=
   simpa only [strictlyAccretiveEntries, Set.preimage_ofPred_eq, id, star_trivial,
     RCLike.re_to_real] using h
 
-/-- The real entry arrays with `c (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (of p *ᵥ ξ)` for all `ξ` form a closed set. -/
+/-- The real entry arrays with $`c(\xi \cdot \xi) \le \xi \cdot (\operatorname{of}(p)\, \xi)` for
+all $`\xi` form a closed set. -/
 theorem isClosed_setOf_le_dotProduct (c : ℝ) :
     IsClosed {p : n → n → ℝ | ∀ ξ : n → ℝ, c * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (Matrix.of p *ᵥ ξ)} := by
   rw [Set.ofPred_forall]
@@ -191,8 +199,8 @@ theorem isClosed_setOf_le_dotProduct (c : ℝ) :
     (continuous_const.dotProduct
       ((continuous_matrixOf.2 continuous_id).matrix_mulVec continuous_const))
 
-/-- The real entry arrays with `c (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (of p *ᵥ ξ)` for all `ξ` and norm at most `C`
-form a compact set. -/
+/-- The real entry arrays with $`c(\xi \cdot \xi) \le \xi \cdot (\operatorname{of}(p)\, \xi)` for
+all $`\xi` and norm at most {lean}`C` form a compact set. -/
 theorem isCompact_setOf_le_dotProduct_inter_closedBall (c C : ℝ) :
     IsCompact ({p : n → n → ℝ | ∀ ξ : n → ℝ, c * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (Matrix.of p *ᵥ ξ)} ∩
       Metric.closedBall 0 C) :=
@@ -235,8 +243,9 @@ section Tendsto
 
 open Filter Finset
 
-/-- The form of a positive definite matrix `P` detects convergence to zero: a family of vectors
-`y a` tends to `0` if and only if `re (star (y a) ⬝ᵥ P *ᵥ y a)` tends to `0`. -/
+/-- The form of a positive definite matrix {lean}`P` detects convergence to zero: a family of
+vectors $`y(a)` tends to $`0` if and only if $`\operatorname{re}(y(a)^{*} \cdot P\, y(a))` tends to
+$`0`. -/
 theorem PosDef.tendsto_re_dotProduct_mulVec_nhds_zero_iff {ι 𝕜 α : Type*} [Fintype ι] [RCLike 𝕜]
     {l : Filter α} {P : Matrix ι ι 𝕜} (hP : P.PosDef) {y : α → ι → 𝕜} :
     Tendsto (fun a ↦ RCLike.re (star (y a) ⬝ᵥ P *ᵥ y a)) l (𝓝 0) ↔ Tendsto y l (𝓝 0) := by
@@ -366,11 +375,14 @@ end CompactPositiveFields
 
 end TauCeti
 
-/-- **Positive definiteness after a positive diagonal scaling.** Let `κ` be a positive vector and
-`A` a real square matrix such that `diag(κ)⁻¹ A` is symmetric. Then `diag(κ)⁻¹ A` is positive
-definite if and only if every point of the real spectrum of `A` is positive. Indeed
-`A = diag(√κ) S diag(√κ)⁻¹` for the symmetric matrix `S = diag(√κ) (diag(κ)⁻¹ A) diag(√κ)`,
-which is congruent to `diag(κ)⁻¹ A` and has the spectrum of `A`. -/
+/-- *Positive definiteness after a positive diagonal scaling.* Let {lean}`κ` be a positive vector
+and {lean}`A` a real square matrix such that $`\operatorname{diag}(\kappa)^{-1} A` is symmetric.
+Then $`\operatorname{diag}(\kappa)^{-1} A` is positive definite if and only if every point of the
+real spectrum of {lean}`A` is positive. Indeed
+$`A = \operatorname{diag}(\sqrt{\kappa})\, S\, \operatorname{diag}(\sqrt{\kappa})^{-1}` for the
+symmetric matrix
+$`S = \operatorname{diag}(\sqrt{\kappa})\, (\operatorname{diag}(\kappa)^{-1} A)\, \operatorname{diag}(\sqrt{\kappa})`,
+which is congruent to $`\operatorname{diag}(\kappa)^{-1} A` and has the spectrum of {lean}`A`. -/
 theorem Matrix.posDef_diagonal_inv_mul_iff_forall_mem_spectrum_pos {n : Type*} [Fintype n]
     [DecidableEq n] {A : Matrix n n ℝ} {κ : n → ℝ} (hκ : ∀ i, 0 < κ i)
     (hA : ((Matrix.diagonal κ)⁻¹ * A).IsHermitian) :

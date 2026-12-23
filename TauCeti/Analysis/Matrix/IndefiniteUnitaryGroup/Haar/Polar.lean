@@ -13,65 +13,72 @@ import TauCeti.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Polar coordinates on `ℂ^κ` through the unitary group
+# Polar coordinates on $`\mathbb{C}^{\kappa}` through the unitary group
 
-Lebesgue measure on `ℂ^κ`, `m = card κ ≥ 1`, is the image of the product of the radial measure
-`π ^ m r ^ (m - 1) / (m - 1)! dr` on `(0, ∞)` and a right invariant probability measure `dh` on
-the unitary group `U(κ) = Matrix.unitaryGroupOf 1` under `(r, h) ↦ h (√r e_k)`, for any basis
-vector `e_k`. In integral form, for every almost everywhere measurable `g ≥ 0` on `ℂ^κ`,
+Lebesgue measure on $`\mathbb{C}^{\kappa}`, $`m = \operatorname{card} \kappa \ge 1`, is the image of
+the product of the radial measure $`\pi^m r^{m - 1} / (m - 1)! dr` on $`(0, \infty)` and a right
+invariant probability measure $`dh` on the unitary group $`U(\kappa)` =
+{name}`Matrix.unitaryGroupOf` $`1` under $`(r, h) \mapsto h(\sqrt{r} e_k)`, for any basis vector
+$`e_k`. In integral form, for every almost everywhere measurable $`g \ge 0` on
+$`\mathbb{C}^{\kappa}`,
 
-`∫ g(ω) dω = ∫_0^∞ (π ^ m r ^ (m - 1) / (m - 1)!) ∫_{U(κ)} g(h (√r e_k)) dh dr`
+$`\int g(\omega)\, d\omega = \int_0^\infty \frac{\pi^m r^{m - 1}}{(m - 1)!} \int_{U(\kappa)} g(h(\sqrt{r} e_k))\, dh\, dr`
 
-(`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`). Unlike the polar
-coordinates "sphere times radius" for a norm, the radial variable is the squared norm
-`r = ∑ i, ‖ω i‖ ^ 2`, and the angular part is the image of the measure of the unitary group.
-This is the form in which polar coordinates enter the integrals over the unitary groups of the
-complex place; the Haar probability measure of `U(κ)` satisfies its hypotheses
-(`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_isHaarMeasure`), and
-transferring along `TauCeti.unitaryEquivOfEq Matrix.unitaryGroupOf_one` gives the counterpart for
-`Matrix.unitaryGroup κ ℂ`
-(`Matrix.UnitaryGroup.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`).
+({forward}`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`). Unlike the
+polar coordinates "sphere times radius" for a norm, the radial variable is the squared norm
+$`r = \sum_i \|\omega(i)\|^2`, and the angular part is the image of the measure of the unitary
+group. This is the form in which polar coordinates enter the integrals over the unitary groups of
+the complex place; the Haar probability measure of $`U(\kappa)` satisfies its hypotheses
+({forward}`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_isHaarMeasure`),
+and transferring along {name}`TauCeti.unitaryEquivOfEq` applied to {name}`Matrix.unitaryGroupOf_one`
+gives the counterpart for {name}`Matrix.unitaryGroup` of complex
+$`\kappa \times \kappa` matrices
+({forward}`Matrix.UnitaryGroup.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`).
 
 ## Proof
 
-Every `h ∈ U(κ)` has a determinant of norm one, so `ω ↦ h ω` preserves Lebesgue measure
-(`Matrix.unitaryGroupOf.measurePreserving_mulVec`). Averaging over `h` and exchanging the
-integrals writes `∫ g` as the integral of `Φ(ω) = ∫ g(h ω) dh`
-(`MeasureTheory.lintegral_eq_lintegral_lintegral_of_measurePreserving`). A unitary matrix carries
-`√r e_k` to any vector `ω` of squared norm `r`, `ω = u (√r e_k)`
-(`TauCeti.exists_mem_unitaryGroup_mulVec_single_eq`), and right invariance of the measure on
-`U(κ)` gives `Φ(u v) = Φ(v)` by the substitution `h ↦ h u`, so `Φ(ω)` depends only on `r`. The
-radial profile `r ↦ Φ(√r e_k)` is measurable
-(`Matrix.unitaryGroupOf.measurable_lintegral_mulVec_single`), and the law of the squared norm
-(`TauCeti.measurePreserving_sum_norm_sq`) then gives the radial density. For an almost everywhere
-measurable `g`, apply this to a measurable modification `g'`: the formula for the indicator of a
-measurable null set containing `{g ≠ g'}` shows that for almost every `r > 0`, `g = g'` at
-`h (√r e_k)` for almost every `h`.
+Every $`h \in U(\kappa)` has a determinant of norm one, so $`\omega \mapsto h \omega` preserves
+Lebesgue measure ({name}`Matrix.unitaryGroupOf.measurePreserving_mulVec`). Averaging over $`h` and
+exchanging the integrals writes $`\int g` as the integral of $`\Phi(\omega) = \int g(h \omega)\, dh`
+({name}`MeasureTheory.lintegral_eq_lintegral_lintegral_of_measurePreserving`). A unitary matrix
+carries $`\sqrt{r} e_k` to any vector $`\omega` of squared norm $`r`, $`\omega = u(\sqrt{r} e_k)`
+({name}`TauCeti.exists_mem_unitaryGroup_mulVec_single_eq`), and right invariance of the measure on
+$`U(\kappa)` gives $`\Phi(u v) = \Phi(v)` by the substitution $`h \mapsto h u`, so $`\Phi(\omega)`
+depends only on $`r`. The radial profile $`r \mapsto \Phi(\sqrt{r} e_k)` is measurable
+({forward}`Matrix.unitaryGroupOf.measurable_lintegral_mulVec_single`), and the law of the squared
+norm ({name}`TauCeti.measurePreserving_sum_norm_sq`) then gives the radial density. For an almost
+everywhere measurable $`g`, apply this to a measurable modification $`g'`: the formula for the
+indicator of a measurable null set containing $`\{g \ne g'\}` shows that for almost every $`r > 0`,
+$`g = g'` at $`h(\sqrt{r} e_k)` for almost every $`h`.
 
 ## Main results
 
-* `Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`: polar coordinates
-  for a right invariant probability measure on `U(κ)`.
-* `Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_isHaarMeasure`:
-  polar coordinates for the Haar probability measure of `U(κ)`.
-* `Matrix.unitaryGroupOf.measurable_lintegral_mulVec_single`: the radial profile
-  `r ↦ ∫ g(h (√r e_k)) dh` is measurable.
-* `Matrix.UnitaryGroup.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`: polar coordinates for a
-  right invariant probability measure on `Matrix.unitaryGroup κ ℂ`.
+* {forward}`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`: polar
+  coordinates for a right invariant probability measure on $`U(\kappa)`.
+* {forward}`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_isHaarMeasure`:
+  polar coordinates for the Haar probability measure of $`U(\kappa)`.
+* {forward}`Matrix.unitaryGroupOf.measurable_lintegral_mulVec_single`: the radial profile
+  $`r \mapsto \int g(h(\sqrt{r} e_k))\, dh` is measurable.
+* {forward}`Matrix.UnitaryGroup.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`: polar
+  coordinates for a right invariant probability measure on {name}`Matrix.unitaryGroup` of complex
+  $`\kappa \times \kappa` matrices.
 
 ## Provenance
 
-Adapted from `New.Floors.lintegral_eq_polar` in `src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean`
-of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-where the measure on the unitary group is the normalised Haar measure; here any right invariant
-probability measure is allowed.
+Adapted from the source's polar coordinates lemma in the file
+src/Lib/DiscreteSeries/Bruhat/ComplexPlace.lean of grh-lean (https://github.com/lsernau/grh-lean,
+Apache 2.0, Copyright 2026 Anthropic, PBC), where the measure on the unitary group is the normalised
+Haar measure; here any right invariant probability measure is allowed.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, 2nd ed., Birkhäuser, 2002, §VIII.2.
-* S. Helgason, *Groups and Geometric Analysis*, Academic Press, 1984, Chapter I, §5.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, 2nd ed., Birkhäuser, 2002, §VIII.2.
+* S. Helgason, _Groups and Geometric Analysis_, Academic Press, 1984, Chapter I, §5.
 -/
 
 public section
@@ -88,8 +95,8 @@ section Polar
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
   [MeasurableSpace (unitaryGroupOf (1 : Matrix κ κ ℂ))]
 
-/-- The radial profile `r ↦ ∫ g(h (√r e_k)) dh` of a measurable `g` is measurable, for any
-s-finite measure on `U(κ)`. -/
+/-- The radial profile $`r \mapsto \int g(h(\sqrt{r} e_k))\, dh` of a measurable {lean}`g` is
+measurable, for any s-finite measure on $`U(\kappa)`. -/
 theorem measurable_lintegral_mulVec_single
     [OpensMeasurableSpace (unitaryGroupOf (1 : Matrix κ κ ℂ))]
     (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) [SFinite μ] (k : κ)
@@ -102,8 +109,9 @@ theorem measurable_lintegral_mulVec_single
   exact ((continuous_single k).comp (Complex.continuous_ofReal.comp
     (Real.continuous_sqrt.comp continuous_fst))).measurable
 
-/-- For a right invariant measure on `U(κ)`, the average `∫ g(h ω) dh` depends only on the
-squared norm of `ω`: it equals the average at `√r e_k` with `r = ∑ i, ‖ω i‖ ^ 2`. -/
+/-- For a right invariant measure on $`U(\kappa)`, the average $`\int g(h \omega)\, dh` depends only
+on the squared norm of {lean}`ω`: it equals the average at $`\sqrt{r} e_k` with
+$`r = \sum_i \|\omega(i)\|^2`. -/
 private theorem lintegral_mulVec_eq_lintegral_mulVec_single
     [MeasurableMul (unitaryGroupOf (1 : Matrix κ κ ℂ))]
     (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) [μ.IsMulRightInvariant] (k : κ)
@@ -159,8 +167,8 @@ private theorem lintegral_eq_lintegral_Ioi_of_aemeasurable {κ G : Type*} [Finty
     imp_false] at hu
   exact hu this
 
-/-- Polar coordinates on `ℂ^κ` for a measurable `g ≥ 0` and a right-invariant probability measure
-on `U(κ)` with measurable multiplication. -/
+/-- Polar coordinates on $`\mathbb{C}^{\kappa}` for a measurable $`g \ge 0` and a right-invariant
+probability measure on $`U(\kappa)` with measurable multiplication. -/
 private theorem lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_measurable
     [OpensMeasurableSpace (unitaryGroupOf (1 : Matrix κ κ ℂ))]
     [MeasurableMul (unitaryGroupOf (1 : Matrix κ κ ℂ))] [IsProbabilityMeasure μ]
@@ -184,8 +192,9 @@ private theorem lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_measurable
 
 omit [MeasurableSpace (unitaryGroupOf (1 : Matrix κ κ ℂ))] in
 /-- Transfer the polar-coordinates formula along a continuous surjective multiplicative map
-`ψ : G →ₙ* unitaryGroupOf 1`, pushing `μ` onto the Borel measurable space of `unitaryGroupOf 1`
-(which has `[MeasurableMul]`) so that `[MeasurableMul G]` is not needed on the source. -/
+{lean}`ψ : G →ₙ* unitaryGroupOf 1`, pushing {lean}`μ` onto the Borel measurable space of
+$`\operatorname{unitaryGroupOf}(1)` (which has {lean}`[MeasurableMul]`) so that
+{lean}`[MeasurableMul G]` is not needed on the source. -/
 private theorem lintegral_eq_lintegral_Ioi_of_mulHom
     {G : Type*} [Mul G] [TopologicalSpace G] [T1Space G]
     [MeasurableSpace G] [OpensMeasurableSpace G]
@@ -225,14 +234,15 @@ private theorem lintegral_eq_lintegral_Ioi_of_mulHom
     (hf.comp (measurable_mulVec_uncurry.comp (measurable_id.prodMk measurable_const))) hψm]
   exact lintegral_congr fun u ↦ by rw [hact]
 
-/-- **Polar coordinates on `ℂ^κ` through the unitary group.** Let `m = card κ`, `k ∈ κ`, and let
-`μ` be a right invariant probability measure on `U(κ) = unitaryGroupOf 1`, such as its Haar
-probability measure. For every almost everywhere measurable `g ≥ 0` on `ℂ^κ`,
+/-- *Polar coordinates on $`\mathbb{C}^{\kappa}` through the unitary group.* Let
+$`m = \operatorname{card} \kappa`, $`k \in \kappa`, and let {lean}`μ` be a right invariant
+probability measure on $`U(\kappa) = \operatorname{unitaryGroupOf}(1)`, such as its Haar probability
+measure. For every almost everywhere measurable $`g \ge 0` on $`\mathbb{C}^{\kappa}`,
 
-`∫ g(ω) dω = ∫_0^∞ (π ^ m r ^ (m - 1) / (m - 1)!) ∫_{U(κ)} g(h (√r e_k)) dμ(h) dr`.
+$`\int g(\omega)\, d\omega = \int_0^\infty \frac{\pi^m r^{m - 1}}{(m - 1)!} \int_{U(\kappa)} g(h(\sqrt{r} e_k))\, d\mu(h)\, dr`.
 
-The radial variable `r` is the squared norm, with the density of
-`TauCeti.measurePreserving_sum_norm_sq`. -/
+The radial variable $`r` is the squared norm, with the density of
+{name}`TauCeti.measurePreserving_sum_norm_sq`. -/
 theorem lintegral_eq_lintegral_Ioi_lintegral_mulVec_single
     [OpensMeasurableSpace (unitaryGroupOf (1 : Matrix κ κ ℂ))]
     [IsProbabilityMeasure μ] [μ.IsMulRightInvariant] (k : κ) {g : (κ → ℂ) → ℝ≥0∞}
@@ -252,14 +262,15 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ]
   [BorelSpace (unitaryGroupOf (1 : Matrix κ κ ℂ))]
   (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ)))
 
-/-- **Polar coordinates on `ℂ^κ` for the Haar probability measure of `U(κ)`.** Let
-`m = card κ` and `k ∈ κ`. For every almost everywhere measurable `g ≥ 0` on `ℂ^κ`,
+/-- *Polar coordinates on $`\mathbb{C}^{\kappa}` for the Haar probability measure of $`U(\kappa)`.*
+Let $`m = \operatorname{card} \kappa` and $`k \in \kappa`. For every almost everywhere measurable
+$`g \ge 0` on $`\mathbb{C}^{\kappa}`,
 
-`∫ g(ω) dω = ∫_0^∞ (π ^ m r ^ (m - 1) / (m - 1)!) ∫_{U(κ)} g(h (√r e_k)) dh dr`,
+$`\int g(\omega)\, d\omega = \int_0^\infty \frac{\pi^m r^{m - 1}}{(m - 1)!} \int_{U(\kappa)} g(h(\sqrt{r} e_k))\, dh\, dr`,
 
-where `dh` is the Haar probability measure of `U(κ)`. Being a finite Haar measure on a locally
-compact group, `dh` is right invariant
-(`MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure`). -/
+where $`dh` is the Haar probability measure of $`U(\kappa)`. Being a finite Haar measure on a
+locally compact group, $`dh` is right invariant
+({name}`MeasureTheory.Measure.isMulRightInvariant_of_isHaarMeasure_of_isFiniteMeasure`). -/
 theorem lintegral_eq_lintegral_Ioi_lintegral_mulVec_single_of_isHaarMeasure
     [IsProbabilityMeasure μ] [μ.IsHaarMeasure] (k : κ) {g : (κ → ℂ) → ℝ≥0∞}
     (hg : AEMeasurable g) :
@@ -274,11 +285,14 @@ end HaarProbability
 
 end unitaryGroupOf
 
-/-- **Polar coordinates on `ℂ^κ` for `unitaryGroup κ ℂ`.** The `Matrix.UnitaryGroup` counterpart of
-`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`: for any right-invariant
-probability measure `μ` on `unitaryGroup κ ℂ` with `[OpensMeasurableSpace]` and any a.e. measurable
-`g : (κ → ℂ) → ℝ≥0∞`,
-`∫⁻ ω, g ω = ∫⁻ r in Ioi 0, (π ^ #κ r ^ (#κ - 1) / (#κ - 1)!) * ∫⁻ u, g (u (√r e_k)) ∂μ`. -/
+/-- *Polar coordinates on $`\mathbb{C}^{\kappa}` for {lean}`unitaryGroup κ ℂ`.* The
+{name}`Matrix.unitaryGroup` counterpart of
+{name}`Matrix.unitaryGroupOf.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single`: for any
+right-invariant probability measure {lean}`μ` on {lean}`unitaryGroup κ ℂ` with
+{lean}`[OpensMeasurableSpace]` and any a.e. measurable
+$`g : (\kappa \to \mathbb{C}) \to \mathbb{R}\ge0\infty`,
+$`\int g(\omega)\, d\omega = \int_{(0, \infty)} \frac{\pi^{\#\kappa} r^{\#\kappa - 1}}{(\#\kappa - 1)!} \int g(u(\sqrt{r} e_k))\, d\mu(u)\, dr`.
+-/
 theorem UnitaryGroup.lintegral_eq_lintegral_Ioi_lintegral_mulVec_single {κ : Type*} [Fintype κ]
     [DecidableEq κ] [MeasurableSpace (unitaryGroup κ ℂ)]
     [OpensMeasurableSpace (unitaryGroup κ ℂ)] (μ : Measure (unitaryGroup κ ℂ))

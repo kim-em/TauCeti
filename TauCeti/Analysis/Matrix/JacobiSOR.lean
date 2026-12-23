@@ -9,70 +9,81 @@ public import TauCeti.Analysis.Matrix.StationaryIteration
 public import TauCeti.LinearAlgebra.Matrix.Triangular.StrictPart
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobi and the successive over-relaxation iterations
 
-Write a square matrix `A` as `A = D + L + U`, with `D = diagonal A.diag` its diagonal part, `L`
-its strictly lower triangular part and `U` its strictly upper triangular part (see
-`Matrix.strictLowerPart` and `Matrix.strictUpperPart`). The classical iterative methods for the
-linear system `A *ᵥ x = b` are stationary iterations `x (k + 1) = G *ᵥ x k + c` (see
-`Matrix.stationaryIterate`) for the following iteration matrices:
+Write a square matrix $`A` as $`A = D + L + U`, with
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))` its diagonal part, $`L` its strictly lower
+triangular part and $`U` its strictly upper triangular part (see {name}`Matrix.strictLowerPart` and
+{name}`Matrix.strictUpperPart`). The classical iterative methods for the linear system
+$`A \cdot x = b` are stationary iterations $`x(k + 1) = G \cdot x(k) + c` (see
+{name}`Matrix.stationaryIterate`) for the following iteration matrices:
 
-* the Jacobi iteration, with `G = 1 - D⁻¹ * A` and `c = D⁻¹ *ᵥ b`;
-* the successive over-relaxation (SOR) iteration with relaxation parameter `ω`, with
-  `G = (D + ω • L)⁻¹ * ((1 - ω) • D - ω • U)` and `c = ω • ((D + ω • L)⁻¹ *ᵥ b)`. The value
-  `ω = 1` gives the Gauss–Seidel iteration.
+* the Jacobi iteration, with $`G = 1 - D^{-1} \cdot A` and $`c = D^{-1} \cdot b`;
+* the successive over-relaxation (SOR) iteration with relaxation parameter $`\omega`, with
+  $`G = (D + \omega \cdot L)^{-1} \cdot ((1 - \omega) \cdot D - \omega \cdot U)` and
+  $`c = \omega \cdot ((D + \omega \cdot L)^{-1} \cdot b)`. The value $`\omega = 1` gives the
+  Gauss–Seidel iteration.
 
 This file defines these iteration matrices and iterates over a commutative ring, and proves the
-basic algebraic facts: when the diagonal entries of `A` are units, `D + ω • L` is invertible for
-every `ω`, the SOR matrix has determinant `(1 - ω) ^ n`, and the fixed points of the Jacobi map,
-and of the SOR map for `ω` a non-zero-divisor, are exactly the solutions of `A *ᵥ x = b`. Both
-fixed-point statements are cases of `Matrix.isFixedPt_mulVec_add_nonsing_inv_mulVec_iff`. Over a
-field, the hypotheses are that the diagonal entries are nonzero and that `ω ≠ 0`.
+basic algebraic facts: when the diagonal entries of $`A` are units, $`D + \omega \cdot L` is
+invertible for every $`\omega`, the SOR matrix has determinant $`(1 - \omega)^n`, and the fixed
+points of the Jacobi map, and of the SOR map for $`\omega` a non-zero-divisor, are exactly the
+solutions of $`A \cdot x = b`. Both fixed-point statements are cases of
+{name}`Matrix.isFixedPt_mulVec_add_nonsing_inv_mulVec_iff`. Over a field, the hypotheses are that
+the diagonal entries are nonzero and that $`\omega \ne 0`.
 
-Matrix inverses are Mathlib's `Matrix.inv`, which is `0` for a singular matrix, so the results
-that need an inverse assume that the diagonal entries of `A` are units.
+Matrix inverses are Mathlib's {name}`Matrix.inv`, which is $`0` for a singular matrix, so the
+results that need an inverse assume that the diagonal entries of $`A` are units.
 
 ## Main declarations
 
-* `Matrix.jacobiMatrix A`, `Matrix.jacobiIterate A b x₀`: the Jacobi iteration matrix and the
-  Jacobi iterates.
-* `Matrix.isUnit_det_diagonal_diag`: `det D` is a unit when the diagonal entries of `A` are units.
-* `Matrix.jacobiMatrix_apply`: the entries `1 i j - Ring.inverse (A i i) * A i j` of
-  `jacobiMatrix A`.
-* `Matrix.jacobiMatrix_eq_nonsing_inv_mul_sub`: `jacobiMatrix A = D⁻¹ * (D - A)` when `D` is
-  invertible.
-* `Matrix.isFixedPt_jacobiMatrix_iff`: the fixed points of the Jacobi map are the solutions of
-  `A *ᵥ x = b`.
-* `Matrix.jacobiMatrix_eq_neg_inv_mul_strictLowerPart_add_inv_mul_strictUpperPart`: the Jacobi
-  matrix is `-(D⁻¹ * L + D⁻¹ * U)` when the diagonal entries of `A` are units.
-* `Matrix.sorMatrix A ω`, `Matrix.sorIterate A ω b x₀`: the SOR iteration matrix and the SOR
-  iterates.
-* `Matrix.diagonal_add_smul_strictLowerPart_eq`: `D + ω • L = ((1 - ω) • D - ω • U) + ω • A`.
-* `Matrix.det_diagonal_add_smul_strictLowerPart`: `det (D + ω • L) = ∏ i, A i i`.
-* `Matrix.isUnit_det_diagonal_add_smul_strictLowerPart`: `det (D + ω • L)` is a unit when the
-  diagonal entries of `A` are units.
-* `Matrix.isUnit_diagonal_add_smul_strictLowerPart_iff`: `D + ω • L` is invertible if and only if
-  the diagonal entries of `A` are units.
-* `Matrix.diagonal_add_strictLowerPart_mul_sorMatrix_one`: the Gauss–Seidel splitting
-  `(D + L) * sorMatrix A 1 = -U`.
-* `Matrix.sorMatrix_eq_one_sub_smul_nonsing_inv_mul`:
-  `sorMatrix A ω = 1 - ω • ((D + ω • L)⁻¹ * A)`.
-* `Matrix.det_sorMatrix`: `det (sorMatrix A ω) = (1 - ω) ^ n`.
-* `Matrix.det_scalar_sub_sorMatrix`:
-  `det (t - sorMatrix A ω) = det ((t + ω - 1) • 1 + ω • (t • (D⁻¹ * L) + D⁻¹ * U))`.
-* `Matrix.isFixedPt_sorMatrix_iff`: the fixed points of the SOR map are the solutions of
-  `A *ᵥ x = b`.
-* `Matrix.strictLowerPart_jacobiMatrix`, `Matrix.strictUpperPart_jacobiMatrix`: the strictly
-  triangular parts of the Jacobi matrix are `-(D⁻¹ * L)` and `-(D⁻¹ * U)`.
-* `Matrix.sorMatrix_one_eq_inv_one_sub_strictLowerPart_mul`: the Gauss–Seidel matrix is
-  `(1 - L')⁻¹ * U'` for the strictly triangular parts `L'` and `U'` of the Jacobi matrix.
+* {forward}`Matrix.jacobiMatrix` of $`A`, $`\operatorname{jacobiIterate}(A, b, x_0)`: the Jacobi
+  iteration matrix and the Jacobi iterates.
+* {forward}`Matrix.isUnit_det_diagonal_diag`: $`\det D` is a unit when the diagonal entries of $`A`
+  are units.
+* {forward}`Matrix.jacobiMatrix_apply`: the entries $`1_{ij} - A_{ii}^{-1} \cdot A_{ij}` of
+  $`\operatorname{jacobiMatrix}(A)`, with the inverse taken by {name}`Ring.inverse`.
+* {forward}`Matrix.jacobiMatrix_eq_nonsing_inv_mul_sub`:
+  $`\operatorname{jacobiMatrix}(A) = D^{-1} \cdot (D - A)` when $`D` is invertible.
+* {forward}`Matrix.isFixedPt_jacobiMatrix_iff`: the fixed points of the Jacobi map are the solutions
+  of $`A \cdot x = b`.
+* {forward}`Matrix.jacobiMatrix_eq_neg_inv_mul_strictLowerPart_add_inv_mul_strictUpperPart`: the
+  Jacobi matrix is $`-(D^{-1} \cdot L + D^{-1} \cdot U)` when the diagonal entries of $`A` are
+  units.
+* $`\operatorname{sorMatrix}(A, \omega)`, $`\operatorname{sorIterate}(A, \omega, b, x_0)`: the SOR
+  iteration matrix and the SOR iterates.
+* {forward}`Matrix.diagonal_add_smul_strictLowerPart_eq`:
+  $`D + \omega \cdot L = ((1 - \omega) \cdot D - \omega \cdot U) + \omega \cdot A`.
+* {forward}`Matrix.det_diagonal_add_smul_strictLowerPart`:
+  $`\det (D + \omega \cdot L) = \prod_i A(i, i)`.
+* {forward}`Matrix.isUnit_det_diagonal_add_smul_strictLowerPart`: $`\det (D + \omega \cdot L)` is a
+  unit when the diagonal entries of $`A` are units.
+* {forward}`Matrix.isUnit_diagonal_add_smul_strictLowerPart_iff`: $`D + \omega \cdot L` is
+  invertible if and only if the diagonal entries of $`A` are units.
+* {forward}`Matrix.diagonal_add_strictLowerPart_mul_sorMatrix_one`: the Gauss–Seidel splitting
+  $`(D + L) \cdot \operatorname{sorMatrix}(A, 1) = -U`.
+* {forward}`Matrix.sorMatrix_eq_one_sub_smul_nonsing_inv_mul`:
+  $`\operatorname{sorMatrix}(A, \omega) = 1 - \omega \cdot ((D + \omega \cdot L)^{-1} \cdot A)`.
+* {forward}`Matrix.det_sorMatrix`: $`\det(\operatorname{sorMatrix}(A, \omega)) = (1 - \omega)^n`.
+* {forward}`Matrix.det_scalar_sub_sorMatrix`:
+  $`\det(t - \operatorname{sorMatrix}(A, \omega)) = \det((t + \omega - 1) \cdot 1 + \omega \cdot (t \cdot (D^{-1} \cdot L) + D^{-1} \cdot U))`.
+* {forward}`Matrix.isFixedPt_sorMatrix_iff`: the fixed points of the SOR map are the solutions of
+  $`A \cdot x = b`.
+* {forward}`Matrix.strictLowerPart_jacobiMatrix`, {forward}`Matrix.strictUpperPart_jacobiMatrix`:
+  the strictly triangular parts of the Jacobi matrix are $`-(D^{-1} \cdot L)` and
+  $`-(D^{-1} \cdot U)`.
+* {forward}`Matrix.sorMatrix_one_eq_inv_one_sub_strictLowerPart_mul`: the Gauss–Seidel matrix is
+  $`(1 - L')^{-1} \cdot U'` for the strictly triangular parts $`L'` and $`U'` of the Jacobi matrix.
 
 ## References
 
-* Yousef Saad, *Iterative Methods for Sparse Linear Systems*, second edition, SIAM, 2003:
-  the iterations (4.5), (4.8) and (4.12), pp. 106–107, with `E = -L` and `F = -U`.
+* Yousef Saad, _Iterative Methods for Sparse Linear Systems_, second edition, SIAM, 2003:
+  the iterations (4.5), (4.8) and (4.12), pp. 106–107, with $`E = -L` and $`F = -U`.
 -/
 
 public section
@@ -87,9 +98,10 @@ section Splitting
 
 variable [LinearOrder ι] [Ring R]
 
-/-- The two parts of the SOR splitting differ by `ω • A`:
-`D + ω • L = ((1 - ω) • D - ω • U) + ω • A`, where `D`, `L` and `U` are the diagonal, the strictly
-lower and the strictly upper triangular parts of `A`. -/
+/-- The two parts of the SOR splitting differ by $`\omega \cdot A`:
+$`D + \omega \cdot L = ((1 - \omega) \cdot D - \omega \cdot U) + \omega \cdot A`, where $`D`, $`L`
+and $`U` are the diagonal, the strictly lower and the strictly upper triangular parts of {lean}`A`.
+-/
 theorem diagonal_add_smul_strictLowerPart_eq (A : Matrix ι ι R) (ω : R) :
     diagonal A.diag + ω • strictLowerPart A =
       (1 - ω) • diagonal A.diag - ω • strictUpperPart A + ω • A := by
@@ -108,17 +120,18 @@ section Jacobi
 
 variable [DecidableEq ι]
 
-/-- The Jacobi iteration matrix `1 - D⁻¹ * A` of a square matrix `A`, where `D = diagonal A.diag`
-is the diagonal part of `A`. -/
+/-- The Jacobi iteration matrix $`1 - D^{-1} \cdot A` of a square matrix {lean}`A`, where
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))` is the diagonal part of {lean}`A`. -/
 noncomputable def jacobiMatrix (A : Matrix ι ι R) : Matrix ι ι R :=
   1 - (diagonal A.diag)⁻¹ * A
 
-/-- The Jacobi iterates for the linear system `A *ᵥ x = b` from `x₀`: the stationary iterates of
-`x ↦ jacobiMatrix A *ᵥ x + D⁻¹ *ᵥ b`, where `D = diagonal A.diag`. -/
+/-- The Jacobi iterates for the linear system $`A \cdot x = b` from {lean}`x₀`: the stationary
+iterates of $`x \mapsto \operatorname{jacobiMatrix}(A) \cdot x + D^{-1} \cdot b`, where
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))`. -/
 noncomputable def jacobiIterate (A : Matrix ι ι R) (b x₀ : ι → R) : ℕ → ι → R :=
   stationaryIterate (jacobiMatrix A) ((diagonal A.diag)⁻¹ *ᵥ b) x₀
 
-/-- The definition of `jacobiMatrix`. -/
+/-- The definition of {name}`jacobiMatrix`. -/
 theorem jacobiMatrix_def (A : Matrix ι ι R) : jacobiMatrix A = 1 - (diagonal A.diag)⁻¹ * A :=
   (rfl)
 
@@ -127,7 +140,7 @@ theorem jacobiIterate_def (A : Matrix ι ι R) (b x₀ : ι → R) :
     jacobiIterate A b x₀ = stationaryIterate (jacobiMatrix A) ((diagonal A.diag)⁻¹ *ᵥ b) x₀ :=
   (rfl)
 
-/-- The Jacobi iteration starts at `x₀`. -/
+/-- The Jacobi iteration starts at {lean}`x₀`. -/
 @[simp]
 theorem jacobiIterate_zero (A : Matrix ι ι R) (b x₀ : ι → R) : jacobiIterate A b x₀ 0 = x₀ :=
   stationaryIterate_zero _ _ _
@@ -139,36 +152,39 @@ theorem jacobiIterate_succ (A : Matrix ι ι R) (b x₀ : ι → R) (k : ℕ) :
       jacobiMatrix A *ᵥ jacobiIterate A b x₀ k + (diagonal A.diag)⁻¹ *ᵥ b :=
   stationaryIterate_succ _ _ _ _
 
-/-- The diagonal part `D = diagonal A.diag` of `A` has a unit determinant when the diagonal
-entries of `A` are units. -/
+/-- The diagonal part $`D = \operatorname{diagonal}(\operatorname{diag}(A))` of {lean}`A` has a unit
+determinant when the diagonal entries of {lean}`A` are units. -/
 theorem isUnit_det_diagonal_diag {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) :
     IsUnit (diagonal A.diag).det := by
   simpa using IsUnit.prod_univ_iff.mpr hA
 
-/-- The entries of the Jacobi iteration matrix, when the diagonal entries of `A` are units:
-`jacobiMatrix A i j = 1 i j - Ring.inverse (A i i) * A i j`. In particular its diagonal entries
-are `0`. -/
+/-- The entries of the Jacobi iteration matrix, when the diagonal entries of {lean}`A` are units:
+{lean}`jacobiMatrix A i j = (1 : Matrix ι ι R) i j - Ring.inverse (A i i) * A i j`. In particular
+its diagonal entries are $`0`. -/
 theorem jacobiMatrix_apply {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) (i j : ι) :
     jacobiMatrix A i j = (1 : Matrix ι ι R) i j - Ring.inverse (A i i) * A i j := by
   have hij := congrFun₂ (mul_nonsing_inv_cancel_left _ A (isUnit_det_diagonal_diag hA)) i j
   rw [diagonal_mul, diag_apply] at hij
   rw [jacobiMatrix, Matrix.sub_apply, ← hij, Ring.inverse_mul_cancel_left _ _ (hA i)]
 
-/-- The Jacobi splitting: `D * jacobiMatrix A = D - A`, where `D = diagonal A.diag`, when the
-diagonal entries of `A` are units. -/
+/-- The Jacobi splitting: $`D \cdot \operatorname{jacobiMatrix}(A) = D - A`, where
+$`D = \operatorname{diagonal}(\operatorname{diag}(A))`, when the diagonal entries of {lean}`A` are
+units. -/
 theorem diagonal_diag_mul_jacobiMatrix {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) :
     diagonal A.diag * jacobiMatrix A = diagonal A.diag - A := by
   rw [jacobiMatrix, Matrix.mul_sub, Matrix.mul_one,
     mul_nonsing_inv_cancel_left _ _ (isUnit_det_diagonal_diag hA)]
 
-/-- The Jacobi matrix is the iteration matrix `D⁻¹ * (D - A)` of the Jacobi splitting
-`A = D - (D - A)`, where `D = diagonal A.diag`, when `D` is invertible. -/
+/-- The Jacobi matrix is the iteration matrix $`D^{-1} \cdot (D - A)` of the Jacobi splitting
+$`A = D - (D - A)`, where $`D = \operatorname{diagonal}(\operatorname{diag}(A))`, when $`D` is
+invertible. -/
 theorem jacobiMatrix_eq_nonsing_inv_mul_sub {A : Matrix ι ι R} (hD : IsUnit (diagonal A.diag)) :
     jacobiMatrix A = (diagonal A.diag)⁻¹ * (diagonal A.diag - A) := by
   rw [jacobiMatrix_def, inv_mul_eq_one_sub_inv_mul (sub_sub_cancel _ A).symm hD, sub_sub_cancel]
 
-/-- If the diagonal entries of `A` are units, the fixed points of the Jacobi map
-`x ↦ jacobiMatrix A *ᵥ x + D⁻¹ *ᵥ b` are exactly the solutions of `A *ᵥ x = b`. -/
+/-- If the diagonal entries of {lean}`A` are units, the fixed points of the Jacobi map
+$`x \mapsto \operatorname{jacobiMatrix}(A) \cdot x + D^{-1} \cdot b` are exactly the solutions of
+{lean}`A *ᵥ x = b`. -/
 theorem isFixedPt_jacobiMatrix_iff {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i))
     (b x : ι → R) :
     Function.IsFixedPt (jacobiMatrix A *ᵥ · + (diagonal A.diag)⁻¹ *ᵥ b) x ↔ A *ᵥ x = b :=
@@ -192,8 +208,9 @@ theorem jacobiMatrix_nonneg (hd : ∀ i, 0 < M i i) (hM : ∀ i j, i ≠ j → M
   · rw [one_apply_ne hij, zero_sub, ← mul_neg]
     exact mul_nonneg (inv_nonneg.2 (hd i).le) (neg_nonneg.2 (hM i j hij))
 
-/-- If `M` dominates `A` entrywise, `A` has positive diagonal and `M` has nonpositive off-diagonal
-entries, then the Jacobi matrix of `M` is entrywise at most that of `A`. -/
+/-- If {lean}`M` dominates {lean}`A` entrywise, {lean}`A` has positive diagonal and {lean}`M` has
+nonpositive off-diagonal entries, then the Jacobi matrix of {lean}`M` is entrywise at most that of
+{lean}`A`. -/
 theorem jacobiMatrix_le_jacobiMatrix (hd : ∀ i, 0 < A i i) (hAM : ∀ i j, A i j ≤ M i j)
     (hM : ∀ i j, i ≠ j → M i j ≤ 0) (i j : ι) : jacobiMatrix M i j ≤ jacobiMatrix A i j := by
   have hdM (i : ι) : 0 < M i i := (hd i).trans_le (hAM i i)
@@ -211,21 +228,25 @@ section SOR
 
 variable [LT ι] [DecidableLT ι] [DecidableEq ι]
 
-/-- The SOR iteration matrix `(D + ω • L)⁻¹ * ((1 - ω) • D - ω • U)` of a square matrix `A` with
-relaxation parameter `ω`, where `D`, `L` and `U` are the diagonal, the strictly lower and the
-strictly upper triangular parts of `A`. The value `ω = 1` gives the Gauss–Seidel matrix. -/
+/-- The SOR iteration matrix
+$`(D + \omega \cdot L)^{-1} \cdot ((1 - \omega) \cdot D - \omega \cdot U)` of a square matrix
+{lean}`A` with relaxation parameter {lean}`ω`, where $`D`, $`L` and $`U` are the diagonal, the
+strictly lower and the strictly upper triangular parts of {lean}`A`. The value $`\omega = 1` gives
+the Gauss–Seidel matrix. -/
 noncomputable def sorMatrix (A : Matrix ι ι R) (ω : R) : Matrix ι ι R :=
   (diagonal A.diag + ω • strictLowerPart A)⁻¹ *
     ((1 - ω) • diagonal A.diag - ω • strictUpperPart A)
 
-/-- The SOR iterates for the linear system `A *ᵥ x = b` with relaxation parameter `ω` from `x₀`:
-the stationary iterates of `x ↦ sorMatrix A ω *ᵥ x + ω • ((D + ω • L)⁻¹ *ᵥ b)`. When `D + ω • L`
-is invertible, the step solves `(D + ω • L) *ᵥ x (k + 1) = ((1 - ω) • D - ω • U) *ᵥ x k + ω • b`
-for `x (k + 1)`. -/
+/-- The SOR iterates for the linear system $`A \cdot x = b` with relaxation parameter {lean}`ω` from
+{lean}`x₀`: the stationary iterates of
+$`x \mapsto \operatorname{sorMatrix}(A, \omega) \cdot x + \omega \cdot ((D + \omega \cdot L)^{-1} \cdot b)`.
+When $`D + \omega \cdot L` is invertible, the step solves
+$`(D + \omega \cdot L) \cdot x(k + 1) = ((1 - \omega) \cdot D - \omega \cdot U) \cdot x(k) + \omega \cdot b`
+for $`x(k + 1)`. -/
 noncomputable def sorIterate (A : Matrix ι ι R) (ω : R) (b x₀ : ι → R) : ℕ → ι → R :=
   stationaryIterate (sorMatrix A ω) (ω • ((diagonal A.diag + ω • strictLowerPart A)⁻¹ *ᵥ b)) x₀
 
-/-- The definition of `sorMatrix`. -/
+/-- The definition of {name}`sorMatrix`. -/
 theorem sorMatrix_def (A : Matrix ι ι R) (ω : R) :
     sorMatrix A ω = (diagonal A.diag + ω • strictLowerPart A)⁻¹ *
       ((1 - ω) • diagonal A.diag - ω • strictUpperPart A) :=
@@ -237,7 +258,7 @@ theorem sorIterate_def (A : Matrix ι ι R) (ω : R) (b x₀ : ι → R) :
       (ω • ((diagonal A.diag + ω • strictLowerPart A)⁻¹ *ᵥ b)) x₀ :=
   (rfl)
 
-/-- The SOR iteration starts at `x₀`. -/
+/-- The SOR iteration starts at {lean}`x₀`. -/
 @[simp]
 theorem sorIterate_zero (A : Matrix ι ι R) (ω : R) (b x₀ : ι → R) :
     sorIterate A ω b x₀ 0 = x₀ :=
@@ -250,8 +271,8 @@ theorem sorIterate_succ (A : Matrix ι ι R) (ω : R) (b x₀ : ι → R) (k : �
       ω • ((diagonal A.diag + ω • strictLowerPart A)⁻¹ *ᵥ b) :=
   stationaryIterate_succ _ _ _ _
 
-/-- With relaxation parameter `ω = 0` the SOR matrix is the identity, when the diagonal entries of
-`A` are units. Then the SOR map leaves every vector fixed. -/
+/-- With relaxation parameter $`\omega = 0` the SOR matrix is the identity, when the diagonal
+entries of {lean}`A` are units. Then the SOR map leaves every vector fixed. -/
 theorem sorMatrix_zero {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) : sorMatrix A 0 = 1 := by
   rw [sorMatrix]
   simpa using nonsing_inv_mul _ (isUnit_det_diagonal_diag hA)
@@ -262,9 +283,9 @@ section SORLinearOrder
 
 variable [LinearOrder ι]
 
-/-- When the diagonal entries of `A` are units, the Jacobi matrix is `-(D⁻¹ * L + D⁻¹ * U)`,
-where `D`, `L` and `U` are the diagonal, the strictly lower and the strictly upper triangular
-parts of `A`. -/
+/-- When the diagonal entries of {lean}`A` are units, the Jacobi matrix is
+$`-(D^{-1} \cdot L + D^{-1} \cdot U)`, where $`D`, $`L` and $`U` are the diagonal, the strictly
+lower and the strictly upper triangular parts of {lean}`A`. -/
 theorem jacobiMatrix_eq_neg_inv_mul_strictLowerPart_add_inv_mul_strictUpperPart
     {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) :
     jacobiMatrix A = -((diagonal A.diag)⁻¹ * strictLowerPart A +
@@ -276,30 +297,31 @@ theorem jacobiMatrix_eq_neg_inv_mul_strictLowerPart_add_inv_mul_strictUpperPart
     nonsing_inv_mul _ (isUnit_det_diagonal_diag hA)]
   abel
 
-/-- The determinant of `D + ω • L` is the product of the diagonal entries of `A`, where `D` and
-`L` are the diagonal and the strictly lower triangular parts of `A`. -/
+/-- The determinant of $`D + \omega \cdot L` is the product of the diagonal entries of {lean}`A`,
+where $`D` and $`L` are the diagonal and the strictly lower triangular parts of {lean}`A`. -/
 theorem det_diagonal_add_smul_strictLowerPart (A : Matrix ι ι R) (ω : R) :
     (diagonal A.diag + ω • strictLowerPart A).det = ∏ i, A i i := by
   rw [det_of_isLowerTriangular _ ((blockTriangular_diagonal _).add
     (BlockTriangular.smul (isLowerTriangular_strictLowerPart A) ω))]
   simp
 
-/-- `D + ω • L` has a unit determinant when the diagonal entries of `A` are units, where `D` and
-`L` are the diagonal and the strictly lower triangular parts of `A`. -/
+/-- $`D + \omega \cdot L` has a unit determinant when the diagonal entries of {lean}`A` are units,
+where $`D` and $`L` are the diagonal and the strictly lower triangular parts of {lean}`A`. -/
 theorem isUnit_det_diagonal_add_smul_strictLowerPart {A : Matrix ι ι R}
     (hA : ∀ i, IsUnit (A i i)) (ω : R) :
     IsUnit (diagonal A.diag + ω • strictLowerPart A).det := by
   rw [det_diagonal_add_smul_strictLowerPart]
   exact IsUnit.prod_univ_iff.mpr hA
 
-/-- `D + ω • L` is invertible if and only if the diagonal entries of `A` are units, where `D` and
-`L` are the diagonal and the strictly lower triangular parts of `A`. -/
+/-- $`D + \omega \cdot L` is invertible if and only if the diagonal entries of {lean}`A` are units,
+where $`D` and $`L` are the diagonal and the strictly lower triangular parts of {lean}`A`. -/
 theorem isUnit_diagonal_add_smul_strictLowerPart_iff {A : Matrix ι ι R} {ω : R} :
     IsUnit (diagonal A.diag + ω • strictLowerPart A) ↔ ∀ i, IsUnit (A i i) := by
   rw [isUnit_iff_isUnit_det, det_diagonal_add_smul_strictLowerPart, IsUnit.prod_univ_iff]
 
-/-- The SOR splitting: `(D + ω • L) * sorMatrix A ω = (1 - ω) • D - ω • U` when the diagonal
-entries of `A` are units. -/
+/-- The SOR splitting:
+$`(D + \omega \cdot L) \cdot \operatorname{sorMatrix}(A, \omega) = (1 - \omega) \cdot D - \omega \cdot U`
+when the diagonal entries of {lean}`A` are units. -/
 theorem diagonal_add_smul_strictLowerPart_mul_sorMatrix {A : Matrix ι ι R}
     (hA : ∀ i, IsUnit (A i i)) (ω : R) :
     (diagonal A.diag + ω • strictLowerPart A) * sorMatrix A ω =
@@ -307,15 +329,16 @@ theorem diagonal_add_smul_strictLowerPart_mul_sorMatrix {A : Matrix ι ι R}
   rw [sorMatrix,
     mul_nonsing_inv_cancel_left _ _ (isUnit_det_diagonal_add_smul_strictLowerPart hA ω)]
 
-/-- The Gauss–Seidel splitting: `(D + L) * sorMatrix A 1 = -U` when the diagonal entries of `A`
-are units. -/
+/-- The Gauss–Seidel splitting: $`(D + L) \cdot \operatorname{sorMatrix}(A, 1) = -U` when the
+diagonal entries of {lean}`A` are units. -/
 theorem diagonal_add_strictLowerPart_mul_sorMatrix_one {A : Matrix ι ι R}
     (hA : ∀ i, IsUnit (A i i)) :
     (diagonal A.diag + strictLowerPart A) * sorMatrix A 1 = -strictUpperPart A := by
   simpa using diagonal_add_smul_strictLowerPart_mul_sorMatrix hA 1
 
-/-- The SOR matrix is `1 - ω • ((D + ω • L)⁻¹ * A)` when the diagonal entries of `A` are units,
-where `D` and `L` are the diagonal and the strictly lower triangular parts of `A`. -/
+/-- The SOR matrix is $`1 - \omega \cdot ((D + \omega \cdot L)^{-1} \cdot A)` when the diagonal
+entries of {lean}`A` are units, where $`D` and $`L` are the diagonal and the strictly lower
+triangular parts of {lean}`A`. -/
 theorem sorMatrix_eq_one_sub_smul_nonsing_inv_mul {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i))
     (ω : R) :
     sorMatrix A ω = 1 - ω • ((diagonal A.diag + ω • strictLowerPart A)⁻¹ * A) := by
@@ -325,8 +348,8 @@ theorem sorMatrix_eq_one_sub_smul_nonsing_inv_mul {A : Matrix ι ι R} (hA : ∀
     eq_sub_of_add_eq (diagonal_add_smul_strictLowerPart_eq A ω).symm, Matrix.mul_sub,
     nonsing_inv_mul _ hN, Matrix.mul_smul]
 
-/-- If the diagonal entries of `A` are units, the SOR matrix has determinant `(1 - ω) ^ n`, where
-`n` is the size of `A`. -/
+/-- If the diagonal entries of {lean}`A` are units, the SOR matrix has determinant
+$`(1 - \omega)^n`, where $`n` is the size of {lean}`A`. -/
 theorem det_sorMatrix {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) (ω : R) :
     (sorMatrix A ω).det = (1 - ω) ^ Fintype.card ι := by
   -- The numerator `(1 - ω) • D - ω • U` is upper triangular with diagonal `(1 - ω) * A i i`.
@@ -340,10 +363,11 @@ theorem det_sorMatrix {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) (ω : R)
   -- Cancel the unit `∏ i, A i i`.
   rw [mul_comm _ (∏ i, A i i), Ring.inverse_mul_cancel_left _ _ (IsUnit.prod_univ_iff.mpr hA)]
 
-/-- The determinant identity behind Young's relation: if the diagonal entries of `A` are units,
-then `det (t - sorMatrix A ω) = det ((t + ω - 1) • 1 + ω • (t • (D⁻¹ * L) + D⁻¹ * U))`, where
-`D`, `L` and `U` are the diagonal, the strictly lower and the strictly upper triangular parts of
-`A`. -/
+/-- The determinant identity behind Young's relation: if the diagonal entries of {lean}`A` are
+units, then
+$`\det(t - \operatorname{sorMatrix}(A, \omega)) = \det((t + \omega - 1) \cdot 1 + \omega \cdot (t \cdot (D^{-1} \cdot L) + D^{-1} \cdot U))`,
+where $`D`, $`L` and $`U` are the diagonal, the strictly lower and the strictly upper triangular
+parts of {lean}`A`. -/
 theorem det_scalar_sub_sorMatrix {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) (ω t : R) :
     (scalar ι t - sorMatrix A ω).det =
       ((t + ω - 1) • 1 + ω • (t • ((diagonal A.diag)⁻¹ * strictLowerPart A) +
@@ -364,9 +388,10 @@ theorem det_scalar_sub_sorMatrix {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i
   -- Cancel the unit `∏ i, A i i`.
   exact (IsUnit.prod_univ_iff.mpr hA).mul_left_cancel hdet
 
-/-- If the diagonal entries of `A` are units and `ω` is a non-zero-divisor, the fixed points of
-the SOR map `x ↦ sorMatrix A ω *ᵥ x + ω • ((D + ω • L)⁻¹ *ᵥ b)` are exactly the solutions of
-`A *ᵥ x = b`. -/
+/-- If the diagonal entries of {lean}`A` are units and {lean}`ω` is a non-zero-divisor, the fixed
+points of the SOR map
+$`x \mapsto \operatorname{sorMatrix}(A, \omega) \cdot x + \omega \cdot ((D + \omega \cdot L)^{-1} \cdot b)`
+are exactly the solutions of {lean}`A *ᵥ x = b`. -/
 theorem isFixedPt_sorMatrix_iff {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)) {ω : R}
     (hω : ω ∈ nonZeroDivisors R) (b x : ι → R) :
     Function.IsFixedPt
@@ -382,9 +407,9 @@ theorem isFixedPt_sorMatrix_iff {A : Matrix ι ι R} (hA : ∀ i, IsUnit (A i i)
   rw [← mulVec_smul, isFixedPt_mulVec_add_nonsing_inv_mulVec_iff
     (isUnit_det_diagonal_add_smul_strictLowerPart hA ω) hG, smul_mulVec, hω'.eq_iff]
 
-/-- The strictly lower triangular part of the Jacobi matrix is `-(D⁻¹ * L)`, where `D` and `L` are
-the diagonal and the strictly lower triangular parts of `A`. When a diagonal entry of `A` is not a
-unit, both sides are `0`, as `D⁻¹ = 0` and `jacobiMatrix A = 1`. -/
+/-- The strictly lower triangular part of the Jacobi matrix is $`-(D^{-1} \cdot L)`, where $`D` and
+$`L` are the diagonal and the strictly lower triangular parts of {lean}`A`. When a diagonal entry of
+{lean}`A` is not a unit, both sides are $`0`, as $`D^{-1} = 0` and {lean}`jacobiMatrix A = 1`. -/
 theorem strictLowerPart_jacobiMatrix (A : Matrix ι ι R) :
     strictLowerPart (jacobiMatrix A) = -((diagonal A.diag)⁻¹ * strictLowerPart A) := by
   by_cases hA : ∀ i, IsUnit (A i i)
@@ -401,9 +426,9 @@ theorem strictLowerPart_jacobiMatrix (A : Matrix ι ι R) :
     split_ifs with h
     exacts [one_apply_ne h.ne', rfl]
 
-/-- The strictly upper triangular part of the Jacobi matrix is `-(D⁻¹ * U)`, where `D` and `U` are
-the diagonal and the strictly upper triangular parts of `A`. When a diagonal entry of `A` is not a
-unit, both sides are `0`, as `D⁻¹ = 0` and `jacobiMatrix A = 1`. -/
+/-- The strictly upper triangular part of the Jacobi matrix is $`-(D^{-1} \cdot U)`, where $`D` and
+$`U` are the diagonal and the strictly upper triangular parts of {lean}`A`. When a diagonal entry of
+{lean}`A` is not a unit, both sides are $`0`, as $`D^{-1} = 0` and {lean}`jacobiMatrix A = 1`. -/
 theorem strictUpperPart_jacobiMatrix (A : Matrix ι ι R) :
     strictUpperPart (jacobiMatrix A) = -((diagonal A.diag)⁻¹ * strictUpperPart A) := by
   by_cases hA : ∀ i, IsUnit (A i i)
@@ -420,9 +445,9 @@ theorem strictUpperPart_jacobiMatrix (A : Matrix ι ι R) :
     split_ifs with h
     exacts [one_apply_ne h.ne, rfl]
 
-/-- The Gauss–Seidel matrix is `(1 - L')⁻¹ * U'`, where `L'` and `U'` are the strictly lower and
-upper triangular parts of the Jacobi matrix. When a diagonal entry of `A` is not a unit, both sides
-are `0`. -/
+/-- The Gauss–Seidel matrix is $`(1 - L')^{-1} \cdot U'`, where $`L'` and $`U'` are the strictly
+lower and upper triangular parts of the Jacobi matrix. When a diagonal entry of {lean}`A` is not a
+unit, both sides are $`0`. -/
 theorem sorMatrix_one_eq_inv_one_sub_strictLowerPart_mul (A : Matrix ι ι R) :
     sorMatrix A 1 =
       (1 - strictLowerPart (jacobiMatrix A))⁻¹ * strictUpperPart (jacobiMatrix A) := by

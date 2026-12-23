@@ -14,135 +14,157 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 import Mathlib.Topology.Homotopy.Product
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index of a path of symplectic matrices
 
-Following Robbin and Salamon, the Conley–Zehnder index of a path `Ψ : [0, 1] → Sp(2n, ℝ)` is the
-Maslov index of its path of graphs relative to the diagonal, in `ℝ^{2n} × ℝ^{2n}` with the
-symplectic form `(-ω) ⊕ ω`. We use the opposite sign,
+Following Robbin and Salamon, the Conley–Zehnder index of a path
+$`\Psi : [0, 1] \to \operatorname{Sp}(2n, \mathbb{R})` is the Maslov index of its path of graphs
+relative to the diagonal, in $`\mathbb{R}^{2n} \times \mathbb{R}^{2n}` with the symplectic form
+$`(-\omega) \oplus \omega`. We use the opposite sign,
 
-`CZ(Ψ) = -μ_RS(Γ(Ψ), Δ)`,
+$`\operatorname{CZ}(\Psi) = -\mu_{RS}(\Gamma(\Psi), \Delta)`,
 
-so that a small positive rotation of `ℝ²` has index `-1`. This is the sign convention in which
-the Floer complex of a small Hamiltonian `H` is graded like the Morse complex of `-H`.
+so that a small positive rotation of $`\mathbb{R}^2` has index $`-1`. This is the sign convention in
+which the Floer complex of a small Hamiltonian $`H` is graded like the Morse complex of $`-H`.
 
-In `ℂⁿ × ℂⁿ = ℂ^{n ⊕ n}`, with the identification of
-`TauCeti.Analysis.Matrix.SymplecticGroup.Graph`, the graph of `A` is the real span `Γ(A)` of the
-columns of the graph frame `Matrix.graphFrame A`, and the diagonal is `Γ(1) = {(conj z, z)}`.
-The unitary matrix `T = (1/√2) [[1, 1], [i, -i]]` (`TauCeti.diagonalStraightening`) sends
-`(conj z, z)` to `√2 (Re z, Im z)`, so it carries the diagonal onto the real points `ℝ^{n ⊕ n}`
-(`TauCeti.realImage_diagonalStraightening_mul_graphFrame_one`). The index relative to the diagonal
-is therefore the index of the path `T Γ(Ψ t)` relative to `ℝ^{n ⊕ n}`, which is
-`Matrix.UnitaryGroup.maslovIndex`, defined on paths of unitary frames. The graph of a symplectic
-matrix is Lagrangian (`Matrix.map_im_conjTranspose_graphFrame_mul_graphFrame`), so the real
-orthonormalization of its graph frame is unitary
-(`Matrix.GeneralLinearGroup.realOrthonormalize_mem_unitaryGroup`). Together with `T` this gives a
-continuous unitary frame of `T Γ(A)` (`TauCeti.GLSymplectic.graphUnitaryFrame`,
-`TauCeti.GLSymplectic.realImage_graphUnitaryFrame`), and the index does not depend on the choice
-of unitary frames (`Matrix.UnitaryGroup.souriau_eq_of_realImage_eq`).
+In $`\mathbb{C}^n \times \mathbb{C}^n = \mathbb{C}^{n \oplus n}`, with the identification of
+{module}`TauCeti.Analysis.Matrix.SymplecticGroup.Graph`, the graph of $`A` is the real span
+$`\Gamma(A)` of the columns of the graph frame {name}`Matrix.graphFrame` of $`A`, and the diagonal
+is $`\Gamma(1) = \{(\operatorname{conj}(z), z)\}`. The unitary matrix
+$`T = (1/\sqrt{2}) [[1, 1], [i, -i]]` ({forward}`TauCeti.diagonalStraightening`) sends
+$`(\operatorname{conj}(z), z)` to $`\sqrt{2} (\operatorname{Re} z, \operatorname{Im} z)`, so it
+carries the diagonal onto the real points $`\mathbb{R}^{n \oplus n}`
+({forward}`TauCeti.realImage_diagonalStraightening_mul_graphFrame_one`). The index relative to the
+diagonal is therefore the index of the path $`T \Gamma(\Psi t)` relative to
+$`\mathbb{R}^{n \oplus n}`, which is {name}`Matrix.UnitaryGroup.maslovIndex`, defined on paths of
+unitary frames. The graph of a symplectic matrix is Lagrangian
+({name}`Matrix.map_im_conjTranspose_graphFrame_mul_graphFrame`), so the real orthonormalization of
+its graph frame is unitary ({name}`Matrix.GeneralLinearGroup.realOrthonormalize_mem_unitaryGroup`).
+Together with $`T` this gives a continuous unitary frame of $`T \Gamma(A)`
+({forward}`TauCeti.GLSymplectic.graphUnitaryFrame`,
+{forward}`TauCeti.GLSymplectic.realImage_graphUnitaryFrame`), and the index does not depend on the
+choice of unitary frames ({name}`Matrix.UnitaryGroup.souriau_eq_of_realImage_eq`).
 
-The **Conley–Zehnder index** `TauCeti.GLSymplectic.conleyZehnderIndex` is defined for every path,
-as a real number, and it does not depend on the choice of unitary frames of the graphs
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_maslovIndex`). It inherits from the Maslov index
-the invariance under homotopies fixing the endpoints, additivity under catenation, and the change
-of sign under reversal.
+The *Conley–Zehnder index* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex` is defined for every
+path, as a real number, and it does not depend on the choice of unitary frames of the graphs
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_maslovIndex`). It inherits from the Maslov
+index the invariance under homotopies fixing the endpoints, additivity under catenation, and the
+change of sign under reversal.
 
-It is additive under direct sums (`TauCeti.GLSymplectic.conleyZehnderIndex_sum`): the graph of
-`A ⊕ B` is the product of the graphs of `A` and `B`, in the regrouped coordinates of
-`Matrix.symplecticSum`, so the direct sum of unitary frames of the two straightened graphs frames
-the straightened graph of the sum, and the Maslov index of such a direct sum of frames is the sum
-of the indices (`Matrix.UnitaryGroup.maslovIndex_eq_add_of_coe_eq_symplecticSum`).
+It is additive under direct sums ({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_sum`): the graph
+of $`A \oplus B` is the product of the graphs of $`A` and $`B`, in the regrouped coordinates of
+{name}`Matrix.symplecticSum`, so the direct sum of unitary frames of the two straightened graphs
+frames the straightened graph of the sum, and the Maslov index of such a direct sum of frames is the
+sum of the indices ({name}`Matrix.UnitaryGroup.maslovIndex_eq_add_of_coe_eq_symplecticSum`).
 
-On a loop `γ` of symplectic matrices it is `-2 μ(γ)`, where `μ` is the Maslov index of loops
-`TauCeti.GLSymplectic.maslovIndex`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_two_mul_maslovIndex`). Indeed the unitary graph
-frames then form a loop, whose Maslov index is twice the degree of their determinants; the
+On a loop $`\gamma` of symplectic matrices it is $`-2 \mu(\gamma)`, where $`\mu` is the Maslov index
+of loops {name}`TauCeti.GLSymplectic.maslovIndex`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_two_mul_maslovIndex`). Indeed the unitary
+graph frames then form a loop, whose Maslov index is twice the degree of their determinants; the
 squares of these determinants are, up to a constant factor, the determinant phases of the graph
-frames, whose degree is `2 μ(γ)` (`TauCeti.GLSymplectic.maslovIndex_graphLoop`). Since `φ γ` is
-homotopic to the catenation of `t ↦ φ t A` and `γ`, this gives the **loop axiom**: multiplying a
-path `γ` by a loop `φ` based at the identity, a change of symplectic trivialization along a loop,
-changes the index by `-2 μ(φ)` (`TauCeti.GLSymplectic.conleyZehnderIndex_mul`). For instance the
-full rotation `t ↦ e^{2π i t}` of `ℝ²` has `μ = 1` and Conley–Zehnder index `-2`.
+frames, whose degree is $`2 \mu(\gamma)` ({name}`TauCeti.GLSymplectic.maslovIndex_graphLoop`). Since
+$`\varphi \gamma` is homotopic to the catenation of $`t \mapsto \varphi t A` and $`\gamma`, this
+gives the *loop axiom*: multiplying a path $`\gamma` by a loop $`\varphi` based at the identity, a
+change of symplectic trivialization along a loop, changes the index by $`-2 \mu(\varphi)`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_mul`). For instance the full rotation
+$`t \mapsto e^{2\pi i t}` of $`\mathbb{R}^2` has $`\mu = 1` and Conley–Zehnder index $`-2`.
 
-Inverting a path pointwise negates the index, `CZ(t ↦ Ψ(t)⁻¹) = -CZ(Ψ)`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_inv`). The graph of `A⁻¹` is the image of the graph of
-`A` under the involution `(u, v) ↦ (conj v, conj u)` of `ℂⁿ × ℂⁿ`
-(`Matrix.graphFrame_mul_map_ofReal_of_mul_eq_one`), which is anti-symplectic for `Im ⟪·, ·⟫` and
-fixes the diagonal, and `T` turns it into complex conjugation, which negates the Maslov index of
-paths of unitary frames (`Matrix.UnitaryGroup.maslovIndex_map_map_star`). Consequently, for a path
-`Ψ` from `1` to `B`, the reflected path `t ↦ Ψ(1 - t) B⁻¹` has index `-CZ(Ψ)`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv`). If `Ψ` is the
-linearized flow along a one-periodic orbit `x` of a Hamiltonian `H`, then by periodicity
-`Ψ(-t) = Ψ(1 - t) Ψ(1)⁻¹`, so the reflected path is the linearized flow of the reflected
-Hamiltonian `H∨_t = -H_{-t}` along the reflected orbit `x∨(t) = x(-t)`, in the reflected
-trivialization: this is the index identity `CZ(H∨, x∨) = -CZ(H, x)` used to compare the Floer
-theories of `H` and `H∨`.
+Inverting a path pointwise negates the index,
+$`\operatorname{CZ}(t \mapsto \Psi(t)^{-1}) = -\operatorname{CZ}(\Psi)`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_inv`). The graph of $`A^{-1}` is the image of the
+graph of $`A` under the involution
+$`(u, v) \mapsto (\operatorname{conj}(v), \operatorname{conj}(u))` of
+$`\mathbb{C}^n \times \mathbb{C}^n` ({name}`Matrix.graphFrame_mul_map_ofReal_of_mul_eq_one`), which
+is anti-symplectic for $`\operatorname{Im} \langle \cdot, \cdot \rangle` and fixes the diagonal, and
+$`T` turns it into complex conjugation, which negates the Maslov index of paths of unitary frames
+({name}`Matrix.UnitaryGroup.maslovIndex_map_map_star`). Consequently, for a path $`\Psi` from $`1`
+to $`B`, the reflected path $`t \mapsto \Psi(1 - t) B^{-1}` has index $`-\operatorname{CZ}(\Psi)`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv`). If $`\Psi` is
+the linearized flow along a one-periodic orbit $`x` of a Hamiltonian $`H`, then by periodicity
+$`\Psi(-t) = \Psi(1 - t) \Psi(1)^{-1}`, so the reflected path is the linearized flow of the
+reflected Hamiltonian $`H\lor_t = -H_{-t}` along the reflected orbit $`x\lor(t) = x(-t)`, in the
+reflected trivialization: this is the index identity
+$`\operatorname{CZ}(H\lor, x\lor) = -\operatorname{CZ}(H, x)` used to compare the Floer theories of
+$`H` and $`H\lor`.
 
-On a path of realified diagonal unitary matrices `diag (e^{i θ_j(t)})` it is computed explicitly
-(`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal`): each angle
-contributes `-(c(θ_j 1) - c(θ_j 0))`, where `c(θ) = ⌊θ / 2π⌋ + ⌈θ / 2π⌉`. Thus each multiple of
-`2π` crossed by `θ_j` counts twice, with sign, since there the graph meets the diagonal in a real
-plane, and a multiple of `2π` at an endpoint counts once. The graph of the realification of a
-unitary matrix `W` is framed in these coordinates by
-`(1/2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]`, whose Souriau map is `fromBlocks W 0 0 W` when
-`W` is symmetric
-(`TauCeti.GLSymplectic.coe_souriau_graphUnitaryFrame_ofUnitary_of_transpose_eq`). In particular the
-rotation path `t ↦ diag (e^{i α_j t})` with `|α_j| < 2π`, which is `exp (t J S)` with
-`S = diag (α, α)`, has index `-∑ j, sign α_j = -signature(S) / 2`
-(`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation`). For the
-form `ω(x, y) = xᵀ J y` of `TauCeti.Analysis.Matrix.SymplecticGroup.Graph`, `exp (t J S)` is the
-flow of `H(x) = xᵀ S x / 2` with `ι_{X_H} ω = dH`. For `n = 1` this says that a counterclockwise
-rotation path `t ↦ e^{i α t}`, `0 < α < 2π`, has index `-1`, and a clockwise one has index `1`.
-The standard form `dx ∧ dy` is `-xᵀ J y`, and for it the flow of `H = ε (x² + y²) / 2` with
-`ι_{X_H} (dx ∧ dy) = dH` is clockwise, with index `1`.
+On a path of realified diagonal unitary matrices $`\operatorname{diag}(e^{i \theta_j(t)})` it is
+computed explicitly
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal`): each
+angle contributes $`-(c(\theta_j 1) - c(\theta_j 0))`, where
+$`c(\theta) = \lfloor\theta / 2\pi\rfloor + \lceil\theta / 2\pi\rceil`. Thus each multiple of
+$`2\pi` crossed by $`\theta_j` counts twice, with sign, since there the graph meets the diagonal in
+a real plane, and a multiple of $`2\pi` at an endpoint counts once. The graph of the realification
+of a unitary matrix $`W` is framed in these coordinates by
+$`(1/2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]`, whose Souriau map is
+$`\operatorname{fromBlocks}(W, 0, 0, W)` when $`W` is symmetric
+({forward}`TauCeti.GLSymplectic.coe_souriau_graphUnitaryFrame_ofUnitary_of_transpose_eq`). In
+particular the rotation path $`t \mapsto \operatorname{diag}(e^{i \alpha_j t})` with
+$`|\alpha_j| < 2\pi`, which is $`\exp(t(J, S))` with $`S = \operatorname{diag}(\alpha, \alpha)`, has
+index $`-\sum_j \operatorname{sign}(\alpha_j) = -\operatorname{signature}(S) / 2`
+({forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation`). For
+the form $`\omega(x, y) = x^T J y` of {module}`TauCeti.Analysis.Matrix.SymplecticGroup.Graph`,
+$`\exp(t(J, S))` is the flow of $`H(x) = x^T S x / 2` with $`\iota_{X_H} \omega = dH`. For $`n = 1`
+this says that a counterclockwise rotation path $`t \mapsto e^{i \alpha t}`, $`0 < \alpha < 2\pi`,
+has index $`-1`, and a clockwise one has index $`1`. The standard form $`dx \land dy` is
+$`-x^T J y`, and for it the flow of $`H = \varepsilon (x^2 + y^2) / 2` with
+$`\iota_{X_H} (dx \land dy) = dH` is clockwise, with index $`1`.
 
 ## Main definitions
 
-* `TauCeti.diagonalStraightening`: the unitary matrix `(1/√2) [[1, 1], [i, -i]]` carrying the
-  diagonal onto the real points.
-* `TauCeti.GLSymplectic.graphUnitaryFrame`: a continuous unitary frame of `T Γ(A)`.
-* `TauCeti.GLSymplectic.conleyZehnderIndex`: the Conley–Zehnder index of a path of symplectic
-  matrices.
-* `TauCeti.diagonalExpPath`: the path `t ↦ diag (e^{i b t})` of diagonal unitary matrices.
+* {forward}`TauCeti.diagonalStraightening`: the unitary matrix $`(1/\sqrt{2}) [[1, 1], [i, -i]]`
+  carrying the diagonal onto the real points.
+* {forward}`TauCeti.GLSymplectic.graphUnitaryFrame`: a continuous unitary frame of $`T \Gamma(A)`.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex`: the Conley–Zehnder index of a path of
+  symplectic matrices.
+* {forward}`TauCeti.diagonalExpPath`: the path $`t \mapsto \operatorname{diag}(e^{i b t})` of
+  diagonal unitary matrices.
 
 ## Main results
 
-* `TauCeti.diagonalStraightening_mul_graphFrame`: the straightened graph frame of a real matrix
-  `A` is `(1/√2) ((1 + A) + i J (1 - A))`.
-* `TauCeti.map_star_diagonalStraightening_mul_graphFrame_sub`: the imaginary part of the
-  straightened graph frame, `conj (T Γ(A)) - T Γ(A) = i √2 J (A - 1)`.
-* `TauCeti.exists_mem_Ioo_isUnit_det_add_one_sub_smul`: for a real symplectic `Ψ`, the matrix
-  `Ψ + 1 - c • (J (Ψ - 1))` is invertible for some `c` in every interval `(-ε, ε)`, since at
-  `c = i` it is a multiple of the straightened graph frame.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_maslovIndex`: the index is minus the Maslov
-  index of any path of unitary frames of the straightened graphs.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopic`,
-  `TauCeti.GLSymplectic.conleyZehnderIndex_trans`, `TauCeti.GLSymplectic.conleyZehnderIndex_symm`,
-  `TauCeti.GLSymplectic.conleyZehnderIndex_refl`: homotopy invariance, catenation, reversal and
-  the constant path.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_inv`: inverting a path negates the index.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv`: the reflected path
-  `t ↦ Ψ(1 - t) Ψ(1)⁻¹` of a path from `1` has the opposite index.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal`: the index of a
-  path of diagonal unitary matrices.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation`: the
-  normalization on rotations, `CZ = -∑ j, sign α_j`.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath`: the realified path
-  `t ↦ diag (e^{i b t})` has index `-n (⌊b / 2π⌋ + ⌈b / 2π⌉)`.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_sum`: the direct-sum axiom.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_two_mul_maslovIndex`: the index of a loop is
-  `-2 μ`.
-* `TauCeti.GLSymplectic.conleyZehnderIndex_mul`: the loop axiom, `CZ(φ γ) = CZ(γ) - 2 μ(φ)`.
+* {forward}`TauCeti.diagonalStraightening_mul_graphFrame`: the straightened graph frame of a real
+  matrix $`A` is $`(1/\sqrt{2}) ((1 + A) + i J (1 - A))`.
+* {forward}`TauCeti.map_star_diagonalStraightening_mul_graphFrame_sub`: the imaginary part of the
+  straightened graph frame,
+  $`\operatorname{conj}(T \Gamma(A)) - T \Gamma(A) = i \sqrt{2} J (A - 1)`.
+* {forward}`TauCeti.exists_mem_Ioo_isUnit_det_add_one_sub_smul`: for a real symplectic $`\Psi`, the
+  matrix $`\Psi + 1 - c \cdot (J (\Psi - 1))` is invertible for some $`c` in every interval
+  $`(-\varepsilon, \varepsilon)`, since at $`c = i` it is a multiple of the straightened graph
+  frame.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_maslovIndex`: the index is minus the
+  Maslov index of any path of unitary frames of the straightened graphs.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_of_homotopic`,
+  {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_trans`,
+  {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_symm`,
+  {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_refl`: homotopy invariance, catenation, reversal
+  and the constant path.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_inv`: inverting a path negates the index.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv`: the reflected
+  path $`t \mapsto \Psi(1 - t) \Psi(1)^{-1}` of a path from $`1` has the opposite index.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal`: the index
+  of a path of diagonal unitary matrices.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation`: the
+  normalization on rotations, $`\operatorname{CZ} = -\sum_j \operatorname{sign}(\alpha_j)`.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_map_ofUnitary_diagonalExpPath`: the realified
+  path $`t \mapsto \operatorname{diag}(e^{i b t})` has index
+  $`-n (\lfloor b / 2\pi\rfloor + \lceil b / 2\pi\rceil)`.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_sum`: the direct-sum axiom.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_eq_neg_two_mul_maslovIndex`: the index of a loop
+  is $`-2 \mu`.
+* {forward}`TauCeti.GLSymplectic.conleyZehnderIndex_mul`: the loop axiom,
+  $`\operatorname{CZ}(\varphi \gamma) = \operatorname{CZ}(\gamma) - 2 \mu(\varphi)`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The Maslov index for paths*, Topology **32** (1993), 827–844,
+* J. Robbin and D. Salamon, _The Maslov index for paths_, Topology *32* (1993), 827–844,
   Section 4 (the Conley–Zehnder index as the Maslov index of the graph relative to the diagonal).
 * C. Conley and E. Zehnder, *Morse-type index theory for flows and periodic solutions for
-  Hamiltonian equations*, Comm. Pure Appl. Math. **37** (1984), 207–253.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999 (the axioms and the normalization of the Conley–Zehnder index,
+  Hamiltonian equations*, Comm. Pure Appl. Math. *37* (1984), 207–253.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999 (the axioms and the normalization of the Conley–Zehnder index,
   among them the product and loop axioms).
 -/
 
@@ -156,9 +178,11 @@ namespace TauCeti
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 variable (n) in
-/-- The **diagonal straightening** `T = (1/√2) [[1, 1], [i, -i]]` of `ℂⁿ × ℂⁿ = ℂ^{n ⊕ n}`. It is
-unitary and sends the point `(conj z, z)` of the diagonal `Γ(1)` to `√2 (Re z, Im z)`, so it
-carries the diagonal onto the real points. -/
+/-- The *diagonal straightening* $`T = (1/\sqrt{2}) [[1, 1], [i, -i]]` of
+$`\mathbb{C}^n \times \mathbb{C}^n = \mathbb{C}^{n \oplus n}`. It is unitary and sends the point
+$`(\operatorname{conj}(z), z)` of the diagonal $`\Gamma(1)` to
+$`\sqrt{2} (\operatorname{Re} z, \operatorname{Im} z)`, so it carries the diagonal onto the real
+points. -/
 noncomputable def diagonalStraightening : Matrix (n ⊕ n) (n ⊕ n) ℂ :=
   ((√2 : ℝ) : ℂ)⁻¹ • fromBlocks 1 1 (Complex.I • 1) (-(Complex.I • 1))
 
@@ -179,19 +203,19 @@ private theorem inv_sqrt_two : ((√2 : ℝ) : ℂ)⁻¹ = ((√2 : ℝ) : ℂ) 
   rw [sq, sqrt_two_mul_sqrt_two]
 
 omit [Fintype n] in
-/-- The real scalar matrix `√2 • 1`, viewed as a complex matrix. -/
+/-- The real scalar matrix $`\sqrt{2} \cdot 1`, viewed as a complex matrix. -/
 private theorem map_ofReal_sqrt_two_smul_one :
     ((√2 : ℝ) • (1 : Matrix (n ⊕ n) (n ⊕ n) ℝ)).map ((↑) : ℝ → ℂ) = ((√2 : ℝ) : ℂ) • 1 := by
   ext i j
   by_cases hij : i = j <;> simp [hij]
 
-/-- The real matrix `√2 • 1` is invertible. -/
+/-- The real matrix $`\sqrt{2} \cdot 1` is invertible. -/
 private theorem isUnit_sqrt_two_smul_one :
     IsUnit ((√2 : ℝ) • (1 : Matrix (n ⊕ n) (n ⊕ n) ℝ)) := by
   rw [← Algebra.algebraMap_eq_smul_one]
   exact (IsUnit.mk0 _ (Real.sqrt_pos.2 two_pos).ne').map _
 
-/-- The unnormalized straightening `[[1, 1], [i, -i]]` has orthogonal rows of norm `√2`. -/
+/-- The unnormalized straightening $`[[1, 1], [i, -i]]` has orthogonal rows of norm $`\sqrt{2}`. -/
 private theorem straightening_mul_conjTranspose :
     fromBlocks (1 : Matrix n n ℂ) 1 (Complex.I • 1) (-(Complex.I • 1)) *
       (fromBlocks (1 : Matrix n n ℂ) 1 (Complex.I • 1) (-(Complex.I • 1)))ᴴ =
@@ -209,9 +233,9 @@ theorem diagonalStraightening_mem_unitaryGroup :
     conjTranspose_smul, smul_mul_smul, straightening_mul_conjTranspose]
   simp [smul_smul, ← mul_inv, sqrt_two_mul_sqrt_two]
 
-/-- **The straightened graph frame.** The diagonal straightening `T` times the graph frame of a
-real matrix `A` is `(1/√2) ((1 + A) + i J (1 - A))`: its real and imaginary parts are
-`(1 + A) / √2` and `J (1 - A) / √2`. -/
+/-- *The straightened graph frame.* The diagonal straightening $`T` times the graph frame of a
+real matrix {lean}`A` is $`(1/\sqrt{2}) ((1 + A) + i J (1 - A))`: its real and imaginary parts are
+$`(1 + A) / \sqrt{2}` and $`J (1 - A) / \sqrt{2}`. -/
 theorem diagonalStraightening_mul_graphFrame (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     diagonalStraightening n * graphFrame A = ((√2 : ℝ) : ℂ)⁻¹ •
       ((1 + A).map ((↑) : ℝ → ℂ) + Complex.I • (J n ℝ * (1 - A)).map ((↑) : ℝ → ℂ)) := by
@@ -235,7 +259,7 @@ theorem diagonalStraightening_mul_graphFrame (A : Matrix (n ⊕ n) (n ⊕ n) ℝ
   · linear_combination (-(x (.inr i) : ℂ) - ((A *ᵥ x) (.inr i) : ℂ)) * I_sq
 
 /-- The diagonal straightening of the graph frame of the identity, whose columns span the
-diagonal, is the real matrix `√2 • 1`. -/
+diagonal, is the real matrix $`\sqrt{2} \cdot 1`. -/
 theorem diagonalStraightening_mul_graphFrame_one :
     diagonalStraightening n * graphFrame 1 =
       ((√2 : ℝ) • (1 : Matrix (n ⊕ n) (n ⊕ n) ℝ)).map ((↑) : ℝ → ℂ) := by
@@ -245,9 +269,11 @@ theorem diagonalStraightening_mul_graphFrame_one :
   by_cases hij : i = j <;> simp [hij, inv_sqrt_two]
 
 /-- The complex conjugate of the diagonal straightening exchanges its two columns of blocks:
-`T P = conj T`, where `P` exchanges the two factors of `ℂⁿ × ℂⁿ`. So `T` turns the involution
-`(u, v) ↦ (conj v, conj u)` of `ℂⁿ × ℂⁿ`, which fixes the diagonal, into complex conjugation, which
-fixes the real points. -/
+$`T(P) = \operatorname{conj}(T)`, where $`P` exchanges the two factors of
+$`\mathbb{C}^n \times \mathbb{C}^n`. So $`T` turns the involution
+$`(u, v) \mapsto (\operatorname{conj}(v), \operatorname{conj}(u))` of
+$`\mathbb{C}^n \times \mathbb{C}^n`, which fixes the diagonal, into complex conjugation, which fixes
+the real points. -/
 private theorem diagonalStraightening_mul_submatrix_swap (M : Matrix (n ⊕ n) (n ⊕ n) ℂ) :
     diagonalStraightening n * M.submatrix Sum.swap id = (diagonalStraightening n).map star * M := by
   have hT : (diagonalStraightening n).map star =
@@ -257,15 +283,16 @@ private theorem diagonalStraightening_mul_submatrix_swap (M : Matrix (n ⊕ n) (
     fromBlocks_submatrix_sum_swap_left, submatrix_id_id, fromBlocks_multiply, fromBlocks_multiply]
   congr 2 <;> simp only [Matrix.one_mul, Matrix.smul_mul, Matrix.neg_mul] <;> abel
 
-/-- **The diagonal straightening carries the diagonal onto the real points**: the image under it
-of the graph `Γ(1)` of the identity is `ℝ^{n ⊕ n}`. -/
+/-- *The diagonal straightening carries the diagonal onto the real points*: the image under it
+of the graph $`\Gamma(1)` of the identity is $`\mathbb{R}^{n \oplus n}`. -/
 theorem realImage_diagonalStraightening_mul_graphFrame_one :
     (diagonalStraightening n * graphFrame 1).realImage = realSubspace (n ⊕ n) := by
   rw [diagonalStraightening_mul_graphFrame_one, realImage_map_ofReal isUnit_sqrt_two_smul_one]
 
 omit [Fintype n] in
-/-- The diagonal straightening of `ℂ^{(n ⊕ m) ⊕ (n ⊕ m)}` is the symplectic direct sum of the
-diagonal straightenings of `ℂ^{n ⊕ n}` and of `ℂ^{m ⊕ m}`. -/
+/-- The diagonal straightening of $`\mathbb{C}^{(n \oplus m) \oplus (n \oplus m)}` is the symplectic
+direct sum of the diagonal straightenings of $`\mathbb{C}^{n \oplus n}` and of
+$`\mathbb{C}^{m \oplus m}`. -/
 theorem diagonalStraightening_sum {m : Type*} [DecidableEq m] :
     diagonalStraightening (n ⊕ m) =
       symplecticSum (diagonalStraightening n) (diagonalStraightening m) := by
@@ -274,17 +301,19 @@ theorem diagonalStraightening_sum {m : Type*} [DecidableEq m] :
 
 omit [Fintype n] in
 /-- The diagonal straightening is invariant under reindexing along an equivalence acting on both
-summands of the coordinates `n ⊕ n`. -/
+summands of the coordinates $`n \oplus n`. -/
 theorem diagonalStraightening_submatrix {m : Type*} [DecidableEq m] (e : m ≃ n) :
     (diagonalStraightening n).submatrix (e.sumCongr e) (e.sumCongr e) =
       diagonalStraightening m := by
   ext (i | i) (j | j) <;>
     simp [diagonalStraightening_def, Matrix.one_apply, e.injective.eq_iff]
 
-/-- The imaginary part of the straightened graph frame: for every real matrix `A` on
-`ℝ^{n ⊕ n}`, `conj (T Γ(A)) - T Γ(A) = i √2 J (A - 1)`, where `T` is the diagonal straightening
-and `Γ(A)` the graph frame. So the straightened graph meets the real points nontrivially, that
-is, the graph of `A` meets the diagonal, exactly when `A` has the eigenvalue `1`. -/
+/-- The imaginary part of the straightened graph frame: for every real matrix {lean}`A` on
+$`\mathbb{R}^{n \oplus n}`,
+$`\operatorname{conj}(T \Gamma(A)) - T \Gamma(A) = i \sqrt{2} J (A - 1)`, where $`T` is the diagonal
+straightening and $`\Gamma(A)` the graph frame. So the straightened graph meets the real points
+nontrivially, that is, the graph of {lean}`A` meets the diagonal, exactly when {lean}`A` has the
+eigenvalue $`1`. -/
 theorem map_star_diagonalStraightening_mul_graphFrame_sub (A : Matrix (n ⊕ n) (n ⊕ n) ℝ) :
     (diagonalStraightening n * graphFrame A).map star - diagonalStraightening n * graphFrame A =
       (Complex.I * ((√2 : ℝ) : ℂ)) • (J n ℝ * (A - 1)).map ((↑) : ℝ → ℂ) := by
@@ -294,11 +323,12 @@ theorem map_star_diagonalStraightening_mul_graphFrame_sub (A : Matrix (n ⊕ n) 
   simp [Matrix.one_apply, Complex.ext_iff, toBlocks₁₁, toBlocks₁₂, toBlocks₂₁, toBlocks₂₂] <;>
   split_ifs <;> simp <;> ring
 
-/-- **A complement close to the anti-diagonal.** For a real symplectic matrix `Ψ` and every
-`ε > 0` there is `c ∈ (-ε, ε)` such that `Ψ + 1 - c • (J * (Ψ - 1))` is invertible. Its
-determinant is a polynomial in `c` which does not vanish at `c = i`, where the matrix is `√2` times
-the diagonal straightening of the graph frame of `Ψ`
-(`TauCeti.diagonalStraightening_mul_graphFrame`), so it has finitely many real roots. -/
+/-- *A complement close to the anti-diagonal.* For a real symplectic matrix {lean}`Ψ` and every
+$`\varepsilon > 0` there is $`c \in (-\varepsilon, \varepsilon)` such that
+$`\Psi + 1 - c \cdot (J \cdot (\Psi - 1))` is invertible. Its determinant is a polynomial in $`c`
+which does not vanish at $`c = i`, where the matrix is $`\sqrt{2}` times the diagonal straightening
+of the graph frame of {lean}`Ψ` ({name}`TauCeti.diagonalStraightening_mul_graphFrame`), so it has
+finitely many real roots. -/
 theorem exists_mem_Ioo_isUnit_det_add_one_sub_smul {Ψ : Matrix (n ⊕ n) (n ⊕ n) ℝ}
     (hΨ : Ψ ∈ symplecticGroup n ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ c ∈ Set.Ioo (-ε) ε, IsUnit (Ψ + 1 - c • (J n ℝ * (Ψ - 1))).det := by
@@ -353,10 +383,11 @@ private theorem continuous_graphFrameUnit : Continuous (graphFrameUnit (n := n))
     continuous_graphFrame.comp (Units.continuous_val.comp continuous_subtypeVal)
   exact Units.isOpenEmbedding_val.continuous_iff.2 (hF.congr fun A ↦ (coe_graphFrameUnit A).symm)
 
-/-- The **unitary graph frame** of a symplectic matrix `A`: the diagonal straightening `T` times
-the real orthonormalization of the graph frame. It is a unitary frame of the image `T Γ(A)` of the
-graph of `A` (`TauCeti.GLSymplectic.realImage_graphUnitaryFrame`), and depends continuously on `A`
-(`TauCeti.GLSymplectic.continuous_graphUnitaryFrame`). -/
+/-- The *unitary graph frame* of a symplectic matrix {lean}`A`: the diagonal straightening $`T`
+times the real orthonormalization of the graph frame. It is a unitary frame of the image
+$`T \Gamma(A)` of the graph of {lean}`A`
+({forward}`TauCeti.GLSymplectic.realImage_graphUnitaryFrame`), and depends continuously on {lean}`A`
+({forward}`TauCeti.GLSymplectic.continuous_graphUnitaryFrame`). -/
 noncomputable def graphUnitaryFrame (A : GLSymplectic n ℝ) : unitaryGroup (n ⊕ n) ℂ :=
   ⟨diagonalStraightening n * realOrthonormalize (graphFrameUnit A),
     mul_mem diagonalStraightening_mem_unitaryGroup (realOrthonormalize_mem_unitaryGroup (by
@@ -364,8 +395,8 @@ noncomputable def graphUnitaryFrame (A : GLSymplectic n ℝ) : unitaryGroup (n �
       exact map_im_conjTranspose_graphFrame_mul_graphFrame
         (mem_iff_mem_symplecticGroup.1 A.property)))⟩
 
-/-- **The unitary graph frame frames the straightened graph**: its columns span the image
-`T Γ(A)` of the graph of `A` under the diagonal straightening. -/
+/-- *The unitary graph frame frames the straightened graph*: its columns span the image
+$`T \Gamma(A)` of the graph of {lean}`A` under the diagonal straightening. -/
 theorem realImage_graphUnitaryFrame (A : GLSymplectic n ℝ) :
     (graphUnitaryFrame A : Matrix (n ⊕ n) (n ⊕ n) ℂ).realImage =
       (diagonalStraightening n *
@@ -374,8 +405,8 @@ theorem realImage_graphUnitaryFrame (A : GLSymplectic n ℝ) :
     coe_graphFrameUnit]
 
 open scoped MatrixOrder Matrix.Norms.L2Operator in
-/-- The unitary graph frame is the straightened graph frame `T Γ(A)` followed by the real
-change of basis `Re (Γ(A)ᴴ Γ(A)) ^ (-1/2)`. -/
+/-- The unitary graph frame is the straightened graph frame $`T \Gamma(A)` followed by the real
+change of basis $`\operatorname{Re}(\Gamma(A)^H \Gamma(A))^{-1/2}`. -/
 theorem coe_graphUnitaryFrame (A : GLSymplectic n ℝ) :
     (graphUnitaryFrame A : Matrix (n ⊕ n) (n ⊕ n) ℂ) =
       diagonalStraightening n * graphFrame ((A : GL (n ⊕ n) ℝ) : Matrix (n ⊕ n) (n ⊕ n) ℝ) *
@@ -390,8 +421,8 @@ theorem continuous_graphUnitaryFrame : Continuous (graphUnitaryFrame (n := n)) :
   Continuous.subtype_mk (continuous_const.mul (Units.continuous_val.comp
     (continuous_realOrthonormalize continuous_graphFrameUnit))) _
 
-/-- The unitary graph frame of `A` is the straightened graph frame `T Γ(A)` times a positive
-definite real matrix, the real orthonormalization. -/
+/-- The unitary graph frame of {lean}`A` is the straightened graph frame $`T \Gamma(A)` times a
+positive definite real matrix, the real orthonormalization. -/
 theorem exists_posDef_coe_graphUnitaryFrame (A : GLSymplectic n ℝ) :
     ∃ P : Matrix (n ⊕ n) (n ⊕ n) ℝ, P.PosDef ∧
       (graphUnitaryFrame A : Matrix (n ⊕ n) (n ⊕ n) ℂ) =
@@ -413,9 +444,10 @@ theorem souriau_graphUnitaryFrame_one :
 
 /-! ### The Conley–Zehnder index -/
 
-/-- The **Conley–Zehnder index** of a path `γ` of symplectic matrices: minus the Robbin–Salamon
+/-- The *Conley–Zehnder index* of a path {lean}`γ` of symplectic matrices: minus the Robbin–Salamon
 Maslov index of its path of graphs relative to the diagonal, computed as the Maslov index of the
-path `t ↦ T Γ(γ t)` relative to the real points, framed by the unitary graph frames. -/
+path $`t \mapsto T \Gamma(\gamma t)` relative to the real points, framed by the unitary graph
+frames. -/
 noncomputable def conleyZehnderIndex {A B : GLSymplectic n ℝ} (γ : Path A B) : ℝ :=
   -Matrix.UnitaryGroup.maslovIndex (γ.map continuous_graphUnitaryFrame)
 
@@ -423,8 +455,9 @@ theorem conleyZehnderIndex_def {A B : GLSymplectic n ℝ} (γ : Path A B) :
     conleyZehnderIndex γ = -Matrix.UnitaryGroup.maslovIndex (γ.map continuous_graphUnitaryFrame) :=
   (rfl)
 
-/-- **The index depends only on the path of graphs.** For any path `δ` of unitary frames of the
-straightened graphs `T Γ(γ t)`, the Conley–Zehnder index of `γ` is minus the Maslov index of `δ`.
+/-- *The index depends only on the path of graphs.* For any path {lean}`δ` of unitary frames of the
+straightened graphs $`T \Gamma(\gamma t)`, the Conley–Zehnder index of {lean}`γ` is minus the Maslov
+index of {lean}`δ`.
 -/
 theorem conleyZehnderIndex_eq_neg_maslovIndex {A B : GLSymplectic n ℝ} (γ : Path A B)
     {U V : unitaryGroup (n ⊕ n) ℂ} (δ : Path U V)
@@ -442,7 +475,7 @@ theorem conleyZehnderIndex_congr {A B A' B' : GLSymplectic n ℝ} (γ : Path A B
     (γ.map continuous_graphUnitaryFrame) (γ'.map continuous_graphUnitaryFrame) fun t ↦ by
       rw [Path.map_coe, Path.map_coe, Function.comp_apply, Function.comp_apply, h t]]
 
-/-- **Homotopy invariance.** Paths of symplectic matrices that are homotopic relative to their
+/-- *Homotopy invariance.* Paths of symplectic matrices that are homotopic relative to their
 endpoints have the same Conley–Zehnder index. -/
 theorem conleyZehnderIndex_eq_of_homotopic {A B : GLSymplectic n ℝ} {γ₀ γ₁ : Path A B}
     (h : γ₀.Homotopic γ₁) : conleyZehnderIndex γ₀ = conleyZehnderIndex γ₁ := by
@@ -458,7 +491,7 @@ theorem conleyZehnderIndex_refl (A : GLSymplectic n ℝ) :
     simp
   rw [conleyZehnderIndex, h, Matrix.UnitaryGroup.maslovIndex_refl, neg_zero]
 
-/-- **Catenation.** The Conley–Zehnder index is additive under concatenation of paths. -/
+/-- *Catenation.* The Conley–Zehnder index is additive under concatenation of paths. -/
 @[simp]
 theorem conleyZehnderIndex_trans {A B C : GLSymplectic n ℝ} (γ₁ : Path A B) (γ₂ : Path B C) :
     conleyZehnderIndex (γ₁.trans γ₂) = conleyZehnderIndex γ₁ + conleyZehnderIndex γ₂ := by
@@ -481,9 +514,10 @@ theorem conleyZehnderIndex_symm {A B : GLSymplectic n ℝ} (γ : Path A B) :
 
 /-! ### Inverse and reflected paths -/
 
-/-- **The inverse path.** Inverting a path of symplectic matrices pointwise negates its
-Conley–Zehnder index, `CZ(t ↦ Ψ(t)⁻¹) = -CZ(Ψ)`: the graphs of the inverses are the images of the
-graphs under an anti-symplectic involution of `ℂⁿ × ℂⁿ` fixing the diagonal. -/
+/-- *The inverse path.* Inverting a path of symplectic matrices pointwise negates its Conley–Zehnder
+index, $`\operatorname{CZ}(t \mapsto \Psi(t)^{-1}) = -\operatorname{CZ}(\Psi)`: the graphs of the
+inverses are the images of the graphs under an anti-symplectic involution of
+$`\mathbb{C}^n \times \mathbb{C}^n` fixing the diagonal. -/
 @[simp]
 theorem conleyZehnderIndex_inv {A B : GLSymplectic n ℝ} (γ : Path A B) :
     conleyZehnderIndex γ.inv = -conleyZehnderIndex γ := by
@@ -500,9 +534,9 @@ theorem conleyZehnderIndex_inv {A B : GLSymplectic n ℝ} (γ : Path A B) :
     graphFrame_mul_map_ofReal_of_mul_eq_one hinv, diagonalStraightening_mul_submatrix_swap]
   simp only [A', map_star_eq_map_starRingEnd, Matrix.map_mul]
 
-/-- **The reflected path.** For a path `Ψ` of symplectic matrices from `A` to `B`, the reflected
-path `t ↦ Ψ(1 - t) B⁻¹` from `1` to `A B⁻¹` has the Conley–Zehnder index of the path
-`t ↦ A Ψ(t)⁻¹`: the two paths are homotopic relative to their endpoints. -/
+/-- *The reflected path.* For a path $`\Psi` of symplectic matrices from {lean}`A` to {lean}`B`, the
+reflected path $`t \mapsto \Psi(1 - t) B^{-1}` from $`1` to $`A B^{-1}` has the Conley–Zehnder index
+of the path $`t \mapsto A \Psi(t)^{-1}`: the two paths are homotopic relative to their endpoints. -/
 theorem conleyZehnderIndex_eq_of_apply_eq_symm_mul_inv {A B C : GLSymplectic n ℝ}
     (γ : Path A B) (δ : Path 1 C) (hδ : ∀ t, δ t = γ (σ t) * B⁻¹) :
     conleyZehnderIndex δ = conleyZehnderIndex ((Path.refl A).mul γ.inv) := by
@@ -526,11 +560,12 @@ theorem conleyZehnderIndex_eq_of_apply_eq_symm_mul_inv {A B C : GLSymplectic n �
   exact (conleyZehnderIndex_eq_of_homotopic ⟨H⟩).symm.trans
     (conleyZehnderIndex_congr ι _ fun _ ↦ rfl)
 
-/-- **The reflection identity.** If `Ψ` is a path of symplectic matrices from the identity to `B`,
-the reflected path `t ↦ Ψ(1 - t) B⁻¹` from the identity to `B⁻¹` has the opposite Conley–Zehnder
-index. For the linearized flow `Ψ` along a one-periodic orbit `x` of a Hamiltonian `H`, the
-reflected path is the linearized flow of `H∨_t = -H_{-t}` along `x∨(t) = x(-t)`, since
-`Ψ(-t) = Ψ(1 - t) Ψ(1)⁻¹` by periodicity, so this reads `CZ(H∨, x∨) = -CZ(H, x)`. -/
+/-- *The reflection identity.* If $`\Psi` is a path of symplectic matrices from the identity to
+{lean}`B`, the reflected path $`t \mapsto \Psi(1 - t) B^{-1}` from the identity to $`B^{-1}` has the
+opposite Conley–Zehnder index. For the linearized flow $`\Psi` along a one-periodic orbit $`x` of a
+Hamiltonian $`H`, the reflected path is the linearized flow of $`H\lor_t = -H_{-t}` along
+$`x\lor(t) = x(-t)`, since $`\Psi(-t) = \Psi(1 - t) \Psi(1)^{-1}` by periodicity, so this reads
+$`\operatorname{CZ}(H\lor, x\lor) = -\operatorname{CZ}(H, x)`. -/
 theorem conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv {B C : GLSymplectic n ℝ}
     (γ : Path 1 B) (δ : Path 1 C) (hδ : ∀ t, δ t = γ (σ t) * B⁻¹) :
     conleyZehnderIndex δ = -conleyZehnderIndex γ := by
@@ -539,8 +574,8 @@ theorem conleyZehnderIndex_eq_neg_of_apply_eq_symm_mul_inv {B C : GLSymplectic n
 
 /-! ### Paths of unitary matrices -/
 
-/-- The straightened graph frame of the realification of a complex matrix `W` is
-`(1/√2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]`. -/
+/-- The straightened graph frame of the realification of a complex matrix {lean}`W` is
+$`(1/\sqrt{2}) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]`. -/
 private theorem diagonalStraightening_mul_graphFrame_realify (W : Matrix n n ℂ) :
     diagonalStraightening n * graphFrame W.realify = ((√2 : ℝ) : ℂ)⁻¹ •
       fromBlocks (1 + W) (-(Complex.I • (1 - W))) (Complex.I • (1 - W)) (1 + W) := by
@@ -550,8 +585,8 @@ private theorem diagonalStraightening_mul_graphFrame_realify (W : Matrix n n ℂ
     Matrix.mul_one, smul_smul, I_mul_I, neg_smul, one_smul, neg_neg, smul_sub]
   congr 1 <;> match_scalars <;> simp
 
-/-- The Gram matrix of the graph frame of a realified unitary matrix is `2`: its graph is
-Lagrangian, and its columns have norm `√2` since `|x|² + |W x|² = 2 |x|²`. -/
+/-- The Gram matrix of the graph frame of a realified unitary matrix is $`2`: its graph is
+Lagrangian, and its columns have norm $`\sqrt{2}` since $`|x|^2 + |W x|^2 = 2 |x|^2`. -/
 private theorem conjTranspose_graphFrame_realify_mul_self (W : unitaryGroup n ℂ) :
     (graphFrame (W : Matrix n n ℂ).realify)ᴴ * graphFrame (W : Matrix n n ℂ).realify =
       (2 : ℂ) • 1 := by
@@ -566,8 +601,8 @@ private theorem conjTranspose_graphFrame_realify_mul_self (W : unitaryGroup n �
     norm_num
   · simp [hij]
 
-/-- The frame `(1/2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]` of the straightened graph of a
-realified unitary matrix `W`. -/
+/-- The frame $`(1/2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]` of the straightened graph of a
+realified unitary matrix {lean}`W`. -/
 private noncomputable def realifyGraphFrame (W : Matrix n n ℂ) : Matrix (n ⊕ n) (n ⊕ n) ℂ :=
   (2 : ℂ)⁻¹ • fromBlocks (1 + W) (-(Complex.I • (1 - W))) (Complex.I • (1 - W)) (1 + W)
 
@@ -594,9 +629,10 @@ private theorem realifyGraphFrame_mem_unitaryGroup (W : unitaryGroup n ℂ) :
   simp only [conjTranspose_smul, conjTranspose_mul, smul_mul_smul, Matrix.mul_assoc, hTT,
     conjTranspose_graphFrame_realify_mul_self, smul_smul, hc, one_smul]
 
-/-- **The graph of a realified symmetric unitary matrix.** If `W` is a unitary matrix with
-`Wᵀ = W`, for instance a diagonal one, the straightened graph of its realification is framed by
-`(1/2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]`, whose Souriau map is `fromBlocks W 0 0 W`. -/
+/-- *The graph of a realified symmetric unitary matrix.* If {lean}`W` is a unitary matrix with
+$`W^T = W`, for instance a diagonal one, the straightened graph of its realification is framed by
+$`(1/2) [[1 + W, -i (1 - W)], [i (1 - W), 1 + W]]`, whose Souriau map is
+$`\operatorname{fromBlocks}(W, 0, 0, W)`. -/
 theorem coe_souriau_graphUnitaryFrame_ofUnitary_of_transpose_eq {W : unitaryGroup n ℂ}
     (hW : (W : Matrix n n ℂ)ᵀ = W) :
     (souriau (graphUnitaryFrame (ofUnitary W)) : Matrix (n ⊕ n) (n ⊕ n) ℂ) =
@@ -616,10 +652,12 @@ theorem coe_souriau_graphUnitaryFrame_ofUnitary_of_transpose_eq {W : unitaryGrou
     fromBlocks_smul]
   congr 1 <;> match_scalars <;> ring_nf <;> simp only [I_sq] <;> ring
 
-/-- **The Conley–Zehnder index of a path of diagonal unitary matrices.** For a path of realified
-diagonal unitary matrices `diag (e^{i θ_j t})` with continuous angles `θ_j`, the Conley–Zehnder
-index is `-∑ j, (c(θ_j 1) - c(θ_j 0))`, where `c(θ) = ⌊θ / 2π⌋ + ⌈θ / 2π⌉`: each multiple of `2π`
-crossed by an angle counts twice, with sign, and a multiple of `2π` at an endpoint counts once. -/
+/-- *The Conley–Zehnder index of a path of diagonal unitary matrices.* For a path of realified
+diagonal unitary matrices $`\operatorname{diag}(e^{i \theta_j t})` with continuous angles
+$`\theta_j`, the Conley–Zehnder index is $`-\sum_j (c(\theta_j(1)) - c(\theta_j(0)))`, where
+$`c(\theta) = \lfloor\theta / 2\pi\rfloor + \lceil\theta / 2\pi\rceil`: each multiple of $`2\pi`
+crossed by an angle counts twice, with sign, and a multiple of $`2\pi` at an endpoint counts once.
+-/
 theorem conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal {U V : unitaryGroup n ℂ}
     (γ : Path U V) {θ : n → I → ℝ} (hθ : ∀ j, Continuous (θ j))
     (hγ : ∀ t, (γ t : Matrix n n ℂ) = diagonal fun j ↦ Complex.exp (θ j t * Complex.I)) :
@@ -657,10 +695,12 @@ theorem conleyZehnderIndex_map_ofUnitary_eq_neg_sum_of_diagonal {U V : unitaryGr
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- **Normalization on rotations.** The path `t ↦ diag (e^{i α_j t})` of realified unitary
-matrices, which is `exp (t J S)` with `S = diag (α, α)`, has Conley–Zehnder
-index `-∑ j, sign α_j = -signature(S) / 2` when every `|α_j| < 2π`. In particular a small
-counterclockwise rotation of `ℝ²` has index `-1` and a small clockwise one has index `1`. -/
+/-- *Normalization on rotations.* The path $`t \mapsto \operatorname{diag}(e^{i \alpha_j t})` of
+realified unitary matrices, which is $`\exp(t(J, S))` with
+$`S = \operatorname{diag}(\alpha, \alpha)`, has Conley–Zehnder index
+$`-\sum_j \operatorname{sign}(\alpha_j) = -\operatorname{signature}(S) / 2` when every
+$`|\alpha_j| < 2\pi`. In particular a small counterclockwise rotation of $`\mathbb{R}^2` has index
+$`-1` and a small clockwise one has index $`1`. -/
 theorem conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation {U V : unitaryGroup n ℂ}
     (γ : Path U V) {α : n → ℝ} (hα : ∀ j, |α j| < 2 * Real.pi)
     (hγ : ∀ t : I, (γ t : Matrix n n ℂ) = diagonal fun j ↦ Complex.exp (α j * t * Complex.I)) :
@@ -677,8 +717,8 @@ theorem conleyZehnderIndex_map_ofUnitary_eq_neg_sum_sign_of_rotation {U V : unit
 end GLSymplectic
 
 variable (n) in
-/-- The path `t ↦ diag (e^{i b t})`, `t ∈ [0, 1]`, of diagonal unitary matrices, all of whose
-diagonal entries turn at the same angular speed `b`. -/
+/-- The path $`t \mapsto \operatorname{diag}(e^{i b t})`, $`t \in [0, 1]`, of diagonal unitary
+matrices, all of whose diagonal entries turn at the same angular speed {lean}`b`. -/
 noncomputable def diagonalExpPath (b : ℝ) :
     Path (unitaryTorusHom n fun _ ↦ Circle.exp (b * (0 : I)))
       (unitaryTorusHom n fun _ ↦ Circle.exp (b * (1 : I))) where
@@ -687,8 +727,8 @@ noncomputable def diagonalExpPath (b : ℝ) :
   source' := rfl
   target' := rfl
 
-/-- At time `t`, the path `TauCeti.diagonalExpPath n b` is the diagonal matrix
-`diag (e^{i b t})`. -/
+/-- At time {lean}`t`, the path {lean}`TauCeti.diagonalExpPath n b` is the diagonal matrix
+$`\operatorname{diag}(e^{i b t})`. -/
 @[simp]
 theorem coe_diagonalExpPath_apply (b : ℝ) (t : I) :
     ((diagonalExpPath n b t : unitaryGroup n ℂ) : Matrix n n ℂ) =
@@ -697,8 +737,9 @@ theorem coe_diagonalExpPath_apply (b : ℝ) (t : I) :
 
 namespace GLSymplectic
 
-/-- The realified path `t ↦ diag (e^{i b t})` of `TauCeti.diagonalExpPath` has Conley–Zehnder
-index `-card n (⌊b / 2π⌋ + ⌈b / 2π⌉)`. -/
+/-- The realified path $`t \mapsto \operatorname{diag}(e^{i b t})` of
+{name}`TauCeti.diagonalExpPath` has Conley–Zehnder index
+$`-\operatorname{card} n (\lfloor b / 2\pi\rfloor + \lceil b / 2\pi\rceil)`. -/
 theorem conleyZehnderIndex_map_ofUnitary_diagonalExpPath (b : ℝ) :
     conleyZehnderIndex ((diagonalExpPath n b).map continuous_ofUnitary) =
       -(Fintype.card n : ℝ) * (⌊b / (2 * Real.pi)⌋ + ⌈b / (2 * Real.pi)⌉ : ℤ) := by
@@ -724,8 +765,8 @@ private theorem realImage_graphUnitaryFrame_toUnits (A : GLSymplectic n ℝ) :
   rw [Unitary.val_toUnits_apply, Units.val_mul, Unitary.val_toUnits_apply, coe_graphFrameUnit]
   exact realImage_graphUnitaryFrame A
 
-/-- The symplectic direct sum of the unitary graph frames of `A` and `B` frames the straightened
-graph of their direct sum. -/
+/-- The symplectic direct sum of the unitary graph frames of {lean}`A` and {lean}`B` frames the
+straightened graph of their direct sum. -/
 private theorem realImage_symplecticSum_graphUnitaryFrame (A : GLSymplectic n ℝ)
     (B : GLSymplectic m ℝ) :
     (symplecticSum (graphUnitaryFrame A : Matrix (n ⊕ n) (n ⊕ n) ℂ)
@@ -737,7 +778,7 @@ private theorem realImage_symplecticSum_graphUnitaryFrame (A : GLSymplectic n �
   simp only [Unitary.val_toUnits_apply, Units.val_mul, coe_graphFrameUnit] at h
   rw [h, symplecticSum_mul, coe_sum, graphFrame_symplecticSum, diagonalStraightening_sum]
 
-/-- **The direct-sum axiom.** The Conley–Zehnder index of the direct sum `A ⊕ B` of two paths of
+/-- *The direct-sum axiom.* The Conley–Zehnder index of the direct sum $`A \oplus B` of two paths of
 symplectic matrices is the sum of their Conley–Zehnder indices. -/
 theorem conleyZehnderIndex_sum {A B : GLSymplectic n ℝ} {C D : GLSymplectic m ℝ}
     (γ₁ : Path A B) (γ₂ : Path C D) :
@@ -763,8 +804,8 @@ end Sum
 
 /-! ### Loops of symplectic matrices -/
 
-/-- The square of the determinant of the unitary graph frame of `A` is the graph phase of `A`, up
-to the constant factor `(det T) ^ 2` of the diagonal straightening `T`. -/
+/-- The square of the determinant of the unitary graph frame of {lean}`A` is the graph phase of
+{lean}`A`, up to the constant factor $`(\det T)^2` of the diagonal straightening $`T`. -/
 private theorem detCircle_graphUnitaryFrame_sq (A : GLSymplectic n ℝ) :
     detCircle (graphUnitaryFrame A) ^ 2 =
       detCircle (⟨_, diagonalStraightening_mem_unitaryGroup⟩ : unitaryGroup (n ⊕ n) ℂ) ^ 2 *
@@ -785,8 +826,8 @@ private theorem detCircle_graphUnitaryFrame_sq (A : GLSymplectic n ℝ) :
   linear_combination ((detCircle T : ℂ) ^ 2 * d) * huu -
     ((detCircle T : ℂ) ^ 2 * d * r ^ 2 * d * conj d) * Circle.coe_mul_conj (detCircle T)
 
-/-- **The Conley–Zehnder index of a loop.** A loop `γ` of symplectic matrices has
-Conley–Zehnder index `-2 μ(γ)`, where `μ` is the Maslov index of loops of symplectic matrices. -/
+/-- *The Conley–Zehnder index of a loop.* A loop {lean}`γ` of symplectic matrices has Conley–Zehnder
+index $`-2 \mu(\gamma)`, where $`\mu` is the Maslov index of loops of symplectic matrices. -/
 theorem conleyZehnderIndex_eq_neg_two_mul_maslovIndex {A : GLSymplectic n ℝ} (γ : Path A A) :
     conleyZehnderIndex γ = -2 * maslovIndex γ := by
   set T : unitaryGroup (n ⊕ n) ℂ := ⟨_, diagonalStraightening_mem_unitaryGroup⟩
@@ -812,10 +853,10 @@ theorem conleyZehnderIndex_eq_neg_two_mul_maslovIndex {A : GLSymplectic n ℝ} (
   rw [hdeg]
   ring
 
-/-- **The loop axiom.** Multiplying a path `γ` of symplectic matrices by a loop `φ` of symplectic
-matrices based at the identity, a change of symplectic trivialization along a loop, changes its
-Conley–Zehnder index by `-2 μ(φ)`, where `μ` is the Maslov index of loops of symplectic
-matrices. -/
+/-- *The loop axiom.* Multiplying a path {lean}`γ` of symplectic matrices by a loop {lean}`φ` of
+symplectic matrices based at the identity, a change of symplectic trivialization along a loop,
+changes its Conley–Zehnder index by $`-2 \mu(\varphi)`, where $`\mu` is the Maslov index of loops of
+symplectic matrices. -/
 theorem conleyZehnderIndex_mul (φ : Path (1 : GLSymplectic n ℝ) 1) {A B : GLSymplectic n ℝ}
     (γ : Path A B) :
     conleyZehnderIndex (φ.mul γ) = conleyZehnderIndex γ - 2 * maslovIndex φ := by

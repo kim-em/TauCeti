@@ -10,18 +10,23 @@ public import TauCeti.Analysis.Matrix.Polar.Frobenius
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.NoncompactPart
 import TauCeti.Algebra.Ring.Int.Units
 
+set_option doc.verso true
+
 /-!
 # Frobenius distance to the compact part of an indefinite unitary group
 
-For a matrix preserving an involution `J`, its Frobenius distance to its polar unitary
-factor is bounded by the norm of `g - J g J`. For a diagonal sign matrix, this is twice the
+For a matrix preserving an involution $`J`, its Frobenius distance to its polar unitary
+factor is bounded by the norm of $`g - J g J`. For a diagonal sign matrix, this is twice the
 norm of the entries crossing the two sign spaces. Thus a small crossing block allows one to
 move a group element close to the identity by a compact factor.
 
 This supplies the polar-decomposition estimate in the localization argument of
-`New.DiscreteSeries.IsLaplaceDatum.exists_laplaceIntegrand_eq_and_norm_subOnePair_le` in
-`grh/src/New/Appendix/DiscreteSeries/Localization.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`).
+the source's localization lemma for Laplace data in
+[grh/src/New/Appendix/DiscreteSeries/Localization.lean][Localization] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[Localization]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Localization.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -33,8 +38,8 @@ namespace TauCeti.Matrix.unitaryGroupOf
 
 open _root_.Matrix
 
-/-- For `J² = 1`, the Frobenius distance from a `J`-isometry to its polar unitary factor
-is at most `‖g - J * g * J‖`. No smallness assumption on `g` is required. -/
+/-- For $`J^2 = 1`, the Frobenius distance from a {name}`J`-isometry to its polar unitary factor
+is at most $`\|g - J \cdot g \cdot J\|`. No smallness assumption on {lean}`g` is required. -/
 theorem frobenius_norm_sub_polarUnitary_le
     {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
     {J : Matrix n n 𝕜} (g : _root_.Matrix.unitaryGroupOf J) (hJ : J * J = 1) :

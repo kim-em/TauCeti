@@ -22,68 +22,80 @@ import TauCeti.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Basic
 import TauCeti.LinearAlgebra.Matrix.LDU
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completing-squares factorization for isotropic unitary transvections
 
-For an indefinite diagonal Hermitian form `J = Matrix.diagonal (fun i ↦ (d i : ℂ))` with nonzero
-real entries `d : n → ℝ` and an isotropic vector `v` (`star v ⬝ᵥ J *ᵥ v = 0`), the rank-one
-unitary transvection `M = J.unitaryTransvection (starRingEnd ℂ) v (-t)` has determinant `1`
-(`Matrix.det_unitaryTransvection`) and Gram matrix
-`Mᴴ * J * M = J - ((2 * t.re : ℝ) : ℂ) • (J * vecMulVec v (star v) * J)`
-(specializing `Matrix.conjTranspose_unitaryTransvection_mul_mul_of_isotropic`).
+For an indefinite diagonal Hermitian form
+$`J = \operatorname{diagonal}(i \mapsto (d(i) : \mathbb{C}))` with nonzero
+real entries $`d : n \to \mathbb{R}` and an isotropic vector $`v`
+($`\operatorname{star}(v) \cdot (J v) = 0`), the rank-one unitary transvection
+$`M = \operatorname{unitaryTransvection}(J, \operatorname{starRingEnd}(\mathbb{C}), v, -t)` has
+determinant $`1` ({name}`Matrix.det_unitaryTransvection`) and Gram matrix
+$`M^{\mathsf{H}} J M = J - (2 \operatorname{re}(t)) \cdot (J \, \operatorname{vecMulVec}(v, \operatorname{star}(v)) \, J)`
+(specializing {name}`Matrix.conjTranspose_unitaryTransvection_mul_mul_of_isotropic`).
 
-For an injective ranking `o : n → α` into a linear order, the leading block minors of `Mᴴ * J * M`
-are `(∏ j with o j ≤ o k, d j) * (1 - 2 * t.re * ∑ l with o l ≤ o k, d l * ‖v l‖ ^ 2)` on the
-closed initial segment `{l | o l ≤ o k}` and
-`(∏ j with o j < o k, d j) * (1 - 2 * t.re * ∑ l with o l < o k, d l * ‖v l‖ ^ 2)` on the strict
-initial segment `{l | o l < o k}` (`TauCeti.det_one_add_smul_vecMulVec`). When the closed prefix
-factors are all positive (which automatically implies positivity of the strict prefix factors),
-Hermitian block `LDU` factorization (`Matrix.IsHermitian.exists_blockLDU`,
-`Matrix.det_toSquareBlockProp_blockLDU`) yields `M = h * b` with `h ∈ Matrix.unitaryGroupOf J`, `b`
-invertible and block upper triangular for `o`, and diagonal entries
-`b k k = exp ((log (p_le k) - log (p_lt k)) / 2)`
-(`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular`).
+For an injective ranking $`o : n \to \alpha` into a linear order, the leading block minors of
+$`M^{\mathsf{H}} J M` are
+$`\left(\prod_{o(j) \le o(k)} d(j)\right) \left(1 - 2 \operatorname{re}(t) \sum_{o(l) \le o(k)} d(l) \, \|v(l)\|^2\right)`
+on the closed initial segment $`\{l \mid o(l) \le o(k)\}` and
+$`\left(\prod_{o(j) < o(k)} d(j)\right) \left(1 - 2 \operatorname{re}(t) \sum_{o(l) < o(k)} d(l) \, \|v(l)\|^2\right)`
+on the strict initial segment $`\{l \mid o(l) < o(k)\}`
+({name}`TauCeti.det_one_add_smul_vecMulVec`). When the closed prefix factors are all positive (which
+automatically implies positivity of the strict prefix factors), Hermitian block $`LDU` factorization
+({name}`Matrix.IsHermitian.exists_blockLDU`, {name}`Matrix.det_toSquareBlockProp_blockLDU`) yields
+$`M = h \cdot b` with $`h \in` {name}`Matrix.unitaryGroupOf` $`J`, $`b` invertible and block upper
+triangular for $`o`, and diagonal entries
+$`b(k, k) = \exp((\log(p_{\mathrm{le}}(k)) - \log(p_{\mathrm{lt}}(k))) / 2)`
+({forward}`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular`).
 
-When `d = s : n → ℤˣ`, `o` places the `+1` signs before the `-1` signs, `u : n → ℤ` has gap `1`
-across signs with `|u i| ≤ B` (`2⁻¹ ≤ B`), and `y - η = 1 - t.re * ∑ i, ‖v i‖ ^ 2` with `1 ≤ y`
-and `0 ≤ η ≤ 2⁻¹`, the diagonal character satisfies the upper bound
-`‖∏ k, b k k ^ u k‖ ≤ Real.exp (2 * B * η) / √y`
-(`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`).
+When $`d = s : n \to \mathbb{Z}^x`, $`o` places the $`+1` signs before the $`-1` signs,
+$`u : n \to \mathbb{Z}` has gap $`1` across signs with $`|u i| \le B` ($`2^{-1} \le B`), and
+$`y - \eta = 1 - \operatorname{re}(t) \sum_i \|v(i)\|^2` with $`1 \le y` and
+$`0 \le \eta \le 2^{-1}`, the diagonal character satisfies the upper bound
+$`\left\|\prod_k b(k, k)^{u(k)}\right\| \le \exp(2 B \eta) / \sqrt{y}`
+({forward}`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`).
 
 This matrix estimate is an ingredient in showing that peaks of automorphic matrix coefficients of
 holomorphic discrete series representations of indefinite unitary groups lie away from the cusps:
 the holomorphic weight turns the diagonal character bound into a half-plane bound along a cusp
-parameter `z : ℍ`, while congruence invariance supplies periodicity for the cusp Schwarz lemma.
+parameter $`z : \mathbb{H}`, while congruence invariance supplies periodicity for the cusp Schwarz
+lemma.
 
 ## Main results
 
-* `TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular`: block-LDU
-  factorization `J.unitaryTransvection (starRingEnd ℂ) v (-t) = h * b` into
-  `Matrix.unitaryGroupOf J` times an invertible block-triangular matrix with explicit positive
-  diagonal entries.
-* `TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`:
-  diagonal character upper bound `‖∏ k, b k k ^ u k‖ ≤ Real.exp (2 * B * η) / √y` for a
-  positive-first ordering and gap-`1` weight.
+* {forward}`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular`: block-LDU
+  factorization
+  $`\operatorname{unitaryTransvection}(J, \operatorname{starRingEnd}(\mathbb{C}), v, -t) = h b` into
+  {name}`Matrix.unitaryGroupOf` $`J` times an invertible block-triangular matrix with explicit
+  positive diagonal entries.
+* {forward}`TauCeti.exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le`:
+  diagonal character upper bound
+  $`\left\|\prod_k b(k, k)^{u(k)}\right\| \le \exp(2 B \eta) / \sqrt{y}` for a positive-first
+  ordering and gap-$`1` weight.
 
 ## References
 
 * P. E. Gill, G. H. Golub, W. Murray, and M. A. Saunders, *Methods for modifying matrix
-  factorizations*, Math. Comp. 28 (1974), 505–535 (rank-one modified `LDLᴴ` / completing-squares
-  factorization).
-* C. Poor and D. S. Yuen, *Linear dependence among Siegel modular forms*, Math. Ann. 318 (2000),
+  factorizations*, Math. Comp. 28 (1974), 505–535 (rank-one modified $`LDL^{\mathsf{H}}` /
+  completing-squares factorization).
+* C. Poor and D. S. Yuen, _Linear dependence among Siegel modular forms_, Math. Ann. 318 (2000),
   205–234, Theorem 1.3 (Siegel's argument for peaks lying away from cusps).
 * M. Eichler, *Über die Anzahl der linear unabhängigen Siegelschen Modulformen von gegebenem
   Gewicht*, Math. Ann. 213 (1975), 281–291.
 
 ## Provenance
 
-Adapted from `New.Rows.exists_unitary_mul_triangular_of_pos` and
-`New.Rows.exists_unitary_mul_triangular` in
-`grh/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean`
+Adapted from the source's positive-case unitary-times-triangular factorization lemma and the
+source's general unitary-times-triangular factorization lemma in the source file
+PeaksAwayFromCusp.lean
 (https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), expressed over TauCeti's
-`Matrix.unitaryGroupOf`, `Matrix.unitaryTransvection`, and `Matrix.IsHermitian.exists_blockLDU`.
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+PBC), expressed over TauCeti's {name}`Matrix.unitaryGroupOf`, {name}`Matrix.unitaryTransvection`,
+and {name}`Matrix.IsHermitian.exists_blockLDU`.
 -/
 
 public section
@@ -92,8 +104,8 @@ namespace TauCeti
 
 open Finset Matrix OrderDual Real
 
-/-- Positivity of every closed prefix factor `1 - τ * ∑_{o l ≤ o k} x l` implies positivity of
-every strict prefix factor `1 - τ * ∑_{o l < o k} x l`. -/
+/-- Positivity of every closed prefix factor $`1 - \tau \sum_{o(l) \le o(k)} x(l)` implies
+positivity of every strict prefix factor $`1 - \tau \sum_{o(l) < o(k)} x(l)`. -/
 private theorem one_sub_mul_sum_filter_lt_pos {n α : Type*} [Fintype n] [LinearOrder α]
     {o : n → α} {x : n → ℝ} {τ : ℝ}
     (hp_le : ∀ k : n, 0 < 1 - τ * ∑ l ∈ Finset.univ.filter (fun l ↦ o l ≤ o k), x l) (k : n) :
@@ -107,8 +119,10 @@ section BlockLDU
 
 variable {n α : Type*} [Fintype n] [DecidableEq n]
 
-/-- Principal minor formula for the Gram matrix `Mᴴ * J * M` of an isotropic unitary transvection
-`M = J.unitaryTransvection (starRingEnd ℂ) v (-t)` with `J = diagonal (fun i ↦ (d i : ℂ))`. -/
+/-- Principal minor formula for the Gram matrix $`M^{\mathsf{H}} J M` of an isotropic unitary
+transvection
+$`M = \operatorname{unitaryTransvection}(J, \operatorname{starRingEnd}(\mathbb{C}), v, -t)` with
+$`J = \operatorname{diagonal}(i \mapsto (d(i) : \mathbb{C}))`. -/
 private theorem det_toSquareBlockProp_gram_unitaryTransvection {d : n → ℝ} {v : n → ℂ} {t : ℂ}
     (hv : star v ⬝ᵥ diagonal (fun i ↦ (d i : ℂ)) *ᵥ v = 0) (P : n → Prop) [DecidablePred P] :
     ((((diagonal fun i ↦ (d i : ℂ)).unitaryTransvection (starRingEnd ℂ) v (-t))ᴴ *
@@ -143,8 +157,9 @@ private theorem det_toSquareBlockProp_gram_unitaryTransvection {d : n → ℝ} {
   push_cast
   ring
 
-/-- Hermitian block `LDU` factorization `G = Uᴴ * D * U` of the transvection Gram matrix `G`, with
-explicit diagonal entries `D k k = d k * (p_le k / p_lt k)`. -/
+/-- Hermitian block $`LDU` factorization $`G = U^{\mathsf{H}} D U` of the transvection Gram matrix
+$`G`, with explicit diagonal entries
+$`D(k, k) = d(k) \cdot (p_{\mathrm{le}}(k) / p_{\mathrm{lt}}(k))`. -/
 private theorem exists_hermitian_blockLDU_gram [LinearOrder α] {d : n → ℝ} {o : n → α} {v : n → ℂ}
     {t : ℂ} (hd : ∀ i : n, d i ≠ 0) (ho : Function.Injective o)
     (hv : star v ⬝ᵥ diagonal (fun i ↦ (d i : ℂ)) *ᵥ v = 0)
@@ -196,14 +211,17 @@ private theorem exists_hermitian_blockLDU_gram [LinearOrder α] {d : n → ℝ} 
   rw [Complex.ofReal_div, ← mul_div_assoc]
   exact eq_div_of_mul_eq (Complex.ofReal_ne_zero.mpr (hp_lt k).ne') hDkk
 
-/-- **Completing-squares factorization for an isotropic unitary transvection.** Let
-`J = diagonal (fun i ↦ (d i : ℂ))` for nonzero `d : n → ℝ`, let `o : n → α` be an injective
-ranking into a linear order, and let `v : n → ℂ` be isotropic for `J`. If every closed prefix
-factor `p_le k = 1 - 2 * t.re * ∑ l with o l ≤ o k, d l * ‖v l‖ ^ 2` is positive (which
-automatically implies positivity of the strict prefix factors `p_lt k`), then
-`J.unitaryTransvection (starRingEnd ℂ) v (-t) = h * b` with `h ∈ Matrix.unitaryGroupOf J`,
-`b` invertible and block upper triangular for `o`, and diagonal entries
-`b k k = exp ((log (p_le k) - log (p_lt k)) / 2)`. -/
+/-- *Completing-squares factorization for an isotropic unitary transvection.* Let
+$`J = \operatorname{diagonal}(i \mapsto (d(i) : \mathbb{C}))` for nonzero $`d : n \to \mathbb{R}`,
+let $`o : n \to \alpha` be an injective ranking into a linear order, and let $`v : n \to \mathbb{C}`
+be isotropic for $`J`. If every closed prefix factor
+$`p_{\mathrm{le}}(k) = 1 - 2 \operatorname{re}(t) \sum_{o(l) \le o(k)} d(l) \, \|v(l)\|^2` is
+positive (which automatically implies positivity of the strict prefix factors
+$`p_{\mathrm{lt}}(k)`), then
+$`\operatorname{unitaryTransvection}(J, \operatorname{starRingEnd}(\mathbb{C}), v, -t) = h b` with
+$`h \in` {name}`Matrix.unitaryGroupOf` $`J`, $`b` invertible and block upper triangular for
+{lean}`o`, and diagonal entries
+$`b(k, k) = \exp((\log(p_{\mathrm{le}}(k)) - \log(p_{\mathrm{lt}}(k))) / 2)`. -/
 theorem exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular [LinearOrder α]
     {d : n → ℝ} {o : n → α} {v : n → ℂ} {t : ℂ} (hd : ∀ i : n, d i ≠ 0)
     (ho : Function.Injective o) (hv : star v ⬝ᵥ diagonal (fun i ↦ (d i : ℂ)) *ᵥ v = 0)
@@ -264,8 +282,8 @@ section CharacterDecay
 
 variable {n α : Type*} [Fintype n] [LinearOrder α]
 
-/-- The `τ ≤ 0` branch of `log_character_bound_of_sign_weight`, using
-`TauCeti.sum_mul_le_of_bipartition_gap`. -/
+/-- The $`\tau \le 0` branch of {forward}`TauCeti.log_character_bound_of_sign_weight`, using
+{name}`TauCeti.sum_mul_le_of_bipartition_gap`. -/
 private theorem log_character_bound_of_nonpos {s : n → ℤˣ} {u : n → ℤ} {B η y : ℝ} {L : n → ℝ}
     (hu : ∀ i j, s i = 1 → s j = -1 → u i + 1 ≤ u j) (hB₂ : 2⁻¹ ≤ B)
     (hsum_all : ∑ k : n, L k = 0) (hsign : ∀ k : n, 0 ≤ (s k : ℝ) * L k)
@@ -282,8 +300,8 @@ private theorem log_character_bound_of_nonpos {s : n → ℤˣ} {u : n → ℤ} 
   have hprod : 0 ≤ (B - 2⁻¹) * η := mul_nonneg (sub_nonneg.mpr hB₂) hη
   linarith
 
-/-- The `0 ≤ τ` branch of `log_character_bound_of_sign_weight`, using
-`Finset.abs_sum_le_sum_abs`. -/
+/-- The $`0 \le \tau` branch of {forward}`TauCeti.log_character_bound_of_sign_weight`, using
+{name}`Finset.abs_sum_le_sum_abs`. -/
 private theorem log_character_bound_of_nonneg {s : n → ℤˣ} {u : n → ℤ} {B η y : ℝ} {L : n → ℝ}
     (hB : ∀ i : n, |(u i : ℝ)| ≤ B) (hB₂ : 2⁻¹ ≤ B) (hsum_all : ∑ k : n, L k = 0)
     (hsign : ∀ k : n, (s k : ℝ) * L k ≤ 0)
@@ -312,7 +330,7 @@ private theorem log_character_bound_of_nonneg {s : n → ℤˣ} {u : n → ℤ} 
   rw [hsum_pos] at hbound
   linarith
 
-/-- Logarithmic character bound for a positive-first ordering and gap-`1` weight. -/
+/-- Logarithmic character bound for a positive-first ordering and gap-$`1` weight. -/
 private theorem log_character_bound_of_sign_weight {s : n → ℤˣ} {o : n → α} {u : n → ℤ}
     {B η y τ : ℝ} {x : n → ℝ} (ho_inj : Function.Injective o)
     (ho_pos : ∀ i j, s i = 1 → s j = -1 → o i < o j)
@@ -369,13 +387,14 @@ private theorem log_character_bound_of_sign_weight {s : n → ℤˣ} {o : n → 
       linarith
     exact log_character_bound_of_nonneg hB hB₂ hsum_all hsign hsum_pos hlog_ge hy
 
-/-- **Completing-squares factorization with diagonal character decay.** Let `o : n → α` be an
-injective ranking into a linear order putting signs `+1` before `-1`, let `u : n → ℤ` have gap `1`
-across signs and `|u i| ≤ B` with `2⁻¹ ≤ B`, and let `v` be isotropic for
-`J = diagonal (fun i ↦ (s i : ℂ))`. If `y - η = 1 - t.re * ∑ i, ‖v i‖ ^ 2` with `1 ≤ y` and
-`0 ≤ η ≤ 2⁻¹`, then `J.unitaryTransvection (starRingEnd ℂ) v (-t) = h * b` with
-`h ∈ Matrix.unitaryGroupOf J`, `b` invertible and block upper triangular for `o`, and
-`‖∏ k, b k k ^ u k‖ ≤ Real.exp (2 * B * η) / √y`. -/
+/-- *Completing-squares factorization with diagonal character decay.* Let $`o : n \to \alpha` be an
+injective ranking into a linear order putting signs $`+1` before $`-1`, let $`u : n \to \mathbb{Z}`
+have gap $`1` across signs and $`|u i| \le B` with $`2^{-1} \le B`, and let {lean}`v` be isotropic
+for $`J = \operatorname{diagonal}(i \mapsto (s(i) : \mathbb{C}))`. If
+{lean}`y - η = 1 - t.re * ∑ i, ‖v i‖ ^ 2` with $`1 \le y` and $`0 \le \eta \le 2^{-1}`, then
+$`\operatorname{unitaryTransvection}(J, \operatorname{starRingEnd}(\mathbb{C}), v, -t) = h b` with
+$`h \in` {name}`Matrix.unitaryGroupOf` $`J`, $`b` invertible and block upper triangular for
+{lean}`o`, and $`\left\|\prod_k b(k, k)^{u(k)}\right\| \le \exp(2 B \eta) / \sqrt{y}`. -/
 theorem exists_unitaryTransvection_eq_unitaryGroupOf_mul_blockTriangular_norm_prod_zpow_le
     [DecidableEq n] {s : n → ℤˣ} {o : n → α} {u : n → ℤ} {B η y : ℝ} {v : n → ℂ} {t : ℂ}
     (ho_inj : Function.Injective o) (ho_pos : ∀ i j, s i = 1 → s j = -1 → o i < o j)

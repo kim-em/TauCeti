@@ -8,29 +8,35 @@ module
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import TauCeti.LinearAlgebra.Matrix.PrimaryFunction.Basic
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix function of a scalar function
 
-For a scalar function `f` on a nontrivially normed field `𝕜` and a square matrix `A`, the matrix
-function `TauCeti.matrixFunction f A` is the primary matrix function `TauCeti.primaryFunction` of
-the jet `μ ↦ j ↦ f⁽ʲ⁾(μ)` of iterated derivatives of `f`. When `𝕜` is algebraically closed of
-characteristic zero, such as `ℂ`, it depends on `f` only through the derivatives `f⁽ʲ⁾(μ)` at the
-eigenvalues `μ` of `A` of orders below the index of `μ` (`TauCeti.primaryFunction_eq_iff`), so it
-is Higham's matrix function whenever `f` is differentiable often enough at the spectrum, for
-instance when `f` is holomorphic on a neighbourhood of the spectrum of a complex matrix.
+For a scalar function $`f` on a nontrivially normed field $`\mathbb{k}` and a square matrix $`A`,
+the matrix function {forward}`TauCeti.matrixFunction` of $`f` and $`A` is the primary matrix
+function {name}`TauCeti.primaryFunction` of the jet $`\mu \mapsto j \mapsto f^{(j)}(\mu)` of
+iterated derivatives of $`f`. When $`\mathbb{k}` is algebraically closed of characteristic zero,
+such as $`\mathbb{C}`, it depends on $`f` only through the derivatives $`f^{(j)}(\mu)` at the
+eigenvalues $`\mu` of $`A` of orders below the index of $`\mu`
+({name}`TauCeti.primaryFunction_eq_iff`), so it is Higham's matrix function whenever $`f` is
+differentiable often enough at the spectrum, for instance when $`f` is holomorphic on a
+neighbourhood of the spectrum of a complex matrix.
 
-Over a field that is not algebraically closed, such as `ℝ`, the spectrum `spectrum 𝕜 A` can miss
-eigenvalues of `A` (a real rotation matrix has empty real spectrum), so `matrixFunction f A` is
-the value at `A` of an arbitrarily chosen interpolant and need not be Higham's `f(A)`.
+Over a field that is not algebraically closed, such as $`\mathbb{R}`, the spectrum
+$`\operatorname{spectrum}(\mathbb{k}, A)` can miss eigenvalues of $`A` (a real rotation matrix has
+empty real spectrum), so {forward}`TauCeti.matrixFunction` of $`f` and $`A` is the value at $`A` of
+an arbitrarily chosen interpolant and need not be Higham's $`f(A)`.
 
 For a polynomial function the matrix function is the value of the polynomial at the matrix
-(`TauCeti.matrixFunction_polynomial`); in particular `f(A) = A` for the identity and `f(A) = c`
-for a constant function `c`.
+({forward}`TauCeti.matrixFunction_polynomial`); in particular $`f(A) = A` for the identity and
+$`f(A) = c` for a constant function $`c`.
 
 ## References
 
-* N. J. Higham, *Functions of Matrices: Theory and Computation*, SIAM, 2008, Def. 1.4, p. 5.
+* N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM, 2008, Def. 1.4, p. 5.
 -/
 
 public section
@@ -41,14 +47,14 @@ namespace TauCeti
 
 variable {𝕜 n : Type*} [NontriviallyNormedField 𝕜] [Fintype n] [DecidableEq n]
 
-/-- The *matrix function* `f(A)` of a scalar function `f`: the primary matrix function of the jet
-of iterated derivatives of `f`, so that `f⁽ʲ⁾(μ)` is used at each eigenvalue `μ` of `A` for every
-`j` below the index of `μ`. It is Higham's matrix function when `𝕜` is algebraically closed of
-characteristic zero, such as `ℂ`, and `f` has derivatives of every order below the index at each
-eigenvalue (for instance `f` holomorphic near the spectrum); otherwise Higham's `f(A)` is
-undefined and `iteratedDeriv` supplies junk values. Over other fields the spectrum in `𝕜` can miss
-eigenvalues of `A`, and then the value depends on the choice of interpolant and need not be
-Higham's. -/
+/-- The _matrix function_ $`f(A)` of a scalar function {lean}`f`: the primary matrix function of the
+jet of iterated derivatives of {lean}`f`, so that $`f^{(j)}(\mu)` is used at each eigenvalue $`\mu`
+of {lean}`A` for every $`j` below the index of $`\mu`. It is Higham's matrix function when {lean}`𝕜`
+is algebraically closed of characteristic zero, such as $`\mathbb{C}`, and {lean}`f` has derivatives
+of every order below the index at each eigenvalue (for instance {lean}`f` holomorphic near the
+spectrum); otherwise Higham's $`f(A)` is undefined and {name}`iteratedDeriv` supplies junk values.
+Over other fields the spectrum in {lean}`𝕜` can miss eigenvalues of {lean}`A`, and then the value
+depends on the choice of interpolant and need not be Higham's. -/
 noncomputable def matrixFunction (f : 𝕜 → 𝕜) (A : Matrix n n 𝕜) : Matrix n n 𝕜 :=
   primaryFunction A fun μ j ↦ iteratedDeriv j f μ
 
@@ -70,7 +76,7 @@ theorem matrixFunction_polynomial (p : 𝕜[X]) (A : Matrix n n 𝕜) :
 theorem matrixFunction_id (A : Matrix n n 𝕜) : matrixFunction id A = A := by
   simpa [Function.id_def] using matrixFunction_polynomial X A
 
-/-- The matrix function of a constant function `c` is the scalar matrix `c`. -/
+/-- The matrix function of a constant function {lean}`c` is the scalar matrix {lean}`c`. -/
 @[simp]
 theorem matrixFunction_const (c : 𝕜) (A : Matrix n n 𝕜) :
     matrixFunction (fun _ ↦ c) A = algebraMap 𝕜 (Matrix n n 𝕜) c := by

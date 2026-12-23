@@ -10,50 +10,62 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.W
 public import TauCeti.MeasureTheory.Measure.Haar.DistribChar.Units
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Bessel
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measures of the floors below the top floor
 
-Let `A` be a place (`TauCeti.HermitianPlace`) and `G` the unitary group of the split form
-`splitGram ϱ T` on `A^{BesselIndex ϱ κ}`, for a hermitian `T`. For `a < ϱ` and a unit `c` let
-`w_a(c)` be the Weyl element of floor `a` (`TauCeti.floorWeylElement`), with `e_a ↦ c e*_a` and
-`e*_a ↦ (star c)⁻¹ e_a`. The measure `θ_a` of floor `a` (`TauCeti.HermitianPlace.lowerFloorMeasure`)
-is the image of the product of `|c|^d dc`, `d = #κ + 1 + 2 (ϱ - (a + 1))`, and the Heisenberg
-measure `η_a` (`TauCeti.HermitianPlace.floorHeisenbergMeasure`) under `(c, n) ↦ w_a(c)⁻¹ n`. Here
-`|c|` is the modulus `MeasureTheory.distribHaarChar A c`, and the exponent `d` is the number of
-basis vectors of floor at least `a + 1` (`TauCeti.card_subtype_le_splitFloor` with middle block
-`κ ⊕ Unit`).
+Let $`A` be a place ({name}`TauCeti.HermitianPlace`) and $`G` the unitary group of the split form
+$`\operatorname{splitGram}(\varrho, T)` on $`A^{\operatorname{BesselIndex}(\varrho, \kappa)}`, for a
+hermitian $`T`. For $`a < \varrho` and a unit $`c` let $`w_a(c)` be the Weyl element of floor $`a`
+({name}`TauCeti.floorWeylElement`), with $`e_a \mapsto c\, e^*_a` and
+$`e^*_a \mapsto (\operatorname{star}(c))^{-1} e_a`. The measure $`\theta_a` of floor $`a`
+({forward}`TauCeti.HermitianPlace.lowerFloorMeasure`) is the image of the product of $`|c|^d dc`,
+$`d = \#\kappa + 1 + 2 (\varrho - (a + 1))`, and the Heisenberg measure $`\eta_a`
+({name}`TauCeti.HermitianPlace.floorHeisenbergMeasure`) under $`(c, n) \mapsto w_a(c)^{-1} n`. Here
+$`|c|` is the modulus {name}`MeasureTheory.distribHaarChar` of $`A` evaluated at $`c`, and the
+exponent $`d` is the number of basis vectors of floor at least $`a + 1`
+({name}`TauCeti.card_subtype_le_splitFloor` with middle block {forward_lean}`κ ⊕ Unit`).
 
-Both `|c|` and `w_a(c)` are defined for units `c` only, and almost every element of a place is a
-unit. So `|c|^d dc` is taken as a measure on `Aˣ` (`MeasureTheory.Measure.unitsModulusMeasure`),
-and no value has to be chosen at the non-units.
+Both $`|c|` and $`w_a(c)` are defined for units $`c` only, and almost every element of a place is a
+unit. So $`|c|^d dc` is taken as a measure on $`A^x`
+({name}`MeasureTheory.Measure.unitsModulusMeasure`), and no value has to be chosen at the non-units.
 
-The middle block is indexed by `κ ⊕ Unit`, as for the Weyl elements `TauCeti.floorWeylElement` and
-the fixers `TauCeti.floorFixingSubgroup`.
+The middle block is indexed by {forward_lean}`κ ⊕ Unit`, as for the Weyl elements
+{name}`TauCeti.floorWeylElement` and the fixers {name}`TauCeti.floorFixingSubgroup`.
 
 ## Main definitions
 
-* `TauCeti.HermitianPlace.lowerFloorMeasure`: the measure `θ_a` of a floor `a < ϱ`.
+* {forward}`TauCeti.HermitianPlace.lowerFloorMeasure`: the measure $`\theta_a` of a floor
+  $`a < \varrho`.
 
 ## Main results
 
-* `TauCeti.measurableSet_floorFixingSubgroup`: the fixer `G_l` of the basis vectors of floor below
-  `l` is measurable.
-* `TauCeti.HermitianPlace.sFinite_lowerFloorMeasure`: `θ_a` is s-finite.
-* `TauCeti.HermitianPlace.lowerFloorMeasure_eq_mconv`: `θ_a` is the convolution of the image of
-  `|c|^d dc` under `c ↦ w_a(c)⁻¹` and `η_a`.
-* `TauCeti.HermitianPlace.ae_lowerFloorMeasure_mem_floorFixingSubgroup`: `θ_a` is carried by the
-  fixer `TauCeti.floorFixingSubgroup ϱ T a` of the basis vectors of floor below `a`.
+* {forward}`TauCeti.measurableSet_floorFixingSubgroup`: the fixer $`G_l` of the basis vectors of
+  floor below $`l` is measurable.
+* {forward}`TauCeti.HermitianPlace.sFinite_lowerFloorMeasure`: $`\theta_a` is s-finite.
+* {forward}`TauCeti.HermitianPlace.lowerFloorMeasure_eq_mconv`: $`\theta_a` is the convolution of
+  the image of $`|c|^d dc` under $`c \mapsto w_a(c)^{-1}` and $`\eta_a`.
+* {forward}`TauCeti.HermitianPlace.ae_lowerFloorMeasure_mem_floorFixingSubgroup`: $`\theta_a` is
+  carried by the fixer {forward_lean (ns := TauCeti)}`floorFixingSubgroup ϱ T a` of the basis
+  vectors of floor below $`a`.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean`, declaration `New.Floors.Place.weylLaw`, and
-`grh/src/New/Spanning/Frames/Levels.lean`, the case `l < ϱ` of
-`New.Floors.PlaceData.floorMeasure` and of `New.Floors.PlaceData.ae_floorMeasure_mem`. There the
-Weyl element is extended by `1` to the non-units and `|c|^d dc` is a measure on `A`; here it is a
-measure on `Aˣ`.
+[grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean][FloorMeasures], declaration
+[New.Floors.Place.weylLaw][FloorMeasures-536], and
+[grh/src/New/Spanning/Frames/Levels.lean][Levels], the case $`l < \varrho` of the source's floor
+measure and of the source's lemma that the floor measure is carried by the floor fixer. There the
+Weyl element is extended by $`1` to the non-units and $`|c|^d dc` is a measure on $`A`; here it
+is a measure on $`A^x`.
+
+[FloorMeasures]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean
+[FloorMeasures-536]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Bruhat/FloorMeasures.lean#L536
+[Levels]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/Levels.lean
 -/
 
 public section
@@ -63,7 +75,7 @@ open scoped MeasureTheory
 
 namespace TauCeti
 
-/-- The fixer `G_l` of the basis vectors of floor below `l` is a measurable set. -/
+/-- The fixer $`G_l` of the basis vectors of floor below {lean}`l` is a measurable set. -/
 theorem measurableSet_floorFixingSubgroup {A : Type*} [CommRing A] [StarRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [MeasurableSpace A] [PolishSpace A] [BorelSpace A]
     {ϱ : ℕ} {κ : Type*} [Fintype κ] [DecidableEq κ] (T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) A) (l : ℕ) :
@@ -76,22 +88,23 @@ variable {A : Type*} [CommRing A] [StarRing A] [TopologicalSpace A] [IsTopologic
   [LocallyCompactSpace A] [MeasureSpace A] (P : HermitianPlace A) {ϱ : ℕ} {κ : Type*} [Fintype κ]
   [DecidableEq κ] {T : Matrix (κ ⊕ Unit) (κ ⊕ Unit) A}
 
-/-- The measure `θ_a` of a floor `a < ϱ`: the image of the product of the measure `|c|^d dc` on
-the units, `d = #κ + 1 + 2 (ϱ - (a + 1))`, and the Heisenberg measure `η_a` under
-`(c, n) ↦ w_a(c)⁻¹ n`, with the Weyl element `w_a(c)` of floor `a`. The exponent `d` is the number
-of basis vectors of floor at least `a + 1`: it is `#μ + 2 (ϱ - (a + 1))` for the middle block
-`μ = κ ⊕ Unit` (`TauCeti.card_subtype_le_splitFloor`). -/
+/-- The measure $`\theta_a` of a floor $`a < \varrho`: the image of the product of the measure
+$`|c|^d dc` on the units, $`d = \#\kappa + 1 + 2 (\varrho - (a + 1))`, and the Heisenberg measure
+$`\eta_a` under $`(c, n) \mapsto w_a(c)^{-1} n`, with the Weyl element $`w_a(c)` of floor {lean}`a`.
+The exponent $`d` is the number of basis vectors of floor at least $`a + 1`: it is
+$`\#\mu + 2 (\varrho - (a + 1))` for the middle block $`\mu` = {lean}`κ ⊕ Unit`
+({name}`TauCeti.card_subtype_le_splitFloor`). -/
 noncomputable def lowerFloorMeasure (hT : T.IsHermitian) (a : Fin ϱ) :
     Measure (unitaryGroupOf (splitGram ϱ T)) :=
   (((volume : Measure A).unitsModulusMeasure (Fintype.card κ + 1 + 2 * (ϱ - (a + 1)))).prod
     (P.floorHeisenbergMeasure hT a)).map fun p ↦ (floorWeylElement T a p.1)⁻¹ * p.2
 
-/-- `θ_a` is the image of `|c|^d dc × η_a` under `(c, n) ↦ w_a(c)⁻¹ n`. -/
+/-- $`\theta_a` is the image of $`|c|^d dc \times \eta_a` under $`(c, n) \mapsto w_a(c)^{-1} n`. -/
 theorem lowerFloorMeasure_def (hT : T.IsHermitian) (a : Fin ϱ) : P.lowerFloorMeasure hT a =
     (((volume : Measure A).unitsModulusMeasure (Fintype.card κ + 1 + 2 * (ϱ - (a + 1)))).prod
       (P.floorHeisenbergMeasure hT a)).map fun p ↦ (floorWeylElement T a p.1)⁻¹ * p.2 := (rfl)
 
-/-- The measure `θ_a` of a floor `a < ϱ` is s-finite. -/
+/-- The measure $`\theta_a` of a floor $`a < \varrho` is s-finite. -/
 instance sFinite_lowerFloorMeasure [SigmaFinite (volume : Measure A)] (hT : T.IsHermitian)
     (a : Fin ϱ) : SFinite (P.lowerFloorMeasure hT a) := by
   unfold lowerFloorMeasure
@@ -99,8 +112,8 @@ instance sFinite_lowerFloorMeasure [SigmaFinite (volume : Measure A)] (hT : T.Is
 
 variable [ContinuousStar A] [PolishSpace A] [BorelSpace A] (hT : T.IsHermitian) (a : Fin ϱ)
 
-/-- `θ_a` is the convolution of the image of `|c|^d dc` under `c ↦ w_a(c)⁻¹` and the Heisenberg
-measure `η_a`. -/
+/-- $`\theta_a` is the convolution of the image of $`|c|^d dc` under $`c \mapsto w_a(c)^{-1}` and
+the Heisenberg measure $`\eta_a`. -/
 theorem lowerFloorMeasure_eq_mconv : P.lowerFloorMeasure hT a =
     ((volume : Measure A).unitsModulusMeasure (Fintype.card κ + 1 + 2 * (ϱ - (a + 1)))).map
       (fun c ↦ (floorWeylElement T a c)⁻¹) ∗ₘ P.floorHeisenbergMeasure hT a := by
@@ -114,7 +127,8 @@ theorem lowerFloorMeasure_eq_mconv : P.lowerFloorMeasure hT a =
   rw [Measure.mconv, h, Measure.map_map measurable_mul (hw.prodMap measurable_id)]
   rfl
 
-/-- The measure `θ_a` is carried by the fixer of the basis vectors of floor below `a`. -/
+/-- The measure $`\theta_a` is carried by the fixer of the basis vectors of floor below {lean}`a`.
+-/
 theorem ae_lowerFloorMeasure_mem_floorFixingSubgroup :
     ∀ᵐ g ∂P.lowerFloorMeasure hT a, g ∈ floorFixingSubgroup ϱ T a := by
   have hs := measurableSet_floorFixingSubgroup (ϱ := ϱ) T a

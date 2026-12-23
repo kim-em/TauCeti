@@ -11,23 +11,31 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.MatrixDomain
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.BlockBounds
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Poincaré series on products of the domains of `U(p, q)`
+# Poincaré series on products of the domains of $`U(p, q)`
 
-For `g • 0` the defect determinant is the inverse squared modulus of the lower-right block
-determinant of `g`. Counting separated points in dyadic matrix boxes gives a bound uniform
-in the base point for `s > 2 * f * (p + q)^2`, where `f` is the number of factors and `p, q`
-are the block sizes. A discrete subgroup has positive entry separation. The uniform bound
-can be used to estimate absolute integrability when unfolding over a fundamental domain.
+For $`g \cdot 0` the defect determinant is the inverse squared modulus of the lower-right block
+determinant of $`g`. Counting separated points in dyadic matrix boxes gives a bound uniform in the
+base point for $`s > 2 \cdot f \cdot (p + q)^2`, where $`f` is the number of factors and $`p, q` are
+the block sizes. A discrete subgroup has positive entry separation. The uniform bound can be used to
+estimate absolute integrability when unfolding over a fundamental domain.
 
 ## References
 
-* Levent Alpöge, *Formalization of the Riemann hypothesis for Dirichlet L-functions*,
-  `ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/`
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005/src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds>,
-  in particular `SumBoundStatement.lean` (`SumBoundStatement`) and
-  `SumBoundStatementPfC.lean` (`sumBd_sum`).
+* Levent Alpöge, _Formalization of the Riemann hypothesis for Dirichlet L-functions_,
+  ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005/src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds`,
+  in particular [SumBoundStatement.lean][SumBoundStatement]
+  ([SumBoundStatement][SumBoundStatement-25]) and
+  [SumBoundStatementPfC.lean][SumBoundStatementPfC] (the source's lemma sumBd\_sum).
+
+[SumBoundStatement]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/SumBoundStatement.lean
+[SumBoundStatement-25]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/SumBoundStatement.lean#L25
+[SumBoundStatementPfC]: https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab026552e089d7afcfeff08d2defb9c005/src/ReciprocityTheory/ReductiveGroups/ArithmeticGeometry/ArakelovVolumes/UpperBounds/SumBoundStatementPfC.lean
 -/
 
 public section
@@ -106,8 +114,8 @@ private theorem dyadic_decay {b : ℝ} (hb : 0 ≤ b) (j : ℕ) (s : ℝ) :
       rw [Real.mul_rpow (by norm_num) hb, pow_succ]
       field_simp
 
-/-- A tuple outside every dyadic box of radius `2 ^ j'` with `j' < j` has weight decaying like
-`4 ^ (-s * j)`. -/
+/-- A tuple outside every dyadic box of radius {forward_lean}`2 ^ j'` with $`j' < j` has weight
+decaying like $`4^{-s \cdot j}`. -/
 private theorem prod_originWeight_le_of_forall_lt {s : ℝ} (hs : 0 ≤ s) (x : F → U p q)
     {j : ℕ} (hout : ∀ j' < j, ∃ k i l, (2 : ℝ) ^ j' < ‖matrix (x k) i l‖) :
     ∏ k, originWeight s (x k) ≤
@@ -220,8 +228,8 @@ private theorem exists_uniform_summable_bound (p q F : Type*) [Fintype p] [Finty
   simp_rw [weight_eq_prod_originWeight s Z G hG]
   exact hC Γ hΓ G
 
-/-- The Poincaré series of a subgroup with positive entry separation converges at every point
-of the product domain when `s > 2 * f * (p + q)^2`, with `f` factors and block sizes `p, q`. -/
+/-- The Poincaré series of a subgroup with positive entry separation converges at every point of the
+product domain when $`s > 2 \cdot f \cdot (p + q)^2`, with $`f` factors and block sizes $`p, q`. -/
 theorem summable_poincareSeries {s c : ℝ}
     (hs : 2 * (Fintype.card F : ℝ) * (Fintype.card p + Fintype.card q : ℝ) ^ 2 < s)
     (hc : 0 < c)
@@ -231,8 +239,8 @@ theorem summable_poincareSeries {s c : ℝ}
   obtain ⟨_, h⟩ := exists_uniform_summable_bound p q F hs hc
   exact (h Γ hΓ Z).1
 
-/-- For fixed `s > 2 * f * (p + q)^2` and `c > 0`, one Poincaré-series bound works for every
-subgroup with entry separation at least `c` and every point of the product domain. -/
+/-- For fixed $`s > 2 \cdot f \cdot (p + q)^2` and $`c > 0`, one Poincaré-series bound works for
+every subgroup with entry separation at least {lean}`c` and every point of the product domain. -/
 theorem exists_uniform_poincareSeries_bound (p q F : Type*) [Fintype p] [Fintype q] [DecidableEq p]
     [DecidableEq q] [Fintype F] {s c : ℝ}
     (hs : 2 * (Fintype.card F : ℝ) * (Fintype.card p + Fintype.card q : ℝ) ^ 2 < s)
@@ -244,8 +252,8 @@ theorem exists_uniform_poincareSeries_bound (p q F : Type*) [Fintype p] [Fintype
   exact ⟨C, fun Γ hΓ Z ↦ (hC Γ hΓ Z).2⟩
 
 /-- The Poincaré series of a discrete subgroup converges on the product domain when
-`s > 2 * f * (p + q)^2`, with a bound uniform over the points of the domain.
-Here `f` counts the factors and `p, q` are the block sizes. -/
+$`s > 2 \cdot f \cdot (p + q)^2`, with a bound uniform over the points of the domain.
+Here $`f` counts the factors and $`p, q` are the block sizes. -/
 theorem exists_poincareSeries_bound_of_discreteTopology {s : ℝ}
     (hs : 2 * (Fintype.card F : ℝ) * (Fintype.card p + Fintype.card q : ℝ) ^ 2 < s)
     (Γ : Subgroup (F → indefiniteUnitaryGroup p q ℂ)) [DiscreteTopology Γ] :

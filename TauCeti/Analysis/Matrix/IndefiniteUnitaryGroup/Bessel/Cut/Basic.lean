@@ -8,46 +8,59 @@ module
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Length
 public import TauCeti.Analysis.SpecialFunctions.Ramp
 public import TauCeti.MeasureTheory.Group.DecayMajorant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Piecewise-linear cutoff in the coset length and `L²` tail bound
+# Piecewise-linear cutoff in the coset length and $`L^2` tail bound
 
-Let `H` be a subgroup of a unitary group `unitaryGroupOf J`. For a continuous function `F` on the
-group and a radius `R`, the cut `H.rightCosetCut R F` multiplies `F y` by
-`1 - ramp (R / 2) (R / 2) (ℓ y)`, where `ℓ = H.rightCosetLength` and `TauCeti.ramp` is the
-piecewise-linear ramp on `[0, 1]`. For `0 < R` this factor equals `max 0 (min 1 (2 - 2 * ℓ y / R))`.
+Let $`H` be a subgroup of a unitary group $`\operatorname{unitaryGroupOf}(J)`. For a continuous
+function $`F` on the group and a radius $`R`, the cut {forward}`Subgroup.rightCosetCut` of $`H` at
+$`R` applied to $`F` multiplies $`F(y)` by $`1 - \operatorname{ramp}(R / 2, R / 2, \mathcal{l}(y))`,
+where $`\mathcal{l}` is {name}`Subgroup.rightCosetLength` of $`H` and {name}`TauCeti.ramp` is the
+piecewise-linear ramp on $`[0, 1]`. For $`0 < R` this factor equals
+$`\max(0, \min(1, 2 - 2 \cdot \mathcal{l}(y) / R))`.
 
-For `0 < R`, the cut vanishes where `R ≤ ℓ y`; for `0 ≤ R`, it agrees with `F` where
-`ℓ y ≤ R / 2`. At the radius `R = s * b ^ 2` with `0 < s` and `2 ≤ b`, the length at scale `s` is
-therefore at least `b` wherever the cut differs from `F`. Combining this with a decay majorant
-(`TauCeti.IsDecayMajorant`) yields an explicit `L²` bound for the difference.
+For $`0 < R`, the cut vanishes where $`R \le \mathcal{l} y`; for $`0 \le R`, it agrees with $`F`
+where $`\mathcal{l} y \le R / 2`. At the radius $`R = s \cdot b^2` with $`0 < s` and $`2 \le b`, the
+length at scale $`s` is therefore at least $`b` wherever the cut differs from $`F`. Combining this
+with a decay majorant ({name}`TauCeti.IsDecayMajorant`) yields an explicit $`L^2` bound for the
+difference.
 
-The Bessel cut `W♭` of the source is the case of the Bessel subgroup, with `s = b ^ (6 n)`.
+The Bessel cut $`W^\flat` of the source is the case of the Bessel subgroup, with $`s = b^{6 n}`.
 
 ## Main definitions
 
-* `Subgroup.rightCosetCut H R F`: the continuous cut
-  `y ↦ (1 - ramp (R / 2) (R / 2) (H.rightCosetLength y)) • F y`.
+* {forward}`Subgroup.rightCosetCut` of $`H`, $`R`, $`F`: the continuous cut
+  $`y \mapsto (1 - \operatorname{ramp}(R / 2, R / 2, L(y))) \cdot F(y)`, with $`L` the
+  {name}`Subgroup.rightCosetLength` of $`H`.
 
 ## Main results
 
-* `Subgroup.eNorm_rightCosetCut_le`, `Subgroup.eNorm_rightCosetCut_sub_le`: pointwise `enorm`
-  bounds.
-* `Subgroup.rightCosetCut_eq_zero`, `Subgroup.rightCosetCut_eq_self`: where the cut vanishes, and
-  where it agrees with `F`.
-* `TauCeti.IsDecayMajorant.lintegral_sq_rightCosetCut_sub_le_div`,
-  `TauCeti.IsDecayMajorant.lintegral_sq_rightCosetCut_sub_le`: general and explicit `L²` tail
-  bounds.
+* {forward}`Subgroup.eNorm_rightCosetCut_le`, {forward}`Subgroup.eNorm_rightCosetCut_sub_le`:
+  pointwise {name}`eNorm` bounds.
+* {forward}`Subgroup.rightCosetCut_eq_zero`, {forward}`Subgroup.rightCosetCut_eq_self`: where the
+  cut vanishes, and where it agrees with $`F`.
+* {forward}`TauCeti.IsDecayMajorant.lintegral_sq_rightCosetCut_sub_le_div`,
+  {forward}`TauCeti.IsDecayMajorant.lintegral_sq_rightCosetCut_sub_le`: general and explicit $`L^2`
+  tail bounds.
 
 ## Provenance
 
-Adapted from `New.besselCut`, `New.enorm_besselCut_le`, `New.enorm_besselCut_sub_le`,
-`New.inCut_of_besselCut_ne_zero`, `New.lt_besselLength_of_besselCut_ne`, and
-`New.IsDecayMajorant.lintegral_sq_besselCut_sub_le` in
-`grh/src/New/Spanning/Bessel/CutTailBound.lean` of [lsernau/grh-lean][short-proof] (commit
-`72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's definition of the Bessel cut, the source's norm bound for the Bessel cut,
+[New.enorm\_besselCut\_sub\_le][CutTailBound-254], the source's lemma that a point where the
+Bessel cut is nonzero lies in the cut, [New.lt\_besselLength\_of\_besselCut\_ne][CutTailBound-267],
+and the source's $`L^2` tail bound for the Bessel cut of a decay majorant in
+[grh/src/New/Spanning/Bessel/CutTailBound.lean][CutTailBound] of [lsernau/grh-lean][short-proof]
+(commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+
+[CutTailBound]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean
+[CutTailBound-254]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean#L254
+[CutTailBound-267]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/CutTailBound.lean#L267
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,10 +74,11 @@ namespace Subgroup
 
 variable (H : Subgroup (unitaryGroupOf J))
 
-/-- The cut of a continuous function `F` on `unitaryGroupOf J` at radius `R` in the right coset
-length of `H`: `F y` multiplied by `1 - ramp (R / 2) (R / 2) (H.rightCosetLength y)`. For `0 < R`
-this factor is `1` for `H.rightCosetLength y ≤ R / 2`, `0` for `R ≤ H.rightCosetLength y`, and
-linear in between. -/
+/-- The cut of a continuous function {lean}`F` on {lean}`unitaryGroupOf J` at radius {lean}`R` in
+the right coset length of {lean}`H`: $`F(y)` multiplied by
+$`1 - \operatorname{ramp}(R / 2, R / 2, \ell(y))` with $`\ell` = {lean}`H.rightCosetLength`. For
+$`0 < R` this factor is $`1` for $`\ell(y) \le R / 2`, $`0` for $`R \le \ell(y)`, and linear in
+between. -/
 noncomputable def rightCosetCut [TopologicalSpace E] [SMul ℝ E] [ContinuousSMul ℝ E]
     (R : ℝ) (F : C(unitaryGroupOf J, E)) : C(unitaryGroupOf J, E) where
   toFun y := (1 - ramp (R / 2) (R / 2) (H.rightCosetLength y)) • F y
@@ -72,14 +86,14 @@ noncomputable def rightCosetCut [TopologicalSpace E] [SMul ℝ E] [ContinuousSMu
     (continuous_const.sub ((continuous_ramp _ _).comp H.continuous_rightCosetLength)).smul
       F.continuous
 
-/-- Pointwise evaluation of `Subgroup.rightCosetCut`. -/
+/-- Pointwise evaluation of {name}`Subgroup.rightCosetCut`. -/
 @[simp]
 theorem rightCosetCut_apply [TopologicalSpace E] [SMul ℝ E] [ContinuousSMul ℝ E]
     (R : ℝ) (F : C(unitaryGroupOf J, E)) (y : unitaryGroupOf J) :
     H.rightCosetCut R F y = (1 - ramp (R / 2) (R / 2) (H.rightCosetLength y)) • F y :=
   (rfl)
 
-/-- The cut has `enorm` at most `‖F y‖ₑ`. -/
+/-- The cut has {name}`eNorm` at most {lean}`‖F y‖ₑ`. -/
 theorem eNorm_rightCosetCut_le [TopologicalSpace E] [ENorm E] [SMul ℝ E] [ContinuousSMul ℝ E]
     [ENormSMulClass ℝ E] (R : ℝ) (F : C(unitaryGroupOf J, E)) (y : unitaryGroupOf J) :
     ‖H.rightCosetCut R F y‖ₑ ≤ ‖F y‖ₑ := by
@@ -89,7 +103,7 @@ theorem eNorm_rightCosetCut_le [TopologicalSpace E] [ENorm E] [SMul ℝ E] [Cont
   rw [rightCosetCut_apply, eNorm_smul]
   simpa only [one_mul] using mul_le_mul_left hle1 ‖F y‖ₑ
 
-/-- The difference of the cut and `F` has `enorm` at most `‖F y‖ₑ`. -/
+/-- The difference of the cut and {lean}`F` has {name}`eNorm` at most {lean}`‖F y‖ₑ`. -/
 theorem eNorm_rightCosetCut_sub_le [SeminormedAddCommGroup E] [MulAction ℝ E] [IsBoundedSMul ℝ E]
     (R : ℝ) (F : C(unitaryGroupOf J, E)) (y : unitaryGroupOf J) :
     ‖H.rightCosetCut R F y - F y‖ₑ ≤ ‖F y‖ₑ := by
@@ -105,13 +119,13 @@ theorem eNorm_rightCosetCut_sub_le [SeminormedAddCommGroup E] [MulAction ℝ E] 
         exact ramp_le_one _ _ _
     _ = ‖F y‖ := one_mul _
 
-/-- For `0 < R`, the cut vanishes where the length is at least `R`. -/
+/-- For $`0 < R`, the cut vanishes where the length is at least {lean}`R`. -/
 theorem rightCosetCut_eq_zero [Zero E] [SMulWithZero ℝ E] [TopologicalSpace E]
     [ContinuousSMul ℝ E] {R : ℝ} (hR : 0 < R) (F : C(unitaryGroupOf J, E)) {y : unitaryGroupOf J}
     (hy : R ≤ H.rightCosetLength y) : H.rightCosetCut R F y = 0 := by
   rw [rightCosetCut_apply, ramp_eq_one (half_pos hR) (by linarith), sub_self, zero_smul]
 
-/-- For `0 ≤ R`, the cut agrees with `F` where the length is at most `R / 2`. -/
+/-- For $`0 \le R`, the cut agrees with {lean}`F` where the length is at most $`R / 2`. -/
 theorem rightCosetCut_eq_self [MulAction ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
     {R : ℝ} (hR : 0 ≤ R) (F : C(unitaryGroupOf J, E)) {y : unitaryGroupOf J}
     (hy : H.rightCosetLength y ≤ R / 2) : H.rightCosetCut R F y = F y := by
@@ -119,7 +133,7 @@ theorem rightCosetCut_eq_self [MulAction ℝ E] [TopologicalSpace E] [Continuous
 
 end Subgroup
 
-/-! ### `L²` tail bounds from decay majorants -/
+/-! ### $`L^2` tail bounds from decay majorants -/
 
 namespace TauCeti.IsDecayMajorant
 
@@ -127,10 +141,10 @@ variable {H : Subgroup (unitaryGroupOf J)} {S ι E' : Type*} [MulOneClass S] [EN
   [SeminormedAddCommGroup E] [MulAction ℝ E] [IsBoundedSMul ℝ E]
   [MeasurableSpace (unitaryGroupOf J)] {j : S →* unitaryGroupOf J} {μq : Measure (unitaryGroupOf J)}
 
-/-- General `L²` tail bound for the cut at radius `s * b ^ 2`: from a decay majorant for the `e`-th
-power of the length at scale `s`, with bound `C`, when `0 < s`, `2 ≤ b` and
-`‖F y‖ₑ ≤ ‖W t y‖ₑ`, the integral of the squared norm of the difference is at most
-`C / (b ^ e) ^ 2`. -/
+/-- General $`L^2` tail bound for the cut at radius $`s \cdot b^2`: from a decay majorant for the
+{lean}`e`-th power of the length at scale {lean}`s`, with bound {lean}`C`, when $`0 < s`, $`2 \le b`
+and {lean}`∀ y, ‖F y‖ₑ ≤ ‖W t y‖ₑ`, the integral of the squared norm of the difference is at most
+$`C / (b^e)^2`. -/
 theorem lintegral_sq_rightCosetCut_sub_le_div {b s : ℝ} {e : ℕ} {C a : ℝ≥0∞}
     {W : ι → unitaryGroupOf J → E'} {A : unitaryGroupOf J → ℝ≥0∞}
     (h : IsDecayMajorant j μq (fun y ↦ ENNReal.ofReal (H.scaledRightCosetLength s y ^ e)) C W A a)
@@ -143,10 +157,11 @@ theorem lintegral_sq_rightCosetCut_sub_le_div {b s : ℝ} {e : ℕ} {C a : ℝ�
     (pow_le_pow_left₀ hb0.le (H.le_scaledRightCosetLength hb hs (le_of_not_ge fun hle ↦ hy ?_)) e)
   rw [H.rightCosetCut_eq_self (by positivity) F hle, sub_self, eNorm_zero]
 
-/-- Explicit `L²` tail bound for the cut at radius `s * b ^ 2`: from a decay majorant for the power
-`3 * r ^ 3 * f` of the length at scale `s`, with bound `b ^ (400 * r ^ 2) * D`, when
-`‖F y‖ₑ ≤ ‖W t y‖ₑ`, `0 < s`, `2 ≤ b`, `100 ≤ r`, and `1 ≤ f`, the integral of the squared norm of
-the difference is at most `b ^ (-2 * r ^ 3 * f) * D`. -/
+/-- Explicit $`L^2` tail bound for the cut at radius $`s \cdot b^2`: from a decay majorant for the
+power $`3 \cdot r^3 \cdot f` of the length at scale {lean}`s`, with bound
+$`b^{400 \cdot r^2} \cdot D`, when {lean}`∀ y, ‖F y‖ₑ ≤ ‖W t y‖ₑ`, $`0 < s`, $`2 \le b`,
+$`100 \le r`, and $`1 \le f`, the integral of the squared norm of the difference is at most
+$`b^{-2 \cdot r^3 \cdot f} \cdot D`. -/
 theorem lintegral_sq_rightCosetCut_sub_le {b s : ℝ} {r f : ℕ} {D a : ℝ≥0∞}
     {W : ι → unitaryGroupOf J → E'} {A : unitaryGroupOf J → ℝ≥0∞}
     (h : IsDecayMajorant j μq

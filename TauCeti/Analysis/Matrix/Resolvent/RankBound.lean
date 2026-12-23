@@ -10,26 +10,29 @@ public import TauCeti.Analysis.Matrix.Trace.Rank
 
 import TauCeti.LinearAlgebra.Matrix.Rank
 
+set_option doc.verso true
+
 /-!
 # Low-rank bounds for Hermitian resolvent traces
 
-For Hermitian matrices `A, B` and nonreal `z`, the difference of their resolvents has rank
-`rank (A - B)` and Euclidean operator norm at most `1 / |Im z|`. Consequently
-`|tr R_A(z) - tr R_B(z)| ≤ rank (A - B) / |Im z|`, and their empirical spectral transforms
-differ by at most `rank (A - B) / (n |Im z|)`. No bound on the size of `A - B` is needed.
-These estimates control the error from deleting or replacing a low-rank part of a matrix
-in the resolvent method for global spectral laws.
+For Hermitian matrices $`A, B` and nonreal $`z`, the difference of their resolvents has rank
+$`\operatorname{rank} (A - B)` and Euclidean operator norm at most $`1 / |\operatorname{Im} z|`.
+Consequently $`|tr R_A(z) - tr R_B(z)| \le \operatorname{rank} (A - B) / |\operatorname{Im} z|`, and
+their empirical spectral transforms differ by at most
+$`\operatorname{rank} (A - B) / (n |\operatorname{Im} z|)`. No bound on the size of $`A - B` is
+needed. These estimates control the error from deleting or replacing a low-rank part of a matrix in
+the resolvent method for global spectral laws.
 
 The norm estimate uses the unit-disc bound for the Cayley expression
-`1 + (z - conj z) • R_A(z)`, rather than the less precise triangle bound on the two resolvents.
-The trace estimates allow empty index types, while spectral probability measures require
-positive dimension. The resolvent convention is `R_A(z) = (A - z • 1)⁻¹`.
+$`1 + (z - \operatorname{conj}(z)) \cdot R_A(z)`, rather than the less precise triangle bound on the
+two resolvents. The trace estimates allow empty index types, while spectral probability measures
+require positive dimension. The resolvent convention is $`R_A(z) = (A - z \cdot 1)^{-1}`.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.4.
 -/
 
@@ -61,7 +64,7 @@ theorem norm_trace_inv_sub_smul_one_sub_le_rank (hA : A.IsHermitian) (hB : B.IsH
     (hA.l2_opNorm_inv_sub_smul_one_sub_le hB hz) (Nat.cast_nonneg _))
 
 /-- Low-rank perturbations change the normalized resolvent trace by at most
-`rank (A - B) / (n |Im z|)`. This also holds in dimension zero. -/
+$`\operatorname{rank} (A - B) / (n |\operatorname{Im} z|)`. This also holds in dimension zero. -/
 theorem norm_normalizedResolventTrace_sub_le_rank
     (hA : A.IsHermitian) (hB : B.IsHermitian) {z : ℂ} (hz : z.im ≠ 0) :
     ‖A.normalizedResolventTrace z - B.normalizedResolventTrace z‖ ≤
@@ -74,7 +77,7 @@ theorem norm_normalizedResolventTrace_sub_le_rank
     _ = _ := by ring
 
 /-- Low-rank perturbations change the empirical spectral transform by at most
-`rank (A - B) / (n |Im z|)`. -/
+$`\operatorname{rank} (A - B) / (n |\operatorname{Im} z|)`. -/
 theorem norm_resolventTransform_spectralMeasure_sub_le_rank [Nonempty n]
     (hA : A.IsHermitian) (hB : B.IsHermitian) {z : ℂ} (hz : z.im ≠ 0) :
     ‖resolventTransform (A.spectralMeasure hA : Measure ℝ) z -

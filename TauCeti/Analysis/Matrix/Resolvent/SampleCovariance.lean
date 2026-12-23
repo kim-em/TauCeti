@@ -8,42 +8,47 @@ module
 public import TauCeti.Analysis.Matrix.Resolvent.RankOne
 public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent identity of a sample covariance matrix
 
-Let `X` be a `p × n` matrix with columns `xₖ = X.col k`, let `S = X Xᴴ / n` be its sample
-covariance, and let `Sₖ = sampleCovariance (X.updateCol k 0) = S - n⁻¹ xₖ xₖᴴ` be the
-leave-one-out matrix, which depends only on the columns other than `xₖ`. For non-real `z`,
-write `R = (S - z • 1)⁻¹`, `Rₖ = (Sₖ - z • 1)⁻¹` and `qₖ = xₖᴴ Rₖ xₖ`. This file proves the exact
-finite-dimensional identity
+Let $`X` be a $`p \times n` matrix with columns $`x_k = \operatorname{col}(X, k)`, let
+$`S = X X^{H} / n` be its sample covariance, and let
+$`S_k = \operatorname{sampleCovariance}(\operatorname{updateCol}(X, k, 0)) = S - n^{-1} x_k x_k^{H}`
+be the leave-one-out matrix, which depends only on the columns other than $`x_k`. For non-real $`z`,
+write $`R = (S - z \cdot 1)^{-1}`, $`R_k = (S_k - z \cdot 1)^{-1}` and $`q_k = x_k^{H} R_k x_k`.
+This file proves the exact finite-dimensional identity
 
-`p + z tr R = n - ∑ₖ (1 + n⁻¹ qₖ)⁻¹`.
+$`p + z \operatorname{tr} R = n - \sum_k (1 + n^{-1} q_k)^{-1}`.
 
-It follows by taking the trace of `S R = 1 + z R`, expanding `S` as the average of the rank-one
-matrices `xₖ xₖᴴ`, and evaluating each quadratic form `xₖᴴ R xₖ` by the rank-one resolvent update
-from `Sₖ`. Each summand is bounded by `|z| / |Im z|`, since `Sₖ` is positive semidefinite.
+It follows by taking the trace of $`S R = 1 + z R`, expanding $`S` as the average of the rank-one
+matrices $`x_k x_k^{H}`, and evaluating each quadratic form $`x_k^{H} R x_k` by the rank-one
+resolvent update from $`S_k`. Each summand is bounded by $`|z| / |\operatorname{Im} z|`, since
+$`S_k` is positive semidefinite.
 
-In terms of the resolvent transform `m(z) = ∫ (x - z)⁻¹ dL_S(x)` of the empirical spectral measure,
-the identity reads `p (1 + z m(z)) = n - ∑ₖ (1 + n⁻¹ qₖ)⁻¹`. This is the deterministic input of the
-resolvent proof of the Marchenko–Pastur law. When `p / n → y` and each `n⁻¹ qₖ` is close to
-`n⁻¹ tr Rₖ`, hence to `y m(z)`, it becomes the self-consistent equation
-`y z m² + (z + y - 1) m + 1 = 0`.
+In terms of the resolvent transform $`m(z) = \int (x - z)^{-1} \, dL_S(x)` of the empirical spectral
+measure, the identity reads $`p (1 + z m(z)) = n - \sum_k (1 + n^{-1} q_k)^{-1}`. This is the
+deterministic input of the resolvent proof of the Marchenko–Pastur law. When $`p / n \to y` and each
+$`n^{-1} q_k` is close to $`n^{-1} tr R_k`, hence to $`y m(z)`, it becomes the self-consistent
+equation $`y z m^2 + (z + y - 1) m + 1 = 0`.
 
 ## Main results
 
-* `Matrix.card_add_mul_trace_inv_sampleCovariance_sub_smul_one`: the identity
-  `p + z tr R = n - ∑ₖ (1 + n⁻¹ qₖ)⁻¹`.
-* `Matrix.card_mul_one_add_mul_resolventTransform_spectralMeasure_sampleCovariance`: the same
-  identity for the resolvent transform of the empirical spectral measure.
-* `Matrix.norm_inv_one_add_mul_dotProduct_inv_sampleCovariance_updateCol_sub_smul_one_mulVec_le`:
-  each summand has norm at most `|z| / |Im z|`.
+* {forward}`Matrix.card_add_mul_trace_inv_sampleCovariance_sub_smul_one`: the identity
+  $`p + z \operatorname{tr} R = n - \sum_k (1 + n^{-1} q_k)^{-1}`.
+* {forward}`Matrix.card_mul_one_add_mul_resolventTransform_spectralMeasure_sampleCovariance`: the
+  same identity for the resolvent transform of the empirical spectral measure.
+* {forward}`Matrix.norm_inv_one_add_mul_dotProduct_inv_sampleCovariance_updateCol_sub_smul_one_mulVec_le`:
+  each summand has norm at most $`|z| / |\operatorname{Im} z|`.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), 611–677, §2.2 (proof of Theorem 2.5 by Stieltjes transforms).
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*, 2nd ed.,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_, 2nd ed.,
   Springer, 2010, §3.3.
 -/
 
@@ -57,9 +62,11 @@ namespace Matrix
 
 variable {𝕜 p n : Type*} [RCLike 𝕜] [Fintype p] [DecidableEq p] [Fintype n] [DecidableEq n]
 
-/-- **Resolvent identity of a sample covariance matrix.** For `S = X Xᴴ / n`, the leave-one-out
-matrices `Sₖ = sampleCovariance (X.updateCol k 0)` and non-real `z`,
-`p + z tr (S - z • 1)⁻¹ = n - ∑ₖ (1 + n⁻¹ xₖᴴ (Sₖ - z • 1)⁻¹ xₖ)⁻¹`. -/
+/-- *Resolvent identity of a sample covariance matrix.* For $`S = X X^{H} / n`, the leave-one-out
+matrices $`S_k = \operatorname{sampleCovariance}(\operatorname{updateCol}(X, k, 0))` and non-real
+{lean}`z`,
+$`p + z \operatorname{tr} (S - z \cdot 1)^{-1} = n - \sum_k (1 + n^{-1} x_k^{H} (S_k - z \cdot 1)^{-1} x_k)^{-1}`.
+-/
 theorem card_add_mul_trace_inv_sampleCovariance_sub_smul_one (X : Matrix p n 𝕜) {z : 𝕜}
     (hz : RCLike.im z ≠ 0) :
     (Fintype.card p : 𝕜) + z * (sampleCovariance X - z • 1)⁻¹.trace =
@@ -108,7 +115,7 @@ theorem card_add_mul_trace_inv_sampleCovariance_sub_smul_one (X : Matrix p n �
   simpa [eq_sub_iff_add_eq] using h.symm
 
 /-- Each summand in the resolvent identity of a sample covariance matrix has norm at most
-`|z| / |Im z|`, because the leave-one-out matrix is positive semidefinite. -/
+$`|z| / |\operatorname{Im} z|`, because the leave-one-out matrix is positive semidefinite. -/
 theorem norm_inv_one_add_mul_dotProduct_inv_sampleCovariance_updateCol_sub_smul_one_mulVec_le
     (X : Matrix p n 𝕜) (k : n) {z : 𝕜} (hz : RCLike.im z ≠ 0) :
     ‖(1 + (Fintype.card n : 𝕜)⁻¹ *
@@ -118,10 +125,11 @@ theorem norm_inv_one_add_mul_dotProduct_inv_sampleCovariance_updateCol_sub_smul_
     (posSemidef_sampleCovariance (X.updateCol k 0))
     (inv_nonneg.mpr (Nat.cast_nonneg (Fintype.card n))) (X.col k) hz
 
-/-- **Resolvent identity of a sample covariance matrix, transform form.** The resolvent transform
-`m` of the empirical spectral measure of `S = X Xᴴ / n` satisfies
-`p (1 + z m(z)) = n - ∑ₖ (1 + n⁻¹ xₖᴴ (Sₖ - z • 1)⁻¹ xₖ)⁻¹` at every non-real `z`, where
-`Sₖ = sampleCovariance (X.updateCol k 0)`. -/
+/-- *Resolvent identity of a sample covariance matrix, transform form.* The resolvent transform $`m`
+of the empirical spectral measure of $`S = X X^{H} / n` satisfies
+$`p (1 + z m(z)) = n - \sum_k (1 + n^{-1} x_k^{H} (S_k - z \cdot 1)^{-1} x_k)^{-1}` at every
+non-real {lean}`z`, where
+$`S_k = \operatorname{sampleCovariance}(\operatorname{updateCol}(X, k, 0))`. -/
 theorem card_mul_one_add_mul_resolventTransform_spectralMeasure_sampleCovariance [Nonempty p]
     (X : Matrix p n ℂ) {z : ℂ} (hz : z.im ≠ 0) :
     (Fintype.card p : ℂ) * (1 + z * resolventTransform

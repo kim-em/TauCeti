@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Matrix.SampleCovariance.Rank
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Scaling
 public import TauCeti.Analysis.Matrix.SpectralMeasure.WeakConvergence
 
+set_option doc.verso true
+
 /-!
 # Standardization of sample covariance spectral laws
 
@@ -24,7 +26,7 @@ and apply pointwise to random data, even for data-dependent centers and rescalin
 
 ## References
 
-* Z. Bai, J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices* (2010),
+* Z. Bai, J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_ (2010),
   §3.3 and Theorem A.43.
 -/
 
@@ -40,7 +42,7 @@ variable {𝕜 p n : Type*} [RCLike 𝕜] [Fintype p] [Fintype n]
   [DecidableEq p] [Nonempty p]
 
 /-- Common-column centering changes every value of the spectral distribution function by
-at most `2 / p`, independently of the center and of the number of samples. -/
+at most $`2 / p`, independently of the center and of the number of samples. -/
 theorem abs_spectralMeasure_sampleCovariance_sub_const_Iic_le
     (X : Matrix p n 𝕜) (u : p → 𝕜) (t : ℝ) :
     |(spectralMeasure (sampleCovariance X) (isHermitian_sampleCovariance X) : Measure ℝ).real
@@ -54,7 +56,7 @@ theorem abs_spectralMeasure_sampleCovariance_sub_const_Iic_le
     (Nat.cast_le.mpr (rank_sampleCovariance_sub_const_le_two X u)) (by positivity)
 
 /-- Empirical centering changes every value of the spectral distribution function by at
-most `1 / p`, including for an empty sample. -/
+most $`1 / p`, including for an empty sample. -/
 theorem abs_spectralMeasure_sampleCovariance_sub_colMean_Iic_le
     (X : Matrix p n 𝕜) (t : ℝ) :
     |(spectralMeasure (sampleCovariance X) (isHermitian_sampleCovariance X) : Measure ℝ).real

@@ -9,22 +9,24 @@ public import TauCeti.Analysis.Matrix.ContDiff
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+set_option doc.verso true
+
 /-!
 # Smooth paths of real matrices with positive determinant
 
 Over any nontrivially normed field, a special-linear matrix admits a smooth determinant-one
 family from the identity, parameterized by the field.
 
-Every real matrix with positive determinant is joined to the identity by a smooth family of
-matrices with positive determinant, defined on all of `ℝ`. First use generation by elementary
-transvections to construct a determinant-one family. Then restore the determinant by multiplying
-one coordinate by `exp (t * log (det A))`. This also covers the zero-dimensional space.
+Every real matrix with positive determinant is joined to the identity by a smooth family of matrices
+with positive determinant, defined on all of $`\mathbb{R}`. First use generation by elementary
+transvections to construct a determinant-one family. Then restore the determinant by multiplying one
+coordinate by $`\exp(t \cdot \log(\det A))`. This also covers the zero-dimensional space.
 
 Such families give linear isotopies fixing the origin, the linear step in the disc theorem.
 
 The algebraic input is the transvection generation theorem
-`Matrix.SpecialLinearGroup.closure_range_toSpecialLinearGroup_eq_top_of_field`.
-Reference: M. Hirsch, *Differential Topology*, Chapter 4, §6, Theorem 6.6.
+{name}`Matrix.SpecialLinearGroup.closure_range_toSpecialLinearGroup_eq_top_of_field`.
+Reference: M. Hirsch, _Differential Topology_, Chapter 4, §6, Theorem 6.6.
 -/
 
 public section

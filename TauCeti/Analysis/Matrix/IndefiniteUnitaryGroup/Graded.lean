@@ -8,26 +8,35 @@ module
 public import TauCeti.Analysis.Matrix.L2OpNorm
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Graded.Basic
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-norm bounds on the graded unitary group
 
-This file proves operator-norm bounds for an element `y` of the normalized graded unitary group
-`unitaryGroupOf (gradedGram X s 1)` from Euclidean norm bounds on the string columns of `y⁻¹`:
+This file proves operator-norm bounds for an element $`y` of the normalized graded unitary group
+$`\operatorname{unitaryGroupOf}(\operatorname{gradedGram}(X, s, 1))` from Euclidean norm bounds on
+the string columns of $`y^{-1}`:
 
-* `TauCeti.norm_le_one_add_of_norm_col_inv_le`: if every string column of `y⁻¹` has Euclidean
-  norm at most `M`, then `‖y‖ ≤ 1 + 2 * s * M`.
-* `TauCeti.norm_add_one_le_of_norm_col_inv_le`: under the additional assumption `1 ≤ M`,
-  `‖y‖ + 1 ≤ (2 * s + 2) * M`.
+* {forward}`TauCeti.norm_le_one_add_of_norm_col_inv_le`: if every string column of $`y^{-1}` has
+  Euclidean norm at most $`M`, then $`\|y\| \le 1 + 2 \cdot s \cdot M`.
+* {forward}`TauCeti.norm_add_one_le_of_norm_col_inv_le`: under the additional assumption $`1 \le M`,
+  $`\|y\| + 1 \le (2 \cdot s + 2) \cdot M`.
 
 ## Provenance
 
-The statements correspond to `New.norm_add_one_le_of_mem_frameBox` in
-`grh/src/New/Spanning/Bessel/Basic.lean` of [grh-lean][sp] (revision `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized from `ℂ` and odd string length to any `RCLike` field
-and any string length `s`, with the sharper constants `1 + 2 * s * M` and `(2 * s + 2) * M`.
+The statements correspond to [New.norm_add_one_le_of_mem_frameBox][Basic-205] in
+[grh/src/New/Spanning/Bessel/Basic.lean][Basic] of [grh-lean][sp] (revision
+[72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
+$`\mathbb{C}` and odd string length to any {name}`RCLike` field and any string length $`s`, with the
+sharper constants $`1 + 2 \cdot s \cdot M` and $`(2 \cdot s + 2) \cdot M`.
 
 [sp]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Bessel/Basic.lean
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Basic-205]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Basic.lean#L205
 -/
 
 public section
@@ -104,8 +113,8 @@ private theorem norm_mul_one_sub_gradedGram_le {s : ℕ}
         ((norm_nonneg _).trans (hcol ⟨0, hs⟩))
   nlinarith [norm_nonneg (A * (1 - J))]
 
-/-- If every string column of `y⁻¹` has Euclidean norm at most `M`, then
-`‖y‖ ≤ 1 + 2 * s * M`. -/
+/-- If every string column of $`y^{-1}` has Euclidean norm at most {lean}`M`, then
+$`\|y\| \le 1 + 2 \cdot s \cdot M`. -/
 theorem norm_le_one_add_of_norm_col_inv_le {s : ℕ}
     (y : unitaryGroupOf (gradedGram X s (1 : 𝕜))) {M : ℝ}
     (hcol : ∀ a : Fin s,
@@ -150,8 +159,8 @@ theorem norm_le_one_add_of_norm_col_inv_le {s : ℕ}
   rw [hnorm_eq]
   exact le_of_mul_le_mul_right hsq (by linarith)
 
-/-- If `1 ≤ M` and every string column of `y⁻¹` has Euclidean norm at most `M`, then
-`‖y‖ + 1 ≤ (2 * s + 2) * M`. -/
+/-- If $`1 \le M` and every string column of $`y^{-1}` has Euclidean norm at most {lean}`M`, then
+$`\|y\| + 1 \le (2 \cdot s + 2) \cdot M`. -/
 theorem norm_add_one_le_of_norm_col_inv_le {s : ℕ}
     (y : unitaryGroupOf (gradedGram X s (1 : 𝕜))) {M : ℝ} (hM : 1 ≤ M)
     (hcol : ∀ a : Fin s,

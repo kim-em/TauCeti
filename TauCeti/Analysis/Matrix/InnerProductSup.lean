@@ -6,46 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert-space supremum of a real matrix
 
-For a finite real matrix `a : Matrix ι κ ℝ`, let `Γ(a)` be the supremum of
-`|∑ i, ∑ j, a i j * ⟪u i, v j⟫|` over all families `u : ι → E`, `v : κ → E` of vectors of norm
-at most one in all real inner product spaces `E`. Grothendieck's inequality bounds `Γ(a)` by a
-universal constant times the supremum of `|∑ i, ∑ j, a i j * s i * t j|` over scalars
-`|s i|, |t j| ≤ 1`, which is the case `E = ℝ`.
+For a finite real matrix $`a` of type {forward_lean}`Matrix ι κ ℝ`, let $`\Gamma(a)` be the supremum
+of $`\left|\sum_i \sum_j a(i, j) \langle u(i), v(j) \rangle\right|` over all families
+$`u : \iota \to E`, $`v : \kappa \to E` of vectors of norm at most one in all real inner product
+spaces $`E`. Grothendieck's inequality bounds $`\Gamma(a)` by a universal constant times the
+supremum of $`\left|\sum_i \sum_j a(i, j) \, s(i) \, t(j)\right|` over scalars
+$`|s i|, |t j| \le 1`, which is the case $`E = \mathbb{R}`.
 
 Inner products of finitely many vectors only depend on their span, which has dimension at most
-`card ι + card κ` and therefore embeds isometrically into `EuclideanSpace ℝ (ι ⊕ κ)`. We define
-`Matrix.innerProductSup a` as the supremum over this single Euclidean space, and prove that it
-bounds the sum in every real inner product space, in any universe. Together with
-`Matrix.innerProductSup_le_iff`, this identifies it with the supremum over all real inner product
-spaces. It is finite, being at most `∑ i, ∑ j, |a i j|`.
+$`\operatorname{card} \iota + \operatorname{card} \kappa` and therefore embeds isometrically into
+{forward_lean}`EuclideanSpace ℝ (ι ⊕ κ)`. We define {forward}`Matrix.innerProductSup` of $`a` as the
+supremum over this single Euclidean space, and prove that it bounds the sum in every real inner
+product space, in any universe. Together with {forward}`Matrix.innerProductSup_le_iff`, this
+identifies it with the supremum over all real inner product spaces. It is finite, being at most
+$`\sum_i \sum_j |a(i, j)|`.
 
-The bound in an arbitrary space is what makes `Γ(a)` usable in the truncation proof of
-Grothendieck's inequality, where it is applied to Gaussian variables in `L²` and to their
+The bound in an arbitrary space is what makes $`\Gamma(a)` usable in the truncation proof of
+Grothendieck's inequality, where it is applied to Gaussian variables in $`L^2` and to their
 truncation errors, whose norms are small but not at most one; hence the scaled form
-`Matrix.abs_sum_sum_mul_inner_le_innerProductSup_mul_mul`.
+{forward}`Matrix.abs_sum_sum_mul_inner_le_innerProductSup_mul_mul`.
 
 ## Main declarations
 
-* `Matrix.innerProductSup`: the supremum `Γ(a)`.
-* `Matrix.abs_sum_sum_mul_inner_le_innerProductSup`: `Γ(a)` bounds the sum for unit-ball families
-  in every real inner product space.
-* `Matrix.abs_sum_sum_mul_inner_le_innerProductSup_mul_mul`: the bound `Γ(a) * R * S` for families
-  of norms at most `R` and `S`.
-* `Matrix.innerProductSup_le_iff`: `Γ(a) ≤ c` as soon as `c` bounds the sum for unit-ball families
-  in `EuclideanSpace ℝ (ι ⊕ κ)`.
-* `Matrix.abs_sum_sum_mul_mul_le_innerProductSup`: the scalar sum is at most `Γ(a)`.
-* `Matrix.innerProductSup_le_sum_sum_abs`, `Matrix.innerProductSup_smul`: finiteness and
-  homogeneity.
-* `Matrix.abs_sum_sum_mul_inner_le_sum_sum_abs`: the entrywise bound `∑ i, ∑ j, |a i j|` for
-  unit-ball families in any real inner product space.
+* {forward}`Matrix.innerProductSup`: the supremum $`\Gamma(a)`.
+* {forward}`Matrix.abs_sum_sum_mul_inner_le_innerProductSup`: $`\Gamma(a)` bounds the sum for
+  unit-ball families in every real inner product space.
+* {forward}`Matrix.abs_sum_sum_mul_inner_le_innerProductSup_mul_mul`: the bound
+  $`\Gamma(a) \cdot R \cdot S` for families of norms at most $`R` and $`S`.
+* {forward}`Matrix.innerProductSup_le_iff`: $`\Gamma(a) \le c` as soon as $`c` bounds the sum for
+  unit-ball families in {forward_lean}`EuclideanSpace ℝ (ι ⊕ κ)`.
+* {forward}`Matrix.abs_sum_sum_mul_mul_le_innerProductSup`: the scalar sum is at most $`\Gamma(a)`.
+* {forward}`Matrix.innerProductSup_le_sum_sum_abs`, {forward}`Matrix.innerProductSup_smul`:
+  finiteness and homogeneity.
+* {forward}`Matrix.abs_sum_sum_mul_inner_le_sum_sum_abs`: the entrywise bound
+  $`\sum_i \sum_j |a(i, j)|` for unit-ball families in any real inner product space.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §8.1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §8.1.
 -/
 
 public section
@@ -57,17 +62,18 @@ namespace Matrix
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The supremum `Γ(a)` of `|∑ i, ∑ j, a i j * ⟪u i, v j⟫|` over families of vectors of norm at
-most one. It is defined in `EuclideanSpace ℝ (ι ⊕ κ)`; by
-`Matrix.abs_sum_sum_mul_inner_le_innerProductSup` and `Matrix.innerProductSup_le_iff` it is the
-supremum over all real inner product spaces jointly: it bounds the sum in each such space, but
-the supremum in a single space of small dimension can be strictly smaller. -/
+/-- The supremum $`\Gamma(a)` of $`\left|\sum_i \sum_j a(i, j) \langle u(i), v(j) \rangle\right|`
+over families of vectors of norm at most one. It is defined in {lean}`EuclideanSpace ℝ (ι ⊕ κ)`; by
+{forward}`Matrix.abs_sum_sum_mul_inner_le_innerProductSup` and
+{forward}`Matrix.innerProductSup_le_iff` it is the supremum over all real inner product spaces
+jointly: it bounds the sum in each such space, but the supremum in a single space of small dimension
+can be strictly smaller. -/
 noncomputable def innerProductSup (a : Matrix ι κ ℝ) : ℝ :=
   sSup {r | ∃ (u : ι → EuclideanSpace ℝ (ι ⊕ κ)) (v : κ → EuclideanSpace ℝ (ι ⊕ κ)),
     (∀ i, ‖u i‖ ≤ 1) ∧ (∀ j, ‖v j‖ ≤ 1) ∧ |∑ i, ∑ j, a i j * ⟪u i, v j⟫_ℝ| = r}
 
 /-- For families of vectors of norm at most one, each inner product has absolute value at most
-one, so the sum is at most `∑ i, ∑ j, |a i j|`. -/
+one, so the sum is at most {lean}`∑ i, ∑ j, |a i j|`. -/
 theorem abs_sum_sum_mul_inner_le_sum_sum_abs (a : Matrix ι κ ℝ) {u : ι → E}
     {v : κ → E} (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ j, ‖v j‖ ≤ 1) :
     |∑ i, ∑ j, a i j * ⟪u i, v j⟫_ℝ| ≤ ∑ i, ∑ j, |a i j| := by
@@ -84,8 +90,8 @@ private theorem bddAbove_innerProductSup_set (a : Matrix ι κ ℝ) :
   rintro r ⟨u, v, hu, hv, rfl⟩
   exact abs_sum_sum_mul_inner_le_sum_sum_abs a hu hv
 
-/-- `Γ(a)` bounds `|∑ i, ∑ j, a i j * ⟪u i, v j⟫|` for families of vectors of norm at most one in
-any real inner product space. -/
+/-- $`\Gamma(a)` bounds $`\left|\sum_i \sum_j a(i, j) \langle u(i), v(j) \rangle\right|` for
+families of vectors of norm at most one in any real inner product space. -/
 theorem abs_sum_sum_mul_inner_le_innerProductSup (a : Matrix ι κ ℝ) {u : ι → E} {v : κ → E}
     (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ j, ‖v j‖ ≤ 1) :
     |∑ i, ∑ j, a i j * ⟪u i, v j⟫_ℝ| ≤ a.innerProductSup := by
@@ -94,8 +100,9 @@ theorem abs_sum_sum_mul_inner_le_innerProductSup (a : Matrix ι κ ℝ) {u : ι 
     fun i ↦ (hw _).trans_le (hu i), fun j ↦ (hw _).trans_le (hv j), ?_⟩
   simp only [hw', Sum.elim_inl, Sum.elim_inr]
 
-/-- `Γ(a)` is at most `c` if and only if `c` bounds `|∑ i, ∑ j, a i j * ⟪u i, v j⟫|` for families
-of vectors of norm at most one in `EuclideanSpace ℝ (ι ⊕ κ)`. -/
+/-- $`\Gamma(a)` is at most {lean}`c` if and only if {lean}`c` bounds
+$`\left|\sum_i \sum_j a(i, j) \langle u(i), v(j) \rangle\right|` for families of vectors of norm at
+most one in {lean}`EuclideanSpace ℝ (ι ⊕ κ)`. -/
 theorem innerProductSup_le_iff {a : Matrix ι κ ℝ} {c : ℝ} :
     a.innerProductSup ≤ c ↔
       ∀ (u : ι → EuclideanSpace ℝ (ι ⊕ κ)) (v : κ → EuclideanSpace ℝ (ι ⊕ κ)),
@@ -105,24 +112,26 @@ theorem innerProductSup_le_iff {a : Matrix ι κ ℝ} {c : ℝ} :
   rintro r ⟨u, v, hu, hv, rfl⟩
   exact h u v hu hv
 
-/-- `Γ(a)` is nonnegative. -/
+/-- $`\Gamma(a)` is nonnegative. -/
 theorem innerProductSup_nonneg (a : Matrix ι κ ℝ) : 0 ≤ a.innerProductSup :=
   (abs_nonneg _).trans <|
     a.abs_sum_sum_mul_inner_le_innerProductSup (E := ℝ) (u := 0) (v := 0) (by simp) (by simp)
 
-/-- `Γ(a)` is finite: it is at most the sum of the absolute values of the entries of `a`. -/
+/-- $`\Gamma(a)` is finite: it is at most the sum of the absolute values of the entries of
+{lean}`a`. -/
 theorem innerProductSup_le_sum_sum_abs (a : Matrix ι κ ℝ) :
     a.innerProductSup ≤ ∑ i, ∑ j, |a i j| :=
   innerProductSup_le_iff.2 fun _ _ hu hv ↦ abs_sum_sum_mul_inner_le_sum_sum_abs a hu hv
 
-/-- The zero matrix has `Γ(0) = 0`. -/
+/-- The zero matrix has $`\Gamma(0) = 0`. -/
 @[simp]
 theorem innerProductSup_zero : (0 : Matrix ι κ ℝ).innerProductSup = 0 :=
   le_antisymm (by simpa using innerProductSup_le_sum_sum_abs (0 : Matrix ι κ ℝ))
     (innerProductSup_nonneg 0)
 
-/-- For families of vectors of norms at most `R` and `S` in any real inner product space,
-`|∑ i, ∑ j, a i j * ⟪u i, v j⟫|` is at most `Γ(a) * R * S`. -/
+/-- For families of vectors of norms at most {lean}`R` and {lean}`S` in any real inner product
+space, $`\left|\sum_i \sum_j a(i, j) \langle u(i), v(j) \rangle\right|` is at most
+$`\Gamma(a) \cdot R \cdot S`. -/
 theorem abs_sum_sum_mul_inner_le_innerProductSup_mul_mul (a : Matrix ι κ ℝ) {u : ι → E}
     {v : κ → E} {R S : ℝ} (hR : 0 ≤ R) (hS : 0 ≤ S) (hu : ∀ i, ‖u i‖ ≤ R)
     (hv : ∀ j, ‖v j‖ ≤ S) :
@@ -147,8 +156,9 @@ theorem abs_sum_sum_mul_inner_le_innerProductSup_mul_mul (a : Matrix ι κ ℝ) 
   rw [mul_assoc, mul_comm]
   exact (inv_mul_le_iff₀ (mul_pos hR hS)).1 key
 
-/-- The scalar sum `|∑ i, ∑ j, a i j * s i * t j|` with `|s i|, |t j| ≤ 1` is at most `Γ(a)`: this
-is the case `E = ℝ`, the trivial direction of Grothendieck's inequality. -/
+/-- The scalar sum {lean}`|∑ i, ∑ j, a i j * s i * t j|` with $`|s i|, |t j| \le 1` is at most
+$`\Gamma(a)`: this is the case $`E = \mathbb{R}`, the trivial direction of Grothendieck's
+inequality. -/
 theorem abs_sum_sum_mul_mul_le_innerProductSup (a : Matrix ι κ ℝ) {s : ι → ℝ} {t : κ → ℝ}
     (hs : ∀ i, |s i| ≤ 1) (ht : ∀ j, |t j| ≤ 1) :
     |∑ i, ∑ j, a i j * s i * t j| ≤ a.innerProductSup := by
@@ -164,7 +174,7 @@ private theorem innerProductSup_smul_le (c : ℝ) (a : Matrix ι κ ℝ) :
   exact mul_le_mul_of_nonneg_left (a.abs_sum_sum_mul_inner_le_innerProductSup hu hv)
     (abs_nonneg c)
 
-/-- `Γ` is absolutely homogeneous. -/
+/-- $`\Gamma` is absolutely homogeneous. -/
 theorem innerProductSup_smul (c : ℝ) (a : Matrix ι κ ℝ) :
     (c • a).innerProductSup = |c| * a.innerProductSup := by
   rcases eq_or_ne c 0 with rfl | hc

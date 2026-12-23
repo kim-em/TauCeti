@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 
 import TauCeti.Analysis.Matrix.MeasurableSpace
 
+set_option doc.verso true
+
 /-!
 # Measurability of sample covariance matrices and their spectral measures
 

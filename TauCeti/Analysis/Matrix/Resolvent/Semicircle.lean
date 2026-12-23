@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.Resolvent.SelfConsistency
 public import TauCeti.Probability.Distributions.Semicircle.ResolventTransform
 
+set_option doc.verso true
+
 /-!
 # Deterministic semicircle comparison for Hermitian resolvents
 

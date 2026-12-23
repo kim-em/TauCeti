@@ -11,49 +11,60 @@ import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Probability.Kernel.Composition.Prod
 import Mathlib.Probability.Kernel.WithDensity
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Haar.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sphere-fibre disintegration kernel on `ℂ^κ`
+# Sphere-fibre disintegration kernel on $`\mathbb{C}^{\kappa}`
 
-For a finite index type `κ` with `k ∈ κ` and a measure `μ` on the unitary group
-`U(κ) = Matrix.unitaryGroupOf (1 : Matrix κ κ ℂ)`, this file defines the s-finite kernel
-`Matrix.unitaryGroupOf.sphereKernel μ k : ProbabilityTheory.Kernel ℝ (κ → ℂ)`. When `μ` is
-s-finite and `U(κ)` is opens-measurable, it sends a squared radius `r : ℝ` to the pushforward of
-`μ` along `h ↦ h (√r e_k)` scaled by the radial density `π ^ m (r⁺) ^ (m - 1) / (m - 1)!`, where
-`m = Fintype.card κ`; otherwise the kernel may be `0`.
+For a finite index type $`\kappa` with $`k \in \kappa` and a measure $`\mu` on the unitary group
+$`U(\kappa)` = {name}`Matrix.unitaryGroupOf` of the identity matrix $`1` in
+$`\operatorname{Matrix}(\kappa, \kappa, \mathbb{C})`, this file defines the s-finite kernel
+{forward}`Matrix.unitaryGroupOf.sphereKernel` $`\mu\ k`, a {name}`ProbabilityTheory.Kernel` from
+$`\mathbb{R}` to $`\kappa \to \mathbb{C}`. When $`\mu` is
+s-finite and $`U(\kappa)` is opens-measurable, it sends a squared radius $`r : \mathbb{R}` to the
+pushforward of $`\mu` along $`h \mapsto h(\sqrt{r}\, e_k)` scaled by the radial density
+$`\pi^m (r^+)^{m - 1} / (m - 1)!`, where $`m` = {name}`Fintype.card` $`\kappa`; otherwise the kernel
+may be $`0`.
 
-For `m ≥ 2` and a right-invariant probability measure `μ` on `U(κ)`, this kernel disintegrates
-Lebesgue measure on `ℂ^κ` along the squared norm `ω ↦ ∑ i, ‖ω i‖ ^ 2`, depends continuously on `r`
-against every continuous function `(κ → ℂ) → ℝ≥0`. For every measure `μ`, it assigns to the
-sup-norm closed ball of radius `R` (the polydisc `{ω | ∀ i, ‖ω i‖ ≤ R}`) mass at most
-`π ^ m (m R²) ^ (m - 1) / (m - 1)! * μ univ`.
+For $`m \ge 2` and a right-invariant probability measure $`\mu` on $`U(\kappa)`, this kernel
+disintegrates Lebesgue measure on $`\mathbb{C}^{\kappa}` along the squared norm
+$`\omega \mapsto \sum_i \|\omega_i\|^2`, depends continuously on $`r` against every continuous
+function $`(\kappa \to \mathbb{C}) \to \mathbb{R}\ge0`. For every measure $`\mu`, it assigns to the
+sup-norm closed ball of radius $`R` (the polydisc $`\{\omega \mid \forall i,\ \|\omega_i\| \le R\}`)
+mass at most $`\pi^m (m R^2)^{m - 1} / (m - 1)! \cdot \mu(\operatorname{univ})`.
 
 ## Main definitions and results
 
-* `Matrix.unitaryGroupOf.sphereKernel`: the s-finite kernel `ℝ → Measure (κ → ℂ)` of scaled sphere
-  measures.
-* `Matrix.unitaryGroupOf.sphereKernel_ae_sum_norm_sq_eq`: for `0 ≤ r`, `sphereKernel μ k r` is
-  concentrated on the sphere `{ω | ∑ i, ‖ω i‖ ^ 2 = r}`.
-* `Matrix.unitaryGroupOf.sphereKernel_of_nonpos`: for `1 < Fintype.card κ`, the kernel vanishes at
-  every `r ≤ 0`.
-* `Matrix.unitaryGroupOf.lintegral_sphereKernel`: formula for integrating an a.e. measurable
-  function against `sphereKernel μ k r`.
-* `Matrix.unitaryGroupOf.continuous_lintegral_sphereKernel`: continuity in `r` of
-  `r ↦ ∫⁻ x, (f x : ℝ≥0∞) ∂(sphereKernel μ k r)` for any finite measure `μ` and continuous
-  `f : (κ → ℂ) → ℝ≥0`.
-* `Matrix.unitaryGroupOf.lintegral_eq_lintegral_sphereKernel`: for `1 < Fintype.card κ` and a
-  right-invariant probability measure `μ`, `sphereKernel μ k` disintegrates Lebesgue measure on
-  `ℂ^κ` along `ω ↦ ∑ i, ‖ω i‖ ^ 2`.
-* `Matrix.unitaryGroupOf.sphereKernel_closedBall_le`: upper bound on the mass of a sup-norm closed
-  ball under `sphereKernel μ k r`, proportional to `μ univ`.
+* {forward}`Matrix.unitaryGroupOf.sphereKernel`: the s-finite kernel
+  $`\mathbb{R} \to \operatorname{Measure}(\kappa \to \mathbb{C})` of scaled sphere measures.
+* {forward}`Matrix.unitaryGroupOf.sphereKernel_ae_sum_norm_sq_eq`: for $`0 \le r`,
+  $`\operatorname{sphereKernel}(\mu, k, r)` is concentrated on the sphere
+  $`\{\omega \mid \sum_i \|\omega_i\|^2 = r\}`.
+* {forward}`Matrix.unitaryGroupOf.sphereKernel_of_nonpos`: for $`1 <` {name}`Fintype.card`
+  $`\kappa`, the kernel vanishes at every $`r \le 0`.
+* {forward}`Matrix.unitaryGroupOf.lintegral_sphereKernel`: formula for integrating an a.e.
+  measurable function against $`\operatorname{sphereKernel}(\mu, k, r)`.
+* {forward}`Matrix.unitaryGroupOf.continuous_lintegral_sphereKernel`: continuity in $`r` of
+  $`r \mapsto \int^{-} f(x) \, \partial(\operatorname{sphereKernel}(\mu, k, r))(x)` for any finite
+  measure $`\mu` and continuous $`f : (\kappa \to \mathbb{C}) \to \mathbb{R}\ge0`.
+* {forward}`Matrix.unitaryGroupOf.lintegral_eq_lintegral_sphereKernel`: for $`1 <`
+  {name}`Fintype.card` $`\kappa` and a right-invariant probability measure $`\mu`,
+  $`\operatorname{sphereKernel}(\mu, k)` disintegrates Lebesgue measure on $`\mathbb{C}^{\kappa}`
+  along $`\omega \mapsto \sum_i \|\omega_i\|^2`.
+* {forward}`Matrix.unitaryGroupOf.sphereKernel_closedBall_le`: upper bound on the mass of a sup-norm
+  closed ball under $`\operatorname{sphereKernel}(\mu, k, r)`, proportional to
+  $`\mu(\operatorname{univ})`.
 
 ## Provenance
 
-Adapted from `New.Floors.exists_isDisintegration_le_sphereDensity` in
-`src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
-Haar measure and compactly supported tests to arbitrary right-invariant probability (resp. finite,
-or arbitrary) measures on `U(κ)` and arbitrary continuous nonnegative functions.
+Adapted from the source's disintegration lemma bounded by the sphere density in
+[src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
+generalized from Haar measure and compactly supported tests to arbitrary right-invariant probability
+(resp. finite, or arbitrary) measures on $`U(\kappa)` and arbitrary continuous nonnegative
+functions.
 -/
 
 public section
@@ -82,7 +93,8 @@ section SphereKernel
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- The point `h (√r e_k)` of the sphere of squared radius `r⁺` in `ℂ^κ`. -/
+/-- The point $`h(\sqrt{r}\, e_k)` of the sphere of squared radius $`r^+` in $`\mathbb{C}^{\kappa}`.
+-/
 private noncomputable def spherePoint (k : κ) (r : ℝ) (h : unitaryGroupOf (1 : Matrix κ κ ℂ)) :
     κ → ℂ :=
   ((h : GL κ ℂ) : Matrix κ κ ℂ) *ᵥ Pi.single k ((√r : ℝ) : ℂ)
@@ -119,11 +131,11 @@ private theorem measurable_spherePoint_fibre {k : κ}
     (r : ℝ) : Measurable (spherePoint k r) :=
   hm.comp measurable_prodMk_left
 
-/-- The kernel `ℝ → Measure (κ → ℂ)` of scaled sphere measures. When `μ` is s-finite and `U(κ)` is
-opens-measurable (see `Matrix.unitaryGroupOf.sphereKernel_apply`), it sends `r` to the pushforward
-of `μ` along `h ↦ h (√r e_k)` scaled by `π ^ m (r⁺) ^ (m - 1) / (m - 1)!`, where
-`m = Fintype.card κ`. Otherwise (for `μ` not s-finite, or a non-measurable orbit map) the kernel
-may be `0`. -/
+/-- The kernel {lean}`ℝ → Measure (κ → ℂ)` of scaled sphere measures. When {lean}`μ` is s-finite and
+$`U(\kappa)` is opens-measurable (see {forward}`Matrix.unitaryGroupOf.sphereKernel_apply`), it sends
+$`r` to the pushforward of {lean}`μ` along $`h \mapsto h(\sqrt{r}\, e_k)` scaled by
+$`\pi^m (r^+)^{m - 1} / (m - 1)!`, where $`m` = {name}`Fintype.card` $`\kappa`. Otherwise (for
+{lean}`μ` not s-finite, or a non-measurable orbit map) the kernel may be $`0`. -/
 noncomputable def sphereKernel (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ) :
     Kernel ℝ (κ → ℂ) :=
   ((Kernel.id ×ₖ Kernel.const ℝ μ).map fun p ↦ spherePoint k p.1 p.2).withDensity
@@ -157,8 +169,9 @@ private theorem sphereKernel_of_not_sFinite (μ : Measure (unitaryGroupOf (1 : M
     Kernel.prod_of_not_isSFiniteKernel_right _ (by rwa [Kernel.isSFiniteKernel_const])]
   simp
 
-/-- **Fibre support of `sphereKernel`.** For `0 ≤ r`, the measure `sphereKernel μ k r` is
-concentrated on the sphere `{ω | ∑ i, ‖ω i‖ ^ 2 = r}` of squared radius `r` in `κ → ℂ`. -/
+/-- *Fibre support of {name}`sphereKernel`.* For $`0 \le r`, the measure {lean}`sphereKernel μ k r`
+is concentrated on the sphere $`\{\omega \mid \sum_i \|\omega_i\|^2 = r\}` of squared radius
+{lean}`r` in $`\kappa \to \mathbb{C}`. -/
 theorem sphereKernel_ae_sum_norm_sq_eq (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ)
     {r : ℝ} (hr : 0 ≤ r) : ∀ᵐ ω ∂sphereKernel μ k r, ∑ i, ‖ω i‖ ^ 2 = r := by
   by_cases hμ : SFinite μ; swap
@@ -172,8 +185,8 @@ theorem sphereKernel_ae_sum_norm_sq_eq (μ : Measure (unitaryGroupOf (1 : Matrix
       (ae_of_all _ fun h ↦ sum_norm_sq_spherePoint k hr h)
   · simp [sphereKernel_of_not_measurable μ k hm]
 
-/-- For `1 < Fintype.card κ`, the kernel `sphereKernel μ k` vanishes at every nonpositive squared
-radius. -/
+/-- For {lean}`1 < Fintype.card κ`, the kernel {lean}`sphereKernel μ k` vanishes at every
+nonpositive squared radius. -/
 theorem sphereKernel_of_nonpos (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ)
     (hκ : 1 < Fintype.card κ) {r : ℝ} (hr : r ≤ 0) : sphereKernel μ k r = 0 := by
   by_cases hμ : SFinite μ; swap
@@ -183,8 +196,9 @@ theorem sphereKernel_of_nonpos (μ : Measure (unitaryGroupOf (1 : Matrix κ κ �
       zero_pow (Nat.sub_ne_zero_of_lt hκ), mul_zero, zero_div, ENNReal.ofReal_zero, zero_smul]
   · exact sphereKernel_of_not_measurable μ k hm r
 
-/-- For any finite measure `μ` on `U(κ)` and any continuous `f : (κ → ℂ) → ℝ≥0`, the lower integral
-of `f` against `sphereKernel μ k r` depends continuously on `r : ℝ`. -/
+/-- For any finite measure {lean}`μ` on $`U(\kappa)` and any continuous
+$`f : (\kappa \to \mathbb{C}) \to \mathbb{R}\ge0`, the lower integral of {lean}`f` against
+$`\operatorname{sphereKernel}(\mu, k, r)` depends continuously on $`r : \mathbb{R}`. -/
 theorem continuous_lintegral_sphereKernel (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ)))
     [IsFiniteMeasure μ] (k : κ) {f : (κ → ℂ) → ℝ≥0} (hf : Continuous f) :
     Continuous fun r : ℝ ↦ ∫⁻ x, (f x : ℝ≥0∞) ∂sphereKernel μ k r := by
@@ -220,10 +234,11 @@ theorem continuous_lintegral_sphereKernel (μ : Measure (unitaryGroupOf (1 : Mat
     exact ae_of_all _ fun h ↦ hM _ (spherePoint_mem_closedBall k hr_le h)
   · simp [sphereKernel_of_not_measurable μ k hm, continuous_const]
 
-/-- **Closed-ball mass bound for `sphereKernel`.** For any measure `μ` on `U(κ)`, every sphere fibre
-`sphereKernel μ k r` gives the sup-norm closed ball of radius `R` in `κ → ℂ` (the polydisc
-`{ω | ∀ i, ‖ω i‖ ≤ R}`) mass at most `π ^ m (m R²) ^ (m - 1) / (m - 1)! * μ univ`, where
-`m = Fintype.card κ`. -/
+/-- *Closed-ball mass bound for {name}`sphereKernel`.* For any measure {lean}`μ` on $`U(\kappa)`,
+every sphere fibre {lean}`sphereKernel μ k r` gives the sup-norm closed ball of radius {lean}`R` in
+$`\kappa \to \mathbb{C}` (the polydisc $`\{\omega \mid \forall i,\ \|\omega_i\| \le R\}`) mass at
+most $`\pi^m (m R^2)^{m - 1} / (m - 1)! \cdot \mu(\operatorname{univ})`, where $`m` =
+{name}`Fintype.card` $`\kappa`. -/
 theorem sphereKernel_closedBall_le (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) (k : κ)
     (r R : ℝ) :
     sphereKernel μ k r (Metric.closedBall 0 R) ≤
@@ -258,7 +273,7 @@ private theorem measurable_spherePoint (k : κ) :
     ((continuous_single k).comp (Complex.continuous_ofReal.comp
       (Real.continuous_sqrt.comp continuous_fst))).measurable)
 
-/-- Explicit formula for `sphereKernel μ k r` as a scaled pushforward of `μ`. -/
+/-- Explicit formula for {lean}`sphereKernel μ k r` as a scaled pushforward of {lean}`μ`. -/
 theorem sphereKernel_apply (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) [SFinite μ] (k : κ)
     (r : ℝ) :
     sphereKernel μ k r =
@@ -272,7 +287,8 @@ theorem sphereKernel_apply (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))
   unfold spherePoint
   rfl
 
-/-- Integrating an a.e. measurable function `g : (κ → ℂ) → ℝ≥0∞` against `sphereKernel μ k r`. -/
+/-- Integrating an a.e. measurable function $`g : (\kappa \to \mathbb{C}) \to \mathbb{R}\ge0\infty`
+against {lean}`sphereKernel μ k r`. -/
 theorem lintegral_sphereKernel (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) [SFinite μ]
     (k : κ) (r : ℝ) {g : (κ → ℂ) → ℝ≥0∞} (hg : AEMeasurable g (sphereKernel μ k r)) :
     ∫⁻ x, g x ∂sphereKernel μ k r =
@@ -287,9 +303,11 @@ theorem lintegral_sphereKernel (μ : Measure (unitaryGroupOf (1 : Matrix κ κ �
       lintegral_map' (hg.mono_ac (Measure.absolutelyContinuous_smul hc0))
         (measurable_spherePoint_fibre (measurable_spherePoint k) r).aemeasurable, smul_eq_mul]
 
-/-- **Sphere-fibre disintegration of Lebesgue measure on `ℂ^κ`.** For `1 < Fintype.card κ` and a
-right-invariant probability measure `μ` on `U(κ)`, integrating `F (∑ i, ‖ω i‖ ^ 2, ω)` over `ℂ^κ`
-equals iterating the integral against `sphereKernel μ k r` and Lebesgue measure in `r : ℝ`. -/
+/-- *Sphere-fibre disintegration of Lebesgue measure on $`\mathbb{C}^{\kappa}`.* For
+{lean}`1 < Fintype.card κ` and a right-invariant probability measure {lean}`μ` on $`U(\kappa)`,
+integrating $`F(\sum_i \|\omega_i\|^2, \omega)` over $`\mathbb{C}^{\kappa}` equals iterating the
+integral against $`\operatorname{sphereKernel}(\mu, k, r)` and Lebesgue measure in
+$`r : \mathbb{R}`. -/
 theorem lintegral_eq_lintegral_sphereKernel
     (μ : Measure (unitaryGroupOf (1 : Matrix κ κ ℂ))) [IsProbabilityMeasure μ]
     [μ.IsMulRightInvariant] (hκ : 1 < Fintype.card κ) (k : κ)

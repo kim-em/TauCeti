@@ -8,36 +8,39 @@ module
 public import TauCeti.Analysis.Matrix.Resolvent.Basic
 public import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of Hermitian matrix resolvents
 
-For `R_A(z) = (A - z • 1)⁻¹`, the resolvent identity controls changes in the matrix and
-spectral parameter. For Hermitian `A` and `B` and non-real `z` and `w`,
+For $`R_A(z) = (A - z \cdot 1)^{-1}`, the resolvent identity controls changes in the matrix and
+spectral parameter. For Hermitian $`A` and $`B` and non-real $`z` and $`w`,
 
-`‖R_A(z) - R_B(w)‖ ≤ |Im z|⁻¹ ‖(B - A) + (z - w) • 1‖ |Im w|⁻¹`.
+$`\|R_A(z) - R_B(w)\| \le |\operatorname{Im} z|^{-1} \, \|(B - A) + (z - w) \cdot 1\| \, |\operatorname{Im} w|^{-1}`.
 
-The two useful specializations bound perturbations of the matrix at fixed `z`, and changes of
-the spectral parameter at fixed `A`. The bounds use the Euclidean operator norm and also cover
+The two useful specializations bound perturbations of the matrix at fixed $`z`, and changes of
+the spectral parameter at fixed $`A`. The bounds use the Euclidean operator norm and also cover
 empty matrices; an entrywise corollary follows from the operator-norm estimate.
 
 ## Main results
 
-* `Matrix.inv_sub_smul_one_sub_inv_sub_smul_one`: the algebraic resolvent identity.
-* `Matrix.IsHermitian.inv_sub_smul_one_sub_inv_sub_smul_one`: the joint resolvent identity.
-* `Matrix.IsHermitian.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_add`: a joint bound in terms
-  of the sizes of the two perturbations.
-* `Matrix.IsHermitian.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_matrix` and
-  `Matrix.IsHermitian.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_parameter`: fixed-parameter
-  and fixed-matrix specializations.
-* `Matrix.IsHermitian.norm_inv_sub_smul_one_apply_sub_inv_sub_smul_one_apply_le`: the entrywise
-  joint bound.
-* `Matrix.IsHermitian.norm_star_dotProduct_inv_sub_smul_one_mulVec_sub_le`: the fixed-parameter
-  bound for the sesquilinear forms `v* R_A(z) w` of the resolvent.
+* {name}`Matrix.inv_sub_smul_one_sub_inv_sub_smul_one`: the algebraic resolvent identity.
+* {name}`Matrix.IsHermitian.inv_sub_smul_one_sub_inv_sub_smul_one`: the joint resolvent identity.
+* {forward}`Matrix.IsHermitian.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_add`: a joint bound in
+  terms of the sizes of the two perturbations.
+* {forward}`Matrix.IsHermitian.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_matrix` and
+  {forward}`Matrix.IsHermitian.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_parameter`:
+  fixed-parameter and fixed-matrix specializations.
+* {forward}`Matrix.IsHermitian.norm_inv_sub_smul_one_apply_sub_inv_sub_smul_one_apply_le`: the
+  entrywise joint bound.
+* {forward}`Matrix.IsHermitian.norm_star_dotProduct_inv_sub_smul_one_mulVec_sub_le`: the
+  fixed-parameter bound for the sesquilinear forms $`v^* R_A(z) w` of the resolvent.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, §2.4.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, §2.4.
 -/
 
 public section
@@ -99,9 +102,10 @@ theorem norm_inv_sub_smul_one_sub_inv_sub_smul_one_le_matrix
       |RCLike.im z|⁻¹ * ‖B - A‖ * |RCLike.im z|⁻¹ := by
   simpa using hA.norm_inv_sub_smul_one_sub_inv_sub_smul_one_le hB hz hz
 
-/-- At a fixed non-real parameter, the sesquilinear form `v* R_A(z) w` of the resolvent is
-Lipschitz in the matrix: replacing `A` by `B` moves it by at most
-`‖v‖ |Im z|⁻¹ ‖B - A‖ |Im z|⁻¹ ‖w‖`, for the Euclidean norms of `v` and `w`. -/
+/-- At a fixed non-real parameter, the sesquilinear form $`v^* R_A(z) w` of the resolvent is
+Lipschitz in the matrix: replacing {lean}`A` by {lean}`B` moves it by at most
+$`\|v\| \, |\operatorname{Im} z|^{-1} \, \|B - A\| \, |\operatorname{Im} z|^{-1} \, \|w\|`, for the
+Euclidean norms of {lean}`v` and {lean}`w`. -/
 theorem norm_star_dotProduct_inv_sub_smul_one_mulVec_sub_le
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hz : RCLike.im z ≠ 0) (v w : n → 𝕜) :
     ‖star v ⬝ᵥ (A - z • 1)⁻¹ *ᵥ w - star v ⬝ᵥ (B - z • 1)⁻¹ *ᵥ w‖ ≤

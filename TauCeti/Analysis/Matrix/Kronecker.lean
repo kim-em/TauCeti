@@ -8,29 +8,34 @@ module
 public import TauCeti.Analysis.Matrix.Exponential.Log
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional calculus of Kronecker products
 
-For square matrices `A` over `𝕜 = ℝ` or `ℂ` (any `RCLike` field), the maps `A ↦ A ⊗ₖ 1` and
-`B ↦ 1 ⊗ₖ B` are continuous unital ⋆-algebra homomorphisms, so they commute with the continuous
-functional calculus: `cfc f (A ⊗ₖ 1) = cfc f A ⊗ₖ 1` and `cfc f (1 ⊗ₖ B) = 1 ⊗ₖ cfc f B`. The two
-factors `A ⊗ₖ 1` and `1 ⊗ₖ B` of `A ⊗ₖ B` commute, so for positive definite `A` and `B` the
-logarithm of their Kronecker product splits as a sum,
-`log (A ⊗ₖ B) = log A ⊗ₖ 1 + 1 ⊗ₖ log B`.
+For square matrices $`A` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike`
+field), the maps $`A \mapsto A \otimes 1` and $`B \mapsto 1 \otimes B` are continuous unital
+⋆-algebra homomorphisms, so they commute with the continuous functional calculus:
+$`\operatorname{cfc}(f, A \otimes 1) = \operatorname{cfc}(f, A) \otimes 1` and
+$`\operatorname{cfc}(f, 1 \otimes B) = 1 \otimes \operatorname{cfc}(f, B)`. The two factors
+$`A \otimes 1` and $`1 \otimes B` of $`A \otimes B` commute, so for positive definite $`A` and $`B`
+the logarithm of their Kronecker product splits as a sum,
+$`\log(A \otimes B) = \log(A) \otimes 1 + 1 \otimes \log(B)`.
 
-When the index `m × n` labels a basis of the tensor product of two finite quantum systems, this is
-the additivity of the logarithm of a product state, which underlies the subadditivity of the von
-Neumann entropy (`TauCeti/Analysis/Matrix/Entropy.lean`).
+When the index $`m \times n` labels a basis of the tensor product of two finite quantum systems,
+this is the additivity of the logarithm of a product state, which underlies the subadditivity of the
+von Neumann entropy ({module -checked}`TauCeti.Analysis.Matrix.Entropy`).
 
 ## Main results
 
-* `Matrix.cfc_kronecker_one`, `Matrix.cfc_one_kronecker`: the functional calculus commutes with
-  tensoring by the identity on either side;
-* `Matrix.PosDef.cfc_log_kronecker`: `log (A ⊗ₖ B) = log A ⊗ₖ 1 + 1 ⊗ₖ log B` for positive
-  definite `A` and `B`;
-* `Matrix.PosDef.cfc_rpow_kronecker`: `(A ⊗ₖ B) ^ p = A ^ p ⊗ₖ B ^ p` for positive definite `A`
-  and `B`.
+* {forward}`Matrix.cfc_kronecker_one`, {forward}`Matrix.cfc_one_kronecker`: the functional calculus
+  commutes with tensoring by the identity on either side;
+* {forward}`Matrix.PosDef.cfc_log_kronecker`:
+  $`\log(A \otimes B) = \log(A) \otimes 1 + 1 \otimes \log(B)` for positive definite $`A` and $`B`;
+* {forward}`Matrix.PosDef.cfc_rpow_kronecker`: $`(A \otimes B)^p = A^p \otimes B^p` for positive
+  definite $`A` and $`B`.
 -/
 
 public section
@@ -76,7 +81,7 @@ theorem cfc_one_kronecker (f : ℝ → ℝ) (B : Matrix n n 𝕜) :
   rw [cfc_apply_of_not_predicate B hB, cfc_apply_of_not_predicate _ hB', kronecker_zero]
 
 /-- The logarithm of the Kronecker product of two positive definite matrices is
-`log A ⊗ₖ 1 + 1 ⊗ₖ log B`. -/
+$`\log(A) \otimes 1 + 1 \otimes \log(B)`. -/
 theorem PosDef.cfc_log_kronecker {A : Matrix m m 𝕜} {B : Matrix n n 𝕜} (hA : A.PosDef)
     (hB : B.PosDef) :
     cfc Real.log (A ⊗ₖ B) =

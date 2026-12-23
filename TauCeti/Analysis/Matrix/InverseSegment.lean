@@ -8,23 +8,26 @@ module
 public import TauCeti.Analysis.Matrix.PosDef
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of inverse matrix segments
 
-For real positive-definite matrices `A`, `B`, every entry of
-`((1 - t) • A + t • B)⁻¹` is interval integrable over `[0, 1]`. Its quadratic form at any
-fixed coordinate vector is interval integrable as well. These facts support integrating
-inverse segments, in particular when constructing segment-averaged inverse coefficients.
+For real positive-definite matrices $`A`, $`B`, every entry of $`((1 - t) \cdot A + t \cdot B)^{-1}`
+is interval integrable over $`[0, 1]`. Its quadratic form at any fixed coordinate vector is interval
+integrable as well. These facts support integrating inverse segments, in particular when
+constructing segment-averaged inverse coefficients.
 
 ## Main declarations
 
-* `Matrix.PosDef.intervalIntegrable_inv_segment_apply`: integrability of an inverse entry.
-* `Matrix.PosDef.intervalIntegrable_inv_segment_toQuadraticForm'`: integrability of an
+* {forward}`Matrix.PosDef.intervalIntegrable_inv_segment_apply`: integrability of an inverse entry.
+* {forward}`Matrix.PosDef.intervalIntegrable_inv_segment_toQuadraticForm'`: integrability of an
   inverse quadratic form.
 
-The statements are adapted from the
-[KLS formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
+The statements are adapted from the [KLS
+formalization](https://github.com/human-ai-mathematics/kls-lean/tree/e60bc39b18ef691263c66e2dba8d64726f18060d/formalization/FunctionalInequalities/Analysis/Matrix).
 -/
 
 public section

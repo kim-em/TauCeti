@@ -9,54 +9,65 @@ public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.NoncompactPart
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-norm identities for compact and noncompact block parts
 
 Over any seminormed additive commutative group, the compact and noncompact block parts
-`Matrix.compactPart ε A` and `Matrix.noncompactPart ε A` are orthogonal in
-Frobenius norm (`‖A‖ ^ 2 = ‖compactPart ε A‖ ^ 2 + ‖noncompactPart ε A‖ ^ 2`). For a matrix `A`
-over an `RCLike` field `𝕜` preserving `J = diagonal (fun i ↦ (ε i : 𝕜))` (`Aᴴ * J * A = J`),
-combining Frobenius Pythagoras with the algebraic block identity
-`Matrix.conjTranspose_compactPart_mul_compactPart_of_conjTranspose_mul_diagonal_mul_eq`
-gives
-`‖A‖ ^ 2 = Fintype.card n + 2 * ‖noncompactPart ε A‖ ^ 2`, which governs the localization of
-discrete-series matrix coefficients near the maximal compact subgroup.
+$`\operatorname{compactPart}(\varepsilon, A)` and $`\operatorname{noncompactPart}(\varepsilon, A)`
+are orthogonal in Frobenius norm
+($`\|A\|^2 = \|\operatorname{compactPart}(\varepsilon, A)\|^2 + \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`).
+For a matrix $`A` over an {name}`RCLike` field $`\mathbb{k}` preserving
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{k}))` ($`A^H J A = J`), combining
+Frobenius Pythagoras with the algebraic block identity
+{name}`Matrix.conjTranspose_compactPart_mul_compactPart_of_conjTranspose_mul_diagonal_mul_eq` gives
+$`\|A\|^2 = \operatorname{card}(n) + 2 \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`, which
+governs the localization of discrete-series matrix coefficients near the maximal compact subgroup.
 
-For such `A`, the distance from `A` to the identity is related to both the noncompact part and
-the real trace correction: row by row, `2 * re ((A - 1) i i)` is expressed through the noncompact
-entries of row `i` and the entries of row `i` of `A - 1`, and summing gives
-`‖A - 1‖ ^ 2 = 2 * ‖noncompactPart ε A‖ ^ 2 - 2 * re (trace (A - 1))`. Weighting the rows yields
-a bound on `a * ‖diagonal v * (A - 1)‖ ^ 2 + 2 * re (trace (diagonal w * (A - 1)))` by
-`2 * C * ‖noncompactPart ε A‖ ^ 2`, combining the weighted distance to `1` and real trace term.
+For such $`A`, the distance from $`A` to the identity is related to both the noncompact part and the
+real trace correction: row by row, $`2 \operatorname{re}((A - 1)_{i i})` is expressed through the
+noncompact entries of row $`i` and the entries of row $`i` of $`A - 1`, and summing gives
+$`\|A - 1\|^2 = 2 \|\operatorname{noncompactPart}(\varepsilon, A)\|^2 - 2 \operatorname{re}(\operatorname{trace}(A - 1))`.
+Weighting the rows yields a bound on
+$`a \|\operatorname{diagonal}(v) (A - 1)\|^2 + 2 \operatorname{re}(\operatorname{trace}(\operatorname{diagonal}(w) (A - 1)))`
+by $`2 C \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`, combining the weighted distance to
+$`1` and real trace term.
 
 ## Main results
 
-* `Matrix.frobenius_norm_sq_eq_norm_compactPart_sq_add_norm_noncompactPart_sq`:
-  `‖A‖ ^ 2 = ‖compactPart ε A‖ ^ 2 + ‖noncompactPart ε A‖ ^ 2`.
-* `frobenius_norm_sq_eq_card_add_two_mul_norm_noncompactPart_sq_of_conjTranspose_mul_mul_eq`:
-  `‖A‖ ^ 2 = Fintype.card n + 2 * ‖noncompactPart ε A‖ ^ 2`.
-* `TauCeti.two_mul_re_sub_one_apply_of_conjTranspose_mul_mul_eq`:
-  `2 * re ((A - 1) i i) = 2 * ∑ j, ‖noncompactPart ε A i j‖ ^ 2 - ∑ j, ‖(A - 1) i j‖ ^ 2`.
-* `TauCeti.frobenius_norm_sub_one_sq_of_conjTranspose_mul_mul_eq`:
-  `‖A - 1‖ ^ 2 = 2 * ‖noncompactPart ε A‖ ^ 2 - 2 * re (trace (A - 1))`.
-* `TauCeti.mul_frobenius_norm_diagonal_mul_sub_one_sq_add_two_mul_re_trace_le`:
-  `a * ‖diagonal v * (A - 1)‖ ^ 2 + 2 * re (trace (diagonal w * (A - 1))) ≤
-  2 * C * ‖noncompactPart ε A‖ ^ 2` whenever `a * v i ^ 2 ≤ w i` on every nonzero row `i` of
-  `A - 1` and `w i ≤ C` at every nonzero entry `(i, j)` of `noncompactPart ε A`.
-* `TauCeti.frobenius_norm_noncompactPart_diagonal_mul_conjTranspose_mul_diagonal`,
-  `TauCeti.frobenius_norm_noncompactPart_eq_of_conjTranspose_mul_diagonal_mul_eq`:
-  invariance of `‖noncompactPart ε ·‖` under the `J`-adjoint `A ↦ J * Aᴴ * J` and under right
-  inversion of a `J`-preserving matrix (`Aᴴ * J * A = J`, `A * B = 1`).
+* {forward}`Matrix.frobenius_norm_sq_eq_norm_compactPart_sq_add_norm_noncompactPart_sq`:
+  $`\|A\|^2 = \|\operatorname{compactPart}(\varepsilon, A)\|^2 + \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`.
+* {forward (full := Matrix.frobenius_norm_sq_eq_card_add_two_mul_norm_noncompactPart_sq_of_conjTranspose_mul_mul_eq)}`frobenius_norm_sq_eq_card_add_two_mul_norm_noncompactPart_sq_of_conjTranspose_mul_mul_eq`:
+  $`\|A\|^2 = \operatorname{card}(n) + 2 \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`.
+* {forward}`TauCeti.two_mul_re_sub_one_apply_of_conjTranspose_mul_mul_eq`:
+  $`2 \operatorname{re}((A - 1)_{i i}) = 2 \sum_j \|\operatorname{noncompactPart}(\varepsilon, A)_{i j}\|^2 - \sum_j \|(A - 1)_{i j}\|^2`.
+* {forward}`TauCeti.frobenius_norm_sub_one_sq_of_conjTranspose_mul_mul_eq`:
+  $`\|A - 1\|^2 = 2 \|\operatorname{noncompactPart}(\varepsilon, A)\|^2 - 2 \operatorname{re}(\operatorname{trace}(A - 1))`.
+* {forward}`TauCeti.mul_frobenius_norm_diagonal_mul_sub_one_sq_add_two_mul_re_trace_le`:
+  $`a \|\operatorname{diagonal}(v) (A - 1)\|^2 + 2 \operatorname{re}(\operatorname{trace}(\operatorname{diagonal}(w) (A - 1))) \le 2 C \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`
+  whenever $`a \cdot v(i)^2 \le w(i)` on every nonzero row $`i` of $`A - 1` and $`w i \le C` at
+  every nonzero entry $`(i, j)` of $`\operatorname{noncompactPart}(\varepsilon, A)`.
+* {forward}`TauCeti.frobenius_norm_noncompactPart_diagonal_mul_conjTranspose_mul_diagonal`,
+  {forward}`TauCeti.frobenius_norm_noncompactPart_eq_of_conjTranspose_mul_diagonal_mul_eq`:
+  invariance of $`\|\operatorname{noncompactPart}(\varepsilon, \cdot)\|` under the $`J`-adjoint
+  $`A \mapsto J A^H J` and under right inversion of a $`J`-preserving matrix ($`A^H J A = J`,
+  $`A \cdot B = 1`).
 
 ## References
 
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from `New.DiscreteSeries.noncompactPart`,
-  `two_mul_re_sub_one_apply`, `norm_sub_one_sq`, `norm_sq_add_re_trace_le`, and
-  `norm_noncompactPart_inv` in `src/New/Appendix/DiscreteSeries/Localization.lean`, generalized to
-  arbitrary sign types, `RCLike` / seminormed star rings, and real weights.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from the source's definition of the
+  noncompact part, its row-wise identity for twice the real part of the diagonal entries of
+  $`A - 1`, its identity for $`\|A - 1\|^2`, its weighted norm-plus-trace bound, and its lemma on
+  the noncompact part of the inverse in
+  [src/New/Appendix/DiscreteSeries/Localization.lean][Localization], generalized to arbitrary sign
+  types, {name}`RCLike` / seminormed star rings, and real weights.
+
+[Localization]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/Localization.lean
 -/
 
 public section
@@ -74,8 +85,9 @@ theorem frobenius_norm_sq_eq_norm_compactPart_sq_add_norm_noncompactPart_sq {n �
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   by_cases h : ε i = ε j <;> simp [h]
 
-/-- For `A` over an `RCLike` field `𝕜` preserving `J = diagonal (fun i ↦ (ε i : 𝕜))`
-(`Aᴴ * J * A = J`), `‖A‖ ^ 2 = Fintype.card n + 2 * ‖noncompactPart ε A‖ ^ 2`. -/
+/-- For {lean}`A` over an {name}`RCLike` field {lean}`𝕜` preserving
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{k}))` ($`A^H J A = J`),
+{lean}`‖A‖ ^ 2 = Fintype.card n + 2 * ‖noncompactPart ε A‖ ^ 2`. -/
 theorem frobenius_norm_sq_eq_card_add_two_mul_norm_noncompactPart_sq_of_conjTranspose_mul_mul_eq
     {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜] (ε : n → ℤˣ) {A : Matrix n n 𝕜}
     (hA : Aᴴ * diagonal (fun i ↦ (ε i : 𝕜)) * A = diagonal (fun i ↦ (ε i : 𝕜))) :
@@ -89,9 +101,11 @@ end Matrix
 
 namespace TauCeti
 
-/-- Row-wise `A - 1` identity: for `A` preserving `J = diagonal (fun i ↦ (ε i : 𝕜))`
-(`Aᴴ * J * A = J`) and every row `i`,
-`2 * re ((A - 1) i i) = 2 * ∑ j, ‖noncompactPart ε A i j‖ ^ 2 - ∑ j, ‖(A - 1) i j‖ ^ 2`. -/
+/-- Row-wise $`A - 1` identity: for {lean}`A` preserving
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{k}))` ($`A^H J A = J`) and every
+row {lean}`i`,
+$`2 \operatorname{re}((A - 1)_{i i}) = 2 \sum_j \|\operatorname{noncompactPart}(\varepsilon, A)_{i j}\|^2 - \sum_j \|(A - 1)_{i j}\|^2`.
+-/
 theorem two_mul_re_sub_one_apply_of_conjTranspose_mul_mul_eq {n 𝕜 : Type*} [Fintype n]
     [DecidableEq n] [RCLike 𝕜] (ε : n → ℤˣ) {A : Matrix n n 𝕜}
     (hA : Aᴴ * diagonal (fun i ↦ (ε i : 𝕜)) * A = diagonal (fun i ↦ (ε i : 𝕜))) (i : n) :
@@ -131,8 +145,9 @@ theorem two_mul_re_sub_one_apply_of_conjTranspose_mul_mul_eq {n 𝕜 : Type*} [F
     Matrix.sub_apply, Matrix.one_apply_eq, map_sub, RCLike.one_re]
   linarith
 
-/-- For `A` preserving `J = diagonal (fun i ↦ (ε i : 𝕜))` (`Aᴴ * J * A = J`),
-`‖A - 1‖ ^ 2 = 2 * ‖noncompactPart ε A‖ ^ 2 - 2 * RCLike.re (A - 1).trace`. -/
+/-- For {lean}`A` preserving $`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{k}))`
+($`A^H J A = J`), {lean}`‖A - 1‖ ^ 2 = 2 * ‖noncompactPart ε A‖ ^ 2 - 2 * RCLike.re (A - 1).trace`.
+-/
 theorem frobenius_norm_sub_one_sq_of_conjTranspose_mul_mul_eq {n 𝕜 : Type*} [Fintype n]
     [DecidableEq n] [RCLike 𝕜] (ε : n → ℤˣ) {A : Matrix n n 𝕜}
     (hA : Aᴴ * diagonal (fun i ↦ (ε i : 𝕜)) * A = diagonal (fun i ↦ (ε i : 𝕜))) :
@@ -145,12 +160,13 @@ theorem frobenius_norm_sub_one_sq_of_conjTranspose_mul_mul_eq {n 𝕜 : Type*} [
     h_one, trace_sub, trace_one, map_sub, RCLike.natCast_re]
   ring
 
-/-- Weighted localization bound: for `A` preserving `J = diagonal (fun i ↦ (ε i : 𝕜))`
-(`Aᴴ * J * A = J`), real constants `a`, `C` and real row weights `v`, `w`,
-`a * ‖diagonal v * (A - 1)‖ ^ 2 + 2 * re (trace (diagonal w * (A - 1))) ≤
-2 * C * ‖noncompactPart ε A‖ ^ 2`, provided `a * v i ^ 2 ≤ w i` for every row `i` where `A - 1`
-has a nonzero entry (`h_lower`), and `w i ≤ C` for every `(i, j)` where `noncompactPart ε A i j ≠ 0`
-(`h_upper`). -/
+/-- Weighted localization bound: for {lean}`A` preserving
+$`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : \mathbb{k}))` ($`A^H J A = J`), real
+constants {lean}`a`, {lean}`C` and real row weights {lean}`v`, {lean}`w`,
+$`a \|\operatorname{diagonal}(v) (A - 1)\|^2 + 2 \operatorname{re}(\operatorname{trace}(\operatorname{diagonal}(w) (A - 1))) \le 2 C \|\operatorname{noncompactPart}(\varepsilon, A)\|^2`,
+provided $`a \cdot v(i)^2 \le w(i)` for every row $`i` where $`A - 1` has a nonzero entry
+({lean}`h_lower`), and $`w i \le C` for every $`(i, j)` where
+$`\operatorname{noncompactPart}(\varepsilon, A, i, j) \ne 0` ({lean}`h_upper`). -/
 theorem mul_frobenius_norm_diagonal_mul_sub_one_sq_add_two_mul_re_trace_le {n 𝕜 : Type*} [Fintype n]
     [DecidableEq n] [RCLike 𝕜] (ε : n → ℤˣ) {A : Matrix n n 𝕜}
     (hA : Aᴴ * diagonal (fun i ↦ (ε i : 𝕜)) * A = diagonal (fun i ↦ (ε i : 𝕜)))
@@ -188,9 +204,9 @@ theorem mul_frobenius_norm_diagonal_mul_sub_one_sq_add_two_mul_re_trace_le {n �
       simp [h]
   linarith [h_noncompact i]
 
-/-- Over a seminormed ring `K` with `[StarAddMonoid K]` and `[NormedStarGroup K]`, the `J`-adjoint
-`J * Aᴴ * J` (for `J = diagonal (fun i ↦ (ε i : K))`) has the same noncompact-part Frobenius norm
-as `A`. -/
+/-- Over a seminormed ring {lean}`K` with {lean}`[StarAddMonoid K]` and {lean}`[NormedStarGroup K]`,
+the $`J`-adjoint $`J A^H J` (for $`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : K))`) has
+the same noncompact-part Frobenius norm as {lean}`A`. -/
 theorem frobenius_norm_noncompactPart_diagonal_mul_conjTranspose_mul_diagonal
     {n K : Type*} [Fintype n] [DecidableEq n] [SeminormedRing K]
     [StarAddMonoid K] [NormedStarGroup K] (ε : n → ℤˣ) (A : Matrix n n K) :
@@ -199,8 +215,9 @@ theorem frobenius_norm_noncompactPart_diagonal_mul_conjTranspose_mul_diagonal
   rw [noncompactPart_diagonal_mul_mul_diagonal, norm_neg, ← conjTranspose_noncompactPart,
     Matrix.frobenius_norm_conjTranspose]
 
-/-- For a matrix `A` preserving `J = diagonal (fun i ↦ (ε i : K))` (`Aᴴ * J * A = J`) with right
-inverse `B` (`A * B = 1`), the noncompact parts of `B` and `A` have the same Frobenius norm. -/
+/-- For a matrix {lean}`A` preserving $`J = \operatorname{diagonal}(i \mapsto (\varepsilon(i) : K))`
+($`A^H J A = J`) with right inverse {lean}`B` ($`A \cdot B = 1`), the noncompact parts of {lean}`B`
+and {lean}`A` have the same Frobenius norm. -/
 theorem frobenius_norm_noncompactPart_eq_of_conjTranspose_mul_diagonal_mul_eq
     {n K : Type*} [Fintype n] [DecidableEq n] [SeminormedRing K]
     [StarAddMonoid K] [NormedStarGroup K] {ε : n → ℤˣ} {A B : Matrix n n K}

@@ -12,33 +12,40 @@ import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.Analysis.Matrix.GramFactorization.Fiber
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Diagonal.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's theorem in the maximal compact subgroup of an indefinite unitary group
 
-For the signature matrix `J = diag s` of a sign vector `s : n → ℤˣ`, the unitary matrices
-commuting with `J` are those of `U(n) ∩ U(J)`, the maximal compact subgroup of the indefinite
-unitary group `U(J)`. Restricting `X` to the coordinates of either sign and taking the Gram
-matrix of the columns gives `(Xᴴ X ± Xᴴ J X) / 2`. So two matrices with the same Gram matrices
-for the identity and for `J` differ by an element of `U(n) ∩ U(J)`. In particular, any two
-isotropic frames for `J` with orthonormal columns do.
+For the signature matrix $`J = \operatorname{diag}(s)` of a sign vector $`s : n \to \mathbb{Z}^x`,
+the unitary matrices commuting with $`J` are those of $`U(n) \cap U(J)`, the maximal compact
+subgroup of the indefinite unitary group $`U(J)`. Restricting $`X` to the coordinates of either sign
+and taking the Gram matrix of the columns gives $`(X^H X \pm X^H J X) / 2`. So two matrices with the
+same Gram matrices for the identity and for $`J` differ by an element of $`U(n) \cap U(J)`. In
+particular, any two isotropic frames for $`J` with orthonormal columns do.
 
-Applied at an infinite place, with `P` the frames with orthonormal columns and `C = U(n) ∩ U(J)`,
-this supplies the Witt hypothesis of the abstract factorization
-`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`.
+Applied at an infinite place, with $`P` the frames with orthonormal columns and
+$`C = U(n) \cap U(J)`, this supplies the Witt hypothesis of the abstract factorization
+{name (scope := "TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplitting.Iwasawa")}`TauCeti.IsotropicSplitting.exists_mul_mul_k_eq_k_mul_of_witt`.
 
 ## Main results
 
-* `TauCeti.exists_mem_unitaryGroup_commute_diagonal_mul_eq`: equal Gram matrices for the identity
-  and for `diag s` give a unitary matrix commuting with `diag s` and carrying `X` to `Y`.
-* `TauCeti.exists_mem_unitarySubgroup_subgroupOf_unitaryGroupOf_diagonal_mul_eq`: the same, with
-  the carrying matrix in the subgroup `U(n) ∩ U(diag s)` of `U(diag s)`.
+* {forward}`TauCeti.exists_mem_unitaryGroup_commute_diagonal_mul_eq`: equal Gram matrices for the
+  identity and for $`\operatorname{diag}(s)` give a unitary matrix commuting with
+  $`\operatorname{diag}(s)` and carrying $`X` to $`Y`.
+* {forward}`TauCeti.exists_mem_unitarySubgroup_subgroupOf_unitaryGroupOf_diagonal_mul_eq`: the same,
+  with the carrying matrix in the subgroup $`U(n) \cap U(\operatorname{diag}(s))` of
+  $`U(\operatorname{diag}(s))`.
 
 ## Provenance
 
-Adapted from `New.Space.Splitting.exists_unitary_mul_eq_of_isotropic` in
-`src/Lib/Adelic/Witt/IwasawaDecomposition.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-commit 72fead1, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on unitary factorization of isotropic frames in
+[src/Lib/Adelic/Witt/IwasawaDecomposition.lean][IwasawaDecomposition] of grh-lean
+(https://github.com/lsernau/grh-lean, commit 72fead1, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[IwasawaDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Witt/IwasawaDecomposition.lean
 -/
 
 public section
@@ -49,9 +56,9 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n p : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Witt's theorem in `U(n) ∩ U(diag s)`.** For a sign vector `s`, two matrices with the same
-Gram matrices for the identity and for `diag s` differ by a unitary matrix commuting with
-`diag s`. -/
+/-- *Witt's theorem in $`U(n) \cap U(\operatorname{diag}(s))`.* For a sign vector {lean}`s`, two
+matrices with the same Gram matrices for the identity and for {forward_lean}`diag s` differ by a
+unitary matrix commuting with {forward_lean}`diag s`. -/
 theorem exists_mem_unitaryGroup_commute_diagonal_mul_eq (s : n → ℤˣ) {X Y : Matrix n p 𝕜}
     (h₁ : Xᴴ * X = Yᴴ * Y)
     (h₂ : Xᴴ * diagonal (fun i ↦ ((s i : ℤ) : 𝕜)) * X =
@@ -67,10 +74,10 @@ theorem exists_mem_unitaryGroup_commute_diagonal_mul_eq (s : n → ℤˣ) {X Y :
   rintro hs
   exact hij (by rw [hs])
 
-/-- **Witt's theorem in the maximal compact subgroup of `U(diag s)`.** For a sign vector `s`, two
-matrices with the same Gram matrices for the identity and for `diag s` (for instance two isotropic
-frames with orthonormal columns) differ by an element of the subgroup `U(n) ∩ U(diag s)` of
-`U(diag s)`. -/
+/-- *Witt's theorem in the maximal compact subgroup of $`U(\operatorname{diag}(s))`.* For a sign
+vector {lean}`s`, two matrices with the same Gram matrices for the identity and for
+{forward_lean}`diag s` (for instance two isotropic frames with orthonormal columns) differ by an
+element of the subgroup $`U(n) \cap U(\operatorname{diag}(s))` of $`U(\operatorname{diag}(s))`. -/
 theorem exists_mem_unitarySubgroup_subgroupOf_unitaryGroupOf_diagonal_mul_eq (s : n → ℤˣ)
     {X Y : Matrix n p 𝕜} (h₁ : Xᴴ * X = Yᴴ * Y)
     (h₂ : Xᴴ * diagonal (fun i ↦ ((s i : ℤ) : 𝕜)) * X =

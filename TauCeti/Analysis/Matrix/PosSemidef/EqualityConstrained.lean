@@ -9,46 +9,53 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Order.Filter.Extr
 import TauCeti.Analysis.Matrix.EqualityConstrained
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex quadratics under linear equality constraints
 
-For a real positive semidefinite matrix `K`, a real matrix `F` and vectors `k`, `f₀`, this file
-treats the minimization of the convex quadratic `v ↦ vᵀ K v - 2 vᵀ k` over the affine set
-`Fᵀ v = f₀`, through the bordered linear system
+For a real positive semidefinite matrix $`K`, a real matrix $`F` and vectors $`k`, $`f_0`, this file
+treats the minimization of the convex quadratic $`v \mapsto v^T K v - 2 v^T k` over the affine set
+$`F^T v = f_0`, through the bordered linear system
 
-  `K w + F μ = k`, `Fᵀ w = f₀`
+  $`K w + F \mu = k`, $`F^T w = f_0`
 
-in the unknowns `w` and the multiplier `μ`. No assumption is made on the ranks of `K` and `F`.
+in the unknowns $`w` and the multiplier $`\mu`. No assumption is made on the ranks of $`K` and $`F`.
 In statistics this is the system of generalized least squares and of universal kriging.
 
 ## Main results
 
-* `Matrix.PosSemidef.isMinOn_dotProduct_mulVec_sub_iff`: a point `w` of the affine set
-  `Fᵀ v = f₀` minimizes the quadratic on that set if and only if `K w + F μ = k` for some `μ`.
-* `Matrix.PosSemidef.exists_mulVec_add_mulVec_eq_and_transpose_mulVec_eq`: the bordered system
-  has a solution whenever `k` is in the range of `K` and `f₀` in the range of `Fᵀ`.
-* `Matrix.PosSemidef.det_borderedMatrix_ne_zero_iff`: the bordered matrix `[[K, F], [Fᵀ, 0]]` is
-  nonsingular if and only if `F` has full column rank and `ker K ∩ ker Fᵀ = 0`;
-  `Matrix.PosDef.det_borderedMatrix_ne_zero`: this holds for positive definite `K` and `F` of
-  full column rank.
-* `Matrix.PosDef.isUnit_det_transpose_mul_inv_mul`: `Fᵀ K⁻¹ F` is nonsingular for positive
-  definite `K` and `F` of full column rank.
+* {forward}`Matrix.PosSemidef.isMinOn_dotProduct_mulVec_sub_iff`: a point $`w` of the affine set
+  $`F^T v = f_0` minimizes the quadratic on that set if and only if $`K w + F \mu = k` for some
+  $`\mu`.
+* {forward}`Matrix.PosSemidef.exists_mulVec_add_mulVec_eq_and_transpose_mulVec_eq`: the bordered
+  system has a solution whenever $`k` is in the range of $`K` and $`f_0` in the range of $`F^T`.
+* {forward}`Matrix.PosSemidef.det_borderedMatrix_ne_zero_iff`: the bordered matrix
+  $`[[K, F], [F^T, 0]]` is nonsingular if and only if $`F` has full column rank and
+  $`\ker K \cap \ker F^T = 0`; {forward}`Matrix.PosDef.det_borderedMatrix_ne_zero`: this holds for
+  positive definite $`K` and $`F` of full column rank.
+* {forward}`Matrix.PosDef.isUnit_det_transpose_mul_inv_mul`: $`F^T K^{-1} F` is nonsingular for
+  positive definite $`K` and $`F` of full column rank.
 
-The proofs are adapted from `isBLUP_iff`, `exists_krigingSystem`,
-`det_borderedMatrix_ne_zero_iff` and `det_borderedMatrix_ne_zero_of_posDef` in
-`MSSS/Geostatistics/Kriging.lean` of B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), where they are stated for covariance matrices.
+The proofs are adapted from the source's BLUP characterization theorem (isBLUP\_iff), the source's
+kriging-system existence theorem (exists\_krigingSystem),
+{forward (full := Matrix.PosSemidef.det_borderedMatrix_ne_zero_iff)}`det_borderedMatrix_ne_zero_iff`
+and the source's positive-definite nonvanishing lemma for the bordered determinant in
+[MSSS/Geostatistics/Kriging.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/Geostatistics/Kriging.lean)
+of B. Braams, [bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), where they are stated for covariance matrices.
 
-The first-order condition follows from `Matrix.isMinOn_dotProduct_mulVec_sub_iff`, the criterion
-for an arbitrary square matrix, by symmetry and positive semidefiniteness.
+The first-order condition follows from {name}`Matrix.isMinOn_dotProduct_mulVec_sub_iff`, the
+criterion for an arbitrary square matrix, by symmetry and positive semidefiniteness.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer Series in
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer Series in
   Statistics, Springer, 1999, §1.5, pp. 7–8.
-* J.-P. Chilès, P. Delfiner, *Geostatistics: Modeling Spatial Uncertainty*, 2nd ed., Wiley,
-  2012, p. 170 (nonsingularity of the bordered matrix for positive definite `K`).
+* J.-P. Chilès, P. Delfiner, _Geostatistics: Modeling Spatial Uncertainty_, 2nd ed., Wiley,
+  2012, p. 170 (nonsingularity of the bordered matrix for positive definite $`K`).
 -/
 
 public section
@@ -63,10 +70,10 @@ namespace PosSemidef
 
 variable {K : Matrix ι ι ℝ}
 
-/-- **First-order condition for a convex quadratic under linear equality constraints**: for a
-real positive semidefinite matrix `K` and a point `w` of the affine set `Fᵀ v = f₀`, the
-quadratic `v ↦ vᵀ K v - 2 vᵀ k` is least at `w` on that set if and only if `K w + F μ = k` for
-some multiplier `μ`. -/
+/-- *First-order condition for a convex quadratic under linear equality constraints*: for a real
+positive semidefinite matrix {lean}`K` and a point {lean}`w` of the affine set $`F^T v = f_0`, the
+quadratic $`v \mapsto v^T K v - 2 v^T k` is least at {lean}`w` on that set if and only if
+$`K w + F \mu = k` for some multiplier $`\mu`. -/
 theorem isMinOn_dotProduct_mulVec_sub_iff (hK : K.PosSemidef) (F : Matrix ι κ ℝ) (k : ι → ℝ)
     {f₀ : κ → ℝ} {w : ι → ℝ} (hw : Fᵀ *ᵥ w = f₀) :
     IsMinOn (fun v ↦ v ⬝ᵥ K *ᵥ v - 2 * (v ⬝ᵥ k)) {v | Fᵀ *ᵥ v = f₀} w ↔
@@ -90,8 +97,8 @@ theorem isMinOn_dotProduct_mulVec_sub_iff (hK : K.PosSemidef) (F : Matrix ι κ 
     rw [add_mulVec, dotProduct_add, ← hμ, dotProduct_add, hF]
     ring
 
-/-- The kernel of a symmetric bordered matrix with positive semidefinite leading block
-consists of vectors whose components are annihilated separately by `K`, `F` and `Fᵀ`. -/
+/-- The kernel of a symmetric bordered matrix with positive semidefinite leading block consists of
+vectors whose components are annihilated separately by {lean}`K`, {lean}`F` and $`F^T`. -/
 theorem fromBlocks_mulVec_eq_zero_iff (hK : K.PosSemidef) (F : Matrix ι κ ℝ)
     (u : ι → ℝ) (m : κ → ℝ) :
     fromBlocks K F Fᵀ 0 *ᵥ Sum.elim u m = 0 ↔
@@ -110,9 +117,9 @@ theorem fromBlocks_mulVec_eq_zero_iff (hK : K.PosSemidef) (F : Matrix ι κ ℝ)
   · rintro ⟨hu, hm, hr⟩
     simp [fromBlocks_mulVec, hu, hm, hr]
 
-/-- **Nonsingularity of the bordered matrix**: for a real positive semidefinite matrix `K`, the
-bordered matrix `[[K, F], [Fᵀ, 0]]` is nonsingular if and only if `F` has full column rank and
-`ker K ∩ ker Fᵀ = 0`. In particular it can be nonsingular for a singular `K`. -/
+/-- *Nonsingularity of the bordered matrix*: for a real positive semidefinite matrix {lean}`K`, the
+bordered matrix $`[[K, F], [F^T, 0]]` is nonsingular if and only if {lean}`F` has full column rank
+and $`\ker K \cap \ker F^T = 0`. In particular it can be nonsingular for a singular {lean}`K`. -/
 theorem det_borderedMatrix_ne_zero_iff [DecidableEq ι] [DecidableEq κ] (hK : K.PosSemidef)
     (F : Matrix ι κ ℝ) :
     (fromBlocks K F Fᵀ 0).det ≠ 0 ↔
@@ -133,9 +140,9 @@ theorem det_borderedMatrix_ne_zero_iff [DecidableEq ι] [DecidableEq κ] (hK : K
     obtain ⟨hu, hm, hr⟩ := (hK.fromBlocks_mulVec_eq_zero_iff F _ _).1 hv
     rw [hker _ hu hr, hF _ hm, Sum.elim_zero_zero]
 
-/-- **Solvability of the bordered system**: for a real positive semidefinite matrix `K`, the
-system `K w + F μ = k`, `Fᵀ w = f₀` has a solution whenever `k` is in the range of `K` and `f₀`
-in the range of `Fᵀ`, whatever the ranks of `K` and `F`. -/
+/-- *Solvability of the bordered system*: for a real positive semidefinite matrix {lean}`K`, the
+system $`K w + F \mu = k`, $`F^T w = f_0` has a solution whenever {lean}`k` is in the range of
+{lean}`K` and {lean}`f₀` in the range of $`F^T`, whatever the ranks of {lean}`K` and {lean}`F`. -/
 theorem exists_mulVec_add_mulVec_eq_and_transpose_mulVec_eq (hK : K.PosSemidef)
     (F : Matrix ι κ ℝ) {k : ι → ℝ} {f₀ : κ → ℝ} (hk : ∃ v, K *ᵥ v = k)
     (hf : ∃ w, Fᵀ *ᵥ w = f₀) : ∃ w μ, K *ᵥ w + F *ᵥ μ = k ∧ Fᵀ *ᵥ w = f₀ := by
@@ -160,16 +167,16 @@ theorem exists_mulVec_add_mulVec_eq_and_transpose_mulVec_eq (hK : K.PosSemidef)
 
 end PosSemidef
 
-/-- The bordered matrix `[[K, F], [Fᵀ, 0]]` is nonsingular for a real positive definite matrix
-`K` and a matrix `F` of full column rank. -/
+/-- The bordered matrix $`[[K, F], [F^T, 0]]` is nonsingular for a real positive definite matrix
+{lean}`K` and a matrix {lean}`F` of full column rank. -/
 theorem PosDef.det_borderedMatrix_ne_zero [DecidableEq ι] [DecidableEq κ] {K : Matrix ι ι ℝ}
     (hK : K.PosDef) {F : Matrix ι κ ℝ} (hF : Function.Injective F.mulVec) :
     (fromBlocks K F Fᵀ 0).det ≠ 0 :=
   (hK.posSemidef.det_borderedMatrix_ne_zero_iff F).2
     ⟨hF, fun _ hv _ ↦ hK.mulVec_injective (hv.trans (mulVec_zero _).symm)⟩
 
-/-- `Fᵀ K⁻¹ F` is nonsingular for a real positive definite `K` and a matrix `F` of full column
-rank. -/
+/-- $`F^T K^{-1} F` is nonsingular for a real positive definite {lean}`K` and a matrix {lean}`F` of
+full column rank. -/
 theorem PosDef.isUnit_det_transpose_mul_inv_mul [DecidableEq ι] [DecidableEq κ]
     {K : Matrix ι ι ℝ} (hK : K.PosDef) {F : Matrix ι κ ℝ} (hF : Function.Injective F.mulVec) :
     IsUnit (Fᵀ * K⁻¹ * F).det :=

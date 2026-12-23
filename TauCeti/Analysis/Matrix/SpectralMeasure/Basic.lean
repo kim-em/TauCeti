@@ -19,87 +19,101 @@ import TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal
 import TauCeti.MeasureTheory.Measure.Dirac
 
 import Mathlib.LinearAlgebra.Matrix.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical spectral measures of matrices
 
-For a Hermitian matrix `A` of positive size `n`, the empirical spectral measure
-`L_A = n⁻¹ ∑ᵢ δ_{λᵢ(A)}` is the probability measure on `ℝ` putting mass `1/n` at each eigenvalue,
-counted with multiplicity. For a general complex square matrix, the eigenvalue measure is the
-probability measure `n⁻¹ ∑ δ_z` on `ℂ`, the sum running over the roots of the characteristic
-polynomial with algebraic multiplicity. These are the basic objects of random matrix theory:
-global laws such as the semicircle and circular laws are limit theorems for them.
+For a Hermitian matrix $`A` of positive size $`n`, the empirical spectral measure
+$`L_A = n^{-1} \sum_i \delta_{\lambda_i(A)}` is the probability measure on $`\mathbb{R}` putting
+mass $`1/n` at each eigenvalue, counted with multiplicity. For a general complex square matrix, the
+eigenvalue measure is the probability measure $`n^{-1} \sum \delta_z` on $`\mathbb{C}`, the sum
+running over the roots of the characteristic polynomial with algebraic multiplicity. These are the
+basic objects of random matrix theory: global laws such as the semicircle and circular laws are
+limit theorems for them.
 
-Both measures are built from `TauCeti.Probability.empiricalMeasureOfFintype`, whose evaluation,
-integration and pushforward API applies to them directly. The Hermitian measure depends only on the
-characteristic polynomial, not on the basis or on the eigenvector choice, and its pushforward along
-`ℝ → ℂ` is the eigenvalue measure. The eigenvalue measure of a nilpotent matrix is the Dirac mass at
-`0`; this records that roots are counted with algebraic, not geometric, multiplicity.
+Both measures are built from {name}`TauCeti.Probability.empiricalMeasureOfFintype`, whose
+evaluation, integration and pushforward API applies to them directly. The Hermitian measure depends
+only on the characteristic polynomial, not on the basis or on the eigenvector choice, and its
+pushforward along $`\mathbb{R} \to \mathbb{C}` is the eigenvalue measure. The eigenvalue measure of
+a nilpotent matrix is the Dirac mass at $`0`; this records that roots are counted with algebraic,
+not geometric, multiplicity.
 
 The spectral measure depends continuously on the Hermitian matrix for the weak topology and
 measurably for the entrywise measurable structure. Thus a measurable random Hermitian matrix
 has a measurable empirical spectral measure, including when eigenvalues collide.
 
 The moments and the resolvent transform of the Hermitian spectral measure are normalized traces:
-`∫ x ^ k dL_A = n⁻¹ Re tr (A ^ k)` and, off the spectrum, `m_{L_A}(z) = n⁻¹ tr (A - z • 1)⁻¹`.
-These identities turn the moment method and the resolvent method for global laws into
-computations with traces of matrices.
+$`\int x^k \, dL_A = n^{-1} \operatorname{Re} \operatorname{tr}(A^k)` and, off the spectrum,
+$`m_{L_A}(z) = n^{-1} tr (A - z \cdot 1)^{-1}`. These identities turn the moment method and the
+resolvent method for global laws into computations with traces of matrices.
 
-If `A.charpoly = X ^ k * B.charpoly`, the spectral measure of `A` is the mixture of that of `B`
-and of the Dirac mass at `0`, with weights proportional to the size of `B` and to `k`. For the
-Gram matrices of a `card m × card n` matrix `A` with `card m ≤ card n` this is the exact
-zero-mass correction `L_{AᴴA} = (card m / card n) L_{AAᴴ} + (1 - card m / card n) δ₀`, and with
-`k = card n - card m` the resolvent transforms satisfy the companion identity
-`m_{L_{AᴴA}}(z) = (card m / card n) m_{L_{AAᴴ}}(z) - (k / card n) z⁻¹`. These relate the
-spectral measures of a sample covariance matrix `X * Xᴴ / n` and of its companion `Xᴴ * X / n`.
+If $`\operatorname{charpoly}(A) = X^k \cdot \operatorname{charpoly}(B)`, the spectral measure of
+$`A` is the mixture of that of $`B` and of the Dirac mass at $`0`, with weights proportional to the
+size of $`B` and to $`k`. For the Gram matrices of a
+$`\operatorname{card} m \times \operatorname{card} n` matrix $`A` with
+$`\operatorname{card} m \le \operatorname{card} n` this is the exact zero-mass correction
+$`L_{A^{H}A} = (\operatorname{card} m / \operatorname{card} n) L_{AA^{H}} + (1 - \operatorname{card} m / \operatorname{card} n) \delta_0`,
+and with $`k = \operatorname{card} n - \operatorname{card} m` the resolvent transforms satisfy the
+companion identity
+$`m_{L_{A^{H}A}}(z) = (\operatorname{card} m / \operatorname{card} n) m_{L_{AA^{H}}}(z) - (k / \operatorname{card} n) z^{-1}`.
+These relate the spectral measures of a sample covariance matrix $`X X^{H} / n` and of its companion
+$`X^{H} X / n`.
 
 ## Main definitions
 
-* `Matrix.spectralMeasure A hA` — the empirical spectral measure of a Hermitian matrix;
-* `Matrix.eigenvalueMeasure A` — the empirical measure of the characteristic roots of a complex
-  square matrix.
+* {forward}`Matrix.spectralMeasure` applied to $`A` and a proof $`hA` that it is Hermitian — the
+  empirical spectral measure of a Hermitian matrix;
+* {forward}`Matrix.eigenvalueMeasure` of $`A` — the empirical measure of the characteristic roots of
+  a complex square matrix.
 
 ## Main results
 
-* `Matrix.integrable_spectralMeasure` — every function is integrable against a spectral measure;
-* `Matrix.spectralMeasure_eq_of_charpoly_eq` — Hermitian matrices with the same characteristic
-  polynomial have the same spectral measure;
-* `Matrix.spectralMeasure_units_conj`, `Matrix.eigenvalueMeasure_units_conj` — both measures are
-  invariant under conjugation by an invertible matrix;
-* `Matrix.IsHermitian.spectralMeasure_pos_iff` — the spectral measure charges a set if and only if
-  some eigenvalue lies in it;
-* `Matrix.eigenvalueMeasure_apply` — the eigenvalue measure of a set is the proportion of
+* {forward}`Matrix.integrable_spectralMeasure` — every function is integrable against a spectral
+  measure;
+* {forward}`Matrix.spectralMeasure_eq_of_charpoly_eq` — Hermitian matrices with the same
+  characteristic polynomial have the same spectral measure;
+* {forward}`Matrix.spectralMeasure_units_conj`, {forward}`Matrix.eigenvalueMeasure_units_conj` —
+  both measures are invariant under conjugation by an invertible matrix;
+* {forward}`Matrix.IsHermitian.spectralMeasure_pos_iff` — the spectral measure charges a set if and
+  only if some eigenvalue lies in it;
+* {forward}`Matrix.eigenvalueMeasure_apply` — the eigenvalue measure of a set is the proportion of
   characteristic roots in it, counted with algebraic multiplicity;
-* `Matrix.map_spectralMeasure_ofReal` — for a complex Hermitian matrix, the eigenvalue measure is
-  the pushforward of the spectral measure along `ℝ → ℂ`;
-* `Matrix.spectralMeasure_apply_singleton_zero` — the zero atom has mass equal to the normalized
-  nullity;
-* `Matrix.charpoly_roots_filter_ne_zero_mul_eq` — rectangular products have the same nonzero
+* {forward}`Matrix.map_spectralMeasure_ofReal` — for a complex Hermitian matrix, the eigenvalue
+  measure is the pushforward of the spectral measure along $`\mathbb{R} \to \mathbb{C}`;
+* {forward}`Matrix.spectralMeasure_apply_singleton_zero` — the zero atom has mass equal to the
+  normalized nullity;
+* {name}`Matrix.charpoly_roots_filter_ne_zero_mul_eq` — rectangular products have the same nonzero
   characteristic roots, counted with multiplicity;
-* `Matrix.gram_spectralMeasure_moments_mul_card_eq` — their positive spectral moments agree after
-  weighting by the matrix dimensions;
-* `Matrix.PosSemidef.ae_mem_Ici_spectralMeasure` — the spectral measure of a positive-semidefinite
-  matrix is concentrated on the nonnegative reals;
-* `Matrix.eigenvalueMeasure_toMeasure_of_isNilpotent` — a nilpotent matrix has eigenvalue measure
-  `δ₀`;
-* `Matrix.integral_pow_spectralMeasure`, `Matrix.ofReal_integral_pow_spectralMeasure` — the `k`-th
-  moment of the spectral measure is the normalized trace of `A ^ k`;
-* `Matrix.resolventTransform_spectralMeasure` — the resolvent transform of the spectral measure is
-  the normalized trace of the resolvent `(A - z • 1)⁻¹`;
-* `Matrix.spectralMeasure_toMeasure_of_charpoly_eq_X_pow_mul`,
-  `Matrix.integral_spectralMeasure_of_charpoly_eq_X_pow_mul` and
-  `Matrix.resolventTransform_spectralMeasure_of_charpoly_eq_X_pow_mul` — the spectral measure, its
-  integrals and its resolvent transform when `A.charpoly = X ^ k * B.charpoly`;
-* `Matrix.spectralMeasure_conjTranspose_mul_self`, `Matrix.spectralMeasure_mul_conjTranspose_self`
-  — the zero-mass correction between the spectral measures of `Aᴴ * A` and `A * Aᴴ`;
-* `Matrix.IsHermitian.spectralMeasure_real_Iic` — the distribution function of the spectral measure
-  is the proportion of eigenvalues at most `t`.
+* {forward}`Matrix.gram_spectralMeasure_moments_mul_card_eq` — their positive spectral moments agree
+  after weighting by the matrix dimensions;
+* {forward}`Matrix.PosSemidef.ae_mem_Ici_spectralMeasure` — the spectral measure of a
+  positive-semidefinite matrix is concentrated on the nonnegative reals;
+* {forward}`Matrix.eigenvalueMeasure_toMeasure_of_isNilpotent` — a nilpotent matrix has eigenvalue
+  measure $`\delta_0`;
+* {forward}`Matrix.integral_pow_spectralMeasure`,
+  {forward}`Matrix.ofReal_integral_pow_spectralMeasure` — the $`k`-th moment of the spectral measure
+  is the normalized trace of $`A^k`;
+* {forward}`Matrix.resolventTransform_spectralMeasure` — the resolvent transform of the spectral
+  measure is the normalized trace of the resolvent $`(A - z \cdot 1)^{-1}`;
+* {forward}`Matrix.spectralMeasure_toMeasure_of_charpoly_eq_X_pow_mul`,
+  {forward}`Matrix.integral_spectralMeasure_of_charpoly_eq_X_pow_mul` and
+  {forward}`Matrix.resolventTransform_spectralMeasure_of_charpoly_eq_X_pow_mul` — the spectral
+  measure, its integrals and its resolvent transform when
+  $`\operatorname{charpoly}(A) = X^k \cdot \operatorname{charpoly}(B)`;
+* {forward}`Matrix.spectralMeasure_conjTranspose_mul_self`,
+  {forward}`Matrix.spectralMeasure_mul_conjTranspose_self` — the zero-mass correction between the
+  spectral measures of $`A^{H} A` and $`A A^{H}`;
+* {forward}`Matrix.IsHermitian.spectralMeasure_real_Iic` — the distribution function of the spectral
+  measure is the proportion of eigenvalues at most $`t`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.
-* T. Tao, *Topics in Random Matrix Theory*, American Mathematical Society (2012), §2.4.
+* T. Tao, _Topics in Random Matrix Theory_, American Mathematical Society (2012), §2.4.
 -/
 
 public section
@@ -115,8 +129,9 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
 variable [Nonempty n]
 
-/-- The empirical spectral measure `L_A = (card n)⁻¹ ∑ᵢ δ_{λᵢ(A)}` of a Hermitian matrix of
-positive size, with the eigenvalues counted with multiplicity. -/
+/-- The empirical spectral measure
+$`L_A = (\operatorname{card} n)^{-1} \sum_i \delta_{\lambda_i(A)}` of a Hermitian matrix of positive
+size, with the eigenvalues counted with multiplicity. -/
 def spectralMeasure (A : Matrix n n 𝕜) (hA : A.IsHermitian) : ProbabilityMeasure ℝ :=
   empiricalMeasureOfFintype hA.eigenvalues
 
@@ -158,7 +173,7 @@ theorem spectralMeasure_map {𝕜' : Type*} [RCLike 𝕜'] (A : Matrix n n 𝕜)
   have hf (r : ℝ) : f (r : 𝕜) = (r : 𝕜') := f.commutes r
   simpa [Multiset.map_map, Function.comp_def, hf] using h
 
-/-- Viewing a real symmetric matrix over an `RCLike` field preserves its spectral measure. -/
+/-- Viewing a real symmetric matrix over an {name}`RCLike` field preserves its spectral measure. -/
 @[simp]
 theorem spectralMeasure_map_algebraMap (A : Matrix n n ℝ)
     (hA : (A.map (algebraMap ℝ 𝕜)).IsHermitian) :
@@ -204,8 +219,8 @@ theorem spectralMeasure_apply (A : Matrix n n 𝕜) (hA : A.IsHermitian) {s : Se
   empiricalMeasureOfFintype_apply hs
 
 open Finset in
-/-- The distribution function of the spectral measure at `t` is the proportion of eigenvalues at
-most `t`, counted with multiplicity. -/
+/-- The distribution function of the spectral measure at {lean}`t` is the proportion of eigenvalues
+at most {lean}`t`, counted with multiplicity. -/
 theorem IsHermitian.spectralMeasure_real_Iic {A : Matrix n n 𝕜} (hA : A.IsHermitian) (t : ℝ) :
     (A.spectralMeasure hA : Measure ℝ).real (Set.Iic t) =
       (#{i | hA.eigenvalues₀ i ≤ t} : ℝ) / Fintype.card n := by
@@ -323,8 +338,8 @@ theorem lintegral_spectralMeasure (A : Matrix n n 𝕜) (hA : A.IsHermitian) (f 
       ((Fintype.card n : ℕ) : ℝ≥0∞)⁻¹ * ∑ i, f (hA.eigenvalues i) := by
   simp [spectralMeasure_def, lintegral_finsetSum_measure, lintegral_dirac, Finset.mul_sum]
 
-/-- The Lebesgue integral of `‖x ^ k‖` against the spectral measure of a Hermitian matrix `A` is
-at most `((card n) * ∑ i, ∑ j, ‖A i j‖) ^ k`. -/
+/-- The Lebesgue integral of $`\|x^k\|` against the spectral measure of a Hermitian matrix {lean}`A`
+is at most {lean}`((Fintype.card n : ℝ) * ∑ i, ∑ j, ‖A i j‖) ^ k`. -/
 theorem lintegral_ofReal_norm_pow_spectralMeasure_le (A : Matrix n n 𝕜) (hA : A.IsHermitian)
     (k : ℕ) :
     ∫⁻ x, ENNReal.ofReal ‖x ^ k‖ ∂(A.spectralMeasure hA : Measure ℝ) ≤
@@ -353,8 +368,9 @@ theorem lintegral_ofReal_norm_pow_spectralMeasure_le (A : Matrix n n 𝕜) (hA :
     _ = ENNReal.ofReal (M ^ k) :=
         ENNReal.inv_mul_cancel_left (by simp) (by simp)
 
-/-- The empirical measure `(card n)⁻¹ ∑ δ_z` of a complex square matrix of positive size, the
-sum running over the roots `z` of its characteristic polynomial with algebraic multiplicity. -/
+/-- The empirical measure $`(\operatorname{card} n)^{-1} \sum \delta_z` of a complex square matrix
+of positive size, the sum running over the roots $`z` of its characteristic polynomial with
+algebraic multiplicity. -/
 def eigenvalueMeasure (A : Matrix n n ℂ) : ProbabilityMeasure ℂ :=
   empiricalMeasureOfFintype fun z : A.charpoly.roots => (z : ℂ)
 
@@ -419,7 +435,7 @@ theorem integral_eigenvalueMeasure_diagonal {E : Type*} [NormedAddCommGroup E]
     toFiniteMeasure_empiricalMeasureOfFintype,
     integral_empiricalFiniteMeasure_of_measurableSingletonClass]
 
-/-- The eigenvalue measure of a `1 × 1` matrix is the Dirac mass at its only entry. -/
+/-- The eigenvalue measure of a $`1 \times 1` matrix is the Dirac mass at its only entry. -/
 theorem eigenvalueMeasure_of_subsingleton [Subsingleton n] (A : Matrix n n ℂ) (i : n) :
     A.eigenvalueMeasure = (Measure.dirac (A i i)).toProbabilityMeasure := by
   have hA : A = diagonal fun _ ↦ A i i := by
@@ -439,7 +455,7 @@ theorem eigenvalueMeasure_units_conj (M : (Matrix n n ℂ)ˣ) (A : Matrix n n �
   rw [eigenvalueMeasure_toMeasure, eigenvalueMeasure_toMeasure, charpoly_units_conj]
 
 /-- For a complex Hermitian matrix, the eigenvalue measure is the pushforward of the spectral
-measure along `ℝ → ℂ`. -/
+measure along $`\mathbb{R} \to \mathbb{C}`. -/
 theorem map_spectralMeasure_ofReal (A : Matrix n n ℂ) (hA : A.IsHermitian) :
     (A.spectralMeasure hA).map Complex.ofReal = A.eigenvalueMeasure := by
   rw [spectralMeasure_def, map_empiricalMeasureOfFintype Complex.measurable_ofReal,
@@ -447,8 +463,8 @@ theorem map_spectralMeasure_ofReal (A : Matrix n n ℂ) (hA : A.IsHermitian) :
   apply empiricalMeasureOfFintype_eq_of_map_univ_val_eq
   rw [Multiset.map_univ_coe, hA.roots_charpoly_eq_eigenvalues, RCLike.ofReal_eq_complex_ofReal]
 
-/-- A nilpotent complex matrix of positive size has eigenvalue measure `δ₀`: its characteristic
-polynomial is `X ^ n`, whose root `0` has algebraic multiplicity `n`. -/
+/-- A nilpotent complex matrix of positive size has eigenvalue measure $`\delta_0`: its
+characteristic polynomial is $`X^n`, whose root $`0` has algebraic multiplicity {lean}`n`. -/
 theorem eigenvalueMeasure_toMeasure_of_isNilpotent {A : Matrix n n ℂ} (hA : IsNilpotent A) :
     (A.eigenvalueMeasure : Measure ℂ) = Measure.dirac 0 := by
   have hchar : A.charpoly = X ^ Fintype.card n :=
@@ -457,23 +473,25 @@ theorem eigenvalueMeasure_toMeasure_of_isNilpotent {A : Matrix n n ℂ} (hA : Is
     Multiset.map_singleton, Multiset.sum_singleton, ← Nat.cast_smul_eq_nsmul ℝ≥0∞, smul_smul,
     ENNReal.inv_mul_cancel (by simp) (by simp), one_smul]
 
-/-- The `k`-th moment of the spectral measure of a Hermitian matrix is the normalized trace of
-`A ^ k`: `∫ x ^ k dL_A = (card n)⁻¹ * Re tr (A ^ k)`. -/
+/-- The {lean}`k`-th moment of the spectral measure of a Hermitian matrix is the normalized trace of
+$`A^k`: $`\int x^k \, dL_A = (\operatorname{card} n)^{-1} \operatorname{Re} \operatorname{tr}(A^k)`.
+-/
 theorem integral_pow_spectralMeasure (A : Matrix n n 𝕜) (hA : A.IsHermitian) (k : ℕ) :
     ∫ x, x ^ k ∂(A.spectralMeasure hA : Measure ℝ) =
       ((Fintype.card n : ℕ) : ℝ)⁻¹ * RCLike.re (A ^ k).trace := by
   rw [integral_spectralMeasure, smul_eq_mul, hA.trace_pow_eq_sum_eigenvalues_pow, map_sum]
   simp_rw [← RCLike.ofReal_pow, RCLike.ofReal_re]
 
-/-- Cast into `𝕜`, the `k`-th moment of the spectral measure of a Hermitian matrix is the
-normalized trace of `A ^ k` without taking a real part, since `A ^ k` is Hermitian. -/
+/-- Cast into {lean}`𝕜`, the {lean}`k`-th moment of the spectral measure of a Hermitian matrix is
+the normalized trace of $`A^k` without taking a real part, since $`A^k` is Hermitian. -/
 theorem ofReal_integral_pow_spectralMeasure (A : Matrix n n 𝕜) (hA : A.IsHermitian) (k : ℕ) :
     ((∫ x, x ^ k ∂(A.spectralMeasure hA : Measure ℝ) : ℝ) : 𝕜) =
       ((Fintype.card n : ℕ) : 𝕜)⁻¹ * (A ^ k).trace := by
   simp [integral_spectralMeasure, hA.trace_pow_eq_sum_eigenvalues_pow]
 
 /-- The positive moments of the two Gram-matrix spectral measures agree after weighting by the
-dimensions of their respective matrices, over any `RCLike` field and finite nonempty index types. -/
+dimensions of their respective matrices, over any {name}`RCLike` field and finite nonempty index
+types. -/
 theorem gram_spectralMeasure_moments_mul_card_eq {p q : Type*} [Fintype p] [DecidableEq p]
     [Nonempty p] [Fintype q] [DecidableEq q] [Nonempty q] (X : Matrix p q 𝕜) {k : ℕ}
     (hk : k ≠ 0) :
@@ -491,8 +509,9 @@ theorem gram_spectralMeasure_moments_mul_card_eq {p q : Type*} [Fintype p] [Deci
     exact_mod_cast (Fintype.card_pos : 0 < Fintype.card q).ne'
   field_simp [hp, hq]
 
-/-- Off the spectrum, the resolvent transform `m(z) = ∫ (x - z)⁻¹ dL_A(x)` of the spectral measure
-of a complex Hermitian matrix is the normalized trace of its resolvent `(A - z • 1)⁻¹`. -/
+/-- Off the spectrum, the resolvent transform $`m(z) = \int (x - z)^{-1} \, dL_A(x)` of the spectral
+measure of a complex Hermitian matrix is the normalized trace of its resolvent
+$`(A - z \cdot 1)^{-1}`. -/
 theorem resolventTransform_spectralMeasure (A : Matrix n n ℂ) (hA : A.IsHermitian) {z : ℂ}
     (hz : z ∉ spectrum ℂ A) :
     resolventTransform (A.spectralMeasure hA : Measure ℝ) z = A.normalizedResolventTrace z := by
@@ -505,9 +524,10 @@ section CharpolyXPowMul
 
 variable {m : Type*} [Fintype m] [DecidableEq m] [Nonempty m]
 
-/-- If the characteristic polynomial of a Hermitian matrix `A` of size `card n` is `X ^ k` times
-that of a Hermitian matrix `B` of size `card m`, then `L_A` is the mixture of `L_B` and of the
-Dirac mass at `0`, with weights `card m / card n` and `k / card n`. -/
+/-- If the characteristic polynomial of a Hermitian matrix {lean}`A` of size
+$`\operatorname{card} n` is $`X^k` times that of a Hermitian matrix {lean}`B` of size
+$`\operatorname{card} m`, then $`L_A` is the mixture of $`L_B` and of the Dirac mass at $`0`, with
+weights $`\operatorname{card} m / \operatorname{card} n` and $`k / \operatorname{card} n`. -/
 theorem spectralMeasure_toMeasure_of_charpoly_eq_X_pow_mul {A : Matrix n n 𝕜} {B : Matrix m m 𝕜}
     (hA : A.IsHermitian) (hB : B.IsHermitian) {k : ℕ} (h : A.charpoly = X ^ k * B.charpoly) :
     (A.spectralMeasure hA : Measure ℝ) =
@@ -522,10 +542,11 @@ theorem spectralMeasure_toMeasure_of_charpoly_eq_X_pow_mul {A : Matrix n n 𝕜}
   · rw [div_eq_mul_inv, mul_comm, ENNReal.inv_mul_cancel_left hm (by simp)]
   · rw [ENNReal.div_eq_inv_mul]
 
-/-- If the characteristic polynomial of a Hermitian matrix `A` of size `card n` is `X ^ k` times
-that of a Hermitian matrix `B` of size `card m`, then integrating against `L_A` is the weighted
-average of integrating against `L_B` and evaluating at `0`, with weights `card m / card n` and
-`k / card n`. -/
+/-- If the characteristic polynomial of a Hermitian matrix {lean}`A` of size
+$`\operatorname{card} n` is $`X^k` times that of a Hermitian matrix {lean}`B` of size
+$`\operatorname{card} m`, then integrating against $`L_A` is the weighted average of integrating
+against $`L_B` and evaluating at $`0`, with weights $`\operatorname{card} m / \operatorname{card} n`
+and $`k / \operatorname{card} n`. -/
 theorem integral_spectralMeasure_of_charpoly_eq_X_pow_mul {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {A : Matrix n n 𝕜} {B : Matrix m m 𝕜}
     (hA : A.IsHermitian) (hB : B.IsHermitian) {k : ℕ} (h : A.charpoly = X ^ k * B.charpoly)
@@ -538,10 +559,11 @@ theorem integral_spectralMeasure_of_charpoly_eq_X_pow_mul {E : Type*} [NormedAdd
     hA.sum_comp_eigenvalues_of_charpoly_eq_X_pow_mul hB h f]
   match_scalars <;> field_simp
 
-/-- If the characteristic polynomial of a complex Hermitian matrix `A` of size `card n` is `X ^ k`
-times that of a complex Hermitian matrix `B` of size `card m`, then the resolvent transforms of
-their spectral measures satisfy
-`m_{L_A}(z) = (card m / card n) m_{L_B}(z) - (k / card n) z⁻¹`. -/
+/-- If the characteristic polynomial of a complex Hermitian matrix {lean}`A` of size
+$`\operatorname{card} n` is $`X^k` times that of a complex Hermitian matrix {lean}`B` of size
+$`\operatorname{card} m`, then the resolvent transforms of their spectral measures satisfy
+$`m_{L_A}(z) = (\operatorname{card} m / \operatorname{card} n) m_{L_B}(z) - (k / \operatorname{card} n) z^{-1}`.
+-/
 theorem resolventTransform_spectralMeasure_of_charpoly_eq_X_pow_mul {A : Matrix n n ℂ}
     {B : Matrix m m ℂ} (hA : A.IsHermitian) (hB : B.IsHermitian) {k : ℕ}
     (h : A.charpoly = X ^ k * B.charpoly) (z : ℂ) :
@@ -554,9 +576,11 @@ theorem resolventTransform_spectralMeasure_of_charpoly_eq_X_pow_mul {A : Matrix 
     Complex.real_smul]
   simp [resolvent, Ring.inverse_eq_inv', sub_eq_add_neg]
 
-/-- For a matrix `A` with `card m ≤ card n` rows and columns, the spectral measure of the
-`card n × card n` Gram matrix `Aᴴ * A` is that of `A * Aᴴ` with the missing mass at `0`:
-`L_{AᴴA} = (card m / card n) L_{AAᴴ} + (1 - card m / card n) δ₀`. -/
+/-- For a matrix {lean}`A` with $`\operatorname{card} m \le \operatorname{card} n` rows and columns,
+the spectral measure of the $`\operatorname{card} n \times \operatorname{card} n` Gram matrix
+{lean}`Aᴴ * A` is that of {lean}`A * Aᴴ` with the missing mass at $`0`:
+$`L_{A^{H}A} = (\operatorname{card} m / \operatorname{card} n) L_{AA^{H}} + (1 - \operatorname{card} m / \operatorname{card} n) \delta_0`.
+-/
 theorem spectralMeasure_conjTranspose_mul_self (A : Matrix m n 𝕜)
     (hle : Fintype.card m ≤ Fintype.card n) :
     ((Aᴴ * A).spectralMeasure (isHermitian_conjTranspose_mul_self A) : Measure ℝ) =
@@ -566,9 +590,11 @@ theorem spectralMeasure_conjTranspose_mul_self (A : Matrix m n 𝕜)
   rw [spectralMeasure_toMeasure_of_charpoly_eq_X_pow_mul _ _ (charpoly_mul_comm_of_le Aᴴ A hle),
     ENNReal.natCast_sub, ENNReal.sub_div (fun _ _ => by simp), ENNReal.div_self (by simp) (by simp)]
 
-/-- For a matrix `A` with `card m ≥ card n` rows and columns, the spectral measure of the
-`card m × card m` Gram matrix `A * Aᴴ` is that of `Aᴴ * A` with the missing mass at `0`:
-`L_{AAᴴ} = (card n / card m) L_{AᴴA} + (1 - card n / card m) δ₀`. -/
+/-- For a matrix {lean}`A` with $`\operatorname{card} m \ge \operatorname{card} n` rows and columns,
+the spectral measure of the $`\operatorname{card} m \times \operatorname{card} m` Gram matrix
+{lean}`A * Aᴴ` is that of {lean}`Aᴴ * A` with the missing mass at $`0`:
+$`L_{AA^{H}} = (\operatorname{card} n / \operatorname{card} m) L_{A^{H}A} + (1 - \operatorname{card} n / \operatorname{card} m) \delta_0`.
+-/
 theorem spectralMeasure_mul_conjTranspose_self (A : Matrix m n 𝕜)
     (hle : Fintype.card n ≤ Fintype.card m) :
     ((A * Aᴴ).spectralMeasure (isHermitian_mul_conjTranspose_self A) : Measure ℝ) =

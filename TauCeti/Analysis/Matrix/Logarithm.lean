@@ -13,32 +13,44 @@ public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.Analysis.Normed.Algebra.Logarithm.Inverse
 import TauCeti.Analysis.Normed.Algebra.MatrixExponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithm series of matrices near the identity
 
-For a square matrix `M` over an `RCLike` field with small Frobenius norm, this file relates the
-logarithm series `NormedSpace.log (1 + M)` to the trace and the determinant.
+For a square matrix $`M` over an {name}`RCLike` field with small Frobenius norm, this file relates
+the logarithm series {name}`NormedSpace.log` of $`1 + M` to the trace and the determinant.
 
-The Frobenius norm is submultiplicative, so under `open scoped Matrix.Norms.Frobenius` the matrices
-form a normed ring, and its topology is definitionally the entrywise topology
-(`Matrix.frobeniusTopologicalSpace_eq`). Hence `NormedSpace.log` and `NormedSpace.exp` computed
-with the Frobenius structure are definitionally those of the entrywise topology, and the general
-Banach-algebra estimates for the logarithm series apply directly.
+The Frobenius norm is submultiplicative, so under
+{syntax command}`open scoped Matrix.Norms.Frobenius` the matrices form a normed ring, and its
+topology is definitionally the entrywise topology
+({name}`Matrix.frobeniusTopologicalSpace_eq`). Hence {name}`NormedSpace.log` and
+{name}`NormedSpace.exp` computed with the Frobenius structure are definitionally those of the
+entrywise topology, and the general Banach-algebra estimates for the logarithm series apply
+directly.
 
 ## Main results
 
-* `TauCeti.norm_trace_log_one_add_sub_le`: `‖tr (log (1 + M)) - (tr M - tr (M^2) / 2)‖ ≤ 2 ‖M‖ ^ 3`
-  for `‖M‖ ≤ 1 / 2`.
-* `TauCeti.det_one_add_eq_exp_trace_log`: `det (1 + M) = exp (tr (log (1 + M)))` for `‖M‖ < 1`.
+* {forward}`TauCeti.norm_trace_log_one_add_sub_le`:
+  $`\|tr (\log (1 + M)) - (tr M - tr (M^2) / 2)\| \le 2 \|M\|^3` for $`\|M\| \le 1 / 2`.
+* {forward}`TauCeti.det_one_add_eq_exp_trace_log`:
+  $`\det (1 + M) = \exp (\operatorname{tr} (\log (1 + M)))` for $`\|M\| < 1`.
 
 ## Provenance
 
-Adapted from `New.DiscreteSeries.norm_trace_logOneAdd_sub_le` and the determinant step of
-`IsExpansion.exists_det_one_add_mul_eq_exp` in
+Adapted from the source's lemma bounding the norm of the trace of the logarithm series of a
+one-plus-matrix and the determinant step of
+[IsExpansion.exists_det_one_add_mul_eq_exp][MinorSecondOrder-184] in
 [grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
-(commit `72fead1`, `src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean`, Apache 2.0, Copyright
-2026 Anthropic, PBC), generalized from complex to `RCLike` scalars.
+(commit [72fead1][grhlean-72fead1],
+[src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean][MinorSecondOrder], Apache 2.0, Copyright
+2026 Anthropic, PBC), generalized from complex to {name}`RCLike` scalars.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[MinorSecondOrder]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean
+[MinorSecondOrder-184]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/MinorSecondOrder.lean#L184
 -/
 
 public section
@@ -52,8 +64,9 @@ namespace TauCeti
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- For a matrix `M` of Frobenius norm at most `1 / 2`, the trace of `NormedSpace.log (1 + M)`
-is `tr M - tr (M ^ 2) / 2` up to an error of at most `2 * ‖M‖ ^ 3`. -/
+/-- For a matrix {lean}`M` of Frobenius norm at most $`1 / 2`, the trace of
+{lean}`NormedSpace.log (1 + M)` is $`tr M - tr (M^2) / 2` up to an error of at most
+$`2 \cdot \|M\|^3`. -/
 theorem norm_trace_log_one_add_sub_le {M : Matrix n n 𝕜} (hM : ‖M‖ ≤ 2⁻¹) :
     ‖(NormedSpace.log (1 + M)).trace - (M.trace - (M * M).trace / 2)‖ ≤ 2 * ‖M‖ ^ 3 := by
   obtain ⟨R, h_log, hR⟩ := NormedSpace.exists_log_one_add_eq_add_mul (𝕂 := 𝕜) hM
@@ -67,8 +80,8 @@ theorem norm_trace_log_one_add_sub_le {M : Matrix n n 𝕜} (hM : ‖M‖ ≤ 2�
         (mul_le_mul_of_nonneg_left hR (norm_nonneg _))
     _ = 2 * ‖M‖ ^ 3 := by ring
 
-/-- For a square matrix `M` with Frobenius norm `‖M‖ < 1`,
-`det (1 + M) = exp (tr (log (1 + M)))`. -/
+/-- For a square matrix {lean}`M` with Frobenius norm $`\|M\| < 1`,
+$`\det (1 + M) = \exp (\operatorname{tr} (\log (1 + M)))`. -/
 theorem det_one_add_eq_exp_trace_log {M : Matrix n n 𝕜} (hM : ‖M‖ < 1) :
     (1 + M).det = NormedSpace.exp (NormedSpace.log (1 + M)).trace := by
   have hsub : ‖(1 + M) - 1‖ < 1 := by simpa only [add_sub_cancel_left] using hM

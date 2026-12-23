@@ -9,47 +9,59 @@ public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.BesselFuncti
 public import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.Length
 public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Floor.Basic
 public import TauCeti.MeasureTheory.Group.DecayMajorant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut pairs of Bessel functions
 
-Let `G` be the unitary group of the split form of `diag(1_κ, -N)` with `ϱ` hyperbolic planes,
-`S` its Bessel subgroup, `U` its unipotent Bessel group, `n = ϱ + 1` the size of the frame
-and `r = #(BesselIndex ϱ κ)` the size of the matrices. Write `ℓ` for the right coset length
-`(besselS ϱ (middleGram N)).rightCosetLength` and `ℓ_b = max 1 (ℓ / b ^ (6 n))` for the scaled
-length `(besselS ϱ (middleGram N)).scaledRightCosetLength (b ^ (6 * n))`
-(`Subgroup.rightCosetLength`, `Subgroup.scaledRightCosetLength`).
+Let $`G` be the unitary group of the split form of $`\operatorname{diag}(1_{\kappa}, -N)` with
+$`\varrho` hyperbolic planes, $`S` its Bessel subgroup, $`U` its unipotent Bessel group,
+$`n = \varrho + 1` the size of the frame and $`r = \#\operatorname{BesselIndex}(\varrho, \kappa)`
+the size of the matrices. Write $`\mathcal{l}` for the right coset length
+$`\operatorname{rightCosetLength}(\operatorname{besselS}(\varrho, \operatorname{middleGram}(N)))`
+and $`\mathcal{l}_b = \max 1 (\mathcal{l} / b^{6 n})` for the scaled length
+$`\operatorname{scaledRightCosetLength}(\operatorname{besselS}(\varrho, \operatorname{middleGram}(N)), b^{6 n})`
+({name}`Subgroup.rightCosetLength`, {name}`Subgroup.scaledRightCosetLength`).
 
-A **cut pair** of type `π` with parameters `(b, f)` for a measure `μq` (standing for the measure
-of `U \ G`) is a pair of Bessel functions of type `π`, the full function `W` and its cut `Wc`
-(written `W♭` in the source), such that (`TauCeti.IsCutPair`) `W` is `μq`-integrable,
-`‖W‖₂² = dim E` and `‖Wc‖₂² ≤ dim E`, `Wc` vanishes where `ℓ > b ^ (6 n + 2)`,
-`‖Wc - W‖₂² ≤ b ^ (-2 r³ f) · dim E`, `Wc = W` where `ℓ ≤ b ^ (6 n + 2) / 2`, and the family
-`![W, Wc]` has a decay majorant (`TauCeti.IsDecayMajorant`) for the weight `ℓ_b ^ (3 r³ f)` and
-the bound `b ^ (400 r²) · dim E`.
+A *cut pair* of type $`\pi` with parameters $`(b, f)` for a measure $`\mu_q` (standing for the
+measure of $`U \backslash G`) is a pair of Bessel functions of type $`\pi`, the full function $`W`
+and its cut $`Wc` (written $`W^\flat` in the source), such that ({forward}`TauCeti.IsCutPair`) $`W`
+is $`\mu_q`-integrable, $`\|W\|_2^2 = \dim E` and $`\|Wc\|_2^2 \le \dim E`, $`Wc` vanishes where
+$`\mathcal{l} > b^{6 n + 2}`, $`\|Wc - W\|_2^2 \le b^{-2 r^3 f} \cdot \dim E`, $`Wc = W` where
+$`\mathcal{l} \le b^{6 n + 2} / 2`, and the family $`(W, Wc)` has a decay majorant
+({name}`TauCeti.IsDecayMajorant`) for the weight $`\mathcal{l}_b^{3 r^3 f}` and the bound
+$`b^{400 r^2} \cdot \dim E`.
 
 ## Main definitions
 
-* `TauCeti.IsCutPair ϱ N μq π b f W Wc`: `(W, Wc)` is a cut pair.
+* {forward}`TauCeti.IsCutPair` (arguments $`\varrho, N, \mu_q, \pi, b, f, W, Wc`): $`(W, Wc)` is a
+  cut pair.
 
 ## Main results
 
-* `TauCeti.IsCutPair.lintegral_sq_weighted_le`: the weighted `L²` bound of both functions.
-* `TauCeti.IsCutPair.exists_enorm_le`: a common finite bound for both functions.
-* `TauCeti.IsCutPair.integrable_cut`: the cut is integrable, as the full function is.
-* `TauCeti.IsCutPair.mono`: a cut pair for `f` is one for every smaller `f`, when `1 ≤ b`.
+* {forward}`TauCeti.IsCutPair.lintegral_sq_weighted_le`: the weighted $`L^2` bound of both
+  functions.
+* {forward}`TauCeti.IsCutPair.exists_enorm_le`: a common finite bound for both functions.
+* {forward}`TauCeti.IsCutPair.integrable_cut`: the cut is integrable, as the full function is.
+* {forward}`TauCeti.IsCutPair.mono`: a cut pair for $`f` is one for every smaller $`f`, when
+  $`1 \le b`.
 
 ## Implementation notes
 
-The quotient measure of `U \ G` is a parameter `μq`, as in `TauCeti.HasSchurBound`, and the values
-lie in any complex normed space `E`, whose dimension `finrank ℂ E` replaces `#I`. The source asks
-for continuous functions; continuity is not used by any field, and is left to Bessel systems.
+The quotient measure of $`U \backslash G` is a parameter $`\mu_q`, as in
+{name (scope := "TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Bessel.SchurBound")}`TauCeti.HasSchurBound`,
+and the values lie in any complex normed space $`E`, whose dimension
+$`\operatorname{finrank}(\mathbb{C}, E)` replaces $`\#I`. The source asks for continuous functions;
+continuity is not used by any field, and is left to Bessel systems.
 
 ## References
 
-* Adapted from `New.FullOrCut` and `New.IsCutPair` in `grh-lean` (revision `72fead1`,
-  `grh/src/New/Spanning/Bessel/Basic.lean`, Apache 2.0, Copyright 2026 Anthropic PBC). There the
-  pair is a family indexed by `New.FullOrCut`; here it is two functions.
+* Adapted from the source's full-or-cut index type and the source's cut-pair predicate in grh-lean
+  (revision 72fead1, grh/src/New/Spanning/Bessel/Basic.lean, Apache 2.0, Copyright 2026 Anthropic
+  PBC). There the pair is a family indexed by the source's full-or-cut index type; here it is two
+  functions.
 -/
 
 public section
@@ -70,34 +82,36 @@ variable [MeasurableSpace (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (ϱ N) in
-/-- `(W, Wc)` is a **cut pair** of type `π` with parameters `(b, f)` for the measure `μq`: `W` is
-the full function and `Wc` its cut, `W♭` in the source. Here `n = ϱ + 1`,
-`r = #(BesselIndex ϱ κ)` and `ℓ = (besselS ϱ (middleGram N)).rightCosetLength`. -/
+/-- {lean}`(W, Wc)` is a *cut pair* of type {lean}`π` with parameters $`(b, f)` for the measure
+{lean}`μq`: {lean}`W` is the full function and {lean}`Wc` its cut, $`W^\flat` in the source. Here
+$`n = \varrho + 1`, $`r = \#\operatorname{BesselIndex}(\varrho, \kappa)` and $`\mathcal{l}` =
+{lean}`(besselS ϱ (middleGram (κ := κ) N)).rightCosetLength`.
+-/
 structure IsCutPair (μq : Measure (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))))
     (π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)) (b : ℝ) (f : ℕ)
     (W Wc : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)) → E) : Prop where
-  /-- The full function is a Bessel function of type `π`. -/
+  /-- The full function is a Bessel function of type {lean}`π`. -/
   isBesselFunction : IsBesselFunction ϱ N π W
-  /-- The cut is a Bessel function of type `π`. -/
+  /-- The cut is a Bessel function of type {lean}`π`. -/
   isBesselFunction_cut : IsBesselFunction ϱ N π Wc
   /-- The full function is integrable. -/
   integrable : Integrable W μq
-  /-- The squared `L²` norm of the full function is the dimension of `E`. -/
+  /-- The squared $`L^2` norm of the full function is the dimension of {lean}`E`. -/
   lintegral_sq_eq : ∫⁻ y, ‖W y‖ₑ ^ 2 ∂μq = Module.finrank ℂ E
-  /-- The squared `L²` norm of the cut is at most the dimension of `E`. -/
+  /-- The squared $`L^2` norm of the cut is at most the dimension of {lean}`E`. -/
   lintegral_sq_cut_le : ∫⁻ y, ‖Wc y‖ₑ ^ 2 ∂μq ≤ Module.finrank ℂ E
-  /-- The cut vanishes where the length exceeds `b ^ (6 n + 2)`. -/
+  /-- The cut vanishes where the length exceeds $`b^{6 n + 2}`. -/
   apply_cut_eq_zero (y : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))) :
     b ^ (6 * (ϱ + 1) + 2) < (besselS ϱ (middleGram (κ := κ) N)).rightCosetLength y → Wc y = 0
-  /-- The squared `L²` distance of the cut from the full function is at most
-  `b ^ (-2 r³ f) · dim E`. -/
+  /-- The squared $`L^2` distance of the cut from the full function is at most
+  $`b^{-2 r^3 f} \cdot \dim E`. -/
   lintegral_sq_sub_le : ∫⁻ y, ‖Wc y - W y‖ₑ ^ 2 ∂μq ≤
     ENNReal.ofReal (b⁻¹ ^ (Fintype.card (BesselIndex ϱ κ) ^ 3 * f)) ^ 2 * Module.finrank ℂ E
-  /-- The cut agrees with the full function where the length is at most `b ^ (6 n + 2) / 2`. -/
+  /-- The cut agrees with the full function where the length is at most $`b^{6 n + 2} / 2`. -/
   apply_cut_eq (y : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))) :
     (besselS ϱ (middleGram (κ := κ) N)).rightCosetLength y ≤ b ^ (6 * (ϱ + 1) + 2) / 2 → Wc y = W y
-  /-- The two functions have a common decay majorant for the weight `ℓ_b ^ (3 r³ f)`, where
-  `ℓ_b` is the right coset length at scale `b ^ (6 n)`, clipped below at `1`. -/
+  /-- The two functions have a common decay majorant for the weight $`\mathcal{l}_b^{3 r^3 f}`,
+  where $`\mathcal{l}_b` is the right coset length at scale $`b^{6 n}`, clipped below at $`1`. -/
   exists_isDecayMajorant : ∃ (A : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)) → ℝ≥0∞)
     (a : ℝ≥0∞), IsDecayMajorant (besselS ϱ (middleGram N)).subtype μq
       (fun y ↦ ENNReal.ofReal
@@ -112,8 +126,8 @@ variable {μq : Measure (unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N))
   {π : unitaryGroup κ ℂ →* (E ≃ₗᵢ[ℂ] E)} {b : ℝ} {f : ℕ}
   {W Wc : unitaryGroupOf (splitGram ϱ (middleGram (κ := κ) N)) → E}
 
-/-- **The weighted `L²` bound.** The full function and the cut, weighted by `ℓ_b ^ (3 r³ f)`,
-have squared `L²` norm at most `b ^ (400 r²) · dim E`. -/
+/-- *The weighted $`L^2` bound.* The full function and the cut, weighted by
+$`\mathcal{l}_b^{3 r^3 f}`, have squared $`L^2` norm at most $`b^{400 r^2} \cdot \dim E`. -/
 theorem lintegral_sq_weighted_le (h : IsCutPair ϱ N μq π b f W Wc) (t : Fin 2) :
     ∫⁻ y, (ENNReal.ofReal
         ((besselS ϱ (middleGram (κ := κ) N)).scaledRightCosetLength (b ^ (6 * (ϱ + 1))) y ^
@@ -137,8 +151,8 @@ theorem integrable_cut (h : IsCutPair ϱ N μq π b f W Wc) : Integrable Wc μq 
     hA.lintegral_enorm_lt_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.natCast_ne_top _))
       (fun y ↦ one_le_weight y b _) 1⟩
 
-/-- For `1 ≤ b`, a cut pair for the decay rate `f` is one for every smaller rate `f'`: the `L²`
-distance bound and the decay weight both weaken. -/
+/-- For $`1 \le b`, a cut pair for the decay rate {lean}`f` is one for every smaller rate
+{lean}`f'`: the $`L^2` distance bound and the decay weight both weaken. -/
 theorem mono (h : IsCutPair ϱ N μq π b f W Wc) (hb : 1 ≤ b) {f' : ℕ} (hf : f' ≤ f) :
     IsCutPair ϱ N μq π b f' W Wc where
   __ := h

@@ -10,21 +10,23 @@ public import TauCeti.LinearAlgebra.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic
 public import TauCeti.Analysis.Matrix.PosSemidef.Block
 
+set_option doc.verso true
+
 /-!
 # Generalized Schur complements of covariance matrices
 
 The Schur complement formed with the covariance pseudoinverse is positive semidefinite
 for every positive-semidefinite block matrix. This permits singular observed covariances
 in the conditional-covariance formula, including zero covariance and empty coordinate types.
-The file also proves the block cancellation identity `S₁₂ S₂₂⁺ S₂₂ = S₁₂` for
-positive-semidefinite block matrices: the kernel of `S₂₂` is contained in that of `S₁₂`.
+The file also proves the block cancellation identity $`S_{12} S_{22}^+ S_{22} = S_{12}` for
+positive-semidefinite block matrices: the kernel of $`S_{22}` is contained in that of $`S_{12}`.
 
-The proofs use `Matrix.PosSemidef.schur_complement₂₂` and the second Penrose equation for
-`Matrix.covariancePseudoInverse`.
+The proofs use {name}`Matrix.PosSemidef.schur_complement₂₂` and the second Penrose equation for
+{name}`Matrix.covariancePseudoInverse`.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley,
   2003, Chapter 2.
 -/
 

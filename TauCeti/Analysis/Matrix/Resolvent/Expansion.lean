@@ -10,14 +10,16 @@ public import TauCeti.Analysis.Matrix.Trace.Rank
 
 import TauCeti.Analysis.Matrix.Resolvent.Stability
 
+set_option doc.verso true
+
 /-!
 # Quadratic expansion of Hermitian resolvents
 
 At a nonreal spectral parameter, the trace remainder in a Hermitian perturbation is bounded
 uniformly in the background matrix, with a factor proportional to the perturbation rank.
 The bound is quadratic for large perturbations and cubic for small perturbations.
-The exact remainder is given by `Matrix.inv_add_sub_smul_one_sub_quadratic`.
-The bound `Matrix.norm_trace_le_rank_mul_l2_opNorm` supplies the rank factor.
+The exact remainder is given by {name}`Matrix.inv_add_sub_smul_one_sub_quadratic`.
+The bound {name}`Matrix.norm_trace_le_rank_mul_l2_opNorm` supplies the rank factor.
 -/
 
 public section

@@ -10,54 +10,64 @@ public import TauCeti.Analysis.Matrix.Normed
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 public import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skeel's condition numbers
 
-For a real square matrix `A` and a vector `x`, Skeel's condition numbers are
-`cond(A, x) = ‖ |A⁻¹| |A| |x| ‖∞ / ‖x‖∞` (`Matrix.skeelCond`) and `cond(A) = ‖ |A⁻¹| |A| ‖∞`
-(`Matrix.skeelCondMat`), where `|·|` is taken entrywise and `‖·‖∞` is the maximum norm of a
-vector, respectively the induced operator norm of a matrix (the largest absolute row sum, Mathlib's
-scoped `Matrix.Norms.Operator`). They measure the sensitivity of the solution of `A x = b` to
-perturbations that are small relative to each entry of `A` and `b`, as rounding errors are, and
-they are the natural condition numbers for componentwise backward errors.
+For a real square matrix $`A` and a vector $`x`, Skeel's condition numbers are
+$`\operatorname{cond}(A, x) = \| |A^{-1}| |A| |x| \|\infty / \|x\|\infty`
+({forward}`Matrix.skeelCond`) and $`\operatorname{cond}(A) = \| |A^{-1}| |A| \|\infty`
+({forward}`Matrix.skeelCondMat`), where $`|\cdot|` is taken entrywise and $`\|\cdot\|\infty` is the
+maximum norm of a vector, respectively the induced operator norm of a matrix (the largest absolute
+row sum, Mathlib's {name}`Matrix.linftyOpNormedAddCommGroup`, made an instance by
+{lit}`open scoped Matrix.Norms.Operator`). They measure the sensitivity of the solution of
+$`A x = b` to perturbations that are small relative to each entry of $`A` and $`b`, as rounding
+errors are, and they are the natural condition numbers for componentwise backward errors.
 
 This file proves the componentwise forward error bound for a linear system
-(`Matrix.norm_sub_le_of_componentwise`): if `A x = b`, `(A + ΔA) y = b + Δb` with
-`|ΔA| ≤ ε E` and `|Δb| ≤ ε f` entrywise and `ε ‖ |A⁻¹| E ‖∞ < 1`, then
-`‖x - y‖∞ ≤ ε / (1 - ε ‖ |A⁻¹| E ‖∞) · ‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞`. For `E = |A|` and `f = 0`, as
-for the backward errors of substitution and of the factorizations, the factor is `cond(A, x)`.
-Under the same conditions `A + ΔA` stays invertible (`Matrix.isUnit_add_of_abs_le`), and
-`‖B ΔA z‖∞ ≤ ε ‖ |B| E ‖∞ ‖z‖∞` (`Matrix.norm_mulVec_mulVec_le_of_abs_le`).
+({forward}`Matrix.norm_sub_le_of_componentwise`): if $`A x = b`, $`(A + \Delta A) y = b + \Delta b`
+with $`|\Delta A| \le \varepsilon E` and $`|\Delta b| \le \varepsilon f` entrywise and
+$`\varepsilon \| |A^{-1}| E \|\infty < 1`, then
+$`\|x - y\|\infty \le \varepsilon / (1 - \varepsilon \| |A^{-1}| E \|\infty) \cdot \| |A^{-1}| E |x| + |A^{-1}| f \|\infty`.
+For $`E = |A|` and $`f = 0`, as for the backward errors of substitution and of the factorizations,
+the factor is $`\operatorname{cond}(A, x)`. Under the same conditions $`A + \Delta A` stays
+invertible ({forward}`Matrix.isUnit_add_of_abs_le`), and
+$`\|B \Delta A z\|\infty \le \varepsilon \| |B| E \|\infty \|z\|\infty`
+({forward}`Matrix.norm_mulVec_mulVec_le_of_abs_le`).
 
-Skeel's numbers are bounded by the normwise condition number (`Matrix.skeelCond_le_skeelCondMat`
-and `Matrix.skeelCondMat_le_conditionNumber`, with `TauCeti.conditionNumber` taken for the
-`∞`-operator norm), they are invariant under scaling of the rows of `A`
-(`Matrix.skeelCond_diagonal_mul`, `Matrix.skeelCondMat_diagonal_mul`), and `cond(A)` is the least
-value of `κ∞(D A)` over the nonsingular diagonal `D`, attained when the rows of `D A` have unit
-`1`-norm (`Matrix.isLeast_conditionNumber_diagonal_mul`).
+Skeel's numbers are bounded by the normwise condition number
+({forward}`Matrix.skeelCond_le_skeelCondMat` and {forward}`Matrix.skeelCondMat_le_conditionNumber`,
+with {name}`TauCeti.conditionNumber` taken for the $`\infty`-operator norm), they are invariant
+under scaling of the rows of $`A` ({forward}`Matrix.skeelCond_diagonal_mul`,
+{forward}`Matrix.skeelCondMat_diagonal_mul`), and $`\operatorname{cond}(A)` is the least value of
+$`\kappa_\infty(D A)` over the nonsingular diagonal $`D`, attained when the rows of $`D A` have unit
+$`1`-norm ({forward}`Matrix.isLeast_conditionNumber_diagonal_mul`).
 
-Matrix inverses are Mathlib's `Matrix.inv`, with the junk value `0` at a singular matrix. The
-statements that do not need invertibility hold for every `A`, with both sides `0` at a singular
-`A` where that applies.
+Matrix inverses are Mathlib's {name}`Matrix.inv`, with the junk value $`0` at a singular matrix. The
+statements that do not need invertibility hold for every $`A`, with both sides $`0` at a singular
+$`A` where that applies.
 
 ## Main declarations
 
-* `Matrix.skeelCond`, `Matrix.skeelCondMat`: Skeel's condition numbers.
-* `Matrix.norm_sub_le_of_componentwise`: the componentwise forward error bound.
-* `Matrix.norm_sub_le_skeelCond`: its case `E = |A|`, `f = 0`, through `cond(A, x)` and `cond(A)`.
-* `Matrix.isUnit_add_of_abs_le`: invertibility under small componentwise perturbations.
-* `Matrix.skeelCond_le_skeelCondMat`, `Matrix.skeelCondMat_le_conditionNumber`:
-  `cond(A, x) ≤ cond(A) ≤ κ∞(A)`.
-* `Matrix.skeelCond_diagonal_mul`, `Matrix.skeelCondMat_diagonal_mul`: invariance under row
-  scaling.
-* `Matrix.isLeast_conditionNumber_diagonal_mul`: optimal row scaling.
+* {forward}`Matrix.skeelCond`, {forward}`Matrix.skeelCondMat`: Skeel's condition numbers.
+* {forward}`Matrix.norm_sub_le_of_componentwise`: the componentwise forward error bound.
+* {forward}`Matrix.norm_sub_le_skeelCond`: its case $`E = |A|`, $`f = 0`, through
+  $`\operatorname{cond}(A, x)` and $`\operatorname{cond}(A)`.
+* {forward}`Matrix.isUnit_add_of_abs_le`: invertibility under small componentwise perturbations.
+* {forward}`Matrix.skeelCond_le_skeelCondMat`, {forward}`Matrix.skeelCondMat_le_conditionNumber`:
+  $`\operatorname{cond}(A, x) \le \operatorname{cond}(A) \le \kappa_\infty(A)`.
+* {forward}`Matrix.skeelCond_diagonal_mul`, {forward}`Matrix.skeelCondMat_diagonal_mul`: invariance
+  under row scaling.
+* {forward}`Matrix.isLeast_conditionNumber_diagonal_mul`: optimal row scaling.
 
 ## References
 
-* N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, SIAM, 1996, Theorem 7.4 and
+* N. J. Higham, _Accuracy and Stability of Numerical Algorithms_, SIAM, 1996, Theorem 7.4 and
   (7.9)–(7.13), pp. 135–136.
-* R. D. Skeel, Scaling for numerical stability in Gaussian elimination, *J. ACM* 26 (1979),
+* R. D. Skeel, Scaling for numerical stability in Gaussian elimination, _J. ACM_ 26 (1979),
   494–526.
 -/
 
@@ -71,7 +81,8 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n]
 
-/-- If `0 ≤ ε` and `|ΔA| ≤ ε E` entrywise, then `‖B ΔA z‖∞ ≤ ε ‖ |B| E ‖∞ ‖z‖∞`. -/
+/-- If $`0 \le \varepsilon` and $`|\Delta A| \le \varepsilon E` entrywise, then
+$`\|B \Delta A z\|\infty \le \varepsilon \| |B| E \|\infty \|z\|\infty`. -/
 theorem norm_mulVec_mulVec_le_of_abs_le {l m p : Type*} [Fintype l] [Fintype m] [Fintype p]
     {B : Matrix l m ℝ} {ΔA E : Matrix m p ℝ} {z : p → ℝ} {ε : ℝ}
     (hε : 0 ≤ ε) (hΔA : ∀ i j, |ΔA i j| ≤ ε * E i j) :
@@ -95,13 +106,14 @@ theorem norm_mulVec_mulVec_le_of_abs_le {l m p : Type*} [Fintype l] [Fintype m] 
 
 variable [DecidableEq n]
 
-/-- **Skeel's condition number** of `A` at `x`, `cond(A, x) = ‖ |A⁻¹| |A| |x| ‖∞ / ‖x‖∞`, with
-entrywise absolute values and the maximum norm (`0` at `x = 0`). -/
+/-- *Skeel's condition number* of {lean}`A` at {lean}`x`,
+$`\operatorname{cond}(A, x) = \| |A^{-1}| |A| |x| \|\infty / \|x\|\infty`, with entrywise absolute
+values and the maximum norm ($`0` at $`x = 0`). -/
 def skeelCond (A : Matrix n n ℝ) (x : n → ℝ) : ℝ :=
   ‖(A⁻¹.map abs * A.map abs) *ᵥ |x|‖ / ‖x‖
 
-/-- **Skeel's condition number** of `A`, `cond(A) = ‖ |A⁻¹| |A| ‖∞`, with entrywise absolute
-values and the `∞`-operator norm (the largest absolute row sum). -/
+/-- *Skeel's condition number* of {lean}`A`, $`\operatorname{cond}(A) = \| |A^{-1}| |A| \|\infty`,
+with entrywise absolute values and the $`\infty`-operator norm (the largest absolute row sum). -/
 def skeelCondMat (A : Matrix n n ℝ) : ℝ :=
   ‖A⁻¹.map abs * A.map abs‖
 
@@ -126,12 +138,14 @@ theorem skeelCond_of_not_isUnit {A : Matrix n n ℝ} (hA : ¬IsUnit A) (x : n �
 theorem skeelCondMat_of_not_isUnit {A : Matrix n n ℝ} (hA : ¬IsUnit A) : skeelCondMat A = 0 := by
   simp [skeelCondMat, nonsing_inv_apply_not_isUnit A ((isUnit_iff_isUnit_det A).not.mp hA)]
 
-/-- **Componentwise forward error bound** (Higham, Theorem 7.4). Let `A` be invertible,
-`A x = b` and `(A + ΔA) y = b + Δb`, where `|ΔA| ≤ ε E` and `|Δb| ≤ ε f` entrywise for some
-`ε ≥ 0` and `ε ‖ |A⁻¹| E ‖∞ < 1`. Then
-`‖x - y‖∞ ≤ ε / (1 - ε ‖ |A⁻¹| E ‖∞) · ‖ |A⁻¹| E |x| + |A⁻¹| f ‖∞`.
+/-- *Componentwise forward error bound* (Higham, Theorem 7.4). Let {lean}`A` be invertible,
+$`A x = b` and $`(A + \Delta A) y = b + \Delta b`, where $`|\Delta A| \le \varepsilon E` and
+$`|\Delta b| \le \varepsilon f` entrywise for some $`\varepsilon \ge 0` and
+$`\varepsilon \| |A^{-1}| E \|\infty < 1`. Then
+$`\|x - y\|\infty \le \varepsilon / (1 - \varepsilon \| |A^{-1}| E \|\infty) \cdot \| |A^{-1}| E |x| + |A^{-1}| f \|\infty`.
 
-For `ε > 0` the hypotheses force the tolerances `E` and `f` to be entrywise nonnegative. -/
+For $`\varepsilon > 0` the hypotheses force the tolerances {lean}`E` and {lean}`f` to be entrywise
+nonnegative. -/
 theorem norm_sub_le_of_componentwise {A ΔA E : Matrix n n ℝ} {x y b Δb f : n → ℝ} {ε : ℝ}
     (hA : IsUnit A) (hε₀ : 0 ≤ ε) (hx : A *ᵥ x = b) (hy : (A + ΔA) *ᵥ y = b + Δb)
     (hΔA : ∀ i j, |ΔA i j| ≤ ε * E i j) (hΔb : ∀ i, |Δb i| ≤ ε * f i)
@@ -175,8 +189,9 @@ theorem norm_sub_le_of_componentwise {A ΔA E : Matrix n n ℝ} {x y b Δb f : n
   rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
   nlinarith [norm_nonneg (x - y)]
 
-/-- **Invertibility under componentwise perturbations.** If `A` is invertible, `|ΔA| ≤ ε E`
-entrywise, `0 ≤ ε` and `ε ‖ |A⁻¹| E ‖∞ < 1`, then `A + ΔA` is invertible. -/
+/-- *Invertibility under componentwise perturbations.* If {lean}`A` is invertible,
+$`|\Delta A| \le \varepsilon E` entrywise, $`0 \le \varepsilon` and
+$`\varepsilon \| |A^{-1}| E \|\infty < 1`, then {lean}`A + ΔA` is invertible. -/
 theorem isUnit_add_of_abs_le {A ΔA E : Matrix n n ℝ} {ε : ℝ} (hA : IsUnit A)
     (hε₀ : 0 ≤ ε) (hΔA : ∀ i j, |ΔA i j| ≤ ε * E i j) (hε : ε * ‖A⁻¹.map abs * E‖ < 1) :
     IsUnit (A + ΔA) := by
@@ -194,11 +209,12 @@ theorem isUnit_add_of_abs_le {A ΔA E : Matrix n n ℝ} {ε : ℝ} (hA : IsUnit 
   rw [← norm_neg, ← hd] at hle
   exact norm_eq_zero.mp (le_antisymm (by nlinarith [norm_nonneg (z - w)]) (norm_nonneg _))
 
-/-- **Forward error in terms of Skeel's condition numbers.** Let `A` be invertible, `A x = b` and
-`(A + ΔA) y = b` with `|ΔA| ≤ ε |A|` entrywise and `ε cond(A) < 1`. Then
-`‖x - y‖∞ ≤ ε cond(A, x) / (1 - ε cond(A)) · ‖x‖∞`. This is the case `E = |A|`, `f = 0` of
-`Matrix.norm_sub_le_of_componentwise`, the form taken by the backward errors of triangular
-substitution. -/
+/-- *Forward error in terms of Skeel's condition numbers.* Let {lean}`A` be invertible, $`A x = b`
+and $`(A + \Delta A) y = b` with $`|\Delta A| \le \varepsilon |A|` entrywise and
+$`\varepsilon \operatorname{cond}(A) < 1`. Then
+$`\|x - y\|\infty \le \varepsilon \operatorname{cond}(A, x) / (1 - \varepsilon \operatorname{cond}(A)) \cdot \|x\|\infty`.
+This is the case $`E = |A|`, $`f = 0` of {name}`Matrix.norm_sub_le_of_componentwise`, the form taken
+by the backward errors of triangular substitution. -/
 theorem norm_sub_le_skeelCond {A ΔA : Matrix n n ℝ} {x y b : n → ℝ} {ε : ℝ} (hA : IsUnit A)
     (hx : A *ᵥ x = b) (hy : (A + ΔA) *ᵥ y = b) (hΔA : ∀ i j, |ΔA i j| ≤ ε * |A i j|)
     (hε : ε * skeelCondMat A < 1) :
@@ -221,21 +237,23 @@ theorem norm_sub_le_skeelCond {A ΔA : Matrix n n ℝ} {x y b : n → ℝ} {ε :
   rw [mul_div_right_comm, mul_assoc, hcancel, skeelCondMat]
 
 /-- Skeel's condition number at a vector is at most Skeel's condition number of the matrix:
-`cond(A, x) ≤ cond(A)`. -/
+$`\operatorname{cond}(A, x) \le \operatorname{cond}(A)`. -/
 theorem skeelCond_le_skeelCondMat (A : Matrix n n ℝ) (x : n → ℝ) :
     skeelCond A x ≤ skeelCondMat A := by
   refine div_le_of_le_mul₀ (norm_nonneg _) (skeelCondMat_nonneg A) ?_
   simpa [skeelCondMat, norm_abs_eq_norm] using linfty_opNorm_mulVec (A⁻¹.map abs * A.map abs) |x|
 
 /-- Skeel's condition number of a matrix is at most its normwise condition number in the
-`∞`-operator norm: `cond(A) ≤ κ∞(A) = ‖A‖∞ ‖A⁻¹‖∞`. -/
+$`\infty`-operator norm:
+$`\operatorname{cond}(A) \le \kappa_\infty(A) = \|A\|\infty \|A^{-1}\|\infty`. -/
 theorem skeelCondMat_le_conditionNumber (A : Matrix n n ℝ) :
     skeelCondMat A ≤ TauCeti.conditionNumber A := by
   rw [skeelCondMat, TauCeti.conditionNumber_def, ← nonsing_inv_eq_ringInverse, mul_comm ‖A‖]
   refine (linfty_opNorm_mul _ _).trans_eq ?_
   rw [linfty_opNorm_map_eq _ _ norm_abs_eq_norm, linfty_opNorm_map_eq _ _ norm_abs_eq_norm]
 
-/-- The matrix `|A⁻¹| |A|` is unchanged when the rows of `A` are scaled by nonzero factors. -/
+/-- The matrix $`|A^{-1}| |A|` is unchanged when the rows of {lean}`A` are scaled by nonzero
+factors. -/
 private theorem map_abs_inv_mul_map_abs_diagonal_mul {A : Matrix n n ℝ} {d : n → ℝ}
     (hd : ∀ i, d i ≠ 0) :
     (diagonal d * A)⁻¹.map abs * (diagonal d * A).map abs = A⁻¹.map abs * A.map abs := by
@@ -246,20 +264,21 @@ private theorem map_abs_inv_mul_map_abs_diagonal_mul {A : Matrix n n ℝ} {d : n
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   field_simp [abs_ne_zero.mpr (hd k)]
 
-/-- **Invariance of Skeel's condition number under row scaling**: `cond(D A, x) = cond(A, x)` for
-a nonsingular diagonal matrix `D`. -/
+/-- *Invariance of Skeel's condition number under row scaling*:
+$`\operatorname{cond}(D(A), x) = \operatorname{cond}(A, x)` for a nonsingular diagonal matrix $`D`.
+-/
 theorem skeelCond_diagonal_mul (A : Matrix n n ℝ) (x : n → ℝ) {d : n → ℝ} (hd : ∀ i, d i ≠ 0) :
     skeelCond (diagonal d * A) x = skeelCond A x := by
   rw [skeelCond, map_abs_inv_mul_map_abs_diagonal_mul hd, skeelCond]
 
-/-- **Invariance of Skeel's condition number under row scaling**: `cond(D A) = cond(A)` for a
-nonsingular diagonal matrix `D`. -/
+/-- *Invariance of Skeel's condition number under row scaling*:
+$`\operatorname{cond}(D(A)) = \operatorname{cond}(A)` for a nonsingular diagonal matrix $`D`. -/
 theorem skeelCondMat_diagonal_mul (A : Matrix n n ℝ) {d : n → ℝ} (hd : ∀ i, d i ≠ 0) :
     skeelCondMat (diagonal d * A) = skeelCondMat A := by
   rw [skeelCondMat, map_abs_inv_mul_map_abs_diagonal_mul hd, skeelCondMat]
 
-/-- If no row of `A` vanishes, scaling the rows of `A` to unit `1`-norm gives
-`κ∞(D A) ≤ cond(A)`. -/
+/-- If no row of {lean}`A` vanishes, scaling the rows of {lean}`A` to unit $`1`-norm gives
+$`\kappa_\infty(D A) \le \operatorname{cond}(A)`. -/
 private theorem conditionNumber_diagonal_inv_sum_abs_mul_le {A : Matrix n n ℝ}
     (hr : ∀ i, ∑ j, |A i j| ≠ 0) :
     TauCeti.conditionNumber (diagonal (fun i ↦ (∑ j, |A i j|)⁻¹) * A) ≤ skeelCondMat A := by
@@ -291,9 +310,10 @@ private theorem conditionNumber_diagonal_inv_sum_abs_mul_le {A : Matrix n n ℝ}
   rw [TauCeti.conditionNumber_def, h₂]
   exact mul_le_of_le_one_left (skeelCondMat_nonneg A) h₁
 
-/-- **Optimal row scaling** (Higham, (7.12)). Skeel's condition number `cond(A)` is the least
-value of the normwise condition number `κ∞(D A)` over the nonsingular diagonal matrices `D`. For
-invertible `A` it is attained when the rows of `D A` have unit `1`-norm. -/
+/-- *Optimal row scaling* (Higham, (7.12)). Skeel's condition number $`\operatorname{cond}(A)` is
+the least value of the normwise condition number $`\kappa_\infty(D A)` over the nonsingular diagonal
+matrices $`D`. For invertible {lean}`A` it is attained when the rows of $`D A` have unit $`1`-norm.
+-/
 theorem isLeast_conditionNumber_diagonal_mul (A : Matrix n n ℝ) :
     IsLeast {c | ∃ d : n → ℝ, (∀ i, d i ≠ 0) ∧ c = TauCeti.conditionNumber (diagonal d * A)}
       (skeelCondMat A) := by

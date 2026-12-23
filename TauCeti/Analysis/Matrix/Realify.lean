@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Realify
 public import Mathlib.Analysis.Matrix.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity, norms and functional calculus of realified matrices
@@ -15,19 +18,20 @@ Realification preserves and reflects positive semidefiniteness. This allows Herm
 covariance matrices to be used as real covariance matrices after splitting coordinates
 into real and imaginary parts. The quadratic form of the realification is the real part
 of the original Hermitian quadratic form. Positivity is transported using Mathlib's
-`CStarAlgebra.nonneg_iff_eq_star_mul_self` and recovered from the quadratic form.
+{name}`CStarAlgebra.nonneg_iff_eq_star_mul_self` and recovered from the quadratic form.
 
-For an arbitrary `𝕜`-matrix `A`, we also record that `A.realify` has twice the squared Frobenius
-norm (`Matrix.sum_sq_realify`) and the same Euclidean `ℓ²` operator norm
-(`Matrix.l2_opNorm_realify`) as `A`.
+For an arbitrary $`\mathbb{k}`-matrix $`A`, we also record that {name}`Matrix.realify` of $`A` has
+twice the squared Frobenius norm ({forward}`Matrix.sum_sq_realify`) and the same Euclidean
+$`\mathcal{l}^2` operator norm ({forward}`Matrix.l2_opNorm_realify`) as $`A`.
 
-A square matrix and its realification have the same real spectrum (`Matrix.spectrum_realify`),
-since realification preserves and reflects invertibility. As realification is a continuous
-homomorphism of `ℝ`-algebras with involution (`Matrix.realifyStarAlgHom`), it commutes with the
-continuous functional calculus, `(f A).realify = f A.realify` for every real function `f`
-(`Matrix.realify_cfc`), and in particular with real powers and square roots
-(`Matrix.realify_rpow`, `Matrix.realify_sqrt`). These identities need no hypotheses, because the
-two sides vanish together outside the domain of the functional calculus.
+A square matrix and its realification have the same real spectrum
+({forward}`Matrix.spectrum_realify`), since realification preserves and reflects invertibility. As
+realification is a continuous homomorphism of $`\mathbb{R}`-algebras with involution
+({name}`Matrix.realifyStarAlgHom`), it commutes with the continuous functional calculus,
+$`\operatorname{realify}(f(A)) = f(\operatorname{realify}(A))` for every real function $`f`
+({forward}`Matrix.realify_cfc`), and in particular with real powers and square roots
+({forward}`Matrix.realify_rpow`, {forward}`Matrix.realify_sqrt`). These identities need no
+hypotheses, because the two sides vanish together outside the domain of the functional calculus.
 -/
 
 public section
@@ -94,7 +98,8 @@ theorem posDef_realify_iff [Finite n] {A : Matrix n n 𝕜} :
 theorem realify_nonneg_iff [Finite n] {A : Matrix n n 𝕜} : 0 ≤ A.realify ↔ 0 ≤ A := by
   rw [nonneg_iff_posSemidef, nonneg_iff_posSemidef, posSemidef_realify_iff]
 
-/-- The sum of squared entries of `A.realify` is twice the sum of squared norms of `A`. -/
+/-- The sum of squared entries of {lean}`A.realify` is twice the sum of squared norms of {lean}`A`.
+-/
 theorem sum_sq_realify {m : Type*} [Fintype m] [Fintype n] (A : Matrix m n 𝕜) :
     (∑ p, ∑ q, A.realify p q ^ 2) = 2 * ∑ i, ∑ j, ‖A i j‖ ^ 2 := by
   simp only [Fintype.sum_sum_type, realify_apply_inl_inl, realify_apply_inl_inr,
@@ -124,7 +129,7 @@ private theorem toEuclideanLin_realify_reImToLp {m : Type*} [Fintype n] [Decidab
       RCLike.mul_im, Finset.sum_sub_distrib, Finset.sum_add_distrib]
     ring
 
-/-- Realification preserves the `ℓ²` operator norm of rectangular matrices. -/
+/-- Realification preserves the $`\mathcal{l}^2` operator norm of rectangular matrices. -/
 @[simp]
 theorem l2_opNorm_realify {m : Type*} [Fintype m] [Fintype n] [DecidableEq n] (A : Matrix m n 𝕜) :
     ‖A.realify‖ = ‖A‖ := by
@@ -175,7 +180,7 @@ theorem l2_opNorm_realify {m : Type*} [Fintype m] [Fintype n] [DecidableEq n] (A
 
 end Matrix
 
-/-! ### Spectra and the continuous functional calculus -/
+/-! ## Spectra and the continuous functional calculus -/
 
 namespace Matrix
 
@@ -195,9 +200,9 @@ theorem spectrum_realify (A : Matrix ι ι 𝕜) : spectrum ℝ A.realify = spec
     rw [← realifyAlgHom_apply, map_sub, AlgHom.commutes, realifyAlgHom_apply]
   rw [spectrum.mem_iff, spectrum.mem_iff, ← h, isUnit_realify_iff]
 
-/-- **Realification commutes with the continuous functional calculus**: for every real function
-`f`, `f(A)` realifies to `f(A_ℝ)`. This holds without hypotheses: if `A` is not self-adjoint, or
-`f` is not continuous on its spectrum, both sides are zero. -/
+/-- *Realification commutes with the continuous functional calculus*: for every real function
+{lean}`f`, $`f(A)` realifies to $`f(A_{\mathbb{R}})`. This holds without hypotheses: if {lean}`A` is
+not self-adjoint, or {lean}`f` is not continuous on its spectrum, both sides are zero. -/
 @[simp]
 theorem realify_cfc (f : ℝ → ℝ) (A : Matrix ι ι 𝕜) : (cfc f A).realify = cfc f A.realify := by
   by_cases hA : IsSelfAdjoint A
@@ -212,7 +217,7 @@ theorem realify_cfc (f : ℝ → ℝ) (A : Matrix ι ι 𝕜) : (cfc f A).realif
   · rw [cfc_apply_of_not_predicate A hA,
       cfc_apply_of_not_predicate _ (by rwa [isSelfAdjoint_realify_iff]), realify_zero]
 
-/-- Realification commutes with real powers. Both sides are zero when `A` is not positive
+/-- Realification commutes with real powers. Both sides are zero when {lean}`A` is not positive
 semidefinite. -/
 @[simp]
 theorem realify_rpow (A : Matrix ι ι 𝕜) (y : ℝ) : (A ^ y).realify = A.realify ^ y := by
@@ -224,7 +229,7 @@ theorem realify_rpow (A : Matrix ι ι 𝕜) (y : ℝ) : (A ^ y).realify = A.rea
 end Unital
 
 open scoped Classical in
-/-- Realification commutes with square roots. Both sides are zero when `A` is not positive
+/-- Realification commutes with square roots. Both sides are zero when {lean}`A` is not positive
 semidefinite. -/
 @[simp]
 theorem realify_sqrt (A : Matrix ι ι 𝕜) : (CFC.sqrt A).realify = CFC.sqrt A.realify := by

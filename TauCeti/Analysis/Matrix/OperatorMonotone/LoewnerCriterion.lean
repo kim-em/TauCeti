@@ -15,53 +15,58 @@ import TauCeti.Analysis.Calculus.Deriv.Matrix
 import TauCeti.Analysis.Matrix.Eigenvalues.Continuous
 import TauCeti.Analysis.Matrix.Order
 import TauCeti.Analysis.Matrix.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loewner's criterion for matrix monotonicity
 
-For `f` differentiable on an open interval `I`, Loewner's criterion characterizes matrix
-monotonicity of order `n` by a finite-dimensional positivity condition: `f` is matrix monotone of
-order `n` on `I` if and only if, for every choice of `n` points `x i` of `I`, the Loewner matrix
-`[dslope f (x i) (x j)]` of first divided differences is positive semidefinite
-(`TauCeti.isMatrixMonotoneOn_iff_posSemidef_loewnerMatrix`). The points may repeat; where
-`x i = x j` the entry is the derivative `deriv f (x i)`.
+For $`f` differentiable on an open interval $`I`, Loewner's criterion characterizes matrix
+monotonicity of order $`n` by a finite-dimensional positivity condition: $`f` is matrix monotone of
+order $`n` on $`I` if and only if, for every choice of $`n` points $`x(i)` of $`I`, the Loewner
+matrix $`[\operatorname{dslope}(f, x(i), x(j))]` of first divided differences is positive
+semidefinite ({forward}`TauCeti.isMatrixMonotoneOn_iff_posSemidef_loewnerMatrix`). The points may
+repeat; where $`x(i) = x(j)` the entry is the derivative $`\operatorname{deriv}(f, x(i))`.
 
-The two directions hold under weaker and different hypotheses on `I`:
+The two directions hold under weaker and different hypotheses on $`I`:
 
-* `TauCeti.IsMatrixMonotoneOn.posSemidef_loewnerMatrix`: on an open set `I`, matrix monotonicity
-  of order `n` makes the Loewner matrix at any at most `n` points of `I` at which `f` is
-  differentiable positive semidefinite.
-* `TauCeti.isMatrixMonotoneOn_of_posSemidef_loewnerMatrix`: on an interval `I` of any kind, if `f`
-  is differentiable at every point of `I` and its Loewner matrices at `n` points of `I` are
-  positive semidefinite, then `f` is matrix monotone of order `n` on `I`.
+* {forward}`TauCeti.IsMatrixMonotoneOn.posSemidef_loewnerMatrix`: on an open set $`I`, matrix
+  monotonicity of order $`n` makes the Loewner matrix at any at most $`n` points of $`I` at which
+  $`f` is differentiable positive semidefinite.
+* {forward}`TauCeti.isMatrixMonotoneOn_of_posSemidef_loewnerMatrix`: on an interval $`I` of any
+  kind, if $`f` is differentiable at every point of $`I` and its Loewner matrices at $`n` points of
+  $`I` are positive semidefinite, then $`f` is matrix monotone of order $`n` on $`I`.
 
 ## The argument
 
-Necessity: at the diagonal matrix `A = diag(x)` the Daleckii–Krein formula
-(`Matrix.IsHermitian.hasDerivAt_cfc_diagonal_add_smul`) gives the derivative of
-`t ↦ cfc f (A + t • J)` at `0` as `L ⊙ J`, where `L` is the Loewner matrix of `f` at `x`. For the
-all-ones matrix `J`, which is positive semidefinite, `L ⊙ J = L`. For small `t > 0` the spectrum
-of `A + t • J` stays in the open set `I`, so monotonicity makes the difference quotients
-`t⁻¹ • (cfc f (A + t • J) - cfc f A)` positive semidefinite, and so is their limit `L`, as the
-positive semidefinite cone is closed.
+Necessity: at the diagonal matrix $`A = \operatorname{diag}(x)` the Daleckii–Krein formula
+({name}`Matrix.IsHermitian.hasDerivAt_cfc_diagonal_add_smul`) gives the derivative of
+$`t \mapsto \operatorname{cfc}(f, A + t \cdot J)` at $`0` as $`L \odot J`, where $`L` is the Loewner
+matrix of $`f` at $`x`. For the all-ones matrix $`J`, which is positive semidefinite,
+$`L \odot J = L`. For small $`t > 0` the spectrum of $`A + t \cdot J` stays in the open set $`I`, so
+monotonicity makes the difference quotients
+$`t^{-1} \cdot (\operatorname{cfc}(f, A + t \cdot J) - \operatorname{cfc}(f, A))` positive
+semidefinite, and so is their limit $`L`, as the positive semidefinite cone is closed.
 
-Sufficiency: for Hermitian `A ≤ B` with spectra in `I`, put `H = B - A`. Every point
-`A + t • H = (1 - t) • A + t • B` of the segment has spectrum in the interval `I`. There the
-Daleckii–Krein formula gives the derivative of `t ↦ cfc f (A + t • H)` as `U (L ⊙ Uᴴ H U) Uᴴ`, with
-`L` the Loewner matrix at the eigenvalues of `A + t • H`. This is positive semidefinite by the
-Schur product theorem (`Matrix.PosSemidef.hadamard`). A curve of Hermitian matrices with positive
+Sufficiency: for Hermitian $`A \le B` with spectra in $`I`, put $`H = B - A`. Every point
+$`A + t \cdot H = (1 - t) \cdot A + t \cdot B` of the segment has spectrum in the interval $`I`.
+There the Daleckii–Krein formula gives the derivative of
+$`t \mapsto \operatorname{cfc}(f, A + t \cdot H)` as $`U (L \odot U^{H} H U) U^{H}`, with $`L` the
+Loewner matrix at the eigenvalues of $`A + t \cdot H`. This is positive semidefinite by the Schur
+product theorem ({name}`Matrix.PosSemidef.hadamard`). A curve of Hermitian matrices with positive
 semidefinite derivative increases in the Loewner order
-(`Matrix.posSemidef_sub_of_hasDerivAt_of_entries`, through the mean value theorem for its
-quadratic forms), which compares the values at `A` and `B`. Unlike the classical proof, this needs
-neither the continuity of the derivative of `f` nor an integral along the segment.
+({name}`Matrix.posSemidef_sub_of_hasDerivAt_of_entries`, through the mean value theorem for its
+quadratic forms), which compares the values at $`A` and $`B`. Unlike the classical proof, this needs
+neither the continuity of the derivative of $`f` nor an integral along the segment.
 
 ## References
 
-* R. A. Horn, C. R. Johnson, *Topics in Matrix Analysis*, Cambridge University Press (1991),
+* R. A. Horn, C. R. Johnson, _Topics in Matrix Analysis_, Cambridge University Press (1991),
   Theorem 6.6.36 (1), p. 536, and its proof, p. 537.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997),
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997),
   Theorem V.3.4, p. 126.
-* B. Simon, *Loewner's Theorem on Monotone Matrix Functions*, Grundlehren der mathematischen
+* B. Simon, _Loewner's Theorem on Monotone Matrix Functions_, Grundlehren der mathematischen
   Wissenschaften 354, Springer (2019), Theorem 5.1, p. 43.
 -/
 
@@ -74,9 +79,9 @@ namespace TauCeti
 
 variable {n : ℕ} {f : ℝ → ℝ} {I : Set ℝ}
 
-/-- **Loewner's criterion, necessity.** If `f` is matrix monotone of order `n` on an open set `I`,
-then its Loewner matrix at any at most `n` points of `I` at which `f` is differentiable is
-positive semidefinite. -/
+/-- *Loewner's criterion, necessity.* If {lean}`f` is matrix monotone of order {lean}`n` on an open
+set {lean}`I`, then its Loewner matrix at any at most {lean}`n` points of {lean}`I` at which
+{lean}`f` is differentiable is positive semidefinite. -/
 theorem IsMatrixMonotoneOn.posSemidef_loewnerMatrix {ι : Type*} [Fintype ι]
     (hf : IsMatrixMonotoneOn n f I) (hι : Fintype.card ι ≤ n) (hI : IsOpen I) {x : ι → ℝ}
     (hxI : ∀ i, x i ∈ I) (hfx : ∀ i, DifferentiableAt ℝ f (x i)) :
@@ -123,9 +128,10 @@ theorem IsMatrixMonotoneOn.posSemidef_loewnerMatrix {ι : Type*} [Fintype ι]
   rw [zero_add, zero_smul, add_zero]
   exact (Matrix.le_iff.1 hle).smul (inv_nonneg.2 htpos.le)
 
-/-- **Loewner's criterion, sufficiency.** Let `I` be an interval of any kind and `f` differentiable
-at every point of `I`. If the Loewner matrix of `f` at every `n` points of `I` is positive
-semidefinite, then `f` is matrix monotone of order `n` on `I`. -/
+/-- *Loewner's criterion, sufficiency.* Let {lean}`I` be an interval of any kind and {lean}`f`
+differentiable at every point of {lean}`I`. If the Loewner matrix of {lean}`f` at every {lean}`n`
+points of {lean}`I` is positive semidefinite, then {lean}`f` is matrix monotone of order {lean}`n`
+on {lean}`I`. -/
 theorem isMatrixMonotoneOn_of_posSemidef_loewnerMatrix (hI : I.OrdConnected)
     (hf : ∀ x ∈ I, DifferentiableAt ℝ f x)
     (hL : ∀ x : Fin n → ℝ, (∀ i, x i ∈ I) →
@@ -178,10 +184,10 @@ theorem isMatrixMonotoneOn_of_posSemidef_loewnerMatrix (hI : I.OrdConnected)
   rw [zero_smul, add_zero, one_smul, hH_def, add_sub_cancel] at h
   exact Matrix.le_iff.2 h
 
-/-- **Loewner's criterion.** Let `f` be differentiable on an open interval `I` (of any kind:
-bounded, a half-line or `ℝ`). Then `f` is matrix monotone of order `n` on `I` if and only if its
-Loewner matrix `[dslope f (x i) (x j)]` at every `n` points `x i` of `I` is positive
-semidefinite. -/
+/-- *Loewner's criterion.* Let {lean}`f` be differentiable on an open interval {lean}`I` (of any
+kind: bounded, a half-line or $`\mathbb{R}`). Then {lean}`f` is matrix monotone of order {lean}`n`
+on {lean}`I` if and only if its Loewner matrix $`[\operatorname{dslope}(f, x(i), x(j))]` at every
+{lean}`n` points $`x(i)` of {lean}`I` is positive semidefinite. -/
 theorem isMatrixMonotoneOn_iff_posSemidef_loewnerMatrix (hIo : IsOpen I) (hI : I.OrdConnected)
     (hf : DifferentiableOn ℝ f I) :
     IsMatrixMonotoneOn n f I ↔ ∀ x : Fin n → ℝ, (∀ i, x i ∈ I) →

@@ -10,20 +10,22 @@ public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpo
 public import Mathlib.Algebra.MvPolynomial.Eval
 import TauCeti.Analysis.SpecialFunctions.Pow.PolynomialIdentity
 
+set_option doc.verso true
+
 /-!
 # Polynomial equations on real powers of matrices
 
-For a positive semidefinite real or complex matrix `A`, every polynomial equation in matrix
-entries that holds on all natural powers of `A` also holds on all real powers, as defined by
+For a positive semidefinite real or complex matrix $`A`, every polynomial equation in matrix
+entries that holds on all natural powers of $`A` also holds on all real powers, as defined by
 the continuous functional calculus. Thus real powers preserve any set specified by polynomial
 entry equations that contains every natural power. This is useful for constructing polar
 deformations inside algebraic matrix groups.
 
-Diagonalization expresses each entry of `A ^ t` as a fixed linear combination of powers of its
+Diagonalization expresses each entry of $`A^t` as a fixed linear combination of powers of its
 nonnegative eigenvalues. The scalar identity theorem in
-`TauCeti.Analysis.SpecialFunctions.Pow.PolynomialIdentity` then extends the equation. No
+{module}`TauCeti.Analysis.SpecialFunctions.Pow.PolynomialIdentity` then extends the equation. No
 invertibility, distinct-eigenvalue or nonempty-index hypothesis is needed; the natural powers
-include `A ^ 0 = 1`.
+include $`A^0 = 1`.
 -/
 
 public section

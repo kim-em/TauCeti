@@ -12,22 +12,24 @@ import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.Block.Spectrum
 
+set_option doc.verso true
+
 /-!
 # The resolvent of a Hermitian dilation
 
-For a rectangular matrix `A`, the resolvent of the Hermitian block matrix
-`D = [[0, Aᴴ], [A, 0]]` has diagonal blocks `z (AᴴA - z² I)⁻¹` and
-`z (AAᴴ - z² I)⁻¹`. Its off-diagonal blocks use the same two Gram resolvents.
-This identity lets the resolvent method for singular values work with a matrix linear
-in the entries of `A`. Squaring the dilation gives the two Gram matrices on the diagonal,
-and the dilation preserves the Euclidean operator norm. A block matrix with zero diagonal blocks
-has spectrum symmetric about `0` (`Matrix.spectrum_neg_fromBlocks_zero₁₁_zero₂₂`), so the largest
-eigenvalue of the dilation is the operator norm of `A`, which is how tail bounds for Hermitian
-matrices transfer to rectangular ones.
+For a rectangular matrix $`A`, the resolvent of the Hermitian block matrix
+$`D = \begin{pmatrix} 0 & A^H \\ A & 0 \end{pmatrix}` has diagonal blocks $`z (A^H A - z^2 I)^{-1}`
+and $`z (A A^H - z^2 I)^{-1}`. Its off-diagonal blocks use the same two Gram resolvents. This
+identity lets the resolvent method for singular values work with a matrix linear in the entries of
+$`A`. Squaring the dilation gives the two Gram matrices on the diagonal, and the dilation preserves
+the Euclidean operator norm. A block matrix with zero diagonal blocks has spectrum symmetric about
+$`0` ({name}`Matrix.spectrum_neg_fromBlocks_zero₁₁_zero₂₂`), so the largest eigenvalue of the
+dilation is the operator norm of $`A`, which is how tail bounds for Hermitian matrices transfer to
+rectangular ones.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probability Surveys 9 (2012),
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probability Surveys 9 (2012),
   Lemma 4.19.
 -/
 
@@ -37,7 +39,7 @@ noncomputable section
 
 namespace Matrix
 
-/-- The block dilation with off-diagonal blocks `Aᴴ` and `A` is Hermitian. -/
+/-- The block dilation with off-diagonal blocks {lean}`Aᴴ` and {lean}`A` is Hermitian. -/
 @[simp]
 theorem isHermitian_fromBlocks_zero_conjTranspose {m n α : Type*} [AddMonoid α] [StarAddMonoid α]
     (A : Matrix m n α) : (fromBlocks 0 Aᴴ A 0).IsHermitian :=
@@ -71,8 +73,9 @@ theorem l2_opNorm_fromBlocks_zero_conjTranspose {m n 𝕜 : Type*} [Fintype m] [
     (A.sum_norm_sq_mulVec_le (x ∘ Sum.inl)) |>.trans_eq (add_comm _ _)
 
 open scoped Matrix.Norms.L2Operator in
-/-- The Hermitian dilation `[[0, Aᴴ], [A, 0]]` has an eigenvalue at least `t` whenever
-`0 < t ≤ ‖A‖`: its largest eigenvalue is the Euclidean operator norm of `A`. -/
+/-- The Hermitian dilation $`\begin{pmatrix} 0 & A^H \\ A & 0 \end{pmatrix}` has an eigenvalue at
+least {lean}`t` whenever $`0 < t \le \|A\|`: its largest eigenvalue is the Euclidean operator norm
+of {lean}`A`. -/
 theorem exists_le_mem_spectrum_fromBlocks_zero_conjTranspose_of_le_norm {m n 𝕜 : Type*}
     [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] [RCLike 𝕜] (A : Matrix m n 𝕜)
     {t : ℝ} (ht : 0 < t) (h : t ≤ ‖A‖) :
@@ -84,8 +87,9 @@ theorem exists_le_mem_spectrum_fromBlocks_zero_conjTranspose_of_le_norm {m n �
   · rwa [spectrum_neg_fromBlocks_zero₁₁_zero₂₂] at h
 
 open scoped Matrix.Norms.L2Operator in
-/-- Hermitian dilation embeds a rectangular matrix into the square matrix `[[0, Aᴴ], [A, 0]]`.
-It is continuous and real-linear for the Euclidean operator norms. -/
+/-- Hermitian dilation embeds a rectangular matrix into the square matrix
+$`\begin{pmatrix} 0 & A^H \\ A & 0 \end{pmatrix}`. It is continuous and real-linear for the
+Euclidean operator norms. -/
 noncomputable def hermitianDilationCLM {n m K : Type*} [Fintype n] [Fintype m] [RCLike K] :
     Matrix n m K →L[ℝ] Matrix (m ⊕ n) (m ⊕ n) K :=
   LinearMap.toContinuousLinearMap
@@ -96,7 +100,8 @@ noncomputable def hermitianDilationCLM {n m K : Type*} [Fintype n] [Fintype m] [
         simp [fromBlocks_smul, conjTranspose_smul] }
 
 open scoped Matrix.Norms.L2Operator in
-/-- The upper-right block of the Hermitian dilation is `Aᴴ` and the lower-left block is `A`. -/
+/-- The upper-right block of the Hermitian dilation is {lean}`Aᴴ` and the lower-left block is
+{lean}`A`. -/
 @[simp]
 theorem hermitianDilationCLM_apply {n m K : Type*} [Fintype n] [Fintype m] [RCLike K]
     (A : Matrix n m K) : hermitianDilationCLM A = fromBlocks 0 Aᴴ A 0 := (rfl)

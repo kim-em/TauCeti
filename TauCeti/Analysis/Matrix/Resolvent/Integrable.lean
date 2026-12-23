@@ -13,6 +13,8 @@ import TauCeti.Analysis.Matrix.Resolvent.DilationTrace
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Integrability and signs of Hermitian resolvent traces
 
